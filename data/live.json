@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-29T02:52:34+07:00",
+ "updated": "2026-11-29T03:01:34+07:00",
  "window": {
-  "start": "2026-11-28T02:52:34+07:00",
-  "end": "2026-11-29T02:52:34+07:00",
+  "start": "2026-11-28T03:01:34+07:00",
+  "end": "2026-11-29T03:01:34+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 58
+   "items": 45,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 46
+   "items": 45
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,14 +56,18 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 59
+   "items": 34,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 68
+   "items": 66
   }
  },
- "prevAt": "2026-11-29T01:58:00+07:00",
+ "prevAt": "2026-11-29T03:01:34+07:00",
  "prevRanks": {
   "91ccd8229cfb": 1,
   "5048e754103d": 2,
@@ -107,28 +114,29 @@
   "b0b13642c68d": 43,
   "8988cc319e62": 44,
   "489479142a1a": 45,
-  "7c55cc6d312c": 46,
-  "8b34368fcb85": 47,
-  "8ddca7c7be02": 48,
-  "7141e83daf56": 49,
-  "dac5a668f429": 50,
-  "80fdcd0bf0ff": 51,
-  "f09725b22a87": 52,
-  "c0259bf955bf": 53,
-  "42e4bbe2fc2b": 54,
-  "fa10f9676102": 55,
-  "f687227249a8": 56,
-  "ef3fcef46560": 57,
-  "06c945d4d4aa": 58,
-  "a2df0cd9129c": 59,
-  "91ed9a81f04c": 60,
-  "532750396646": 61,
-  "e08fcbbdb60a": 62,
-  "ee7bf9911642": 63,
-  "1949180aac95": 64,
-  "c0ece463bb77": 65,
-  "7c2da5f63bd3": 66,
-  "6ec2d43301cd": 67
+  "70b17766da1b": 46,
+  "7c55cc6d312c": 47,
+  "8b34368fcb85": 48,
+  "8ddca7c7be02": 49,
+  "7141e83daf56": 50,
+  "dac5a668f429": 51,
+  "80fdcd0bf0ff": 52,
+  "f09725b22a87": 53,
+  "c0259bf955bf": 54,
+  "42e4bbe2fc2b": 55,
+  "fa10f9676102": 56,
+  "f687227249a8": 57,
+  "ef3fcef46560": 58,
+  "06c945d4d4aa": 59,
+  "a2df0cd9129c": 60,
+  "91ed9a81f04c": 61,
+  "532750396646": 62,
+  "e08fcbbdb60a": 63,
+  "ee7bf9911642": 64,
+  "1949180aac95": 65,
+  "c0ece463bb77": 66,
+  "7c2da5f63bd3": 67,
+  "6ec2d43301cd": 68
  },
  "topics": [
   {
@@ -873,6 +881,22 @@
      "time": "2026-11-28T08:01:03+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129154/ojk-sebut-60-orang-diperiksa-polisi-dalam-kasus-dssa",
      "title": "OJK Sebut 60 Orang Diperiksa Polisi dalam Kasus DSSA"
+    }
+   ]
+  },
+  {
+   "id": "ce2d7d78f3c6",
+   "title": "BP Tapera Kejar Akad 71 Ribu Rumah Subsidi, Targetkan Realisasi 2026 Lampaui Tahun Lalu",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "BP Tapera mengejar penyaluran 71 ribu unit rumah melalui program Fasilitas Likuiditas Pembiayaan Perumahan (FLPP) pada Desember 2026. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-29T03:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/bp-tapera-kejar-akad-71-ribu-rumah-subsidi-targetkan-realisasi-2026-lampaui-tahun-lalu",
+     "title": "BP Tapera Kejar Akad 71 Ribu Rumah Subsidi, Targetkan Realisasi 2026 Lampaui Tahun Lalu"
     }
    ]
   },
