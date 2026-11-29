@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-29T12:56:24+07:00",
+ "updated": "2026-11-29T13:02:24+07:00",
  "window": {
-  "start": "2026-11-28T12:56:24+07:00",
-  "end": "2026-11-29T12:56:24+07:00",
+  "start": "2026-11-28T13:02:24+07:00",
+  "end": "2026-11-29T13:02:24+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 53
+   "items": 37,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,15 +52,19 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 45
+   "items": 8,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 68
+   "items": 67
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 37
+   "items": 38
   }
  },
  "prevAt": "2026-11-29T12:22:53+07:00",
@@ -285,6 +292,34 @@
    ]
   },
   {
+   "id": "97900f0b5618",
+   "title": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal (FOTO:iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-29T09:04:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-dan-sro-luncurkan-portal-informasi-pasar-modal",
+     "title": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-29T09:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQOTZXc0xQU3I3anlFNXpmVDN6RnBfb1JiNEdqSVJFbkNmUmYwNTJibnA1bVM0V3FYQkdKb1NwSnVtWWdIZFpNYk56Y1ZIc0w2eTRyQ2dDbkVQalNqeDVPTk5lbzZEMTVhX3Z1eVJCVzJFUXhhOXZ6MC1kN1BpaXd1d0xVWHM2bEp5NGFTaFRrOXRaREXSAZgBQVVfeXFMTWxjQTBiNU05eWNxR19OUWhyNUpySnk3dS1yNzhESE5QQklsNDU1U3U1dXFqd3NmclRvZWNXRTNhYUJpVGpZS09Hb1ZUSG16VEhpVnY1c25USDViX3JUN1NHU3hxbW5XUW01NTVPN29kNE9pTEVSXzR5UC1aWXJ3bFhfeGx1b3M1R0NXSW1FYkJmZXpSVFA5RlU?oc=5",
+     "title": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-11-29T12:57:51+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMVZqS29rQ0FtTFVaUklPLWNLOXU4SjRhTl9XUDVLQlJyVmdzbW9XYV9XX3k4TDlTRS1BTWhweERXVDJkeXpEMDJ2QUQwNDZsaXFtLUx3cjNMbmZXX1E4elR6SVZVNDBTdkdNVEVHdHgyZ0N3ajRCOUdFUkRLeXVnU2RueUJuZzBld05USWFnZUFHZmZ3UVhHMlB6ZnI4VTZ1M1o0Uy1heG1aY2lvQmdtaFFmRQ?oc=5",
+     "title": "OJK & BEI Cs. Luncurkan Portal Baru untuk Transparansi Pasar Modal"
+    }
+   ]
+  },
+  {
    "id": "7e2aaaf9082f",
    "title": "Pernah Berkiprah di BREN-CDIA, Merly Mundur dari Komisaris RATU",
    "category": "Aksi korporasi",
@@ -373,28 +408,6 @@
      "time": "2026-11-28T16:16:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTVlHak9JbEc1eFVsaWg0eUFXSDJHdjFxeEhzTU55TTlGTGpYQzRZY2NrRlIwTFNodi1FWkJqUnFtdXQxdlBVZjJiSlhzV3FIOTljTk45cVRhQVNSdHJKejlFZ0FvQ0hXNGxVVVVMeV9RcFA5WmplWFo0ZDY4Q3ZGTHV0RmZjVkpnM3g3RjlqUXkyS2ZuUDdiMG1kY9IBoAFBVV95cUxONEF2ZF9GdVdkVUhPUUJFUWZhTVdsckVueDJNcFA5cjRjczBUeGN1QUw1Ul9xRjJyNFp1MnJKaXRua2pxWXpjakN4RDdMcWItclpEMllYdmlvcGttMDFhMGdueWtMLU8wZFNQV2dSeUtMLWExaXQ4NXpzOVNaUUpNSDZfNzVJSGFQQlFlZUlVd2puSHVSaGY4b0hxckNsQlIz?oc=5",
      "title": "OJK Bantah Kabar SMBC Indonesia Bakal Delisting dari BEI"
-    }
-   ]
-  },
-  {
-   "id": "97900f0b5618",
-   "title": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal (FOTO:iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-29T09:04:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-dan-sro-luncurkan-portal-informasi-pasar-modal",
-     "title": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-29T09:04:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQOTZXc0xQU3I3anlFNXpmVDN6RnBfb1JiNEdqSVJFbkNmUmYwNTJibnA1bVM0V3FYQkdKb1NwSnVtWWdIZFpNYk56Y1ZIc0w2eTRyQ2dDbkVQalNqeDVPTk5lbzZEMTVhX3Z1eVJCVzJFUXhhOXZ6MC1kN1BpaXd1d0xVWHM2bEp5NGFTaFRrOXRaREXSAZgBQVVfeXFMTWxjQTBiNU05eWNxR19OUWhyNUpySnk3dS1yNzhESE5QQklsNDU1U3U1dXFqd3NmclRvZWNXRTNhYUJpVGpZS09Hb1ZUSG16VEhpVnY1c25USDViX3JUN1NHU3hxbW5XUW01NTVPN29kNE9pTEVSXzR5UC1aWXJ3bFhfeGx1b3M1R0NXSW1FYkJmZXpSVFA5RlU?oc=5",
-     "title": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal"
     }
    ]
   },
@@ -1377,22 +1390,6 @@
      "time": "2026-11-28T13:16:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPby1nbDlJWWtHVjROZ2RLVm5YUWFvN3NqNlo4YWlZQ0NKNGJ4Vm5GOHpxRXRwOU9aUzFoc3lScG5RSEhoY2NBSU56YncxOGhGWFhfeTJKNXYxWlY5RnY2WmxQeGo5SnlRLW1BWk9hdDYzRGNzdWtpcGtadzFqdTNJTEtkNzJmQnFFM0YtOThrNUxWVTZwVGk3X1otMGRYVjVlREMxNDJ5SURvQQ?oc=5",
      "title": "Berkshire Hathaway Borong Saham Favorit Warren Bufett, Nilainya Fantastis"
-    }
-   ]
-  },
-  {
-   "id": "fa10f9676102",
-   "title": "Diskon Tarif Tol Nataru 30% Kembali Digulirkan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-11-28T13:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNXJDYm1odkI4cDVDazV2ZjZuTDlUS0R3dFljV1MtTW1DWlRhTTJ5bVpCTUZVck9ndm02YzdIcFRNUGhJUTc4X1I1MVlVU3h5bGFNUEhHR3E2WDRCanlTTDhvZXdadWNjdWowOTFGN2FLRVNxd052eEd5ZlFZbTZRb2NJdlpaMWVO?oc=5",
-     "title": "Diskon Tarif Tol Nataru 30% Kembali Digulirkan"
     }
    ]
   }
