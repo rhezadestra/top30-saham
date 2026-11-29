@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-29T07:58:03+07:00",
+ "updated": "2026-11-29T08:01:35+07:00",
  "window": {
-  "start": "2026-11-28T07:58:03+07:00",
-  "end": "2026-11-29T07:58:03+07:00",
+  "start": "2026-11-28T08:01:35+07:00",
+  "end": "2026-11-29T08:01:35+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 55
+   "items": 38,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 41
+   "items": 40
   },
   "Investor.id": {
    "via": "google",
@@ -57,7 +60,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 38
+   "items": 37
   }
  },
  "prevAt": "2026-11-29T07:10:03+07:00",
@@ -588,28 +591,6 @@
    ]
   },
   {
-   "id": "108c3deae09c",
-   "title": "Di Pertemuan Tahunan BI, Prabowo Minta Praktik Goreng Saham Dihentikan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Di Pertemuan Tahunan BI, Prabowo Minta Praktik Goreng Saham Dihentikan. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-28T08:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/di-pertemuan-tahunan-bi-prabowo-minta-praktik-goreng-saham-dihentikan",
-     "title": "Di Pertemuan Tahunan BI, Prabowo Minta Praktik Goreng Saham Dihentikan"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-28T08:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTUt3aFliaHgtZnM1UFM3THdnRW1rajdxRG9jSzZobzFzN1dzMi1TT1oyRE1nMWpLNTZKb1JQQ05xSHlxQ0xsNEZlUUVkT0RUaEJFM29aOFpuZzUtdDNvX2F6LXQwV0IwelgwcXROTFJvQkxFNXkyRHhxdWVRTUZTZnViaTl1V21pRlJxTldpUlZaRTV5bXB2bG9tTnhHZnNuMFVPZkpCeElXb1Vk0gGyAUFVX3lxTE8yajduUHJQeVllX0lqTlZfMVFqNkdKelhjeEY3Q1A2ZEtHZFZKR0RnVFlqYkdiY3A5MUZLNlkwZXEyUjJWbE1QS3NLcFJ3TGxEODdWMXhwX1lyZGpRRkNqYy1YQ3Nhb0pNSnNxMnRacHk5Tk9KSldJUzZMYmhUMXozOTlHT1BraXVLU19YRVdPSjlOVE1adTZfSm9PSGdLYW90M0RMLXZpMllTVnBKYXZEX3c?oc=5",
-     "title": "Di Pertemuan Tahunan BI, Prabowo Minta Praktik Goreng Saham Dihentikan"
-    }
-   ]
-  },
-  {
    "id": "db886905c970",
    "title": "Aturan Free Float Menghimpit Bank, Delisting Jadi Opsi Sejumlah Emiten",
    "category": "Aksi korporasi",
@@ -921,24 +902,6 @@
      "time": "2026-11-28T09:49:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLWRmdmdBekNnWUhVYWV2VC1Md3ptbU9QZUR4RHY4OWpGa2l2OWYtNk9hNG1LWHFBYUZkOFdPSHNmYnNWY042bU5iZXJnZmlPNlpIMi1DZnhQTTZiOS1MaFhrZmMwSERTN2xzREZYYkQyZWROSXJnSmRRMHlKN3ZfNjZ4ZXhxVnRjSkw5NUxLVC1mQzFVNzZyQ3BuQUZPRlA4ZnNVbmVDX24wT0lUYXEtR0hjQlhqejhvdFHSAbMBQVVfeXFMUGR1M0x1cFlOVEFCRnRiNk0yc21jcmxpNElkZUo2cmNpdWZudjdSLUlpaGN1X3ZXVVNscWZoVDFHMURWaTN0VGJMNzNvZW5STGVnVWhpeEZFM3hJRGUwWjIwWEIzOWZ2S3ZRd29WbERZc29pZXpFOEFUTThQdEFFQXpFQ2pQRkVxay0xYk1zZWFDTEMxWEF6cE0tVUtPMkQzaE80TXE4U0FGeVhNS19SV21PU3M?oc=5",
      "title": "OJK Pastikan Penambahan Bank KBMI 4 Tak Terealisasi Tahun Ini, Target Baru Awal 2027"
-    }
-   ]
-  },
-  {
-   "id": "1ddd52483b67",
-   "title": "OJK Sebut 60 Orang Diperiksa Polisi dalam Kasus DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "OJK telah memeriksa 60 orang saksi dan pihak terkait untuk membongkar jaringan pelaku terkait kasus dugaan manipulasi harga saham.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-11-28T08:01:03+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129154/ojk-sebut-60-orang-diperiksa-polisi-dalam-kasus-dssa",
-     "title": "OJK Sebut 60 Orang Diperiksa Polisi dalam Kasus DSSA"
     }
    ]
   },
