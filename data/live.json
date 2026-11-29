@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-29T10:52:23+07:00",
+ "updated": "2026-11-29T11:01:23+07:00",
  "window": {
-  "start": "2026-11-28T10:52:23+07:00",
-  "end": "2026-11-29T10:52:23+07:00",
+  "start": "2026-11-28T11:01:23+07:00",
+  "end": "2026-11-29T11:01:23+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 50
+   "items": 44,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 21
+   "items": 20
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +52,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 46
+   "items": 38,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -57,7 +63,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 34
+   "items": 35
   }
  },
  "prevAt": "2026-11-29T10:15:49+07:00",
@@ -191,36 +197,6 @@
    ]
   },
   {
-   "id": "ec5a360a0c16",
-   "title": "Andalan Artha (ANDA) Siapkan Ekspansi Bisnis Nikel hingga Emas",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ANDA"
-   ],
-   "summary": "PT Andalan Artha Primanusa Tbk (ANDA) membidik posisi lima besar kontraktor pertambangan di Indonesia setelah melantai di BEI. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-11-28T15:48:27+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVG5rcHBGVEVkTDJHMFY3RHpBOVkyVTUwX01zOVVTamNzLWhMemd5N2dyczN4SnpCTEFTOVg5NnZscEJVckF3Vm5yR1lQSzBHUHVtTm5XVEcwZElnU2Vjc3ZRQjJfMmxCM1ozYUphbnZzemFIQ08yWTdiUTRwbGozRUNJSFJ0V0RzRHlmVXNxUmJaR2ZubmFhc0x1N2JaREJWY3drNktNV29xX0poMkt5NnhR?oc=5",
-     "title": "Andalan Artha (ANDA) Siapkan Ekspansi Bisnis Nikel hingga Emas"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-29T05:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/anda-bidik-lima-besar-kontraktor-tambang-siapkan-ekspansi-ke-nikel-hingga-emas",
-     "title": "ANDA Bidik Lima Besar Kontraktor Tambang, Siapkan Ekspansi ke Nikel hingga Emas"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-29T05:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN0VISXRkZmhhMkw4ZUlkTUx6anlxLUhpZXdjVlYxRVg3N2lmUTBrczFKTG5GUUJFaUZpNGVZd2JULThNb0theGVsc2J5ZFg1eWtpQ2RzZWl5aUp6WkRzNUNlOUZ0RjVBU255REozNnVJZXZrYW4yQnBMQXJkVEhTUndhOHlJUVh6NUxGc1lPeUFOTFFidjZ4WjZqdUxOTlU3QkZCYkMzQTJWQzJFNnlrUGlYbEN1V1RC0gG-AUFVX3lxTE5aREU4LXFkek1WRGtrcG1ranc0VERqNUNtZTBKbVFfSzdlbUJJcTM3U1U2R0JsOVlTOXBucF9MQlVudlVLSHNKMkpjRFlpQVI1cnYwYnBLbjZvTi10eU83Mkp0RF9nQVBnRXhGUndvbzlzY1lkcUFWaHQ1Y2JUdWVjY1E3d2VOZWlNRzZYaENFLW5ueEg4eDdfV3lQYlNhdUo5Wk11amkwNEIyNkd1TjB5eE5iLTVaYXJJRGZqbkE?oc=5",
-     "title": "ANDA Bidik Lima Besar Kontraktor Tambang, Siapkan Ekspansi ke Nikel hingga Emas"
-    }
-   ]
-  },
-  {
    "id": "3b5debae9fa0",
    "title": "Fokus Garap Segmen Perawatan, Unilever Indonesia (UNVR) Lepas Bisnis Makanan Rp20,5 Triliun",
    "category": "Kinerja",
@@ -247,6 +223,42 @@
      "time": "2026-11-29T06:13:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZElGbUVRMzRyalVHN21WVFI4dmt2M1JkQWdScEpYSjdWRktnaFFZTXROTUR6MFVOUkM2NW5aeGw4bVpZMFVYWDNiamVpVmM0a0FNTE94ZmtEb2tHdWVoLTZBVFJXX0pkZEFLdWQ5YjE5eWc2RnZKdm9jRmNFUmZxMmRFSWEwYjYtbG13TzR3bjJETWU4V1lYclloVGdYTDNHci1yNHVPS3J5OEtORC1VTGFvc1E5RXPSAa8BQVVfeXFMUDhTX1ZXb3RPODI1RnFwMGx3dHA1dUNIUVU3d2VyN3hNSDZQdG1jc0Vua2paeElma0pmamNSWDVna1BpMHdaSnlucnhHa0ZfM3g3WW11NDd5N0RGOVptYVl5ZmgyV2tHc0xaMWJPSHRUdkF5dGd5ODZ4WTFIeWVRNkwxNzh2U1BfRnAtaVlzZUxEMy1fVFprWEpQUXlnVmlEWHFFa0g5blUzWThHTy1GWQ?oc=5",
      "title": "Unilever Indonesia (UNVR) Lepas Bisnis Foods Rp 20,5 Triliun, Fokus Garap Bisnis HPC"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-11-29T11:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129183/unilever-unvr-jual-bisnis-makanan-rp20-5-triliun-ke-mccormick",
+     "title": "Unilever (UNVR) Jual Bisnis Makanan Rp20,5 Triliun ke McCormick"
+    }
+   ]
+  },
+  {
+   "id": "ec5a360a0c16",
+   "title": "Andalan Artha (ANDA) Siapkan Ekspansi Bisnis Nikel hingga Emas",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ANDA"
+   ],
+   "summary": "PT Andalan Artha Primanusa Tbk (ANDA) membidik posisi lima besar kontraktor pertambangan di Indonesia setelah melantai di BEI. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-11-28T15:48:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVG5rcHBGVEVkTDJHMFY3RHpBOVkyVTUwX01zOVVTamNzLWhMemd5N2dyczN4SnpCTEFTOVg5NnZscEJVckF3Vm5yR1lQSzBHUHVtTm5XVEcwZElnU2Vjc3ZRQjJfMmxCM1ozYUphbnZzemFIQ08yWTdiUTRwbGozRUNJSFJ0V0RzRHlmVXNxUmJaR2ZubmFhc0x1N2JaREJWY3drNktNV29xX0poMkt5NnhR?oc=5",
+     "title": "Andalan Artha (ANDA) Siapkan Ekspansi Bisnis Nikel hingga Emas"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-29T05:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/anda-bidik-lima-besar-kontraktor-tambang-siapkan-ekspansi-ke-nikel-hingga-emas",
+     "title": "ANDA Bidik Lima Besar Kontraktor Tambang, Siapkan Ekspansi ke Nikel hingga Emas"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-29T05:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN0VISXRkZmhhMkw4ZUlkTUx6anlxLUhpZXdjVlYxRVg3N2lmUTBrczFKTG5GUUJFaUZpNGVZd2JULThNb0theGVsc2J5ZFg1eWtpQ2RzZWl5aUp6WkRzNUNlOUZ0RjVBU255REozNnVJZXZrYW4yQnBMQXJkVEhTUndhOHlJUVh6NUxGc1lPeUFOTFFidjZ4WjZqdUxOTlU3QkZCYkMzQTJWQzJFNnlrUGlYbEN1V1RC0gG-AUFVX3lxTE5aREU4LXFkek1WRGtrcG1ranc0VERqNUNtZTBKbVFfSzdlbUJJcTM3U1U2R0JsOVlTOXBucF9MQlVudlVLSHNKMkpjRFlpQVI1cnYwYnBLbjZvTi10eU83Mkp0RF9nQVBnRXhGUndvbzlzY1lkcUFWaHQ1Y2JUdWVjY1E3d2VOZWlNRzZYaENFLW5ueEg4eDdfV3lQYlNhdUo5Wk11amkwNEIyNkd1TjB5eE5iLTVaYXJJRGZqbkE?oc=5",
+     "title": "ANDA Bidik Lima Besar Kontraktor Tambang, Siapkan Ekspansi ke Nikel hingga Emas"
     }
    ]
   },
@@ -884,22 +896,6 @@
      "time": "2026-11-28T11:01:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSXJnWE1vLUt4STY0MWV5XzBPV09jcEVDdlhxa3U4MVUyNWtzS2VrNklBN3BGUjNlRWx1U0tqaWJxRkxMZnI0VG9SR0IxMEFHeFNrU2NsbTd2MzhWRm5pOTE0dzJuSEhTOThpemVWRWs1UWZQbXNXZzdXMTlXZmNRbURSOXhBU3VxNzFaMWl0Vmxra2I1V0HSAY8BQVVfeXFMUFJZNWE1Y1Bkd0hDMXNmcGZCWXJSaGV2M0F1WE5XVTFTb1pPS2J1a2xUazl5Wmt6czNvUWRHX1VieGRKLVBncEE2SHY4VEVIanNRazhDT1RfSnJUbGVaalp0dXJ1OE1wLTQ4NE1vZFVBb1BOSHhWQ083aFVwNUxybEVBM0JpZmpCQ0JHTVo4dVU?oc=5",
      "title": "BTN Cetak Laba Rp 2,92 Triliun Per Oktober 2026, Naik 16,55%"
-    }
-   ]
-  },
-  {
-   "id": "f995c73a9735",
-   "title": "Prabowo Soroti Kredit Bank Himbara Berputar di Debitur yang Sama",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Prabowo Soroti Kredit Bank Himbara Berputar di Debitur yang Sama. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-28T11:00:00+07:00",
-     "url": "https://www.idxchannel.com/banking/prabowo-soroti-kredit-bank-himbara-berputar-di-debitur-yang-sama",
-     "title": "Prabowo Soroti Kredit Bank Himbara Berputar di Debitur yang Sama"
     }
    ]
   },
