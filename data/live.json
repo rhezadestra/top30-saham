@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-30T06:14:53+07:00",
+ "updated": "2026-11-30T06:20:53+07:00",
  "window": {
-  "start": "2026-11-29T06:14:53+07:00",
-  "end": "2026-11-30T06:14:53+07:00",
+  "start": "2026-11-29T06:20:53+07:00",
+  "end": "2026-11-30T06:20:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 117
+   "items": 118
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,15 +49,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 58
+   "items": 59
   },
   "Investor.id": {
    "via": "google",
-   "items": 70
+   "items": 35,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 34
+   "items": 35
   }
  },
  "prevAt": "2026-11-30T06:02:53+07:00",
@@ -233,6 +236,36 @@
    ]
   },
   {
+   "id": "4b5f6dd5ecf7",
+   "title": "Baru 6 Hari Menjabat, Nurfaizi Suwandi Mundur dari Komisaris BYAN",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BYAN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-29T12:22:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPY3hJNUE2X0d6VUpNUGtxaVZrdlprQVZUSlFTbnhRY2hsUTktc0JDbzc5T0tZZzhCV2wyNnVaRFhqWkpqY3Naa0hKYWJjcDkzdGxDUENTeGpfVDVXekg4Q0Jyc2d6dUlzMDlwaWhzZ0hEQ0ZNZldJR0tudVNNRTUzQ1Jkc1UzbjJ4NDdGc3hId3N2Uk5RNVB1eWNhSEsxNnh2OFHSAZoBQVVfeXFMTWdFUFhITEFNWXdPbmZ3aHFvdkRlWnVFY1dELXN2N2VPaE9zMW9KLUw5SzhEQU9hamtESHpULURJRElyWnBLOUhXXzR6c29vdXhMWDVkYkhJT3I5NnRQc1FZX0UyUmVHUWtlNEVwTHFiWkdibm5VSW9wdkE5WVJsRjJJT0NPZUJzczBIb3N3cmhQa2NpLVJLcHVVdw?oc=5",
+     "title": "Baru 6 Hari Menjabat, Nurfaizi Suwandi Mundur dari Komisaris BYAN"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-11-29T14:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbGRRN1R3QmhyNk82UjBGWk9TbWtQVEotQXlIRFY1QWxoNnVTWUNfd3I3WGt5cG1SUmlsdmQ4LVhNYm91STVFc2FOakJjVTk3bnpKcEFsMDVzQWlhbjAyYnJuRUVpS2F2Q294cjd3ekZJdC11dG40d01Dd04zN1gwbzNrNkdFQkJnVWl3OTF2WWJmNFRIUU84eEdJVXV5RUxQanp5cHJSbWQ0elcyeV9v?oc=5",
+     "title": "Komisaris Bayan Resources (BYAN) Mundur Usai 6 Hari Menjabat"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T06:05:51+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS3o2U0dONDhEUWFTRnUwM1RqaEM2V1JLNnVVaVk2aWpaMTJMeEhlQjJlSnNCWDRCb1JTdHpNODdQRmEtb0FhaTZ1dzVCVXVCdGdTZUdsSlRvcUIxOElIRlY5SUpIU09SeHg3VjQzMEdYT2pVOTVlejRHaUJmRXBxbC1mQWp3S1R2MDBpYVQ2RXA0LW04Qks4NWp4bWtnY2x0LTRjY053NTRFdTRtSEdJY3Z2Y2FEV2vSAa8BQVVfeXFMTkQ2QTlyZUo5WWlZQnlLMmluR2dGWmlvNmYwX3UzTi1sLW9YQ1FjWFpiMlRod3RHdk9ZTGVSdDVZbHVmQWdvZm8ya0NES2s0cHkxS2h4N3BSMjJoa1JGR2hFMlJYWTMxUlMyem5vU1RabnNTOUVZN2tHRmFKbkpidjcxelJ3Y3F2Q2I0bWhsYXFPQWlzS2JfX29GcVNHSnR5TXlaRkhlejdyS1ZaWlkwcw?oc=5",
+     "title": "Bayan Resources (BYAN) Tarik Surat Perubahan Komite Audit, Ini Penjelasan Manajemen"
+    }
+   ]
+  },
+  {
    "id": "97900f0b5618",
    "title": "OJK dan SRO Luncurkan Portal Informasi Pasar Modal",
    "category": "Regulasi",
@@ -315,30 +348,6 @@
      "time": "2026-11-29T18:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbTk5QnBXZjEzeXZ4NTAyRG9KdGNLRXVfMEVCRkd5YmVnc2xwT0lIVlA3YjZlcmUzMEVGNXdMd1I3UjVwWmc5RUZoTE5tS0FqeXJjVDlSWkxGQXp0SDR3TnF4c2hkVkw0VGpSMDJVa0NRTFJjdWNCQ1ZhZ1lCSjU3TDBzVWVHa1JqSGpGSWNBVHpCWmR0aTE3UEI0bw?oc=5",
      "title": "Sari Roti (ROTI) Dapat Fasilitas Installment Loan Rp 200 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "4b5f6dd5ecf7",
-   "title": "Baru 6 Hari Menjabat, Nurfaizi Suwandi Mundur dari Komisaris BYAN",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BYAN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-29T12:22:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPY3hJNUE2X0d6VUpNUGtxaVZrdlprQVZUSlFTbnhRY2hsUTktc0JDbzc5T0tZZzhCV2wyNnVaRFhqWkpqY3Naa0hKYWJjcDkzdGxDUENTeGpfVDVXekg4Q0Jyc2d6dUlzMDlwaWhzZ0hEQ0ZNZldJR0tudVNNRTUzQ1Jkc1UzbjJ4NDdGc3hId3N2Uk5RNVB1eWNhSEsxNnh2OFHSAZoBQVVfeXFMTWdFUFhITEFNWXdPbmZ3aHFvdkRlWnVFY1dELXN2N2VPaE9zMW9KLUw5SzhEQU9hamtESHpULURJRElyWnBLOUhXXzR6c29vdXhMWDVkYkhJT3I5NnRQc1FZX0UyUmVHUWtlNEVwTHFiWkdibm5VSW9wdkE5WVJsRjJJT0NPZUJzczBIb3N3cmhQa2NpLVJLcHVVdw?oc=5",
-     "title": "Baru 6 Hari Menjabat, Nurfaizi Suwandi Mundur dari Komisaris BYAN"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-11-29T14:40:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbGRRN1R3QmhyNk82UjBGWk9TbWtQVEotQXlIRFY1QWxoNnVTWUNfd3I3WGt5cG1SUmlsdmQ4LVhNYm91STVFc2FOakJjVTk3bnpKcEFsMDVzQWlhbjAyYnJuRUVpS2F2Q294cjd3ekZJdC11dG40d01Dd04zN1gwbzNrNkdFQkJnVWl3OTF2WWJmNFRIUU84eEdJVXV5RUxQanp5cHJSbWQ0elcyeV9v?oc=5",
-     "title": "Komisaris Bayan Resources (BYAN) Mundur Usai 6 Hari Menjabat"
     }
    ]
   },
