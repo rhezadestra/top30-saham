@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-29T16:10:17+07:00",
+ "updated": "2026-11-29T16:13:17+07:00",
  "window": {
-  "start": "2026-11-28T16:10:17+07:00",
-  "end": "2026-11-29T16:10:17+07:00",
+  "start": "2026-11-28T16:13:17+07:00",
+  "end": "2026-11-29T16:13:17+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 86
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 82
+   "items": 80
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -138,60 +141,6 @@
  },
  "topics": [
   {
-   "id": "5093764c4d61",
-   "title": "Laba KRAS Melonjak 246%, Ini Rahasianya",
-   "category": "Kinerja",
-   "tickers": [
-    "KRAS"
-   ],
-   "summary": "PT Krakatau Steel (Persero) Tbk (KRAS) membukukan laba bersih USD81,2 juta hingga kuartal III-2026, melonjak 246 persen. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-11-28T16:11:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ISWRrY0pURWh0cHhfQkVyTTJjY1h1c2tTZmVvMGhfWkhLR2VYYUtBYTFyUzJUbE1IbW00NjZsOUpWemh2bkphMS1OOWlpT1ZVclV0WklGY2FiY0tqNEdzdFdNdG5vUl9VVm5mWUFYQzlTblpJcTFQcFdaaw?oc=5",
-     "title": "Laba KRAS Melonjak 246%, Ini Rahasianya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-28T22:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/laba-krakatau-steel-kras-naik-266-persen-hingga-kuartal-iii-2026",
-     "title": "Laba Krakatau Steel (KRAS) Naik 266 Persen hingga Kuartal III-2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-28T22:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQXzl3TmI5QUVPdWhLSDVLc3JwVzVibHFUY1cxRVY1VjdwU2dGYnpBVnpMV2lGNy12YW1FVHcxUVFReW1VcVNRRGE5ZjZaMkVibkw1R3hZbW41UUZRT0R5UGdkZWZzSkxmSFFPQzVESWd0cEdMN0xzR2lWQUlyMGRBSWF5RFlaMjZWekxFQkF0dVBQOXBta3d2dFFDSl82Qzhaa1QtZEVn0gGrAUFVX3lxTE9seEU1YzdQTW1Nd0xLNzgyYnhCbDN2Wk5KcXdwUXpoNGROZVgyZk1QWFh4aGJPVF9lRUFxLUZfVFFfMHBZcmpLajJpTjJETS1ZVHRFN0E2M3g4d2JHMEJwTkpwaGRYeWs2ZFRYaWlXTlVhMFRjTVNwbVVHZ2VrUXpJYmpVNThXZVRZbnRUT3ZReWZrZS1DejFDUHRKSUY1d2FvdEhrV25lQlN4QQ?oc=5",
-     "title": "Laba Krakatau Steel (KRAS) Naik 266 Persen hingga Kuartal III-2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-11-28T22:41:11+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWFdzdGxRbVUzN2YzTC00eUlJMEh1bHpiMXJlQTRNWmE0cGt3LXloTGlVajVOM0gwVXl1NXBhMlNYbTFHQjBqRWh4blRXRGR2NDFNTEJoYW12SjgycVpvc0VHVWRtdTFUcGhVZS1ndDNkdVpwUG1udXdscnJjcEdqMFZwczN5RmNuWVB3TTBvQjdVelZEcG0wMjFMWVVOLWtSX0dVVHpQS2XSAaIBQVVfeXFMT2oza1Z0cnp4b0xycWxOcU91WEVvSW1ET296UUF5VE9uOGJLMlBFZm5GcGFLR3pKSWh6UVRMX2xsLXpDTUJmZzREemRleDJFUk1PaEFZd1FfSUVZWm95SG43T1IwMHBpVzl4azlkVm9NWjNYaTU3Y1BlRUZzSXkxQTR0T0lDTjdnSE9BQlk1RjJQczhHT2JjRlA5d1h2bU1lRUpB?oc=5",
-     "title": "Laba Bersih SMF Tumbuh 31,71% Jadi Rp 569 Miliar hingga Kuartal III-2026"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-29T09:59:52+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261128224951-17-789390/laba-bersih-smf-melesat-3171-jadi-rp-569-m-di-kuartal-iii-2026",
-     "title": "Laba Bersih SMF Melesat 31,71% Jadi Rp 569 M di Kuartal III-2026"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-11-29T12:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbXV4VHRxcUZGTmtNdEVIaHRpRDJTdWZpOVg2dWFqbnhTV2RIWkNwTHg3ajdZNXpxdmRfUHRFVjQtRXlNNzRBcFJFWGFZMXUwYmlwYWZ5SVItNEF3YTA4cl94U2c0eUJRdUhobmxWY2dDWFNGZzFtY2JLTm5BSkVoZ0FR?oc=5",
-     "title": "Menguak Asal Usul Laba Krakatau Steel (KRAS)"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-11-29T14:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129188/kras-masih-catat-rugi-operasi-bergantung-utang-danantara",
-     "title": "KRAS Masih Catat Rugi Operasi, Bergantung Utang Danantara"
-    }
-   ]
-  },
-  {
    "id": "3b5debae9fa0",
    "title": "Fokus Garap Segmen Perawatan, Unilever Indonesia (UNVR) Lepas Bisnis Makanan Rp20,5 Triliun",
    "category": "Kinerja",
@@ -230,6 +179,70 @@
      "time": "2026-11-29T13:51:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTjJTM2JST20tQktSSV9CZk9PVW1VWDZiTWNyaFAtUVEtcnBqd1M0XzRiNVc5SnpGT0ZMd2Q2SVNnSnBMSlo2b29KUUc2QW9mVEtXVWhlcjVZcThqaXZMalJXOGxLV09pMndwWl9TalpEamVmd0xaTE51MFpBXzVUWHBsVkJESks0aDNOazM2S0J0R0luOFFaMFJOelRXZEpwX2xPbmJFSjZMT1NKc0ljN9IBqAFBVV95cUxPRDBCYmktR3VmdU8wckV0d0xlVGNyU2h0NTN2VkhVcnVCbldSMmU3MkwzUmNHTGxPVGF0VWdmdnBkNVF6LWNFMFhXMnFVbTZvaHhlOHAwY05DREEzdVZFSHVvZVU4RmNVYVJDOEVhRFpLYXFId3FObUpkXzBWQzVpcTBtWERKNTE0OXVCTTVYaFJxd2dQYWJ6bUNxdS1FdFBxRXBYTThDclU?oc=5",
      "title": "Unilever Indonesia (UNVR) Lepas Bisnis Makanan, Cermati Dampaknya pada Kinerja"
+    }
+   ]
+  },
+  {
+   "id": "7bfeac3912d7",
+   "title": "Laba Krakatau Steel (KRAS) Naik 266 Persen hingga Kuartal III-2026",
+   "category": "Kinerja",
+   "tickers": [
+    "KRAS"
+   ],
+   "summary": "PT Krakatau Steel (Persero) Tbk (KRAS) membukukan laba bersih USD81,2 juta hingga kuartal III-2026, melonjak 246 persen. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-28T22:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/laba-krakatau-steel-kras-naik-266-persen-hingga-kuartal-iii-2026",
+     "title": "Laba Krakatau Steel (KRAS) Naik 266 Persen hingga Kuartal III-2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-28T22:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQXzl3TmI5QUVPdWhLSDVLc3JwVzVibHFUY1cxRVY1VjdwU2dGYnpBVnpMV2lGNy12YW1FVHcxUVFReW1VcVNRRGE5ZjZaMkVibkw1R3hZbW41UUZRT0R5UGdkZWZzSkxmSFFPQzVESWd0cEdMN0xzR2lWQUlyMGRBSWF5RFlaMjZWekxFQkF0dVBQOXBta3d2dFFDSl82Qzhaa1QtZEVn0gGrAUFVX3lxTE9seEU1YzdQTW1Nd0xLNzgyYnhCbDN2Wk5KcXdwUXpoNGROZVgyZk1QWFh4aGJPVF9lRUFxLUZfVFFfMHBZcmpLajJpTjJETS1ZVHRFN0E2M3g4d2JHMEJwTkpwaGRYeWs2ZFRYaWlXTlVhMFRjTVNwbVVHZ2VrUXpJYmpVNThXZVRZbnRUT3ZReWZrZS1DejFDUHRKSUY1d2FvdEhrV25lQlN4QQ?oc=5",
+     "title": "Laba Krakatau Steel (KRAS) Naik 266 Persen hingga Kuartal III-2026"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-11-29T12:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbXV4VHRxcUZGTmtNdEVIaHRpRDJTdWZpOVg2dWFqbnhTV2RIWkNwTHg3ajdZNXpxdmRfUHRFVjQtRXlNNzRBcFJFWGFZMXUwYmlwYWZ5SVItNEF3YTA4cl94U2c0eUJRdUhobmxWY2dDWFNGZzFtY2JLTm5BSkVoZ0FR?oc=5",
+     "title": "Menguak Asal Usul Laba Krakatau Steel (KRAS)"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-11-29T14:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129188/kras-masih-catat-rugi-operasi-bergantung-utang-danantara",
+     "title": "KRAS Masih Catat Rugi Operasi, Bergantung Utang Danantara"
+    }
+   ]
+  },
+  {
+   "id": "0b3697dd3c5d",
+   "title": "Sarana Multigriya (SMF) Bukukan Laba Bersih Rp569 Miliar Sepanjang 9 Bulan 2026",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "SMF catat laba bersih Rp569 miliar hingga September 2026, tumbuh 31,71% YoY. Kinerja positif ini mendukung sektor perumahan dan likuiditas jangka panjang.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-11-28T21:33:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNaVpFQVFTOEl5QXVYQ25iSUFoWGJOdlc3S1pFekI3NEhxMXZ2a1hnd2JhS3BlZFVPVUQzY2thNWhVWC14ZTJzLXN0WUdXbG85eVQwSUQ5Mlc4b25VdVRqLXpUQzFaaTBsZmJDdUV0ZUNoanA3YVEyZktvUGZNcVQyOUc5T2tQbElRNkxONUdpV1JrVEtSbUZGMm9pbFM3UWFyYWZ1RkJyRW5JalZwcFVyQnFaMmR3cTlka0FUeS04QTRxZ1hCTHJhMlc3QQ?oc=5",
+     "title": "Sarana Multigriya (SMF) Bukukan Laba Bersih Rp569 Miliar Sepanjang 9 Bulan 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-28T22:41:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWFdzdGxRbVUzN2YzTC00eUlJMEh1bHpiMXJlQTRNWmE0cGt3LXloTGlVajVOM0gwVXl1NXBhMlNYbTFHQjBqRWh4blRXRGR2NDFNTEJoYW12SjgycVpvc0VHVWRtdTFUcGhVZS1ndDNkdVpwUG1udXdscnJjcEdqMFZwczN5RmNuWVB3TTBvQjdVelZEcG0wMjFMWVVOLWtSX0dVVHpQS2XSAaIBQVVfeXFMT2oza1Z0cnp4b0xycWxOcU91WEVvSW1ET296UUF5VE9uOGJLMlBFZm5GcGFLR3pKSWh6UVRMX2xsLXpDTUJmZzREemRleDJFUk1PaEFZd1FfSUVZWm95SG43T1IwMHBpVzl4azlkVm9NWjNYaTU3Y1BlRUZzSXkxQTR0T0lDTjdnSE9BQlk1RjJQczhHT2JjRlA5d1h2bU1lRUpB?oc=5",
+     "title": "Laba Bersih SMF Tumbuh 31,71% Jadi Rp 569 Miliar hingga Kuartal III-2026"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-11-29T09:59:52+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261128224951-17-789390/laba-bersih-smf-melesat-3171-jadi-rp-569-m-di-kuartal-iii-2026",
+     "title": "Laba Bersih SMF Melesat 31,71% Jadi Rp 569 M di Kuartal III-2026"
     }
    ]
   },
@@ -614,6 +627,24 @@
      "time": "2026-11-28T21:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY0dLMHpPTXd3ZkJPbHQxVk1tR3VHZGdxWV9rbER0WE9aV3h6cFBqUF85TGdaaDNLUFNncXl0bWJOME5IM3FPNFlWWFRjdVhiX0pDa053VTF2R1V4czE1ckxpalY5WHpEejJ5TURHcTlNQk5lX3VpV0tFdkdRMWFUVUZnRHlhRHFhU0x4Zm1BbnZ2M2FycTZjUEsya2hoRnd2cml5T2JaRThrZl9KYlhJWGc3QnBibVBpR3E40gHAAUFVX3lxTFBzemJtZ2d5ejdMWUhRTzZsT3ZSV0JuMjFPRnN6SlRkdUlHMTFUWDM4bFUtVXI4VUR3Y0hWdkY1R0dVWVZjU2wtRFRORWFfX0s5dU84aGRLbGRhVDVwZGRhampJcGN5NDkxQ0NZeXlkRVFscDgwSElfNk8yRGhhMHh3MHoyM3BfS0tlcm9PbG53NVJxVC1lNHFrOEZYODJ4ZGtnZ013Xy1kaFJSMXRrUDBubHdQTkFrZTZnbjdIWllMaw?oc=5",
      "title": "S&P Pangkas Outlook Peringkat Kredit Prancis Jadi Negatif, Defisit APBN Jadi Sorotan"
+    }
+   ]
+  },
+  {
+   "id": "db78c878655c",
+   "title": "Bumi Atsiri (BUAT) Incar Dana IPO Rp101,46 Miliar, Ini Tujuan Penggunaannya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUAT"
+   ],
+   "summary": "Bumi Atsiri (BUAT) Incar Dana IPO Rp101,46 Miliar, Ini Tujuan Penggunaannya (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-29T16:10:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bumi-atsiri-buat-incar-dana-ipo-rp10146-miliar-ini-tujuan-penggunaannya",
+     "title": "Bumi Atsiri (BUAT) Incar Dana IPO Rp101,46 Miliar, Ini Tujuan Penggunaannya"
     }
    ]
   },
@@ -1120,22 +1151,6 @@
      "time": "2026-11-28T22:04:24+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQVNuUktyRHAzNjY2SXNaaEhlWFR2bXJ4czg1V08ybE1Ja1M2eG5aSU5iWFZBZW1scThWRlJjM0pSRkJ4NDl4M2QtdXJkVDM2V0tXbEJ3eEZNUE5wYXRBdXI4aGE0NVVUYWVPaVJkY1ZDdklCS1pnaGYtUks2ZlRoWGpzNlBSWGlSMHBlNUZZS0lxUG9hT0RWRXRucU8yVWNOWloxRzBNRFl3SW1GZFlHNDhCMlpfSHJfLWRF?oc=5",
      "title": "Kemenperin Replikasi Proyek Dry Port Jababeka (KIJA) di Weleri, Kendal"
-    }
-   ]
-  },
-  {
-   "id": "0b3697dd3c5d",
-   "title": "Sarana Multigriya (SMF) Bukukan Laba Bersih Rp569 Miliar Sepanjang 9 Bulan 2026",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-11-28T21:33:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNaVpFQVFTOEl5QXVYQ25iSUFoWGJOdlc3S1pFekI3NEhxMXZ2a1hnd2JhS3BlZFVPVUQzY2thNWhVWC14ZTJzLXN0WUdXbG85eVQwSUQ5Mlc4b25VdVRqLXpUQzFaaTBsZmJDdUV0ZUNoanA3YVEyZktvUGZNcVQyOUc5T2tQbElRNkxONUdpV1JrVEtSbUZGMm9pbFM3UWFyYWZ1RkJyRW5JalZwcFVyQnFaMmR3cTlka0FUeS04QTRxZ1hCTHJhMlc3QQ?oc=5",
-     "title": "Sarana Multigriya (SMF) Bukukan Laba Bersih Rp569 Miliar Sepanjang 9 Bulan 2026"
     }
    ]
   },
