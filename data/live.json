@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-30T14:04:34+07:00",
+ "updated": "2026-11-30T14:07:34+07:00",
  "window": {
-  "start": "2026-11-29T14:04:34+07:00",
-  "end": "2026-11-30T14:04:34+07:00",
+  "start": "2026-11-29T14:07:34+07:00",
+  "end": "2026-11-30T14:07:34+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 140
+   "items": 96,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -301,6 +304,36 @@
    ]
   },
   {
+   "id": "8c509f7141d4",
+   "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "DGIK"
+   ],
+   "summary": "Tokyu Construction Co resmi menuntaskan pembelian sebesar 25 persen saham PT Nusa Konstruksi Enjiniring Tbk (DGIK). (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T13:10:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOenJtdnZwMWIwVGk2MjBGc01WZjRQeWY1RnFLd1U2U3V3UTFFTE5yNWdZekpKdlZISlEzMnZST0NESnA4cjF1S1lfdXVQdktEcjhqRUVqRVlhR1NHLTlzOUNDclEwQ3h3cVRZVS1FY3N2WlpMZS1hYzBQOXUyTWNJZmItRTRMY2g4YUJyWUdmUXQxOGRBUFZBSE1ERzhrWGc1Z1dtVnNTb00ySThD0gGkAUFVX3lxTE0zc0x5VHJrY1dsRmhMWml3Nkdub29TajZLTGkxU3JoMFdBeHZDWU93ZDh2NnFnRWpQOUVrRWtGNXBRYS1MUDRUem01MlctTlRNVHl4MkQxUnMxcHdBc2IzMWtlaTFKWGVkaTdLWDVra2VUdEVITmZJVmtSaXlLV2ptNzZwSEJ6T0JCdXRsTHRLeTF2Z3o3dzZsNVRSbXFLeWhIdXpo?oc=5",
+     "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-30T13:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tokyu-tuntaskan-pembelian-25-persen-saham-nusa-konstruksi-dgik",
+     "title": "Tokyu Tuntaskan Pembelian 25 Persen Saham Nusa Konstruksi (DGIK)"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-11-30T14:05:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129298/pengendali-lepas-25-saham-dgik",
+     "title": "Pengendali Lepas 25% Saham DGIK"
+    }
+   ]
+  },
+  {
    "id": "8a078180a02a",
    "title": "Cum Date Mulai Hari Ini! 5 Saham Bagi Dividen Desember 2026, Yield ASGR & AADI 11%",
    "category": "Aksi korporasi",
@@ -459,30 +492,6 @@
    ]
   },
   {
-   "id": "8c509f7141d4",
-   "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "DGIK"
-   ],
-   "summary": "Tokyu Construction Co resmi menuntaskan pembelian sebesar 25 persen saham PT Nusa Konstruksi Enjiniring Tbk (DGIK). (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T13:10:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOenJtdnZwMWIwVGk2MjBGc01WZjRQeWY1RnFLd1U2U3V3UTFFTE5yNWdZekpKdlZISlEzMnZST0NESnA4cjF1S1lfdXVQdktEcjhqRUVqRVlhR1NHLTlzOUNDclEwQ3h3cVRZVS1FY3N2WlpMZS1hYzBQOXUyTWNJZmItRTRMY2g4YUJyWUdmUXQxOGRBUFZBSE1ERzhrWGc1Z1dtVnNTb00ySThD0gGkAUFVX3lxTE0zc0x5VHJrY1dsRmhMWml3Nkdub29TajZLTGkxU3JoMFdBeHZDWU93ZDh2NnFnRWpQOUVrRWtGNXBRYS1MUDRUem01MlctTlRNVHl4MkQxUnMxcHdBc2IzMWtlaTFKWGVkaTdLWDVra2VUdEVITmZJVmtSaXlLV2ptNzZwSEJ6T0JCdXRsTHRLeTF2Z3o3dzZsNVRSbXFLeWhIdXpo?oc=5",
-     "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-30T13:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tokyu-tuntaskan-pembelian-25-persen-saham-nusa-konstruksi-dgik",
-     "title": "Tokyu Tuntaskan Pembelian 25 Persen Saham Nusa Konstruksi (DGIK)"
-    }
-   ]
-  },
-  {
    "id": "b745ed8ccfb4",
    "title": "Avia Avian (AVIA) Kantongi Dividen Interim Rp 5 Miliar dari Dextone Lemindo",
    "category": "Aksi korporasi",
@@ -571,6 +580,28 @@
      "time": "2026-11-30T10:50:11+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261130103909-17-789631/bank-bumi-arta--bnba--umumkan-pengunduran-diri-2-jajaran-petinggi",
      "title": "Bank Bumi Arta (BNBA) Umumkan Pengunduran Diri 2 Jajaran Petinggi"
+    }
+   ]
+  },
+  {
+   "id": "7159f771f6eb",
+   "title": "Bea Cukai Amankan 12,2 Juta Batang Rokok Ilegal Asal China, Potensi Kerugian Negara Rp25,5 Miliar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bea Cukai Amankan 12,2 Juta Batang Rokok Ilegal Asal China, Potensi Kerugian Negara Rp25,5 Miliar",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-30T12:40:00+07:00",
+     "url": "https://www.idxchannel.com/news/bea-cukai-amankan-122-juta-batang-rokok-ilegal-asal-china-potensi-kerugian-negara-rp255-miliar",
+     "title": "Bea Cukai Amankan 12,2 Juta Batang Rokok Ilegal Asal China, Potensi Kerugian Negara Rp25,5 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T13:24:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOX0hVejVmanBmbExrUTB3Tm9tdkRpbFQxU2JNQWxQeUlhUW1iVk5hUzh6UFZEajBwUkZLOUkxb3l3NVM4cW40XzZyWDA1OWRfUTIwRS1rR3F1X2wxREpHQkZpSFlzWnM4Q3o5RENZX3Eya0Jhbk5RUUh5am5yRzhVa1VfU2ctbi10U0ttd05jejhxdmFZSWVrZ2ZZd1pyMk5Bc2dkbXJwUTdNQ3U4TmtTOXpUWdIBrAFBVV95cUxQVjJxWlVCdmxCcU5UWWZLSkxmSFlxU2t1czZyVDJFVDBQN3JPd19Zb1JKT0lVNE1RZ3pVbE5uR1hSN2hMWHFnQU1IS2I3QlFJdTZSZEFJSXpHWHpNZTFPMk9SMW9XRjJJeHh2SzNfR1U3RkpqdnRQUXlOMEJXLXVIcUQ4MmFYaEtZekJDTW1LMndwQTJabmhTYlgta3dSSkdUWDBpVjl6ZW51ZHJP?oc=5",
+     "title": "Bea Cukai Sita 12,2 Juta Rokok Ilegal Asal China, Potensi Kerugian Rp 25,5 Miliar"
     }
    ]
   },
@@ -1960,22 +1991,6 @@
      "time": "2026-11-30T13:15:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5WaEpibHdhTThvSldzQ1FQemlBTTFhR0dDRzIzd1JYMzlDV0MxdkQ3MkxBN3FJYlkzbUp1by1vTXpZN1NhT1gxeWhzX01ad25PNlVTQnk3XzhsNExTMXU2YlBTYmlCM0tsQWdrcHE1cHRjQ2lZdGpIcFNTcw?oc=5",
      "title": "Saham Big Caps Ini Ditinggalkan Asing"
-    }
-   ]
-  },
-  {
-   "id": "7159f771f6eb",
-   "title": "Bea Cukai Amankan 12,2 Juta Batang Rokok Ilegal Asal China, Potensi Kerugian Negara Rp25,5 Miliar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bea Cukai Amankan 12,2 Juta Batang Rokok Ilegal Asal China, Potensi Kerugian Negara Rp25,5 Miliar",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-30T12:40:00+07:00",
-     "url": "https://www.idxchannel.com/news/bea-cukai-amankan-122-juta-batang-rokok-ilegal-asal-china-potensi-kerugian-negara-rp255-miliar",
-     "title": "Bea Cukai Amankan 12,2 Juta Batang Rokok Ilegal Asal China, Potensi Kerugian Negara Rp25,5 Miliar"
     }
    ]
   },
