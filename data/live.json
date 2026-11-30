@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T06:28:51+07:00",
+ "updated": "2026-12-01T06:31:52+07:00",
  "window": {
-  "start": "2026-11-30T06:28:51+07:00",
-  "end": "2026-12-01T06:28:51+07:00",
+  "start": "2026-11-30T06:31:52+07:00",
+  "end": "2026-12-01T06:31:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 172
+   "items": 131,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 108
+   "items": 107
   },
   "Investor.id": {
    "via": "google",
@@ -3502,22 +3505,6 @@
      "time": "2026-11-30T06:54:24+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129212/kalender-ekonomi-cermati-data-inflasi-manufaktur-tenaga-kerja",
      "title": "Kalender Ekonomi: Cermati Data Inflasi, Manufaktur, Tenaga Kerja"
-    }
-   ]
-  },
-  {
-   "id": "f79869046111",
-   "title": "Kenaikan Suku Bunga Acuan Semakin Dekat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T06:31:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53ck5UWFFlbjB0aEhVODAxdUx2bDZJZHVVSzlaaGQzN0hDOTBYN2V5S0loMENXRTJhT3R3ZUJmYjB2WUFrTmZRVGpKVzhmcWUtMmRoV0pEMTNWVi1Za3h3UGZNaVFITGJia3hDZlpDYw?oc=5",
-     "title": "Kenaikan Suku Bunga Acuan Semakin Dekat"
     }
    ]
   }
