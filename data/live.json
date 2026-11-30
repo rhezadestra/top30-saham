@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-30T13:28:00+07:00",
+ "updated": "2026-11-30T13:31:00+07:00",
  "window": {
-  "start": "2026-11-29T13:28:00+07:00",
-  "end": "2026-11-30T13:28:00+07:00",
+  "start": "2026-11-29T13:31:00+07:00",
+  "end": "2026-11-30T13:31:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 66
+   "items": 38,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 160
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -465,6 +468,30 @@
    ]
   },
   {
+   "id": "8c509f7141d4",
+   "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "DGIK"
+   ],
+   "summary": "Tokyu Construction Co resmi menuntaskan pembelian sebesar 25 persen saham PT Nusa Konstruksi Enjiniring Tbk (DGIK). (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T13:10:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOenJtdnZwMWIwVGk2MjBGc01WZjRQeWY1RnFLd1U2U3V3UTFFTE5yNWdZekpKdlZISlEzMnZST0NESnA4cjF1S1lfdXVQdktEcjhqRUVqRVlhR1NHLTlzOUNDclEwQ3h3cVRZVS1FY3N2WlpMZS1hYzBQOXUyTWNJZmItRTRMY2g4YUJyWUdmUXQxOGRBUFZBSE1ERzhrWGc1Z1dtVnNTb00ySThD0gGkAUFVX3lxTE0zc0x5VHJrY1dsRmhMWml3Nkdub29TajZLTGkxU3JoMFdBeHZDWU93ZDh2NnFnRWpQOUVrRWtGNXBRYS1MUDRUem01MlctTlRNVHl4MkQxUnMxcHdBc2IzMWtlaTFKWGVkaTdLWDVra2VUdEVITmZJVmtSaXlLV2ptNzZwSEJ6T0JCdXRsTHRLeTF2Z3o3dzZsNVRSbXFLeWhIdXpo?oc=5",
+     "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-30T13:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tokyu-tuntaskan-pembelian-25-persen-saham-nusa-konstruksi-dgik",
+     "title": "Tokyu Tuntaskan Pembelian 25 Persen Saham Nusa Konstruksi (DGIK)"
+    }
+   ]
+  },
+  {
    "id": "b745ed8ccfb4",
    "title": "Avia Avian (AVIA) Kantongi Dividen Interim Rp 5 Miliar dari Dextone Lemindo",
    "category": "Aksi korporasi",
@@ -639,34 +666,6 @@
      "time": "2026-11-29T21:21:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYW9KcS04M01ERFotbmtTanZFU1g1M0RMRkxTR3I1cF9fd2IteVlXU2JFcGRHSW5hbGlObVFSeE92YklIaUdLazVwMnJNYWdBV1gzZGY0d0VCYmloakMtQTNOYXhQdVZEQm5aemc3X1B4YUxwbHJtNFdnek5PZ0I3YkJZWmVVYmVVWW5GcHRvS05iNXFuNmtoWk9zREh0b0luUW9DSHVhRmVzUQ?oc=5",
      "title": "Mendag: Ekspor Indonesia ke Uni Eropa Masih Terkonsentrasi ke 3 Negara"
-    }
-   ]
-  },
-  {
-   "id": "35f6260e72d3",
-   "title": "Saham Ritel yang Berpeluang Cuan dari Momentum Nataru, Cek Daftarnya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-29T13:29:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV2RTMHlCcmQwdnpzanBmWkVRTmpvbWpLWEg0QlV6UDJabkU4U0JuaEl5T21jYXdpaThkUzVKc2t2OGpHNGFXTnRfc3lwNUtPRHJqUU1YSGF5V0FfQllFZWczTUFEVWJrM0psWHZMQW00eWxWdk9teHBDM3c0U3RsZGR2TUgwczdwSUxrZTZ4QWV0UlduQjBfSW5hQkNfSUF4dWViTnBR0gGeAUFVX3lxTE0xSGF5enV6UnRQUEt3OGtBaXk0TVhVT2tMN04wOEFkckt2VUxxVFlaSFl5Zlp0OW42eTJnX0NuWV8zRHlVU2tUQ1ZDcWVESWlrcEFBb2duNXNsZVJ4cXlKUTVQYzlKZDhsRll6aFNkQjE5eVZPYUE2UGcyMzVZSmY5MG9hUHBObElvY3FuRFJYSm5OajhOZW9vZjJpVjJn?oc=5",
-     "title": "Saham Ritel yang Berpeluang Cuan dari Momentum Nataru, Cek Daftarnya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-11-29T13:29:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUEdUT2NkaTRXUklOSmJkRzdaRnNVVVY4VU9LZWU5U1o5UHYxaFJQelNKYXVtbF9YTENEeW5QS2RJcnBsaFJGSndLc05mcHdjQXBYODBlaTNJdHZ6Rk5mUF9wdGhYcnJhY2lxS0JVeE41Zm53Q29UaGFtbTdfb0JQa0hOaGZXY3c3Q3ZWZ3BMeFhvQkZqWVo1VmMyLUJmUUc2eEdSR1RTMThSNVU3WXBz0gGeAUFVX3lxTE0xSGF5enV6UnRQUEt3OGtBaXk0TVhVT2tMN04wOEFkckt2VUxxVFlaSFl5Zlp0OW42eTJnX0NuWV8zRHlVU2tUQ1ZDcWVESWlrcEFBb2duNXNsZVJ4cXlKUTVQYzlKZDhsRll6aFNkQjE5eVZPYUE2UGcyMzVZSmY5MG9hUHBObElvY3FuRFJYSm5OajhOZW9vZjJpVjJn?oc=5",
-     "title": "Saham Ritel yang Berpeluang Cuan dari Momentum Nataru, Cek Daftarnya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-11-29T13:29:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNd0xvNGoxQW1hZEkyMEg2aVZfTlV2emE5WGdYblkyY1ZRWHNIY1drcHNzV2hZNVI4N21aTlNIMWVsb2VWbnRmbUxGcDdpNEtrRkt0aHEtZWwxb2piSVotYVFVeXhFcU41WVBYaF9SZ1FOYVhUYWxGSV94aWV2NlRPNXh1aDNndzI2b1BibmM1bnh4eTdQdzdKNkdBeEozeTQyemdwLVUzaEJwb1NUdnJF0gGeAUFVX3lxTE0xSGF5enV6UnRQUEt3OGtBaXk0TVhVT2tMN04wOEFkckt2VUxxVFlaSFl5Zlp0OW42eTJnX0NuWV8zRHlVU2tUQ1ZDcWVESWlrcEFBb2duNXNsZVJ4cXlKUTVQYzlKZDhsRll6aFNkQjE5eVZPYUE2UGcyMzVZSmY5MG9hUHBObElvY3FuRFJYSm5OajhOZW9vZjJpVjJn?oc=5",
-     "title": "Saham Ritel yang Berpeluang Cuan dari Momentum Nataru, Cek Daftarnya"
     }
    ]
   },
@@ -1415,24 +1414,6 @@
    ]
   },
   {
-   "id": "8971d5db68f9",
-   "title": "Tokyu Tuntaskan Pembelian 25 Persen Saham Nusa Konstruksi (DGIK)",
-   "category": "Kinerja",
-   "tickers": [
-    "DGIK"
-   ],
-   "summary": "Tokyu Construction Co resmi menuntaskan pembelian sebesar 25 persen saham PT Nusa Konstruksi Enjiniring Tbk (DGIK). (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-30T13:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tokyu-tuntaskan-pembelian-25-persen-saham-nusa-konstruksi-dgik",
-     "title": "Tokyu Tuntaskan Pembelian 25 Persen Saham Nusa Konstruksi (DGIK)"
-    }
-   ]
-  },
-  {
    "id": "f4756a0eec46",
    "title": "KISI Hadirkan Buy Indonesia, Bunga 0 Persen bagi Nasabah Marjin Baru saat Valuasi Saham Menarik",
    "category": "Kinerja",
@@ -1962,6 +1943,22 @@
      "time": "2026-11-29T14:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129188/kras-masih-catat-rugi-operasi-bergantung-utang-danantara",
      "title": "KRAS Masih Catat Rugi Operasi, Bergantung Utang Danantara"
+    }
+   ]
+  },
+  {
+   "id": "82c0445cbdfd",
+   "title": "Saham Batu Bara Melawan Tekanan Bank Besar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-11-30T13:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbnMwYmd6UHJJdDMwVGVwRThscmxvX05XWEN6S2UweGRZbnpFVkpDVE9wckVlWFJTUjFBcWRIYTF4ZWRWUnBhRC1pSmhnVi15b3JLOFh6azFQX0ViaWszYkZ1M29HYUp5U3licjVkd3BsWU5ZWjQ1RGRuUG9MRFdHWUhB?oc=5",
+     "title": "Saham Batu Bara Melawan Tekanan Bank Besar"
     }
    ]
   },
