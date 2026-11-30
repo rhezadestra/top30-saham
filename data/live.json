@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-30T19:58:35+07:00",
+ "updated": "2026-11-30T20:01:35+07:00",
  "window": {
-  "start": "2026-11-29T19:58:35+07:00",
-  "end": "2026-11-30T19:58:35+07:00",
+  "start": "2026-11-29T20:01:35+07:00",
+  "end": "2026-11-30T20:01:35+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 160
+   "items": 111,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 55,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 180
+   "items": 111,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -774,6 +783,34 @@
    ]
   },
   {
+   "id": "554a02e370d6",
+   "title": "Laba Danantara Rp 203 Triliun Ditopang Himbara, Beban Dividen Membayangi Modal Bank",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-29T20:24:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYVo2ak9LY08xN1NMM2ppZnFXcjNmZUJLaS1HRkVmUEJvWU8tcFlzR1NjUkFmZHNtT0dLeUhYYm5LbHYta1o2ak9YUTJJZnpuX0Jnb2c2d2pNVUFZVS1OZk1ldkNnOXdlelh0VTNxX2VHVGRwdTVVdDFwVFRvMFd6Q3hyQlhqenZXY0hnMWNTMGlSZ1JHTFA1WTNXeTZoNW8zYnRVWExQTlpEaHRCQzVNVUxDTEZ5V2Z30gGyAUFVX3lxTE9fQmVxbTh0R242QXZWUE80Y0NNSVM0ZGJVQnYtUjBISzluTVlzX05RN1I3MDBFcXZvM193dVlMOGFhdjZFQ1RMMHAzeWVtNmNDN183UDVzalVlc3EycE1IZERhVjI5Ull4T1BRblk5UWppZE5PRzZvVnJGUmZxWFd2LXRXSGR3S2FjWlpiZ2Z1ak5uQjAza3dQa1R4QV9VSjNWLUxNakFwZjQ2cG13Vlg0UGc?oc=5",
+     "title": "Laba Danantara Rp 203 Triliun Ditopang Himbara, Beban Dividen Membayangi Modal Bank"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T07:29:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZm9MTXRLcXgtQVJ1OUJWRkdPTTFmTFJQcGNBb1hBSmtvODZ2bklIY3dOYkpUcDd3Q1dJZUF4dlNtUVNMOVZsa3VvSEs5OXpSYThCUk5qU2locC1fQ3ZHR0YzUHZNdTJ0VUxfYzF1cVVNM2RfQmlka0Y2azZKTVRPREdrcGJHb0ZBQzlzSEF6VUxmZERDRU51aEhCRWpvODhQRUd5c3VDWFpWd0VZSU1JRUZSRmNaQdIBrwFBVV95cUxNTDg4RlEzaS1jeTdnUzltMTVKSUV0V3NydDlSWkpLNGlnU05lZDNQei1NejNuR3pWMnZXQU5pQ3hsMHhMbTRkRE1GaWVfa09Xa20zRnVYczFhUEYwWVVIeG11a0xjOVFLWTR1d2tXTjF2WklQMXRNdmhRLU9tMDhPZUY5Um5SOGM5TzZVWkhCQmd4SnpoVGkwdERLVlZtcjJJUzIyZnJWai16THN1RURZ?oc=5",
+     "title": "Danantara Bidik Target Laba Rp 332,4 Triliun, Modal Bank Himbara Terancam Tertekan"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T19:49:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNUY5bFhaSjRVSlNfVVJuZ0VXbkFRQmpxRmYyU1VUMWtFcnRyNHREam5mQWk1LVQ5YThmVmQ1azZEcmZScFI1ZUs4ZmcxSFVDVGdPTElpTHZFRVpUWnhRWEFMR2kteFhlclF3UzB2b1lERmE5d0FJQ0NEZEFDMGl2X3N0Z0NrYTZIMEVKMVdFcDlLeHEtelkxbnd0bGxVUGR6UnhzWC1lTlBvS3o0YU9Ob0xzMUlUNm9FWmfSAbMBQVVfeXFMUEdfU1ZuUjltc19zQldoNkh2S3FZdVFha2Jkc2hBOWxPa1c5NVNIdjJaRVlBdmd6MWttakh0WUhmWEh5TVhLTFlnd2FNSnF2X1lMMTlreXlnRlBGbF9yNHhvazgxRTdOM29zZVA4RU5kenFDUlJ3c0lNRjVKWmNoU2czZVFWaDB4X3cyY1RsZjY3ajRURzZVWVI0enJERDRxOEZWcWVjakRSaEE0X1dMQXNtSTg?oc=5",
+     "title": "Himbara Dihadapkan Dilema Dividen 2027, Antara Setoran Danantara dan Ekspansi Kredit"
+    }
+   ]
+  },
+  {
    "id": "f6cd50ebe27e",
    "title": "Tiga Asuransi Umum BUMN Merger, Jasindo Jadi Entitas Penerima",
    "category": "Aksi korporasi",
@@ -856,28 +893,6 @@
      "time": "2026-11-29T21:21:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYW9KcS04M01ERFotbmtTanZFU1g1M0RMRkxTR3I1cF9fd2IteVlXU2JFcGRHSW5hbGlObVFSeE92YklIaUdLazVwMnJNYWdBV1gzZGY0d0VCYmloakMtQTNOYXhQdVZEQm5aemc3X1B4YUxwbHJtNFdnek5PZ0I3YkJZWmVVYmVVWW5GcHRvS05iNXFuNmtoWk9zREh0b0luUW9DSHVhRmVzUQ?oc=5",
      "title": "Mendag: Ekspor Indonesia ke Uni Eropa Masih Terkonsentrasi ke 3 Negara"
-    }
-   ]
-  },
-  {
-   "id": "554a02e370d6",
-   "title": "Laba Danantara Rp 203 Triliun Ditopang Himbara, Beban Dividen Membayangi Modal Bank",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-29T20:24:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYVo2ak9LY08xN1NMM2ppZnFXcjNmZUJLaS1HRkVmUEJvWU8tcFlzR1NjUkFmZHNtT0dLeUhYYm5LbHYta1o2ak9YUTJJZnpuX0Jnb2c2d2pNVUFZVS1OZk1ldkNnOXdlelh0VTNxX2VHVGRwdTVVdDFwVFRvMFd6Q3hyQlhqenZXY0hnMWNTMGlSZ1JHTFA1WTNXeTZoNW8zYnRVWExQTlpEaHRCQzVNVUxDTEZ5V2Z30gGyAUFVX3lxTE9fQmVxbTh0R242QXZWUE80Y0NNSVM0ZGJVQnYtUjBISzluTVlzX05RN1I3MDBFcXZvM193dVlMOGFhdjZFQ1RMMHAzeWVtNmNDN183UDVzalVlc3EycE1IZERhVjI5Ull4T1BRblk5UWppZE5PRzZvVnJGUmZxWFd2LXRXSGR3S2FjWlpiZ2Z1ak5uQjAza3dQa1R4QV9VSjNWLUxNakFwZjQ2cG13Vlg0UGc?oc=5",
-     "title": "Laba Danantara Rp 203 Triliun Ditopang Himbara, Beban Dividen Membayangi Modal Bank"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T07:29:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZm9MTXRLcXgtQVJ1OUJWRkdPTTFmTFJQcGNBb1hBSmtvODZ2bklIY3dOYkpUcDd3Q1dJZUF4dlNtUVNMOVZsa3VvSEs5OXpSYThCUk5qU2locC1fQ3ZHR0YzUHZNdTJ0VUxfYzF1cVVNM2RfQmlka0Y2azZKTVRPREdrcGJHb0ZBQzlzSEF6VUxmZERDRU51aEhCRWpvODhQRUd5c3VDWFpWd0VZSU1JRUZSRmNaQdIBrwFBVV95cUxNTDg4RlEzaS1jeTdnUzltMTVKSUV0V3NydDlSWkpLNGlnU05lZDNQei1NejNuR3pWMnZXQU5pQ3hsMHhMbTRkRE1GaWVfa09Xa20zRnVYczFhUEYwWVVIeG11a0xjOVFLWTR1d2tXTjF2WklQMXRNdmhRLU9tMDhPZUY5Um5SOGM5TzZVWkhCQmd4SnpoVGkwdERLVlZtcjJJUzIyZnJWai16THN1RURZ?oc=5",
-     "title": "Danantara Bidik Target Laba Rp 332,4 Triliun, Modal Bank Himbara Terancam Tertekan"
     }
    ]
   },
@@ -2539,6 +2554,38 @@
      "time": "2026-11-29T21:09:59+07:00",
      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQYlotYV9tRzlGbG1YZEtuTUpKMDdISk1vY0Z4NWowQzNBVmF1WFlKQU9XVDBBRlJyUUVMWXVTRE9ybEp4Um01T1pwMlBpWHI1b3NPVXBzdXh4NTJrNmpleUUwSXBZN29ONlRFajhEdGJ2cDc5Ul9XdVBHcFJLS19oX29NdTl5dw?oc=5",
      "title": "Laba SMF Melonjak 31,71% hingga September 2026"
+    }
+   ]
+  },
+  {
+   "id": "c55cf94c469e",
+   "title": "Proyek MOPU Dimulai, Gas dari Natuna Mengalir ke PLN Bukan Singapura",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Proyek MOPU Dimulai, Gas dari Natuna Mengalir ke PLN Bukan Singapura. (Foto: Dok. SKK Migas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-30T20:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/proyek-mopu-dimulai-gas-dari-natuna-mengalir-ke-pln-bukan-singapura",
+     "title": "Proyek MOPU Dimulai, Gas dari Natuna Mengalir ke PLN Bukan Singapura"
+    }
+   ]
+  },
+  {
+   "id": "2132ed195975",
+   "title": "Bunga Penjaminan Naik, Persaingan Bunga Deposito Bank Masih Ketat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T19:54:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQa2xqNVBJOV8yX3JiRk0wcXcyck93UmV2MFJyOUhKZFZWZll5WkFITlRpN0xlVTV1Y1V0X19aazF1U0I3WDFXSldSZVFhdGxjaEd4QmM0U0ZQQ3NGWTR6bEg3RGNPMVp1V0J2VXNTMl95cmZlY3FaVkdVWVdwZk91cnRHYnBsOXJrUUE5Y3hqNkhZYlgtYi1iSV9ja1huWUNQ0gGaAUFVX3lxTFBudGdTU01BclhuSWluVWRzSXlSb3VLdWhWT011MXlIZjVLMEhVWTg5QnpOMEppazdQRVh1dGJCNG9iaFpRSDJiUVlkRFNDVERyNElfRk9xWFYwNUtyWWlVOTh4Ym9MYVl4TGxZNlYzMldvX0x5WTFtdjhoVEVrbDdwbHpvaXJRT1MtVVNqdGMxdEpJWWJ1OF9RdWc?oc=5",
+     "title": "Bunga Penjaminan Naik, Persaingan Bunga Deposito Bank Masih Ketat"
     }
    ]
   },
