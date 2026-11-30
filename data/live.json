@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-30T14:25:33+07:00",
+ "updated": "2026-11-30T14:31:33+07:00",
  "window": {
-  "start": "2026-11-29T14:25:33+07:00",
-  "end": "2026-11-30T14:25:33+07:00",
+  "start": "2026-11-29T14:31:33+07:00",
+  "end": "2026-11-30T14:31:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 141
+   "items": 102,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 74
+   "items": 48,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -305,6 +311,40 @@
    ]
   },
   {
+   "id": "8e7639979222",
+   "title": "LPS Naikkan Bunga Penjaminan Simpanan Bank Umum Jadi 4,25%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Lembaga Penjamin Simpanan (LPS) memutuskan menaikkan Tingkat Bunga Penjaminan (TBP), menjadi 4,25% untuk simpanan rupiah di bank umum.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-11-30T14:13:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUUREbEVLSTJ6Tzd0S09JMHJFc1ZvU19faV9IOHRBUjkyOUEyX2ppc3VGOWZkNTc1Q2RkZG9VMDZzemNJSW1xd0thWkppT2FURE5lUmdSVUY4TUhZY0hRZFItdVlnSFNLY1VCWS1hczZ4QTFvLXlOenJxamNST0dOdlM0ZWhVeXZ0VzR0T1k1Tk5tSTY0ZlNTX3YxVVpmVkZfRDh1bjZOMUlPOXlCc0k0?oc=5",
+     "title": "LPS Naikkan Bunga Penjaminan Simpanan Bank Umum Jadi 4,25%"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-11-30T14:16:43+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261130141527-17-789744/tok-lps-naikkan-tingkat-bunga-penjaminan-simpanan-jadi-435",
+     "title": "Tok! LPS Naikkan Tingkat Bunga Penjaminan Simpanan Jadi 4,35%"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-11-30T14:16:43+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261130141527-17-789744/tok-lps-naikkan-tingkat-bunga-penjaminan-simpanan-jadi-425",
+     "title": "Tok! LPS Naikkan Tingkat Bunga Penjaminan Simpanan Jadi 4,25%"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-11-30T14:30:00+07:00",
+     "url": "https://www.idxchannel.com/banking/lps-naikkan-suku-bunga-penjaminan-bank-umum-50-bps-jadi-425-persen",
+     "title": "LPS Naikkan Suku Bunga Penjaminan Bank Umum 50 Bps Jadi 4,25 Persen"
+    }
+   ]
+  },
+  {
    "id": "8c509f7141d4",
    "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham",
    "category": "Aksi korporasi",
@@ -461,34 +501,6 @@
      "time": "2026-11-30T08:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129228/opec-tunda-2-keputusan-sulit-soal-produksi-dan-kapasitas-minyak",
      "title": "OPEC+ Tunda 2 Keputusan Sulit Soal Produksi dan Kapasitas Minyak"
-    }
-   ]
-  },
-  {
-   "id": "8e7639979222",
-   "title": "LPS Naikkan Bunga Penjaminan Simpanan Bank Umum Jadi 4,25%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Lembaga Penjamin Simpanan (LPS) memutuskan menaikkan Tingkat Bunga Penjaminan (TBP), menjadi 4,25% untuk simpanan rupiah di bank umum.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-11-30T14:13:35+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUUREbEVLSTJ6Tzd0S09JMHJFc1ZvU19faV9IOHRBUjkyOUEyX2ppc3VGOWZkNTc1Q2RkZG9VMDZzemNJSW1xd0thWkppT2FURE5lUmdSVUY4TUhZY0hRZFItdVlnSFNLY1VCWS1hczZ4QTFvLXlOenJxamNST0dOdlM0ZWhVeXZ0VzR0T1k1Tk5tSTY0ZlNTX3YxVVpmVkZfRDh1bjZOMUlPOXlCc0k0?oc=5",
-     "title": "LPS Naikkan Bunga Penjaminan Simpanan Bank Umum Jadi 4,25%"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-30T14:16:43+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261130141527-17-789744/tok-lps-naikkan-tingkat-bunga-penjaminan-simpanan-jadi-435",
-     "title": "Tok! LPS Naikkan Tingkat Bunga Penjaminan Simpanan Jadi 4,35%"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-30T14:16:43+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261130141527-17-789744/tok-lps-naikkan-tingkat-bunga-penjaminan-simpanan-jadi-425",
-     "title": "Tok! LPS Naikkan Tingkat Bunga Penjaminan Simpanan Jadi 4,25%"
     }
    ]
   },
@@ -945,6 +957,22 @@
      "time": "2026-11-29T19:57:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPd2RxUGlXaUo1YWpPaWdnZE8wNU9GenpCUEE1d0x1NG9MbjgzRlJ5cEVYTVg0c2Zyb2JVVUhqSHRPcDVDOXRsTi0yeVVsM1FVTFB1MnFOYzY4YWhLWEZyTHZ2d3o0U3dYdEVMUmxvcXVkYlozTm1Wak5HTHpzTS1xQ2Z2NUNEQTJDU2VOaHRsM2Y4MjJHejBWZTNmeEhfb0tURktoN0tCcmtTZTVRazVuQ0tOWVdVVGk20gG-AUFVX3lxTE5hclFNOFpweXZNbGlrZk0tVE1DUDhwN0lQdmg0NUY5bERWVGQ5V3k2bTVfcUJUUGZzVU5MS3hGMFBUZ1FTeG5qTXFmZlpDSUZieVd3ZkNDQkhCelNQZjdlNFUwZU5nbWlGNEozMi1UeDFSWFBUdFgxLXBVWFlfN0p6c1lJM21rekpsSHZiVTJaZTJGRlNZUFFFZjVBVEREY1htOFNxR005dTZSZ19Oa3FQSTRFUUcySUQ0OEYxN3c?oc=5",
      "title": "Mengenal Saham CDIA Chandra Daya Investasi dan Prospek Bisnis Infrastrukturnya"
+    }
+   ]
+  },
+  {
+   "id": "c000aba593fc",
+   "title": "Emiten Hermanto Tanoko Mau Bangun Pabrik Baru",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-11-30T14:25:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdUdNOWdrSGNsQVhReW82NFFLNkJjWjlWNUZGVEpxWjVsNlhKRDlrbFlGV2wyUWhwWU4xY0FnTVFJeHY3MVlyZm5Ga08waEtOQWF4VDF4N0Nfb3JaczFibVJKVUxkVGhyWUUtNENuT3h0aE9DY3dveUdqaXd4MUtmT3UxZVFXUQ?oc=5",
+     "title": "Emiten Hermanto Tanoko Mau Bangun Pabrik Baru"
     }
    ]
   },
