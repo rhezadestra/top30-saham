@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-11-30T14:40:34+07:00",
+ "updated": "2026-11-30T14:43:33+07:00",
  "window": {
-  "start": "2026-11-29T14:40:34+07:00",
-  "end": "2026-11-30T14:40:34+07:00",
+  "start": "2026-11-29T14:43:33+07:00",
+  "end": "2026-11-30T14:43:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 139
+   "items": 94,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 76
+   "items": 34,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 160,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2012,6 +2022,22 @@
      "time": "2026-11-29T15:20:02+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU1I2TkNMYUNhSnZhemtDSTB6ZGhwMGhGWWN2eWtPQ1NYMFZFa0FYMU9OY2lvSTBrbWczQ3paMGRIX1NfalUwM2VXZzlqaTh4MXhFY1VjanJtLUFVQnptQ0hYMUROMzRucVprdjVrMmphMWlnS2V6VVFONHE1RDYxZkF5ZU1xYU8zVU9Tc1EyNVpyR3VhaU9RekpqUEMtbGRCQ0VWZFc4LVNHNHNyTzRXM1JKLU5qSzg?oc=5",
      "title": "Momentum Laba Tambang Melambat Memasuki 2027, Saham Mana yang Masih Layak Dikoleksi?"
+    }
+   ]
+  },
+  {
+   "id": "81119e8e0234",
+   "title": "KEK Setangga Catat Ekspor Perdana Rp8,2 Miliar ke Korea Selatan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-11-30T14:40:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOb05YMmFTQ0ExM0RXSks5cGpHM0h5SlhMVE5YNEJPaS0tc0xEblRsSmpOVDcxV3JtS0stRVJURnI2cGhoazByYm1BX251Q1gyRlVJS1VGUEpJOWQxQlZ0YnNwR296ODBYMWJOYkwzZ0djR3NXSEN2elhtSmVmaHZJRXRwYkV4NmtEWm9MRDZfS0lKekJFaUNVQVo0Mm9kNEEtWWFuNFpJbHpVTmVpWEw4UXc5bw?oc=5",
+     "title": "KEK Setangga Catat Ekspor Perdana Rp8,2 Miliar ke Korea Selatan"
     }
    ]
   },
