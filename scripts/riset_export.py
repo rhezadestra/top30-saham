@@ -28,13 +28,20 @@ def when(iso):
     return f"{d.day} {BULAN[d.month - 1]} {d.year}, {d:%H.%M} WIB"
 
 
-# ---------- Markdown terbatas -> blok ----------
-def blocks(md):
-    """Hasil: daftar (jenis, isi). jenis: h, p, ul, ol, table."""
+# ---------- Markdown terbatas -> blok (dengan penanda sentimen negatif) ----------
+NEG_RE = re.compile(r"(bear|risiko(?!\s*naik)|\brisk|bahaya|red\s*flag|ancaman|threat|downside|kelemahan|kekhawatiran|khawatir|negatif|devil|advokat setan|pesimis|tantangan|hambatan|concern|penurunan|melemah|merosot|jebakan|kontra\b|waspada|dicermati|\bminus\b|\brugi\b|\blemah\b|melambat)", re.I)
+BULL_START = re.compile(r"^\s*\**\s*(analis\s+)?(bull|upside|optimis|kekuatan|keunggulan)", re.I)
+is_neg = lambda t: not BULL_START.match(t) and bool(NEG_RE.search(t))
+neg_col = lambda h: bool(NEG_RE.search(h)) and not re.search(r"(naik|upside|bull)", h, re.I)
+
+
+def blocks(md, sec_id=""):
+    """Hasil: daftar dict. t: h/p/ul/ol/table; neg = bagian bernada negatif (diberi garis merah)."""
     L = (md or "").replace("\r", "").split("\n")
-    out, i = [], 0
+    out, i, allneg, region = [], 0, sec_id == "redflag", False
     is_sep = lambda r: re.match(r"^\s*\|?\s*:?-{2,}", r) and re.match(r"^[\s|:-]+$", r)
     cells = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
+    special = re.compile(r"^\s*(#{1,6}\s|\||[-*•]\s|\d+[.)]\s)")
     while i < len(L):
         l = L[i]
         if not l.strip():
@@ -42,7 +49,8 @@ def blocks(md):
             continue
         m = re.match(r"^\s*#{1,6}\s+(.*)$", l)
         if m:
-            out.append(("h", m.group(1)))
+            region = is_neg(m.group(1)) and not re.search("bull", m.group(1), re.I)
+            out.append({"t": "h", "v": m.group(1), "neg": allneg or region})
             i += 1
             continue
         if re.match(r"^\s*\|", l):
@@ -53,25 +61,30 @@ def blocks(md):
             rows = [cells(r) for r in rows if not is_sep(r)]
             if rows:
                 n = max(len(r) for r in rows)
-                out.append(("table", [r + [""] * (n - len(r)) for r in rows]))
+                rows = [r + [""] * (n - len(r)) for r in rows]
+                out.append({"t": "table", "rows": rows, "neg": allneg or region, "negcols": [neg_col(h) for h in rows[0]],
+                            "negrows": [ri > 0 and (allneg or region or is_neg(r[0])) for ri, r in enumerate(rows)]})
             continue
+        done = False
         for kind, pat in (("ul", r"^\s*[-*•]\s+"), ("ol", r"^\s*\d+[.)]\s+")):
             if re.match(pat, l):
                 items = []
                 while i < len(L) and re.match(pat, L[i]):
-                    items.append(re.sub(pat, "", L[i]))
+                    v = re.sub(pat, "", L[i])
+                    items.append({"v": v, "neg": allneg or region or is_neg(v)})
                     i += 1
-                out.append((kind, items))
+                out.append({"t": kind, "items": items})
+                done = True
                 break
-        else:
-            p = []
-            while i < len(L) and L[i].strip() and not re.match(r"^\s*(#{1,6}\s|\||[-*•]\s|\d+[.)]\s)", L[i]):
-                p.append(L[i].strip())
-                i += 1
-            if not p:
-                p.append(L[i].strip())
-                i += 1
-            out.append(("p", " ".join(p)))
+        if done:
+            continue
+        p = [L[i].strip()]
+        i += 1
+        while i < len(L) and L[i].strip() and not special.match(L[i]) and not re.match(r"^\s*\*\*[^*]{1,40}:?\*\*", L[i]):
+            p.append(L[i].strip())
+            i += 1
+        v = " ".join(p)
+        out.append({"t": "p", "v": v, "neg": allneg or region or is_neg(v)})
     return out
 
 
@@ -145,15 +158,16 @@ def to_docx(r, path):
 
     for n, s in enumerate(r.get("sections", []), 1):
         doc.add_heading(f"{n}. {title_of(s)}", 1)
-        for kind, val in blocks(s.get("md", "")):
-            if kind == "h":
-                doc.add_heading(re.sub(r"\*\*", "", val), 2)
-            elif kind == "p":
-                fill(doc.add_paragraph(), val)
-            elif kind in ("ul", "ol"):
-                for it in val:
-                    fill(doc.add_paragraph(style="List Bullet" if kind == "ul" else "List Number"), it)
-            elif kind == "table":
+        for bl in blocks(s.get("md", ""), s.get("id", "")):
+            if bl["t"] == "h":
+                doc.add_heading(re.sub(r"\*\*", "", bl["v"]), 2)
+            elif bl["t"] == "p":
+                fill(doc.add_paragraph(), bl["v"])
+            elif bl["t"] in ("ul", "ol"):
+                for it in bl["items"]:
+                    fill(doc.add_paragraph(style="List Bullet" if bl["t"] == "ul" else "List Number"), it["v"])
+            else:
+                val = bl["rows"]
                 t = doc.add_table(rows=len(val), cols=len(val[0]))
                 t.style = "Light Grid Accent 1"
                 for ri, row in enumerate(val):
@@ -226,6 +240,26 @@ def to_pdf(r, path):
         return "".join(out)
 
     width = A4[0] - 36 * mm
+    red, red_bg = colors.HexColor("#C0392B"), colors.HexColor("#FBE8E3")
+
+    def redline(items):
+        """Kelompokkan flowable bernada negatif berurutan ke dalam kotak bergaris merah di kiri."""
+        out, grp = [], []
+        def flush():
+            if grp:
+                box = Table([[grp[:]]], colWidths=[width])
+                box.setStyle(TableStyle([("LINEBEFORE", (0, 0), (0, -1), 2.5, red), ("LEFTPADDING", (0, 0), (-1, -1), 8),
+                                         ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+                out.append(box)
+                grp.clear()
+        for f, neg in items:
+            if neg:
+                grp.append(f)
+            else:
+                flush()
+                out.append(f)
+        flush()
+        return out
     story = [Paragraph(escape(f"{r['kode']} Research Report · {r.get('nama', '')}"), S["title"])]
     sk = r.get("skor") or {}
     meta = when(r["at"]) + " · Riset AI" + (f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5" if sk else "")
@@ -234,25 +268,32 @@ def to_pdf(r, path):
         story.append(Paragraph(inline(r["ringkas"]), S["sum"]))
     for n, s in enumerate(r.get("sections", []), 1):
         story.append(Paragraph(escape(f"{n}. {title_of(s)}"), S["h1"]))
-        for kind, val in blocks(s.get("md", "")):
-            if kind == "h":
-                story.append(Paragraph(inline(val), S["h2"]))
-            elif kind == "p":
-                story.append(Paragraph(inline(val), S["p"]))
-            elif kind in ("ul", "ol"):
-                story.append(ListFlowable([ListItem(Paragraph(inline(it), S["p"]), leftIndent=12) for it in val],
-                                          bulletType="bullet" if kind == "ul" else "1", start=None if kind == "ul" else 1,
-                                          bulletFontName=base, bulletFontSize=8, leftIndent=12))
-            elif kind == "table":
+        sec_flow = []
+        for bl in blocks(s.get("md", ""), s.get("id", "")):
+            if bl["t"] == "h":
+                sec_flow.append((Paragraph(inline(bl["v"]), S["h2"]), bl["neg"]))
+            elif bl["t"] == "p":
+                sec_flow.append((Paragraph(inline(bl["v"]), S["p"]), bl["neg"]))
+            elif bl["t"] in ("ul", "ol"):
+                for k, it in enumerate(bl["items"], 1):
+                    mark = "•" if bl["t"] == "ul" else f"{k}."
+                    sec_flow.append((Paragraph(inline(it["v"]), ParagraphStyle("li", parent=S["p"], leftIndent=12, bulletIndent=2), bulletText=mark), it["neg"]))
+            else:
+                val = bl["rows"]
                 data = [[Paragraph(inline(c), S["cellh"] if ri == 0 else S["cell"]) for c in row] for ri, row in enumerate(val)]
-                t = Table(data, colWidths=[width / len(val[0])] * len(val[0]), repeatRows=1)
-                t.setStyle(TableStyle([
-                    ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE2EA")),
-                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F3F5F8")),
-                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                ]))
-                story += [t, Spacer(1, 6)]
+                t = Table(data, colWidths=[(width - 10) / len(val[0])] * len(val[0]), repeatRows=1)
+                ts = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE2EA")), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F3F5F8")),
+                      ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]
+                for ci, nc in enumerate(bl["negcols"]):
+                    if nc:
+                        ts += [("BACKGROUND", (ci, 1), (ci, -1), red_bg), ("LINEBEFORE", (ci, 0), (ci, -1), 2, red)]
+                for ri, nr in enumerate(bl["negrows"]):
+                    if nr:
+                        ts += [("LINEBEFORE", (0, ri), (0, ri), 2.2, red)]
+                t.setStyle(TableStyle(ts))
+                sec_flow.append((t, bl["neg"]))
+                sec_flow.append((Spacer(1, 6), False))
+        story += redline(sec_flow)
     story.append(Paragraph("Sources", S["h1"]))
     src = []
     for x in r.get("sumber", []):
