@@ -453,7 +453,6 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     </section>
     <section class="rs-sec">
       <h2>Riwayat riset</h2>
-      <p class="hint">Laporan yang sudah dibuat. Buka, atau unduh sebagai Markdown (.md) dan HTML (.html, bisa dibuka di Word atau dicetak ke PDF).</p>
       <div id="rs-history" style="display:grid;gap:8px"></div>
     </section>
   </div>
@@ -935,7 +934,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       return '<div class="idea" data-id="' + esc(id) + '"><div class="idea-top">' + ((s.tickers || [])[0] ? '<span class="tk">' + esc(s.tickers[0]) + "</span>" : "") + "<b>" + esc(s.title) + '</b></div>' +
         '<div class="status">' + STATUS.map((x) => '<button type="button" data-st="' + x + '" aria-pressed="' + (x === st) + '">' + x + "</button>").join("") + "</div>" +
         '<textarea placeholder="Catatan: alasan menarik, hal yang perlu dicek…">' + esc(s.note || "") + "</textarea></div>";
-    }).join("") : '<p class="empty">Belum ada. Ketuk Simpan ide di tab News, atau Tambah ke daftar riset dari kartu emiten di atas.</p>';
+    }).join("") : "";
   }
   function setView(v) {
     $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research";
