@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T12:01:19+07:00",
+ "updated": "2026-12-01T12:04:19+07:00",
  "window": {
-  "start": "2026-11-30T12:01:19+07:00",
-  "end": "2026-12-01T12:01:19+07:00",
+  "start": "2026-11-30T12:04:19+07:00",
+  "end": "2026-12-01T12:04:19+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,33 +37,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 101,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 204
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 82
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 58,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 65,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 137
   },
   "Investor.id": {
    "via": "google",
-   "items": 169,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 180
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -312,6 +305,12 @@
      "title": "Go Private, SMBC Indonesia (BTPN) Sodorkan Harga Penawaran 2 Kali Lipat"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-01T05:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTURXNWtzTWdsTllIY3U4ZVZybUdYbWttOHo0VGtwOURWVG9aaThQNWxPUldZMUdITXJFZ1JTRnlaaDc2alI3ZnpVelV6QjlvMjRWUVJ2SGNQZ2o0UUxUSm12VHoxWjhVOU9XeHZ5QTM3RmpvOTUtaE5NZ0I1R2N2aWtEcTYtaURZd294YlZ6WjFyNlU1dzZFQ3gwdlFKRTVNX1UxMWdqYWN0ZWs?oc=5",
+     "title": "Go Private, SMBC Indonesia (BTPN) Sodorkan Harga Penawaran 2 Kali Lipat"
+    },
+    {
      "media": "CNBC Indonesia",
      "time": "2026-12-01T08:35:54+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261201065927-17-789893/bakal-delisting-smbc-indonesia-siapkan-tender-offer-rp4500-per-saham",
@@ -434,6 +433,12 @@
      "title": "Inflasi November 2026 Diprediksi Nyaris Stagnan Seiring Penurunan Harga Pangan"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-01T10:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxON0pmaWJqN3JQa2VqTFJCaFVJd2tTUVBXWWhIVXVuOFNwVDVUVnRNUG82a0lxbnhmNjFKU0VqZC1PVkN1alJHWnJtVXRRbEdKUUFPSU1HaXk0OGZTSVBQb1JjOXdWYkhNb25ReVZiX3RmdWVzM1EtSGhTYXpTa3hSYUJYYWcyd3BIcWo4WUpmaVRCTDdpSkk1TWQzTDNscV9TblhqYXU1MG91YkhDZDl6eFkxalp2MmN6?oc=5",
+     "title": "Inflasi November 2026 Diprediksi Nyaris Stagnan Seiring Penurunan Harga Pangan"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-01T11:33:57+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORDRkRnFKTDhkUkZoV3NKMEduTWNuOHdUWjlla1R3MzdDdGYtNTN2Ujg4c3llc1ZmdnNEdWJ2ZXlxY3JCQWN6M0ZfS0dHNXdOYUpBYlZhVXM2X29BQzB2OHZKQjV0ZFdLeDQ0czRVdHJ6dVVLa3NuclRCT1VWZ213dkxmVVU2d082S1B4UDVMbUo3UTNKUTRlZ1N6UHhyaTdtMHhpYTZraWVnWnJGMFNNQ0hR0gGrAUFVX3lxTE50bGRnT0p5ekR4Q2NGNUF3UXY3OEdXUnBDZERxNDh2Z2FUN0RZd2RiVzZjRDZuczJ0dWw5d2F0eHlfY2Mtd2ViRnA2THRBR1hpOUVHT0pYUEk5UDdoT090Ykp1T2JBSGppSGN3SFA4OHBITGVCNTY1NlRFRzFNMWFOOEdKY1VLcU5uOFBOZThpVGpBZHpQc0hOTkxGQkFZTU9xRW84czloTHVkVQ?oc=5",
@@ -534,6 +539,64 @@
      "time": "2026-12-01T11:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129382/emiten-boy-thohir-adro-akan-bagi-dividen-interim-us-350-juta",
      "title": "Emiten Boy Thohir (ADRO) Akan Bagi Dividen Interim US$350 Juta"
+    }
+   ]
+  },
+  {
+   "id": "810b8c65218b",
+   "title": "Sarana Multi Infrastruktur (SMI) Cetak Laba Bersih Rp1,98 Triliun per September 2026",
+   "category": "Kinerja",
+   "tickers": [
+    "MEDC",
+    "AMMN",
+    "TBIG",
+    "TLKM",
+    "EXCL"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-11-30T15:47:54+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZVR1T0oxOVh5cW4tS1Ywdm5qR1JLZVlmaUxhM0dIMUdOOEZuaW1BcEtKd0tNREVCQVpKUzBDNnRJUU5kdXktOXo4Um9qeXdvSGdHYzBDMVVpa2k1Y1RIaXRyRVdwMUE5a3hBOF94aFVCY3FiU2lFX0JZRk5qQVROaUIyZHVYZ2JnajdGUkJpQUJFTkdUWTV1WGsxZU1kVEtGNWc5WVdLamRpRlluaGNiMnZ3SmtLdlJBemxRZ3RuZjh0TGoxVHhPbTYzUW0xTHNT?oc=5",
+     "title": "Sarana Multi Infrastruktur (SMI) Cetak Laba Bersih Rp1,98 Triliun per September 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQnIwTlE5TjNFamNqdzA0cnJocXQtY3ZwczNfajdKaENucDU2Y0pQLWhQTGFTb3JKYlNBcy14RzhkYTFHMzZfbFcwdkQxMGt6X0RuYS1feDFGSzRfeVBsWGNBd2FlWlRveVY0aHFSMnU0emdtZHJQQ3BEbGdkQWN5LXUtX21pdE00cE1TVnZoNUZXeUVhWnBkWXVNWU9HVnBGajEyX3BvbC1DUUlhcFVVZVRMb1JkV3llTWRnYS1R0gHDAUFVX3lxTE80amhtR21VZDlVRGI1ZVVXck9uLURZQU96NkQybVU0QjV3RDQ2d2pFMlpoZENabkhIamtZenhVLW1ScWRXTFdFd1BHTHhRNXZLZHcyaG5TVWl2VXFqOHZuMzByRDZlWFp1RWhpVGZHb21aTnVvandKVmZzbkVqQ0RHNmVTT0tJQ0lsSFZBSi1abUZoeWFiNjU3WmJrMG1OVW1ldDdsRS1pQ2ZjWGhWeWMxV1pHLU04R1hUNUtCYndPcEVBRQ?oc=5",
+     "title": "Laba Bersih MEDC Capai USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T08:24:23+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSDI3T2UxaW4yYWRXNW0yeklacURIUm1QSVdSVTFrNzlVSk1Kem0zaFJnVk5zUmI3cGJKN2lIeE9vZFhnSVhKNTk5bUpCMW9rbC1qYkhRZjNZQ2RGdlNLaTd1NTRfeGx4bDFhOTUyaWlVSnZsQlJvNFhOcldscXpxZk1tTjJneXhuTHVjTzRGekpNci11aUk4MmZzMHZoSFJBeUpQVXE5TDhueUpJaFNGSWUteWRrRzdleHc?oc=5",
+     "title": "Tower Bersama (TBIG) Cetak Laba Bersih Rp1,07 Triliun Kuartal III/2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T08:31:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWXEwRmtwWmdsbnZicUZSbHMxRkl6eXY5WkVvQThuZGNWaHpYNkVjSzc1N2pXVzMxb0JXdTlOVUJWTzBjM285ODFHbjNOMVNTenNYUm14TXR3MklBTFVkb2UzZ2dXWk0zN3dRaVZCbjFoNXZtbTZDWGJfLUxpQm5YMUZZOVc1US1MaHJvNkFSRDZwb2dhT2xiaUd5NlhHbElQNnVBWWJ4YVVvcWFmOWVqdTBUWDlpUDk0?oc=5",
+     "title": "Pendapatan Tower Bersama (TBIG) Naik 4%, TLKM–EXCL Pelanggan Terbesar"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T08:41:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbElheUJaSG1KZVM0ZEs2dXZ2MzU3MGppTmExblk5U1ZLbXpOWmlucXZmUGpLMjdUZzhEbXRKczRsN3RoM2RScW1jcThkWkZiZVNxc0hrNER6Uy15Y3RNOXRITnUxc3JzNkQ4TGtvRFdIT2NYU2xHY2Y1UTJJcEJybmFHaDhLSUpwRGxBUWljRUg4b3lBUGY2bnl1d3hHXzBqRjRyNlhyYjFjcDZhaDFfc3Z3?oc=5",
+     "title": "Laba Bersih MEDC Tumbuh 392% per September 2026, Ini Pemicunya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T10:31:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM0RuMTM1ZWpnTk84dmp1aTI1eUZZblVQbHNKX250Ny13bExrZzUtX3lOSy1BVHhPRzJ5Ynh3em9vbmJsdEc2RkFzNXdmNWt3SWNkY2xzcGFjcjJpeTU3TzNtNGtGX0hldjl3Q1Rjcm5FSWpuVGpLTkE4eU9rcnBkczAyZlNHOGFDaTAzV1Yza2xpYklCblE0ZHdldjQ4SHV1b213QW9wVDRZWC1ITHctNi02d0LSAawBQVVfeXFMTUlnOXZNQTZwalRBTnNjU2ZqTUVfY3hma0J1SVRjS3lyczlaTTVZRGZVLUFRa0ZrcTZoM050Y0YyZ1dOVmVYV0xkM280OXJXNGpwRDZ5UjVZWVl0clJOQTg1NWJUNzYwekZVZnV5WVlPUGdQejdrOFYyV3Bqa3lUb0t4S1FsTWRvcHRNNmE1RVZoenNBTFdYVER6d2FyajliU2g2cVFSUHZEc2k4VA?oc=5",
+     "title": "Produksi Migas Lampaui Target, Laba Medco Energi (MEDC) Melonjak Jadi US$ 406 Juta"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T11:01:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNk9ZZVk4N0pwUmZEZmYzeXZYc3JSdTZKLXA1WllHdXJ5Z0hvcnVudXZPRmVzUFo4bWd5UWRmeDFJWmhubFlpX1pnVTNuLWpIUXUyeWNfaUVfWkxWMTZFQnEwZ3hqM1NWbGkwZHN2ZngteG1sVHlZUVFHOU9qMXBqU1VsYUswMmVNNzJqWFdjOEg2VnhVanRxSkw1RmJvbXZUYVRyUFJQNnNSWExlaWfSAacBQVVfeXFMTjhoNl9yN2VpRG5FbV9waDhUcU9hRE9XNjZLdWlZbjIxejFGc0dfa1Izal9kOXhiYWVCZDBrYzRyd09YdERHTC1GVlZXa1VPQjc4M2NPV0dZSzZSbXRNYkh6bkIxaVFXQ3ZjSkVHMlBGMUFWSndfZjBkOXVGN3JOYnlBX3l6ZmF4NzAxQjVSRWpVcGRzU3lnSzlUOU94bE9tcjY0aE1lYmc?oc=5",
+     "title": "Laba PaninBank Tumbuh Tipis 2,7% Jadi Rp 2,25 Triliun hingga Kuartal III-2026"
     }
    ]
   },
@@ -700,57 +763,6 @@
      "time": "2026-12-01T12:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMllGcmVKR2VZeXJRdkFuRWI2OFZDelR2Ukhub1ZDTXAwOWNmU0YzUGstdnJkTjhRQXlqeG1CTVYtSmJyUTNnd3JXaFJBSXdHR1VwWVd0clJfbllsNXEtQ3BGaUZRQVVHSHZqS2RSc0MxbzU4ZmRYdlpuMFVpUjlEZ3I1VTNBOXM?oc=5",
      "title": "Bos BRMS Ungkap Dampak 70% Pendapatan ke Negara"
-    }
-   ]
-  },
-  {
-   "id": "810b8c65218b",
-   "title": "Sarana Multi Infrastruktur (SMI) Cetak Laba Bersih Rp1,98 Triliun per September 2026",
-   "category": "Kinerja",
-   "tickers": [
-    "TBIG",
-    "TLKM",
-    "EXCL",
-    "MEDC"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-11-30T15:47:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZVR1T0oxOVh5cW4tS1Ywdm5qR1JLZVlmaUxhM0dIMUdOOEZuaW1BcEtKd0tNREVCQVpKUzBDNnRJUU5kdXktOXo4Um9qeXdvSGdHYzBDMVVpa2k1Y1RIaXRyRVdwMUE5a3hBOF94aFVCY3FiU2lFX0JZRk5qQVROaUIyZHVYZ2JnajdGUkJpQUJFTkdUWTV1WGsxZU1kVEtGNWc5WVdLamRpRlluaGNiMnZ3SmtLdlJBemxRZ3RuZjh0TGoxVHhPbTYzUW0xTHNT?oc=5",
-     "title": "Sarana Multi Infrastruktur (SMI) Cetak Laba Bersih Rp1,98 Triliun per September 2026"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T08:24:23+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSDI3T2UxaW4yYWRXNW0yeklacURIUm1QSVdSVTFrNzlVSk1Kem0zaFJnVk5zUmI3cGJKN2lIeE9vZFhnSVhKNTk5bUpCMW9rbC1qYkhRZjNZQ2RGdlNLaTd1NTRfeGx4bDFhOTUyaWlVSnZsQlJvNFhOcldscXpxZk1tTjJneXhuTHVjTzRGekpNci11aUk4MmZzMHZoSFJBeUpQVXE5TDhueUpJaFNGSWUteWRrRzdleHc?oc=5",
-     "title": "Tower Bersama (TBIG) Cetak Laba Bersih Rp1,07 Triliun Kuartal III/2026"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T08:31:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWXEwRmtwWmdsbnZicUZSbHMxRkl6eXY5WkVvQThuZGNWaHpYNkVjSzc1N2pXVzMxb0JXdTlOVUJWTzBjM285ODFHbjNOMVNTenNYUm14TXR3MklBTFVkb2UzZ2dXWk0zN3dRaVZCbjFoNXZtbTZDWGJfLUxpQm5YMUZZOVc1US1MaHJvNkFSRDZwb2dhT2xiaUd5NlhHbElQNnVBWWJ4YVVvcWFmOWVqdTBUWDlpUDk0?oc=5",
-     "title": "Pendapatan Tower Bersama (TBIG) Naik 4%, TLKM–EXCL Pelanggan Terbesar"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T08:41:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbElheUJaSG1KZVM0ZEs2dXZ2MzU3MGppTmExblk5U1ZLbXpOWmlucXZmUGpLMjdUZzhEbXRKczRsN3RoM2RScW1jcThkWkZiZVNxc0hrNER6Uy15Y3RNOXRITnUxc3JzNkQ4TGtvRFdIT2NYU2xHY2Y1UTJJcEJybmFHaDhLSUpwRGxBUWljRUg4b3lBUGY2bnl1d3hHXzBqRjRyNlhyYjFjcDZhaDFfc3Z3?oc=5",
-     "title": "Laba Bersih MEDC Tumbuh 392% per September 2026, Ini Pemicunya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T10:31:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM0RuMTM1ZWpnTk84dmp1aTI1eUZZblVQbHNKX250Ny13bExrZzUtX3lOSy1BVHhPRzJ5Ynh3em9vbmJsdEc2RkFzNXdmNWt3SWNkY2xzcGFjcjJpeTU3TzNtNGtGX0hldjl3Q1Rjcm5FSWpuVGpLTkE4eU9rcnBkczAyZlNHOGFDaTAzV1Yza2xpYklCblE0ZHdldjQ4SHV1b213QW9wVDRZWC1ITHctNi02d0LSAawBQVVfeXFMTUlnOXZNQTZwalRBTnNjU2ZqTUVfY3hma0J1SVRjS3lyczlaTTVZRGZVLUFRa0ZrcTZoM050Y0YyZ1dOVmVYV0xkM280OXJXNGpwRDZ5UjVZWVl0clJOQTg1NWJUNzYwekZVZnV5WVlPUGdQejdrOFYyV3Bqa3lUb0t4S1FsTWRvcHRNNmE1RVZoenNBTFdYVER6d2FyajliU2g2cVFSUHZEc2k4VA?oc=5",
-     "title": "Produksi Migas Lampaui Target, Laba Medco Energi (MEDC) Melonjak Jadi US$ 406 Juta"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T11:01:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNk9ZZVk4N0pwUmZEZmYzeXZYc3JSdTZKLXA1WllHdXJ5Z0hvcnVudXZPRmVzUFo4bWd5UWRmeDFJWmhubFlpX1pnVTNuLWpIUXUyeWNfaUVfWkxWMTZFQnEwZ3hqM1NWbGkwZHN2ZngteG1sVHlZUVFHOU9qMXBqU1VsYUswMmVNNzJqWFdjOEg2VnhVanRxSkw1RmJvbXZUYVRyUFJQNnNSWExlaWfSAacBQVVfeXFMTjhoNl9yN2VpRG5FbV9waDhUcU9hRE9XNjZLdWlZbjIxejFGc0dfa1Izal9kOXhiYWVCZDBrYzRyd09YdERHTC1GVlZXa1VPQjc4M2NPV0dZSzZSbXRNYkh6bkIxaVFXQ3ZjSkVHMlBGMUFWSndfZjBkOXVGN3JOYnlBX3l6ZmF4NzAxQjVSRWpVcGRzU3lnSzlUOU94bE9tcjY0aE1lYmc?oc=5",
-     "title": "Laba PaninBank Tumbuh Tipis 2,7% Jadi Rp 2,25 Triliun hingga Kuartal III-2026"
     }
    ]
   },
@@ -1180,6 +1192,34 @@
    ]
   },
   {
+   "id": "b243d88b1c3a",
+   "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T09:50:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perombakan-indeks-syariah-per-1-desember-2026-membuka-peluang-saham-potensial-di-2027",
+     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T09:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcXBuWmZlekFLTHJBWWUwaVQ2WjY1MGxaTHBTdERoZnRST0VVTUlxTUdFVTFTd1MxeFp1VWx0bDFsRWl0Q3R3UDQ0dTJVeDBYOTZremtCNWNYd2xvTTZ3bFlYdkVBb3k0UXVqcnF1b0N3bDJLaWZyNGtlV2N4bzVaLXlCZEZkSHRMTG9FLTUwdzA2Q2pVR24xOEQ1Vk9yeHh2T2VSU21uYjNuTk41aFJ4UHkwSTBBV2xxY0diY1VJaUVld9IBxwFBVV95cUxPcDdxMlhrTC1rRnpTdWJEUklXVFdhUVNKbExNck5CVlVhYTVJNGM1SVR1NmxZbHNLa2RjX1RkYzdPZEZmMThkZmFxQzdGOVZvN1Z4QWUyQ1pFdkwzelZneGMwcDFUN2QzRXR6eTNtcmxZMkJNOFlTaTBnenJkeUotVkx3dlViRkc2d0RNT0UzQmY5UnVEYmdlZUZvVE5DbjkzYVMwUWh5QXFRREV3LUxkQ1Q0SXYwREx2cmlyQ29ZQVdPa3hwZFVZ?oc=5",
+     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T09:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPZkk3d1JfNkIzR1BNLWxMM1RNcU5Ca3c4OEFsNjlqUnJ0bGd6bDc4VDRhQ3ZNNU5kTl9xTXAwRVVuTWFmQVlQeTFVSVd3ZGhmLWxQb05vUDcyVGlaSmdKZEtkU2hXQVVKNzdYR0tVYWxfQkVvY1pmUmVPSEgxQTdZTUhyTEgtUUlHb2k2MkczSGZfRjMtQ0lvMDJhZkZ3WkoxcmVoT0lkZTVzaHNxQm1RdUp1bEVUZ2JmUDZQNjhZeWlIOEQ30gHHAUFVX3lxTE9wN3EyWGtMLWtGelN1YkRSSVdUV2FRU0psTE1yTkJWVWFhNUk0YzVJVHU2bFlsc0trZGNfVGRjN09kRmYxOGRmYXFDN0Y5Vm83VnhBZTJDWkV2TDN6Vmd4YzBwMVQ3ZDNFdHp5M21ybFkyQk04WVNpMGd6cmR5Si1WTHd2VWJGRzZ3RE1PRTNCZjlSdURiZ2VlRm9UTkNuOTNhUzBRaHlBcVFERXctTGRDVDRJdjBETHZyaXJDb1lBV09reHBkVVk?oc=5",
+     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
+    }
+   ]
+  },
+  {
    "id": "ac4d5aefe3b3",
    "title": "OJK Kejar Tanggung Jawab Pribadi Direksi Hingga Komisaris Asuransi, Denda hingga Rp25 Miliar",
    "category": "Aksi korporasi",
@@ -1409,6 +1449,50 @@
    ]
   },
   {
+   "id": "5934124e0eb3",
+   "title": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam (foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T11:43:00+07:00",
+     "url": "https://www.idxchannel.com/economics/dongkrak-produksi-gas-nasional-pemerintah-kebut-proyek-mako-guna-maksimalkan-pasokan-ke-batam",
+     "title": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T11:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTzJtSERMZmVWazdvazBvdy1DeDZTcTdGRmR4QzVSWnl2QjBhRlZNTmxEdndqME5sUzdiZTZsaFdKenlCVFdWN3p2LUkwM2RiMFhrS29XZUdibDBDRnZwOVotMFFTaGxDOGc0Rm9uRVctRm5yb3hGWVVCd0tuQWp4N0dIX3lxbHYxMnhqMl9Nc0c4eThGUDFxZ05PaGgtR3Jpa050N0Zxc0hyai1DdmhOb2s4NlRaZWtRdTBsZzFFd1BGU1dDdjRtdlN30gHPAUFVX3lxTE5KbXE4elBJc0lGbFNxeE1CWVpJNTE3MWcyXzJITDlGVG5neWttYkhta3lIRk5Xdnh0eVBqVDZwRENwSjM3eXhjeUxsM3V1bWRsLVZWWjlxTEZyWXFXVWN2WDJ3SkgyRUQ0aVlOQzdwT2MwX3c4VnNRZlZfcklPM1lFaGRNbUg1ajZybW42STBRaXB1UmpKQmlWWVBzQXhhNHlFcElIQzNJd2NRN0RKUmNBaU8wT3VycWRhaDhpbWQyU2ZZVk8tcHlhdG5qYTVvdw?oc=5",
+     "title": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam"
+    }
+   ]
+  },
+  {
+   "id": "e2a7f3416327",
+   "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T11:37:00+07:00",
+     "url": "https://www.idxchannel.com/economics/harga-patokan-ekspor-dan-referensi-emas-turun-pada-periode-pertama-desember-2026",
+     "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T11:37:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZDNuR2h2NTJQSTJsTURGU2tTM0h6Q2M3Z0Q2ZlpZdUctajU4Q19RLWE3X0o5RGEya19DZGM3aEQzbi1WbTZ1bjM3b3hkLUVGNHZ4bzVBbG5xZFNUX0g5YXk0d0tJcjZLdDRGaW84TFNDMWV0c1EwOXY5NHp3R2FpcmVTdUlnTXFPUjdjbXBVWUptU1ZPbTB6UkJ0MEtPd3U0aFQzaGxycWVCa0Nud3JHQW5nQ1hISFcz0gG-AUFVX3lxTE1nZHlnSWx5NjQzaVFOVW85VUJBTEpBc2xLNlFUZVBaMkZRaVhJb3d4cEp3RHhqN3dYSjkydVo4MnJZemhjQ2ZXZGluZHJDaHBGQ0ZDdHZTeG04M09hQm9FZURDdVp6Z0FiUDJwT0NZQTVuWmZCSTgtVWhSMVdCZjFRTUZ0WEN5T0tDUTlVeGxRYnBncjlTdUhPZ2xCbWlDbVBKOGxzWndKU0I5RG40bmtJNVZaUXVKOWlDaHhLWVE?oc=5",
+     "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026"
+    }
+   ]
+  },
+  {
    "id": "155a249cd493",
    "title": "Inflasi Oktober 3,01 YoY, Didorong Harga Pangan dan Transportasi",
    "category": "Makro",
@@ -1453,24 +1537,24 @@
    ]
   },
   {
-   "id": "b243d88b1c3a",
-   "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027",
+   "id": "1cf52903fb77",
+   "title": "DSI dan Bea Cukai Perluas Pendampingan Teknis NADI ke Asosiasi Industri, Eksportir, dan PPJK",
    "category": "Makro",
    "tickers": [],
-   "summary": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027. (Foto Istimewa)",
+   "summary": "DSI dan Bea Cukai Perluas Pendampingan Teknis NADI ke Asosiasi Industri, Eksportir, dan PPJK",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-01T09:50:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perombakan-indeks-syariah-per-1-desember-2026-membuka-peluang-saham-potensial-di-2027",
-     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
+     "time": "2026-12-01T09:55:00+07:00",
+     "url": "https://www.idxchannel.com/economics/dsi-dan-bea-cukai-perluas-pendampingan-teknis-nadi-ke-asosiasi-industri-eksportir-dan-ppjk",
+     "title": "DSI dan Bea Cukai Perluas Pendampingan Teknis NADI ke Asosiasi Industri, Eksportir, dan PPJK"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-01T09:50:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcXBuWmZlekFLTHJBWWUwaVQ2WjY1MGxaTHBTdERoZnRST0VVTUlxTUdFVTFTd1MxeFp1VWx0bDFsRWl0Q3R3UDQ0dTJVeDBYOTZremtCNWNYd2xvTTZ3bFlYdkVBb3k0UXVqcnF1b0N3bDJLaWZyNGtlV2N4bzVaLXlCZEZkSHRMTG9FLTUwdzA2Q2pVR24xOEQ1Vk9yeHh2T2VSU21uYjNuTk41aFJ4UHkwSTBBV2xxY0diY1VJaUVld9IBxwFBVV95cUxPcDdxMlhrTC1rRnpTdWJEUklXVFdhUVNKbExNck5CVlVhYTVJNGM1SVR1NmxZbHNLa2RjX1RkYzdPZEZmMThkZmFxQzdGOVZvN1Z4QWUyQ1pFdkwzelZneGMwcDFUN2QzRXR6eTNtcmxZMkJNOFlTaTBnenJkeUotVkx3dlViRkc2d0RNT0UzQmY5UnVEYmdlZUZvVE5DbjkzYVMwUWh5QXFRREV3LUxkQ1Q0SXYwREx2cmlyQ29ZQVdPa3hwZFVZ?oc=5",
-     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
+     "time": "2026-12-01T09:55:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMVlHSnFFelp0ZHFNbTZaYzhHVTdnX19HSFdiVERSTFZjelZvamFPTkdfM2pyeldrU3lQZWdaSTFTWGU3NTdkc1pRcEpEQWwwUGN3UWRJdU5HdW92UklzTFhtY3RzdUVxTUt5STVBbm9mZ3JLZG1JekZ6aHpLSUxpdmtrZzBRWFNhdHN2RXhwR2ZoZFVGdW5ydkdDM1NJZnZHdm1FT2twLXEyNGFWa05tNVFSRTBTbG50VmxsemM5aDlrMlhJcGfSAcsBQVVfeXFMT2l5LVlKR28yc0hiR1p6bFNiMkszc0w1UnZPeTN3dDJmbW0tT2dqdmwwTUp3Q1NDaEV1NTluelc5NkM1aFdnSlp4TUZYZ3k4MnJOTmVmS1NNX1NIQzFKcmJaM0dpY1NBNGVpRlNLSEoyMEtvQjZZWmhaY19NUXdoNEphZ1NRcTllZ1lPZzRzQUo0RjV4ZzUzNG8yVzk4dHVFbDBfUHNmaFpvZTZIc21kT2haNWp2dlBFeEFYaExWWUF5NzlKTXJ1cU41QXM?oc=5",
+     "title": "DSI dan Bea Cukai Perluas Pendampingan Teknis NADI ke Asosiasi Industri, Eksportir, dan PPJK"
     }
    ]
   },
@@ -2494,6 +2578,24 @@
    ]
   },
   {
+   "id": "11fbf590274a",
+   "title": "Harga Pulp Naik, INKP dan TKIM Hadapi Prospek Berbeda",
+   "category": "Kinerja",
+   "tickers": [
+    "INKP"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T11:18:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc0lOaUFuTS1XM2FRUjcxM2w0eFN4V25mTmROcjVkRzN4S3JqUUZkUGlPZjJ2LUx0UlM0Q3JueVJmT0FIeTdDazE3VlJESzlRLXJzdWNGbHNGdjd1am9wYTBkbWU2ZjRxTERhVUgwanpzbWdHdi1nLVR3cWdCNGxmQnhKUldGaHd6aXFONEozd0lKalZFb0HSAZsBQVVfeXFMT0ltbDlhUklYUXlhZkFwblRrQVo5UXRpQVFyTWtkWDFaRFBfSVhTalcwOTBhVUlPbDZyRFJCcm8zVEw1R1BpQkZtZEpYRFI2YlI1N0U4aTZVRE1VX0hObU91NW50RVY0dWE2cnM4MGllaC1PN2ZPeUVuYnJYZXRTUjd6c3oyeUNwYnpvelFhOElGbEJ5clQzMjdzQXc?oc=5",
+     "title": "Harga Pulp Naik, INKP dan TKIM Hadapi Prospek Berbeda"
+    }
+   ]
+  },
+  {
    "id": "603aaae27ef9",
    "title": "Laba Amar Bank Melonjak 30,35% Jadi Rp 227,7 Miliar hingga September 2026",
    "category": "Kinerja",
@@ -3261,22 +3363,6 @@
    ]
   },
   {
-   "id": "5934124e0eb3",
-   "title": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam (foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T11:43:00+07:00",
-     "url": "https://www.idxchannel.com/economics/dongkrak-produksi-gas-nasional-pemerintah-kebut-proyek-mako-guna-maksimalkan-pasokan-ke-batam",
-     "title": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam"
-    }
-   ]
-  },
-  {
    "id": "a2aaa7381968",
    "title": "3.000 Ton Timah Tak Bisa Diekspor, Royalti Bisa Tertahan Rp200 M",
    "category": "Makro",
@@ -3289,22 +3375,6 @@
      "time": "2026-12-01T11:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129384/3-000-ton-timah-tak-bisa-diekspor-royalti-bisa-tertahan-rp200-m",
      "title": "3.000 Ton Timah Tak Bisa Diekspor, Royalti Bisa Tertahan Rp200 M"
-    }
-   ]
-  },
-  {
-   "id": "e2a7f3416327",
-   "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T11:37:00+07:00",
-     "url": "https://www.idxchannel.com/economics/harga-patokan-ekspor-dan-referensi-emas-turun-pada-periode-pertama-desember-2026",
-     "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026"
     }
    ]
   },
@@ -3353,22 +3423,6 @@
      "time": "2026-12-01T10:58:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQN2N1M3RFdVdiZ0tqZEFQUmlkOF9RMmtncjQzZ3BoYTZIM0MyelNjQV9rdGFsR05EbGRHUUtvTVMxWFg1bVNLMzBWa01DemQyWUE3dU1WQVZFRkEzSHhncmhnZVcwdC14aEh0enQ1c2E1TFQ1LS1IUncyMmlqdGFMQnYwekc1SmExdlRnUWdOWE1heklnNkVmRGdLLVFDb20wcUHSAZsBQVVfeXFMUFNlRW1mRGJzTmtKVUZGZjVubkNZSUdLRXBieHVLRmJxTnIzZFdab0RweFZRRUFKU19RUlRua29fQzZxQUdCdmhaY0l1UFFPMlJFTzVOVVpwajlWbmhjSFdpWmlBSENwb2laUS1xWmpIWFNZQ3hmeGQtRHlvVkVvU3lINnFJZlJYUGI0aGxoZE1QVUtpTEZtOHBGWUk?oc=5",
      "title": "Panin Bank Waspadai Tekanan Ekonomi 2027, Selektif Salurkan Kredit"
-    }
-   ]
-  },
-  {
-   "id": "1cf52903fb77",
-   "title": "DSI dan Bea Cukai Perluas Pendampingan Teknis NADI ke Asosiasi Industri, Eksportir, dan PPJK",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "DSI dan Bea Cukai Perluas Pendampingan Teknis NADI ke Asosiasi Industri, Eksportir, dan PPJK",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T09:55:00+07:00",
-     "url": "https://www.idxchannel.com/economics/dsi-dan-bea-cukai-perluas-pendampingan-teknis-nadi-ke-asosiasi-industri-eksportir-dan-ppjk",
-     "title": "DSI dan Bea Cukai Perluas Pendampingan Teknis NADI ke Asosiasi Industri, Eksportir, dan PPJK"
     }
    ]
   },
@@ -4169,22 +4223,6 @@
      "time": "2026-11-30T14:54:41+07:00",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTVQyMl9WVTZyNHBQek9IRjVIblJXSFJGQ3haWDlQb08tNkZsWWtJcTVtTTRvd3JMZkpsOFZnVmhVR0pYR3NOYkxTWFpqV0JzcGFzek02V1Btc3FTVDRXLU43aXkzZHZWNTNjSjZ5SDZnQXNFS1JpVWlRNjc1VFNqdzMzTGFZUzh4T19LNUxGdFdnSXBHYWZtX2ZLQ2lZcGR6a2dqekppSU5uNE1vTkY1dUJVWEtUeHoxWjVaN0xR?oc=5",
      "title": "Cadangan Minyak-Batu Bara RI Kian Menipis, Ada yang Sisa 10 Tahun Lagi"
-    }
-   ]
-  },
-  {
-   "id": "f0550c3bdd57",
-   "title": "Kemenperin Dorong Penggunaan Motor Listrik di Instansi Pemerintah dan BUMN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-11-30T14:35:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPM2IzeUJzUUJDWldaaHdBemJ6dTFDRVdFUjRkdzBmYTdkZFhUa3E0cE1vNE1RRTZIU1ZiVVJlTWVTb1cyM0NtTk5JRE5nbDBicUlJY2ViVnIwSXVmRXpaeU5qbEU1NGxCa3RCc3Q3NHhGR3gxRTVhbVpodHZLdENPa2M2Ylk3RGhYTlBPa21fZ2FpZ1dIOV92bUlvZG9MLVN0MkhOWm42Vk81SW5YRTRRMy1wcENReWZFdWVhanFucm1Xak1kMHc?oc=5",
-     "title": "Kemenperin Dorong Penggunaan Motor Listrik di Instansi Pemerintah dan BUMN"
     }
    ]
   }
