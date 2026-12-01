@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T20:52:45+07:00",
+ "updated": "2026-12-01T21:02:26+07:00",
  "window": {
-  "start": "2026-11-30T20:52:45+07:00",
-  "end": "2026-12-01T20:52:45+07:00",
+  "start": "2026-11-30T21:02:26+07:00",
+  "end": "2026-12-01T21:02:26+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 271
+   "items": 240
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 99
+   "items": 96
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 139
+   "items": 138
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 169,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2214,28 +2217,6 @@
      "time": "2026-12-01T04:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOa1ZQM0RSLXhmZk9nM2ozZjY4azRYQmdmNWZyU0Vrbk5HdXhZSUdWVFpqSTNZQnFDdEZCMEFnZGYzaHlPQzNKTXhnWjRZUVREN0FsX29ONzV3Y2RnZ0dUZTI5c0NWM25QLTNlMmFWZk0zOTFJR01HVERPSGE5cmVzSjdUT3BTRmdEUUJVR2RBbEhMNjlKTnMxemVxWlJCSmVMejY5YVhUaldFUWZXUHVv0gG0AUFVX3lxTE8yWDRCd05Rel9faHlOQjdZREF0OE1BanBOOXU1ckxMdTJCRTlZd2pVMjRJNmpCcTNlQUdXemVseWk0ams0ejdoVnhUN1l2WU1TZ3BDOUNtSWhRMi1fVWVFZTg0UFVYdWZoSjFieEZHVEMyQ2ZXVFNLaGFwdkdma0dISVFMOFRkRkhqcUtQU3JHbHh1MTZNRjZlVUQ5WDlVT1g1UzJIUG9VN0RBY2prYTZvWUJjVA?oc=5",
      "title": "KA Bandara Layani Penumpang dari Bogor Mulai Hari Ini, Tarif Promo Rp85.000"
-    }
-   ]
-  },
-  {
-   "id": "7776a95b37ba",
-   "title": "Perkuat Logistik Ekspor, IPC TPK Buka Rute Langsung Jambi-Port Klang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PT IPC Terminal Petikemas (IPC TPK), bagian dari Pelindo Group membuka layanan pelayaran langsung (direct service) rute Jambi-Port Klang-Jambi. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-30T21:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/perkuat-logistik-ekspor-ipc-tpk-buka-rute-langsung-jambi-port-klang",
-     "title": "Perkuat Logistik Ekspor, IPC TPK Buka Rute Langsung Jambi-Port Klang"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-11-30T21:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQa19kQlhlSTk5UE8tTWdvZEp3UG9acWczalVfcTNnblVjNW5zZ0t2aEZGZFNKdU1naFRuSmVpaVo1Q3N1azd1N242d3U1VmpDZE04TjZwOV9UMTlydm1LLUdUcmlnSVVkN2pib1NtM0h2YVcwcFdIRVRxbWN1Y3dDWTZWdktHZjVWSHUwNHZHOWlTdTdXd2J6Vzg0TUVLclpzOXRTYkFqSdIBrAFBVV95cUxNVVhKX0lSUTRvZWlRbFVMR19kc1VoeUF5Zlh1TXZkcU5ra0lzR3V3ZGZhRzRkODRTd2l4NW4xbzQ3U3REb3BBTjRvek5SWFhUdmtmX3M0R0ZlVVk2a0lTWURjRDFLTmp0dXlaTWxiZXdUNnUwRVhCc2lGcFlCUG1yWUJKV1RCc3FVclQ5clV1NlJWVTBfRmtHWk9CQmszNTRYSGVFOVV6dXhmajZS?oc=5",
-     "title": "Perkuat Logistik Ekspor, IPC TPK Buka Rute Langsung Jambi-Port Klang"
     }
    ]
   },
@@ -4463,6 +4444,22 @@
      "time": "2026-12-01T14:01:25+07:00",
      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTnAyd0pySVVpRVIwSUxyMkczUklUYXFXQzFqSEZ0cHF5N2x0c3k5NUdrMW0xbHpIekdyQ3Z6aWRYVHpTVTRmaXM5YV9YODE0NUhpUVZEWHZvaUhGaVlnM2NrRjcydTNOaHlsWG1aUjZIcVlHWHNuSHA0ZVROd05yTGJPbGdxUQ?oc=5",
      "title": "Bos Danantara Terus Terang soal Pandu Sjahrir"
+    }
+   ]
+  },
+  {
+   "id": "7983f794df72",
+   "title": "Pandu Sjahrir Lepas Jabatan CIO Danantara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T13:55:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOblVTbTJheUdzTnZBTXY2clU3MHdNNFU1UDd4WHhMUHo2TWZ6VUNsRWlkalJKbTdvQzhSNlMwLWhYRG5CQlNyYzBXZGdXVllfQml6NFdXX0wwd1kwZUltd29ILVdpN3VNTW10Ym8ySjBRakZGUmdZOWd4dU1kX0Q2eEd30gF7QVVfeXFMTlIyR3BIN2tHamhaWENydVAtV3MxcUxUdi1ndkx4a05WSkR4UDdqWFhhZEtja0NJVEM2N2hrWFRNVW1FNnZQemlucUFwbjhONEZQX2FjckRjTUtHamZWdERkU01CUE1Ka0kwaUF6bnpGTGxZUDlZczIxdVM4?oc=5",
+     "title": "Pandu Sjahrir Lepas Jabatan CIO Danantara"
     }
    ]
   }
