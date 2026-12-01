@@ -80,24 +80,27 @@ def main():
     ap.add_argument("--limit", type=int, default=12)
     ap.add_argument("--test", nargs="*")
     args = ap.parse_args()
-    codes = args.test or pick(args.limit)
+    # Ambil kandidat lebih banyak; kode yang tidak ada di Yahoo dilewati sampai terkumpul --limit emiten.
+    codes = args.test or pick(args.limit * 2)
     try:
         old = json.load(open(OUT, encoding="utf-8"))
     except (OSError, ValueError):
         old = {}
     out, errs = {}, {}
     for code in codes:
+        if not args.test and len(out) >= args.limit:
+            break
         res, err = fetch(code)
         row = parse(res) if res else None
         if row:
             out[code] = row
         else:
             errs[code] = err or "tanpa data"
-            if code in old.get("tickers", {}):
+            if code in old.get("tickers", {}) and len(out) < args.limit:
                 out[code] = old["tickers"][code]  # pertahankan data lama jika gagal sekali
         time.sleep(0.4)
     payload = {"updated": datetime.now(WIB).isoformat(timespec="seconds"), "source": "Yahoo Finance (tertunda ±10 menit)",
-               "ok": sum(1 for c in codes if c not in errs), "errors": errs, "tickers": out}
+               "ok": len(out) - sum(1 for c in errs if c in out), "errors": errs, "tickers": out}
     print(f"harga: {payload['ok']}/{len(codes)} berhasil", {k: v for k, v in list(errs.items())[:3]})
     for k, v in list(out.items())[:3]:
         print(" ", k, v["price"], v["pct"], len(v["c"]), "titik, per", v["asof"])
