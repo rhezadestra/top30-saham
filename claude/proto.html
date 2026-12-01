@@ -309,6 +309,17 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .tbl th, .tbl td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; min-width: 90px; }
 .tbl th { background: var(--paper); font-weight: 600; }
 .srcs { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); word-break: break-word; }
+.dl-pop { position: fixed; inset: 0; z-index: 20; background: rgba(13, 19, 26, .45); display: flex; align-items: flex-end; justify-content: center;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.dl-box { width: 100%; max-width: 420px; background: var(--surface); border-radius: 16px; padding: 18px; display: grid; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.dl-box h3 { margin: 0; font-family: var(--font-display); font-size: 18px; }
+.dl-opt { display: grid; gap: 2px; text-align: left; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.dl-opt b { font-size: 15px; }
+.dl-opt span { font-size: 12.5px; color: var(--ink-2); }
+.dl-opt:hover { border-color: var(--accent); }
+.dl-opt[disabled] { opacity: .6; }
+.dl-pop[hidden] { display: none; }
+@media (min-width: 560px) { .dl-pop { align-items: center; } }
 .proto-note { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--star-soft); font-size: 13px; }
 .trend { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .tr { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; text-align: left; cursor: pointer; color: var(--ink); }
@@ -461,6 +472,16 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     <div id="rs-report" style="margin-top:14px"></div>
   </div>
 </main>
+
+<div class="dl-pop" id="dl-pop" hidden role="dialog" aria-modal="true" aria-labelledby="dl-title">
+  <div class="dl-box">
+    <h3 id="dl-title">Download riset</h3>
+    <p class="hint">Pilih format file.</p>
+    <button class="dl-opt" type="button" data-fmt="docx"><b>Word</b><span>.docx · bisa diedit</span></button>
+    <button class="dl-opt" type="button" data-fmt="pdf"><b>PDF</b><span>.pdf · siap dibaca dan dicetak</span></button>
+    <button class="btn ghost" type="button" data-dlclose style="width:100%">Batal</button>
+  </div>
+</div>
 
 <nav class="tabbar" aria-label="Navigasi utama"><div class="tabbar-in">
   <button class="tb" type="button" data-view="news" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/></svg>News</button>
@@ -1027,7 +1048,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     window.scrollTo(0, 0);
   }
   function dlButtons(id) {
-    return dlApi ? '<button class="btn ghost" type="button" data-dl="md" data-id="' + esc(id) + '">Unduh .md</button><button class="btn ghost" type="button" data-dl="html" data-id="' + esc(id) + '">Unduh .html</button>' : "";
+    return dlApi ? '<button class="btn ghost" type="button" data-dlmenu="' + esc(id) + '">Download</button>' : "";
   }
   function renderHistory() {
     const box = $("rs-history"); if (!box) return;
@@ -1061,15 +1082,35 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   }
   async function download(id, kind, btn) {
     const it = (RISET.items || []).find((x) => x.id === id); if (!it || !dlApi) return;
-    const r = await getReport(it);
-    const name = "Riset-" + r.kode + "-" + String(r.id || "").split("-").slice(1).join("-") + "." + kind;
-    try { await dlApi.save({ filename: name, data: kind === "md" ? toMarkdown(r) : toHtmlDoc(r) }); if (btn) { const t = btn.textContent; btn.textContent = "Tersimpan"; setTimeout(() => (btn.textContent = t), 2000); } }
-    catch (e) {
+    const base = (it.file || ("data/riset/" + id + ".json")).replace(/\.json$/, "");
+    const old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Menyiapkan…"; }
+    try {
+      const res = await fetch(base + "." + kind, { cache: "no-store" });
+      if (!res.ok) throw { code: "missing" };
+      await dlApi.save({ filename: "Riset-" + it.kode + "-" + id.split("-").slice(1).join("-") + "." + kind, data: await res.blob() });
+      closeDl();
+    } catch (e) {
       const c = e && e.code;
-      if (c === "declined") return;
-      rsMsg(c === "host_unavailable" ? "Aplikasi ini belum bisa menyimpan file. Buka kartu di browser atau komputer untuk mengunduh." : c === "rate_limited" ? "Tunggu sebentar, lalu coba unduh lagi." : "Unduhan tidak tersedia di tampilan ini.", "err");
+      if (c !== "declined") rsMsg(c === "missing" ? "File " + kind.toUpperCase() + " untuk laporan ini belum tersedia." : c === "host_unavailable" ? "Aplikasi ini belum bisa menyimpan file. Buka kartu di browser atau komputer untuk mengunduh." : c === "rate_limited" ? "Tunggu sebentar, lalu coba lagi." : "Download tidak tersedia di tampilan ini.", "err");
+      if (c !== "declined") closeDl();
     }
+    if (btn) { btn.disabled = false; btn.textContent = old; }
   }
+  // Pop-up pilihan format
+  function openDl(id) {
+    const it = (RISET.items || []).find((x) => x.id === id); if (!it) return;
+    $("dl-title").textContent = "Download riset " + it.kode;
+    $("dl-pop").dataset.id = id; $("dl-pop").hidden = false;
+    $("dl-pop").querySelector("[data-fmt]").focus();
+  }
+  function closeDl() { $("dl-pop").hidden = true; }
+  $("dl-pop").addEventListener("click", (e) => {
+    const f = e.target.closest("[data-fmt]"); if (f) { download($("dl-pop").dataset.id, f.dataset.fmt, f); return; }
+    if (e.target === $("dl-pop") || e.target.closest("[data-dlclose]")) closeDl();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("dl-pop").hidden) closeDl(); });
+
 
   $("rs-make").addEventListener("click", async () => {
     const k = ($("rs-q").value.trim().toUpperCase() || rsTicker || "");
@@ -1095,7 +1136,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   });
   $("view-research").addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]"); if (o) { openReport(o.dataset.open); return; }
-    const d = e.target.closest("[data-dl]"); if (d) { download(d.dataset.id, d.dataset.dl, d); return; }
+    const d = e.target.closest("[data-dlmenu]"); if (d) { openDl(d.dataset.dlmenu); return; }
 
   });
   // Perkiraan kemajuan dari lama berjalan (riset biasanya ±20 menit); berhenti di 95% sampai laporan benar-benar masuk.
@@ -1111,7 +1152,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     });
   }
   $("view-report").addEventListener("click", (e) => {
-    const d = e.target.closest("[data-dl]"); if (d) { download(d.dataset.id, d.dataset.dl, d); return; }
+    const d = e.target.closest("[data-dlmenu]"); if (d) { openDl(d.dataset.dlmenu); return; }
     if (e.target.closest("[data-close-rep]")) { openId = null; setView("research"); setTimeout(() => $("rs-history").scrollIntoView(), 50); }
   });
   setInterval(tickProgress, 3000);

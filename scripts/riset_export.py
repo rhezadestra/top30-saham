@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Ubah laporan riset data/riset/ID.json menjadi ID.docx dan ID.pdf (untuk tombol Download).
+
+Pakai: python3 scripts/riset_export.py ID [ID ...]      (tanpa ID: semua laporan yang belum punya file)
+Butuh python-docx dan reportlab. Font Unicode: DejaVu Sans jika ada, selain itu Helvetica.
+"""
+import json
+import os
+import re
+import sys
+from datetime import datetime
+from xml.sax.saxutils import escape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(ROOT, "data", "riset")
+NOTE = "Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru; cek angka penting di sumbernya."
+BULAN = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
+
+
+def when(iso):
+    d = datetime.fromisoformat(iso)
+    return f"{d.day} {BULAN[d.month - 1]} {d.year}, {d:%H.%M} WIB"
+
+
+# ---------- Markdown terbatas -> blok ----------
+def blocks(md):
+    """Hasil: daftar (jenis, isi). jenis: h, p, ul, ol, table."""
+    L = (md or "").replace("\r", "").split("\n")
+    out, i = [], 0
+    is_sep = lambda r: re.match(r"^\s*\|?\s*:?-{2,}", r) and re.match(r"^[\s|:-]+$", r)
+    cells = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
+    while i < len(L):
+        l = L[i]
+        if not l.strip():
+            i += 1
+            continue
+        m = re.match(r"^\s*#{1,6}\s+(.*)$", l)
+        if m:
+            out.append(("h", m.group(1)))
+            i += 1
+            continue
+        if re.match(r"^\s*\|", l):
+            rows = []
+            while i < len(L) and re.match(r"^\s*\|", L[i]):
+                rows.append(L[i])
+                i += 1
+            rows = [cells(r) for r in rows if not is_sep(r)]
+            if rows:
+                n = max(len(r) for r in rows)
+                out.append(("table", [r + [""] * (n - len(r)) for r in rows]))
+            continue
+        for kind, pat in (("ul", r"^\s*[-*•]\s+"), ("ol", r"^\s*\d+[.)]\s+")):
+            if re.match(pat, l):
+                items = []
+                while i < len(L) and re.match(pat, L[i]):
+                    items.append(re.sub(pat, "", L[i]))
+                    i += 1
+                out.append((kind, items))
+                break
+        else:
+            p = []
+            while i < len(L) and L[i].strip() and not re.match(r"^\s*(#{1,6}\s|\||[-*•]\s|\d+[.)]\s)", L[i]):
+                p.append(L[i].strip())
+                i += 1
+            if not p:
+                p.append(L[i].strip())
+                i += 1
+            out.append(("p", " ".join(p)))
+    return out
+
+
+def runs(text):
+    """Pecah teks inline jadi (teks, tebal, url)."""
+    parts, pos = [], 0
+    for m in re.finditer(r"\*\*(.+?)\*\*|\[([^\]]+)\]\((https://[^)\s]+)\)", text):
+        if m.start() > pos:
+            parts.append((text[pos:m.start()], False, None))
+        if m.group(1) is not None:
+            parts.append((m.group(1), True, None))
+        else:
+            parts.append((m.group(2), False, m.group(3)))
+        pos = m.end()
+    if pos < len(text):
+        parts.append((text[pos:], False, None))
+    return parts
+
+
+# ---------- DOCX ----------
+def to_docx(r, path):
+    from docx import Document
+    from docx.enum.text import WD_ALIGN_PARAGRAPH  # noqa: F401
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Pt, RGBColor
+
+    doc = Document()
+    st = doc.styles["Normal"]
+    st.font.name = "Calibri"
+    st.font.size = Pt(10.5)
+
+    def link(par, text, url):
+        rid = par.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+        h = OxmlElement("w:hyperlink")
+        h.set(qn("r:id"), rid)
+        run = OxmlElement("w:r")
+        rpr = OxmlElement("w:rPr")
+        c = OxmlElement("w:color")
+        c.set(qn("w:val"), "2447C7")
+        u = OxmlElement("w:u")
+        u.set(qn("w:val"), "single")
+        rpr.append(c)
+        rpr.append(u)
+        run.append(rpr)
+        t = OxmlElement("w:t")
+        t.text = text
+        t.set(qn("xml:space"), "preserve")
+        run.append(t)
+        h.append(run)
+        par._p.append(h)
+
+    def fill(par, text):
+        for t, bold, url in runs(text):
+            if url:
+                link(par, t, url)
+            else:
+                par.add_run(t).bold = bold
+
+    doc.add_heading(f"Riset {r['kode']} · {r.get('nama', '')}", 0)
+    meta = doc.add_paragraph(when(r["at"]) + " · Riset AI")
+    sk = r.get("skor") or {}
+    if sk:
+        meta.add_run(f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5")
+    for run in meta.runs:
+        run.font.color.rgb = RGBColor(0x4A, 0x58, 0x6A)
+    if r.get("ringkas"):
+        p = doc.add_paragraph()
+        fill(p, r["ringkas"])
+        p.runs[0].italic = True if p.runs else None
+
+    for n, s in enumerate(r.get("sections", []), 1):
+        doc.add_heading(f"{n}. {s['judul']}", 1)
+        for kind, val in blocks(s.get("md", "")):
+            if kind == "h":
+                doc.add_heading(re.sub(r"\*\*", "", val), 2)
+            elif kind == "p":
+                fill(doc.add_paragraph(), val)
+            elif kind in ("ul", "ol"):
+                for it in val:
+                    fill(doc.add_paragraph(style="List Bullet" if kind == "ul" else "List Number"), it)
+            elif kind == "table":
+                t = doc.add_table(rows=len(val), cols=len(val[0]))
+                t.style = "Light Grid Accent 1"
+                for ri, row in enumerate(val):
+                    for ci, cell in enumerate(row):
+                        c = t.cell(ri, ci)
+                        c.text = ""
+                        fill(c.paragraphs[0], cell)
+                        for run in c.paragraphs[0].runs:
+                            run.font.size = Pt(9)
+                            if ri == 0:
+                                run.bold = True
+                doc.add_paragraph()
+
+    doc.add_heading("Sumber", 1)
+    for x in r.get("sumber", []):
+        p = doc.add_paragraph(style="List Number")
+        if str(x.get("url", "")).startswith("https://"):
+            link(p, x.get("judul") or x["url"], x["url"])
+        else:
+            p.add_run(x.get("judul", ""))
+        extra = " · ".join(v for v in (x.get("media"), x.get("tanggal")) if v)
+        if extra:
+            p.add_run(" · " + extra)
+    p = doc.add_paragraph(NOTE)
+    for run in p.runs:
+        run.font.size = Pt(9)
+        run.font.color.rgb = RGBColor(0x75, 0x83, 0x96)
+    doc.save(path)
+
+
+# ---------- PDF ----------
+def to_pdf(r, path):
+    from reportlab.lib import colors
+    from reportlab.lib.enums import TA_LEFT
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    base, bold = "Helvetica", "Helvetica-Bold"
+    for reg, bd in (("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),):
+        if os.path.exists(reg) and os.path.exists(bd):
+            pdfmetrics.registerFont(TTFont("DV", reg))
+            pdfmetrics.registerFont(TTFont("DV-B", bd))
+            pdfmetrics.registerFontFamily("DV", normal="DV", bold="DV-B", italic="DV", boldItalic="DV-B")
+            base, bold = "DV", "DV-B"
+    ink, ink2, accent = colors.HexColor("#132030"), colors.HexColor("#4A586A"), colors.HexColor("#2447C7")
+    S = {
+        "title": ParagraphStyle("t", fontName=bold, fontSize=18, leading=22, textColor=ink, spaceAfter=4),
+        "meta": ParagraphStyle("m", fontName=base, fontSize=9, leading=12, textColor=ink2, spaceAfter=8),
+        "sum": ParagraphStyle("s", fontName=base, fontSize=10, leading=14, textColor=ink, backColor=colors.HexColor("#E5EAFB"), borderPadding=6, spaceBefore=4, spaceAfter=10),
+        "h1": ParagraphStyle("h1", fontName=bold, fontSize=13.5, leading=17, textColor=accent, spaceBefore=12, spaceAfter=5),
+        "h2": ParagraphStyle("h2", fontName=bold, fontSize=11, leading=14, textColor=ink, spaceBefore=7, spaceAfter=3),
+        "p": ParagraphStyle("p", fontName=base, fontSize=9.5, leading=13.5, textColor=ink, spaceAfter=5, alignment=TA_LEFT),
+        "cell": ParagraphStyle("c", fontName=base, fontSize=7.8, leading=10, textColor=ink),
+        "cellh": ParagraphStyle("ch", fontName=bold, fontSize=7.8, leading=10, textColor=ink),
+        "note": ParagraphStyle("n", fontName=base, fontSize=8, leading=11, textColor=colors.HexColor("#758396"), spaceBefore=10),
+    }
+
+    def inline(text):
+        out = []
+        for t, b, url in runs(text):
+            t = escape(t)
+            if url:
+                out.append(f'<link href="{escape(url)}" color="#2447C7"><u>{t}</u></link>')
+            else:
+                out.append(f"<b>{t}</b>" if b else t)
+        return "".join(out)
+
+    width = A4[0] - 36 * mm
+    story = [Paragraph(escape(f"Riset {r['kode']} · {r.get('nama', '')}"), S["title"])]
+    sk = r.get("skor") or {}
+    meta = when(r["at"]) + " · Riset AI" + (f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5" if sk else "")
+    story.append(Paragraph(escape(meta), S["meta"]))
+    if r.get("ringkas"):
+        story.append(Paragraph(inline(r["ringkas"]), S["sum"]))
+    for n, s in enumerate(r.get("sections", []), 1):
+        story.append(Paragraph(escape(f"{n}. {s['judul']}"), S["h1"]))
+        for kind, val in blocks(s.get("md", "")):
+            if kind == "h":
+                story.append(Paragraph(inline(val), S["h2"]))
+            elif kind == "p":
+                story.append(Paragraph(inline(val), S["p"]))
+            elif kind in ("ul", "ol"):
+                story.append(ListFlowable([ListItem(Paragraph(inline(it), S["p"]), leftIndent=12) for it in val],
+                                          bulletType="bullet" if kind == "ul" else "1", start=None if kind == "ul" else 1,
+                                          bulletFontName=base, bulletFontSize=8, leftIndent=12))
+            elif kind == "table":
+                data = [[Paragraph(inline(c), S["cellh"] if ri == 0 else S["cell"]) for c in row] for ri, row in enumerate(val)]
+                t = Table(data, colWidths=[width / len(val[0])] * len(val[0]), repeatRows=1)
+                t.setStyle(TableStyle([
+                    ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE2EA")),
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F3F5F8")),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ]))
+                story += [t, Spacer(1, 6)]
+    story.append(Paragraph("Sumber", S["h1"]))
+    src = []
+    for x in r.get("sumber", []):
+        u = str(x.get("url", ""))
+        title = escape(x.get("judul") or u)
+        if u.startswith("https://"):
+            title = f'<link href="{escape(u)}" color="#2447C7">{title}</link>'
+        extra = " · ".join(v for v in (x.get("media"), x.get("tanggal")) if v)
+        src.append(ListItem(Paragraph(title + (" · " + escape(extra) if extra else ""), S["cell"]), leftIndent=14))
+    if src:
+        story.append(ListFlowable(src, bulletType="1", bulletFontName=base, bulletFontSize=7.5, leftIndent=14))
+    story.append(Paragraph(escape(NOTE), S["note"]))
+
+    def footer(c, d):
+        c.saveState()
+        c.setFont(base, 7.5)
+        c.setFillColor(ink2)
+        c.drawString(18 * mm, 10 * mm, f"Destranomic · Riset {r['kode']}")
+        c.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Hal. {d.page}")
+        c.restoreState()
+
+    SimpleDocTemplate(path, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
+                      title=f"Riset {r['kode']}", author="Destranomic").build(story, onFirstPage=footer, onLaterPages=footer)
+
+
+def main():
+    ids = sys.argv[1:]
+    if not ids:
+        ids = [f[:-5] for f in os.listdir(DIR) if f.endswith(".json") and f != "index.json"
+               and not (os.path.exists(os.path.join(DIR, f[:-5] + ".docx")) and os.path.exists(os.path.join(DIR, f[:-5] + ".pdf")))]
+    for i in ids:
+        r = json.load(open(os.path.join(DIR, i + ".json"), encoding="utf-8"))
+        to_docx(r, os.path.join(DIR, i + ".docx"))
+        to_pdf(r, os.path.join(DIR, i + ".pdf"))
+        print("ok", i, os.path.getsize(os.path.join(DIR, i + ".docx")), os.path.getsize(os.path.join(DIR, i + ".pdf")))
+
+
+if __name__ == "__main__":
+    main()
