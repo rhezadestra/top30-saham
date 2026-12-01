@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T12:50:27+07:00",
+ "updated": "2026-12-01T12:53:26+07:00",
  "window": {
-  "start": "2026-11-30T12:50:27+07:00",
-  "end": "2026-12-01T12:50:27+07:00",
+  "start": "2026-11-30T12:53:26+07:00",
+  "end": "2026-12-01T12:53:26+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 202
+   "items": 159,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 137
+   "items": 136
   },
   "Investor.id": {
    "via": "google",
@@ -3340,6 +3343,22 @@
    ]
   },
   {
+   "id": "90fe7cef6d54",
+   "title": "Saham Tercuan Januari-November, Ada yang Naik Ribuan Persen",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Sepanjang sebelas bulan pertama 2026, IHSG masih tertekan 37,62% di posisi 5.394. Di lain sisi, terungkap ada saham tercuan melesat ribuan persen.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T12:51:05+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129395/saham-tercuan-januari-november-ada-yang-naik-ribuan-persen",
+     "title": "Saham Tercuan Januari-November, Ada yang Naik Ribuan Persen"
+    }
+   ]
+  },
+  {
    "id": "0ae5bde8adae",
    "title": "18 Bank Bangkrut Sepanjang 2026, Ini Syarat agar Uang Nasabah Dibayar LPS",
    "category": "Makro",
@@ -4232,22 +4251,6 @@
      "time": "2026-11-30T16:44:07+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261130163406-17-789813/simpanan-bank-naik-jelang-akhir-2026-fenomena-makan-tabungan-usai",
      "title": "Simpanan Bank Naik Jelang Akhir 2026, Fenomena Makan Tabungan Usai?"
-    }
-   ]
-  },
-  {
-   "id": "d1f134e78965",
-   "title": "AI dan Geopolitik Topang Batu Bara, Kepastian RKAB Jadi Penentu Ekspor RI",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-11-30T15:47:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa1VoMmVjWEdOMzU2RGRPclFsdklyTEdiUW4wOHh5REVBdHNXcVdlN3RlcmJaNXZvaGQ5WVJzajhabm4tMVlWQTF1SDAyTURGZXpZSm05S0YxeVBsR0NNSlBTclRHM2FRbXVLOWYwTDBnNG04UXY3aFp5R3plRDFQRzlJeUJzN3MtNldFOVhOZEZUVHlUdmFSOEdROXJHVEh4dk5FMzJ1ODZVeVlnZU5aQ09MeXJneEpFWmxFSk9xY1R6UQ?oc=5",
-     "title": "AI dan Geopolitik Topang Batu Bara, Kepastian RKAB Jadi Penentu Ekspor RI"
     }
    ]
   }
