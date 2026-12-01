@@ -29,10 +29,18 @@ def from_idx():
 
 def from_stockanalysis():
     html = get("https://stockanalysis.com/list/indonesia-stock-exchange/", "text/html")
-    out = []
-    for k, n in re.findall(r'/quote/idx/([A-Z0-9]{4})/[^"]*"[^>]*>[^<]*</a></td><td[^>]*>([^<]+)</td>', html):
-        out.append({"k": k, "n": n.strip()})
-    return out
+    out = {}
+    # Data halaman tertanam sebagai objek JS: {s:"idx/BBCA",n:"Bank Central Asia Tbk.",...} (format bisa berubah; coba beberapa pola)
+    for pat in (r'\bs:"(?:idx/)?([A-Z0-9]{4})",n:"([^"]+)"', r'"s":"(?:idx/)?([A-Z0-9]{4})","n":"([^"]+)"',
+                r'/quote/idx/([A-Z0-9]{4})/?"[^>]*>(?:[^<]*)</a>\s*</td>\s*<td[^>]*>([^<]+)</td>'):
+        for k, n in re.findall(pat, html):
+            out.setdefault(k, {"k": k, "n": n.strip()})
+        if len(out) > 500:
+            break
+    if len(out) < 500:
+        i = html.find("BBCA")
+        print("contoh:", len(html), html[max(0, i - 300):i + 300].replace("\n", " ") if i >= 0 else html[:600])
+    return list(out.values())
 
 
 def main():
