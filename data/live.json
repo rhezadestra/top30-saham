@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T10:33:55+07:00",
+ "updated": "2026-12-01T10:36:56+07:00",
  "window": {
-  "start": "2026-11-30T10:33:55+07:00",
-  "end": "2026-12-01T10:33:55+07:00",
+  "start": "2026-11-30T10:36:56+07:00",
+  "end": "2026-12-01T10:36:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 186
+   "items": 187
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 76
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 54,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -451,6 +454,12 @@
      "time": "2026-12-01T10:25:00+07:00",
      "url": "https://www.idxchannel.com/economics/inflasi-november-2026-diprediksi-nyaris-stagnan-seiring-penurunan-harga-pangan",
      "title": "Inflasi November 2026 Diprediksi Nyaris Stagnan Seiring Penurunan Harga Pangan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T10:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdTBvcVcyTWVxVldFd0VxWENwNFdDelp4RV9EbHdxVWwxQWJMUktobERoX3d3ZzBQdnd3S3pfMTUzQmVOSGg1Rk80WXZvd1pHZmhKYU4tMTBGTEpySHhtZ1MzT182ZG1GX3V5WHFnb0JFVDk2dVdXa1Q5SVY5czdhOUZWaW5vUEFtbzRRVE5uaFB2cG9md3VJY0pmeElQYjRRZFFvNUEtMjQ0MWZhS3lNcGRnbGxtUdIBuwFBVV95cUxPRUN5M0gxU1VrOE4yNWprd1hWdE1jLWNhWkNfRFhlazQ3S3lOSmtucEhwcHRTSTJrSGF1X2s2S1RUc2daaHlLMmV1OTNLMGpZUjJ6MTFqSEpfaVhCSDFRYTVLaWNib1hqeFIzNTk4dE9zVzZhbmtGd0N5bnBIUHRGeVBhdjJmdWo4Rmd2OFV6UVpNbWtXSnU4R1hZd3hzTGtkZFdRV2V1d1NvRi1BVzdCcU5pT2hUWUFnZXgw?oc=5",
+     "title": "Inflasi November 2026 Diprediksi Nyaris Stagnan Seiring Penurunan Harga Pangan"
     }
    ]
   },
@@ -791,6 +800,30 @@
    ]
   },
   {
+   "id": "0dec44897b67",
+   "title": "BEI Ungkap Alasan Saham BSI (BRIS) Tak Masuk Indeks Saham Syariah",
+   "category": "Regulasi",
+   "tickers": [
+    "BRIS"
+   ],
+   "summary": "BEI memastikan BRIS tetap emiten syariah meski keluar dari Indeks Saham Syariah Indonesia (ISSI) per 1 Desember 2026.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-01T09:58:32+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261201095546-17-789979/bei-ungkap-alasan-saham-bsi--bris--tak-masuk-indeks-saham-syariah",
+     "title": "BEI Ungkap Alasan Saham BSI (BRIS) Tak Masuk Indeks Saham Syariah"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T10:33:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVlBCeTlXN1A4bC16Y1QzWXpHM19Bc3NXeVhJa2VmaW00Y3I0SjBOM19HT3RRaElWN3RZYU1TS29MbFNHWHRYWE5CaWJvM19VckRGNmFNanozbGNUblJLeFhVM1p1WERGeDFPMmhoNDhfTWdVNjJVazBENEVOZzdLb3AzTlJjVmctdVF0X0FLWWtBb2tyQlBOeFpMcklXSUl3aVFoMi14SmxxNU9IekRzRzVXVWFLWnV1NEE?oc=5",
+     "title": "BEI: BRIS Tetap Emiten Syariah Meski Terdepak dari Perhitungan Indeks"
+    }
+   ]
+  },
+  {
    "id": "bf9f062c57cd",
    "title": "S&P Dow Jones Indices Akan Hapus Saham Emiten Indonesia yang Masuk Daftar HSC",
    "category": "Regulasi",
@@ -1050,6 +1083,37 @@
    ]
   },
   {
+   "id": "1d98f4e14853",
+   "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN",
+   "category": "Kinerja",
+   "tickers": [
+    "MEDC",
+    "AMMN"
+   ],
+   "summary": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/laba-medc-naik-392-persen-jadi-usd406-juta-hingga-september-2026-terdorong-kontribusi-ammn",
+     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQckVVUi03S01oZUVkdVExOTQ5eTcyUTMwMlUwUmNYTDVPdDhoZVAxMjV1dWxFWEJwczNpRWcwOWNjR25kU2c2amJqbVFiS202RzZteDh6OS0yLTBGTllWc080b0VwN3lLNXBGRXFobmhKYVhoY211MnZMdUp5ZkFrcUhuWWtJTzBQZDJMNTViOVlxN1cyRll0bHJCbXlURDNYWmRMODJGUE9FX0NkUF9jTzZGRGpLYmVPX0JoZUtjZVVISktTSHptVNIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
+     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM3JsR3NlRE1ZNUthcU12NTZGOUM4cjdZZjBKUEZKTy1TemNSa3o4S3drQnFmQ1pzRUQxZy1GWlBZUF9obzlXZ1NkSjhvNVRUQlo3alBkOWlYRkI0ZXpzNE9RdXhGT091N3E3RmV4U2NRY2hweGZReC1raHVNWTcxNEpaeGNZd3Y3T1RfbHAxOUhmcGlTb3RHQldFYkNSeUI0WVJybW5Lb1gwLWF4WTVENkt4Z2hCQ2dVcnp4M1NITGo5OEN1Wjh4Z1gwONIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
+     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    }
+   ]
+  },
+  {
    "id": "64c735b2670c",
    "title": "Diburu Investor Asing Jelang Rights Issue, Begini Proyeksi Saham Bank BSI (BRIS)",
    "category": "Aksi korporasi",
@@ -1211,31 +1275,6 @@
    ]
   },
   {
-   "id": "1d98f4e14853",
-   "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN",
-   "category": "Kinerja",
-   "tickers": [
-    "MEDC",
-    "AMMN"
-   ],
-   "summary": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T07:27:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/laba-medc-naik-392-persen-jadi-usd406-juta-hingga-september-2026-terdorong-kontribusi-ammn",
-     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T07:27:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQckVVUi03S01oZUVkdVExOTQ5eTcyUTMwMlUwUmNYTDVPdDhoZVAxMjV1dWxFWEJwczNpRWcwOWNjR25kU2c2amJqbVFiS202RzZteDh6OS0yLTBGTllWc080b0VwN3lLNXBGRXFobmhKYVhoY211MnZMdUp5ZkFrcUhuWWtJTzBQZDJMNTViOVlxN1cyRll0bHJCbXlURDNYWmRMODJGUE9FX0NkUF9jTzZGRGpLYmVPX0JoZUtjZVVISktTSHptVNIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
-     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
-    }
-   ]
-  },
-  {
    "id": "94856e91ba65",
    "title": "Wall Street Tancap Gas, Nasdaq Masih Terjebak Rugi Bulanan",
    "category": "Kinerja",
@@ -1302,6 +1341,28 @@
      "time": "2026-11-30T13:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVXdJUVFmclVZSmg1TUVTVzg5OFpaU3dZUVMwM0ZXdHNrZFFwTnZlUkpPUG1vMmZiRndXbkZEUGNYdHljWVdxRGZzVjlxU2tqeU44ZGRfQjcxQ282NnNyeDdSN0hIQ0FxSWF0anc3aWNYdmJEVF85ZUtMcHRZUDk3WWRhWG1DRmV2R0ZObnRGWjZBSFRnVWJTalNMSHF4azBHMVl4eVYzS2w0SzRRSlNSRlJ3R19CUG9VUHdPeFI2dVk0aG9KeW05Q2NvTERmQdIB0wFBVV95cUxQc1pyNWJodExIMEx6Y045OGJ6UlE1WjM0YWI5RTZaNHhRSjRnSDd3Tlh5Tlp5bzUtOXFPVkw3aVFQVEIwVENuWktKRlZreXE0UUU0ZkQ5ZnR6cGhjSjJ0OFREam4yM0hxNWVGX240Slc2SlJHa1NFTVppVkNTendsYVlDdzQyYklsMVpJRDh5WnR6VjdBcFU1cVNCSmNhM2lMMzhEM0NiR1NJU1NTM241ckJLV3gtYXQ3TWdUdjR1OFNkeTVmUXVreWdha0t3UTVVcnRn?oc=5",
      "title": "KISI Hadirkan Buy Indonesia, Bunga 0 Persen bagi Nasabah Marjin Baru saat Valuasi Saham Menarik"
+    }
+   ]
+  },
+  {
+   "id": "b243d88b1c3a",
+   "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T09:50:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perombakan-indeks-syariah-per-1-desember-2026-membuka-peluang-saham-potensial-di-2027",
+     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T09:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcXBuWmZlekFLTHJBWWUwaVQ2WjY1MGxaTHBTdERoZnRST0VVTUlxTUdFVTFTd1MxeFp1VWx0bDFsRWl0Q3R3UDQ0dTJVeDBYOTZremtCNWNYd2xvTTZ3bFlYdkVBb3k0UXVqcnF1b0N3bDJLaWZyNGtlV2N4bzVaLXlCZEZkSHRMTG9FLTUwdzA2Q2pVR24xOEQ1Vk9yeHh2T2VSU21uYjNuTk41aFJ4UHkwSTBBV2xxY0diY1VJaUVld9IBxwFBVV95cUxPcDdxMlhrTC1rRnpTdWJEUklXVFdhUVNKbExNck5CVlVhYTVJNGM1SVR1NmxZbHNLa2RjX1RkYzdPZEZmMThkZmFxQzdGOVZvN1Z4QWUyQ1pFdkwzelZneGMwcDFUN2QzRXR6eTNtcmxZMkJNOFlTaTBnenJkeUotVkx3dlViRkc2d0RNT0UzQmY5UnVEYmdlZUZvVE5DbjkzYVMwUWh5QXFRREV3LUxkQ1Q0SXYwREx2cmlyQ29ZQVdPa3hwZFVZ?oc=5",
+     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
     }
    ]
   },
@@ -1896,24 +1957,6 @@
    ]
   },
   {
-   "id": "0dec44897b67",
-   "title": "BEI Ungkap Alasan Saham BSI (BRIS) Tak Masuk Indeks Saham Syariah",
-   "category": "Regulasi",
-   "tickers": [
-    "BRIS"
-   ],
-   "summary": "BEI memastikan BRIS tetap emiten syariah meski keluar dari Indeks Saham Syariah Indonesia (ISSI) per 1 Desember 2026.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T09:58:32+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201095546-17-789979/bei-ungkap-alasan-saham-bsi--bris--tak-masuk-indeks-saham-syariah",
-     "title": "BEI Ungkap Alasan Saham BSI (BRIS) Tak Masuk Indeks Saham Syariah"
-    }
-   ]
-  },
-  {
    "id": "f436c6ff52b7",
    "title": "Bursa Asia Bergerak Variatif Selasa (1/12), Cermati Risiko AI dan Kebijakan The Fed",
    "category": "Regulasi",
@@ -2307,6 +2350,24 @@
      "time": "2026-11-30T10:46:00+07:00",
      "url": "https://www.idxchannel.com/banking/bri-bbri-bantu-umkm-binaan-cari-pasar-ekspor-alternatif-usai-terdampak-kebijakan-tarif-as",
      "title": "BRI (BBRI) Bantu UMKM Binaan Cari Pasar Ekspor Alternatif usai Terdampak Kebijakan Tarif AS"
+    }
+   ]
+  },
+  {
+   "id": "6ed69c648f50",
+   "title": "Daftar Saham Tercuan dan Terboncos November 2026, Ada Saham BRPT",
+   "category": "Kinerja",
+   "tickers": [
+    "BRPT"
+   ],
+   "summary": "Banyak saham memberikan imbal hasil signifikan pada November, terlebih ada saham tercuan 190%. Di samping itu, ada saham terboncos yaitu saham BRPT.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T10:35:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129376/daftar-saham-tercuan-dan-terboncos-november-2026-ada-saham-brpt",
+     "title": "Daftar Saham Tercuan dan Terboncos November 2026, Ada Saham BRPT"
     }
    ]
   },
@@ -2929,40 +2990,6 @@
      "time": "2026-11-30T10:50:11+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261130103909-17-789631/bank-bumi-arta--bnba--umumkan-pengunduran-diri-2-jajaran-petinggi",
      "title": "Bank Bumi Arta (BNBA) Umumkan Pengunduran Diri 2 Jajaran Petinggi"
-    }
-   ]
-  },
-  {
-   "id": "ffb775f5b404",
-   "title": "BYAN Tarik Surat Perubahan Komite Audit, Manajemen Bilang Begini",
-   "category": "Kinerja",
-   "tickers": [
-    "BYAN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-11-30T10:34:35+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNDQxRFFRb25NN0NwYmdHSldyNTBGTVI5Rm5CWDIya2tvLU82Y1lzVmwzY3hJbXhuMjBDMUtid3c5ZG1aSWJNSTFWd21iMW5VZGRuNE5aZU9pOUZ6REFNdTE5M01nTXhwUHo2ZDlDMVg3cVZfVmFHLUdGSDhjZ0dhb0dsdjMwTWRTU2xQUWs0VzFPR2w2cC1yaWFpcVJzQQ?oc=5",
-     "title": "BYAN Tarik Surat Perubahan Komite Audit, Manajemen Bilang Begini"
-    }
-   ]
-  },
-  {
-   "id": "b243d88b1c3a",
-   "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T09:50:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perombakan-indeks-syariah-per-1-desember-2026-membuka-peluang-saham-potensial-di-2027",
-     "title": "Perombakan Indeks Syariah per 1 Desember 2026 Membuka Peluang Saham Potensial di 2027"
     }
    ]
   },
