@@ -274,6 +274,18 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .status button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .idea textarea { width: 100%; min-height: 60px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 8px 10px; font-size: 14px; }
 .rs-row { display: flex; gap: 8px; align-items: stretch; }
+.ac-wrap { position: relative; }
+.ac-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 12; list-style: none; margin: 0; padding: 6px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(19, 32, 48, .14); max-height: min(360px, 55vh); overflow-y: auto; }
+.ac-list[hidden] { display: none; }
+.ac-item { display: grid; grid-template-columns: 5.2ch minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.ac-item[aria-selected="true"], .ac-item:hover { background: var(--accent-soft); }
+.ac-item .k { font-family: var(--font-data); font-weight: 500; font-size: 14px; color: var(--ink); }
+.ac-item .n { font-size: 13.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-item mark { background: none; color: var(--accent); font-weight: 600; }
+.ac-item .m { font-family: var(--font-data); font-size: 12px; white-space: nowrap; }
+.ac-info { display: flex; align-items: center; gap: 8px; padding: 10px; font-size: 13.5px; color: var(--ink-2); }
+.ac-info .spin { width: 14px; height: 14px; }
 .rs-row .search { flex: 1; min-width: 0; }
 .rs-row .btn { flex: none; white-space: nowrap; }
 .hist { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
@@ -436,10 +448,14 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       <p class="eyebrow">Research</p>
       <h1>Riset saham</h1>
       <p class="proto-note"><strong>Prototipe.</strong> Data diambil dari berita 24 jam yang sama dengan tab News.</p>
-      <div class="rs-row">
-        <label class="search"><span class="sr-only">Cari kode saham</span>
-          <input id="rs-q" type="search" placeholder="Ketik kode saham, mis. KRAS" autocomplete="off" autocapitalize="characters"></label>
-        <button class="btn" id="rs-make" type="button">Buat riset</button>
+      <div class="ac-wrap" id="ac-wrap">
+        <div class="rs-row">
+          <label class="search"><span class="sr-only">Cari saham BEI: kode atau nama emiten</span>
+            <input id="rs-q" type="search" placeholder="Cari kode atau nama, mis. KRAS atau Krakatau" autocomplete="off" autocapitalize="characters" spellcheck="false"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-list"></label>
+          <button class="btn" id="rs-make" type="button">Buat riset</button>
+        </div>
+        <ul class="ac-list" id="ac-list" role="listbox" aria-label="Saran saham" hidden></ul>
       </div>
       <p class="upd-status" id="rs-msg" role="status" hidden></p>
       <p class="hint">Buat riset menyusun 9 analisis (laporan lengkap, kinerja, tanda bahaya, moat, valuasi, katalis, manajemen, bull vs bear, checklist pemula) dari sumber publik terbaru. Biasanya 15–30 menit.</p>
@@ -1244,7 +1260,71 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   setInterval(tickProgress, 3000);
   setInterval(() => { if (document.visibilityState === "visible") loadRiset(); }, 30000);
   loadRiset();
-  $("rs-q").addEventListener("input", (e) => { const v = e.target.value.trim().toUpperCase(); rsTicker = v.length >= 3 ? v : null; renderResearch(); });
+  // ===== Autocomplete saham BEI =====
+  let EMITEN = null, emitenLoading = null, acItems = [], acIdx = -1, acTimer = null;
+  const acInput = $("rs-q"), acList = $("ac-list");
+  function loadEmiten() {
+    if (EMITEN || emitenLoading) return emitenLoading;
+    emitenLoading = getJSON("data/emiten.json").then((d) => { EMITEN = (d.items || []).map((x) => ({ k: x.k, n: x.n || "", nl: (x.n || "").toLowerCase().replace(/^pt\.?\s+/, "") })); })
+      .catch(() => { EMITEN = []; }).finally(() => { emitenLoading = null; });
+    return emitenLoading;
+  }
+  function newsCount() { const c = {}; (state.all || []).forEach((t) => (t.tickers || []).forEach((k) => { c[k] = (c[k] || 0) + t.nArt; })); return c; }
+  function acMatch(q) {
+    const Q = q.toUpperCase(), ql = q.toLowerCase(), nc = newsCount(), out = [];
+    for (const e of EMITEN) {
+      let sc = 0;
+      if (e.k === Q) sc = 100; else if (e.k.startsWith(Q)) sc = 80; else if (Q.length >= 2 && e.k.includes(Q)) sc = 50;
+      const wi = e.nl.split(/[\s().,-]+/).findIndex((w) => w.startsWith(ql));
+      if (ql.length >= 2 && wi >= 0) sc = Math.max(sc, wi === 0 ? 70 : 60); else if (ql.length >= 3 && e.nl.includes(ql)) sc = Math.max(sc, 40);
+      if (sc) out.push({ ...e, sc: sc + Math.min(9, nc[e.k] || 0), news: nc[e.k] || 0 });
+    }
+    return out.sort((a, b) => b.sc - a.sc || a.k.localeCompare(b.k)).slice(0, 8);
+  }
+  const hl = (text, q) => { const i = text.toLowerCase().indexOf(q.toLowerCase()); return i < 0 || !q ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length)); };
+  function acShow(html) { acList.innerHTML = html; acList.hidden = false; acInput.setAttribute("aria-expanded", "true"); }
+  function acHide() { acList.hidden = true; acInput.setAttribute("aria-expanded", "false"); acInput.removeAttribute("aria-activedescendant"); acIdx = -1; }
+  function acRender(q) {
+    if (!q) { acItems = []; acHide(); return; }
+    if (!EMITEN) { acShow('<li class="ac-info" role="status"><span class="spin" aria-hidden="true"></span>Mengambil rekomendasi…</li>'); loadEmiten().then(() => { if (acInput.value.trim() === q) acRender(q); }); return; }
+    acItems = acMatch(q); acIdx = acItems.length ? 0 : -1;
+    if (!acItems.length) { acShow('<li class="ac-info" role="status">Tidak ada hasil yang cocok</li>'); return; }
+    acShow(acItems.map((e, i) => {
+      const px = PX && PX.tickers && PX.tickers[e.k];
+      const meta = px ? '<span class="m ' + cls(px.pct) + '">' + fmtPx(px.price) + " " + pctTxt(px.pct) + "</span>" : e.news ? '<span class="m" style="color:var(--ink-3)">' + e.news + " berita</span>" : "<span></span>";
+      return '<li class="ac-item" role="option" id="ac-' + i + '" data-k="' + esc(e.k) + '" aria-selected="' + (i === acIdx) + '"><span class="k">' + hl(e.k, q) + '</span><span class="n">' + hl(e.n, q) + "</span>" + meta + "</li>";
+    }).join(""));
+    acMark();
+  }
+  function acMark() {
+    acList.querySelectorAll(".ac-item").forEach((el, i) => el.setAttribute("aria-selected", String(i === acIdx)));
+    const el = $("ac-" + acIdx);
+    if (el) { acInput.setAttribute("aria-activedescendant", el.id); el.scrollIntoView({ block: "nearest" }); }
+  }
+  function acPick(k) {
+    acInput.value = k; acHide();
+    rsTicker = k; renderResearch();
+    setTimeout(() => $("rs-card").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  }
+  acInput.addEventListener("input", () => {
+    const q = acInput.value.trim();
+    clearTimeout(acTimer);
+    acTimer = setTimeout(() => acRender(q), 80);
+    const v = q.toUpperCase();
+    if (/^[A-Z]{4}$/.test(v)) { if (rsTicker !== v) { rsTicker = v; renderResearch(); } }
+    else if (rsTicker && !q) { rsTicker = null; renderResearch(); }
+  });
+  acInput.addEventListener("focus", () => { loadEmiten(); if (acInput.value.trim()) acRender(acInput.value.trim()); });
+  acInput.addEventListener("keydown", (e) => {
+    const open = !acList.hidden && acItems.length;
+    if (e.key === "ArrowDown") { e.preventDefault(); if (acList.hidden) { acRender(acInput.value.trim()); return; } if (open) { acIdx = (acIdx + 1) % acItems.length; acMark(); } }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (open) { acIdx = (acIdx - 1 + acItems.length) % acItems.length; acMark(); } }
+    else if (e.key === "Enter") { if (open && acIdx >= 0) { e.preventDefault(); acPick(acItems[acIdx].k); } }
+    else if (e.key === "Escape") { if (!acList.hidden) { e.preventDefault(); acHide(); } }
+  });
+  acList.addEventListener("mousedown", (e) => e.preventDefault()); // jaga fokus di kolom saat memilih
+  acList.addEventListener("click", (e) => { const it = e.target.closest(".ac-item"); if (it) acPick(it.dataset.k); });
+  document.addEventListener("pointerdown", (e) => { if (!$("ac-wrap").contains(e.target)) acHide(); });
   $("view-research").addEventListener("click", (e) => {
     const sb = e.target.closest("[data-save-tk]");
     if (sb) { const k = sb.dataset.saveTk, id = "tk:" + k; if (!state.saved[id]) { state.saved[id] = { title: "Riset emiten " + k, tickers: [k], time: new Date().toISOString(), url: "" }; writeSaved(); renderChips(); } renderResearch(); return; }
