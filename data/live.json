@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T19:13:06+07:00",
+ "updated": "2026-12-01T19:16:06+07:00",
  "window": {
-  "start": "2026-11-30T19:13:06+07:00",
-  "end": "2026-12-01T19:13:06+07:00",
+  "start": "2026-11-30T19:16:06+07:00",
+  "end": "2026-12-01T19:16:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 235
+   "items": 187,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 139
+   "items": 17,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -3846,6 +3853,22 @@
    ]
   },
   {
+   "id": "e98dc9481a44",
+   "title": "JMA Syariah Melihat Peluang Investasi Seiring Naiknya BI Rate ke Level 6%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T19:10:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNZF9vckd6YU4wM3hiWlp2NjExN1hLd3BicDBSNndFUXdXcGdTQ2dMVEo4VFE5b3F5d3pUNXdvYUR1ODluM0xXTjZRWFpTZ1NhZGpRR1ZISkotcFBseUJ3MVNaLWI0OV9CeVNfakw4bTlsZjRrdlhWV1lmNlFiam5RVmpQcHRhZTRxZm1QcjJpXzdPTWRXNmx6bXRaZ1hWYnhPWVIyUFlvRkYya0nSAaQBQVVfeXFMTm5IQVRKVVBEbldxRkhkcllQdHVqX01pelQzSFlCNldJWS1JWkJnbDRia08xQ2F0TXlKVU1OdV8zZmNqNkJNM2hheDNUazAzY3lySHJ1SzFNcG81aUVDZWVnTm5wQ3d1SkM4ai1fS0dGNk5kSHNMMXdZdE5xMUV3aWd0R2RhbWU2aV9oQU55WlpBMmF4U3lyYnMza1BmUmdocGp2ZXc?oc=5",
+     "title": "JMA Syariah Melihat Peluang Investasi Seiring Naiknya BI Rate ke Level 6%"
+    }
+   ]
+  },
+  {
    "id": "f4050bebd4d6",
    "title": "Penempatan Investasi Danantara di Luar Negeri Memicu Persepsi Asing ke Pasar Domestik",
    "category": "Makro",
@@ -4434,22 +4457,6 @@
      "time": "2026-12-01T13:33:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMVRLZEJPaWEzU0NkWk1Zc3NhTm1Ub3l3QkRnUnYza0RaakJ5cWFacWE3cVBTdHlaX2tZVDJ1cEFTTEw1ZmhnNWVkTzJWRmlYaThSNUtNSkhWWkVOYVE0dHJSdHUwb0ExX0RhX0dVQUJDTER5OXZFSWRUWGNtU2pxT0pyb1dxazdCbUV4MktHUFRvNDE5cXI1a2ZwaVVrZkh2d19lcTlheVVTaWhYaWfSAacBQVVfeXFMTWV3d1dieVdjYnFmSVdVdEMxeGd5bW9OM3F5MldMbFlLSnJOb0NtcG9TUEtiMjFJM3J6TmFNNVZfbk9pVUVMTnNfRVRITFNlRXc4dFY3S1h1TzZKWUxGNFJXM256aU9QRkFsVnk2M25TRDRBZHhGTXF1TUV0Q0FNM0FKTGRVSVVWOVhNUTJEU3BIb21ZSnUzdzFKZGhxT2dWXzBrRkttaHM?oc=5",
      "title": "AS Jadi Penyumbang Surplus Dagang Nonmigas Terbesar, China Defisit Terdalam"
-    }
-   ]
-  },
-  {
-   "id": "4e8bce595acb",
-   "title": "Nilai Ekspor Komoditas Unggulan Naik, Tapi Volume Ekspor Besi Baja dan Batubara Turun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T13:28:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPaFpEZFZpel9sTTc0S0ZXZnBQcW53ZGpvaUJ5ZEc5UHpTeXlLMExvWnBEUkFBbzY1a01CazNFZXBqMEVxVkZPQnUyLVlPTVgyREhlNDdYXzlmY3VMV1VJYnlsUmpUQXFfYTFDSDFNZGwyMjlJeFU2OEpyUlJMajNHNnBYWHNEcXlDanozMGhlZ1NjNTA1MllOWVdpU1BYeU9WbDR5V2swaTFsYURPZDdrWGFhc2xMSmlpRDZN0gG0AUFVX3lxTE1VVjQ1YWE1eFhYbG41WjVFSERaOExuMkM5S3dnVVBWdTZ3RW5IU1lyYmcyUzdOSUFXdzJoMU9rRlV1Y2FMVHdHSE9mSGpoMFoxa0g5UldjMnhNaW04WGNMMHRfX1pXQlZveFZ1emltYVFrcWRHd2s5R3hNRUVEOTNvaHEyRzJBX1ZzODRxM2Y5cG1laklUd3FWQ0dFTlkteTVNLU9UaWc5Y2JraWVYbHhoaVhTaw?oc=5",
-     "title": "Nilai Ekspor Komoditas Unggulan Naik, Tapi Volume Ekspor Besi Baja dan Batubara Turun"
     }
    ]
   }
