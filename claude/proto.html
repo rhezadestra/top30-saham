@@ -1073,7 +1073,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const p = Object.entries(pend).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Riset sedang dibuat…</b><span class="when">mulai ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
       '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p></div>').join("");
     const items = (RISET.items || []).map((it) => '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + "</span></div>" +
-      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Buka</button>' + dlButtons(it.id) + "</div></div>").join("");
+      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + "</div></div>").join("");
     setTimeout(tickProgress, 0);
     box.innerHTML = p + items || '<p class="empty">Belum ada riset. Ketik kode saham di atas, lalu ketuk Buat riset.</p>';
   }
