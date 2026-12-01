@@ -312,14 +312,13 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .rep details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; }
 .rep summary { cursor: pointer; padding: 12px 0; font-family: var(--font-display); font-weight: 600; font-size: 16px; }
 .rep details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
-.md .neg:not(td):not(th):not(tr) { border-left: 3px solid var(--regulasi); padding-left: 10px; }
-.md li.neg { margin-left: -2px; }
-.md td.neg, .md th.neg { box-shadow: inset 3px 0 0 var(--regulasi); background: var(--regulasi-bg); }
-.md tr.neg td:first-child { box-shadow: inset 3px 0 0 var(--regulasi); }
-.md .neg-tbl { border-left: 3px solid var(--regulasi); }
-.rep details.neg-sec { border-left: 3px solid var(--regulasi); }
+.md .neg:not(td):not(th):not(tr) { border: 1.5px solid var(--regulasi); background: var(--regulasi-bg); border-radius: 6px; padding: 8px 10px; margin: 6px 0; }
+.md li.neg { list-style-position: inside; }
+.md td.neg, .md th.neg { background: var(--regulasi-bg); }
+.md tr.neg td { background: var(--regulasi-bg); }
+.md .neg-tbl { border: 1.5px solid var(--regulasi); border-radius: 6px; }
 .neg-key { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
-.neg-key i { width: 3px; height: 14px; background: var(--regulasi); border-radius: 2px; }
+.neg-key i { width: 14px; height: 14px; border: 1.5px solid var(--regulasi); background: var(--regulasi-bg); border-radius: 3px; }
 .md { font-size: 14.5px; line-height: 1.6; padding-bottom: 12px; min-width: 0; }
 .md h3, .md h4 { font-family: var(--font-display); font-size: 15.5px; margin: 14px 0 6px; }
 .md p { margin: 0 0 10px; }
@@ -1083,7 +1082,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const secs = (r.sections || []).map((x, i) => "<details open" + (x.id === "redflag" ? ' class="neg-sec"' : "") + "><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + mdToHtml(x.md, x.id) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("AI Research") + "</p></div>" +
-      (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + '<p class="neg-key"><i></i>Red line = bearish view, risk, or negative sentiment</p>' + secs +
+      (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + '<p class="neg-key"><i></i>Red box = bearish view, risk, or negative sentiment</p>' + secs +
       (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
       '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Back</button></div>' +
       '<p class="hint">Research material from public sources, not a buy or sell recommendation. AI can make mistakes; check key figures in the sources.</p></div>';
@@ -1166,15 +1165,16 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     body.push(para(run(fmtFull(r.at) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : ""), { c: "4A586A", sz: 18 })));
     if (r.ringkas) body.push(para(inl(r.ringkas, { i: true }), null, '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>'));
     const RED = "C0392B";
-    const negP = '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="' + RED + '"/></w:pBdr>';
+    const BD = (sd) => '<w:' + sd + ' w:val="single" w:sz="12" w:space="4" w:color="' + RED + '"/>';
+    const negP = '<w:pBdr>' + BD("top") + BD("left") + BD("bottom") + BD("right") + '</w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="FDECEA"/>';
     const mdBlocks = (src, secId) => {
       for (const b of mdParse(src, secId)) {
         if (b.t === "h") body.push(para(inl(b.v.replace(/\*\*/g, "")), "Heading2", b.neg ? negP : ""));
         else if (b.t === "p") body.push(para(inl(b.v), null, b.neg ? negP : ""));
-        else if (b.t === "ul" || b.t === "ol") b.items.forEach((x, k) => body.push(para(run(b.t === "ul" ? "•\t" : (k + 1) + ".\t") + inl(x.v), null, ind + (x.neg ? negP : ""))));
+        else if (b.t === "ul" || b.t === "ol") b.items.forEach((x, k) => body.push(para(run(b.t === "ul" ? "•\t" : (k + 1) + ".\t") + inl(x.v), null, (x.neg ? negP : "") + ind)));
         else {
           const data = b.rows, n = Math.max(...data.map((q) => q.length)), w = Math.floor(9000 / n);
-          body.push('<w:tbl><w:tblPr><w:tblStyle w:val="TabelRiset"/><w:tblW w:w="5000" w:type="pct"/>' + (b.neg ? '<w:tblBorders><w:left w:val="single" w:sz="18" w:color="' + RED + '"/></w:tblBorders>' : "") + '</w:tblPr><w:tblGrid>' + Array(n).fill('<w:gridCol w:w="' + w + '"/>').join("") + "</w:tblGrid>" +
+          body.push('<w:tbl><w:tblPr><w:tblStyle w:val="TabelRiset"/><w:tblW w:w="5000" w:type="pct"/>' + (b.neg ? '<w:tblBorders>' + ["top","left","bottom","right"].map((d) => '<w:' + d + ' w:val="single" w:sz="12" w:color="' + RED + '"/>').join("") + '</w:tblBorders>' : "") + '</w:tblPr><w:tblGrid>' + Array(n).fill('<w:gridCol w:w="' + w + '"/>').join("") + "</w:tblGrid>" +
             data.map((row, ri) => "<w:tr>" + Array.from({ length: n }, (_, ci) => {
               const neg = ri > 0 && (b.negCols[ci] || b.negRows[ri]);
               return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (neg && ci === 0 || (neg && b.negCols[ci]) ? '<w:tcBorders><w:left w:val="single" w:sz="18" w:color="' + RED + '"/></w:tcBorders>' : "") +

@@ -248,8 +248,9 @@ def to_pdf(r, path):
         def flush():
             if grp:
                 box = Table([[grp[:]]], colWidths=[width])
-                box.setStyle(TableStyle([("LINEBEFORE", (0, 0), (0, -1), 2.5, red), ("LEFTPADDING", (0, 0), (-1, -1), 8),
-                                         ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+                box.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 1.2, red), ("BACKGROUND", (0, 0), (-1, -1), red_bg),
+                                         ("LEFTPADDING", (0, 0), (-1, -1), 8), ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+                                         ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
                 out.append(box)
                 grp.clear()
         for f, neg in items:
@@ -281,7 +282,7 @@ def to_pdf(r, path):
             else:
                 val = bl["rows"]
                 data = [[Paragraph(inline(c), S["cellh"] if ri == 0 else S["cell"]) for c in row] for ri, row in enumerate(val)]
-                t = Table(data, colWidths=[(width - 10) / len(val[0])] * len(val[0]), repeatRows=1)
+                t = Table(data, colWidths=[(width - 18) / len(val[0])] * len(val[0]), repeatRows=1)
                 ts = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE2EA")), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F3F5F8")),
                       ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]
                 for ci, nc in enumerate(bl["negcols"]):
