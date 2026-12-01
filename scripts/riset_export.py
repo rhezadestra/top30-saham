@@ -15,6 +15,11 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "data", "riset")
 NOTE = "Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru; cek angka penting di sumbernya."
+# Judul bagian dalam bahasa Inggris; isi laporan tetap bahasa Indonesia.
+SEC_EN = {"laporan": "Full Stock Research Report", "kinerja": "Earnings Call Breakdown", "redflag": "Red Flag Detector",
+          "moat": "Competitive Moat Analysis", "valuasi": "Valuation Comparison", "katalis": "Stock Catalyst Calendar",
+          "manajemen": "Management Quality Review", "debat": "Bull vs. Bear Debate", "pemula": "Beginner Stock Checklist"}
+title_of = lambda s: SEC_EN.get(s.get("id"), s.get("judul", ""))
 BULAN = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
 
 
@@ -126,7 +131,7 @@ def to_docx(r, path):
             else:
                 par.add_run(t).bold = bold
 
-    doc.add_heading(f"Riset {r['kode']} · {r.get('nama', '')}", 0)
+    doc.add_heading(f"{r['kode']} Research Report · {r.get('nama', '')}", 0)
     meta = doc.add_paragraph(when(r["at"]) + " · Riset AI")
     sk = r.get("skor") or {}
     if sk:
@@ -139,7 +144,7 @@ def to_docx(r, path):
         p.runs[0].italic = True if p.runs else None
 
     for n, s in enumerate(r.get("sections", []), 1):
-        doc.add_heading(f"{n}. {s['judul']}", 1)
+        doc.add_heading(f"{n}. {title_of(s)}", 1)
         for kind, val in blocks(s.get("md", "")):
             if kind == "h":
                 doc.add_heading(re.sub(r"\*\*", "", val), 2)
@@ -162,7 +167,7 @@ def to_docx(r, path):
                                 run.bold = True
                 doc.add_paragraph()
 
-    doc.add_heading("Sumber", 1)
+    doc.add_heading("Sources", 1)
     for x in r.get("sumber", []):
         p = doc.add_paragraph(style="List Number")
         if str(x.get("url", "")).startswith("https://"):
@@ -221,14 +226,14 @@ def to_pdf(r, path):
         return "".join(out)
 
     width = A4[0] - 36 * mm
-    story = [Paragraph(escape(f"Riset {r['kode']} · {r.get('nama', '')}"), S["title"])]
+    story = [Paragraph(escape(f"{r['kode']} Research Report · {r.get('nama', '')}"), S["title"])]
     sk = r.get("skor") or {}
     meta = when(r["at"]) + " · Riset AI" + (f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5" if sk else "")
     story.append(Paragraph(escape(meta), S["meta"]))
     if r.get("ringkas"):
         story.append(Paragraph(inline(r["ringkas"]), S["sum"]))
     for n, s in enumerate(r.get("sections", []), 1):
-        story.append(Paragraph(escape(f"{n}. {s['judul']}"), S["h1"]))
+        story.append(Paragraph(escape(f"{n}. {title_of(s)}"), S["h1"]))
         for kind, val in blocks(s.get("md", "")):
             if kind == "h":
                 story.append(Paragraph(inline(val), S["h2"]))
@@ -248,7 +253,7 @@ def to_pdf(r, path):
                     ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
                 ]))
                 story += [t, Spacer(1, 6)]
-    story.append(Paragraph("Sumber", S["h1"]))
+    story.append(Paragraph("Sources", S["h1"]))
     src = []
     for x in r.get("sumber", []):
         u = str(x.get("url", ""))
@@ -265,7 +270,7 @@ def to_pdf(r, path):
         c.saveState()
         c.setFont(base, 7.5)
         c.setFillColor(ink2)
-        c.drawString(18 * mm, 10 * mm, f"Destranomic · Riset {r['kode']}")
+        c.drawString(18 * mm, 10 * mm, f"Destranomic · {r['kode']} Research Report")
         c.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Hal. {d.page}")
         c.restoreState()
 

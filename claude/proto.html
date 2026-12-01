@@ -365,7 +365,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 <main id="view-news">
   <section class="gutter edition" aria-labelledby="ed-date">
     <p class="eyebrow" id="ed-eyebrow">Live</p>
-    <h1 id="ed-date">Memuat berita…</h1>
+    <h1 id="ed-date">Loading News…</h1>
     <p class="window" id="ed-window"></p>
     <div class="live-row" id="live-row">
       <p class="hint" id="live-hint"></p>
@@ -415,13 +415,13 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     </div>
 
     <section class="later" id="later" hidden aria-labelledby="later-h">
-      <h2 id="later-h">Tersimpan, sudah lewat 24 jam</h2>
+      <h2 id="later-h">Saved, Older Than 24 Hours</h2>
       <p>Ide yang Anda simpan tetap ada di sini walau topiknya sudah keluar dari daftar.</p>
       <ul id="later-list"></ul>
     </section>
 
     <details class="rules" id="rules">
-      <summary>Cara hitung</summary>
+      <summary>How It Works</summary>
       <dl>
         <div><dt>Rentang waktu</dt><dd>Pilih 3, 6, 12 (bawaan), atau 24 jam terakhir. Topik dihitung hanya dari artikel di rentang itu, jadi berita lama tersisih otomatis. Tidak ada edisi final.</dd></div>
         <div><dt>Pembaruan</dt><dd>Berita diambil otomatis dari RSS kira-kira tiap 3 menit. Aplikasi mengecek data baru tiap menit selama terbuka.</dd></div>
@@ -446,8 +446,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   <div class="gutter">
     <section class="rs-head">
       <p class="eyebrow">Research</p>
-      <h1>Riset saham</h1>
-      <p class="proto-note"><strong>Prototipe.</strong> Data diambil dari berita 24 jam yang sama dengan tab News.</p>
+      <h1>Stock Research</h1>
       <div class="ac-wrap" id="ac-wrap">
         <div class="rs-row">
           <label class="search"><span class="sr-only">Cari saham BEI: kode atau nama emiten</span>
@@ -458,7 +457,6 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         <ul class="ac-list" id="ac-list" role="listbox" aria-label="Saran saham" hidden></ul>
       </div>
       <p class="upd-status" id="rs-msg" role="status" hidden></p>
-      <p class="hint">Buat riset menyusun 9 analisis (laporan lengkap, kinerja, tanda bahaya, moat, valuasi, katalis, manajemen, bull vs bear, checklist pemula) dari sumber publik terbaru. Biasanya 15–30 menit.</p>
     </section>
     <section class="rs-sec">
       <h2>Trending stock</h2>
@@ -466,17 +464,17 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       <div class="trend" id="rs-trend"></div>
     </section>
     <section class="rs-sec">
-      <h2>Emiten paling banyak diberitakan</h2>
+      <h2>Most Mentioned Stocks</h2>
       <div class="tk-chips" id="rs-tickers"></div>
       <div id="rs-card"></div>
     </section>
     <section class="rs-sec">
-      <h2>Daftar riset saya</h2>
+      <h2>My Research List</h2>
       <p class="hint">Topik yang Anda simpan di News muncul di sini. Beri status dan catatan.</p>
       <div id="rs-ideas" style="display:grid;gap:10px"></div>
     </section>
     <section class="rs-sec">
-      <h2>Riwayat riset</h2>
+      <h2>Research History</h2>
       <div id="rs-history" style="display:grid;gap:8px"></div>
     </section>
   </div>
@@ -491,7 +489,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 
 <div class="dl-pop" id="dl-pop" hidden role="dialog" aria-modal="true" aria-labelledby="dl-title">
   <div class="dl-box">
-    <h3 id="dl-title">Download riset</h3>
+    <h3 id="dl-title">Download Report</h3>
     <p class="hint">Pilih format file.</p>
     <button class="dl-opt" type="button" data-fmt="docx"><b>Word</b><span>.docx · bisa diedit</span></button>
     <button class="dl-opt" type="button" data-fmt="pdf"><b>PDF</b><span>.pdf · siap dibaca dan dicetak</span></button>
@@ -598,7 +596,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     $("live-pill").lastChild.textContent = stale ? "Terlambat" : "Live";
     $("ed-eyebrow").innerHTML = '<span class="dot" aria-hidden="true"></span>Diperbarui ' + esc(fmtTime(ed.updated)) + " WIB · " + esc(ago(ed.updated));
     const st = new Date(rangeStart(ed)).toISOString();
-    $("ed-date").textContent = "Berita saham " + state.hours + " jam terakhir";
+    $("ed-date").textContent = "Stock News · Last " + state.hours + " Hours";
     $("ed-window").textContent = fmtDay(st) + " " + fmtTime(st) + " – " + fmtDay(ed.window.end) + " " + fmtTime(ed.window.end) + " WIB";
     // Di kartu Claude data hanya berganti saat kartu dipublikasikan ulang; di GitHub Pages halaman mengecek sendiri.
     const inClaude = !!(window.claude && typeof window.claude.use === "function") && !document.querySelector('link[rel="manifest"]');
@@ -690,7 +688,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       : '<div class="rank" aria-label="Peringkat ' + t.rank + '">' + t.rank + moveHTML(t) + "</div>";
     const ai = aiFor(t);
     const sum = ai
-      ? '<div class="ai"><p class="ai-h">' + SPARK + 'Ringkasan AI</p><ul>' + ai.points.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>"
+      ? '<div class="ai"><p class="ai-h">' + SPARK + 'AI Summary</p><ul>' + ai.points.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>"
       : (t.summary ? '<p class="t-sum">' + esc(t.summary) + (t.summaryFrom ? ' <span class="from">— ' + esc(t.summaryFrom) + "</span>" : "") + "</p>" : "") +
         '<p class="ai-wait">' + SPARK + "Ringkasan AI menyusul pada pembaruan berikutnya.</p>";
     return '<li class="topic">' + lead +
@@ -965,7 +963,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       const pts = ts.flatMap((t) => { const a = aiFor(t); return a ? a.points : []; }).slice(0, 6);
       const media = new Set(arts.map((a) => a.media));
       $("rs-card").innerHTML = '<div class="tk-card"><h3>' + esc(rsTicker) + '</h3>' + pxCard(rsTicker) + '<p class="meta">' + ts.length + " topik · " + arts.length + " artikel · " + media.size + " media</p>" +
-        (pts.length ? '<div class="ai"><p class="ai-h">' + SPARK + "Ringkasan AI gabungan</p><ul>" + pts.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" : '<p class="ai-wait">' + SPARK + "Ringkasan AI belum tersedia.</p>") +
+        (pts.length ? '<div class="ai"><p class="ai-h">' + SPARK + "Combined AI Summary</p><ul>" + pts.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" : '<p class="ai-wait">' + SPARK + "Ringkasan AI belum tersedia.</p>") +
         '<ul class="tk-arts">' + arts.slice(0, 8).map((a) => '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener"><span><b style="font-size:12.5px;color:var(--accent)">' + esc(a.media) + "</b><br>" + esc(a.title || "") + '</span><span class="when">' + esc(when(a.time)) + "</span></a></li>").join("") + "</ul>" +
         '<button class="btn ghost" type="button" data-save-tk="' + esc(rsTicker) + '">' + (state.saved["tk:" + rsTicker] ? "Sudah di daftar riset" : "Tambah ke daftar riset") + "</button></div>";
     }
@@ -1040,6 +1038,9 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   const fmtFull = (iso) => fmtDay(iso) + " " + new Date(iso).toLocaleDateString("id-ID", { year: "numeric", timeZone: "Asia/Jakarta" }) + ", " + fmtTime(iso) + " WIB";
   const safeUrl = (u) => /^https:\/\//.test(u || "") ? u : null;
 
+  const SEC_EN = { laporan: "Full Stock Research Report", kinerja: "Earnings Call Breakdown", redflag: "Red Flag Detector", moat: "Competitive Moat Analysis",
+    valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist" };
+  const secTitle = (x) => SEC_EN[x.id] || x.judul;
   async function getReport(it) {
     if (repCache[it.id]) return repCache[it.id];
     const r = await getJSON(it.file || ("data/riset/" + it.id + ".json"));
@@ -1048,11 +1049,11 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function reportHTML(r) {
     const sc = r.skor || {};
     const scores = (sc.redflag != null ? "<span>Skor red flag " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Skor manajemen " + esc(sc.manajemen) + "/5</span>" : "");
-    const secs = (r.sections || []).map((x, i) => "<details open><summary>" + (i + 1) + ". " + esc(x.judul) + '</summary><div class="md">' + mdToHtml(x.md) + "</div></details>").join("");
+    const secs = (r.sections || []).map((x, i) => "<details open><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + mdToHtml(x.md) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
-    return '<div class="rep"><div class="rep-head"><p class="eyebrow">Laporan riset AI</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("Riset AI") + "</p></div>" +
+    return '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("Riset AI") + "</p></div>" +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + secs +
-      (src ? '<details><summary>Sumber (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
+      (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
       '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Kembali</button></div>' +
       '<p class="hint">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. AI bisa keliru; cek angka penting di sumbernya.</p></div>';
   }
@@ -1129,7 +1130,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const para = (inner, style, extra = "") => "<w:p><w:pPr>" + (style ? '<w:pStyle w:val="' + style + '"/>' : "") + extra + "</w:pPr>" + inner + "</w:p>";
     const ind = '<w:ind w:left="360" w:hanging="240"/>';
     const body = [];
-    body.push(para(run("Riset " + r.kode + " · " + (r.nama || "")), "Title"));
+    body.push(para(run(r.kode + " Research Report · " + (r.nama || "")), "Title"));
     const sc = r.skor || {};
     body.push(para(run(fmtFull(r.at) + " · Riset AI" + (sc.redflag != null ? " · Skor red flag " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Skor manajemen " + sc.manajemen + "/5" : ""), { c: "4A586A", sz: 18 })));
     if (r.ringkas) body.push(para(inl(r.ringkas, { i: true }), null, '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>'));
@@ -1157,8 +1158,8 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         body.push(para(inl(p.join(" "))));
       }
     };
-    (r.sections || []).forEach((s2, n) => { body.push(para(run((n + 1) + ". " + s2.judul), "Heading1")); mdBlocks(s2.md); });
-    body.push(para(run("Sumber"), "Heading1"));
+    (r.sections || []).forEach((s2, n) => { body.push(para(run((n + 1) + ". " + secTitle(s2)), "Heading1")); mdBlocks(s2.md); });
+    body.push(para(run("Sources"), "Heading1"));
     (r.sumber || []).forEach((s2, n) => {
       const u = safeUrl(s2.url), extra = [s2.media, s2.tanggal].filter(Boolean).join(" · ");
       body.push(para(run((s2.n || n + 1) + ".\t", { sz: 18 }) + (u ? '<w:hyperlink r:id="' + relId(u) + '">' + run(s2.judul || u, { c: "2447C7", u: true, sz: 18 }) + "</w:hyperlink>" : run(s2.judul || "", { sz: 18 })) + (extra ? run(" · " + extra, { sz: 18 }) : ""), null, ind));
@@ -1202,7 +1203,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   // Pop-up pilihan format
   function openDl(id) {
     const it = (RISET.items || []).find((x) => x.id === id); if (!it) return;
-    $("dl-title").textContent = "Download riset " + it.kode;
+    $("dl-title").textContent = "Download " + it.kode + " Report";
     $("dl-pop").dataset.id = id; $("dl-pop").hidden = false;
     $("dl-pop").querySelector("[data-fmt]").focus();
   }
