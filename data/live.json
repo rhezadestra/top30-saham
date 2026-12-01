@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T03:58:52+07:00",
+ "updated": "2026-12-02T04:01:53+07:00",
  "window": {
-  "start": "2026-12-01T03:58:52+07:00",
-  "end": "2026-12-02T03:58:52+07:00",
+  "start": "2026-12-01T04:01:53+07:00",
+  "end": "2026-12-02T04:01:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 269
+   "items": 165,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 92,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -385,6 +391,12 @@
      "time": "2026-12-01T18:45:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcUdMZWhqRTJWazE1VFpGdFVvdmZJTi1wY1N0cXU1X1g5cGRPTjBTWTJ4LXVmTGR5N1JQS2Q2b3lQaUVEaDZJX3l4M0RtcUxCTVBiWms2bndyZzQ0WVhIQ29RNWw1TGw0Uk1iZGN0OXBfN08tVC1Fc2pnbTdtaTl2ejR2LTdEVE9aVERUUU9hdVg3VnVzU0lKVUxEbTFZYjN2T012UHN2dUZUck1LSXVUb0F4V0k0M3hnZU9WTXZyeTdYdXNhMUFCN05JNNIB0AFBVV95cUxONlBPNnNoQ1BQS3J5c1g1bDZnYXFET2I4b3FnRXhSdWp5akdjR000RC1NbF9YajBoVkdPQnA2RnpwVlFzZmgxUmNmS1h0TGo3a0dIWVBMaDFXREk3RloxRmxkbERiLVhiVHB0VFRkX2VqN2dZTl9mckNHa05UNXZKSVJIczRyamR1YXdoRW41QXZocDBQeDFtdWtFc1laeUtxc0VJZXI1cGljUDZZODNxQ2RGeE9VNkVIQlR0dTRSZXY4Y2I2NWZaOWJFWkluSG9m?oc=5",
      "title": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T04:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/pandu-sjahrir-mundur-ekonom-harap-jadi-momentum-perkuat-kredibilitas-danantara",
+     "title": "Pandu Sjahrir Mundur, Ekonom Harap Jadi Momentum Perkuat Kredibilitas Danantara"
     }
    ]
   },
