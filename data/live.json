@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T10:27:56+07:00",
+ "updated": "2026-12-01T10:30:55+07:00",
  "window": {
-  "start": "2026-11-30T10:27:56+07:00",
-  "end": "2026-12-01T10:27:56+07:00",
+  "start": "2026-11-30T10:30:55+07:00",
+  "end": "2026-12-01T10:30:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 186
+   "items": 189
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 75
+   "items": 76
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 123
+   "items": 63,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 182
+   "items": 181
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -455,6 +458,42 @@
    ]
   },
   {
+   "id": "253bfadd25e0",
+   "title": "NurfaiziMundur dari Komisaris Bayan (BYAN), Begini Alasannya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BYAN"
+   ],
+   "summary": "Nurfaizi Suwandi mengundurkan diri dari Komisaris Independen PT Bayan Resources Tbk. (BYAN).",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-11-30T11:40:06+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261130113228-17-789660/nurfaizimundur-dari-komisaris-bayan--byan--begini-alasannya",
+     "title": "NurfaiziMundur dari Komisaris Bayan (BYAN), Begini Alasannya"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-11-30T11:40:06+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261130113228-17-789660/nurfaizi-mundur-dari-komisaris-bayan--byan--begini-alasannya",
+     "title": "Nurfaizi Mundur dari Komisaris Bayan (BYAN), Begini Alasannya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T12:20:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSDF2VVRaRy1teGp6X1hKN2N2SFZQajNqZjFBb2tLbHI1MUx3OUF5bGVoUjJkV0N2dURuLXIzTDVCNGRGQkpueC0tZGJteVg1YUlXWFU2VXJxN010bzJranhEcVJSQWxJdXA4ams0TEhDbnh0cnRIdWdrSVNUekNTMk52VXBGUkN3UXpaUjAyU21RMnRCWDlBbnNyVDZaRVg5Z0Z2ZjVScVJWSXA2VGZpWWY2NDhNZ9IBrgFBVV95cUxPTEo4NzFKWTJjVjJyVjI3dXBjc3JmcFNqS3VvT0M1MDdqeEEzd1BGUGhuZUR5OGl5UlVmTnpHbGd5RGtHR1RRNjd4cVg2NEx5TnROLWN3SGhVX0I1TTNwcTdFTWphSXBJbngyM2hlTFRCRW5zTFpSTkl3NjNRajJmQ1RPZWlzTWdURlhyMEZZWkFwLTk1MmpybzQzeWJhUU9lbUp4M1Z3bmJhdlc1Z2c?oc=5",
+     "title": "Mertua Kapolri Mengundurkan Diri dari Komisaris Independen Bayan Resources (BYAN)"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T10:27:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObU0tTDd1RlRSRUpWNGNRSjZ1MndvZHRpWUlNOUpjc0ZnUm9jWURTbXFncXN0QjdUeHJIV0RlS094VmtLLUgxeHdSdGlxZW9GQ2s2M1ktWWxMX0Z5QjBXSkIxTkpXUTMtTW45cU1tdURkbTVTbnYyVkxUOFBIWGVxX21OaUFQYVJSQ1RkOFNZdTBVdTBmRXdNZzRGT3FYNHdSVXY0ZUgtekhvSk1sME1TOVJ3VVoxQQ?oc=5",
+     "title": "Komisaris Bayan (BYAN) Nurfaizi Suwandi Mundur, Bisnis Jalan Terus"
+    }
+   ]
+  },
+  {
    "id": "b480145021e1",
    "title": "S&P DJI Hapus Sejumlah Saham Indonesia dari Indeks Mulai 21 Desember",
    "category": "Regulasi",
@@ -645,36 +684,6 @@
      "time": "2026-12-01T00:44:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTV9GTE1kSk16ajJGcy1RTzNKRm9ieWNqTVE1S1FUMFBsZld1SFdlcTM5YllVdkJNVkdweUpZakxKZlJPX1Jycl9ZQUpFWmtXc0lYdy1td1JQM01qNFkxNklaSTBveTdwbHRySkRpcWpxQ0tRUHNMMDJFYmR1MzhKbzZ4QkdZb25IY3Nza2hmOEp1NWI4VjR6ZlpXb0VQbFpMZnN2MWN6bUIyallSeVphZ1FlbnZlRTlsMk92VU45U3lzbDQ?oc=5",
      "title": "KAI Jajaki Prinsipal dengan Cina hingga Jepang untuk Benahi Produksi INKA"
-    }
-   ]
-  },
-  {
-   "id": "253bfadd25e0",
-   "title": "NurfaiziMundur dari Komisaris Bayan (BYAN), Begini Alasannya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BYAN"
-   ],
-   "summary": "Nurfaizi Suwandi mengundurkan diri dari Komisaris Independen PT Bayan Resources Tbk. (BYAN).",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-30T11:40:06+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261130113228-17-789660/nurfaizimundur-dari-komisaris-bayan--byan--begini-alasannya",
-     "title": "NurfaiziMundur dari Komisaris Bayan (BYAN), Begini Alasannya"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-30T11:40:06+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261130113228-17-789660/nurfaizi-mundur-dari-komisaris-bayan--byan--begini-alasannya",
-     "title": "Nurfaizi Mundur dari Komisaris Bayan (BYAN), Begini Alasannya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T12:20:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSDF2VVRaRy1teGp6X1hKN2N2SFZQajNqZjFBb2tLbHI1MUx3OUF5bGVoUjJkV0N2dURuLXIzTDVCNGRGQkpueC0tZGJteVg1YUlXWFU2VXJxN010bzJranhEcVJSQWxJdXA4ams0TEhDbnh0cnRIdWdrSVNUekNTMk52VXBGUkN3UXpaUjAyU21RMnRCWDlBbnNyVDZaRVg5Z0Z2ZjVScVJWSXA2VGZpWWY2NDhNZ9IBrgFBVV95cUxPTEo4NzFKWTJjVjJyVjI3dXBjc3JmcFNqS3VvT0M1MDdqeEEzd1BGUGhuZUR5OGl5UlVmTnpHbGd5RGtHR1RRNjd4cVg2NEx5TnROLWN3SGhVX0I1TTNwcTdFTWphSXBJbngyM2hlTFRCRW5zTFpSTkl3NjNRajJmQ1RPZWlzTWdURlhyMEZZWkFwLTk1MmpybzQzeWJhUU9lbUp4M1Z3bmJhdlc1Z2c?oc=5",
-     "title": "Mertua Kapolri Mengundurkan Diri dari Komisaris Independen Bayan Resources (BYAN)"
     }
    ]
   },
@@ -2321,6 +2330,22 @@
    ]
   },
   {
+   "id": "2749849673df",
+   "title": "kinerja 2027",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T09:21:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBtMHkydmd4YzBuMGNpemktZjJEN3hIWXVDNWxzbmxhSHZERjdWM1c1eWZSOE9KbmJPVXBEQ05RRm9ScEtILVdZdXpfY1RMVUdCLXcwWGdDdUh2S1ZXWHc?oc=5",
+     "title": "kinerja 2027"
+    }
+   ]
+  },
+  {
    "id": "22283ccb206a",
    "title": "MedcoEnergi Catat Perkembangan Kinerja Bisnis pada 9M 2026",
    "category": "Kinerja",
@@ -2907,22 +2932,6 @@
      "time": "2026-11-30T10:34:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNDQxRFFRb25NN0NwYmdHSldyNTBGTVI5Rm5CWDIya2tvLU82Y1lzVmwzY3hJbXhuMjBDMUtid3c5ZG1aSWJNSTFWd21iMW5VZGRuNE5aZU9pOUZ6REFNdTE5M01nTXhwUHo2ZDlDMVg3cVZfVmFHLUdGSDhjZ0dhb0dsdjMwTWRTU2xQUWs0VzFPR2w2cC1yaWFpcVJzQQ?oc=5",
      "title": "BYAN Tarik Surat Perubahan Komite Audit, Manajemen Bilang Begini"
-    }
-   ]
-  },
-  {
-   "id": "bd892f36b2be",
-   "title": "Daftar Rekomendasi OECD Untuk Tingkatkan Pendapatan RI",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Organisation for Economic Co-operation and Development (OECD) merilis sejumlah rekomendasi untuk meningkatkan pendapatan bagi Indonesia. Rekomendasi t",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-11-30T10:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129249/daftar-rekomendasi-oecd-untuk-tingkatkan-pendapatan-ri",
-     "title": "Daftar Rekomendasi OECD Untuk Tingkatkan Pendapatan RI"
     }
    ]
   },
@@ -3979,22 +3988,6 @@
      "time": "2026-11-30T10:47:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNEttYXBwQWYzTW8xeE1wTjhXbWlSb0dBMURGT0NFblBOWnE4MmRGVTFPdlhmMERVZEdKYXN0cGlEMEVtcWhrX25MZGwyZnFuX1ItdHpnWkFYd2tQcmNWLVFKd19CUnJvejNfV2QxX18zekVVNFFkaTlKYzVWUEZBbkRSTGJXckZZM0VoNHBodEJYS3lGTm5TTERBQjNZVjJReEIzYUp0WlZiR3ctSmVhNE9ieEstc0FWeUHSAbIBQVVfeXFMUE9faW9xOFp4MDdiakR0d2xEM0QwWkNXVl91NFVTelkxU3IwV2xfVXQxbkZaVEhRMlNDbHZCUEYzLVRXY1ZDejZxaVZPWjVEbGRYVkltNXd4S3BncEpsOXowMmJ0VTlTb2dnUUM5WjJmSGQyZnZ6OE9GUXVXR2xTVU9jVkkyV1VEUzRaNHhMSlF2ZVZLNHJyaHNySWNLVnp4NjFMM25JWU01SWNtYjUtN1VIUQ?oc=5",
      "title": "Di Tengah Tekanan Dolar AS dan Ekspektasi The Fed, Emas Menguat Tipis di Awal Pekan"
-    }
-   ]
-  },
-  {
-   "id": "ddebd97d96cf",
-   "title": "Jika ke Standalone, Asing Berpotensi Tarik Rp110 T dari Pasar Saham RI",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Potensi dana asing yang keluar dari pasar modal Indonesia jika klasifikasi pasar saham nasional dikelompokkan ke dalam standalone market mencapai US$3-6 miliar.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-30T10:30:21+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261130093516-17-789605/jika-ke-standalone-asing-berpotensi-tarik-rp110-t-dari-pasar-saham-ri",
-     "title": "Jika ke Standalone, Asing Berpotensi Tarik Rp110 T dari Pasar Saham RI"
     }
    ]
   }
