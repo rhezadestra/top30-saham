@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T11:58:19+07:00",
+ "updated": "2026-12-01T12:01:19+07:00",
  "window": {
-  "start": "2026-11-30T11:58:19+07:00",
-  "end": "2026-12-01T11:58:19+07:00",
+  "start": "2026-11-30T12:01:19+07:00",
+  "end": "2026-12-01T12:01:19+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 203
+   "items": 101,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +53,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 137
+   "items": 65,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 169,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -646,6 +656,54 @@
    ]
   },
   {
+   "id": "f217973fe5e0",
+   "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "BRMS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T18:39:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNE94UEN4d2ctbWtzQ0tIUVgzRTRXZXJ5Sks3M2dzNkdZUkRnVEpIenJneDB2ZDFLTmdvbUlyZVBjY3dKTzRhdzFhUkVqbzF2T0ktdlU4VVV0UlI0VDVIcDhjRW9LT2o1Z1hBZ1pQdkVJeS0xUGNMcTBPbWF4eElqd3JlRG5GN2tQU2FIaDkwQzM4dlc0Vnpud3EteU1oQnprLXhyeWZPcVFkTVhaYjlCeFdvcXVFQdIBrgFBVV95cUxPMlpfZENIVERIdVBFMFFYaVpNeHNHUEc2WmNTSGlNLXlZN1lMWlZJWEZDaVdUb2tVT3ZmanhZWDlOLTZPc1FVNF9GMl8yTVowd0hkbDlxWU0yUnBDZjgzUDA3T0ZMd2VFZGdQZTdIOTU5RndNNHNQTk5VdzZubVBCQkdyWXJCT2xNMmdOMXBFTWVXWHVMV2JrU0otdU5la2N2MlpBbGJ2bDNWclFpR0E?oc=5",
+     "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-11-30T20:34:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWGZJNkdKOHRMSmdTLVFha2xoeU1yNVVkX21uNEtpX3F1cy1ranN1QVhWZzBpQkFOM0tWYWlTTXZsWGFEUldBSFBuWG1fTXZmMEJ0VUhzQndQYkVITGkxTVhVc1ZNc295WFJYVkI0T0w0cVZRZE9aUEc3YXM1Q3F6VFp3?oc=5",
+     "title": "Prahara Saham Bumi Resources Minerals (BRMS)"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T09:38:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA3QWp5ZnpqejBNaUhXZFBYMlFvbmNCamUyUVhLNTh4c3M2MURzcXpHQi1NQWNKbXNKRVY4WTQxcldvV1JGN2FNTkdJTE1pZVpRWGg1X2FQX056YUd6UjRNLU5FYw?oc=5",
+     "title": "Tambang Emas di Poboya Beroperasi, Kinerja BRMS Berpotensi Mendaki"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T09:43:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kNmNmZXRhVVdaN0RkZkh4Z25ObGxEZk5aa3RILXZ4RmZUNE5aeGk1VWVubnA5TVJXTnhxZFAzcVFVX0hrU0pveFhrMDRBQzhOLTNKanpfTGJsTHFsTm8tbVowQ21xaDhraFl6Vw?oc=5",
+     "title": "Bumi Resources Minerals (BRMS) Fokus Garap Tambang Bawah Tanah"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T11:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYjRGcW9XOVJHX1FxakVTcVNfUlhFSDFiLWtTS3JOYUl2VU1KTjk1b3NXU1RZYmI0UlFua3M4SEFhRG96RlltM05GY2w2eTBBZk5UdWZtdzBOZzNCTG1Lbk5STFBiSlJ4NF9xb2hSTEM4YlNtdFJVYmZLT3NRaFlFUXZuVQ?oc=5",
+     "title": "BRMS Menambang Pertumbuhan dari Bawah Tanah"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T12:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMllGcmVKR2VZeXJRdkFuRWI2OFZDelR2Ukhub1ZDTXAwOWNmU0YzUGstdnJkTjhRQXlqeG1CTVYtSmJyUTNnd3JXaFJBSXdHR1VwWVd0clJfbllsNXEtQ3BGaUZRQVVHSHZqS2RSc0MxbzU4ZmRYdlpuMFVpUjlEZ3I1VTNBOXM?oc=5",
+     "title": "Bos BRMS Ungkap Dampak 70% Pendapatan ke Negara"
+    }
+   ]
+  },
+  {
    "id": "810b8c65218b",
    "title": "Sarana Multi Infrastruktur (SMI) Cetak Laba Bersih Rp1,98 Triliun per September 2026",
    "category": "Kinerja",
@@ -693,48 +751,6 @@
      "time": "2026-12-01T11:01:32+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNk9ZZVk4N0pwUmZEZmYzeXZYc3JSdTZKLXA1WllHdXJ5Z0hvcnVudXZPRmVzUFo4bWd5UWRmeDFJWmhubFlpX1pnVTNuLWpIUXUyeWNfaUVfWkxWMTZFQnEwZ3hqM1NWbGkwZHN2ZngteG1sVHlZUVFHOU9qMXBqU1VsYUswMmVNNzJqWFdjOEg2VnhVanRxSkw1RmJvbXZUYVRyUFJQNnNSWExlaWfSAacBQVVfeXFMTjhoNl9yN2VpRG5FbV9waDhUcU9hRE9XNjZLdWlZbjIxejFGc0dfa1Izal9kOXhiYWVCZDBrYzRyd09YdERHTC1GVlZXa1VPQjc4M2NPV0dZSzZSbXRNYkh6bkIxaVFXQ3ZjSkVHMlBGMUFWSndfZjBkOXVGN3JOYnlBX3l6ZmF4NzAxQjVSRWpVcGRzU3lnSzlUOU94bE9tcjY0aE1lYmc?oc=5",
      "title": "Laba PaninBank Tumbuh Tipis 2,7% Jadi Rp 2,25 Triliun hingga Kuartal III-2026"
-    }
-   ]
-  },
-  {
-   "id": "f217973fe5e0",
-   "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "BRMS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T18:39:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNE94UEN4d2ctbWtzQ0tIUVgzRTRXZXJ5Sks3M2dzNkdZUkRnVEpIenJneDB2ZDFLTmdvbUlyZVBjY3dKTzRhdzFhUkVqbzF2T0ktdlU4VVV0UlI0VDVIcDhjRW9LT2o1Z1hBZ1pQdkVJeS0xUGNMcTBPbWF4eElqd3JlRG5GN2tQU2FIaDkwQzM4dlc0Vnpud3EteU1oQnprLXhyeWZPcVFkTVhaYjlCeFdvcXVFQdIBrgFBVV95cUxPMlpfZENIVERIdVBFMFFYaVpNeHNHUEc2WmNTSGlNLXlZN1lMWlZJWEZDaVdUb2tVT3ZmanhZWDlOLTZPc1FVNF9GMl8yTVowd0hkbDlxWU0yUnBDZjgzUDA3T0ZMd2VFZGdQZTdIOTU5RndNNHNQTk5VdzZubVBCQkdyWXJCT2xNMmdOMXBFTWVXWHVMV2JrU0otdU5la2N2MlpBbGJ2bDNWclFpR0E?oc=5",
-     "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-11-30T20:34:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWGZJNkdKOHRMSmdTLVFha2xoeU1yNVVkX21uNEtpX3F1cy1ranN1QVhWZzBpQkFOM0tWYWlTTXZsWGFEUldBSFBuWG1fTXZmMEJ0VUhzQndQYkVITGkxTVhVc1ZNc295WFJYVkI0T0w0cVZRZE9aUEc3YXM1Q3F6VFp3?oc=5",
-     "title": "Prahara Saham Bumi Resources Minerals (BRMS)"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T09:38:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA3QWp5ZnpqejBNaUhXZFBYMlFvbmNCamUyUVhLNTh4c3M2MURzcXpHQi1NQWNKbXNKRVY4WTQxcldvV1JGN2FNTkdJTE1pZVpRWGg1X2FQX056YUd6UjRNLU5FYw?oc=5",
-     "title": "Tambang Emas di Poboya Beroperasi, Kinerja BRMS Berpotensi Mendaki"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T09:43:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kNmNmZXRhVVdaN0RkZkh4Z25ObGxEZk5aa3RILXZ4RmZUNE5aeGk1VWVubnA5TVJXTnhxZFAzcVFVX0hrU0pveFhrMDRBQzhOLTNKanpfTGJsTHFsTm8tbVowQ21xaDhraFl6Vw?oc=5",
-     "title": "Bumi Resources Minerals (BRMS) Fokus Garap Tambang Bawah Tanah"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T11:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYjRGcW9XOVJHX1FxakVTcVNfUlhFSDFiLWtTS3JOYUl2VU1KTjk1b3NXU1RZYmI0UlFua3M4SEFhRG96RlltM05GY2w2eTBBZk5UdWZtdzBOZzNCTG1Lbk5STFBiSlJ4NF9xb2hSTEM4YlNtdFJVYmZLT3NRaFlFUXZuVQ?oc=5",
-     "title": "BRMS Menambang Pertumbuhan dari Bawah Tanah"
     }
    ]
   },
@@ -3149,6 +3165,22 @@
    ]
   },
   {
+   "id": "2746d3183fd3",
+   "title": "BPS Catat Ekspor RI Tembus US$27,38 M di Oktober 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Badan Pusat Statistik (BPS) melaporkan nilai ekspor Indonesia pada bulan Oktober 2026 tercatat sebesar US$27,83 miliar naik 15,08% dibandingkan dengan",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T11:59:40+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129391/bps-catat-ekspor-ri-tembus-us-27-38-m-di-oktober-2026",
+     "title": "BPS Catat Ekspor RI Tembus US$27,38 M di Oktober 2026"
+    }
+   ]
+  },
+  {
    "id": "566f5a9b8fed",
    "title": "Impor Nonmigas dari China Capai US$85,52 Miliar, Mesin Elektrik Mendominasi",
    "category": "Makro",
@@ -4153,22 +4185,6 @@
      "time": "2026-11-30T14:35:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPM2IzeUJzUUJDWldaaHdBemJ6dTFDRVdFUjRkdzBmYTdkZFhUa3E0cE1vNE1RRTZIU1ZiVVJlTWVTb1cyM0NtTk5JRE5nbDBicUlJY2ViVnIwSXVmRXpaeU5qbEU1NGxCa3RCc3Q3NHhGR3gxRTVhbVpodHZLdENPa2M2Ylk3RGhYTlBPa21fZ2FpZ1dIOV92bUlvZG9MLVN0MkhOWm42Vk81SW5YRTRRMy1wcENReWZFdWVhanFucm1Xak1kMHc?oc=5",
      "title": "Kemenperin Dorong Penggunaan Motor Listrik di Instansi Pemerintah dan BUMN"
-    }
-   ]
-  },
-  {
-   "id": "c826dc95df4f",
-   "title": "LPS Kerek Bunga Penjaminan ke 4,25% usai BI Rate 6%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "LPS naikkan bunga penjaminan simpanan rupiah menjadi 4,25% setelah BI Rate naik.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-30T14:12:57+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261130114512-17-789729/lps-kerek-bunga-penjaminan-ke-425-usai-bi-rate-6",
-     "title": "LPS Kerek Bunga Penjaminan ke 4,25% usai BI Rate 6%"
     }
    ]
   }
