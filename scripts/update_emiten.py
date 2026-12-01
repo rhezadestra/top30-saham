@@ -45,8 +45,26 @@ def from_stockanalysis():
     return list(out.values())
 
 
+def from_tradingview():
+    body = json.dumps({"filter": [{"left": "type", "operation": "in_range", "right": ["stock", "dr", "fund"]}],
+                       "markets": ["indonesia"], "symbols": {"query": {"types": []}, "tickers": []},
+                       "columns": ["name", "description", "type", "exchange"], "sort": {"sortBy": "name", "sortOrder": "asc"},
+                       "range": [0, 3000]}).encode()
+    req = urllib.request.Request("https://scanner.tradingview.com/indonesia/scan", data=body,
+                                 headers={"User-Agent": UA, "Content-Type": "application/json", "Origin": "https://www.tradingview.com"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        d = json.load(r)
+    out = []
+    for row in d.get("data", []):
+        name, desc, typ, exch = row["d"]
+        if exch == "IDX" and re.fullmatch(r"[A-Z]{4}", name or "") and typ == "stock":
+            out.append({"k": name, "n": (desc or "").strip()})
+    print("tradingview total", d.get("totalCount"))
+    return out
+
+
 def main():
-    for name, fn in (("idx", from_idx), ("stockanalysis", from_stockanalysis)):
+    for name, fn in (("idx", from_idx), ("tradingview", from_tradingview), ("stockanalysis", from_stockanalysis)):
         try:
             rows = fn()
             print(name, len(rows))
