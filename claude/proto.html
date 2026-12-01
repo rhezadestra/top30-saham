@@ -468,7 +468,6 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     </section>
     <section class="rs-sec">
       <h2>Trending Stocks</h2>
-      <p class="hint" id="px-src"></p>
       <div class="trend" id="rs-trend"></div>
     </section>
     <section class="rs-sec">
@@ -941,7 +940,6 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function renderTrend() {
     const box = $("rs-trend"); if (!box) return;
     const tk = PX && PX.tickers ? Object.entries(PX.tickers) : [];
-    $("px-src").textContent = PX ? "Prices from Yahoo Finance (delayed ~10 min). Fetched " + fmtTime(PX.updated) + " WIB · " + ago(PX.updated) + "." : "Loading prices…";
     box.innerHTML = tk.map(([k, d]) => '<button class="tr" type="button" data-tk="' + esc(k) + '" aria-pressed="' + (rsTicker === k) + '"><span class="tr-top"><b>' + esc(k) + '</b><span class="pct ' + cls(d.pct) + '">' + pctTxt(d.pct) + '</span></span><span class="px">' + fmtPx(d.price) + "</span>" + line(d, 140, 36, false) + "</button>").join("");
   }
   function pxCard(k) {
