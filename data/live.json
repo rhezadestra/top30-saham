@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T13:17:26+07:00",
+ "updated": "2026-12-01T13:20:27+07:00",
  "window": {
-  "start": "2026-11-30T13:17:26+07:00",
-  "end": "2026-12-01T13:17:26+07:00",
+  "start": "2026-11-30T13:20:27+07:00",
+  "end": "2026-12-01T13:20:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 204
+   "items": 203
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 140
+   "items": 65,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3358,24 +3361,6 @@
    ]
   },
   {
-   "id": "2df280eaf9ae",
-   "title": "Mesin Reli Saham Bumi Resources (BUMI)",
-   "category": "Kinerja",
-   "tickers": [
-    "BUMI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-11-30T13:19:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBhaTRMMkFoY3RXNktaeXczbnRYTUpGMUVnU05lQXRjSGRjZXlkZ0hNR3N3d2pNdHVrU1gxNEJ3R01aRlE3M1h1UmhRb3BaOVI4cF9SeG1rdTFFZUtyVmlMclh4bkk2RHg0bU83bVJ0cGpvVjh2dGdwd2tB?oc=5",
-     "title": "Mesin Reli Saham Bumi Resources (BUMI)"
-    }
-   ]
-  },
-  {
    "id": "51d750d29638",
    "title": "DBS Proyeksi BI Tidak Agresif Kerek Suku Bunga pada 2027",
    "category": "Makro",
@@ -4236,6 +4221,22 @@
      "time": "2026-11-30T17:47:08+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261130172822-17-789833/mantap-mutu-raih-global-tic-and-green-industry-excellence-award",
      "title": "Mantap! MUTU Raih Global TIC and Green Industry Excellence Award"
+    }
+   ]
+  },
+  {
+   "id": "34fc52c72a98",
+   "title": "Menperin Dukung Gas sebagai Bahan Baku Industri dalam RUU Migas",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-11-30T17:43:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNczVHcTdlTGFrWVNYZzQwTkVvVG9DMWE0eVBKRmZ1UHlSM1lrNVlfaU5BMDk5ZDRYZ0dNdTBDb1YyWWs5VjdFd2gyR0hSbExGbld6REJQMmxCQjJoNzhaQUc3T2Z6SlZ6dmdJcVVtN25qaGVfbkVpNjVlS0hISW9CbGNDZnRjRjAyLWt6TmdwTWpaWVdZUVdpWXdQbkd3YWRp?oc=5",
+     "title": "Menperin Dukung Gas sebagai Bahan Baku Industri dalam RUU Migas"
     }
    ]
   }
