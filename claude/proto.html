@@ -1176,8 +1176,12 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
           const data = b.rows, n = Math.max(...data.map((q) => q.length)), w = Math.floor(9000 / n);
           body.push('<w:tbl><w:tblPr><w:tblStyle w:val="TabelRiset"/><w:tblW w:w="5000" w:type="pct"/>' + (b.neg ? '<w:tblBorders>' + ["top","left","bottom","right"].map((d) => '<w:' + d + ' w:val="single" w:sz="12" w:color="' + RED + '"/>').join("") + '</w:tblBorders>' : "") + '</w:tblPr><w:tblGrid>' + Array(n).fill('<w:gridCol w:w="' + w + '"/>').join("") + "</w:tblGrid>" +
             data.map((row, ri) => "<w:tr>" + Array.from({ length: n }, (_, ci) => {
-              const neg = ri > 0 && (b.negCols[ci] || b.negRows[ri]);
-              return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (neg && ci === 0 || (neg && b.negCols[ci]) ? '<w:tcBorders><w:left w:val="single" w:sz="18" w:color="' + RED + '"/></w:tcBorders>' : "") +
+              const neg = ri > 0 && (b.neg || b.negCols[ci] || b.negRows[ri]);
+              const RB = (d) => '<w:' + d + ' w:val="single" w:sz="12" w:color="' + RED + '"/>';
+              let bd = "";
+              if (b.neg) bd = (ri === 0 ? RB("top") : "") + (ci === 0 ? RB("left") : "") + (ri === data.length - 1 ? RB("bottom") : "") + (ci === n - 1 ? RB("right") : "");
+              else if (neg && (ci === 0 || b.negCols[ci])) bd = RB("left");
+              return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (bd ? "<w:tcBorders>" + bd + "</w:tcBorders>" : "") +
                 (ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="F3F5F8"/>' : neg ? '<w:shd w:val="clear" w:color="auto" w:fill="FBE8E3"/>' : "") + "</w:tcPr>" + para(inl(row[ci] || "", { b: ri === 0, sz: 18 })) + "</w:tc>";
             }).join("") + "</w:tr>").join("") + "</w:tbl>");
           body.push(para(""));
