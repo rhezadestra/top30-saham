@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T07:14:23+07:00",
+ "updated": "2026-12-01T07:20:24+07:00",
  "window": {
-  "start": "2026-11-30T07:14:23+07:00",
-  "end": "2026-12-01T07:14:23+07:00",
+  "start": "2026-11-30T07:20:24+07:00",
+  "end": "2026-12-01T07:20:24+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,23 +37,29 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 182
+   "items": 183
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 68
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 51,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 107
+   "items": 109
   },
   "Investor.id": {
    "via": "google",
-   "items": 184
+   "items": 85,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -297,6 +303,52 @@
    ]
   },
   {
+   "id": "5c93768377b0",
+   "title": "Ekonom BSI Proyeksi Inflasi Tahunan Melandai Jadi 3,13% di November 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kalangan ekonom memperkirakan laju inflasi pada bulan November akan melambat seiring dengan volatilitas harga pangan yang lebih terkendali dan harga b",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T10:10:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeHJfTk1LM242QV9iNE13bjVkcG14LWxxREZCb3FVQm5mdWhmLXBwWDlMZnRxd092cUFCY3hlSHNLWjc2NnExXzRYNFVQQkowQkpTVXJxa0sxOUpPZzh5eUJ6UGdYY2M4NkJOa1p6SGQxYnoyT2tOWkhDWHNQQWpqcDlhWU1xUmRsSllEc0lOaEdDRHMyWTFvTzZGSWRYQVdwVlFYZ01LVkfSAaIBQVVfeXFMTnlfWGF0VndHSVJaaWNPWGRPZG4yQ2tyRUR2WXBaWmhxRzQ3aUtiZV9salZLS1pFYVpYY3VSNU1QWDUyaFJ3Y3ZPUG9LMTV6Q1lPQ3E5LVlPQ2l4Yks3a1BkeTFHX2paaGp4YUZ6MGNtQ1ZNLTgtN3FDVFFTYzR2WllBSjh6cHNkZWtoeVJ0UWJSb3ROVjR5cE5zQUtjSnhGdVB3?oc=5",
+     "title": "Ekonom BSI Proyeksi Inflasi Tahunan Melandai Jadi 3,13% di November 2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-11-30T16:14:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTEVEU2hHREF2RHZkQWxQM0xNOFNVTkRCSlY1eGdEOXFoSWdMamVHYXZIdHl1QmdSazU1RGZUUkVvQU1EWmU0M19mb2hpTkhSNEZxYVM4SjlNRmJORUZkWGt4Y1d0RWU2QTMtTzA1dUNfYWNlZGtiamFmc210cWdVcUFmMFBLb09TZ2hqQW1WM0lha3h2eDlWc1hkNUZfVVQzSVdtcEFNMWxBbUk4d1c3eEptSV9sZWVCaVp2Mm1GNHNoMFd6NUFV?oc=5",
+     "title": "Harga Pangan hingga Emas Turun, Ekonom Proyeksi Inflasi November 2026 Melandai"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-11-30T16:49:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPa2hNMkRzMVQ0YVRKV0ZZcFpiZkpWYVdESTB0YnpqQ3hyTjV6NG94NVdQd3VKUVE4MlZWYTdjNTcxbGhYNy14ajg2a2pJejE3VXJBWXZ6Y3dKbEUxbUxSZlc1QlBLb0dOdXZaV0puTjBYOUk1cGM5cjMyVnRqa2twakNHcHhJTEdyVDdKNk1IVlhtVU5LRXF0NDUwUFpBVGh2TXVmcXpqTHFHRXlTYUVpdGZsWnM?oc=5",
+     "title": "Harga Pangan Turun, Inflasi Diperkirakan Melandai ke 0,01% pada November 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T17:07:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONlgwRjJSZm5DbmE1Z0hnQ0Q2S2RXOHdJeV9YeW44WTR4NTFsSDNOOWNFTzJJeWc2Zmk0VzJSMVA2V0dac0g5RjBNVFRJamdnQVR1di1VMmNxWERXZ1d1eEIwenVZVjVMZzNhX0p3R1NuaXZIQTV5YzFkbFZOZ2dMOHZVa1AwNlA4MXRaTmlyTURyV1hmZ3F2LUg3OXQ4STlpYUd0S3ltYmx0UVZaVWfSAacBQVVfeXFMTnZDeTg2b2Ytd2pyVV9JYV9FRjVfRndZVFBDbGVIdG9GYW9OS3U3Rjh3clU2TXpNeWJvRTdZcXRBOHlmVzhlTFJwQm1QRnQtMkk2a2N4M2tQckhWVjVxNnZDY1dGUWVmcm9Sd2JEV05GeEdIMWlMaEcyMUhOdHI0cnFReG5Hb1hxRnF1ZnM2N2UwaVJnb3dqVlh3Rlc4TmhqenZ6cGlvNXc?oc=5",
+     "title": "Inflasi November Diramal Melandai Jadi 3,08%, Tertahan Penurunan Harga Pangan"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T17:43:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUnpnU2FXRG1lR0E1cVBuM2YxZk9fWjA4c1pTVGNta0NPb21lYkdYSktFdV9iU3dGaFFfd2o4SzNQM21CRzhDM3hORXpOOE5KWExmNzRrcllpLXdIZHVOTDh3Vm1ZRXc5dVRjTUk2V2Z0eU83c2ZsSC1sMmJna2ZJZER0bmVsUVR2TGd5Rjk3dGREUGV1SHh1aDBMdFVQRmdHazV5UHNtaEt3ZVZ6c2FOT01kONIBrAFBVV95cUxPd0FFXzJDRTRSTTMteEtZVnZGU000OWRORzdOOEJaNWxubm8wc1Z0a29oamZ2ZnZxb2RtTzFNNS1vbXQxOV83WnlLUVE0NEhCQlFXSnRzYjBGNnNqMjZDTXgyeUhJR05nZmhHakQxa3Eya1ZDM3JCVXhHekRMMUVVMFdjVEZ0Yl9Xc2RMbXVtX29XRXBTQjkxVEdTQ2ZHUVotRVF4VW5EdTJvdWU4?oc=5",
+     "title": "Harga Pangan Bergejolak dan Emas Turun, Inflasi Bulanan November Diprediksi 0,01%"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T07:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129340/harga-pangan-stabil-ekonom-ramal-laju-inflasi-november-melambat",
+     "title": "Harga Pangan Stabil, Ekonom Ramal Laju Inflasi November Melambat"
+    }
+   ]
+  },
+  {
    "id": "8c509f7141d4",
    "title": "Pengendali Lepas 25% Saham Nusa Konstruksi (DGIK) di Harga Rp 199 Per Saham",
    "category": "Aksi korporasi",
@@ -339,42 +391,39 @@
    ]
   },
   {
-   "id": "5c93768377b0",
-   "title": "Ekonom BSI Proyeksi Inflasi Tahunan Melandai Jadi 3,13% di November 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "id": "44ae64861eff",
+   "title": "SMBC Indonesia Bidik Go Private, Siapkan Tender Offer Saham di Harga Rp 4.500",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SMBC",
+    "BTPN"
+   ],
+   "summary": "PT Bank SMBC Indonesia Tbk (BTPN) bakal melaksanakan go private dan delisting saham dari Bursa Efek Indonesia (BEI). (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "Kontan",
-     "time": "2026-11-30T10:10:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeHJfTk1LM242QV9iNE13bjVkcG14LWxxREZCb3FVQm5mdWhmLXBwWDlMZnRxd092cUFCY3hlSHNLWjc2NnExXzRYNFVQQkowQkpTVXJxa0sxOUpPZzh5eUJ6UGdYY2M4NkJOa1p6SGQxYnoyT2tOWkhDWHNQQWpqcDlhWU1xUmRsSllEc0lOaEdDRHMyWTFvTzZGSWRYQVdwVlFYZ01LVkfSAaIBQVVfeXFMTnlfWGF0VndHSVJaaWNPWGRPZG4yQ2tyRUR2WXBaWmhxRzQ3aUtiZV9salZLS1pFYVpYY3VSNU1QWDUyaFJ3Y3ZPUG9LMTV6Q1lPQ3E5LVlPQ2l4Yks3a1BkeTFHX2paaGp4YUZ6MGNtQ1ZNLTgtN3FDVFFTYzR2WllBSjh6cHNkZWtoeVJ0UWJSb3ROVjR5cE5zQUtjSnhGdVB3?oc=5",
-     "title": "Ekonom BSI Proyeksi Inflasi Tahunan Melandai Jadi 3,13% di November 2026"
+     "time": "2026-11-30T18:19:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTVo5bXJ5X2JPM0U3bUozTGhvY2owZm1JdWdZTjJPcWxLZ1MwZ051bGVJS3d5YTF4cldMTzBqZVpkUUdxc1MwZkZFczhHRWo2WGlRZWpzT3BSTk5heHhteTcxejZnNXdYRUloS0o4RjktcUNMVjJZTVoyUkY4bEk5cnJsOXotY3hnNXJJQUk2eTFzS0NhMFBmRXg1Si1nWWs0LVZWckNwb3c0RWhwZGxz0gGoAUFVX3lxTE5tbmp5YnF3Tml5OWlBRjlXcjRiZ1NlZFEwbmFPZlI4YXh2T0VETGFWWTRqbHk0cUw3WWZxZ1lOTjVCOXBEYXpNX185TGpuc0cwQlMwTWlya25MSjRCNl94NTFyMDRUYlFNV0JqVF96MTQzUDZ3ZmVCWDBNVXV5bTRESW9sR2RBbVpUS0poVUU1ZlV5bUlabHFtcHF0QUZ0RUREdXVBcl8wZQ?oc=5",
+     "title": "SMBC Indonesia Bidik Go Private, Siapkan Tender Offer Saham di Harga Rp 4.500"
     },
     {
      "media": "Bisnis",
-     "time": "2026-11-30T16:14:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTEVEU2hHREF2RHZkQWxQM0xNOFNVTkRCSlY1eGdEOXFoSWdMamVHYXZIdHl1QmdSazU1RGZUUkVvQU1EWmU0M19mb2hpTkhSNEZxYVM4SjlNRmJORUZkWGt4Y1d0RWU2QTMtTzA1dUNfYWNlZGtiamFmc210cWdVcUFmMFBLb09TZ2hqQW1WM0lha3h2eDlWc1hkNUZfVVQzSVdtcEFNMWxBbUk4d1c3eEptSV9sZWVCaVp2Mm1GNHNoMFd6NUFV?oc=5",
-     "title": "Harga Pangan hingga Emas Turun, Ekonom Proyeksi Inflasi November 2026 Melandai"
+     "time": "2026-11-30T19:11:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUFJNNURuYzJ4b216SVVPRUVEQnh3NHZxQ3FXM2p1M1MtOE1wZ3lrZDFpNjRXbWF3YW1lVG9Ha2NuVE1ERUkySkk4X2NTa3Q4WHNhdzd0MGRjNXJBLVZyTGl4UFZmRTF1OWFWc05uZk1rMFJ2a25NTDBNT21VaTJPdF9sejJMU09rU1llc1ZMR1BWRDZCSkZTZXlsX0VsTnNSRWNZMlhyaEo3MzA0dGo1WEh5bFZNUVdBbk41LUQ0bC1mTkI4TDdz?oc=5",
+     "title": "SMBC Indonesia (BTPN) Umumkan Harga Tender Offer Go Private Rp4.500 per Saham"
     },
     {
-     "media": "Investor.id",
-     "time": "2026-11-30T16:49:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPa2hNMkRzMVQ0YVRKV0ZZcFpiZkpWYVdESTB0YnpqQ3hyTjV6NG94NVdQd3VKUVE4MlZWYTdjNTcxbGhYNy14ajg2a2pJejE3VXJBWXZ6Y3dKbEUxbUxSZlc1QlBLb0dOdXZaV0puTjBYOUk1cGM5cjMyVnRqa2twakNHcHhJTEdyVDdKNk1IVlhtVU5LRXF0NDUwUFpBVGh2TXVmcXpqTHFHRXlTYUVpdGZsWnM?oc=5",
-     "title": "Harga Pangan Turun, Inflasi Diperkirakan Melandai ke 0,01% pada November 2026"
+     "media": "IDX Channel",
+     "time": "2026-12-01T05:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/go-private-smbc-indonesia-btpn-sodorkan-harga-penawaran-2-kali-lipat",
+     "title": "Go Private, SMBC Indonesia (BTPN) Sodorkan Harga Penawaran 2 Kali Lipat"
     },
     {
-     "media": "Kontan",
-     "time": "2026-11-30T17:07:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONlgwRjJSZm5DbmE1Z0hnQ0Q2S2RXOHdJeV9YeW44WTR4NTFsSDNOOWNFTzJJeWc2Zmk0VzJSMVA2V0dac0g5RjBNVFRJamdnQVR1di1VMmNxWERXZ1d1eEIwenVZVjVMZzNhX0p3R1NuaXZIQTV5YzFkbFZOZ2dMOHZVa1AwNlA4MXRaTmlyTURyV1hmZ3F2LUg3OXQ4STlpYUd0S3ltYmx0UVZaVWfSAacBQVVfeXFMTnZDeTg2b2Ytd2pyVV9JYV9FRjVfRndZVFBDbGVIdG9GYW9OS3U3Rjh3clU2TXpNeWJvRTdZcXRBOHlmVzhlTFJwQm1QRnQtMkk2a2N4M2tQckhWVjVxNnZDY1dGUWVmcm9Sd2JEV05GeEdIMWlMaEcyMUhOdHI0cnFReG5Hb1hxRnF1ZnM2N2UwaVJnb3dqVlh3Rlc4TmhqenZ6cGlvNXc?oc=5",
-     "title": "Inflasi November Diramal Melandai Jadi 3,08%, Tertahan Penurunan Harga Pangan"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T17:43:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUnpnU2FXRG1lR0E1cVBuM2YxZk9fWjA4c1pTVGNta0NPb21lYkdYSktFdV9iU3dGaFFfd2o4SzNQM21CRzhDM3hORXpOOE5KWExmNzRrcllpLXdIZHVOTDh3Vm1ZRXc5dVRjTUk2V2Z0eU83c2ZsSC1sMmJna2ZJZER0bmVsUVR2TGd5Rjk3dGREUGV1SHh1aDBMdFVQRmdHazV5UHNtaEt3ZVZ6c2FOT01kONIBrAFBVV95cUxPd0FFXzJDRTRSTTMteEtZVnZGU000OWRORzdOOEJaNWxubm8wc1Z0a29oamZ2ZnZxb2RtTzFNNS1vbXQxOV83WnlLUVE0NEhCQlFXSnRzYjBGNnNqMjZDTXgyeUhJR05nZmhHakQxa3Eya1ZDM3JCVXhHekRMMUVVMFdjVEZ0Yl9Xc2RMbXVtX29XRXBTQjkxVEdTQ2ZHUVotRVF4VW5EdTJvdWU4?oc=5",
-     "title": "Harga Pangan Bergejolak dan Emas Turun, Inflasi Bulanan November Diprediksi 0,01%"
+     "media": "IDX Channel",
+     "time": "2026-12-01T05:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTURXNWtzTWdsTllIY3U4ZVZybUdYbWttOHo0VGtwOURWVG9aaThQNWxPUldZMUdITXJFZ1JTRnlaaDc2alI3ZnpVelV6QjlvMjRWUVJ2SGNQZ2o0UUxUSm12VHoxWjhVOU9XeHZ5QTM3RmpvOTUtaE5NZ0I1R2N2aWtEcTYtaURZd294YlZ6WjFyNlU1dzZFQ3gwdlFKRTVNX1UxMWdqYWN0ZWvSAbABQVVfeXFMT3U4d1NGMVhOMXJzMzVxZzgya2l3bzlja1JLa24tMnF2Q0JXYmlOQ0hYemw1bTBsYUwxaFVNYzNDc2hDd01hYk9xUThKSnpUQkxGUHpJZ1A4WXRlUDZyQTVOZ2gyX25Ec1E2eUxVVXI4czVsU2wtTllOXzNDV1lxZDVEbWh1Z1pIRWluR0FLYzU3bXNINzN5R3BBSWdsWF9JMFBudWs5QVlQR3ZxU2JYbDQ?oc=5",
+     "title": "Go Private, SMBC Indonesia (BTPN) Sodorkan Harga Penawaran 2 Kali Lipat"
     }
    ]
   },
@@ -409,37 +458,6 @@
    ]
   },
   {
-   "id": "44ae64861eff",
-   "title": "SMBC Indonesia Bidik Go Private, Siapkan Tender Offer Saham di Harga Rp 4.500",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMBC",
-    "BTPN"
-   ],
-   "summary": "PT Bank SMBC Indonesia Tbk (BTPN) bakal melaksanakan go private dan delisting saham dari Bursa Efek Indonesia (BEI). (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T18:19:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTVo5bXJ5X2JPM0U3bUozTGhvY2owZm1JdWdZTjJPcWxLZ1MwZ051bGVJS3d5YTF4cldMTzBqZVpkUUdxc1MwZkZFczhHRWo2WGlRZWpzT3BSTk5heHhteTcxejZnNXdYRUloS0o4RjktcUNMVjJZTVoyUkY4bEk5cnJsOXotY3hnNXJJQUk2eTFzS0NhMFBmRXg1Si1nWWs0LVZWckNwb3c0RWhwZGxz0gGoAUFVX3lxTE5tbmp5YnF3Tml5OWlBRjlXcjRiZ1NlZFEwbmFPZlI4YXh2T0VETGFWWTRqbHk0cUw3WWZxZ1lOTjVCOXBEYXpNX185TGpuc0cwQlMwTWlya25MSjRCNl94NTFyMDRUYlFNV0JqVF96MTQzUDZ3ZmVCWDBNVXV5bTRESW9sR2RBbVpUS0poVUU1ZlV5bUlabHFtcHF0QUZ0RUREdXVBcl8wZQ?oc=5",
-     "title": "SMBC Indonesia Bidik Go Private, Siapkan Tender Offer Saham di Harga Rp 4.500"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-11-30T19:11:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUFJNNURuYzJ4b216SVVPRUVEQnh3NHZxQ3FXM2p1M1MtOE1wZ3lrZDFpNjRXbWF3YW1lVG9Ha2NuVE1ERUkySkk4X2NTa3Q4WHNhdzd0MGRjNXJBLVZyTGl4UFZmRTF1OWFWc05uZk1rMFJ2a25NTDBNT21VaTJPdF9sejJMU09rU1llc1ZMR1BWRDZCSkZTZXlsX0VsTnNSRWNZMlhyaEo3MzA0dGo1WEh5bFZNUVdBbk41LUQ0bC1mTkI4TDdz?oc=5",
-     "title": "SMBC Indonesia (BTPN) Umumkan Harga Tender Offer Go Private Rp4.500 per Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T05:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/go-private-smbc-indonesia-btpn-sodorkan-harga-penawaran-2-kali-lipat",
-     "title": "Go Private, SMBC Indonesia (BTPN) Sodorkan Harga Penawaran 2 Kali Lipat"
-    }
-   ]
-  },
-  {
    "id": "8a078180a02a",
    "title": "Cum Date Mulai Hari Ini! 5 Saham Bagi Dividen Desember 2026, Yield ASGR & AADI 11%",
    "category": "Aksi korporasi",
@@ -466,6 +484,36 @@
      "time": "2026-11-30T09:48:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1Jcl96eW94SlByNFlFZmJ4RS1QT09QMjU4Wnc4VzF5eFBLV2p2dkM3eTBBTXltV2lKblhFaUVmSkJBTTJvVlpSeWJ6R1FPNEU5cEVteDN1OEp6cUpHbWM3T3dRT3phWHBEWUlCLVJPQVlrNVllTDJTdzl1WG9RM2s?oc=5",
      "title": "2 Emiten Masuk Cum Date Dividen Hari Ini"
+    }
+   ]
+  },
+  {
+   "id": "7d5e405ee052",
+   "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ADRO"
+   ],
+   "summary": "PT Alamtri Resources Indonesia Tbk (ADRO) mengumumkan dividen jumbo kepada pemegang saham. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T05:08:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOangzUFJ6RDJ0UDJsWmlrY1dMYlYtZm16Vlpkb3JJN2xLakplYkdkVVQ5WTdrOE1vR3V6dEFuX2YwODJFYzFPckxha0hUeFhVb3I4dlFiS3F6WUY1TWRlbWdRTWl6OGhEV2g1SjA1ZlRhaTVGN281a3hrS1Z2bDdOQ2pMcllrcU9PUmJlRFo2VFRxQWtydFlJYVJMUFI5STZnMmhTc3M0Rl9wYl9XcXJfWWxacw?oc=5",
+     "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T05:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/alamtri-adro-bagikan-dividen-interim-usd350-juta-disalurkan-desember-2026",
+     "title": "Alamtri (ADRO) Bagikan Dividen Interim USD350 Juta, Disalurkan Desember 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T05:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVTNpNHBBR2VBenNOcjcxSi0xdDE1ai1FNXB4ZFJjODNIbENPcUl0WGJhTFB0UW9iRGJTakl4Y01YMVEzRXRvVFUtX0YtQkVUeUczV2s5XzBoOWFSU1pnblRFOEh4MXpQbWQ1OG9PMnRXdU51VDloeWtrSTlFanBwc29zZm8tb1RrX2lIc0d0M0Utb284WnZJZWZWeG9OUWhONGFsS1Bubm9ES0NuanlVVHV30gG3AUFVX3lxTE9EVnVkaG1CVW84RV9ueEc3VWk0d3AxUEVFNnhDUG9DWV9sYTNTR1V0Nl9lR3VaWE8ybjBtNWttWlRnV2JiemdMcFJFX2o3MjNXTzYtYVk5d3NfWTdGMTE5a19HTmdhVHJEaXBxQ2ZLNExtS0d3c1VZUFpfX2VoYXVjUlVHWmN0MmVkWTNtTUxiWjJkQ1lxdTEtOFFjU1VSX1V1ajBvLVlMZU5iQmFsWkVCTnNsZERqNA?oc=5",
+     "title": "Alamtri (ADRO) Bagikan Dividen Interim USD350 Juta, Disalurkan Desember 2026"
     }
    ]
   },
@@ -552,30 +600,6 @@
      "time": "2026-11-30T14:05:00+07:00",
      "url": "https://www.idxchannel.com/news/40-miliar-batang-rokok-ilegal-beredar-di-masyarakat-bea-cukai-kejahatan-yang-rugikan-negara",
      "title": "40 Miliar Batang Rokok Ilegal Beredar di Masyarakat, Bea Cukai: Kejahatan yang Rugikan Negara"
-    }
-   ]
-  },
-  {
-   "id": "7d5e405ee052",
-   "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ADRO"
-   ],
-   "summary": "PT Alamtri Resources Indonesia Tbk (ADRO) mengumumkan dividen jumbo kepada pemegang saham. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T05:08:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOangzUFJ6RDJ0UDJsWmlrY1dMYlYtZm16Vlpkb3JJN2xLakplYkdkVVQ5WTdrOE1vR3V6dEFuX2YwODJFYzFPckxha0hUeFhVb3I4dlFiS3F6WUY1TWRlbWdRTWl6OGhEV2g1SjA1ZlRhaTVGN281a3hrS1Z2bDdOQ2pMcllrcU9PUmJlRFo2VFRxQWtydFlJYVJMUFI5STZnMmhTc3M0Rl9wYl9XcXJfWWxacw?oc=5",
-     "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T05:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/alamtri-adro-bagikan-dividen-interim-usd350-juta-disalurkan-desember-2026",
-     "title": "Alamtri (ADRO) Bagikan Dividen Interim USD350 Juta, Disalurkan Desember 2026"
     }
    ]
   },
@@ -1031,6 +1055,30 @@
    ]
   },
   {
+   "id": "bc96bda1023f",
+   "title": "Perluas Jaringan, Jantra Grupo (KAQI) Buka Tujuh Cabang Baru Sepanjang 2026",
+   "category": "Kinerja",
+   "tickers": [
+    "KAQI"
+   ],
+   "summary": "PT Jantra Grupo Indonesia Tbk (KAQI) merampungkan target ekspansi jaringan bengkel Jantra Kakikaki dengan membuka cabang ke-29 di Magelang. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T06:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perluas-jaringan-jantra-grupo-kaqi-buka-tujuh-cabang-baru-sepanjang-2026",
+     "title": "Perluas Jaringan, Jantra Grupo (KAQI) Buka Tujuh Cabang Baru Sepanjang 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T06:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUGxYeDNCUm1NamtQS1Y2YVZxU2p4YUM5TklrTVM0SDdyWTZmZm5xaExqdWEtUVItV05HckpiX2VJZmlrSURIZlRrVG5KRURBTTgteTVfOHhtWmdaVndvaGNLcnFrODE1VC1jYlNQTXBvaFNxaERHYVZ4SmJvdThBZTVhamdEb0pNR2JhMzNWNm95bWYtYnNqSEZXRi1RNG94dWZ5ZUdTVENMdncwUTZiM9IBtgFBVV95cUxQTFJFN1k0cWZQcGRIYU00WFV1U2VpeElIbkVJM0F3Qk5ud3M5bUh6ZXhiNkwzbUtGd0l1LU1WOEdDLTZoY2VwWk1iTG93TV9jUzZwOEZuemd4UVNiRlM3NkY1R0xuYXc1cFYwSTMwZzk1RG9KV1l3Mi1MZkstYnh1Tkd4Rk9kbmxON0ZiRUdNMmEybXF1QnhOWXlsTlhRQXNjeUhINHYwVEVPNUtwbzd2VnpOYnd2UQ?oc=5",
+     "title": "Perluas Jaringan, Jantra Grupo (KAQI) Buka Tujuh Cabang Baru Sepanjang 2026"
+    }
+   ]
+  },
+  {
    "id": "95158cead056",
    "title": "Bank IBK Indonesia (AGRS) Andalkan Laba Ditahan untuk Naik Kelas ke KBMI 2",
    "category": "Kinerja",
@@ -1165,6 +1213,28 @@
      "time": "2026-12-01T05:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdTN0ZnROU3hkd01jVXpFcmZ1VHA0TXRJZGZIWFJvOFRWRlZPOHA1Q2pSYndrT1JWWlpMY1paeHRYdk10eEYwczBfZEd4Z3JtWlIyRnY0a0xRMjYweFlRTkI4eVNVb2hmZ1liTk9yUVhpaFhndjh3RmNSbDVJaGlkY2VyS0xSbVZYTEF3N1d6VERPbEV2YTBGMkg1anU3Z0ZYckhmb3dmV19zQjlpTDQ2bGZSNU10WjZVLWw0ZkYtcm13dGtUM2djN2ltbzhUNUNkcFE?oc=5",
      "title": "ICA-CEPA Resmi Berlaku, Ekspor RI ke Kanada Diproyeksi Tembus Rp217 Triliun pada 2030"
+    }
+   ]
+  },
+  {
+   "id": "10b55ff563d7",
+   "title": "KA Bandara Layani Penumpang dari Bogor Mulai Hari Ini, Tarif Promo Rp85.000",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "KAI Commuter memperluas layanan Commuter Line Bandara Soekarno-Hatta (Basoetta) hingga Stasiun Bogor mulai 1 Desember 2026. (Foto: IMG)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T04:30:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ka-bandara-layani-penumpang-dari-bogor-mulai-hari-ini-tarif-promo-rp85000",
+     "title": "KA Bandara Layani Penumpang dari Bogor Mulai Hari Ini, Tarif Promo Rp85.000"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T04:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOa1ZQM0RSLXhmZk9nM2ozZjY4azRYQmdmNWZyU0Vrbk5HdXhZSUdWVFpqSTNZQnFDdEZCMEFnZGYzaHlPQzNKTXhnWjRZUVREN0FsX29ONzV3Y2RnZ0dUZTI5c0NWM25QLTNlMmFWZk0zOTFJR01HVERPSGE5cmVzSjdUT3BTRmdEUUJVR2RBbEhMNjlKTnMxemVxWlJCSmVMejY5YVhUaldFUWZXUHVv0gG0AUFVX3lxTE8yWDRCd05Rel9faHlOQjdZREF0OE1BanBOOXU1ckxMdTJCRTlZd2pVMjRJNmpCcTNlQUdXemVseWk0ams0ejdoVnhUN1l2WU1TZ3BDOUNtSWhRMi1fVWVFZTg0UFVYdWZoSjFieEZHVEMyQ2ZXVFNLaGFwdkdma0dISVFMOFRkRkhqcUtQU3JHbHh1MTZNRjZlVUQ5WDlVT1g1UzJIUG9VN0RBY2prYTZvWUJjVA?oc=5",
+     "title": "KA Bandara Layani Penumpang dari Bogor Mulai Hari Ini, Tarif Promo Rp85.000"
     }
    ]
   },
@@ -1958,6 +2028,24 @@
    ]
   },
   {
+   "id": "068d091d77eb",
+   "title": "Emiten Lo Kheng Hong Gajah Tunggal (GJTL) Tambah 2 Lini Usaha",
+   "category": "Kinerja",
+   "tickers": [
+    "GJTL"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T07:15:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTGRUdkZkMmZyNGtRRFdEOFcyaW81NHVZQzNnaUYycW5XclJQMFhEV0l2VTYwTWw0WFNEWjhjRXdZRUtxZkloSE1kVUk1RlkzZHV5aXptbU84QUpZX2hZeFdRb2xWakE3VUVnWHNtYXlJSDFjRTI0eEtPZ3VreFdvV1NYcHNPTHFNam9VNXZacGkwWFhxbjliR09Ua1FfZ1RkQ0NiUmNCbXhtZDloWFROMw?oc=5",
+     "title": "Emiten Lo Kheng Hong Gajah Tunggal (GJTL) Tambah 2 Lini Usaha"
+    }
+   ]
+  },
+  {
    "id": "6fbd3e5fe48b",
    "title": "Emas dan Tembaga dalam Cengkeraman, Laba Melejit 392%",
    "category": "Kinerja",
@@ -2006,24 +2094,6 @@
      "time": "2026-12-01T06:00:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPY05wRXNFTlZvTmg2V2ZQeDVBLUsteGRnNGQ4b0gtQkZlMzBjMUtBbjdudnFFS2xXeUNyRnYtWDlIc0lKSzlhMjZrdlduR3Fia0liYTh4OEFpRFJnNnBxdWlDaFNyLTFheEpXeWpDV3lPamV6TmxoWldQMHU3R1pKR3V6NWJFNVFSSWNUMmd4QmxnMmRyNGZR?oc=5",
      "title": "Pasien Non-BPJS Topang Kinerja Medikaloka Hermina Tbk (HEAL)"
-    }
-   ]
-  },
-  {
-   "id": "bc96bda1023f",
-   "title": "Perluas Jaringan, Jantra Grupo (KAQI) Buka Tujuh Cabang Baru Sepanjang 2026",
-   "category": "Kinerja",
-   "tickers": [
-    "KAQI"
-   ],
-   "summary": "PT Jantra Grupo Indonesia Tbk (KAQI) merampungkan target ekspansi jaringan bengkel Jantra Kakikaki dengan membuka cabang ke-29 di Magelang. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T06:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perluas-jaringan-jantra-grupo-kaqi-buka-tujuh-cabang-baru-sepanjang-2026",
-     "title": "Perluas Jaringan, Jantra Grupo (KAQI) Buka Tujuh Cabang Baru Sepanjang 2026"
     }
    ]
   },
@@ -2697,6 +2767,22 @@
    ]
   },
   {
+   "id": "ee605c7820e9",
+   "title": "Wall Street Berakhir Menguat Seiring Pemulihan Saham Alphabet dan Emiten AI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T06:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMzVCSzlkd2U4VXNQS3Z5dE5DSVJhaDBVWnNSSkdGdGhNYlVqdzZRZk9QX0U1enJLbHNGSy1pRkk1MXlWOWJRTXRKT0ExeVVZY0NDRWpwb09mNTNfVkN2eDc4YTBiU1BlelJaR1dMeWJHRzdPZnY4OXZkS2JHajhBTGZwVzl5NjNDYTlvU2F6TW5Ob1RHZ3Y4UWNjeElyWXhHQVZxSmtHM3JWbW1EZXdYZEZBUS3SAboBQVVfeXFMTzVwVWV5YW5oZ09hb2swUEs4ZnZPem9tWXhlNGVxcGJQck1EUTZMbm5xYVI1TTFZMlQzOEZ4NFJ3QW5zR3VORUhJbGJpbTQ1RWp3VVlIZ01sNm5jVElzV0NTSmR4QllrTHVHOUU1QkE3WFZqZTVESFl0YWQ0ZnI4LWF2ZXoyNnlMMzMxa0Q0UWRIQ3BrZWdZUmVweUgzd1N3eXZrSTRnN3QzNzF1dUFySjFIczI2cTk3RU93?oc=5",
+     "title": "Wall Street Berakhir Menguat Seiring Pemulihan Saham Alphabet dan Emiten AI"
+    }
+   ]
+  },
+  {
    "id": "b14976ce9027",
    "title": "Harga Minyak Ambruk, Catat Kerugian Bulanan Pertama Sejak Juni",
    "category": "Makro",
@@ -2725,22 +2811,6 @@
      "time": "2026-12-01T04:36:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5OTVhQcHZKUGRrUWRlNTEya0N4N1NtMnJjTEpKbERQbjk0QkNFUXhER2RFMm1Cd3Y3eE56SEVuWm1ycFV3VWxNZV9uT2V5YkFodWNj?oc=5",
      "title": "PBPH"
-    }
-   ]
-  },
-  {
-   "id": "10b55ff563d7",
-   "title": "KA Bandara Layani Penumpang dari Bogor Mulai Hari Ini, Tarif Promo Rp85.000",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "KAI Commuter memperluas layanan Commuter Line Bandara Soekarno-Hatta (Basoetta) hingga Stasiun Bogor mulai 1 Desember 2026. (Foto: IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T04:30:00+07:00",
-     "url": "https://www.idxchannel.com/economics/ka-bandara-layani-penumpang-dari-bogor-mulai-hari-ini-tarif-promo-rp85000",
-     "title": "KA Bandara Layani Penumpang dari Bogor Mulai Hari Ini, Tarif Promo Rp85.000"
     }
    ]
   },
