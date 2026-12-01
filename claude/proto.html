@@ -448,13 +448,17 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       <p class="hint">Topik yang Anda simpan di News muncul di sini. Beri status dan catatan.</p>
       <div id="rs-ideas" style="display:grid;gap:10px"></div>
     </section>
-    <section class="rs-sec" id="rs-report-sec" hidden>
-      <div id="rs-report"></div>
-    </section>
     <section class="rs-sec">
       <h2>Riwayat riset</h2>
       <div id="rs-history" style="display:grid;gap:8px"></div>
     </section>
+  </div>
+</main>
+
+<main id="view-report" hidden>
+  <div class="gutter" style="padding-block:14px 24px">
+    <button class="btn ghost" type="button" data-close-rep>← Kembali ke Research</button>
+    <div id="rs-report" style="margin-top:14px"></div>
   </div>
 </main>
 
@@ -937,9 +941,9 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     }).join("") : "";
   }
   function setView(v) {
-    $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research";
+    $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
-    document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === v ? "page" : "false"));
+    document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" ? "research" : v) ? "page" : "false"));
     if (v === "research") renderResearch();
     window.scrollTo(0, 0);
   }
@@ -1007,20 +1011,20 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function reportHTML(r) {
     const sc = r.skor || {};
     const scores = (sc.redflag != null ? "<span>Skor red flag " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Skor manajemen " + esc(sc.manajemen) + "/5</span>" : "");
-    const secs = (r.sections || []).map((x, i) => "<details" + (i === 0 ? " open" : "") + "><summary>" + (i + 1) + ". " + esc(x.judul) + '</summary><div class="md">' + mdToHtml(x.md) + "</div></details>").join("");
+    const secs = (r.sections || []).map((x, i) => "<details open><summary>" + (i + 1) + ". " + esc(x.judul) + '</summary><div class="md">' + mdToHtml(x.md) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<div class="rep"><div class="rep-head"><p class="eyebrow">Laporan riset AI</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("Riset AI") + "</p></div>" +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + secs +
       (src ? '<details><summary>Sumber (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
-      '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>Tutup laporan</button></div>' +
+      '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Kembali</button></div>' +
       '<p class="hint">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. AI bisa keliru; cek angka penting di sumbernya.</p></div>';
   }
   async function openReport(id) {
     const it = (RISET.items || []).find((x) => x.id === id); if (!it) return;
-    openId = id; $("rs-report-sec").hidden = false; $("rs-report").innerHTML = '<p class="hint">Memuat laporan…</p>';
+    openId = id; setView("report"); $("rs-report").innerHTML = '<p class="hint">Memuat laporan…</p>';
     try { $("rs-report").innerHTML = reportHTML(await getReport(it)); }
     catch (e) { $("rs-report").innerHTML = '<p class="hint">Laporan belum bisa dimuat. Coba lagi sebentar lagi.</p>'; }
-    $("rs-report-sec").scrollIntoView({ behavior: "smooth", block: "start" });
+    window.scrollTo(0, 0);
   }
   function dlButtons(id) {
     return dlApi ? '<button class="btn ghost" type="button" data-dl="md" data-id="' + esc(id) + '">Unduh .md</button><button class="btn ghost" type="button" data-dl="html" data-id="' + esc(id) + '">Unduh .html</button>' : "";
@@ -1092,7 +1096,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   $("view-research").addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]"); if (o) { openReport(o.dataset.open); return; }
     const d = e.target.closest("[data-dl]"); if (d) { download(d.dataset.id, d.dataset.dl, d); return; }
-    if (e.target.closest("[data-close-rep]")) { openId = null; $("rs-report-sec").hidden = true; $("rs-history").scrollIntoView({ behavior: "smooth" }); }
+
   });
   // Perkiraan kemajuan dari lama berjalan (riset biasanya ±20 menit); berhenti di 95% sampai laporan benar-benar masuk.
   const EST_MS = 20 * 60000;
@@ -1106,6 +1110,10 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       el.querySelector(".peta").textContent = left > 1 ? "Perkiraan sisa ±" + left + " menit." : left === 1 ? "Perkiraan sisa ±1 menit." : "Hampir selesai, sedang merapikan laporan…";
     });
   }
+  $("view-report").addEventListener("click", (e) => {
+    const d = e.target.closest("[data-dl]"); if (d) { download(d.dataset.id, d.dataset.dl, d); return; }
+    if (e.target.closest("[data-close-rep]")) { openId = null; setView("research"); setTimeout(() => $("rs-history").scrollIntoView(), 50); }
+  });
   setInterval(tickProgress, 3000);
   setInterval(() => { if (document.visibilityState === "visible") loadRiset(); }, 30000);
   loadRiset();
