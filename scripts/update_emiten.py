@@ -37,6 +37,8 @@ def from_stockanalysis():
             out.setdefault(k, {"k": k, "n": n.strip()})
         if len(out) > 500:
             break
+    ks = sorted(out)
+    print("sa rentang:", ks[:3], ks[-3:], "total:", re.findall(r'(?:resultsCount|count|total)[":]+(\d+)', html)[:5], "api:", sorted(set(re.findall(r'/api/[a-zA-Z0-9/_?=&.-]+', html)))[:10])
     if len(out) < 500:
         i = html.find("BBCA")
         print("contoh:", len(html), html[max(0, i - 300):i + 300].replace("\n", " ") if i >= 0 else html[:600])
@@ -48,7 +50,7 @@ def main():
         try:
             rows = fn()
             print(name, len(rows))
-            if len(rows) > 500:
+            if len(rows) > 800:
                 rows = sorted({r["k"]: r for r in rows}.values(), key=lambda r: r["k"])
                 json.dump({"updated": datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="seconds"), "source": name, "items": rows},
                           open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
