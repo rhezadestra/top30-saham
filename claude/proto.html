@@ -425,7 +425,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         <button class="btn" id="rs-make" type="button">Buat riset</button>
       </div>
       <p class="upd-status" id="rs-msg" role="status" hidden></p>
-      <p class="hint">Buat riset menjalankan Claude Opus 5.5: 9 analisis (laporan lengkap, kinerja, tanda bahaya, moat, valuasi, katalis, manajemen, bull vs bear, checklist pemula) dari sumber publik terbaru. Biasanya 15–30 menit.</p>
+      <p class="hint">Buat riset menyusun 9 analisis (laporan lengkap, kinerja, tanda bahaya, moat, valuasi, katalis, manajemen, bull vs bear, checklist pemula) dari sumber publik terbaru. Biasanya 15–30 menit.</p>
     </section>
     <section class="rs-sec">
       <h2>Trending stock</h2>
@@ -1004,7 +1004,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const scores = (sc.redflag != null ? "<span>Skor red flag " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Skor manajemen " + esc(sc.manajemen) + "/5</span>" : "");
     const secs = (r.sections || []).map((x, i) => "<details" + (i === 0 ? " open" : "") + "><summary>" + (i + 1) + ". " + esc(x.judul) + '</summary><div class="md">' + mdToHtml(x.md) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
-    return '<div class="rep"><div class="rep-head"><p class="eyebrow">Laporan riset AI</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc(r.model || "Claude") + "</p></div>" +
+    return '<div class="rep"><div class="rep-head"><p class="eyebrow">Laporan riset AI</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("Riset AI") + "</p></div>" +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + secs +
       (src ? '<details><summary>Sumber (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
       '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>Tutup laporan</button></div>' +
@@ -1023,7 +1023,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function renderHistory() {
     const box = $("rs-history"); if (!box) return;
     const pend = readPending();
-    const p = Object.entries(pend).map(([k, t]) => '<div class="hist pending"><div class="hist-top"><span class="tk">' + esc(k) + "</span><b>Sedang dibuat oleh Claude Opus 5.5…</b><span class=\"when\">mulai " + esc(fmtTime(new Date(t).toISOString())) + "</span></div><p>Biasanya 15–30 menit. Kartu ini mengecek hasilnya sendiri.</p></div>").join("");
+    const p = Object.entries(pend).map(([k, t]) => '<div class="hist pending"><div class="hist-top"><span class="tk">' + esc(k) + "</span><b>Riset sedang dibuat…</b><span class=\"when\">mulai " + esc(fmtTime(new Date(t).toISOString())) + "</span></div><p>Biasanya 15–30 menit. Kartu ini mengecek hasilnya sendiri.</p></div>").join("");
     const items = (RISET.items || []).map((it) => '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + "</span></div>" +
       (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Buka</button>' + dlButtons(it.id) + "</div></div>").join("");
     box.innerHTML = p + items || '<p class="empty">Belum ada riset. Ketik kode saham di atas, lalu ketuk Buat riset.</p>';
@@ -1031,7 +1031,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 
   // Ekspor: Markdown dan HTML mandiri.
   function toMarkdown(r) {
-    const head = "# Riset " + r.kode + " · " + (r.nama || "") + "\n\n" + fmtFull(r.at) + " · " + (r.model || "Claude") + "\n\n" + (r.ringkas ? "> " + r.ringkas + "\n\n" : "");
+    const head = "# Riset " + r.kode + " · " + (r.nama || "") + "\n\n" + fmtFull(r.at) + " · " + ("Riset AI") + "\n\n" + (r.ringkas ? "> " + r.ringkas + "\n\n" : "");
     const sc = r.skor || {};
     const skor = (sc.redflag != null || sc.manajemen != null) ? "Skor red flag: " + (sc.redflag ?? "-") + "/10 · Skor manajemen: " + (sc.manajemen ?? "-") + "/5\n\n" : "";
     const body = (r.sections || []).map((x, i) => "## " + (i + 1) + ". " + x.judul + "\n\n" + x.md.trim() + "\n").join("\n");
@@ -1044,7 +1044,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const secs = (r.sections || []).map((x, i) => "<h2>" + (i + 1) + ". " + esc(x.judul) + "</h2>" + mdToHtml(x.md)).join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riset ' + esc(r.kode) + "</title><style>" + css + "</style></head><body>" +
-      "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(fmtFull(r.at)) + " · " + esc(r.model || "Claude") +
+      "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(fmtFull(r.at)) + " · " + esc("Riset AI") +
       (sc.redflag != null ? " · Skor red flag " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Skor manajemen " + esc(sc.manajemen) + "/5" : "") + "</p>" +
       (r.ringkas ? '<p class="sum">' + inlineMd(r.ringkas) + "</p>" : "") + secs + "<h2>Sumber</h2><ol>" + src + '</ol><p class="note">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru.</p></body></html>';
   }
@@ -1070,7 +1070,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     try {
       await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: RESEARCH_TRIGGER, text: "KODE: " + k }, { cache: false });
       pend[k] = Date.now(); writePending(pend); renderHistory();
-      rsMsg("Riset " + k + " dimulai dengan Claude Opus 5.5. Biasanya 15–30 menit; laporan muncul sendiri di Riwayat riset.", "ok");
+      rsMsg("Riset " + k + " sedang dibuat. Biasanya 15–30 menit; laporan muncul sendiri di Riwayat riset.", "ok");
     } catch (err) {
       const code = err && err.code;
       rsMsg({
