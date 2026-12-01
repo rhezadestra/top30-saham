@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T11:04:28+07:00",
+ "updated": "2026-12-01T11:07:27+07:00",
  "window": {
-  "start": "2026-11-30T11:04:28+07:00",
-  "end": "2026-12-01T11:04:28+07:00",
+  "start": "2026-11-30T11:07:27+07:00",
+  "end": "2026-12-01T11:07:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 185
+   "items": 146,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 78
+   "items": 79
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 129
+   "items": 64,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 179
+   "items": 180
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -703,6 +709,36 @@
    ]
   },
   {
+   "id": "64c735b2670c",
+   "title": "Diburu Investor Asing Jelang Rights Issue, Begini Proyeksi Saham Bank BSI (BRIS)",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BRIS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T08:23:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZEZTSFRzWUhRdTBKeHl2WEhpMDBjeUxaa3lsX2RmeWUyekxyN2xOVnBuZE9MVUgzMUtMR3ltR3pZdTdWUE51aUN6UXhoZWZwcWJuakFQTjdjM0hwNzNlRE5fZkhmc3ZhTHFJdFZqRFc3a2E2N3plN09CZUxmb3pLR1A4R05oRFFXY1hlVDZkNFNaYkVGc1liQ3B1UF9oZkxZZFc5UU9tYVlFVktVYWVpd295ZnUxRkZmMDNFa3p1V0w0RHNEZGdfOENBVQ?oc=5",
+     "title": "Diburu Investor Asing Jelang Rights Issue, Begini Proyeksi Saham Bank BSI (BRIS)"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T08:23:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNVlYeUV1X1JObVktVDVqeXF1TWZYLTFRMW5PUXYtc2xiUnVVdUNaSk5JQ0t0YzVCYTlEWTdZNGNGNzJBMFNYZnJQTXhvUE5jUUJybHZKNDlFMHpmbnJsMGo5OUpFLWJaVmtOcEdsREo5bVgyeFJfTFlEbTBJMmc1SVJ2eG8wcl85WWU1dlhRRlJwNlYtMkRRa21OMUl1YTF3ZXhXSWlpNkxhRFFoeWN0ag?oc=5",
+     "title": "Diburu Investor Asing Jelang Rights Issue, Begini Proyeksi Saham Bank BSI (BRIS)"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T11:04:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQVJ1ZFRuWkt2LXRiLTh5bU51aVBZMGNveUt5Q1BaSDdVdm4wcF9OMnlQQU40ZlZlUncxMEtVTGpqVllDSUpGZGpic3hDSU5xeW91NkM2alZ2OG5DRVVEcDVuZ2FPV0RzeE9vTFBHdFFpbzVhcjBVekNMVnFRTFMwbTVLOGo3aGVyV2R0UHNBeHM3aU5ZMjU1cGszS0lUb0Z5RGhZN0xqaw?oc=5",
+     "title": "BSI (BRIS) Rancang Rights Issue, Bidik Free Float 20,8%"
+    }
+   ]
+  },
+  {
    "id": "41744d087fc8",
    "title": "Darya-Varia (DVLA) Tebar Dividen Interim Rp89,6 Miliar, Yield Sentuh 5,1 Persen",
    "category": "Aksi korporasi",
@@ -1120,30 +1156,6 @@
      "time": "2026-12-01T07:27:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM3JsR3NlRE1ZNUthcU12NTZGOUM4cjdZZjBKUEZKTy1TemNSa3o4S3drQnFmQ1pzRUQxZy1GWlBZUF9obzlXZ1NkSjhvNVRUQlo3alBkOWlYRkI0ZXpzNE9RdXhGT091N3E3RmV4U2NRY2hweGZReC1raHVNWTcxNEpaeGNZd3Y3T1RfbHAxOUhmcGlTb3RHQldFYkNSeUI0WVJybW5Lb1gwLWF4WTVENkt4Z2hCQ2dVcnp4M1NITGo5OEN1Wjh4Z1gwONIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
      "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
-    }
-   ]
-  },
-  {
-   "id": "64c735b2670c",
-   "title": "Diburu Investor Asing Jelang Rights Issue, Begini Proyeksi Saham Bank BSI (BRIS)",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BRIS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T08:23:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZEZTSFRzWUhRdTBKeHl2WEhpMDBjeUxaa3lsX2RmeWUyekxyN2xOVnBuZE9MVUgzMUtMR3ltR3pZdTdWUE51aUN6UXhoZWZwcWJuakFQTjdjM0hwNzNlRE5fZkhmc3ZhTHFJdFZqRFc3a2E2N3plN09CZUxmb3pLR1A4R05oRFFXY1hlVDZkNFNaYkVGc1liQ3B1UF9oZkxZZFc5UU9tYVlFVktVYWVpd295ZnUxRkZmMDNFa3p1V0w0RHNEZGdfOENBVQ?oc=5",
-     "title": "Diburu Investor Asing Jelang Rights Issue, Begini Proyeksi Saham Bank BSI (BRIS)"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T08:23:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNVlYeUV1X1JObVktVDVqeXF1TWZYLTFRMW5PUXYtc2xiUnVVdUNaSk5JQ0t0YzVCYTlEWTdZNGNGNzJBMFNYZnJQTXhvUE5jUUJybHZKNDlFMHpmbnJsMGo5OUpFLWJaVmtOcEdsREo5bVgyeFJfTFlEbTBJMmc1SVJ2eG8wcl85WWU1dlhRRlJwNlYtMkRRa21OMUl1YTF3ZXhXSWlpNkxhRFFoeWN0ag?oc=5",
-     "title": "Diburu Investor Asing Jelang Rights Issue, Begini Proyeksi Saham Bank BSI (BRIS)"
     }
    ]
   },
@@ -2382,18 +2394,20 @@
    ]
   },
   {
-   "id": "53847db97d79",
-   "title": "OCE BRI: Downgrade MSCI Potensi Tekan Likuiditas Bank",
-   "category": "Regulasi",
-   "tickers": [],
+   "id": "03f02488252d",
+   "title": "Rebalancing Indeks Syariah Ubah Peta, AUTO hingga INCO Dilirik",
+   "category": "Kinerja",
+   "tickers": [
+    "INCO"
+   ],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
-     "media": "Bisnis",
-     "time": "2026-11-30T11:05:39+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVUtKQkJyUDktT1VieGdERU1RNFBvcjB4NU42ZmcxcGRJRTVTcWQ5ZWJCX25DN1BtS1pJdFRQeHo0d0F3alBUTElZeVhmMzN6OWlUMU1QdXh2NVhneTBZSEtVTHYtZ3VScXA0WkwzMEFqZFh1alYwZUFMaVVia29HaDBIT3QwY09zVXI0TzNqTXBIVUJHT2N3WUdOczB5VG9sUjQtcktsaW5iZw?oc=5",
-     "title": "OCE BRI: Downgrade MSCI Potensi Tekan Likuiditas Bank"
+     "media": "Investor.id",
+     "time": "2026-12-01T11:02:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRXlOVFh6eVYyNGcwOE1MbE5EZ1U5ZHBvanlpNjlMYXBnRTZ4QkFiNGRJTHhuWVFEOXFlUm5mSFl0RW96ZnFzcE5RTjZNa2RoaThlZk11T0lZMjlhX3pYUFV4QkxheWJZSzdfZE5sekV1endpTmxGNGRyY0J1bWJMbXZBMkpVa2RzVUQ5YUlGV2NYbkRsSENfaFhtNA?oc=5",
+     "title": "Rebalancing Indeks Syariah Ubah Peta, AUTO hingga INCO Dilirik"
     }
    ]
   },
@@ -3028,6 +3042,22 @@
      "time": "2026-11-30T11:15:03+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261130105103-17-789640/bursa-karbon-ri-makin-ramai-volume-transaksi-hampir-2-juta-ton",
      "title": "Bursa Karbon RI Makin Ramai, Volume Transaksi Hampir 2 Juta Ton"
+    }
+   ]
+  },
+  {
+   "id": "6465c8f39dbe",
+   "title": "BI Buka Keran Likuiditas untuk PT SMI dan PT SMF, Ini Tujuannya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank Indonesia memperluas akses likuiditas dengan memasukkan surat berharga PT SMI dan PT SMF sebagai aset untuk transaksi repo, mendukung lembaga pembiayaan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-01T11:03:38+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261201110057-17-790009/bi-buka-keran-likuiditas-untuk-pt-smi-dan-pt-smf-ini-tujuannya",
+     "title": "BI Buka Keran Likuiditas untuk PT SMI dan PT SMF, Ini Tujuannya"
     }
    ]
   },
