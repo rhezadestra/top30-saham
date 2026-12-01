@@ -449,12 +449,12 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       <h1>Stock Research</h1>
       <div class="ac-wrap" id="ac-wrap">
         <div class="rs-row">
-          <label class="search"><span class="sr-only">Cari saham BEI: kode atau nama emiten</span>
-            <input id="rs-q" type="search" placeholder="Cari kode atau nama, mis. KRAS atau Krakatau" autocomplete="off" autocapitalize="characters" spellcheck="false"
+          <label class="search"><span class="sr-only">Search IDX stocks by ticker or company</span>
+            <input id="rs-q" type="search" placeholder="Search ticker or company, e.g. KRAS or Krakatau" autocomplete="off" autocapitalize="characters" spellcheck="false"
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-list"></label>
-          <button class="btn" id="rs-make" type="button">Buat riset</button>
+          <button class="btn" id="rs-make" type="button">Create Research</button>
         </div>
-        <ul class="ac-list" id="ac-list" role="listbox" aria-label="Saran saham" hidden></ul>
+        <ul class="ac-list" id="ac-list" role="listbox" aria-label="Stock suggestions" hidden></ul>
       </div>
       <p class="upd-status" id="rs-msg" role="status" hidden></p>
     </section>
@@ -470,7 +470,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     </section>
     <section class="rs-sec">
       <h2>My Research List</h2>
-      <p class="hint">Topik yang Anda simpan di News muncul di sini. Beri status dan catatan.</p>
+      <p class="hint">Ideas you save in News appear here. Add a status and notes.</p>
       <div id="rs-ideas" style="display:grid;gap:10px"></div>
     </section>
     <section class="rs-sec">
@@ -482,7 +482,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 
 <main id="view-report" hidden>
   <div class="gutter" style="padding-block:14px 24px">
-    <button class="btn ghost" type="button" data-close-rep>← Kembali ke Research</button>
+    <button class="btn ghost" type="button" data-close-rep>← Back to Research</button>
     <div id="rs-report" style="margin-top:14px"></div>
   </div>
 </main>
@@ -490,10 +490,10 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 <div class="dl-pop" id="dl-pop" hidden role="dialog" aria-modal="true" aria-labelledby="dl-title">
   <div class="dl-box">
     <h3 id="dl-title">Download Report</h3>
-    <p class="hint">Pilih format file.</p>
-    <button class="dl-opt" type="button" data-fmt="docx"><b>Word</b><span>.docx · bisa diedit</span></button>
-    <button class="dl-opt" type="button" data-fmt="pdf"><b>PDF</b><span>.pdf · siap dibaca dan dicetak</span></button>
-    <button class="btn ghost" type="button" data-dlclose style="width:100%">Batal</button>
+    <p class="hint">Choose a file format.</p>
+    <button class="dl-opt" type="button" data-fmt="docx"><b>Word</b><span>.docx · editable</span></button>
+    <button class="dl-opt" type="button" data-fmt="pdf"><b>PDF</b><span>.pdf · ready to read and print</span></button>
+    <button class="btn ghost" type="button" data-dlclose style="width:100%">Cancel</button>
   </div>
 </div>
 
@@ -825,7 +825,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   async function updateNow() {
     if (!mcpApi || Date.now() - lastFire() < COOLDOWN_MS) return;
     const b = $("update-now");
-    b.disabled = true; b.textContent = "Mengirim…";
+    b.disabled = true; b.textContent = "Sending…";
     try {
       await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: REFRESH_TRIGGER }, { cache: false });
       try { localStorage.setItem(LAST_FIRE_KEY, String(Date.now())); } catch (e) {}
@@ -836,9 +836,9 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       const code = err && err.code;
       const msg = {
         approval_required: "Izinkan kartu ini memakai Claude Code Remote agar tombol bisa memicu pembaruan.",
-        not_in_manifest: "Akses Claude Code Remote untuk kartu ini dimatikan. Aktifkan lagi lewat menu Izin kartu.",
+        not_in_manifest: "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu.",
         server_not_connected: "Sambungan Claude Code Remote belum aktif di akun Anda. Tambahkan di Settings → Connectors.",
-        needs_reauth: "Sambungkan ulang Claude Code Remote di Settings → Connectors.",
+        needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors.",
         blocked_by_policy: "Organisasi Anda tidak mengizinkan kartu ini memicu tugas.",
         tool_error: "Tugas pembaruan tidak bisa dijalankan sekarang. Coba lagi beberapa menit lagi."
       }[code] || "Pembaruan belum terkirim. Coba lagi sebentar lagi.";
@@ -856,7 +856,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         const srv = (list.servers || []).find((s) => s.server === CC_SERVER);
         if (srv && srv.tools.length && !srv.tools.some((t) => t.name === "fire_trigger")) return;
       } catch (e) { /* daftar tidak tersedia: tetap tampilkan, panggilan pertama yang menentukan */ }
-      // Prototipe: tombol "Perbarui sekarang" disembunyikan; koneksi dipakai tombol "Buat riset".
+      // Prototipe: tombol "Perbarui sekarang" disembunyikan; koneksi dipakai tombol "Create Research".
     }).catch(() => {});
   }
   $("sort").addEventListener("click", (e) => {
@@ -933,18 +933,18 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function renderTrend() {
     const box = $("rs-trend"); if (!box) return;
     const tk = PX && PX.tickers ? Object.entries(PX.tickers) : [];
-    $("px-src").textContent = PX ? "Harga " + PX.source + ". Diambil " + fmtTime(PX.updated) + " WIB · " + ago(PX.updated) + "." : "Memuat harga…";
+    $("px-src").textContent = PX ? "Prices from Yahoo Finance (delayed ~10 min). Fetched " + fmtTime(PX.updated) + " WIB · " + ago(PX.updated) + "." : "Loading prices…";
     box.innerHTML = tk.map(([k, d]) => '<button class="tr" type="button" data-tk="' + esc(k) + '" aria-pressed="' + (rsTicker === k) + '"><span class="tr-top"><b>' + esc(k) + '</b><span class="pct ' + cls(d.pct) + '">' + pctTxt(d.pct) + '</span></span><span class="px">' + fmtPx(d.price) + "</span>" + line(d, 140, 36, false) + "</button>").join("");
   }
   function pxCard(k) {
     const d = PX && PX.tickers && PX.tickers[k]; if (!d) return "";
     return '<div class="px-head"><span class="px">' + fmtPx(d.price) + '</span><span class="pct ' + cls(d.pct) + '" style="font-size:15px">' + pctTxt(d.pct) + "</span></div>" + line(d, 600, 180, true) +
-      '<div class="px-stats"><span>Tutup kemarin ' + fmtPx(d.prev) + "</span><span>Tertinggi " + fmtPx(d.high) + "</span><span>Terendah " + fmtPx(d.low) + "</span><span>Per " + esc(fmtTime(d.asof)) + " WIB</span></div>";
+      '<div class="px-stats"><span>Prev close ' + fmtPx(d.prev) + "</span><span>High " + fmtPx(d.high) + "</span><span>Low " + fmtPx(d.low) + "</span><span>As of " + esc(fmtTime(d.asof)) + " WIB</span></div>";
   }
   setInterval(() => { if (document.visibilityState === "visible") loadPx(); }, 60000);
   loadPx();
   // ===== Research (prototipe) =====
-  const STATUS = ["Pantau", "Riset", "Selesai"];
+  const STATUS = ["Watch", "Research", "Done"];
   let rsTicker = null;
   function tickerIndex() {
     const idx = {};
@@ -959,22 +959,22 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     $("rs-tickers").innerHTML = top.map(([k, ts]) => '<button class="tk-chip" type="button" data-tk="' + esc(k) + '" aria-pressed="' + (rsTicker === k) + '">' + esc(k) + '<span class="n">' + ts.reduce((n, t) => n + t.nArt, 0) + "</span></button>").join("");
     const ts = rsTicker ? (idx[rsTicker] || []) : [];
     if (!rsTicker) $("rs-card").innerHTML = "";
-    else if (!ts.length) $("rs-card").innerHTML = '<p class="hint">Belum ada berita tentang ' + esc(rsTicker) + " dalam " + state.hours + " jam terakhir.</p>";
+    else if (!ts.length) $("rs-card").innerHTML = '<p class="hint">No news about ' + esc(rsTicker) + " in the last " + state.hours + " hours.</p>";
     else {
       const arts = ts.flatMap((t) => t.sources).sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
       const pts = ts.flatMap((t) => { const a = aiFor(t); return a ? a.points : []; }).slice(0, 6);
       const media = new Set(arts.map((a) => a.media));
-      $("rs-card").innerHTML = '<div class="tk-card"><h3>' + esc(rsTicker) + '</h3>' + pxCard(rsTicker) + '<p class="meta">' + ts.length + " topik · " + arts.length + " artikel · " + media.size + " media</p>" +
-        (pts.length ? '<div class="ai"><p class="ai-h">' + SPARK + "Combined AI Summary</p><ul>" + pts.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" : '<p class="ai-wait">' + SPARK + "Ringkasan AI belum tersedia.</p>") +
+      $("rs-card").innerHTML = '<div class="tk-card"><h3>' + esc(rsTicker) + '</h3>' + pxCard(rsTicker) + '<p class="meta">' + ts.length + " topics · " + arts.length + " articles · " + media.size + " media</p>" +
+        (pts.length ? '<div class="ai"><p class="ai-h">' + SPARK + "Combined AI Summary</p><ul>" + pts.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" : '<p class="ai-wait">' + SPARK + "AI summary not available yet.</p>") +
         '<ul class="tk-arts">' + arts.slice(0, 8).map((a) => '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener"><span><b style="font-size:12.5px;color:var(--accent)">' + esc(a.media) + "</b><br>" + esc(a.title || "") + '</span><span class="when">' + esc(when(a.time)) + "</span></a></li>").join("") + "</ul>" +
-        '<button class="btn ghost" type="button" data-save-tk="' + esc(rsTicker) + '">' + (state.saved["tk:" + rsTicker] ? "Sudah di daftar riset" : "Tambah ke daftar riset") + "</button></div>";
+        '<button class="btn ghost" type="button" data-save-tk="' + esc(rsTicker) + '">' + (state.saved["tk:" + rsTicker] ? "In research list" : "Add to research list") + "</button></div>";
     }
     const ideas = Object.entries(state.saved).sort((a, b) => (b[1].time || "").localeCompare(a[1].time || ""));
     $("rs-ideas").innerHTML = ideas.length ? ideas.map(([id, s]) => {
-      const st = s.status || "Pantau";
+      const st = ({ Pantau: "Watch", Riset: "Research", Selesai: "Done" })[s.status] || s.status || "Watch";
       return '<div class="idea" data-id="' + esc(id) + '"><div class="idea-top">' + ((s.tickers || [])[0] ? '<span class="tk">' + esc(s.tickers[0]) + "</span>" : "") + "<b>" + esc(s.title) + '</b></div>' +
         '<div class="status">' + STATUS.map((x) => '<button type="button" data-st="' + x + '" aria-pressed="' + (x === st) + '">' + x + "</button>").join("") + "</div>" +
-        '<textarea placeholder="Catatan: alasan menarik, hal yang perlu dicek…">' + esc(s.note || "") + "</textarea></div>";
+        '<textarea placeholder="Notes: why it looks interesting, what to check…">' + esc(s.note || "") + "</textarea></div>";
     }).join("") : "";
   }
   function setView(v) {
@@ -1002,7 +1002,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const pend = readPending(); let changed = false;
     for (const [k, t] of Object.entries(pend)) {
       const done = (RISET.items || []).find((it) => it.kode === k && Date.parse(it.at) >= t - 60000);
-      if (done) { delete pend[k]; changed = true; rsMsg("Riset " + k + " selesai. Laporannya ada di bawah.", "ok"); openReport(done.id); }
+      if (done) { delete pend[k]; changed = true; rsMsg(k + " research is ready. Opening the report.", "ok"); openReport(done.id); }
       else if (Date.now() - t > 60 * 60000) { delete pend[k]; changed = true; }
     }
     if (changed) writePending(pend);
@@ -1050,18 +1050,18 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   }
   function reportHTML(r) {
     const sc = r.skor || {};
-    const scores = (sc.redflag != null ? "<span>Skor red flag " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Skor manajemen " + esc(sc.manajemen) + "/5</span>" : "");
+    const scores = (sc.redflag != null ? "<span>Red flag score " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Management score " + esc(sc.manajemen) + "/5</span>" : "");
     const secs = (r.sections || []).map((x, i) => "<details open><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + mdToHtml(x.md) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
-    return '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("Riset AI") + "</p></div>" +
+    return '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("AI Research") + "</p></div>" +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + secs +
       (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
-      '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Kembali</button></div>' +
-      '<p class="hint">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. AI bisa keliru; cek angka penting di sumbernya.</p></div>';
+      '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Back</button></div>' +
+      '<p class="hint">Research material from public sources, not a buy or sell recommendation. AI can make mistakes; check key figures in the sources.</p></div>';
   }
   async function openReport(id) {
     const it = (RISET.items || []).find((x) => x.id === id); if (!it) return;
-    openId = id; setView("report"); $("rs-report").innerHTML = '<p class="hint">Memuat laporan…</p>';
+    openId = id; setView("report"); $("rs-report").innerHTML = '<p class="hint">Loading report…</p>';
     try { $("rs-report").innerHTML = reportHTML(await getReport(it)); }
     catch (e) { $("rs-report").innerHTML = '<p class="hint">Laporan belum bisa dimuat. Coba lagi sebentar lagi.</p>'; }
     window.scrollTo(0, 0);
@@ -1072,7 +1072,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function renderHistory() {
     const box = $("rs-history"); if (!box) return;
     const pend = readPending();
-    const p = Object.entries(pend).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Riset sedang dibuat…</b><span class="when">mulai ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
+    const p = Object.entries(pend).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Research in progress…</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
       '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p></div>').join("");
     const items = (RISET.items || []).map((it) => '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + "</span></div>" +
       (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + "</div></div>").join("");
@@ -1082,7 +1082,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 
   // Ekspor: Markdown dan HTML mandiri.
   function toMarkdown(r) {
-    const head = "# Riset " + r.kode + " · " + (r.nama || "") + "\n\n" + fmtFull(r.at) + " · " + ("Riset AI") + "\n\n" + (r.ringkas ? "> " + r.ringkas + "\n\n" : "");
+    const head = "# Riset " + r.kode + " · " + (r.nama || "") + "\n\n" + fmtFull(r.at) + " · " + ("AI Research") + "\n\n" + (r.ringkas ? "> " + r.ringkas + "\n\n" : "");
     const sc = r.skor || {};
     const skor = (sc.redflag != null || sc.manajemen != null) ? "Skor red flag: " + (sc.redflag ?? "-") + "/10 · Skor manajemen: " + (sc.manajemen ?? "-") + "/5\n\n" : "";
     const body = (r.sections || []).map((x, i) => "## " + (i + 1) + ". " + x.judul + "\n\n" + x.md.trim() + "\n").join("\n");
@@ -1095,8 +1095,8 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const secs = (r.sections || []).map((x, i) => "<h2>" + (i + 1) + ". " + esc(x.judul) + "</h2>" + mdToHtml(x.md)).join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riset ' + esc(r.kode) + "</title><style>" + css + "</style></head><body>" +
-      "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(fmtFull(r.at)) + " · " + esc("Riset AI") +
-      (sc.redflag != null ? " · Skor red flag " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Skor manajemen " + esc(sc.manajemen) + "/5" : "") + "</p>" +
+      "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(fmtFull(r.at)) + " · " + esc("AI Research") +
+      (sc.redflag != null ? " · Red flag score " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Management score " + esc(sc.manajemen) + "/5" : "") + "</p>" +
       (r.ringkas ? '<p class="sum">' + inlineMd(r.ringkas) + "</p>" : "") + secs + "<h2>Sumber</h2><ol>" + src + '</ol><p class="note">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru.</p></body></html>';
   }
 
@@ -1134,7 +1134,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const body = [];
     body.push(para(run(r.kode + " Research Report · " + (r.nama || "")), "Title"));
     const sc = r.skor || {};
-    body.push(para(run(fmtFull(r.at) + " · Riset AI" + (sc.redflag != null ? " · Skor red flag " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Skor manajemen " + sc.manajemen + "/5" : ""), { c: "4A586A", sz: 18 })));
+    body.push(para(run(fmtFull(r.at) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : ""), { c: "4A586A", sz: 18 })));
     if (r.ringkas) body.push(para(inl(r.ringkas, { i: true }), null, '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>'));
     const mdBlocks = (src) => {
       const L = String(src || "").replace(/\r/g, "").split("\n"); let i = 0;
@@ -1197,7 +1197,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       closeDl();
     } catch (e) {
       const c = e && e.code;
-      if (c !== "declined") rsMsg(c === "missing" ? "File " + kind.toUpperCase() + " untuk laporan ini belum tersedia." : c === "host_unavailable" ? "Aplikasi ini belum bisa menyimpan file. Buka kartu di browser atau komputer untuk mengunduh." : c === "rate_limited" ? "Tunggu sebentar, lalu coba lagi." : "Download tidak tersedia di tampilan ini.", "err");
+      if (c !== "declined") rsMsg(c === "missing" ? "File " + kind.toUpperCase() + " for this report is not available yet." : c === "host_unavailable" ? "This app can't save files yet. Open the card in a browser or on a computer to download." : c === "rate_limited" ? "Please wait a moment, then try again." : "Download is not available in this view.", "err");
       if (c !== "declined") closeDl();
     }
     if (btn) { btn.disabled = false; btn.textContent = old; }
@@ -1219,25 +1219,25 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 
   $("rs-make").addEventListener("click", async () => {
     const k = ($("rs-q").value.trim().toUpperCase() || rsTicker || "");
-    if (!/^[A-Z]{4}$/.test(k)) { rsMsg("Ketik kode saham 4 huruf dulu, misalnya KRAS.", "err"); return; }
+    if (!/^[A-Z]{4}$/.test(k)) { rsMsg("Type a 4-letter ticker first, e.g. KRAS.", "err"); return; }
     const pend = readPending();
-    if (pend[k] && Date.now() - pend[k] < 60 * 60000) { rsMsg("Riset " + k + " sedang dibuat. Hasilnya muncul di Riwayat riset.", ""); return; }
-    if (!mcpApi) { rsMsg("Tombol ini hanya berfungsi di kartu Claude dengan Claude Code Remote tersambung.", "err"); return; }
-    const b = $("rs-make"); b.disabled = true; b.textContent = "Mengirim…";
+    if (pend[k] && Date.now() - pend[k] < 60 * 60000) { rsMsg(k + " research is in progress. It will appear in Research History.", ""); return; }
+    if (!mcpApi) { rsMsg("This button only works in the Claude card with Claude Code Remote connected.", "err"); return; }
+    const b = $("rs-make"); b.disabled = true; b.textContent = "Sending…";
     try {
       await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: RESEARCH_TRIGGER, text: "KODE: " + k }, { cache: false });
       pend[k] = Date.now(); writePending(pend); renderHistory();
-      rsMsg("Riset " + k + " sedang dibuat. Biasanya 15–30 menit; laporan muncul sendiri di Riwayat riset.", "ok");
+      rsMsg(k + " research started. Usually 15–30 min; the report will appear in Research History.", "ok");
     } catch (err) {
       const code = err && err.code;
       rsMsg({
-        approval_required: "Izinkan kartu ini memakai Claude Code Remote agar riset bisa dimulai.",
-        not_in_manifest: "Akses Claude Code Remote untuk kartu ini dimatikan. Aktifkan lagi lewat menu Izin kartu.",
-        server_not_connected: "Claude Code Remote belum tersambung di akun Anda. Tambahkan di Settings → Connectors.",
-        needs_reauth: "Sambungkan ulang Claude Code Remote di Settings → Connectors."
-      }[code] || "Riset belum terkirim. Coba lagi sebentar lagi.", "err");
+        approval_required: "Allow this card to use Claude Code Remote to start research.",
+        not_in_manifest: "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu.",
+        server_not_connected: "Claude Code Remote is not connected to your account. Add it in Settings → Connectors.",
+        needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors."
+      }[code] || "Research was not sent. Try again shortly.", "err");
     }
-    b.disabled = false; b.textContent = "Buat riset";
+    b.disabled = false; b.textContent = "Create Research";
   });
   $("view-research").addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]"); if (o) { openReport(o.dataset.open); return; }
@@ -1253,7 +1253,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       const left = Math.ceil((EST_MS - e) / 60000);
       el.querySelector(".pbar i").style.width = pct + "%";
       el.querySelector(".ppct").textContent = pct + "%";
-      el.querySelector(".peta").textContent = left > 1 ? "Perkiraan sisa ±" + left + " menit." : left === 1 ? "Perkiraan sisa ±1 menit." : "Hampir selesai, sedang merapikan laporan…";
+      el.querySelector(".peta").textContent = left > 1 ? "About " + left + " min left." : left === 1 ? "About 1 min left." : "Almost done, finalizing the report…";
     });
   }
   $("view-report").addEventListener("click", (e) => {
@@ -1289,12 +1289,12 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function acHide() { acList.hidden = true; acInput.setAttribute("aria-expanded", "false"); acInput.removeAttribute("aria-activedescendant"); acIdx = -1; }
   function acRender(q) {
     if (!q) { acItems = []; acHide(); return; }
-    if (!EMITEN) { acShow('<li class="ac-info" role="status"><span class="spin" aria-hidden="true"></span>Mengambil rekomendasi…</li>'); loadEmiten().then(() => { if (acInput.value.trim() === q) acRender(q); }); return; }
+    if (!EMITEN) { acShow('<li class="ac-info" role="status"><span class="spin" aria-hidden="true"></span>Loading suggestions…</li>'); loadEmiten().then(() => { if (acInput.value.trim() === q) acRender(q); }); return; }
     acItems = acMatch(q); acIdx = acItems.length ? 0 : -1;
-    if (!acItems.length) { acShow('<li class="ac-info" role="status">Tidak ada hasil yang cocok</li>'); return; }
+    if (!acItems.length) { acShow('<li class="ac-info" role="status">No matching results</li>'); return; }
     acShow(acItems.map((e, i) => {
       const px = PX && PX.tickers && PX.tickers[e.k];
-      const meta = px ? '<span class="m ' + cls(px.pct) + '">' + fmtPx(px.price) + " " + pctTxt(px.pct) + "</span>" : e.news ? '<span class="m" style="color:var(--ink-3)">' + e.news + " berita</span>" : "<span></span>";
+      const meta = px ? '<span class="m ' + cls(px.pct) + '">' + fmtPx(px.price) + " " + pctTxt(px.pct) + "</span>" : e.news ? '<span class="m" style="color:var(--ink-3)">' + e.news + " news</span>" : "<span></span>";
       return '<li class="ac-item" role="option" id="ac-' + i + '" data-k="' + esc(e.k) + '" aria-selected="' + (i === acIdx) + '"><span class="k">' + hl(e.k, q) + '</span><span class="n">' + hl(e.n, q) + "</span>" + meta + "</li>";
     }).join(""));
     acMark();
