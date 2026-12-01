@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T11:13:27+07:00",
+ "updated": "2026-12-01T11:16:27+07:00",
  "window": {
-  "start": "2026-11-30T11:13:27+07:00",
-  "end": "2026-12-01T11:13:27+07:00",
+  "start": "2026-11-30T11:16:27+07:00",
+  "end": "2026-12-01T11:16:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 180
+   "items": 139,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 128
+   "items": 65,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 180
+   "items": 181
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -364,6 +370,12 @@
      "time": "2026-12-01T10:18:57+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUFlOaldVVFhTci1oWEtZdzY1SHp3WG1BVTlLc0Q1aG11NVFpaGpIT2RpR3hXMldISlJlRDFaZEphVnBiVTZOS0FZQlRMWEQya3Ffd0o3Tms5Z3cydGI5UVpNZGVuYjliQlFmbEcxSjdLaFNzdGp3ZTBnai01SnFPaG1VMDJ2SkRlUkhzNG5WSDZXTUtrR083YkFpSWxUQ0F5UThjdVl5NkRmUll6TjZCdGZLM1A?oc=5",
      "title": "SMBC Indonesia (BTPN) Targetkan Go Private Rampung 27 Mei 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T11:13:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNV2JtcldPblpUaVRZUkJVVjhmLWZxOHdXRGh6clBabFpZc29VRU5Zc3VGYVdMczZVSHl5X21FTDVlcXZVOHpyNTJYb0c3WWdDWnZNOXZlbjhuSTI3Q2xGT2M0WjVhX3RNdzNrUGE1UDY4UUNCTFV4M0I2SnlwUzdBQWdlYkhZdVp6d2lNUXBhbXpnYlEwSEV1TmRXUnVQYmZQb0JnMlhxQThPQjBTWWlqVzc3QdIBqwFBVV95cUxPTGhoX3Zwb212YklyZHByX1VzVk5DREpVNXk5c0RPU25XRHFULUU4RWRLQXV6QTBqY3U3b2Z4WHQyVm5XT0RWYU1NQVExcVNTa0tpWkV5cjVNSWV0aUJRRHJIOWNfUU8xaTY4R1MxSnY4dVRRTDVqSE85ZFNsX3E1SVNqSDJzVXE4c2ZMUGFfaE1GaDBYaFZYZF90VWJmUDJaVFk1aTItVTZGejA?oc=5",
+     "title": "BTPN Berencana Voluntary Delisting, Cek Profil dan Harga Tender Offer Sahamnya"
     }
    ]
   },
@@ -462,6 +474,48 @@
    ]
   },
   {
+   "id": "876f8ee9f89e",
+   "title": "Mitratel (MTEL) Gelar Buyback tanpa RUPS, Siapkan Anggaran Rp 500 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MTEL"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-11-30T17:24:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMGh2VXlMeUtUT2tZUXBtSGI1WlhUVS16N0hYbnZvRDlpM3dsNzhrOTFhdHhkLVd0VjZIMTd0UTFzaXNhZExMQzNXSmJPOUFjVmllRFBKeGJxWWVDZUI5enZIeXAtTTlhYWNrZ3Z5dmh4d0hBQlA1YnR3TGN6M2l1bGR1QW5rUjBIOG01WEFWbDFFWXFSd1lfbFVWWnpvSmw5S0RjWUd1M3PSAaABQVVfeXFMTjlHSUdOaGtMQ2hZNTJIUUFCRFhQQzhpWWp0RFVRVUxkdHdGd3lnUGZMejhoLUZpUTBmWGFzV2dsN0hkcEQ1MG5jSUJnVnZCZjBPcW1WZThNXzRrRU9XeWt4V2Z5eHEwbmhvdXozbDQyRGphUTN1am42NFFqbWtrQW5YZlV6Y2RDeGJMTlZBRFRYS250REhhRjlNM3BOMG5DNw?oc=5",
+     "title": "Mitratel (MTEL) Gelar Buyback tanpa RUPS, Siapkan Anggaran Rp 500 Miliar"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-11-30T18:05:51+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOb3BhYm1rQlJLcWVvMlhXR3laVFZGWlRqYlk3SmV1VFlqbXc0V0tjdWQySW5sQ3NNQ1NuQlBMMlV2S0hFN3RTUDktWnQ0U1FKYVZaRjRTbG9aeUNWTGFhaHJnd1VpR2tnNWluYWJzZzdFNFhiVEd2MnhVcnJGZFhOVzFBOWxia0hKeEdBN3VQSW9aOTRnSGItckI5ZzZWQQ?oc=5",
+     "title": "Mitratel (MTEL) Rencanakan Buyback Rp500 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T07:42:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQem4zWXBZR3RWMHRzQTV4M1JTNkh1ZV9RcVpYZ0g5aGNNekFkWTR5aXFBbW9aVUVWOGpMODkzQ3g0TGttNGFOa1FPOEVHdHUyNWVjbE9sWTIzSmhzeVhwQVpLai1sLXFxWERfdlIwdkhIMlU1V0xhNnVKNkZkaHdleURDSE81em1BODJocFc3VGhRWUV2MHBDUnNhMnV6dXI4T0Voa3c5cURMdw?oc=5",
+     "title": "Rogoh Dana Rp 500 miliar, MTEL Eksekusi Buyback Saham"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T07:42:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOFJlVldWbmh0cmNPVm1jUDlONmdMNWJlZWlyMlNlS1NfalVSWmJvR3ZkU0IyLURZUU9ITXR3cGZzMW0ydFZJMEF1azQxbFdsQjBLUF9uZk4xZWk3SVJ2aGZ2TXEza2NWb0FGazlQTnVybFZkNml5REY0cDU3V0dFX2R0cFh1S2M0RFVFZUhiMA?oc=5",
+     "title": "Rogoh Dana Rp 500 miliar, MTEL Eksekusi Buyback Saham"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T11:11:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQ2FLb0NTeFNrWlJQQlVJbHNERkN2WjhnY1ZLOXlsQmV0dzlPd0I0bEVKRTNDVEdSNEtBYUZ1MVpMVG1HanktaU5hdEt6Z0FnYnN6R2U2MnFQSlM0NDVFTW5HSHVfOHpic21zNTJoNTZ2al9SQzVCOHlfRmMwN184LQ?oc=5",
+     "title": "Mitratel (MTEL) Buyback Saham Rp 500 Miliar"
+    }
+   ]
+  },
+  {
    "id": "253bfadd25e0",
    "title": "NurfaiziMundur dari Komisaris Bayan (BYAN), Begini Alasannya",
    "category": "Aksi korporasi",
@@ -544,6 +598,42 @@
    ]
   },
   {
+   "id": "7d5e405ee052",
+   "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ADRO"
+   ],
+   "summary": "PT Alamtri Resources Indonesia Tbk (ADRO) mengumumkan dividen jumbo kepada pemegang saham. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T05:08:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOangzUFJ6RDJ0UDJsWmlrY1dMYlYtZm16Vlpkb3JJN2xLakplYkdkVVQ5WTdrOE1vR3V6dEFuX2YwODJFYzFPckxha0hUeFhVb3I4dlFiS3F6WUY1TWRlbWdRTWl6OGhEV2g1SjA1ZlRhaTVGN281a3hrS1Z2bDdOQ2pMcllrcU9PUmJlRFo2VFRxQWtydFlJYVJMUFI5STZnMmhTc3M0Rl9wYl9XcXJfWWxacw?oc=5",
+     "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T05:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/alamtri-adro-bagikan-dividen-interim-usd350-juta-disalurkan-desember-2026",
+     "title": "Alamtri (ADRO) Bagikan Dividen Interim USD350 Juta, Disalurkan Desember 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T05:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVTNpNHBBR2VBenNOcjcxSi0xdDE1ai1FNXB4ZFJjODNIbENPcUl0WGJhTFB0UW9iRGJTakl4Y01YMVEzRXRvVFUtX0YtQkVUeUczV2s5XzBoOWFSU1pnblRFOEh4MXpQbWQ1OG9PMnRXdU51VDloeWtrSTlFanBwc29zZm8tb1RrX2lIc0d0M0Utb284WnZJZWZWeG9OUWhONGFsS1Bubm9ES0NuanlVVHV30gG3AUFVX3lxTE9EVnVkaG1CVW84RV9ueEc3VWk0d3AxUEVFNnhDUG9DWV9sYTNTR1V0Nl9lR3VaWE8ybjBtNWttWlRnV2JiemdMcFJFX2o3MjNXTzYtYVk5d3NfWTdGMTE5a19HTmdhVHJEaXBxQ2ZLNExtS0d3c1VZUFpfX2VoYXVjUlVHWmN0MmVkWTNtTUxiWjJkQ1lxdTEtOFFjU1VSX1V1ajBvLVlMZU5iQmFsWkVCTnNsZERqNA?oc=5",
+     "title": "Alamtri (ADRO) Bagikan Dividen Interim USD350 Juta, Disalurkan Desember 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T11:08:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNUNXdHBBbFNHMkJyZ3FvX2NoN3ZNM3lMWlpmdEs0eU9iMVNDZlNLaU5VQkhHeFpQZmptLWE2YS1oTjc0Q1MwNmdXbXlVZlNRcUVSUTJUbWZMNE12aEl3SU1yZDVjVUFqRnY1cm04dFAtMm96LTBnQ0s2dkxzV3M1eDVqZFkweVZGTkpNbmNZWDI1cjVyTEhoVU8yTmpTVXprdnlzZzRfY3pGV3owZXNn0gGnAUFVX3lxTE1mUklQVjgxdUU5d1hLVGg0cmxpZDc3djVIbGJQd2hUcnFfSU1qaGN5YWNmc25aOEV2SmRUM0xhWW5UeGl1emRIcjRHQzdveFR6RXRtWEtrSDBFcml3aXlDQ2Vkb2ROV3hjdDhBcUxTb0ZJckpzV1FuT0pZMU9zSTY3M19YSWE5NXhYNGp3ZjRBTHJNb1dwR3g0R0ZDNmVFRXFxbW8wbVdj?oc=5",
+     "title": "Alamtri Resources (ADRO) Bagi Dividen Interim US$ 350 Juta, Catat Jadwalnya"
+    }
+   ]
+  },
+  {
    "id": "bc96bda1023f",
    "title": "Perluas Jaringan, Jantra Grupo (KAQI) Buka Tujuh Cabang Baru Sepanjang 2026",
    "category": "Kinerja",
@@ -576,48 +666,6 @@
      "time": "2026-12-01T07:34:16+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUzFTcXVYdXFqSXRvRWtrWUQwbnlibUoyZlItakFVRnkwT1BFSU56NmNNR0hmNEZhNXNMTUpTS28yeU4wU0g0UEtseEtZaVNGNzRuTVV5TU8wUmExdVRYdmlKQTFLa3B6RnJRVW5xUlhkbml0LTFrNUxmNUFNZVZ4eXFhdzNMSlpOLXU5UjB5NkdTOU1sZGpackZzVGNoWlcwZzc3NXVIQ3hwbW9EM0dj0gGnAUFVX3lxTE9BdXZVS2NwcXAwT1Y1cWZhTVFEMmtNUE5CSGJjd0hNOTNkOFZUX3FITFVXbDVsMS1ZaXRyTURBS2NyOGhXaHhXdFlUTDBOWjBKem02WUJrMzhGZWJQdGtSVVZwWFl0ckNyS2FWV2NkaS0zSEFsZkpXdmF4UHNzcXBFU3RhWFh4SW9maW5ObExqNFpLZzl4R0UyMTFsRTJGQVRqcFpXNzE0?oc=5",
      "title": "Jantra Grupo Indonesia (KAQI) Buka Cabang ke-29, Optimistis Kinerja Bertumbuh"
-    }
-   ]
-  },
-  {
-   "id": "f217973fe5e0",
-   "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "BRMS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T18:39:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNE94UEN4d2ctbWtzQ0tIUVgzRTRXZXJ5Sks3M2dzNkdZUkRnVEpIenJneDB2ZDFLTmdvbUlyZVBjY3dKTzRhdzFhUkVqbzF2T0ktdlU4VVV0UlI0VDVIcDhjRW9LT2o1Z1hBZ1pQdkVJeS0xUGNMcTBPbWF4eElqd3JlRG5GN2tQU2FIaDkwQzM4dlc0Vnpud3EteU1oQnprLXhyeWZPcVFkTVhaYjlCeFdvcXVFQdIBrgFBVV95cUxPMlpfZENIVERIdVBFMFFYaVpNeHNHUEc2WmNTSGlNLXlZN1lMWlZJWEZDaVdUb2tVT3ZmanhZWDlOLTZPc1FVNF9GMl8yTVowd0hkbDlxWU0yUnBDZjgzUDA3T0ZMd2VFZGdQZTdIOTU5RndNNHNQTk5VdzZubVBCQkdyWXJCT2xNMmdOMXBFTWVXWHVMV2JrU0otdU5la2N2MlpBbGJ2bDNWclFpR0E?oc=5",
-     "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-11-30T20:34:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWGZJNkdKOHRMSmdTLVFha2xoeU1yNVVkX21uNEtpX3F1cy1ranN1QVhWZzBpQkFOM0tWYWlTTXZsWGFEUldBSFBuWG1fTXZmMEJ0VUhzQndQYkVITGkxTVhVc1ZNc295WFJYVkI0T0w0cVZRZE9aUEc3YXM1Q3F6VFp3?oc=5",
-     "title": "Prahara Saham Bumi Resources Minerals (BRMS)"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T09:38:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA3QWp5ZnpqejBNaUhXZFBYMlFvbmNCamUyUVhLNTh4c3M2MURzcXpHQi1NQWNKbXNKRVY4WTQxcldvV1JGN2FNTkdJTE1pZVpRWGg1X2FQX056YUd6UjRNLU5FYw?oc=5",
-     "title": "Tambang Emas di Poboya Beroperasi, Kinerja BRMS Berpotensi Mendaki"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T09:43:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kNmNmZXRhVVdaN0RkZkh4Z25ObGxEZk5aa3RILXZ4RmZUNE5aeGk1VWVubnA5TVJXTnhxZFAzcVFVX0hrU0pveFhrMDRBQzhOLTNKanpfTGJsTHFsTm8tbVowQ21xaDhraFl6Vw?oc=5",
-     "title": "Bumi Resources Minerals (BRMS) Fokus Garap Tambang Bawah Tanah"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T11:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYjRGcW9XOVJHX1FxakVTcVNfUlhFSDFiLWtTS3JOYUl2VU1KTjk1b3NXU1RZYmI0UlFua3M4SEFhRG96RlltM05GY2w2eTBBZk5UdWZtdzBOZzNCTG1Lbk5STFBiSlJ4NF9xb2hSTEM4YlNtdFJVYmZLT3NRaFlFUXZuVQ?oc=5",
-     "title": "BRMS Menambang Pertumbuhan dari Bawah Tanah"
     }
    ]
   },
@@ -663,42 +711,54 @@
      "time": "2026-12-01T10:31:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM0RuMTM1ZWpnTk84dmp1aTI1eUZZblVQbHNKX250Ny13bExrZzUtX3lOSy1BVHhPRzJ5Ynh3em9vbmJsdEc2RkFzNXdmNWt3SWNkY2xzcGFjcjJpeTU3TzNtNGtGX0hldjl3Q1Rjcm5FSWpuVGpLTkE4eU9rcnBkczAyZlNHOGFDaTAzV1Yza2xpYklCblE0ZHdldjQ4SHV1b213QW9wVDRZWC1ITHctNi02d0LSAawBQVVfeXFMTUlnOXZNQTZwalRBTnNjU2ZqTUVfY3hma0J1SVRjS3lyczlaTTVZRGZVLUFRa0ZrcTZoM050Y0YyZ1dOVmVYV0xkM280OXJXNGpwRDZ5UjVZWVl0clJOQTg1NWJUNzYwekZVZnV5WVlPUGdQejdrOFYyV3Bqa3lUb0t4S1FsTWRvcHRNNmE1RVZoenNBTFdYVER6d2FyajliU2g2cVFSUHZEc2k4VA?oc=5",
      "title": "Produksi Migas Lampaui Target, Laba Medco Energi (MEDC) Melonjak Jadi US$ 406 Juta"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T11:01:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNk9ZZVk4N0pwUmZEZmYzeXZYc3JSdTZKLXA1WllHdXJ5Z0hvcnVudXZPRmVzUFo4bWd5UWRmeDFJWmhubFlpX1pnVTNuLWpIUXUyeWNfaUVfWkxWMTZFQnEwZ3hqM1NWbGkwZHN2ZngteG1sVHlZUVFHOU9qMXBqU1VsYUswMmVNNzJqWFdjOEg2VnhVanRxSkw1RmJvbXZUYVRyUFJQNnNSWExlaWfSAacBQVVfeXFMTjhoNl9yN2VpRG5FbV9waDhUcU9hRE9XNjZLdWlZbjIxejFGc0dfa1Izal9kOXhiYWVCZDBrYzRyd09YdERHTC1GVlZXa1VPQjc4M2NPV0dZSzZSbXRNYkh6bkIxaVFXQ3ZjSkVHMlBGMUFWSndfZjBkOXVGN3JOYnlBX3l6ZmF4NzAxQjVSRWpVcGRzU3lnSzlUOU94bE9tcjY0aE1lYmc?oc=5",
+     "title": "Laba PaninBank Tumbuh Tipis 2,7% Jadi Rp 2,25 Triliun hingga Kuartal III-2026"
     }
    ]
   },
   {
-   "id": "876f8ee9f89e",
-   "title": "Mitratel (MTEL) Gelar Buyback tanpa RUPS, Siapkan Anggaran Rp 500 Miliar",
-   "category": "Aksi korporasi",
+   "id": "f217973fe5e0",
+   "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027",
+   "category": "Kinerja",
    "tickers": [
-    "MTEL"
+    "BRMS"
    ],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
      "media": "Kontan",
-     "time": "2026-11-30T17:24:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMGh2VXlMeUtUT2tZUXBtSGI1WlhUVS16N0hYbnZvRDlpM3dsNzhrOTFhdHhkLVd0VjZIMTd0UTFzaXNhZExMQzNXSmJPOUFjVmllRFBKeGJxWWVDZUI5enZIeXAtTTlhYWNrZ3Z5dmh4d0hBQlA1YnR3TGN6M2l1bGR1QW5rUjBIOG01WEFWbDFFWXFSd1lfbFVWWnpvSmw5S0RjWUd1M3PSAaABQVVfeXFMTjlHSUdOaGtMQ2hZNTJIUUFCRFhQQzhpWWp0RFVRVUxkdHdGd3lnUGZMejhoLUZpUTBmWGFzV2dsN0hkcEQ1MG5jSUJnVnZCZjBPcW1WZThNXzRrRU9XeWt4V2Z5eHEwbmhvdXozbDQyRGphUTN1am42NFFqbWtrQW5YZlV6Y2RDeGJMTlZBRFRYS250REhhRjlNM3BOMG5DNw?oc=5",
-     "title": "Mitratel (MTEL) Gelar Buyback tanpa RUPS, Siapkan Anggaran Rp 500 Miliar"
+     "time": "2026-11-30T18:39:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNE94UEN4d2ctbWtzQ0tIUVgzRTRXZXJ5Sks3M2dzNkdZUkRnVEpIenJneDB2ZDFLTmdvbUlyZVBjY3dKTzRhdzFhUkVqbzF2T0ktdlU4VVV0UlI0VDVIcDhjRW9LT2o1Z1hBZ1pQdkVJeS0xUGNMcTBPbWF4eElqd3JlRG5GN2tQU2FIaDkwQzM4dlc0Vnpud3EteU1oQnprLXhyeWZPcVFkTVhaYjlCeFdvcXVFQdIBrgFBVV95cUxPMlpfZENIVERIdVBFMFFYaVpNeHNHUEc2WmNTSGlNLXlZN1lMWlZJWEZDaVdUb2tVT3ZmanhZWDlOLTZPc1FVNF9GMl8yTVowd0hkbDlxWU0yUnBDZjgzUDA3T0ZMd2VFZGdQZTdIOTU5RndNNHNQTk5VdzZubVBCQkdyWXJCT2xNMmdOMXBFTWVXWHVMV2JrU0otdU5la2N2MlpBbGJ2bDNWclFpR0E?oc=5",
+     "title": "Hadapi Tiga Anomali di 2026, Bumi Resources Minerals (BRMS) Pacu Kinerja Pada 2027"
     },
     {
-     "media": "Bisnis",
-     "time": "2026-11-30T18:05:51+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOb3BhYm1rQlJLcWVvMlhXR3laVFZGWlRqYlk3SmV1VFlqbXc0V0tjdWQySW5sQ3NNQ1NuQlBMMlV2S0hFN3RTUDktWnQ0U1FKYVZaRjRTbG9aeUNWTGFhaHJnd1VpR2tnNWluYWJzZzdFNFhiVEd2MnhVcnJGZFhOVzFBOWxia0hKeEdBN3VQSW9aOTRnSGItckI5ZzZWQQ?oc=5",
-     "title": "Mitratel (MTEL) Rencanakan Buyback Rp500 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T07:42:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQem4zWXBZR3RWMHRzQTV4M1JTNkh1ZV9RcVpYZ0g5aGNNekFkWTR5aXFBbW9aVUVWOGpMODkzQ3g0TGttNGFOa1FPOEVHdHUyNWVjbE9sWTIzSmhzeVhwQVpLai1sLXFxWERfdlIwdkhIMlU1V0xhNnVKNkZkaHdleURDSE81em1BODJocFc3VGhRWUV2MHBDUnNhMnV6dXI4T0Voa3c5cURMdw?oc=5",
-     "title": "Rogoh Dana Rp 500 miliar, MTEL Eksekusi Buyback Saham"
+     "media": "Investor.id",
+     "time": "2026-11-30T20:34:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWGZJNkdKOHRMSmdTLVFha2xoeU1yNVVkX21uNEtpX3F1cy1ranN1QVhWZzBpQkFOM0tWYWlTTXZsWGFEUldBSFBuWG1fTXZmMEJ0VUhzQndQYkVITGkxTVhVc1ZNc295WFJYVkI0T0w0cVZRZE9aUEc3YXM1Q3F6VFp3?oc=5",
+     "title": "Prahara Saham Bumi Resources Minerals (BRMS)"
     },
     {
      "media": "Kontan",
-     "time": "2026-12-01T07:42:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOFJlVldWbmh0cmNPVm1jUDlONmdMNWJlZWlyMlNlS1NfalVSWmJvR3ZkU0IyLURZUU9ITXR3cGZzMW0ydFZJMEF1azQxbFdsQjBLUF9uZk4xZWk3SVJ2aGZ2TXEza2NWb0FGazlQTnVybFZkNml5REY0cDU3V0dFX2R0cFh1S2M0RFVFZUhiMA?oc=5",
-     "title": "Rogoh Dana Rp 500 miliar, MTEL Eksekusi Buyback Saham"
+     "time": "2026-12-01T09:38:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA3QWp5ZnpqejBNaUhXZFBYMlFvbmNCamUyUVhLNTh4c3M2MURzcXpHQi1NQWNKbXNKRVY4WTQxcldvV1JGN2FNTkdJTE1pZVpRWGg1X2FQX056YUd6UjRNLU5FYw?oc=5",
+     "title": "Tambang Emas di Poboya Beroperasi, Kinerja BRMS Berpotensi Mendaki"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T09:43:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kNmNmZXRhVVdaN0RkZkh4Z25ObGxEZk5aa3RILXZ4RmZUNE5aeGk1VWVubnA5TVJXTnhxZFAzcVFVX0hrU0pveFhrMDRBQzhOLTNKanpfTGJsTHFsTm8tbVowQ21xaDhraFl6Vw?oc=5",
+     "title": "Bumi Resources Minerals (BRMS) Fokus Garap Tambang Bawah Tanah"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T11:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYjRGcW9XOVJHX1FxakVTcVNfUlhFSDFiLWtTS3JOYUl2VU1KTjk1b3NXU1RZYmI0UlFua3M4SEFhRG96RlltM05GY2w2eTBBZk5UdWZtdzBOZzNCTG1Lbk5STFBiSlJ4NF9xb2hSTEM4YlNtdFJVYmZLT3NRaFlFUXZuVQ?oc=5",
+     "title": "BRMS Menambang Pertumbuhan dari Bawah Tanah"
     }
    ]
   },
@@ -759,36 +819,6 @@
      "time": "2026-12-01T10:01:05+07:00",
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQWDJtRVZLa0dPaVNxcHdsTDZ6UFV1dkhtaXlhSVRhLXY2RmFwb3puN3hxdk4xb3dxMnlUWFNJQXhkQkJRak5nVXhEX2FuZm8xNlRKRGdXMzg5QWdhX19xbUYtME9rMy14Vmdfd1dzUnp6aGY4Qjd0VGRGWFVvbGV5Z3laQ3M?oc=5",
      "title": "Darya Varia (DVLA) Guyur Dividen 62,8% dari Laba"
-    }
-   ]
-  },
-  {
-   "id": "7d5e405ee052",
-   "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ADRO"
-   ],
-   "summary": "PT Alamtri Resources Indonesia Tbk (ADRO) mengumumkan dividen jumbo kepada pemegang saham. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T05:08:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOangzUFJ6RDJ0UDJsWmlrY1dMYlYtZm16Vlpkb3JJN2xLakplYkdkVVQ5WTdrOE1vR3V6dEFuX2YwODJFYzFPckxha0hUeFhVb3I4dlFiS3F6WUY1TWRlbWdRTWl6OGhEV2g1SjA1ZlRhaTVGN281a3hrS1Z2bDdOQ2pMcllrcU9PUmJlRFo2VFRxQWtydFlJYVJMUFI5STZnMmhTc3M0Rl9wYl9XcXJfWWxacw?oc=5",
-     "title": "Alamtri (ADRO) Bagikan Dividen Interim US$350 Juta, Cek Jadwalnya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T05:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/alamtri-adro-bagikan-dividen-interim-usd350-juta-disalurkan-desember-2026",
-     "title": "Alamtri (ADRO) Bagikan Dividen Interim USD350 Juta, Disalurkan Desember 2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T05:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVTNpNHBBR2VBenNOcjcxSi0xdDE1ai1FNXB4ZFJjODNIbENPcUl0WGJhTFB0UW9iRGJTakl4Y01YMVEzRXRvVFUtX0YtQkVUeUczV2s5XzBoOWFSU1pnblRFOEh4MXpQbWQ1OG9PMnRXdU51VDloeWtrSTlFanBwc29zZm8tb1RrX2lIc0d0M0Utb284WnZJZWZWeG9OUWhONGFsS1Bubm9ES0NuanlVVHV30gG3AUFVX3lxTE9EVnVkaG1CVW84RV9ueEc3VWk0d3AxUEVFNnhDUG9DWV9sYTNTR1V0Nl9lR3VaWE8ybjBtNWttWlRnV2JiemdMcFJFX2o3MjNXTzYtYVk5d3NfWTdGMTE5a19HTmdhVHJEaXBxQ2ZLNExtS0d3c1VZUFpfX2VoYXVjUlVHWmN0MmVkWTNtTUxiWjJkQ1lxdTEtOFFjU1VSX1V1ajBvLVlMZU5iQmFsWkVCTnNsZERqNA?oc=5",
-     "title": "Alamtri (ADRO) Bagikan Dividen Interim USD350 Juta, Disalurkan Desember 2026"
     }
    ]
   },
@@ -1571,6 +1601,24 @@
      "time": "2026-12-01T11:07:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAxeHpzX0kwWVR0VVRmTnBHYzdETHktbmctX3VHZ1lnSWp3UHMyQ2lqN2d0cGRCQjhlcTA4aHZpempSczQyS09xMXZyX2VMdVNHRXk0S0hRbk01VnJ5WHF4S2tDbW8wVkozcThOc0Zn?oc=5",
      "title": "Akhirnya Ada yang Resmi IPO"
+    }
+   ]
+  },
+  {
+   "id": "c291368cd336",
+   "title": "Esta Indonesia (NEST) Bentuk Anak Usaha Baru, Gandeng Mitra Asal Hong Kong",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "NEST"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T11:01:39+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPNFJNSURKSEFtRzQwTGc4ZzI1czFGOFpWaml1TjN2dlhEQ05kWjlYUHhaSm1wbGkxUk02OTlBaFJFMUhlaS1PaGJPWlM3WTVNbDc1dmhKcEZ5RHRGYmh6VWQ0NG1kVFZfN0FkeThrOFFYUl81azd6SS14aWN5cjFlbTU2eTdCZ0hJanhGWTI2ZnBaV29laGhRQ1hwTjhuS1UyVno1SURWaEY5a1k?oc=5",
+     "title": "Esta Indonesia (NEST) Bentuk Anak Usaha Baru, Gandeng Mitra Asal Hong Kong"
     }
    ]
   },
@@ -2370,6 +2418,22 @@
    ]
   },
   {
+   "id": "603aaae27ef9",
+   "title": "Laba Amar Bank Melonjak 30,35% Jadi Rp 227,7 Miliar hingga September 2026",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T11:04:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQYlplTjFzd0hXREVWQ1AxTEllOEJ1SGs4eXBHelNkcnRnRVBGWUZodERZS0VDRFZYdXM4YmhCOWhER01SRmktT3N4b1hPbFd6TlMtclM2OXpVWFJXX290QmZJNzZoYUpuZjYwSllvdENsUDAzaGJwZEJkYjZPcHZMY3lkNktVZG9WQWdGQS13dnZoMlUya0UyQVEyb2tiU0xlRU5DU1N1SUHSAaIBQVVfeXFMTzhWbFdkYV9iUVhQY2p5NnVJR1FpSDFBYjBTUjhaa3ZpbFVITzhFZjU2TXd5WUpoVHVja1c3dVdVVVFpNnZVT1NTTHFaZUFiZUlFWU44b0pWV1Q1ckdBa1BrZUFSbWI2M1I3WHhQY2N4amhhRUJicmc3RHd0VUJ5bGRUZUU4WE1xazZQem9VaTh3Rkl0Vmd0WWFoODVMdGcwWUZB?oc=5",
+     "title": "Laba Amar Bank Melonjak 30,35% Jadi Rp 227,7 Miliar hingga September 2026"
+    }
+   ]
+  },
+  {
    "id": "03f02488252d",
    "title": "Rebalancing Indeks Syariah Ubah Peta, AUTO hingga INCO Dilirik",
    "category": "Kinerja",
@@ -3002,22 +3066,6 @@
      "time": "2026-11-30T12:57:16+07:00",
      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSkdHQkk2bGREWEV5eGU2NmRYSVJIeHRzWXVYdFp5RWl4bEdITldhd01vNDdVSE9VcVVKR3NxR2NGVkhGamlVWnBLZk5lU0hvV0NJUzdMRk55RC0wMTdxQkgxbDdPMnROMjJFc3ZISnBCRENDWnNQaUZiMnhtUHV2em11aw?oc=5",
      "title": "Koleksi Asing di Saham BBCA Kian Menggunung"
-    }
-   ]
-  },
-  {
-   "id": "aa7611b5976e",
-   "title": "Bursa Karbon RI Makin Ramai, Volume Transaksi Hampir 2 Juta Ton",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "OJK mencatat volume perdagangan karbon di Indonesia hampir 2 juta ton CO2. Kebijakan baru akan diterapkan untuk meningkatkan permintaan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-11-30T11:15:03+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261130105103-17-789640/bursa-karbon-ri-makin-ramai-volume-transaksi-hampir-2-juta-ton",
-     "title": "Bursa Karbon RI Makin Ramai, Volume Transaksi Hampir 2 Juta Ton"
     }
    ]
   },
