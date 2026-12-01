@@ -42,8 +42,9 @@ jobs:
             # Ambil perubahan terbaru (ringkasan AI, perbaikan skrip) sebelum tiap putaran.
             git pull --rebase --quiet origin main || git rebase --abort || true
             python3 scripts/update_live.py || echo "::warning::pengambilan berita gagal, dicoba lagi putaran berikutnya"
-            if ! git diff --quiet -- data/live.json data/articles.json; then
-              git add data/live.json data/articles.json
+            python3 scripts/update_harga.py || echo "::warning::pengambilan harga gagal, dicoba lagi putaran berikutnya"
+            if ! git diff --quiet -- data/live.json data/articles.json data/harga.json; then
+              git add data/live.json data/articles.json data/harga.json
               git commit -q -m "Live $(TZ=Asia/Jakarta date +'%d %b %H.%M') WIB"
               for i in 1 2 3; do
                 git push -q && break
