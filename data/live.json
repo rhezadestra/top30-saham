@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T15:52:31+07:00",
+ "updated": "2026-12-01T15:55:30+07:00",
  "window": {
-  "start": "2026-11-30T15:52:31+07:00",
-  "end": "2026-12-01T15:52:31+07:00",
+  "start": "2026-11-30T15:55:30+07:00",
+  "end": "2026-12-01T15:55:30+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,19 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 221
+   "items": 239
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 100
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 29,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -53,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 173
+   "items": 162,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -620,6 +627,61 @@
    ]
   },
   {
+   "id": "1d98f4e14853",
+   "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN",
+   "category": "Kinerja",
+   "tickers": [
+    "MEDC",
+    "AMMN"
+   ],
+   "summary": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/laba-medc-naik-392-persen-jadi-usd406-juta-hingga-september-2026-terdorong-kontribusi-ammn",
+     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQckVVUi03S01oZUVkdVExOTQ5eTcyUTMwMlUwUmNYTDVPdDhoZVAxMjV1dWxFWEJwczNpRWcwOWNjR25kU2c2amJqbVFiS202RzZteDh6OS0yLTBGTllWc080b0VwN3lLNXBGRXFobmhKYVhoY211MnZMdUp5ZkFrcUhuWWtJTzBQZDJMNTViOVlxN1cyRll0bHJCbXlURDNYWmRMODJGUE9FX0NkUF9jTzZGRGpLYmVPX0JoZUtjZVVISktTSHptVNIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
+     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM3JsR3NlRE1ZNUthcU12NTZGOUM4cjdZZjBKUEZKTy1TemNSa3o4S3drQnFmQ1pzRUQxZy1GWlBZUF9obzlXZ1NkSjhvNVRUQlo3alBkOWlYRkI0ZXpzNE9RdXhGT091N3E3RmV4U2NRY2hweGZReC1raHVNWTcxNEpaeGNZd3Y3T1RfbHAxOUhmcGlTb3RHQldFYkNSeUI0WVJybW5Lb1gwLWF4WTVENkt4Z2hCQ2dVcnp4M1NITGo5OEN1Wjh4Z1gwONIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
+     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQnIwTlE5TjNFamNqdzA0cnJocXQtY3ZwczNfajdKaENucDU2Y0pQLWhQTGFTb3JKYlNBcy14RzhkYTFHMzZfbFcwdkQxMGt6X0RuYS1feDFGSzRfeVBsWGNBd2FlWlRveVY0aHFSMnU0emdtZHJQQ3BEbGdkQWN5LXUtX21pdE00cE1TVnZoNUZXeUVhWnBkWXVNWU9HVnBGajEyX3BvbC1DUUlhcFVVZVRMb1JkV3llTWRnYS1R0gHDAUFVX3lxTE80amhtR21VZDlVRGI1ZVVXck9uLURZQU96NkQybVU0QjV3RDQ2d2pFMlpoZENabkhIamtZenhVLW1ScWRXTFdFd1BHTHhRNXZLZHcyaG5TVWl2VXFqOHZuMzByRDZlWFp1RWhpVGZHb21aTnVvandKVmZzbkVqQ0RHNmVTT0tJQ0lsSFZBSi1abUZoeWFiNjU3WmJrMG1OVW1ldDdsRS1pQ2ZjWGhWeWMxV1pHLU04R1hUNUtCYndPcEVBRQ?oc=5",
+     "title": "Laba Bersih MEDC Capai USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T07:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPM05ZbWgwdXVtNFhHZk1FZElIb2M2Q04wWmM3bHowYVZIVnhGajBHRTAwZEhRR0ViT21yRlh0X1FsMnE0U3J6V183b3FuRFQ1SmpteHZOWVhiTFJSV2JST3dhSjdlb3BUTjl6U0lNM2lmUFJmTWxndlFIX056OUtpbDVKcUw3Y29yM29WdlVhR2lNdzMzaVlSaVk3bTlRWWhJREd4clRvQXA3d0ExaWJxYUhqdFpsMmk3c1NmZldXbmbSAcMBQVVfeXFMTzRqaG1HbVVkOVVEYjVlVVdyT24tRFlBT3o2RDJtVTRCNXdENDZ3akUyWmhkQ1puSEhqa1l6eFUtbVJxZFdMV0V3UEdMeFE1dktkdzJoblNVaXZVcWo4dm4zMHJENmVYWnVFaGlUZkdvbVpOdW9qd0pWZnNuRWpDREc2ZVNPS0lDSWxIVkFKLVptRmh5YWI2NTdaYmswbU5VbWV0N2xFLWlDZmNYaFZ5YzFXWkctTThHWFQ1S0Jid09wRUFF?oc=5",
+     "title": "Laba Bersih MEDC Capai USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T08:41:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbElheUJaSG1KZVM0ZEs2dXZ2MzU3MGppTmExblk5U1ZLbXpOWmlucXZmUGpLMjdUZzhEbXRKczRsN3RoM2RScW1jcThkWkZiZVNxc0hrNER6Uy15Y3RNOXRITnUxc3JzNkQ4TGtvRFdIT2NYU2xHY2Y1UTJJcEJybmFHaDhLSUpwRGxBUWljRUg4b3lBUGY2bnl1d3hHXzBqRjRyNlhyYjFjcDZhaDFfc3Z3?oc=5",
+     "title": "Laba Bersih MEDC Tumbuh 392% per September 2026, Ini Pemicunya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T10:31:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM0RuMTM1ZWpnTk84dmp1aTI1eUZZblVQbHNKX250Ny13bExrZzUtX3lOSy1BVHhPRzJ5Ynh3em9vbmJsdEc2RkFzNXdmNWt3SWNkY2xzcGFjcjJpeTU3TzNtNGtGX0hldjl3Q1Rjcm5FSWpuVGpLTkE4eU9rcnBkczAyZlNHOGFDaTAzV1Yza2xpYklCblE0ZHdldjQ4SHV1b213QW9wVDRZWC1ITHctNi02d0LSAawBQVVfeXFMTUlnOXZNQTZwalRBTnNjU2ZqTUVfY3hma0J1SVRjS3lyczlaTTVZRGZVLUFRa0ZrcTZoM050Y0YyZ1dOVmVYV0xkM280OXJXNGpwRDZ5UjVZWVl0clJOQTg1NWJUNzYwekZVZnV5WVlPUGdQejdrOFYyV3Bqa3lUb0t4S1FsTWRvcHRNNmE1RVZoenNBTFdYVER6d2FyajliU2g2cVFSUHZEc2k4VA?oc=5",
+     "title": "Produksi Migas Lampaui Target, Laba Medco Energi (MEDC) Melonjak Jadi US$ 406 Juta"
+    }
+   ]
+  },
+  {
    "id": "b480145021e1",
    "title": "S&P DJI Hapus Sejumlah Saham Indonesia dari Indeks Mulai 21 Desember",
    "category": "Regulasi",
@@ -666,51 +728,44 @@
    ]
   },
   {
-   "id": "1d98f4e14853",
-   "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN",
-   "category": "Kinerja",
+   "id": "675b11947a83",
+   "title": "Pabrik Petrokimia Cilegon Setop Sementara, Chandra Asri (TPIA): Ada Pemeliharaan",
+   "category": "Aksi korporasi",
    "tickers": [
-    "MEDC",
-    "AMMN"
+    "TPIA"
    ],
-   "summary": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN. (Foto: iNews Media Group)",
+   "summary": "PT Chandra Asri Pacific Tbk (TPIA) akan melakukan pemeliharaan terjadwal pada sejumlah fasilitas pabrik petrokimia di Cilegon, mulai April 2027. (Foto: Ist)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "IDX Channel",
-     "time": "2026-12-01T07:27:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/laba-medc-naik-392-persen-jadi-usd406-juta-hingga-september-2026-terdorong-kontribusi-ammn",
-     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T07:27:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQckVVUi03S01oZUVkdVExOTQ5eTcyUTMwMlUwUmNYTDVPdDhoZVAxMjV1dWxFWEJwczNpRWcwOWNjR25kU2c2amJqbVFiS202RzZteDh6OS0yLTBGTllWc080b0VwN3lLNXBGRXFobmhKYVhoY211MnZMdUp5ZkFrcUhuWWtJTzBQZDJMNTViOVlxN1cyRll0bHJCbXlURDNYWmRMODJGUE9FX0NkUF9jTzZGRGpLYmVPX0JoZUtjZVVISktTSHptVNIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
-     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T07:27:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM3JsR3NlRE1ZNUthcU12NTZGOUM4cjdZZjBKUEZKTy1TemNSa3o4S3drQnFmQ1pzRUQxZy1GWlBZUF9obzlXZ1NkSjhvNVRUQlo3alBkOWlYRkI0ZXpzNE9RdXhGT091N3E3RmV4U2NRY2hweGZReC1raHVNWTcxNEpaeGNZd3Y3T1RfbHAxOUhmcGlTb3RHQldFYkNSeUI0WVJybW5Lb1gwLWF4WTVENkt4Z2hCQ2dVcnp4M1NITGo5OEN1Wjh4Z1gwONIBzgFBVV95cUxPbTJWMFpROHM3TE1sX3RMWDJSNHh0SWtpTjFxOTZfWEtZSlFBeVFjM1F1MWZub3JfanluRTVXUURHYkl0RXFncWZTZk05OVd2MTFFWW9TWnk2RURzTWxZWmo4V2xWSEszb29ldGRKVjVfV1dZSDN5WGxIQlNQaHNNWVZ1M1RHejF2cVpJR2gwRjVadlBPVjZtUXJYRFRvVzRHNDlkV3NZT2hXYmM1Yk9nNi1XU3FuNGVZNzJ3NXdWZHRua3U5TmNrY091NTZ5QQ?oc=5",
-     "title": "Laba MEDC Naik 392 Persen Jadi USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T07:27:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQnIwTlE5TjNFamNqdzA0cnJocXQtY3ZwczNfajdKaENucDU2Y0pQLWhQTGFTb3JKYlNBcy14RzhkYTFHMzZfbFcwdkQxMGt6X0RuYS1feDFGSzRfeVBsWGNBd2FlWlRveVY0aHFSMnU0emdtZHJQQ3BEbGdkQWN5LXUtX21pdE00cE1TVnZoNUZXeUVhWnBkWXVNWU9HVnBGajEyX3BvbC1DUUlhcFVVZVRMb1JkV3llTWRnYS1R0gHDAUFVX3lxTE80amhtR21VZDlVRGI1ZVVXck9uLURZQU96NkQybVU0QjV3RDQ2d2pFMlpoZENabkhIamtZenhVLW1ScWRXTFdFd1BHTHhRNXZLZHcyaG5TVWl2VXFqOHZuMzByRDZlWFp1RWhpVGZHb21aTnVvandKVmZzbkVqQ0RHNmVTT0tJQ0lsSFZBSi1abUZoeWFiNjU3WmJrMG1OVW1ldDdsRS1pQ2ZjWGhWeWMxV1pHLU04R1hUNUtCYndPcEVBRQ?oc=5",
-     "title": "Laba Bersih MEDC Capai USD406 Juta hingga September 2026, Terdorong Kontribusi AMMN"
+     "media": "Bisnis",
+     "time": "2026-12-01T09:21:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPclg5UWhzQ0J5ZWp3a3VFbVpHdDNWZzJFT2pIWkIwTmRYRm1kQTBoMlE5QW5GSDYxak1PX2ZSVnh3R0pwNUFuZFVvcnZqX0hodDZXYVBSR1IzV1NUMEZJdFZ4Rnh3aUJ2SEQzclpHUHRyc19pMkhoalZ6N2gyQm1kTnJ6cE9MOTB4VUVEV2ZIYWN2Ynd2blp6dDVNeHFHYzFWS3BDRlpDMVFoRnJuUWJqVkhqeXhIT2FfczROQm90MGgwOG1sNXFJ?oc=5",
+     "title": "Pabrik Petrokimia Cilegon Setop Sementara, Chandra Asri (TPIA): Ada Pemeliharaan"
     },
     {
      "media": "Bisnis",
-     "time": "2026-12-01T08:41:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbElheUJaSG1KZVM0ZEs2dXZ2MzU3MGppTmExblk5U1ZLbXpOWmlucXZmUGpLMjdUZzhEbXRKczRsN3RoM2RScW1jcThkWkZiZVNxc0hrNER6Uy15Y3RNOXRITnUxc3JzNkQ4TGtvRFdIT2NYU2xHY2Y1UTJJcEJybmFHaDhLSUpwRGxBUWljRUg4b3lBUGY2bnl1d3hHXzBqRjRyNlhyYjFjcDZhaDFfc3Z3?oc=5",
-     "title": "Laba Bersih MEDC Tumbuh 392% per September 2026, Ini Pemicunya"
+     "time": "2026-12-01T09:21:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMFEzell3UjIwWUV6alEtdjdpd1dVSEZlLUNQTEtJaWo3RzRKY0t2cFRIdTE0NVRsQjMwTEQ3d1Q2S3pzTG1BQzlTeWI4VkRIcEk3bkN2WlpPMWk3RVhjWUpwb0gycWxJUFVrZG8tRDRpR0J3aHJuR1lnd21lZnhFOHVhMDB4Wmt5Nk5Bem41R1REaEFNczVFOHhuMi1zaGx3amhvUkVXRnFYYzJObEU2UEVpbnIwRWxWRWFxaVpGdlFWUEdRT0JqNV9URQ?oc=5",
+     "title": "Chandra Asri (TPIA) Siapkan Pemeliharaan Sebagian Pabrik Petrokimia, Cek Dampaknya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T13:42:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/chandra-asri-tpia-jadwalkan-pemeliharaan-pabrik-petrokimia-mulai-april-2027",
+     "title": "Chandra Asri (TPIA) Jadwalkan Pemeliharaan Pabrik Petrokimia Mulai April 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T13:42:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPLTk3YnZDRnRLVDB2MHZCNW5xSHlVMXNKQjNuaWt4YlRsc01na1BZN1pFcDdaZkRYLUxiZ1U3WWp5d25KWThWRzFEOEJ3VXZwVU1IemZIcW9NUDg5WlJzcTd6SkJONWJXS0x1MkFOVWx6M1dSQmxlVmY3RDM4YWIwbDU0YVpZRmJNR3ltZk5IRXpNSXRLUHljY3FJd3R5bkVxbHQ3UC1wd2lGMXNwb2l0SjR6TXF2cDTSAboBQVVfeXFMTVlnejZfZnBNX1VpYTdiRGtVQjllMjhBcEl1enVuczFyeTViYzdLVExfaWE2eE4xWjQyb0Y1WGRhVkxLSXBMclNHQ0R2b1lQWWxQQUFLYUVKVG9MR0Zsb2VHSkYzTlZqZlNfWC00VWJNV1p1QXJIOWRxYVZZNlBXWGVudVhZbXh2dm5hMnRUTElOYWNCUzRMYTVLOENmd2FtYjBDX0xlYk1EU0VHYlBkUDZaLWZwREMxc2x3?oc=5",
+     "title": "Chandra Asri (TPIA) Jadwalkan Pemeliharaan Pabrik Petrokimia Mulai April 2027"
     },
     {
      "media": "Kontan",
-     "time": "2026-12-01T10:31:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM0RuMTM1ZWpnTk84dmp1aTI1eUZZblVQbHNKX250Ny13bExrZzUtX3lOSy1BVHhPRzJ5Ynh3em9vbmJsdEc2RkFzNXdmNWt3SWNkY2xzcGFjcjJpeTU3TzNtNGtGX0hldjl3Q1Rjcm5FSWpuVGpLTkE4eU9rcnBkczAyZlNHOGFDaTAzV1Yza2xpYklCblE0ZHdldjQ4SHV1b213QW9wVDRZWC1ITHctNi02d0LSAawBQVVfeXFMTUlnOXZNQTZwalRBTnNjU2ZqTUVfY3hma0J1SVRjS3lyczlaTTVZRGZVLUFRa0ZrcTZoM050Y0YyZ1dOVmVYV0xkM280OXJXNGpwRDZ5UjVZWVl0clJOQTg1NWJUNzYwekZVZnV5WVlPUGdQejdrOFYyV3Bqa3lUb0t4S1FsTWRvcHRNNmE1RVZoenNBTFdYVER6d2FyajliU2g2cVFSUHZEc2k4VA?oc=5",
-     "title": "Produksi Migas Lampaui Target, Laba Medco Energi (MEDC) Melonjak Jadi US$ 406 Juta"
+     "time": "2026-12-01T15:25:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdzJhZlpka2hlVkRTb0F5d0RxTEpfSGhsTGVfUDE1Tk5GTHZfbXFKN3RHYjZVNFRONFZ0NWg3TjJrdkdCSS1GWlpXOW4xd1BNVEpLMnotSlBzTWprYXViYkpzcEhIWUt2QW9TZkhMcElRWHRfajkxMHZvSGZIbDNXNzNQLTFoV3U2QXBVWHlteTIyRTRSUjdzUnFLa1k3Si1LLUU4WmdhLTREU3ItTlF6Y1RfONIBqwFBVV95cUxQVzJqZmNqRnVDWDQ2MUdiLWphVElZTldiQVBIQW1IeEk2dDlTaDE2M2RVNTlmSWZFSWQyUFhLX2RsOGlqMlpMcVUzcEtOV3pLMTRmeUZCM0xzTUV3SkxlMHFXY0FkTkkyS0JNMnoxOEpXOGdzUFRldkx5TDZCTDR2eDdtZkQzTlU4b09uNkpSOU9xQ1I4dkxHTE1vdWhncHY3UWNiV3FneV9PWmM?oc=5",
+     "title": "Pabrik Petrokimia TPIA Bakal Jalani Pemeliharaan, Cermati Dampaknya ke Kinerja"
     }
    ]
   },
@@ -753,42 +808,6 @@
      "time": "2026-12-01T11:11:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQ2FLb0NTeFNrWlJQQlVJbHNERkN2WjhnY1ZLOXlsQmV0dzlPd0I0bEVKRTNDVEdSNEtBYUZ1MVpMVG1HanktaU5hdEt6Z0FnYnN6R2U2MnFQSlM0NDVFTW5HSHVfOHpic21zNTJoNTZ2al9SQzVCOHlfRmMwN184LQ?oc=5",
      "title": "Mitratel (MTEL) Buyback Saham Rp 500 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "675b11947a83",
-   "title": "Pabrik Petrokimia Cilegon Setop Sementara, Chandra Asri (TPIA): Ada Pemeliharaan",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TPIA"
-   ],
-   "summary": "PT Chandra Asri Pacific Tbk (TPIA) akan melakukan pemeliharaan terjadwal pada sejumlah fasilitas pabrik petrokimia di Cilegon, mulai April 2027. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T09:21:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPclg5UWhzQ0J5ZWp3a3VFbVpHdDNWZzJFT2pIWkIwTmRYRm1kQTBoMlE5QW5GSDYxak1PX2ZSVnh3R0pwNUFuZFVvcnZqX0hodDZXYVBSR1IzV1NUMEZJdFZ4Rnh3aUJ2SEQzclpHUHRyc19pMkhoalZ6N2gyQm1kTnJ6cE9MOTB4VUVEV2ZIYWN2Ynd2blp6dDVNeHFHYzFWS3BDRlpDMVFoRnJuUWJqVkhqeXhIT2FfczROQm90MGgwOG1sNXFJ?oc=5",
-     "title": "Pabrik Petrokimia Cilegon Setop Sementara, Chandra Asri (TPIA): Ada Pemeliharaan"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T09:21:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMFEzell3UjIwWUV6alEtdjdpd1dVSEZlLUNQTEtJaWo3RzRKY0t2cFRIdTE0NVRsQjMwTEQ3d1Q2S3pzTG1BQzlTeWI4VkRIcEk3bkN2WlpPMWk3RVhjWUpwb0gycWxJUFVrZG8tRDRpR0J3aHJuR1lnd21lZnhFOHVhMDB4Wmt5Nk5Bem41R1REaEFNczVFOHhuMi1zaGx3amhvUkVXRnFYYzJObEU2UEVpbnIwRWxWRWFxaVpGdlFWUEdRT0JqNV9URQ?oc=5",
-     "title": "Chandra Asri (TPIA) Siapkan Pemeliharaan Sebagian Pabrik Petrokimia, Cek Dampaknya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T13:42:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/chandra-asri-tpia-jadwalkan-pemeliharaan-pabrik-petrokimia-mulai-april-2027",
-     "title": "Chandra Asri (TPIA) Jadwalkan Pemeliharaan Pabrik Petrokimia Mulai April 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T15:25:35+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdzJhZlpka2hlVkRTb0F5d0RxTEpfSGhsTGVfUDE1Tk5GTHZfbXFKN3RHYjZVNFRONFZ0NWg3TjJrdkdCSS1GWlpXOW4xd1BNVEpLMnotSlBzTWprYXViYkpzcEhIWUt2QW9TZkhMcElRWHRfajkxMHZvSGZIbDNXNzNQLTFoV3U2QXBVWHlteTIyRTRSUjdzUnFLa1k3Si1LLUU4WmdhLTREU3ItTlF6Y1RfONIBqwFBVV95cUxQVzJqZmNqRnVDWDQ2MUdiLWphVElZTldiQVBIQW1IeEk2dDlTaDE2M2RVNTlmSWZFSWQyUFhLX2RsOGlqMlpMcVUzcEtOV3pLMTRmeUZCM0xzTUV3SkxlMHFXY0FkTkkyS0JNMnoxOEpXOGdzUFRldkx5TDZCTDR2eDdtZkQzTlU4b09uNkpSOU9xQ1I4dkxHTE1vdWhncHY3UWNiV3FneV9PWmM?oc=5",
-     "title": "Pabrik Petrokimia TPIA Bakal Jalani Pemeliharaan, Cermati Dampaknya ke Kinerja"
     }
    ]
   },
@@ -1361,6 +1380,34 @@
    ]
   },
   {
+   "id": "3856b45a3ebc",
+   "title": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok. (Foto: iStock)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T12:16:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-tembaga-menguat-sentimen-saham-teknologi-redam-tekanan-kenaikan-stok",
+     "title": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T12:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPX0tOUkI0UzI1S2NtMHYwWi0tRFBuSW9qdXd4OUZTYS13TTFlaWQ0S1FVUFdPZVdXYWFxanR1WEJNMmJBRHFsV212dEh1bGh2TlB5WEpuUmxtQjJNcVllNkMzV0VsUFlHQl81SzJGYkpQaHFjdXRqWS1kTTZSdkJFQ25hTk82RE42UzBkNE8zQldyQmo4NTFCcW9MLW1Xcm81YkVVNG41cTZPWjNZOC1YVmFXc9IBuAFBVV95cUxQU1YxcXFXZUNQekFGdVVNNFU0OGVfTy1ULS1fTEJnaEkzMjlZb0Q0MnNtODYzSkZ3T3JaTF8ycW81MF9tSHltT3hqVTZyLVlpNVJmUWt3TEZYazJzQUo0UGJHRmg2ZmpLQjdackV1V21yRDlTMXJNMzBGWms3SWJLRGVXaThBSFJ6dFpoOU8ybnhvTXRpdVVuMVRzNHJOZjFXMFVHcDV0VVFlNEw4aDhybGF2cV9mZTdL?oc=5",
+     "title": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T12:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaUtPbEdEUG9KcWJ5dUFkc1VRU0VQNjN1Qm5DOGRNZWUxZzJrd2hUbzk5NmdtU0FSTnhoaTNJa0EtYktvc252ZXQ5ZUQ2bmpIcGZvVURGTmMxY19xbXpsRWdoSjVmOHowSVEyeFZCMkhoMmJ4ZmdYaUUwUVdVTlN0UTRCa3JoM2hjbG5DU3EyMnM0amJBaWV1cTF5c19iQjdETWJPRDkteEJvdGlFOWlmaExvLXZkd9IBuAFBVV95cUxQU1YxcXFXZUNQekFGdVVNNFU0OGVfTy1ULS1fTEJnaEkzMjlZb0Q0MnNtODYzSkZ3T3JaTF8ycW81MF9tSHltT3hqVTZyLVlpNVJmUWt3TEZYazJzQUo0UGJHRmg2ZmpLQjdackV1V21yRDlTMXJNMzBGWms3SWJLRGVXaThBSFJ6dFpoOU8ybnhvTXRpdVVuMVRzNHJOZjFXMFVHcDV0VVFlNEw4aDhybGF2cV9mZTdL?oc=5",
+     "title": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok"
+    }
+   ]
+  },
+  {
    "id": "e2a7f3416327",
    "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026",
    "category": "Makro",
@@ -1385,6 +1432,52 @@
      "time": "2026-12-01T11:37:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUmM5R0wyandtZUVnNlktU1lUZUZMSW1nU09GSzRrZURubDZoU2Vpb1JjOXdBdjlFS3lIZWF5cm5Ua3plOGRJSGNaelY2dTRPLUpOWjJfU05VakFwM3pkMmQwOFAxYmN4MFBqdjJoUlVUQ1ZaV3hLMVVCVUs4WDlqa2h3YU9fY0lFWW5QZWhhRXltOVBnWkVETGhON2piTTgteEdYNERsQ1RkZkIwRW52dVdyQzI1b1lYbkc00gG-AUFVX3lxTE1nZHlnSWx5NjQzaVFOVW85VUJBTEpBc2xLNlFUZVBaMkZRaVhJb3d4cEp3RHhqN3dYSjkydVo4MnJZemhjQ2ZXZGluZHJDaHBGQ0ZDdHZTeG04M09hQm9FZURDdVp6Z0FiUDJwT0NZQTVuWmZCSTgtVWhSMVdCZjFRTUZ0WEN5T0tDUTlVeGxRYnBncjlTdUhPZ2xCbWlDbVBKOGxzWndKU0I5RG40bmtJNVZaUXVKOWlDaHhLWVE?oc=5",
      "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026"
+    }
+   ]
+  },
+  {
+   "id": "7937497fdeeb",
+   "title": "Harga CPO Melemah 2 Hari Beruntun, Tertekan Kontrak Dalian",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Harga CPO Melemah 2 Hari Beruntun, Tertekan Kontrak Dalian. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T15:11:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-2-hari-beruntun-tertekan-kontrak-dalian",
+     "title": "Harga CPO Melemah 2 Hari Beruntun, Tertekan Kontrak Dalian"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T15:11:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNLXdUUUZ6OXB1UGYyRElVSWhmOW9aSmFqdWZWcXB3YjZSMXRkaVpLWHo0RmNXbi1qdVBoeE10NzM3T3BFUVlqLWp6YjVfRnBiSlB6bWt4bVpCTUlCTlFsQnJLZXRmZVVmS01SUWtWVGE5Y3VnUXdQc1J3bXdTZUN5S25rQXBEb1lLNHBFN0xXZ2huOC04Z0RjNURWT0_SAaIBQVVfeXFMUFBSOXc2LUpqWHhMcXRLTGFMUVZhY2VQaVJDM2VGekpyU1JUUjk0MzRvSVFaLVpCdnlUY2dIODMzSHFIY2Mza080V256SDAyeXRsc1hUTl9JSUpXTmpvbVI3LTNaUm92TGNUblB4dks0aFAwVzVGSm52Tl9WLUFTMmYxblRyMF82TWR6T25IQlNTNHBidDJxdVZfSHpialZjcDJR?oc=5",
+     "title": "Harga CPO Melemah 2 Hari Beruntun, Tertekan Kontrak Dalian"
+    }
+   ]
+  },
+  {
+   "id": "40edd981ad57",
+   "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUAT"
+   ],
+   "summary": "PT Bumi Atsiri Prima Tbk (BUAT) menetapkan harga IPO sebesar Rp168 per saham, sejalan dengan rencana perseroan untuk melantai perdana di BEI. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T14:44:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bumi-atsiri-prima-buat-patok-harga-ipo-rp168-per-saham",
+     "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T14:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOWpGeS1JU3JWejN4ZGRLb3diN25xZW9rRVdlR3lsdGFkRjJpTkozWWJtYXNzQkRPb3lYdTJSZkpDdTB3QTJSSnB2N1NPb3BzYTZVTnBwVExNRmFpRGlzOTJ2THpLQ05rM3ByQlVFZU9wZi1ISUZVTG9zTE5kSDhoT2thb216aEFkQ3U3d3ZrUjhKTzFwcmNiMNIBngFBVV95cUxPdmoxWXdlOFhITDUtcE50UDgtckN5ZVZBbE9hMXd6RXZGamVLUU5nckVqbm5uaGpNN2pRUjBrUFE5R09pUzlvbTNNUzhyLWR1WlFlUlIxeVJUZDV5cXV3aF9nbHpGaDRPNmw2bDJybjQ2dHdWeEdoY05qcUcyOTlpYzlibTBfeHpQV0FuWEc3R3JzSzBJV2M5bFlNSGhEZw?oc=5",
+     "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham"
     }
    ]
   },
@@ -1498,6 +1591,31 @@
      "time": "2026-11-30T19:38:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQakI5ZEVTbXpLWXFwYlhsNUYwMnU3VC0xaU5STi1HZ2Qyb0R6ZTBDaU9la0Z2eUZOU3BJcEpFM3RjMC16OWpuM0dPNWtwTmk2alQ3UkF3ZjRtOXFqNUtDeG5WenZBTnJ2eUVoV0xKRHVxS1hNaWw4bjRuTXJQRmlRMzJzSE91UW1iZ01mdDlTTUQ2NW9BSnpMNExOTmExbEVyYUVEcNIBqgFBVV95cUxPVjFxMkFyWDl2MTVrdHlVc3hndnc1dWNwQUtIcGdkWER5T2hub3FJLUVLMi1HRFZYbzRQYmJORnBBekFZcnR1V0Y0NFJMcDBmYXdjdGEwU1U3cDI3QTMteDljRGJ4YmlYSEZ2NDgyc05US2prRVN3ZExuWXZNMld4SW16a0YxRWwwYUxWRGo0bHhsQVdIUGNuV2xyRXBQb0Q2V2IzbXJ1aVJIQQ?oc=5",
      "title": "BEI Rombak Indeks Syariah ISSI hingga JII, Saham HSC Dikeluarkan"
+    }
+   ]
+  },
+  {
+   "id": "bc3906190ef9",
+   "title": "Memburu Cuan di Penghujung Tahun, RAJA-ASII hingga Bank Besar Punya Rekam Jejak Kuat",
+   "category": "Kinerja",
+   "tickers": [
+    "RAJA",
+    "ASII"
+   ],
+   "summary": "Memburu Cuan di Penghujung Tahun, RAJA-ASII hingga Bank Besar Punya Rekam Jejak Kuat. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T15:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/memburu-cuan-di-penghujung-tahun-raja-asii-hingga-bank-besar-punya-rekam-jejak-kuat",
+     "title": "Memburu Cuan di Penghujung Tahun, RAJA-ASII hingga Bank Besar Punya Rekam Jejak Kuat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T15:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNHlrMEQtSUM3RlZadjJQUG9fQ2RlNWVxTVdPaTBrOWs1eU9nUmExU0dhaGtacEUxQWZNR0RWc3JGUWQxTHozZnQ1TTlEZ0g5SkVFODAxQlZGVm9taHQtc0ZGSzVyNnV3ZVFjRGdNdndGajBCOTFsbHdnRjBhZ01kZFJEaTJVcDVIek9iUXFqekVoUWdTcXkxX3ZIYVMzVTRacWw5aEVsTGFUbHQ1TldnRTZGNWpuc2M3OVdhWFZMSdIBxAFBVV95cUxQaHE4VDEwRzhoRC0xdF9KU09TT2JGMXRsUjJVeXRTZGFja0hFdWk2RTBQSnVYME1GSzZEQUtKWk5tUVBYY0kwUUVBbzhxOWRfQndsd3g4cFF2c1I0WEt0RXJaODQ5eENIUzFIVnBZd05lWnhSVzZhcVk1ZHVUaXNydVdWdVpPbTk1enR0Q1lWS0tCblZldTFtWHFqSTRraXRUdm91NmM4U25IZUxCVzFVY1VLdzd6X0x2TEU5TUpFcG5uNmM1?oc=5",
+     "title": "Memburu Cuan di Penghujung Tahun, RAJA-ASII hingga Bank Besar Punya Rekam Jejak Kuat"
     }
    ]
   },
@@ -1774,28 +1892,6 @@
    ]
   },
   {
-   "id": "3856b45a3ebc",
-   "title": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok. (Foto: iStock)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T12:16:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-tembaga-menguat-sentimen-saham-teknologi-redam-tekanan-kenaikan-stok",
-     "title": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T12:16:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPX0tOUkI0UzI1S2NtMHYwWi0tRFBuSW9qdXd4OUZTYS13TTFlaWQ0S1FVUFdPZVdXYWFxanR1WEJNMmJBRHFsV212dEh1bGh2TlB5WEpuUmxtQjJNcVllNkMzV0VsUFlHQl81SzJGYkpQaHFjdXRqWS1kTTZSdkJFQ25hTk82RE42UzBkNE8zQldyQmo4NTFCcW9MLW1Xcm81YkVVNG41cTZPWjNZOC1YVmFXc9IBuAFBVV95cUxQU1YxcXFXZUNQekFGdVVNNFU0OGVfTy1ULS1fTEJnaEkzMjlZb0Q0MnNtODYzSkZ3T3JaTF8ycW81MF9tSHltT3hqVTZyLVlpNVJmUWt3TEZYazJzQUo0UGJHRmg2ZmpLQjdackV1V21yRDlTMXJNMzBGWms3SWJLRGVXaThBSFJ6dFpoOU8ybnhvTXRpdVVuMVRzNHJOZjFXMFVHcDV0VVFlNEw4aDhybGF2cV9mZTdL?oc=5",
-     "title": "Harga Tembaga Menguat, Sentimen Saham Teknologi Redam Tekanan Kenaikan Stok"
-    }
-   ]
-  },
-  {
    "id": "5934124e0eb3",
    "title": "Dongkrak Produksi Gas Nasional, Pemerintah Kebut Proyek Mako Guna Maksimalkan Pasokan ke Batam",
    "category": "Makro",
@@ -1990,40 +2086,6 @@
      "time": "2026-11-30T20:08:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUHVlM1ItdnVzQktrVVJROC01MXFJanBrQVNpUmkwTVBXNmJTZXpTdTd4ZER6UFRMSHg3c1UycS1GSmhrNm1NMXlfZXlNZW9xOTVFRjdxaFhiNlk0dXBFcnc1MFJSNTFCVzJlOWFwdmJZUlQtMmhlcEVFWnhybkN3d0dhUWw3UnlGWTFlX21lbzZndW4wcWlpZTQ4dk1nRGx3WUdwRUtfNk5QeTRVZkR4LTVpVQ?oc=5",
      "title": "Biaya Logistik Tinggi Bisa Tekan Surplus Neraca Dagang dan Pertumbuhan Ekonomi"
-    }
-   ]
-  },
-  {
-   "id": "7937497fdeeb",
-   "title": "Harga CPO Melemah 2 Hari Beruntun, Tertekan Kontrak Dalian",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Harga CPO Melemah 2 Hari Beruntun, Tertekan Kontrak Dalian. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T15:11:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-2-hari-beruntun-tertekan-kontrak-dalian",
-     "title": "Harga CPO Melemah 2 Hari Beruntun, Tertekan Kontrak Dalian"
-    }
-   ]
-  },
-  {
-   "id": "40edd981ad57",
-   "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUAT"
-   ],
-   "summary": "PT Bumi Atsiri Prima Tbk (BUAT) menetapkan harga IPO sebesar Rp168 per saham, sejalan dengan rencana perseroan untuk melantai perdana di BEI. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:44:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bumi-atsiri-prima-buat-patok-harga-ipo-rp168-per-saham",
-     "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham"
     }
    ]
   },
@@ -2913,25 +2975,6 @@
    ]
   },
   {
-   "id": "bc3906190ef9",
-   "title": "Memburu Cuan di Penghujung Tahun, RAJA-ASII hingga Bank Besar Punya Rekam Jejak Kuat",
-   "category": "Kinerja",
-   "tickers": [
-    "RAJA",
-    "ASII"
-   ],
-   "summary": "Memburu Cuan di Penghujung Tahun, RAJA-ASII hingga Bank Besar Punya Rekam Jejak Kuat. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T15:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/memburu-cuan-di-penghujung-tahun-raja-asii-hingga-bank-besar-punya-rekam-jejak-kuat",
-     "title": "Memburu Cuan di Penghujung Tahun, RAJA-ASII hingga Bank Besar Punya Rekam Jejak Kuat"
-    }
-   ]
-  },
-  {
    "id": "9f2fc2d7a810",
    "title": "IWIP Catat Ekspor Produk Hilirisasi Rp26,3 Triliun pada Awal Kuartal IV/2026",
    "category": "Kinerja",
@@ -3571,24 +3614,6 @@
      "time": "2026-11-30T16:25:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQekVJQ3hwbU9zLXZkdk1vSGIyVXU2Qzh3MTJKa3dxUnVmMlhRdXoyRTdCSjFadFVmMmNEeVFLV25pUVp0VVFBUVVjOTAzQkZtQnY3eTJ1V3NFaXZxMTRfMGhSQkN4OXgwdElTMGFESG02ekEtMVVkTDBSRVRfbVNEbDJYeDA1Mm5DSk1ubkR1M1JyanZGcFI0WXhmUVVhQkloREdvVA?oc=5",
      "title": "Bank ASA Gandeng AnyCheck, Percepat Proses Kredit Lewat Digitalisasi"
-    }
-   ]
-  },
-  {
-   "id": "d673141adaa4",
-   "title": "BCA Sekuritas Borong 473,88 Juta Saham DEWA, Nilai Transaksi Rp 117,52 Miliar",
-   "category": "Kinerja",
-   "tickers": [
-    "DEWA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T15:54:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNak5NLTlrLUthZUFpZk9HYVF1SEVsWm1nczVQNkJtWGRDSXd4Y1F2aGVaQ2xoa3o3V21Oa05abUtsRFpBb05pZjJ4d3ZTdW1ld0NiUTZpbDcwUXpNRmdRd09pRGVUSXVtQXdsRFZsTEJEVVhMbXdkN0s2VklxeEUtdWRfcGdJV2JLemtPdWY1amw3b3JBLUppMW1DVU9rakhIdU02Qko2bGVBTDJkQVNz0gGnAUFVX3lxTE1DclRZaW5fTU9WWGtYZzU3Q05NcjZRRWVKLU1ZLUpjanRpQWFpbFowdUwwRUpycmx0N3l5eGpTbUlVeTlpN2tkM2x1aXh1NFJObXlsdFZSSjM0LThwNnU3eDZXa2RCTlRPemZNTExSUVozOHc4N1BPdmRTV3Z2LWd4YXdPLVNWd0NZc21jc24tUWdiRk9vVG9vWlE0S1hLTDJMV1VFZE9j?oc=5",
-     "title": "BCA Sekuritas Borong 473,88 Juta Saham DEWA, Nilai Transaksi Rp 117,52 Miliar"
     }
    ]
   },
@@ -4373,6 +4398,22 @@
      "time": "2026-12-01T08:30:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5mNkd4cEh6Sk5RYkxfLVllVEJRT3JFeE1rTjRUanRHY3BjWHRvRlZaOXdJRzJHUzBra1FQcWt2T2kzcGs4SWxUTGduUGZMejJ3X29nNjFvS2hvQTBxbFZnbmxvcw?oc=5",
      "title": "Kondisi Saham AI"
+    }
+   ]
+  },
+  {
+   "id": "f73772eeb7dc",
+   "title": "Bursa Asia Menguat di Awal Desember, Pasar Masih Dibayangi Saham AI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa Asia-Pasifik menguat tipis pada perdagangan awal Desember 2026.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-01T08:25:28+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261201073359-17-789905/bursa-asia-menguat-di-awal-desember-pasar-masih-dibayangi-saham-ai",
+     "title": "Bursa Asia Menguat di Awal Desember, Pasar Masih Dibayangi Saham AI"
     }
    ]
   }
