@@ -1080,15 +1080,101 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       (sc.redflag != null ? " · Skor red flag " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Skor manajemen " + esc(sc.manajemen) + "/5" : "") + "</p>" +
       (r.ringkas ? '<p class="sum">' + inlineMd(r.ringkas) + "</p>" : "") + secs + "<h2>Sumber</h2><ol>" + src + '</ol><p class="note">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru.</p></body></html>';
   }
+
+  // ===== DOCX dibuat di browser (tanpa pustaka): zip "stored" + Office Open XML =====
+  const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zipStore(files) {
+    const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+    for (const [name, text] of files) {
+      const nb = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+      h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nb.length, true);
+      parts.push(new Uint8Array(h.buffer), nb, data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+      c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nb.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), nb);
+      off += 30 + nb.length + data.length;
+    }
+    const csize = cen.reduce((n, x) => n + x.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  function buildDocx(r) {
+    const x = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+    const rels = []; const relId = (u) => { rels.push(u); return "rL" + rels.length; };
+    const run = (t, o = {}) => "<w:r><w:rPr>" + (o.b ? "<w:b/>" : "") + (o.i ? "<w:i/>" : "") + (o.c ? '<w:color w:val="' + o.c + '"/>' : "") + (o.u ? '<w:u w:val="single"/>' : "") + (o.sz ? '<w:sz w:val="' + o.sz + '"/>' : "") + '</w:rPr><w:t xml:space="preserve">' + x(t) + "</w:t></w:r>";
+    const inl = (text, o = {}) => { let out = "", pos = 0; const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g; let m;
+      while ((m = re.exec(text))) { if (m.index > pos) out += run(text.slice(pos, m.index), o);
+        out += m[1] != null ? run(m[1], { ...o, b: true }) : '<w:hyperlink r:id="' + relId(m[3]) + '">' + run(m[2], { ...o, c: "2447C7", u: true }) + "</w:hyperlink>"; pos = re.lastIndex; }
+      if (pos < text.length) out += run(text.slice(pos), o); return out; };
+    const para = (inner, style, extra = "") => "<w:p><w:pPr>" + (style ? '<w:pStyle w:val="' + style + '"/>' : "") + extra + "</w:pPr>" + inner + "</w:p>";
+    const ind = '<w:ind w:left="360" w:hanging="240"/>';
+    const body = [];
+    body.push(para(run("Riset " + r.kode + " · " + (r.nama || "")), "Title"));
+    const sc = r.skor || {};
+    body.push(para(run(fmtFull(r.at) + " · Riset AI" + (sc.redflag != null ? " · Skor red flag " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Skor manajemen " + sc.manajemen + "/5" : ""), { c: "4A586A", sz: 18 })));
+    if (r.ringkas) body.push(para(inl(r.ringkas, { i: true }), null, '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>'));
+    const mdBlocks = (src) => {
+      const L = String(src || "").replace(/\r/g, "").split("\n"); let i = 0;
+      const cells = (q) => q.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      const isSep = (q) => /^\s*\|?\s*:?-{2,}/.test(q) && /^[\s|:-]+$/.test(q);
+      while (i < L.length) {
+        const l = L[i]; let m;
+        if (/^\s*$/.test(l)) { i++; continue; }
+        if ((m = l.match(/^\s*#{1,6}\s+(.*)$/))) { body.push(para(inl(m[1].replace(/\*\*/g, "")), "Heading2")); i++; continue; }
+        if (/^\s*\|/.test(l)) {
+          const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]);
+          const data = rows.filter((q) => !isSep(q)).map(cells); const n = Math.max(...data.map((q) => q.length));
+          const w = Math.floor(9000 / n);
+          body.push('<w:tbl><w:tblPr><w:tblStyle w:val="TabelRiset"/><w:tblW w:w="5000" w:type="pct"/></w:tblPr><w:tblGrid>' + Array(n).fill('<w:gridCol w:w="' + w + '"/>').join("") + "</w:tblGrid>" +
+            data.map((row, ri) => "<w:tr>" + Array.from({ length: n }, (_, ci) => '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="F3F5F8"/>' : "") + "</w:tcPr>" + para(inl(row[ci] || "", { b: ri === 0, sz: 18 })) + "</w:tc>").join("") + "</w:tr>").join("") + "</w:tbl>");
+          body.push(para(""));
+          continue;
+        }
+        if (/^\s*[-*•]\s+/.test(l)) { while (i < L.length && /^\s*[-*•]\s+/.test(L[i])) body.push(para(run("•\t") + inl(L[i++].replace(/^\s*[-*•]\s+/, "")), null, ind)); continue; }
+        if (/^\s*\d+[.)]\s+/.test(l)) { let k = 1; while (i < L.length && /^\s*\d+[.)]\s+/.test(L[i])) body.push(para(run(k++ + ".\t") + inl(L[i++].replace(/^\s*\d+[.)]\s+/, "")), null, ind)); continue; }
+        const p = []; while (i < L.length && !/^\s*$/.test(L[i]) && !/^\s*(#{1,6}\s|\||[-*•]\s|\d+[.)]\s)/.test(L[i])) p.push(L[i++]);
+        if (!p.length) p.push(L[i++]);
+        body.push(para(inl(p.join(" "))));
+      }
+    };
+    (r.sections || []).forEach((s2, n) => { body.push(para(run((n + 1) + ". " + s2.judul), "Heading1")); mdBlocks(s2.md); });
+    body.push(para(run("Sumber"), "Heading1"));
+    (r.sumber || []).forEach((s2, n) => {
+      const u = safeUrl(s2.url), extra = [s2.media, s2.tanggal].filter(Boolean).join(" · ");
+      body.push(para(run((s2.n || n + 1) + ".\t", { sz: 18 }) + (u ? '<w:hyperlink r:id="' + relId(u) + '">' + run(s2.judul || u, { c: "2447C7", u: true, sz: 18 }) + "</w:hyperlink>" : run(s2.judul || "", { sz: 18 })) + (extra ? run(" · " + extra, { sz: 18 }) : ""), null, ind));
+    });
+    body.push(para(run("Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru; cek angka penting di sumbernya.", { c: "758396", sz: 16 })));
+    const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + W + "><w:body>" + body.join("") + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    const sty = (id, name, rpr, ppr = "") => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>' + ppr + "</w:pPr><w:rPr>" + rpr + "</w:rPr></w:style>";
+    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:lang w:val="id-ID"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+      sty("Title", "Title", '<w:b/><w:sz w:val="36"/><w:color w:val="132030"/>', '<w:spacing w:after="60"/>') +
+      sty("Heading1", "heading 1", '<w:b/><w:sz w:val="28"/><w:color w:val="2447C7"/>', '<w:keepNext/><w:spacing w:before="320" w:after="100"/><w:outlineLvl w:val="0"/>') +
+      sty("Heading2", "heading 2", '<w:b/><w:sz w:val="23"/><w:color w:val="132030"/>', '<w:keepNext/><w:spacing w:before="180" w:after="60"/><w:outlineLvl w:val="1"/>') +
+      '<w:style w:type="table" w:styleId="TabelRiset"><w:name w:val="Tabel Riset"/><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4" w:color="DCE2EA"/><w:left w:val="single" w:sz="4" w:color="DCE2EA"/><w:bottom w:val="single" w:sz="4" w:color="DCE2EA"/><w:right w:val="single" w:sz="4" w:color="DCE2EA"/><w:insideH w:val="single" w:sz="4" w:color="DCE2EA"/><w:insideV w:val="single" w:sz="4" w:color="DCE2EA"/></w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>';
+    const docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      rels.map((u, k) => '<Relationship Id="rL' + (k + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + x(u) + '" TargetMode="External"/>').join("") + "</Relationships>";
+    return zipStore([
+      ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+      ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ["word/document.xml", doc], ["word/styles.xml", styles], ["word/_rels/document.xml.rels", docRels]
+    ]);
+  }
   async function download(id, kind, btn) {
     const it = (RISET.items || []).find((x) => x.id === id); if (!it || !dlApi) return;
     const base = (it.file || ("data/riset/" + id + ".json")).replace(/\.json$/, "");
     const old = btn ? btn.textContent : "";
     if (btn) { btn.disabled = true; btn.textContent = "Menyiapkan…"; }
     try {
-      const res = await fetch(base + "." + kind, { cache: "no-store" });
-      if (!res.ok) throw { code: "missing" };
-      await dlApi.save({ filename: "Riset-" + it.kode + "-" + id.split("-").slice(1).join("-") + "." + kind, data: await res.blob() });
+      let data;
+      if (kind === "docx") data = buildDocx(await getReport(it));
+      else { const res = await fetch(base + "." + kind, { cache: "no-store" }); if (!res.ok) throw { code: "missing" }; data = await res.blob(); }
+      await dlApi.save({ filename: "Riset-" + it.kode + "-" + id.split("-").slice(1).join("-") + "." + kind, data });
       closeDl();
     } catch (e) {
       const c = e && e.code;

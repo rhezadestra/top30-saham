@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Ubah laporan riset data/riset/ID.json menjadi ID.docx dan ID.pdf (untuk tombol Download).
+"""Ubah laporan riset data/riset/ID.json menjadi ID.pdf (tombol Download > PDF).
 
-Pakai: python3 scripts/riset_export.py ID [ID ...]      (tanpa ID: semua laporan yang belum punya file)
+File Word (.docx) dibuat langsung di browser, jadi di sini hanya opsional (--docx).
+Pakai: python3 scripts/riset_export.py ID [ID ...] [--docx]      (tanpa ID: semua laporan yang belum punya PDF)
 Butuh python-docx dan reportlab. Font Unicode: DejaVu Sans jika ada, selain itu Helvetica.
 """
 import json
@@ -273,15 +274,17 @@ def to_pdf(r, path):
 
 
 def main():
-    ids = sys.argv[1:]
+    want_docx = "--docx" in sys.argv
+    ids = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not ids:
         ids = [f[:-5] for f in os.listdir(DIR) if f.endswith(".json") and f != "index.json"
-               and not (os.path.exists(os.path.join(DIR, f[:-5] + ".docx")) and os.path.exists(os.path.join(DIR, f[:-5] + ".pdf")))]
+               and not os.path.exists(os.path.join(DIR, f[:-5] + ".pdf"))]
     for i in ids:
         r = json.load(open(os.path.join(DIR, i + ".json"), encoding="utf-8"))
-        to_docx(r, os.path.join(DIR, i + ".docx"))
         to_pdf(r, os.path.join(DIR, i + ".pdf"))
-        print("ok", i, os.path.getsize(os.path.join(DIR, i + ".docx")), os.path.getsize(os.path.join(DIR, i + ".pdf")))
+        if want_docx:
+            to_docx(r, os.path.join(DIR, i + ".docx"))
+        print("ok", i, os.path.getsize(os.path.join(DIR, i + ".pdf")))
 
 
 if __name__ == "__main__":
