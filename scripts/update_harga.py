@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Ambil harga intraday emiten yang paling banyak diberitakan dari Yahoo Finance.
+
+Emiten dipilih dari data/live.json (jumlah artikel 24 jam). Hasil ditulis ke data/harga.json.
+Data Yahoo untuk BEI tertunda sekitar 10 menit. Hanya pustaka standar Python.
+
+Pakai: python3 scripts/update_harga.py [--limit 12] [--test KODE ...]
+"""
+import argparse
+import json
+import os
+import time
+import urllib.request
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIVE = os.path.join(ROOT, "data", "live.json")
+OUT = os.path.join(ROOT, "data", "harga.json")
+WIB = timezone(timedelta(hours=7))
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
+
+
+def fetch(code, interval="5m", rng="1d"):
+    last = None
+    for host in HOSTS:
+        url = f"https://{host}/v8/finance/chart/{code}.JK?interval={interval}&range={rng}&includePrePost=false"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                d = json.load(r)
+            res = (d.get("chart", {}).get("result") or [None])[0]
+            if not res:
+                last = "kosong: " + str(d.get("chart", {}).get("error"))
+                continue
+            return res, None
+        except Exception as e:  # noqa: BLE001
+            last = f"{type(e).__name__}: {e}"
+    return None, last
+
+
+def parse(res):
+    meta = res.get("meta", {})
+    ts = res.get("timestamp") or []
+    q = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+    pts = [(t, q["close"][i], q.get("high", [None] * len(ts))[i], q.get("low", [None] * len(ts))[i])
+           for i, t in enumerate(ts) if q.get("close") and q["close"][i] is not None]
+    if not pts:
+        return None
+    price = meta.get("regularMarketPrice") or pts[-1][1]
+    prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+    return {
+        "price": price,
+        "prev": prev,
+        "pct": round((price - prev) / prev * 100, 2) if prev else None,
+        "high": meta.get("regularMarketDayHigh"),
+        "low": meta.get("regularMarketDayLow"),
+        "volume": meta.get("regularMarketVolume"),
+        "asof": datetime.fromtimestamp(meta.get("regularMarketTime") or pts[-1][0], WIB).isoformat(timespec="seconds"),
+        "t": [p[0] for p in pts],
+        "c": [round(p[1], 2) for p in pts],
+    }
+
+
+def pick(limit):
+    try:
+        live = json.load(open(LIVE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    cnt = Counter()
+    for t in live.get("topics", []):
+        for k in t.get("tickers", []):
+            cnt[k] += len(t.get("sources", []))
+    return [k for k, _ in cnt.most_common(limit)]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=12)
+    ap.add_argument("--test", nargs="*")
+    args = ap.parse_args()
+    codes = args.test or pick(args.limit)
+    try:
+        old = json.load(open(OUT, encoding="utf-8"))
+    except (OSError, ValueError):
+        old = {}
+    out, errs = {}, {}
+    for code in codes:
+        res, err = fetch(code)
+        row = parse(res) if res else None
+        if row:
+            out[code] = row
+        else:
+            errs[code] = err or "tanpa data"
+            if code in old.get("tickers", {}):
+                out[code] = old["tickers"][code]  # pertahankan data lama jika gagal sekali
+        time.sleep(0.4)
+    payload = {"updated": datetime.now(WIB).isoformat(timespec="seconds"), "source": "Yahoo Finance (tertunda ±10 menit)",
+               "ok": sum(1 for c in codes if c not in errs), "errors": errs, "tickers": out}
+    print(f"harga: {payload['ok']}/{len(codes)} berhasil", {k: v for k, v in list(errs.items())[:3]})
+    for k, v in list(out.items())[:3]:
+        print(" ", k, v["price"], v["pct"], len(v["c"]), "titik, per", v["asof"])
+    if args.test is None and payload["ok"]:
+        same = json.dumps(old.get("tickers"), sort_keys=True) == json.dumps(out, sort_keys=True)
+        if not same:
+            with open(OUT, "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+
+
+if __name__ == "__main__":
+    main()
