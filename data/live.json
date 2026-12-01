@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-01T08:56:54+07:00",
+ "updated": "2026-12-01T08:59:53+07:00",
  "window": {
-  "start": "2026-11-30T08:56:54+07:00",
-  "end": "2026-12-01T08:56:54+07:00",
+  "start": "2026-11-30T08:59:53+07:00",
+  "end": "2026-12-01T08:59:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 177
+   "items": 178
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 184
+   "items": 86,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2107,6 +2110,26 @@
    ]
   },
   {
+   "id": "899abaeed328",
+   "title": "BBNI, AADI hingga MDKA Masuk Radar Tiga Sekuritas Hari Ini",
+   "category": "Kinerja",
+   "tickers": [
+    "BBNI",
+    "AADI",
+    "MDKA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T08:55:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOamdQOF84azdhazNhTHY4a0doS0V1RW5hR1BwajIzSU1QRE1LcDBhR0hMS3FQa2JXdVAxNldxT29KLWJ6RnRhLXZOQnQyenpJRnBLdDFIV2VrX0ozOTR2OVdTWk9WMDBrbURPYmZmY3I1WFc5RnYycDQ1RTJETHFJclJJU3NHYjdmdnV4U19RXzQtMWtVX1E?oc=5",
+     "title": "BBNI, AADI hingga MDKA Masuk Radar Tiga Sekuritas Hari Ini"
+    }
+   ]
+  },
+  {
    "id": "81996da8e46b",
    "title": "Ubah Nasib Gudang Garam (GGRM)",
    "category": "Kinerja",
@@ -2711,26 +2734,6 @@
    ]
   },
   {
-   "id": "90bb50c20101",
-   "title": "Kejar Efisiensi Biaya, INCO, ADRO, dan INDY Pacu Penggunaan Kendaraan Listrik Tambang",
-   "category": "Kinerja",
-   "tickers": [
-    "INCO",
-    "ADRO",
-    "INDY"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-11-30T08:59:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNay1sNnNxT3ZQMXV1bUFDbC1PRzZ4SzQtYmVYbXFKN0tMVS1DVm55UzBVTjh1Wm84MVdPd1Q5ci01M1l4d2s1eHprYlpQd1QyYlBGXzlNYjBUQXNGNVI0MnNaMWxnaFU3MGowZHdRaS1YQVB4a0NjSUFqeEVHLTNpTmdzOENVWnl5OV83RkNhMS01NjhGTkxZaWs0Y21IOW94RERPQ1ZVY2hFRGE0ei1aRXVKMTByZTA?oc=5",
-     "title": "Kejar Efisiensi Biaya, INCO, ADRO, dan INDY Pacu Penggunaan Kendaraan Listrik Tambang"
-    }
-   ]
-  },
-  {
    "id": "100aba652d1b",
    "title": "Tak Masuk Bursa Cawapres, Pakar UMY Nilai Posisi Sufmi Dasco Justru Strategis di DPR",
    "category": "Makro",
@@ -2743,6 +2746,22 @@
      "time": "2026-12-01T08:52:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM0pYMHJUSDdOY3M0c0pDOVhGaDN6R3MyVGRqc0FERUR4NmpXbFhOcWJxUW9IY3ZCb1A4T2kydE9zeUxIaktiYkEwUnRvZVNjR2U1dmp3MGhQX1kyb0ZKcU5Cb2gycENENVFuQl81c1Q5S25YMm1HTTE3NkpYT1FqOVU3Nk5weHlBdGlMYS1KY0pRTUpyVVhLRFEzU1V0N2pDenhnUmVzR3NGbHBxZHg0UC1od3Z6bUEzMW5B?oc=5",
      "title": "Tak Masuk Bursa Cawapres, Pakar UMY Nilai Posisi Sufmi Dasco Justru Strategis di DPR"
+    }
+   ]
+  },
+  {
+   "id": "f137df6c1856",
+   "title": "S&P Hapus Sejumlah Saham RI, Risiko Penurunan Status Pasar Membayangi",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T08:50:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQU3MwLVNFSExxR3VhNTNfUjhiR2J3cXMxaWg5NUl5N2FuNEJDWUhTazktbzJtLXN1UlBOenVSdzRfVUNBTE9fV25TaTcwNExkVjZaUHFIQ1YtY2U2VC0xVlNpY09vWHB0WTQ3RF82djVxdzNKaWUtRkplLUNSZjY5a0JOX3p0Rk1zYkZzNFlEZ1BkTWx2cmNyeGlmeXFhaXRCN3NaZjNR0gGeAUFVX3lxTE9LNlp2VlhCM0ozdXhsaUhqZUZBbUtHZ05TM2QweHQ0Uld1c2pudEVnSW94V1BzM3NlTGJEOElxbjN6c1REMFROZ0k2Tjh4RURwLXg5NVIyY05Qak43ZW1RTlZMRzBUMnlCakNLUjdicmYyVERDYVFkTFhhSHdiMlNLODU3TkZ4bTdaOFdBQzU4RFZfdnJwb2J2akV4MXhR?oc=5",
+     "title": "S&P Hapus Sejumlah Saham RI, Risiko Penurunan Status Pasar Membayangi"
     }
    ]
   },
