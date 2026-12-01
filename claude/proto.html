@@ -371,7 +371,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       <p class="hint" id="live-hint"></p>
       <div class="live-btns">
         <button class="btn" id="update-now" type="button" hidden>Perbarui sekarang</button>
-        <button class="btn ghost" id="refresh" type="button">Muat ulang</button>
+        <button class="btn ghost" id="refresh" type="button">Reload</button>
       </div>
     </div>
     <p class="upd-status" id="upd-status" role="status" hidden></p>
@@ -388,18 +388,18 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   <div class="controls">
     <div class="gutter" style="display:grid;gap:10px">
       <label class="search"><span class="sr-only">Cari</span>
-        <input id="q" type="search" placeholder="Cari kode saham atau kata, mis. AADI" autocomplete="off" enterkeyhint="search">
+        <input id="q" type="search" placeholder="Search ticker or keyword, e.g. AADI" autocomplete="off" enterkeyhint="search">
       </label>
       <div class="sortbar">
         <div class="tabs" id="sort" role="group" aria-label="Urutkan">
-          <button class="tab" type="button" data-sort="pop" aria-pressed="true">Terpopuler</button>
-          <button class="tab" type="button" data-sort="new" aria-pressed="false">Terbaru</button>
+          <button class="tab" type="button" data-sort="pop" aria-pressed="true">Popular</button>
+          <button class="tab" type="button" data-sort="new" aria-pressed="false">Latest</button>
         </div>
         <div class="tabs range" id="range" role="group" aria-label="Rentang waktu">
-          <button class="tab" type="button" data-h="3" aria-pressed="false">3j</button>
-          <button class="tab" type="button" data-h="6" aria-pressed="false">6j</button>
-          <button class="tab" type="button" data-h="12" aria-pressed="true">12j</button>
-          <button class="tab" type="button" data-h="24" aria-pressed="false">24j</button>
+          <button class="tab" type="button" data-h="3" aria-pressed="false">3h</button>
+          <button class="tab" type="button" data-h="6" aria-pressed="false">6h</button>
+          <button class="tab" type="button" data-h="12" aria-pressed="true">12h</button>
+          <button class="tab" type="button" data-h="24" aria-pressed="false">24h</button>
         </div>
       </div>
       <div class="chips" id="chips" role="group" aria-label="Filter"></div>
@@ -428,7 +428,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         <div><dt>Sumber</dt><dd>Kontan, CNBC Indonesia, IDX Channel, Bisnis, Investor.id, dan Bloomberg Technoz. Jika RSS sebuah media tidak bisa diambil server, dipakai Google News RSS untuk situs media itu.</dd></div>
         <div><dt>Dibuang</dt><dd>Berita pergerakan harga (IHSG, top gainer dan loser, analisis teknikal), net buy dan sell asing, serta harga emas dan kurs. Penyaringan otomatis memakai kata kunci di judul.</dd></div>
         <div><dt>Satu topik</dt><dd>Satu peristiwa. Artikel digabung otomatis jika menyebut kode saham atau jenis aksi yang sama dengan judul mirip; topik kembar yang masih lolos digabung AI tiap jam. Tiap topik melampirkan satu artikel saja: tautan langsung ke media jika ada, yang terbit paling awal.</dd></div>
-        <div><dt>Terpopuler</dt><dd>Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.</dd></div>
+        <div><dt>Popular</dt><dd>Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.</dd></div>
         <div><dt>Panah dan Baru</dt><dd>"Baru" berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.</dd></div>
         <div><dt>Ringkasan AI</dt><dd>Poin-poin ditulis Claude dari artikel sumber, tiap jam pukul 05.00–22.00 WIB. Topik baru tampil dulu dengan judul, lalu ringkasannya menyusul. AI bisa keliru; cek angka penting di artikel aslinya.</dd></div>
         <div><dt>Cuplikan</dt><dd>Sebelum ringkasan AI tersedia, tampil cuplikan pembuka dari RSS media jika ada.</dd></div>
@@ -522,14 +522,14 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const tz = { timeZone: "Asia/Jakarta" };
-  const fmtDay = (iso) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", ...tz }).format(new Date(iso));
+  const fmtDay = (iso) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", ...tz }).format(new Date(iso));
   const fmtTime = (iso) => new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, ...tz }).format(new Date(iso));
   const ago = (iso) => {
     const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
-    if (m < 1) return "baru saja";
-    if (m < 60) return m + " menit lalu";
+    if (m < 1) return "just now";
+    if (m < 60) return m + " min ago";
     const h = Math.floor(m / 60);
-    return h < 24 ? h + " jam lalu" : Math.floor(h / 24) + " hari lalu";
+    return h < 24 ? h + "h ago" : Math.floor(h / 24) + "d ago";
   };
 
   const RANGE_KEY = "top30.range";
@@ -593,16 +593,16 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const ed = state.ed, target = ed.target || 30, n = state.ranked.length;
     const stale = Date.now() - Date.parse(ed.updated) > STALE_MIN * 60000;
     $("live-pill").classList.toggle("stale", stale);
-    $("live-pill").lastChild.textContent = stale ? "Terlambat" : "Live";
-    $("ed-eyebrow").innerHTML = '<span class="dot" aria-hidden="true"></span>Diperbarui ' + esc(fmtTime(ed.updated)) + " WIB · " + esc(ago(ed.updated));
+    $("live-pill").lastChild.textContent = stale ? "Delayed" : "Live";
+    $("ed-eyebrow").innerHTML = '<span class="dot" aria-hidden="true"></span>Updated ' + esc(fmtTime(ed.updated)) + " WIB · " + esc(ago(ed.updated));
     const st = new Date(rangeStart(ed)).toISOString();
     $("ed-date").textContent = "Stock News · Last " + state.hours + " Hours";
     $("ed-window").textContent = fmtDay(st) + " " + fmtTime(st) + " – " + fmtDay(ed.window.end) + " " + fmtTime(ed.window.end) + " WIB";
     // Di kartu Claude data hanya berganti saat kartu dipublikasikan ulang; di GitHub Pages halaman mengecek sendiri.
     const inClaude = !!(window.claude && typeof window.claude.use === "function") && !document.querySelector('link[rel="manifest"]');
     $("live-hint").textContent = inClaude
-      ? (stale ? "Kartu ini memuat data " + ago(ed.updated) + ". Ketuk Perbarui sekarang untuk mengambil berita terbaru." : "Data kartu ini masih baru. Ketuk Perbarui sekarang kapan saja untuk mengambil berita terbaru.")
-      : (stale ? "Pembaruan otomatis tertunda. Data yang tampil adalah yang terakhir berhasil diambil." : "Diperbarui otomatis tiap ±3 menit. Halaman ini mengecek data baru sendiri.");
+      ? (stale ? "This card shows data from " + ago(ed.updated) + ". Reload to check for newer news." : "Data is fresh. News refreshes automatically every few minutes.")
+      : (stale ? "Auto-update is delayed. Showing the last data fetched." : "Auto-updates every ~3 minutes. This page checks for new data itself.");
 
     // Media yang gagal diambil pada pembaruan terakhir.
     const failed = Object.entries(ed.feeds || {}).filter(([, f]) => !f.items).map(([k]) => k);
@@ -612,11 +612,11 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     if (failed.length) box.innerHTML = "<strong>Catatan.</strong> " + esc(failed.join(", ")) + " belum berhasil diambil pada pembaruan terakhir, jadi jumlah media bisa lebih rendah.";
 
     $("meter").innerHTML = Array.from({ length: target }, (_, i) => '<span class="' + (i < n ? "on" : "") + '"></span>').join("");
-    $("meter").setAttribute("aria-label", n + " dari " + target + " slot terisi");
-    $("meter-label").innerHTML = "<b>" + n + "</b> dari " + target + " topik";
+    $("meter").setAttribute("aria-label", n + " of " + target + " slots filled");
+    $("meter-label").innerHTML = "<b>" + n + "</b> of " + target + " topics";
     const arts = state.ranked.reduce((a, t) => a + t.nArt, 0);
     const usedMedia = new Set(state.ranked.flatMap((t) => [...t.media]));
-    $("ed-totals").textContent = arts + " artikel · " + usedMedia.size + " dari " + ed.media.length + " media";
+    $("ed-totals").textContent = arts + " articles · " + usedMedia.size + " of " + ed.media.length + " media";
 
     const per = Object.fromEntries(ed.media.map((m) => [m.name, 0]));
     state.ranked.forEach((t) => t.sources.forEach((s) => { per[s.media] = (per[s.media] || 0) + 1; }));
@@ -629,13 +629,15 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     $("topics").classList.toggle("by-new", state.sort === "new");
   }
 
+  const CAT_EN = { Semua: "All", "Aksi korporasi": "Corporate Action", Regulasi: "Regulation", Kinerja: "Earnings", Makro: "Macro" };
+  const catLabel = (k) => CAT_EN[k] || k;
   function renderChips() {
     const counts = { Semua: state.ranked.length };
     state.ranked.forEach((t) => { counts[t.category] = (counts[t.category] || 0) + 1; });
     const savedN = Object.keys(state.saved).length;
     const keys = ["Semua", ...Object.keys(CATS).filter((k) => counts[k])];
-    let html = keys.map((k) => '<button class="chip" type="button" data-cat="' + esc(k) + '" aria-pressed="' + (state.cat === k) + '">' + esc(k) + ' <span class="n">' + counts[k] + "</span></button>").join("");
-    html += '<button class="chip" type="button" data-cat="Tersimpan" aria-pressed="' + (state.cat === "Tersimpan") + '">' + STAR + ' Ide tersimpan <span class="n">' + savedN + "</span></button>";
+    let html = keys.map((k) => '<button class="chip" type="button" data-cat="' + esc(k) + '" aria-pressed="' + (state.cat === k) + '">' + esc(catLabel(k)) + ' <span class="n">' + counts[k] + "</span></button>").join("");
+    html += '<button class="chip" type="button" data-cat="Tersimpan" aria-pressed="' + (state.cat === "Tersimpan") + '">' + STAR + ' Saved ideas <span class="n">' + savedN + "</span></button>";
     $("chips").innerHTML = html;
   }
 
@@ -679,10 +681,10 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const cat = CATS[t.category] || CATS.Makro;
     const tickers = (t.tickers || []).map((k) => '<span class="tk">' + esc(k) + "</span>").join("");
     const cov = state.ed.media.map((m) => '<span class="' + (t.media.has(m.name) ? "on" : "") + '" title="' + esc(m.name) + '">' + esc(m.abbr) + "</span>").join("");
-    const covLabel = "Diberitakan " + t.nMedia + " dari " + state.ed.media.length + " media: " + [...t.media].join(", ");
+    const covLabel = "Covered by " + t.nMedia + " of " + state.ed.media.length + " media: " + [...t.media].join(", ");
     const saved = !!state.saved[t.id];
     const one = pickSource(t);
-    const src = '<a class="read" href="' + esc(one.url) + '" target="_blank" rel="noopener"><span class="s-main"><b>Baca di ' + esc(one.media) + ' ↗</b><span>' + esc(one.title || t.title) + '</span></span><span class="when">' + esc(when(one.time)) + "</span></a>";
+    const src = '<a class="read" href="' + esc(one.url) + '" target="_blank" rel="noopener"><span class="s-main"><b>Read on ' + esc(one.media) + ' ↗</b><span>' + esc(one.title || t.title) + '</span></span><span class="when">' + esc(when(one.time)) + "</span></a>";
     const lead = state.sort === "new"
       ? '<div class="rank time" aria-label="Pertama muncul pukul ' + fmtTime(t.first) + '">' + esc(fmtTime(t.first)) + "</div>"
       : '<div class="rank" aria-label="Peringkat ' + t.rank + '">' + t.rank + moveHTML(t) + "</div>";
@@ -693,12 +695,12 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         '<p class="ai-wait">' + SPARK + "Ringkasan AI menyusul pada pembaruan berikutnya.</p>";
     return '<li class="topic">' + lead +
       '<div class="t-body">' +
-        '<div class="t-meta"><span class="cat ' + cat.cls + '">' + esc(t.category) + "</span>" + tickers + '<span class="tag">' + esc(ago(new Date(t.latest).toISOString())) + "</span></div>" +
+        '<div class="t-meta"><span class="cat ' + cat.cls + '">' + esc(catLabel(t.category)) + "</span>" + tickers + '<span class="tag">' + esc(ago(new Date(t.latest).toISOString())) + "</span></div>" +
         '<h2 class="t-title">' + esc(t.title) + "</h2>" + sum +
         '<div class="t-foot">' +
           '<div class="cov" role="img" aria-label="' + esc(covLabel) + '">' + cov + "</div>" +
-          '<span class="counts">Diberitakan ' + t.nMedia + " media</span>" +
-          '<button class="save" type="button" data-id="' + esc(t.id) + '" aria-pressed="' + saved + '">' + STAR + (saved ? "Tersimpan" : "Simpan ide") + "</button>" +
+          '<span class="counts">Covered by ' + t.nMedia + " media</span>" +
+          '<button class="save" type="button" data-id="' + esc(t.id) + '" aria-pressed="' + saved + '">' + STAR + (saved ? "Saved" : "Save idea") + "</button>" +
         "</div>" + src +
       "</div></li>";
   }
@@ -762,7 +764,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     } catch (e) {
       if (!state.ed) { $("ed-date").textContent = "Berita belum tersedia"; $("error").hidden = false; }
     }
-    btn.disabled = false; btn.textContent = "Muat ulang";
+    btn.disabled = false; btn.textContent = "Reload";
   }
 
   function toggleSave(id) {
@@ -776,7 +778,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     writeSaved(); renderChips(); renderList();
   }
 
-  $("refresh").addEventListener("click", () => { const b = $("refresh"); b.disabled = true; b.textContent = "Memuat…"; load(true); });
+  $("refresh").addEventListener("click", () => { const b = $("refresh"); b.disabled = true; b.textContent = "Loading…"; load(true); });
 
   // Tombol "Perbarui sekarang" (hanya di kartu Claude): memicu tugas Claude yang mengambil data
   // terbaru dari GitHub lalu memasangnya ke kartu ini. Di GitHub Pages tombol disembunyikan,
@@ -1035,7 +1037,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     }
     return out.join("");
   }
-  const fmtFull = (iso) => fmtDay(iso) + " " + new Date(iso).toLocaleDateString("id-ID", { year: "numeric", timeZone: "Asia/Jakarta" }) + ", " + fmtTime(iso) + " WIB";
+  const fmtFull = (iso) => fmtDay(iso) + " " + new Date(iso).toLocaleDateString("en-GB", { year: "numeric", timeZone: "Asia/Jakarta" }) + ", " + fmtTime(iso) + " WIB";
   const safeUrl = (u) => /^https:\/\//.test(u || "") ? u : null;
 
   const SEC_EN = { laporan: "Full Stock Research Report", kinerja: "Earnings Call Breakdown", redflag: "Red Flag Detector", moat: "Competitive Moat Analysis",
