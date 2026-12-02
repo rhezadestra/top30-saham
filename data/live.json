@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T17:58:27+07:00",
+ "updated": "2026-12-02T18:01:26+07:00",
  "window": {
-  "start": "2026-12-01T17:58:27+07:00",
-  "end": "2026-12-02T17:58:27+07:00",
+  "start": "2026-12-01T18:01:26+07:00",
+  "end": "2026-12-02T18:01:26+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 214
+   "items": 121,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 113
+   "items": 114
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 74,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2728,6 +2735,22 @@
    ]
   },
   {
+   "id": "fb4119051339",
+   "title": "Ekonom: Deflasi November 2026 Tak Cerminkan Inflasi & Daya Beli",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekonom Sebut Deflasi November 2026 Belum Cerminkan Pengendalian Inflasi & Daya Beli",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-02T18:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129567/ekonom-deflasi-november-2026-tak-cerminkan-inflasi-daya-beli",
+     "title": "Ekonom: Deflasi November 2026 Tak Cerminkan Inflasi & Daya Beli"
+    }
+   ]
+  },
+  {
    "id": "58663008b28e",
    "title": "Bank-Bank Mini Mulai Susun Strategi demi Naik Kelas ke KBMI 2",
    "category": "Makro",
@@ -4036,22 +4059,6 @@
      "time": "2026-12-01T18:21:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBlOUFoTUpPWnVTOVdCb01WNWE4dFhqblVWaU9wWThZQkt0U29yS0hpbk00MDlzeVRZYVd0MzI3aVV2cEowNTNubzhzT3MtOHZUclZrUFJuZU5UQXFnZk8tbUpXelV3bHFpMGpWaXRuSHdtV0NY?oc=5",
      "title": "penyebaran investor reksadana"
-    }
-   ]
-  },
-  {
-   "id": "6018fb393d9e",
-   "title": "Pandu Sjahrir Mundur, Klaim Tuntaskan Mandat Fondasi Danantara",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pandu Sjahrir pamit setelah mengundurkan diri dari jabatannya sebagai Chief Investment Officer (CIO) BPI Danantara.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-01T18:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129439/pandu-sjahrir-mundur-klaim-tuntaskan-mandat-fondasi-danantara",
-     "title": "Pandu Sjahrir Mundur, Klaim Tuntaskan Mandat Fondasi Danantara"
     }
    ]
   }
