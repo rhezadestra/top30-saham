@@ -814,6 +814,38 @@ body.psych-on { background: var(--bg); }
 .theme-btn .i-sun { display: none; }
 .is-dark .theme-btn .i-sun { display: block; }
 .is-dark .theme-btn .i-moon { display: none; }
+
+/* ===== Workspace Split: navigasi samping tetap di PC, bilah bawah di HP ===== */
+.side-brand, .side-lbl { display: none; }
+@media (min-width: 1024px) {
+  body { padding-left: 248px; padding-bottom: 0; }
+  .tabbar { top: 0; bottom: 0; left: 0; right: auto; width: 248px; height: auto; transform: none; z-index: 9;
+    background: var(--surface); border: 0; border-right: 1px solid var(--border); box-shadow: none;
+    padding: 20px 16px max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 8px; }
+  .side-brand { display: flex; padding: 4px 12px 20px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+  .side-lbl { display: block; margin: 8px 12px 4px; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .tabbar-in { display: grid; grid-template-columns: 1fr; gap: 4px; height: auto; max-width: none; width: 100%; margin: 0; }
+  .tb { display: flex; align-items: center; gap: 12px; height: auto; padding: 10px 12px; border-radius: 8px; border: 0; font-size: 15px; font-weight: 600; color: var(--text); box-shadow: none; }
+  .tb svg { width: 20px; height: 20px; }
+  .tb:hover { background: var(--bg); color: var(--navy); }
+  .tb[aria-current="page"] { background: var(--blue-soft); color: var(--accent-blue); border: 0; box-shadow: inset 3px 0 0 var(--accent-blue); }
+  /* Bilah atas di area kerja: tanpa logo (sudah di samping), status + tema di kanan */
+  .bar .brand:not(.side-brand) { visibility: hidden; }
+  .bar .gutter { min-height: 64px; }
+  .gutter { max-width: 1280px; padding-left: 40px; padding-right: 40px; }
+  /* Judul halaman Research: judul kiri, pencarian + aksi kanan */
+  .rs-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: end; column-gap: 32px; }
+  .rs-head > .eyebrow { grid-column: 1; }
+  .rs-head > h1 { grid-column: 1; }
+  .rs-head > .ac-wrap { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+  .rs-head > #rs-msg { grid-column: 1 / -1; }
+  /* Grid saham 3 kolom */
+  .trend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1600px) { .trend { grid-template-columns: repeat(4, minmax(0, 1fr)); } .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 600px) and (max-width: 1023px) { .trend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .trend { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <header class="bar">
@@ -994,7 +1026,14 @@ body.psych-on { background: var(--bg); }
   </div>
 </div>
 
-<nav class="tabbar" aria-label="Navigasi utama"><div class="tabbar-in">
+<nav class="tabbar" aria-label="Navigasi utama"><div class="brand side-brand" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="7" fill="var(--accent)"></rect>
+        <text x="14" y="16.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="11" fill="var(--accent-ink)">30</text>
+        <g fill="var(--accent-ink)"><rect x="6" y="20" width="2.6" height="2" rx="1"></rect><rect x="9.6" y="20" width="2.6" height="2" rx="1"></rect><rect x="13.2" y="20" width="2.6" height="2" rx="1"></rect><rect x="16.8" y="20" width="2.6" height="2" rx="1" opacity=".45"></rect><rect x="20.4" y="20" width="2.6" height="2" rx="1" opacity=".45"></rect></g>
+      </svg>
+      <b>Destranomic</b>
+    </div><p class="side-lbl">Menu</p><div class="tabbar-in">
   <button class="tb" type="button" data-view="news" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/></svg>News</button>
   <button class="tb" type="button" data-view="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12l2-2.5 2 1.5 2-3"/></svg>Research</button>
   <button class="tb" type="button" data-view="psych"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20v-2.2a6.5 6.5 0 1 1 4.6-1.9"/><path d="M9.5 20h5M12 6.5v1.8M9.2 9.3l1.4 1.1M14.8 9.3l-1.4 1.1"/></svg>Psychology</button>
