@@ -1,0 +1,33 @@
+name: Riwayat makro (grafik)
+
+# Mengambil riwayat 5 tahun nyata untuk grafik Macroeconomy, sekali sehari.
+on:
+  schedule:
+    - cron: "23 10 * * *"   # 17.23 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-hist
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Ambil riwayat
+        run: python3 scripts/update_macro_hist.py
+      - name: Commit
+        run: |
+          git config user.name "top30-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/macro_hist.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Macro history $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
