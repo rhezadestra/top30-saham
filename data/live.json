@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T01:08:31+07:00",
+ "updated": "2026-12-03T01:11:31+07:00",
  "window": {
-  "start": "2026-12-02T01:08:31+07:00",
-  "end": "2026-12-03T01:08:31+07:00",
+  "start": "2026-12-02T01:11:31+07:00",
+  "end": "2026-12-03T01:11:31+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 61
+   "items": 60
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 111
+   "items": 47,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -399,40 +402,20 @@
    ]
   },
   {
-   "id": "2ab5dc8f4813",
-   "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026",
+   "id": "d677f6e518c9",
+   "title": "Amar Bank Bukukan Laba Rp227,7 Miliar hingga Kuartal III-2026, Tumbuh 30,35 Persen",
    "category": "Kinerja",
    "tickers": [
-    "KRAS",
-    "SINI",
     "BRIS"
    ],
-   "summary": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026. (Foto: Ilustrasi)",
+   "summary": "Amar Bank Bukukan Laba Rp227,7 Miliar hingga Kuartal III-2026, Tumbuh 30,35 Persen. Foto: iNews Media Group.",
    "summaryFrom": "IDX Channel",
    "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T01:10:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/laba-krakatau-steel-kras-melonjak-246-persen-jadi-usd831-juta-hingga-kuartal-iii-2026",
-     "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T01:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQV1FIMUk0ZVVaVWhMd2hDX3I1VVluZzRDdFFBRkVILU1rSTZWMEt1LUQ1T3I4UEt1SUhETnIxaHh1VUZFMXdzdzBJOVhWY21wSC1tY3NvRElxVE5oWjNUTUJ6cjNqTHdydE9LeE4yOGJTNGZMWU01YUhCbkpOWTFWV0RTMzRKb21iYkt4TmpoakFVZHhDOExtRGV6ZHlmZmhCdm1wRE13LUVXNS1xSkhRdlQwdE9kX3Bjd0xxd2pyc3ZhQdIBxwFBVV95cUxORlEtcjdjQlJadllyZldpeTl2QzBNSFdEUlNPLWFnNjJrR1NtQ093bmtXQlpyNkw2dkRuX1FBWHV4QVIwQUtkbDNGY0hycm5hcl9Ea0d4c0Fybzc4elNOZmUwVUg2LXhvVnFJcjdlYVk5NmRqWjhSVGlzQ2hEV2FxWXJvczh2RE9ZUVJ2YVlkZW1jcVBjcERGSUpkRmhDeHNVM2lHbXd3WXNaNzVJcmx3QkJBUjlJMFM3ci1Ec1BvQjBvLTM2aks4?oc=5",
-     "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026"
-    },
     {
      "media": "IDX Channel",
      "time": "2026-12-02T08:00:00+07:00",
      "url": "https://www.idxchannel.com/banking/amar-bank-bukukan-laba-rp2277-miliar-hingga-kuartal-iii-2026-tumbuh-3035-persen",
      "title": "Amar Bank Bukukan Laba Rp227,7 Miliar hingga Kuartal III-2026, Tumbuh 30,35 Persen"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T13:43:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc0lhaVhPRVprMXJPQVA5RC13TUt5dGdwbEVEZXgtWnIzcFRuNDlIR2VvTXNvZzBlZFdSMUVuY2xCYlJDYVJWNy1DYWpiVnRrR0xHbDlhRW1CZ3h6dmNlT0hvZWtsOG5rd1JrQW90ZWVuQVdlNXUxQkNaM1NERjJNY2R3clg1SmdqVUxqNk12RXdxdzlRTENpUmxGMkxTVXpwY1FweFJoNW1ja250Wm9J0gGnAUFVX3lxTE9LelhPZ0VtSmhtclRSS3ZfTmROODdFekZaRlp0VW5XRzlpZkowWDc5TW44RzdXX2FrVVFfcVJxYVFNSERRbnVvdER5bE9KaDFYaEVTU3dGLXRHVHp2STN3MnRwOW9yX2ZRYlF1blNGNzRXRXM3aXF6QTdReS12NFZyMllXTG1Yc3Q2RndmTXdEX1dVLUhJcE1COWJFYVpXeFJTXzNZLVE0?oc=5",
-     "title": "Laba Singaraja Putra (SINI) Melambung di Kuartal III 2026, Begini Kata Analis"
     },
     {
      "media": "Kontan",
@@ -448,6 +431,36 @@
     },
     {
      "media": "Kontan",
+     "time": "2026-12-02T20:11:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQVQ5WmdnVGxNbFhtaUJvNEpFVlh5dVphSW9VbS1id2hBV3B5LXVaTTJ2Q0t0ZG5FdXk0aUlNanI3T1ZNR1VYWkRIMVR4ZHBYRjA5RERLamtSaDV4S1RiSDVKLUVhcDRVa3dINnVxUFFNc0xzN1lGZGN2UXpPbno1X0dPdEZHZGd3eTZ6QzQxa2k2dTFJaGlSbmF4a9IBlAFBVV95cUxOV2J4MFNEaHVyRWtMcXY2RlU3anVWRGFKdW95cnQxOXllaTFoWEJTbmc1YnRCb1FZWHB2N0ZMTFJyamw0RjVhYjJHal9oUGN5VU9PdXlaRU9GV1dubXdQYS1kNU41U1RGOVpuSXNyOTJJc1RSMDlmRXBFT29MZ2d2dHMtOFRXaVpoOURKaC1fczlVN2g1?oc=5",
+     "title": "Laju Pertumbuhan Laba Bank Besar Melambat Jelang Akhir Tahun"
+    }
+   ]
+  },
+  {
+   "id": "c47294b4cb47",
+   "title": "Singaraja Putra (SINI) Cetak Laba Rp670 Miliar, Melonjak 1.650%",
+   "category": "Kinerja",
+   "tickers": [
+    "SINI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T05:00:02+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeV9vV1g4YlFRcE9EcXoyTWprc1JmYXJySHBNaUNIM0NMRGxhNF9wSHNldWtJbU8xNkF4RUZNTnE4M0dfRlJrMmpJck1FQ01ENTlWaGJMUnVuVnJEV0RMbDBxSWVZcGFuR213SWJiQ2VlQjBoekV2V2tSb3o5cDg4cDJhelFmQklqbXRmWVU3SXYtRmx4eF9jbUNaejkxYmNTNGY3eHVxeC1oWWw2aUdJ?oc=5",
+     "title": "Singaraja Putra (SINI) Cetak Laba Rp670 Miliar, Melonjak 1.650%"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T13:43:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc0lhaVhPRVprMXJPQVA5RC13TUt5dGdwbEVEZXgtWnIzcFRuNDlIR2VvTXNvZzBlZFdSMUVuY2xCYlJDYVJWNy1DYWpiVnRrR0xHbDlhRW1CZ3h6dmNlT0hvZWtsOG5rd1JrQW90ZWVuQVdlNXUxQkNaM1NERjJNY2R3clg1SmdqVUxqNk12RXdxdzlRTENpUmxGMkxTVXpwY1FweFJoNW1ja250Wm9J0gGnAUFVX3lxTE9LelhPZ0VtSmhtclRSS3ZfTmROODdFekZaRlp0VW5XRzlpZkowWDc5TW44RzdXX2FrVVFfcVJxYVFNSERRbnVvdER5bE9KaDFYaEVTU3dGLXRHVHp2STN3MnRwOW9yX2ZRYlF1blNGNzRXRXM3aXF6QTdReS12NFZyMllXTG1Yc3Q2RndmTXdEX1dVLUhJcE1COWJFYVpXeFJTXzNZLVE0?oc=5",
+     "title": "Laba Singaraja Putra (SINI) Melambung di Kuartal III 2026, Begini Kata Analis"
+    },
+    {
+     "media": "Kontan",
      "time": "2026-12-02T19:14:07+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOXVzYW94d0Itbm1OV3dVekUtdV9KOTgyRHFCQWRJVVVibFZPRHZpRjFRUGpsTU5NNk9leWNfTndhT3dWZE1mWnp3S2I3eGZKcWtXMzZPbWkwU0N5QWtFWnlSWmNfQmpUa2VENnlfUU9KOUFEMGtiN3R0TERfdW1zY1pydTd4MGF5YVQwTjYxZXVpTFYxbUctTlhFb1BLTGt0T1BtY25wYlhhazlOcDVPQVlNYzN1dXNZ0gGwAUFVX3lxTE5tYlNSdUpHcVdtN0M5STd4NVBIYW9FRGstOTNnTmxzZGNPMUJVOTVKcUdwekhrZlVBZURoR0h6cGt4NDYzRkJGRThIVG5Qem9uNXBMY3RvekQyU0VDVnVvYWtFdkNtd3ZfS1lNS3FqdDhnNVdwVkpaci1tT0NROVRwQ25odER0N1llZTRpZXNXSkROa0pnRmNZYnM0YkRMc0YyTkxKamFBaXF1bXU5MGc2?oc=5",
      "title": "Laba Singaraja (SINI) Rp 670,79 Miliar, Simak Prospek dan Risiko yang Perlu Dicermati"
@@ -457,12 +470,6 @@
      "time": "2026-12-02T19:14:07+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOXVzYW94d0Itbm1OV3dVekUtdV9KOTgyRHFCQWRJVVVibFZPRHZpRjFRUGpsTU5NNk9leWNfTndhT3dWZE1mWnp3S2I3eGZKcWtXMzZPbWkwU0N5QWtFWnlSWmNfQmpUa2VENnlfUU9KOUFEMGtiN3R0TERfdW1zY1pydTd4MGF5YVQwTjYxZXVpTFYxbUctTlhFb1BLTGt0T1BtY25wYlhhazlOcDVPQVlNYzN1dXNZ?oc=5",
      "title": "Laba Singaraja (SINI) Rp 670,79 Miliar, Simak Prospek dan Risiko yang Perlu Dicermati"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T20:11:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQVQ5WmdnVGxNbFhtaUJvNEpFVlh5dVphSW9VbS1id2hBV3B5LXVaTTJ2Q0t0ZG5FdXk0aUlNanI3T1ZNR1VYWkRIMVR4ZHBYRjA5RERLamtSaDV4S1RiSDVKLUVhcDRVa3dINnVxUFFNc0xzN1lGZGN2UXpPbno1X0dPdEZHZGd3eTZ6QzQxa2k2dTFJaGlSbmF4a9IBlAFBVV95cUxOV2J4MFNEaHVyRWtMcXY2RlU3anVWRGFKdW95cnQxOXllaTFoWEJTbmc1YnRCb1FZWHB2N0ZMTFJyamw0RjVhYjJHal9oUGN5VU9PdXlaRU9GV1dubXdQYS1kNU41U1RGOVpuSXNyOTJJc1RSMDlmRXBFT29MZ2d2dHMtOFRXaVpoOURKaC1fczlVN2g1?oc=5",
-     "title": "Laju Pertumbuhan Laba Bank Besar Melambat Jelang Akhir Tahun"
     }
    ]
   },
@@ -2681,24 +2688,6 @@
      "time": "2026-12-02T05:24:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQjVkd1FOQWxWQ0lsdGpsUUlSdm81cFhWdmIwS0ZiR0czbGRpLUZyT2JhQVF5elQwb0ZqelFDZ1NQYjFPTHdubTBDTkxqTVIybmdHc2tuMEZnUlZNM1lwNHY4S05fVHJXTmV0NFR2RzBHNWpRcHZEc2YzNmRKSTNMVGdMejhiLXZ6WWZqOWlhcTJ4MHVDN0Z1eA?oc=5",
      "title": "FKS Group dan PTPN Pacu Produksi Kedelai, Bidik Swasembada"
-    }
-   ]
-  },
-  {
-   "id": "c47294b4cb47",
-   "title": "Singaraja Putra (SINI) Cetak Laba Rp670 Miliar, Melonjak 1.650%",
-   "category": "Kinerja",
-   "tickers": [
-    "SINI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T05:00:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeV9vV1g4YlFRcE9EcXoyTWprc1JmYXJySHBNaUNIM0NMRGxhNF9wSHNldWtJbU8xNkF4RUZNTnE4M0dfRlJrMmpJck1FQ01ENTlWaGJMUnVuVnJEV0RMbDBxSWVZcGFuR213SWJiQ2VlQjBoekV2V2tSb3o5cDg4cDJhelFmQklqbXRmWVU3SXYtRmx4eF9jbUNaejkxYmNTNGY3eHVxeC1oWWw2aUdJ?oc=5",
-     "title": "Singaraja Putra (SINI) Cetak Laba Rp670 Miliar, Melonjak 1.650%"
     }
    ]
   },
