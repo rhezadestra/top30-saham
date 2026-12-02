@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T13:58:00+07:00",
+ "updated": "2026-12-02T14:01:01+07:00",
  "window": {
-  "start": "2026-12-01T13:58:00+07:00",
-  "end": "2026-12-02T13:58:00+07:00",
+  "start": "2026-12-01T14:01:01+07:00",
+  "end": "2026-12-02T14:01:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 241
+   "items": 166,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 122
+   "items": 103,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 179
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -265,48 +275,18 @@
  },
  "topics": [
   {
-   "id": "493cef9ee47f",
-   "title": "Breaking News, Pandu Sjahrir Mundur dari Danantara",
+   "id": "287af12eace7",
+   "title": "Bos Danantara Terus Terang soal Pandu Sjahrir",
    "category": "Regulasi",
    "tickers": [],
-   "summary": "Breaking News, Pandu Sjahrir Mundur dari Danantara. (Foto Istimewa)",
+   "summary": "Ini Alasan Pandu Sjahrir Mundur dari Danantara",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:01:00+07:00",
-     "url": "https://www.idxchannel.com/economics/breaking-news-pandu-sjahrir-mundur-dari-danantara",
-     "title": "Breaking News, Pandu Sjahrir Mundur dari Danantara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdGxicFozYlREMEduTGwyWGtybWhTcHJkQUQ2UnN4QUpIRkZCdnFZOGVrcnl1c3FSRllhejRIYlpQWWZ2RmxiNmJPeWVLM2V2SGI1LTVudENBTDZwa2h5emVmSmRKVkw1MTBTZXk2cEdxWlFqSlIxYXBQcEwzQWhxRTJoNnl2b3diVlUySDh1Y9IBlAFBVV95cUxQRWk0NFBNSHNlNTZILUlBODRIUkdiWTlsc0lwOTVMRzVQNnRUakNWM3JxV2xKWXN4eXFhZ3Q5NmZiNmJiTlM4c3ZvaXNlb2RSZEktU1JxbEFTSDhKV3RLZE9oTFQtbEw4SzJ6VXNXaWhSYVN6ZkdLWWZOLVpWMlBmVTB1QmhDQWtGbzBlWndYaWZvYkx2?oc=5",
-     "title": "Breaking News, Pandu Sjahrir Mundur dari Danantara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSkRTd2FJSWtsNDh0cWk2Q2Roajg3NmxIbjNNUFM2c3VPVTd1aEtBLUU5eXJfZnhXRkJ4MHE4OHVEOS1tQXFzSk03Y3hlSVBYMFYwQkQ1QUJ2czhmX0V0SkpuYmh2X0gtbmFoRkpsSDRQZ01WWk9qQ2czQXdmdEpURkN4Y2RVOUU2QzBTMkJUT0xmQdIBlAFBVV95cUxQRWk0NFBNSHNlNTZILUlBODRIUkdiWTlsc0lwOTVMRzVQNnRUakNWM3JxV2xKWXN4eXFhZ3Q5NmZiNmJiTlM4c3ZvaXNlb2RSZEktU1JxbEFTSDhKV3RLZE9oTFQtbEw4SzJ6VXNXaWhSYVN6ZkdLWWZOLVpWMlBmVTB1QmhDQWtGbzBlWndYaWZvYkx2?oc=5",
-     "title": "Breaking News, Pandu Sjahrir Mundur dari Danantara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNFI1c1gyXzF0aVpMVU1SeEdrYWFfUUJmWkstNWdWd3lJaE9YVnZ2SFVHMnQ1eVNQYkVvY0h2R2czc0psUldDVGxWMkZIRUJUazJfRUNTV0xCNTZ2cU91a2xzcVdPZWVXZy11ZzFab1pfWWRSNFQ4QlhNRU9kaVBLZFdvZmpuT0lhWktzYk1kYnlqaGZO0gGUAUFVX3lxTFBFaTQ0UE1Ic2U1NkgtSUE4NEhSR2JZOWxzSXA5NUxHNVA2dFRqQ1YzcnFXbEpZc3h5cWFndDk2ZmI2YmJOUzhzdm9pc2VvZFJkSS1TUnFsQVNIOEpXdEtkT2hMVC1sTDhLMnpVc1dpaFJhU3pmR0tZZk4tWlYyUGZVMHVCaENBa0ZvMGVad1hpZm9iTHY?oc=5",
-     "title": "Breaking News, Pandu Sjahrir Mundur dari Danantara"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T14:15:53+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201141239-17-790125/mundur-dari-danantara-ini-profil-pandu-sjahrir",
-     "title": "Mundur dari Danantara, Ini Profil Pandu Sjahrir"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T14:19:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkFYTGNnQktDaWJYOFVlUTdLSVFodHI2eXhXa1pHMkVOQTBELXdubEVPcWJBVzZyYktneXNnOVRzeGpCcU9ELTJMSlhIWlNfcG1WYkhVY1RDYk51emRIUzlneFU2ZkltSUNGUlhSVTdSNlpoc3FvbXJha3RqRW5YbGxUbnRLbEtqeFMwV3lseElnejdaajdZbklGekxkSnpORmZtN0l0dUzSAaIBQVVfeXFMT1puRnhEb3FpVTZPek1KT29DMzUtNzBVcDJvWFhkQ3VmSS1ZTU43LWlON1YzeGdpb3Z4WUdrVWZ0NTlXbGR4V0FLdy1vV2FMZWxEa2FMN0VRZlNZcWtEX2FYMWltYnExRXZlVG9nOWZKVUJpbk1sbThiOHlvUVBXa0RPYnVkYWdCVjVMQmQ1NVNxdGxpTGwxdnZfaUp4aGY2WkxB?oc=5",
-     "title": "Pandu Sjahrir Mundur dari Danantara, Begini Kinerjanya Selama Dua Tahun"
+     "media": "Investor.id",
+     "time": "2026-12-01T14:01:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTnAyd0pySVVpRVIwSUxyMkczUklUYXFXQzFqSEZ0cHF5N2x0c3k5NUdrMW0xbHpIekdyQ3Z6aWRYVHpTVTRmaXM5YV9YODE0NUhpUVZEWHZvaUhGaVlnM2NrRjcydTNOaHlsWG1aUjZIcVlHWHNuSHA0ZVROd05yTGJPbGdxUQ?oc=5",
+     "title": "Bos Danantara Terus Terang soal Pandu Sjahrir"
     },
     {
      "media": "Bisnis",
@@ -367,12 +347,6 @@
      "time": "2026-12-02T07:00:21+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261202060221-17-790281/ini-jejak-investasi-danantara-era-pandu-sjahrir",
      "title": "Ini Jejak Investasi Danantara Era Pandu Sjahrir"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-02T10:15:04+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129499/pencapaian-danantara-selama-dipimpin-pandu-sjahrir",
-     "title": "Pencapaian Danantara Selama Dipimpin Pandu Sjahrir"
     },
     {
      "media": "Bisnis",
@@ -614,6 +588,46 @@
    ]
   },
   {
+   "id": "a621f0518d0d",
+   "title": "Pandu Sjahrir Resign dari Danantara, Ini Alasannya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "BPI Danantara mengumumkan pengunduran diri CIO Pandu Sjahrir per 30 November 2026 untuk fokus pada keluarga.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-01T14:06:18+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261201140402-17-790122/pandu-sjahrir-resign-dari-danantara-ini-alasannya",
+     "title": "Pandu Sjahrir Resign dari Danantara, Ini Alasannya"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-01T14:15:53+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261201141239-17-790125/mundur-dari-danantara-ini-profil-pandu-sjahrir",
+     "title": "Mundur dari Danantara, Ini Profil Pandu Sjahrir"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T14:19:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkFYTGNnQktDaWJYOFVlUTdLSVFodHI2eXhXa1pHMkVOQTBELXdubEVPcWJBVzZyYktneXNnOVRzeGpCcU9ELTJMSlhIWlNfcG1WYkhVY1RDYk51emRIUzlneFU2ZkltSUNGUlhSVTdSNlpoc3FvbXJha3RqRW5YbGxUbnRLbEtqeFMwV3lseElnejdaajdZbklGekxkSnpORmZtN0l0dUzSAaIBQVVfeXFMT1puRnhEb3FpVTZPek1KT29DMzUtNzBVcDJvWFhkQ3VmSS1ZTU43LWlON1YzeGdpb3Z4WUdrVWZ0NTlXbGR4V0FLdy1vV2FMZWxEa2FMN0VRZlNZcWtEX2FYMWltYnExRXZlVG9nOWZKVUJpbk1sbThiOHlvUVBXa0RPYnVkYWdCVjVMQmQ1NVNxdGxpTGwxdnZfaUp4aGY2WkxB?oc=5",
+     "title": "Pandu Sjahrir Mundur dari Danantara, Begini Kinerjanya Selama Dua Tahun"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-01T15:16:35+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261201151359-17-790161/resign-dari-danantara-ini-pernyataan-resmi-pandu-sjahrir",
+     "title": "Resign dari Danantara, Ini Pernyataan Resmi Pandu Sjahrir"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-02T10:15:04+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129499/pencapaian-danantara-selama-dipimpin-pandu-sjahrir",
+     "title": "Pencapaian Danantara Selama Dipimpin Pandu Sjahrir"
+    }
+   ]
+  },
+  {
    "id": "30afcc5d72f1",
    "title": "Investor Legendaris Warren Buffett Meninggal Dunia pada Usia 96 Tahun",
    "category": "Makro",
@@ -650,6 +664,44 @@
      "time": "2026-12-02T10:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQTM2WW1jYzF4ZVNmelhvT3I3M042cll1NTVDaEhMWV9uSVVDSkNmcGZ6X0JqT0FaMGpQS0lKc0NSNEkza2xZZnZTdzVmbVBsYkloV1RPaGc0ZkREbDN1dHZueTVkN0VpblgtZUhuX0J4b2J1VHkxZ0l5d0Z2bmhGOVNwbEo1RmpDVWVoQ1hrVnZ5MU5qS3c?oc=5",
      "title": "Mengenang Sosok Investor Legendaris Warren Buffett"
+    }
+   ]
+  },
+  {
+   "id": "da8389a73d23",
+   "title": "Dividen Jumbo UNVR, Yield Berpotensi Tembus 25%",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNVR",
+    "AADI",
+    "TLKM"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T14:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPa1BZQTRSUnRhZjRJd3Q5b0NlTW0yWjdWZVRsUWk0Rm5lYktfM0JHYnA3TW1paTZoM25xSkJQNm5GOW5XLS1lZXEtcFd6eC1KODVXeUpXcDllcjRHRFhfbFBKeW5KRnFiZ04tUUMyQlpDdnA4eFJ6bnBMYUtuRVpydVluQzNoZw?oc=5",
+     "title": "Dividen Jumbo UNVR, Yield Berpotensi Tembus 25%"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T09:07:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZWNEbmF2OUZ4UWJuYy01MWZGRmQxZk12WmE2YU9MQ3VKbkR1ek1CNUlBNnAtcG02ajNoT1hjRUtCbmtJRHd4Z2N2UFRiRzk0SXh3ekJtcllhbkoxWE5DcjFHSEhkTTR1bkpfZXF4Ry1NbU92cG8xVkRfVGRsSlNRd1M1THNkdFN3OTJUZHV0THo0SkZKLTc0LTBoLUhmMC1aZzlFQVBsNFV5V1JJaDFIdlY1ZFI0VkdGTU95WU9yMVJlTnpiLUVlRWN1WmJlTnFJdlE?oc=5",
+     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T09:07:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOTFhb3R6Z2JyeGFoT29lYWRlNkVFdWVTLUVXMFFENkhTeTA3bm5ITFY1Y1RDcnppSzdqMTRNMzlBQjh4d011YnppQllYTVROMTZzTks3UFk1ekhLeHBpZHRmRnhIRS01NFlPOWc0d1JwWUxHcW1CRUpDS2tzejBlRjhKQ3o3WnpJcmJHMFZrTndHQm9DWW1uSkFHQk1DQ2NGMkNMcG11emkwYzN0QzZzOUhHUjRGLXc?oc=5",
+     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T13:28:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOU1uNWVhdWZleWFwZnpJNWFDMTU1SzBIa0FuWkFjOGFyNy1rblZFWFk3cU5DZE1YTXZqVTVyQVlnOVgydTZFTUhxeVVFdmZTVV9uc2JscGF1MWozZ1lkY1JRWXdSYUZ4Tmhod1hxSzdkMDdZTmdyQXllRVVyam9lbU8xR3MtUjdWUEZKeldySEpZRmk5UlVHLUl2RUE1TjZLbHpkV3pHajYwZW9kWUMxbnVEZTkyR2Y2cWtJREk0aFJkZ00?oc=5",
+     "title": "Deretan Emiten yang Divestasi Bisnis Sepanjang 2026: UNVR, AADI, hingga TLKM"
     }
    ]
   },
@@ -784,44 +836,6 @@
      "time": "2026-12-02T13:43:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc0lhaVhPRVprMXJPQVA5RC13TUt5dGdwbEVEZXgtWnIzcFRuNDlIR2VvTXNvZzBlZFdSMUVuY2xCYlJDYVJWNy1DYWpiVnRrR0xHbDlhRW1CZ3h6dmNlT0hvZWtsOG5rd1JrQW90ZWVuQVdlNXUxQkNaM1NERjJNY2R3clg1SmdqVUxqNk12RXdxdzlRTENpUmxGMkxTVXpwY1FweFJoNW1ja250Wm9J0gGnAUFVX3lxTE9LelhPZ0VtSmhtclRSS3ZfTmROODdFekZaRlp0VW5XRzlpZkowWDc5TW44RzdXX2FrVVFfcVJxYVFNSERRbnVvdER5bE9KaDFYaEVTU3dGLXRHVHp2STN3MnRwOW9yX2ZRYlF1blNGNzRXRXM3aXF6QTdReS12NFZyMllXTG1Yc3Q2RndmTXdEX1dVLUhJcE1COWJFYVpXeFJTXzNZLVE0?oc=5",
      "title": "Laba Singaraja Putra (SINI) Melambung di Kuartal III 2026, Begini Kata Analis"
-    }
-   ]
-  },
-  {
-   "id": "bff6a7a68776",
-   "title": "Kala Unilever (UNVR) Tulis Ulang Peta Bisnisnya Lewat Divestasi",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNVR",
-    "AADI",
-    "TLKM"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T14:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkxVbkplTDVJUjMwM1k2Y3FEY2dhMEVQRXdJQWt1UHhJdjhac0ZnZlpTWHk4SHNicVpzanV3anhEZGIzU3BIdDJPbEFpVXU3S2ZLc19iOGU5MEZLWFNYd0RkX24yX1d0OEZCOEE3ampTUFNoLWFFS2hXN3F6OUJNSnE1ZDl0d2lxa1ZmMkhYYV9TV1hWbldnbGE1c3NwNVdWWW1PQ05Nb181ZVF6Q2ZXVElLSQ?oc=5",
-     "title": "Kala Unilever (UNVR) Tulis Ulang Peta Bisnisnya Lewat Divestasi"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T09:07:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZWNEbmF2OUZ4UWJuYy01MWZGRmQxZk12WmE2YU9MQ3VKbkR1ek1CNUlBNnAtcG02ajNoT1hjRUtCbmtJRHd4Z2N2UFRiRzk0SXh3ekJtcllhbkoxWE5DcjFHSEhkTTR1bkpfZXF4Ry1NbU92cG8xVkRfVGRsSlNRd1M1THNkdFN3OTJUZHV0THo0SkZKLTc0LTBoLUhmMC1aZzlFQVBsNFV5V1JJaDFIdlY1ZFI0VkdGTU95WU9yMVJlTnpiLUVlRWN1WmJlTnFJdlE?oc=5",
-     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T09:07:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOTFhb3R6Z2JyeGFoT29lYWRlNkVFdWVTLUVXMFFENkhTeTA3bm5ITFY1Y1RDcnppSzdqMTRNMzlBQjh4d011YnppQllYTVROMTZzTks3UFk1ekhLeHBpZHRmRnhIRS01NFlPOWc0d1JwWUxHcW1CRUpDS2tzejBlRjhKQ3o3WnpJcmJHMFZrTndHQm9DWW1uSkFHQk1DQ2NGMkNMcG11emkwYzN0QzZzOUhHUjRGLXc?oc=5",
-     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T13:28:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOU1uNWVhdWZleWFwZnpJNWFDMTU1SzBIa0FuWkFjOGFyNy1rblZFWFk3cU5DZE1YTXZqVTVyQVlnOVgydTZFTUhxeVVFdmZTVV9uc2JscGF1MWozZ1lkY1JRWXdSYUZ4Tmhod1hxSzdkMDdZTmdyQXllRVVyam9lbU8xR3MtUjdWUEZKeldySEpZRmk5UlVHLUl2RUE1TjZLbHpkV3pHajYwZW9kWUMxbnVEZTkyR2Y2cWtJREk0aFJkZ00?oc=5",
-     "title": "Deretan Emiten yang Divestasi Bisnis Sepanjang 2026: UNVR, AADI, hingga TLKM"
     }
    ]
   },
@@ -1713,28 +1727,6 @@
    ]
   },
   {
-   "id": "a621f0518d0d",
-   "title": "Pandu Sjahrir Resign dari Danantara, Ini Alasannya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "BPI Danantara mengumumkan pengunduran diri CIO Pandu Sjahrir per 30 November 2026 untuk fokus pada keluarga.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T14:06:18+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201140402-17-790122/pandu-sjahrir-resign-dari-danantara-ini-alasannya",
-     "title": "Pandu Sjahrir Resign dari Danantara, Ini Alasannya"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T15:16:35+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201151359-17-790161/resign-dari-danantara-ini-pernyataan-resmi-pandu-sjahrir",
-     "title": "Resign dari Danantara, Ini Pernyataan Resmi Pandu Sjahrir"
-    }
-   ]
-  },
-  {
    "id": "d3bf2cb48d22",
    "title": "DBS Soroti Kerentanan Ekonomi Indonesia meski Ekspor Melonjak",
    "category": "Makro",
@@ -2094,24 +2086,6 @@
    ]
   },
   {
-   "id": "da8389a73d23",
-   "title": "Dividen Jumbo UNVR, Yield Berpotensi Tembus 25%",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNVR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T14:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPa1BZQTRSUnRhZjRJd3Q5b0NlTW0yWjdWZVRsUWk0Rm5lYktfM0JHYnA3TW1paTZoM25xSkJQNm5GOW5XLS1lZXEtcFd6eC1KODVXeUpXcDllcjRHRFhfbFBKeW5KRnFiZ04tUUMyQlpDdnA4eFJ6bnBMYUtuRVpydVluQzNoZw?oc=5",
-     "title": "Dividen Jumbo UNVR, Yield Berpotensi Tembus 25%"
-    }
-   ]
-  },
-  {
    "id": "23a1a6fb6809",
    "title": "Saham HSC Hanya 6,7% Transaksi BEI Rp10,69 Triliun pada 1 Desember 2026",
    "category": "Regulasi",
@@ -2308,6 +2282,22 @@
      "time": "2026-12-02T13:50:00+07:00",
      "url": "https://www.idxchannel.com/market-news/dyandra-dyan-perkuat-posisi-sebagai-pemilik-amaris-hotel-pekanbaru",
      "title": "Dyandra (DYAN) Perkuat Posisi sebagai Pemilik Amaris Hotel Pekanbaru"
+    }
+   ]
+  },
+  {
+   "id": "27c2e3abcd57",
+   "title": "Pendapatan Emiten Menara Kompak Naik hingga Kuartal III-2026, Ini Pendorongnya",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T13:48:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWk9naVhwSGRIYXZMb0E3LVZXRVB3bTJkOXR3X2lqZzRwUmRUaGY4cWlLVXVvZzhCc0ZnNUVHYWpKT2dXa08zZ3FQUlhLMEd0QjY3MHRzMkpfZGN3VTM3VDkybjd4SmhLOUpETjdyYlIyZFRDODNtbjhSR1c3b09jU01COVVWTjdjVXZqcU1aN1l2bFZ6d1NoSzRndm5INWFGWW9uaU44Ui1sR0psVE1WX2lia9IBqwFBVV95cUxQOFlsMTRmMUh4ZUx4TDFqUjRWV2J2SUVaaWVSOGVrSVp6bDIyZkR6OENsNUplVG03d2t6MDlUNEhDbmszR090VXJ3TWVZazlXOXlfMUY2S1ZNXzdWLTh4czNxamhrbzU4a0sxY19lX2RzZjFnWlMzei1fcnp3UnJfOXJsUnZsQzViVjhjbFFBRUdPQldFOEdHTTVQN1RiZFI2QllsZ0VZdmF0aW8?oc=5",
+     "title": "Pendapatan Emiten Menara Kompak Naik hingga Kuartal III-2026, Ini Pendorongnya"
     }
    ]
   },
