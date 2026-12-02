@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T16:33:07+07:00",
+ "updated": "2026-12-02T16:36:07+07:00",
  "window": {
-  "start": "2026-12-01T16:33:07+07:00",
-  "end": "2026-12-02T16:33:07+07:00",
+  "start": "2026-12-01T16:36:07+07:00",
+  "end": "2026-12-02T16:36:07+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 219
+   "items": 205
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 119
+   "items": 118
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 167,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -325,68 +328,6 @@
    ]
   },
   {
-   "id": "aabb75179c8b",
-   "title": "CIMB Niaga (BNGA) Tebar Dividen Interim Rp 1,35 Triliun, Cek Jadwalnya!",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "CIMB",
-    "BNGA",
-    "BLES"
-   ],
-   "summary": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T16:34:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdUo2T0Y5OW1QeEROazJWU2NwMDI3amF2R2V6TWxFT0QxRlhfX05FTDVBUDZHWU80WmFaMktGTlFoN1JBMjZxWEhQRTBpVGdZRGU5Q1BKVnV6czlidEkyTVpoWWkzWGNjS0t1RUo5SHpFMG5jSXBfOGdUOWU4cFlqZkVHWDR2S2pXcV82SEVGNkVBclFlM2hCNGhIQ1RpakQ2a2FN0gGcAUFVX3lxTE9BTzhrVnBxcmhQYXlpd3NnTkxEUnlPV20wbmxGVG1xaUsxaFBSbS1jelAtSVA1RWd1OHp3UlJhdVNPTjBCWUhJejZYZi1ZVVFLZm82Z3FfMEh2NEh5a2dGYTVjRW9IUWRmOVdtMHhSdmhaZ0ZKdDF4X09hTl90bER1QlY1OC11RHJuQ0JBLUxQcGg2THJ2dnZ1MUxXNQ?oc=5",
-     "title": "CIMB Niaga (BNGA) Tebar Dividen Interim Rp 1,35 Triliun, Cek Jadwalnya!"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T23:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOcGstY0pYY3p0RHZnVHZYQ0dQS2VnN3RuRGNFX05CdGVTb3Y0ZHU1UXVONC12NzljWmR6QlhkekJKMFNiT0UzN2JzdlJNWXd0QzIzRExPSGRwU1FhZ2I3d1lzTUZnTUd0QmtFa2ltX2tyVXBidlc5YVFpVnNaZWpOQ1ZiTQ?oc=5",
-     "title": "CIMB Niaga (BNGA) Bagi Dividen Rp 1,34 Triliun"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T11:28:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQY1Q5b0hYS1Z4Ujg3SHlVLVNMN0xfVXpwazY3eXB6aXZCYkdMN09vRFRQN19OWHUwNk5ZLWUtZlJlQ0ZBbDRJMmxJMkVSZE1BSWRuYWRGSExleS1RRWE0UEpaSjluOGFEV1BzVWpPWlVmM25qcG1NV1RyUHFXRXZJR0ZJalhZcVE5Tmg0d1AwaDdfT0VGcm9XTWVPNVpYb0diTU1YbTAwalZBeUU5OUhBdDNzMUd0TGc?oc=5",
-     "title": "Laba Terbang 484%, Portofolio Hermanto Tanoko Tebar Dividen Interim, Segini per Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T11:44:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bles-tebar-dividen-interim-rp10-per-saham-catat-jadwalnya",
-     "title": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T11:44:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNT1E2dEpueXhVNXVkc2dHbFpnTWZJQkJCUl9zd3hqdi1laHlBb3ZjeEhoay1zUmswZ3Y5WndEeFdKUnBIdGRwZzZKNDJhVTBuQV9vWlI5SnNfaGo4ZDdDa2NjZ29CeVJBSFhnX05hUmhYUjQ5TXJCS21LSWxOOXNsVktkSVp2amZtV1lRZnFzTWhlUW9aVXRQOEgxWjjSAaIBQVVfeXFMT0xNMlNuOEFVRS05TU11eHdHb1k3ei1QeG1CSUlESFduV1pqb29qclZSZkRMS1RFRXh2aEstTWsyc05OSV9BbzNkTk5mOC01OWxZZnF2Wm9Yc1lkMk8tWlNHdkFlaFd5Um9TQlZnU0FkQWhWOWNrSzlXQmVmbXZ3UmJGOTltd2JuQWhKRmZwbXRJc1RhUWNWd2UyWjBMY1FsdzFn?oc=5",
-     "title": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T11:44:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPb09qV0txcC0wLVE5NFJhOU1qZDROYkh4emk0UXdiZ19YbFp1Q0NFeHpCam1aTHpyMUFSUkxBOWhva1NUSmEzSkhzdWhlbjFmMGNVOUlPeThCbFlydGdObTBMOW51X0x3bkp0V19nTzlkRHBpS3lqcGRGaC1BS2czOWNRZ3JKd09JZXhKT1YxNWQ4NXZNdUtpblZOZ3lITDDSAaIBQVVfeXFMT0xNMlNuOEFVRS05TU11eHdHb1k3ei1QeG1CSUlESFduV1pqb29qclZSZkRMS1RFRXh2aEstTWsyc05OSV9BbzNkTk5mOC01OWxZZnF2Wm9Yc1lkMk8tWlNHdkFlaFd5Um9TQlZnU0FkQWhWOWNrSzlXQmVmbXZ3UmJGOTltd2JuQWhKRmZwbXRJc1RhUWNWd2UyWjBMY1FsdzFn?oc=5",
-     "title": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T12:58:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPejhOc3pEaW96eTR0MjBmblBLQ19YZHNEeFVmNXVpbER5MmxCQkJpcmtYak9Qa1FfNHBDNzZGRExWTm5ZY2pRUGIteW9fZllMcnFqUTZocXNuSnUtd2sxRWkzQUh5dXkwVjhCUC10cTBVaE9uWmRmQzllc09kYXZaQ3JOYldaZU1nT2JyVGx0TDNxWDBoZEVxUm1sUlVZLUxrMV9XNll0dkVxZmdheUp1Mm45RjhuUWU4?oc=5",
-     "title": "Emiten Hermanto Tanoko (BLES) Tebar Dividen Interim Rp10,1 per Saham"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T13:33:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcVJZQTFQWmFrQzctMjRfUGpJUXJyU0JzY1g2RTlDbjZsQk80MjBtbFY2Q19mbkJYMGFCaWdodHdRbXFVa1d2Q2ZiUWZZTy15b0FEcjhyZncxWFNERUpHcEZiRlRaZzUwM0xuNEJFRE02OWp6THBYTjhjLVFkQmRGZnEwRzdreFU?oc=5",
-     "title": "BLES Tebar Dividen 31,5% dari Laba, Cek Jadwalnya"
-    }
-   ]
-  },
-  {
    "id": "a65c35042191",
    "title": "RKAB 2027: ESDM Pangkas Produksi Bijih Nikel, Maksimal 250 Juta Ton",
    "category": "Kinerja",
@@ -443,6 +384,60 @@
      "time": "2026-12-02T16:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129556/esdm-sebut-pltu-pln-butuh-173-juta-ton-batu-bara-pada-2027",
      "title": "ESDM Sebut PLTU PLN Butuh 173 Juta Ton Batu Bara pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "dbb1273f851e",
+   "title": "Superior Prima (BLES) Tebar Dividen Interim Rp 89,79 Miliar, Cek Jadwalnya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BLES"
+   ],
+   "summary": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T11:21:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcHVvcWxhRnpoRzR6bzZzQnE3MWJ1bjdUMm1uRXBOU0hncGVmenRQYVFXMlhTR3ZFMFlhZmJVSHVuWml1S3JFNkdxd1FaQXU3RUpLYnA2aEVnVU9ELUIwcHdhS25GQ2xqNkdsbnNiMmxxLS1hMExvQUw0NDlMejdyUTE5RDU5MllQVHdwRjBETWQ3dkdpZ0c0QWdiNWhjUnhXVkRMa09Ib2pSZ9IBogFBVV95cUxQSFlidm45LTZoTEFDRGR6MTNGSlVFQXdpNmhkbHY1UW5Ia3ZMQTdKVW01ZENwWkJWMVg4TnVqbGI3OXFTYzJFZTdpekdxemJsb1EzcGllWEJMeU90UjJJSkNBLU92YVFtNjJVUjRrLThOZmFHeEdPbFFZUGpHdUVrUGVtSmI5bENXYmhlV1hxZkdCanVUZXRsaHRtbnlPd2FxdVE?oc=5",
+     "title": "Superior Prima (BLES) Tebar Dividen Interim Rp 89,79 Miliar, Cek Jadwalnya"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-02T11:28:44+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQY1Q5b0hYS1Z4Ujg3SHlVLVNMN0xfVXpwazY3eXB6aXZCYkdMN09vRFRQN19OWHUwNk5ZLWUtZlJlQ0ZBbDRJMmxJMkVSZE1BSWRuYWRGSExleS1RRWE0UEpaSjluOGFEV1BzVWpPWlVmM25qcG1NV1RyUHFXRXZJR0ZJalhZcVE5Tmg0d1AwaDdfT0VGcm9XTWVPNVpYb0diTU1YbTAwalZBeUU5OUhBdDNzMUd0TGc?oc=5",
+     "title": "Laba Terbang 484%, Portofolio Hermanto Tanoko Tebar Dividen Interim, Segini per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T11:44:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bles-tebar-dividen-interim-rp10-per-saham-catat-jadwalnya",
+     "title": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T11:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNT1E2dEpueXhVNXVkc2dHbFpnTWZJQkJCUl9zd3hqdi1laHlBb3ZjeEhoay1zUmswZ3Y5WndEeFdKUnBIdGRwZzZKNDJhVTBuQV9vWlI5SnNfaGo4ZDdDa2NjZ29CeVJBSFhnX05hUmhYUjQ5TXJCS21LSWxOOXNsVktkSVp2amZtV1lRZnFzTWhlUW9aVXRQOEgxWjjSAaIBQVVfeXFMT0xNMlNuOEFVRS05TU11eHdHb1k3ei1QeG1CSUlESFduV1pqb29qclZSZkRMS1RFRXh2aEstTWsyc05OSV9BbzNkTk5mOC01OWxZZnF2Wm9Yc1lkMk8tWlNHdkFlaFd5Um9TQlZnU0FkQWhWOWNrSzlXQmVmbXZ3UmJGOTltd2JuQWhKRmZwbXRJc1RhUWNWd2UyWjBMY1FsdzFn?oc=5",
+     "title": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T11:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPb09qV0txcC0wLVE5NFJhOU1qZDROYkh4emk0UXdiZ19YbFp1Q0NFeHpCam1aTHpyMUFSUkxBOWhva1NUSmEzSkhzdWhlbjFmMGNVOUlPeThCbFlydGdObTBMOW51X0x3bkp0V19nTzlkRHBpS3lqcGRGaC1BS2czOWNRZ3JKd09JZXhKT1YxNWQ4NXZNdUtpblZOZ3lITDDSAaIBQVVfeXFMT0xNMlNuOEFVRS05TU11eHdHb1k3ei1QeG1CSUlESFduV1pqb29qclZSZkRMS1RFRXh2aEstTWsyc05OSV9BbzNkTk5mOC01OWxZZnF2Wm9Yc1lkMk8tWlNHdkFlaFd5Um9TQlZnU0FkQWhWOWNrSzlXQmVmbXZ3UmJGOTltd2JuQWhKRmZwbXRJc1RhUWNWd2UyWjBMY1FsdzFn?oc=5",
+     "title": "BLES Tebar Dividen Interim Rp10 per Saham, Catat Jadwalnya"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T12:58:57+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPejhOc3pEaW96eTR0MjBmblBLQ19YZHNEeFVmNXVpbER5MmxCQkJpcmtYak9Qa1FfNHBDNzZGRExWTm5ZY2pRUGIteW9fZllMcnFqUTZocXNuSnUtd2sxRWkzQUh5dXkwVjhCUC10cTBVaE9uWmRmQzllc09kYXZaQ3JOYldaZU1nT2JyVGx0TDNxWDBoZEVxUm1sUlVZLUxrMV9XNll0dkVxZmdheUp1Mm45RjhuUWU4?oc=5",
+     "title": "Emiten Hermanto Tanoko (BLES) Tebar Dividen Interim Rp10,1 per Saham"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-02T13:33:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcVJZQTFQWmFrQzctMjRfUGpJUXJyU0JzY1g2RTlDbjZsQk80MjBtbFY2Q19mbkJYMGFCaWdodHdRbXFVa1d2Q2ZiUWZZTy15b0FEcjhyZncxWFNERUpHcEZiRlRaZzUwM0xuNEJFRE02OWp6THBYTjhjLVFkQmRGZnEwRzdreFU?oc=5",
+     "title": "BLES Tebar Dividen 31,5% dari Laba, Cek Jadwalnya"
     }
    ]
   },
@@ -1650,24 +1645,6 @@
    ]
   },
   {
-   "id": "dbb1273f851e",
-   "title": "Superior Prima (BLES) Tebar Dividen Interim Rp 89,79 Miliar, Cek Jadwalnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BLES"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T11:21:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcHVvcWxhRnpoRzR6bzZzQnE3MWJ1bjdUMm1uRXBOU0hncGVmenRQYVFXMlhTR3ZFMFlhZmJVSHVuWml1S3JFNkdxd1FaQXU3RUpLYnA2aEVnVU9ELUIwcHdhS25GQ2xqNkdsbnNiMmxxLS1hMExvQUw0NDlMejdyUTE5RDU5MllQVHdwRjBETWQ3dkdpZ0c0QWdiNWhjUnhXVkRMa09Ib2pSZ9IBogFBVV95cUxQSFlidm45LTZoTEFDRGR6MTNGSlVFQXdpNmhkbHY1UW5Ia3ZMQTdKVW01ZENwWkJWMVg4TnVqbGI3OXFTYzJFZTdpekdxemJsb1EzcGllWEJMeU90UjJJSkNBLU92YVFtNjJVUjRrLThOZmFHeEdPbFFZUGpHdUVrUGVtSmI5bENXYmhlV1hxZkdCanVUZXRsaHRtbnlPd2FxdVE?oc=5",
-     "title": "Superior Prima (BLES) Tebar Dividen Interim Rp 89,79 Miliar, Cek Jadwalnya"
-    }
-   ]
-  },
-  {
    "id": "1013f7e0032f",
    "title": "Bank BJB Tawarkan Sukuk ST017, Imbal Hasil Tertinggi 7,05%",
    "category": "Aksi korporasi",
@@ -1798,6 +1775,25 @@
      "time": "2026-12-02T06:00:23+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZzdmVUVYajBlM1FfbnhjS09uYUo3VEJpWnJjbVlzM2oyZjA5aWV0RVlnZTlmaS11X01KbU9faGp5U0J1dGE5YS1tYm9ISTRIM1pPM2g4UXFIZEtJdmEwTHZid2xXX0phLVE3cENlRnA3anhqVkl4aW9ueUdBc1BQYmNWbVJ1YlFnUXUxRUpuVjQ3eUVRQVpsbXFxRGZ5X29TZzdxUVFrOU5YdVItSDJ5dzhPZ9IBqwFBVV95cUxOX3VIQ081Y29IVkltaVNfQVBWbTFxdmwxSlNIU0tySjFhRGR5cEJtZm5JNTlpbGliZ3RKd2JNMWd1TGotQmNJeVlXSHExckk4bGl2UzlrN2hhZlU4bGpBRm1VMEREUEFfUnM4WExJOE5mcUs4UWJIVUlfQVVxUUdibHlJbVJwcW9zTzV2MXVrQkNKNXdjNUUtaUFQUmRoMm5HYnFPajBMNy1LWFE?oc=5",
      "title": "Buyback Saham Ramai Jelang Tutup Tahun 2026, Ini yang Perlu Dicermati Investor"
+    }
+   ]
+  },
+  {
+   "id": "68956104ef30",
+   "title": "CIMB Niaga (BNGA) Bagi Dividen Rp 1,34 Triliun",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "CIMB",
+    "BNGA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T23:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOcGstY0pYY3p0RHZnVHZYQ0dQS2VnN3RuRGNFX05CdGVTb3Y0ZHU1UXVONC12NzljWmR6QlhkekJKMFNiT0UzN2JzdlJNWXd0QzIzRExPSGRwU1FhZ2I3d1lzTUZnTUd0QmtFa2ltX2tyVXBidlc5YVFpVnNaZWpOQ1ZiTQ?oc=5",
+     "title": "CIMB Niaga (BNGA) Bagi Dividen Rp 1,34 Triliun"
     }
    ]
   },
