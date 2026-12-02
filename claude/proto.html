@@ -296,6 +296,23 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .hist-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .hist-btns .btn { padding: 6px 11px; font-size: 13px; }
 .pending { border-style: dashed; }
+.bm { margin-left: auto; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 9px; cursor: pointer; }
+.bm svg { width: 18px; height: 18px; }
+.bm[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.bm[aria-pressed="true"] svg { fill: currentColor; }
+.hist-top .bm { align-self: center; }
+.lynch { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.lf { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; text-align: left; color: var(--ink); cursor: pointer; display: grid; gap: 2px; }
+.lf b { font-family: var(--font-display); font-size: 14.5px; display: flex; gap: 6px; align-items: center; }
+.lf b svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+.lf span { font-size: 12px; color: var(--ink-2); }
+.lf .cnt { font-family: var(--font-data); font-size: 12px; color: var(--accent); }
+.lf[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.lf-open { border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; background: var(--surface); }
+.lf-open h3 { margin: 0; font-family: var(--font-display); font-size: 15px; }
+.lf-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; }
+.lf-row b { flex: 1 1 140px; min-width: 0; }
+.lf-row .btn { padding: 5px 10px; font-size: 12.5px; }
 .prog { display: flex; align-items: center; gap: 10px; }
 .spin { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid var(--accent-soft); border-top-color: var(--accent); animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -484,6 +501,10 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
       <h2>My Research List</h2>
       <p class="hint">Ideas you save in News appear here. Add a status and notes.</p>
       <div id="rs-ideas" style="display:grid;gap:10px"></div>
+      <h3 class="sub-h" style="margin:14px 0 2px;font-family:var(--font-display);font-size:16px">Peter Lynch Categories</h3>
+      <p class="hint" style="margin:0 0 8px">Six stock types from Peter Lynch's <i>One Up on Wall Street</i>. Save reports here with the bookmark icon in Research History.</p>
+      <div class="lynch" id="rs-lynch"></div>
+      <div id="rs-lynch-open"></div>
     </section>
     <section class="rs-sec">
       <h2>Research History</h2>
@@ -506,6 +527,16 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     <button class="dl-opt" type="button" data-fmt="docx"><b>Word</b><span>.docx · editable</span></button>
     <button class="dl-opt" type="button" data-fmt="pdf"><b>PDF</b><span>.pdf · ready to read and print</span></button>
     <button class="btn ghost" type="button" data-dlclose style="width:100%">Cancel</button>
+  </div>
+</div>
+
+<div class="dl-pop" id="bm-pop" hidden role="dialog" aria-modal="true" aria-labelledby="bm-title">
+  <div class="dl-box">
+    <h3 id="bm-title">Save to folder</h3>
+    <p class="hint" id="bm-sub">Which Peter Lynch category fits this stock?</p>
+    <div id="bm-opts" style="display:grid;gap:8px"></div>
+    <button class="btn ghost" type="button" data-bmremove hidden style="width:100%">Remove from folder</button>
+    <button class="btn ghost" type="button" data-bmclose style="width:100%">Cancel</button>
   </div>
 </div>
 
@@ -1115,9 +1146,9 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const pend = readPending();
     const p = Object.entries(pend).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Research in progress…</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
       '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p></div>').join("");
-    const items = (RISET.items || []).map((it) => '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + "</span></div>" +
-      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + "</div></div>").join("");
-    setTimeout(tickProgress, 0);
+    const items = (RISET.items || []).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
+      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + "</div></div>"; }).join("");
+    setTimeout(tickProgress, 0); renderLynch();
     box.innerHTML = p + items || '<p class="empty">Belum ada riset. Ketik kode saham di atas, lalu ketuk Buat riset.</p>';
   }
 
@@ -1295,8 +1326,56 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   $("view-research").addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]"); if (o) { openReport(o.dataset.open); return; }
     const d = e.target.closest("[data-dlmenu]"); if (d) { openDl(d.dataset.dlmenu); return; }
+    const bm = e.target.closest("[data-bm]"); if (bm) { openBm(bm.dataset.bm); return; }
+    const lf = e.target.closest("[data-lf]"); if (lf) { lyOpen = lyOpen === lf.dataset.lf ? null : lf.dataset.lf; renderLynch(); return; }
+    const un = e.target.closest("[data-lyrm]"); if (un) { delete LY[un.dataset.lyrm]; lySave(); renderHistory(); return; }
 
   });
+  // Folder 6 kategori saham ala Peter Lynch (disimpan di browser ini).
+  const LYNCH = [
+    { id: "slow", n: "Slow Growers", d: "Large, mature, grows slowly; often pays steady dividends." },
+    { id: "stalwart", n: "Stalwarts", d: "Big, solid companies growing about 10–12% a year." },
+    { id: "fast", n: "Fast Growers", d: "Small, aggressive companies growing 20–25% a year." },
+    { id: "cyclical", n: "Cyclicals", d: "Profits rise and fall with the economy or commodity prices." },
+    { id: "turnaround", n: "Turnarounds", d: "Troubled companies that may recover." },
+    { id: "asset", n: "Asset Plays", d: "Hold valuable assets the market overlooks." }];
+  const lyName = (id) => (LYNCH.find((c) => c.id === id) || {}).n || id;
+  const LY_KEY = "destranomic.lynch";
+  const FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>';
+  const BM_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg>';
+  let LY = {}; try { LY = JSON.parse(localStorage.getItem(LY_KEY) || "{}") || {}; } catch (e) { LY = {}; }
+  const lySave = () => { try { localStorage.setItem(LY_KEY, JSON.stringify(LY)); } catch (e) {} };
+  let lyOpen = null;
+  function renderLynch() {
+    const g = $("rs-lynch"); if (!g) return;
+    const items = RISET.items || [];
+    for (const id of Object.keys(LY)) if (items.length && !items.some((x) => x.id === id)) delete LY[id];
+    g.innerHTML = LYNCH.map((c) => { const n = Object.values(LY).filter((v) => v === c.id).length;
+      return '<button class="lf" type="button" data-lf="' + c.id + '" aria-expanded="' + (lyOpen === c.id) + '"><b>' + FOLDER + esc(c.n) + '</b><span>' + esc(c.d) + '</span><span class="cnt">' + n + (n === 1 ? " report" : " reports") + "</span></button>"; }).join("");
+    const box = $("rs-lynch-open"); if (!lyOpen) { box.innerHTML = ""; return; }
+    const list = items.filter((x) => LY[x.id] === lyOpen);
+    box.innerHTML = '<div class="lf-open" style="margin-top:8px"><h3>' + esc(lyName(lyOpen)) + "</h3>" + (list.length ? list.map((x) =>
+      '<div class="lf-row"><span class="tk">' + esc(x.kode) + "</span><b>" + esc(x.nama || x.kode) + '</b><button class="btn" type="button" data-open="' + esc(x.id) + '">Open</button><button class="btn ghost" type="button" data-lyrm="' + esc(x.id) + '">Remove</button></div>').join("")
+      : '<p class="hint" style="margin:0">No reports yet. Tap the bookmark icon on a report in Research History.</p>') + "</div>";
+  }
+  function openBm(id) {
+    const it = (RISET.items || []).find((x) => x.id === id); if (!it) return;
+    const pop = $("bm-pop"); pop.dataset.id = id;
+    $("bm-title").textContent = "Save " + it.kode + " to folder";
+    $("bm-opts").innerHTML = LYNCH.map((c) => '<button class="dl-opt" type="button" data-bmcat="' + c.id + '"' + (LY[id] === c.id ? ' style="border-color:var(--accent);background:var(--accent-soft)"' : "") + "><b>" + esc(c.n) + (LY[id] === c.id ? " ✓" : "") + "</b><span>" + esc(c.d) + "</span></button>").join("");
+    pop.querySelector("[data-bmremove]").hidden = !LY[id];
+    pop.hidden = false; pop.querySelector("[data-bmcat]").focus();
+  }
+  const closeBm = () => { $("bm-pop").hidden = true; };
+  $("bm-pop").addEventListener("click", (e) => {
+    const id = $("bm-pop").dataset.id;
+    const c = e.target.closest("[data-bmcat]");
+    if (c) { LY[id] = c.dataset.bmcat; lySave(); closeBm(); lyOpen = c.dataset.bmcat; renderHistory(); return; }
+    if (e.target.closest("[data-bmremove]")) { delete LY[id]; lySave(); closeBm(); renderHistory(); return; }
+    if (e.target === $("bm-pop") || e.target.closest("[data-bmclose]")) closeBm();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("bm-pop").hidden) closeBm(); });
+
   // Perkiraan kemajuan dari lama berjalan (riset biasanya ±20 menit); berhenti di 95% sampai laporan benar-benar masuk.
   const EST_MS = 20 * 60000;
   function tickProgress() {
