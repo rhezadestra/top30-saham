@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T10:18:57+07:00",
+ "updated": "2026-12-02T10:21:57+07:00",
  "window": {
-  "start": "2026-12-01T10:18:57+07:00",
-  "end": "2026-12-02T10:18:57+07:00",
+  "start": "2026-12-01T10:21:57+07:00",
+  "end": "2026-12-02T10:21:57+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 238
+   "items": 184,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 128
+   "items": 110,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3456,25 +3462,6 @@
    ]
   },
   {
-   "id": "0d3a779be4aa",
-   "title": "SMBC Indonesia (BTPN) Targetkan Go Private Rampung 27 Mei 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "SMBC",
-    "BTPN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T10:18:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUFlOaldVVFhTci1oWEtZdzY1SHp3WG1BVTlLc0Q1aG11NVFpaGpIT2RpR3hXMldISlJlRDFaZEphVnBiVTZOS0FZQlRMWEQya3Ffd0o3Tms5Z3cydGI5UVpNZGVuYjliQlFmbEcxSjdLaFNzdGp3ZTBnai01SnFPaG1VMDJ2SkRlUkhzNG5WSDZXTUtrR083YkFpSWxUQ0F5UThjdVl5NkRmUll6TjZCdGZLM1A?oc=5",
-     "title": "SMBC Indonesia (BTPN) Targetkan Go Private Rampung 27 Mei 2027"
-    }
-   ]
-  },
-  {
    "id": "243c2d9e4bce",
    "title": "Berkat IEU-CEPA, Ekspor RI ke UE Diproyeksi Melonjak Lebih dari 50%",
    "category": "Makro",
@@ -4367,6 +4354,22 @@
      "time": "2026-12-01T16:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129423/tsingshan-mau-jual-80-sahamnya-di-smelter-aluminium-indonesia",
      "title": "Tsingshan Mau Jual 80% Sahamnya di Smelter Aluminium Indonesia"
+    }
+   ]
+  },
+  {
+   "id": "a858b36cb109",
+   "title": "Kenaikan BI Rate Jadi 6% Berpotensi Tingkatkan Biaya Pendanaan Multifinance pada 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T16:26:01+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRmhzZVJDem9qWDN0c2JKcGlkODBLRHlfeFVVSGc0bm5RZlQwaXBMeWJpazFIOEdKTVdCTFZweXFIcWNmQ2JGeG9WeU9Uajh3VnR1R0ZMWkZNSlFPVkNoTXhYOHdZUlVLdEVnYmwwR2ZwQ2p1Q2g2SXpISm15YmYycGtaNXVVbi1iM3hTNzIxR24tby1Sd0JmQUR5ZjZPQnBkd3BjNjUyYXMySHFObzk4ZFVRMHl0MUZxWWlr0gG0AUFVX3lxTE1QblVHdGNtekJRZVRTdFNRaWlnN0N6a2NnX21oVm5JV0NmYXR6ZnZWdFdtOHRtSW1uc2J0bXQ4U29JVVRvSTkxTVhWcmZiU1F0bEplX0dPZXNYamkzV29wOHFGcVctNDJxV2VhekhNSHFaNlFEbzJuTnlYTjRFcmRTQ2tQMDMwZmM0VG12eTBrUUROb3RMSFdqNUZNdzZQR1RLc04xVUpvTU9RWHZGbVozdi1MVA?oc=5",
+     "title": "Kenaikan BI Rate Jadi 6% Berpotensi Tingkatkan Biaya Pendanaan Multifinance pada 2027"
     }
    ]
   }
