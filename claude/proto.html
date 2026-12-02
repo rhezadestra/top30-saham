@@ -1025,6 +1025,15 @@ html[data-view="hp"].is-dark { background: #05080d; }
 @media (max-width: 767px) { .mc-dhead { grid-template-columns: minmax(0, 1fr); } .mc-chart.mc-big svg { height: 220px; } }
 .mc-last { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; margin-left: 4px; }
 .mc-lastd { font-size: 11px; color: var(--muted); }
+
+.mc-pick { margin-top: 24px; }
+.mc-opt { padding: 0; gap: 0; overflow: hidden; border-top: 0; }
+.mc-art svg { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; }
+.mc-optx { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 14px; padding: 20px 24px 22px; border-top: 3px solid var(--acc); }
+.mc-no { font-family: var(--font-kpi); font-weight: 800; font-size: 14px; color: var(--acc); letter-spacing: .08em; }
+.mc-opt h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.01em; }
+.mc-opt:hover .mc-go { text-decoration: underline; }
+.mc-srch { font-size: 12px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) !important; margin: 14px 0 4px !important; }
 </style>
 
 <header class="bar">
@@ -2051,31 +2060,40 @@ html[data-view="hp"].is-dark { background: #05080d; }
       '<div class="mc-dchart" id="mc-dchart">' + mcChart(c, true) + "</div>" +
       '<p class="mc-note">Sumber: ' + (k.note && /^https:\/\//.test(k.note) ? '<a href="' + esc(k.note) + '" target="_blank" rel="noopener">' + esc(k.source) + "</a>" : esc(k.source)) + (k.sample ? " · Angka di halaman ini masih contoh." : "") + "</p></div>";
   }
+  const MC_ART = {
+    id: '<svg viewBox="0 0 400 240" role="img" aria-label="Ilustrasi kepulauan Indonesia"><rect width="400" height="240" fill="var(--green-soft)"/>' +
+      '<g fill="none" stroke="var(--primary-green)" stroke-opacity=".18"><circle cx="330" cy="40" r="90"/><circle cx="330" cy="40" r="130"/></g>' +
+      '<g fill="var(--primary-green)"><path d="M38 70c14 6 30 22 44 40s26 36 30 46c-8 2-20-6-32-20S52 104 42 90s-10-22-4-20z"/>' +
+      '<path d="M118 172c22-2 52 0 78 2s40 6 40 10-24 4-50 2-60-4-70-8 0-6 2-6z"/>' +
+      '<path d="M150 92c10-14 34-20 50-12s20 30 12 46-30 24-46 18-26-34-16-52z"/>' +
+      '<path d="M238 96c8-8 22-8 26 0s-4 16-10 22c10 2 20 0 24 6s-10 8-18 6c4 10 6 22 0 26s-10-10-12-20c-6 6-14 8-16 2s6-12 10-16c-6-6-12-18-4-26z"/>' +
+      '<path d="M304 128c18-8 44-6 60 4s14 26-2 30-40-4-54-12-16-16-4-22z"/>' +
+      '<circle cx="250" cy="188" r="4"/><circle cx="268" cy="190" r="3"/><circle cx="284" cy="192" r="3"/><circle cx="210" cy="142" r="2.5"/></g></svg>',
+    global: '<svg viewBox="0 0 400 240" role="img" aria-label="Ilustrasi bola dunia"><rect width="400" height="240" fill="var(--blue-soft)"/>' +
+      '<g fill="none" stroke="var(--accent-blue)" stroke-width="1.6"><circle cx="200" cy="120" r="86"/><ellipse cx="200" cy="120" rx="40" ry="86"/><ellipse cx="200" cy="120" rx="70" ry="86"/><path d="M114 120h172M126 78h148M126 162h148"/></g>' +
+      '<g fill="none" stroke="var(--accent-blue)" stroke-opacity=".25"><ellipse cx="200" cy="120" rx="150" ry="40" transform="rotate(-18 200 120)"/></g>' +
+      '<circle cx="342" cy="74" r="6" fill="var(--accent-blue)"/><circle cx="62" cy="168" r="4" fill="var(--accent-blue)"/></svg>',
+  };
   function mcPickHTML() {
-    const card = (r, title, desc, chips, vals) => '<button class="mc-opt" type="button" data-acc="' + r + '" data-pick="' + r + '"><h2>' + title + "</h2><p>" + desc + '</p><div class="mc-chips">' + chips.map((c) => '<span class="mc-chip">' + c + "</span>").join("") + "</div>" +
-      '<svg class="deco" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + vals.map((v, i) => (i * 200 / (vals.length - 1)).toFixed(0) + "," + v).join(" ") + '" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="mc-go">Buka dasbor →</span></button>';
-    return '<p class="eyebrow">Macroeconomy</p><h1>Pantau indikator <span class="kw">makroekonomi</span></h1>' +
-      '<p class="mc-sub">Pilih Indonesia untuk indikator domestik, atau Global untuk faktor eksternal yang memengaruhi perekonomian nasional.</p><div class="mc-pick">' +
-      card("id", "Indonesia", "Pertumbuhan, inflasi, BI-Rate, rupiah, neraca dagang, dan fiskal.", ["PDB", "Inflasi", "BI-Rate", "USD/IDR", "Cadangan devisa", "APBN"], [40, 34, 38, 26, 30, 20, 24, 14, 18, 10]) +
-      card("global", "Global", "The Fed, dolar AS, yield UST, PMI Tiongkok, harga komoditas, dan risiko.", ["Fed Funds", "DXY", "UST 10Y", "VIX", "PMI Tiongkok", "Komoditas"], [20, 28, 18, 32, 26, 38, 30, 42, 34, 44]) +
-      "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
+    const card = (r, title, n) => '<button class="mc-opt" type="button" data-acc="' + r + '" data-pick="' + r + '"><span class="mc-art">' + MC_ART[r] + '</span><span class="mc-optx"><span class="mc-no">' + n + "</span><h2>" + title + '</h2><span class="mc-go">Buka dasbor →</span></span></button>';
+    return '<p class="eyebrow">Macroeconomy</p><h1>Pantau indikator <span class="kw">makroekonomi</span></h1><div class="mc-pick">' +
+      card("id", "Indonesia", "01") + card("global", "Global", "02") + "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
   }
   function mcDashHTML(r) {
     const d = macroData(r); if (!d) return '<p class="mc-state">Data belum tersedia.</p>';
-    const secs = [["kpi", "Indikator utama"], ["grafik", "Grafik"]].concat(d.flow ? [["alur", "Dari dunia ke Indonesia"]] : []).concat([["kalender", "Kalender rilis"], ["arti", "Apa artinya?"]]);
+    const secs = [["kpi", "Indikator utama"], ["grafik", "Grafik"]].concat([["kalender", "Kalender rilis"], ["arti", "Kesimpulan"]]);
     const today = new Date().toISOString().slice(0, 10);
     return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Pilihan wilayah</button>' +
       '<div class="mc-seg" role="group" aria-label="Wilayah" data-acc="' + r + '"><button type="button" data-pick="id" aria-pressed="' + (r === "id") + '">Indonesia</button><button type="button" data-pick="global" aria-pressed="' + (r === "global") + '">Global</button></div>' +
       '<span class="mc-upd">Pembaruan terakhir: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Unduh CSV</button></div>' +
-      '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + '</h1><p class="mc-sub">' + esc(d.lead) + "</p>" +
+      '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Bagian halaman">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
       '<section class="mc-sec" id="mc-kpi"><h2>Indikator utama</h2><div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">Data belum tersedia.</p>') + "</div></section>" +
       '<section class="mc-sec" id="mc-grafik"><h2>Grafik</h2><div class="mc-charts">' + d.charts.map((c) => mcChart(c)).join("") + "</div></section>" +
-      (d.flow ? '<section class="mc-sec" id="mc-alur"><h2>Dari dunia ke Indonesia</h2><div class="mc-flow" role="list">' + d.flow.map((p, i) => '<div role="listitem"><p class="mc-path-lb">Jalur ' + (i + 1) + (i === 0 ? ": suku bunga dan dolar" : ": permintaan dan komoditas") + '</p><div class="mc-path">' + p.map((n) => '<span class="mc-node">' + esc(n) + "</span>").join('<span class="ar" aria-hidden="true">→</span>') + "</div></div>").join("") + "</div></section>" : "") +
-      '<section class="mc-sec" id="mc-kalender"><h2>Kalender rilis data</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Tanggal</th><th scope="col">Data</th><th scope="col">Penerbit</th></tr></thead><tbody>' +
+        '<section class="mc-sec" id="mc-kalender"><h2>Kalender rilis data</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Tanggal</th><th scope="col">Data</th><th scope="col">Penerbit</th></tr></thead><tbody>' +
       d.calendar.map((c) => '<tr class="' + (c.date < today ? "past" : "") + '"><td>' + esc(fmtDateId(c.date + "T12:00:00+07:00")) + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.publisher) + "</td></tr>").join("") +
       '</tbody></table></div><p class="mc-note">' + esc(MACRO.calendar_note || "") + "</p></section>" +
-      '<section class="mc-sec" id="mc-arti"><h2>Apa artinya?</h2><div class="mc-mean"><p>' + esc(d.meaning) + '</p><ul>' + d.sources.map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a></li>").join("") + "</ul></div></section></div>";
+      '<section class="mc-sec" id="mc-arti"><h2>Kesimpulan</h2><div class="mc-mean"><p>' + esc(d.meaning) + '</p><p class="mc-srch">Sumber</p><ul>' + d.sources.map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a></li>").join("") + "</ul></div></section></div>";
   }
   function renderMacro() {
     const root = $("mc-root"); if (!root) return;

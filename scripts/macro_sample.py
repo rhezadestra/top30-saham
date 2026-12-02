@@ -137,9 +137,11 @@ ID = {
         {"date": "2026-12-17", "name": "Rapat Dewan Gubernur (BI-Rate)", "publisher": "Bank Indonesia"},
         {"date": "2026-12-22", "name": "Realisasi APBN s.d. November 2026", "publisher": "Kemenkeu"},
     ],
-    "meaning": "Contoh ringkasan: rupiah di dekat rekor terlemah dan yield SBN 10 tahun di level tertinggi sejak 2020 menunjukkan tekanan eksternal yang masih kuat. Selama inflasi tetap rendah, BI punya ruang untuk menjaga stabilitas rupiah tanpa harus agresif menaikkan suku bunga. Ringkasan ini akan diganti analisis berbasis data resmi.",
-    "sources": [{"name": "BPS", "url": "https://www.bps.go.id"}, {"name": "Bank Indonesia", "url": "https://www.bi.go.id"},
-                {"name": "Kemenkeu", "url": "https://www.kemenkeu.go.id"}, {"name": "CNBC Indonesia (kurs, yield SBN)", "url": ind["Yield SBN 10 tahun"]["url"]}],
+    "meaning": "Tekanan terhadap ekonomi Indonesia saat ini terutama datang dari luar. Rupiah di Rp18.360 per dolar AS (1 Des 2026), dekat rekor terlemah sepanjang masa, dan yield SBN 10 tahun 7,786%, tertinggi sejak 2020. Bantalan masih cukup: cadangan devisa US$146,8 miliar (Okt 2026) setara 5,3 bulan impor.",
+    "sources": [{"name": "CNBC Indonesia: rupiah terlemah sepanjang masa", "url": ind["Tekanan rupiah"]["url"]},
+                {"name": "CNBC Indonesia: kurs dan yield SBN 1 Des 2026", "url": ind["Yield SBN 10 tahun"]["url"]},
+                {"name": "Katadata: yield SBN tertinggi sejak 2020", "url": ind["Yield SBN 10 tahun"]["also"][0]["url"]},
+                {"name": "Bank Indonesia: cadangan devisa Oktober 2026", "url": ind["Cadangan devisa"]["url"]}],
 }
 
 # ---------------- Global ----------------
@@ -197,9 +199,10 @@ GL = {
         {"date": "2026-12-17", "name": "Keputusan suku bunga ECB", "publisher": "European Central Bank"},
         {"date": "2026-12-31", "name": "PMI Tiongkok Desember", "publisher": "NBS Tiongkok"},
     ],
-    "meaning": "Contoh ringkasan: yield UST 10 tahun di atas 5% membuat selisih imbal hasil dengan SBN menyempit, sehingga aliran modal asing ke Indonesia cenderung tertahan. Di sisi lain, permintaan Tiongkok yang lemah menekan harga batu bara dan nikel, yang menjadi andalan ekspor. Ringkasan ini akan diganti analisis berbasis data resmi.",
-    "sources": [{"name": "FRED (Federal Reserve Bank of St. Louis)", "url": "https://fred.stlouisfed.org"}, {"name": "World Bank Commodity Prices", "url": "https://www.worldbank.org/en/research/commodity-markets"},
-                {"name": "IMF Data", "url": "https://data.imf.org"}, {"name": "Cboe VIX", "url": "https://www.cboe.com/tradable_products/vix/"}],
+    "meaning": "Lingkungan global belum ramah bagi aset Indonesia. Yield US Treasury 10 tahun di 5,06% (1 Des 2026) membuat selisihnya dengan SBN tinggal sekitar 273 bps, sehingga daya tarik obligasi Indonesia bagi asing berkurang. Hasilnya terlihat di pasar saham: asing mencatat jual bersih Rp10,22 triliun dalam sebulan (17 Okt–17 Nov 2026).",
+    "sources": [{"name": "CNBC Indonesia: yield UST dan SBN 1 Des 2026", "url": ind["Yield SBN 10 tahun"]["url"]},
+                {"name": "Investing.com: selisih yield SBN dan Treasury", "url": ind["Spread SBN 10Y vs US Treasury 10Y"]["url"]},
+                {"name": "KabarBursa: asing jual bersih Rp10,22 T", "url": ind["Net foreign saham ±1 bulan terakhir"]["url"]}],
 }
 
 out = {"updated": "2026-12-02", "note": "Sebagian besar angka di halaman ini masih CONTOH untuk tahap desain dan belum boleh dipakai sebagai data. Indikator tanpa label Contoh sudah memakai data nyata bersumber.",
