@@ -301,6 +301,13 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .bm[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .bm[aria-pressed="true"] svg { fill: currentColor; }
 .hist-top .bm { align-self: center; }
+.pg { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pg button, .pg span { min-width: 34px; height: 34px; padding: 0 10px; display: inline-grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--ink-2); font: 500 13.5px var(--font-body); }
+.pg button { cursor: pointer; }
+.pg button:hover:not([disabled]):not([aria-current]) { background: var(--accent-soft); color: var(--accent); }
+.pg button[aria-current="page"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.pg button[disabled] { opacity: .4; cursor: default; }
+.pg .gap { min-width: 20px; padding: 0; }
 .lynch { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .lf { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; text-align: left; color: var(--ink); cursor: pointer; display: grid; gap: 2px; }
 .lf b { font-family: var(--font-display); font-size: 14.5px; display: flex; gap: 6px; align-items: center; }
@@ -1138,15 +1145,35 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   function dlButtons(id) {
     return dlApi ? '<button class="btn ghost" type="button" data-dlmenu="' + esc(id) + '">Download</button>' : "";
   }
+  let histPage = 1;
   function renderHistory() {
     const box = $("rs-history"); if (!box) return;
     const pend = readPending();
-    const p = Object.entries(pend).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Research in progress…</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
+    const PER = 3;
+    const sorted = (RISET.items || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const pn = pend ? Object.keys(pend).length : 0;
+    const total = pn + sorted.length, pages = Math.max(1, Math.ceil(total / PER));
+    if (histPage > pages) histPage = pages; if (histPage < 1) histPage = 1;
+    const from = (histPage - 1) * PER, to = from + PER;
+    const pendArr = Object.entries(pend);
+    const p = pendArr.slice(from, to).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Research in progress…</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
       '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p></div>').join("");
-    const items = (RISET.items || []).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
+    const items = sorted.slice(Math.max(0, from - pn), Math.max(0, to - pn)).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
       (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + "</div></div>"; }).join("");
     setTimeout(tickProgress, 0); renderLynch();
-    box.innerHTML = p + items || '<p class="empty">Belum ada riset. Ketik kode saham di atas, lalu ketuk Buat riset.</p>';
+    let nav = "";
+    if (total > PER) {
+      const pg = (n) => '<button type="button" data-pg="' + n + '"' + (n === histPage ? ' aria-current="page"' : "") + ' aria-label="Page ' + n + '">' + n + "</button>";
+      const gap = '<span class="gap" aria-hidden="true">…</span>';
+      let want;
+      if (pages <= 4) want = Array.from({ length: pages }, (_, i) => i + 1);
+      else if (histPage <= 2) want = [1, 2, 3, pages];
+      else if (histPage >= pages - 1) want = [1, pages - 2, pages - 1, pages];
+      else want = [1, histPage - 1, histPage, histPage + 1, pages];
+      const seq = []; want.forEach((n, i) => { if (i && n - want[i - 1] > 1) seq.push(gap); seq.push(pg(n)); });
+      nav = '<nav class="pg" aria-label="Research History pages"><button type="button" data-pg="' + (histPage - 1) + '"' + (histPage <= 1 ? " disabled" : "") + '>Previous</button>' + seq.join("") + '<button type="button" data-pg="' + (histPage + 1) + '"' + (histPage >= pages ? " disabled" : "") + ">Next</button></nav>";
+    }
+    box.innerHTML = (p + items + nav) || '<p class="empty">Belum ada riset. Ketik kode saham di atas, lalu ketuk Buat riset.</p>';
   }
 
   // Ekspor: Markdown dan HTML mandiri.
@@ -1323,6 +1350,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   $("view-research").addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]"); if (o) { openReport(o.dataset.open); return; }
     const d = e.target.closest("[data-dlmenu]"); if (d) { openDl(d.dataset.dlmenu); return; }
+    const pgb = e.target.closest("[data-pg]"); if (pgb && !pgb.disabled) { histPage = Number(pgb.dataset.pg); renderHistory(); const h = $("rs-history"); if (h) h.scrollIntoView({ block: "start" }); return; }
     const bm = e.target.closest("[data-bm]"); if (bm) { openBm(bm.dataset.bm); return; }
     const lf = e.target.closest("[data-lf]"); if (lf) { lyOpen = lyOpen === lf.dataset.lf ? null : lf.dataset.lf; renderLynch(); return; }
     const un = e.target.closest("[data-lyrm]"); if (un) { delete LY[un.dataset.lyrm]; lySave(); renderHistory(); return; }
