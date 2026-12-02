@@ -2495,7 +2495,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     root.innerHTML = mcRegion === "id" || mcRegion === "global" || mcRegion === "commodities" ? (mcDetail ? mcDetailHTML(mcRegion, mcDetail) : mcDashHTML(mcRegion)) : mcPickHTML();
     if (mcRegion === "commodities" && !mcDetail) kmMount();
   }
-  function showMacro() { if (!MACRO) loadMacro(); else renderMacro(); }
+  function showMacro() { mcRegion = null; mcDetail = null; try { localStorage.removeItem("destranomic.macro"); } catch (er) {} if (!MACRO) loadMacro(); else renderMacro(); }
   function mcCSV(r) {
     const d = macroData(r); if (!d) return "";
     const q = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
