@@ -1,5 +1,5 @@
 <title>Destranomic</title>
-<script>try { if (localStorage.getItem("destranomic.nav") === "hidden") document.documentElement.dataset.nav = "hidden"; } catch (e) {}</script>
+<script>try { var _n = localStorage.getItem("destranomic.nav"), _f = matchMedia("(hover: hover) and (pointer: fine)").matches; document.documentElement.dataset.nav = _f ? (_n === "pinned" ? "pinned" : "auto") : (_n === "hidden" ? "hidden" : "pinned"); } catch (e) {}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Topik berita saham 24 jam terakhir dari enam media, diperbarui otomatis, tanpa berita pergerakan harga.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1044,29 +1044,52 @@ main h1 { letter-spacing: .02em; }
 main h2 { letter-spacing: .04em; }
 .rep h2 { text-transform: none; letter-spacing: normal; }
 
-/* ---------- Hide / Show Toolbar ---------- */
+/* ---------- Toolbar: auto-hide (reveal saat pointer di tepi) / pin, atau tombol di layar sentuh ---------- */
 .bar .gutter { justify-content: flex-start; }
 .bar .bar-right { margin-left: auto; }
-.nav-toggle { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--navy); cursor: pointer; transition: background .15s, color .15s; }
+.nav-toggle, .nav-pin, .nav-hot { font: inherit; }
+.nav-toggle { width: 40px; height: 40px; flex: none; display: none; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--navy); cursor: pointer; transition: background .15s, color .15s; }
 .nav-toggle:hover { background: var(--blue-soft); color: var(--accent-blue); }
-.nav-toggle:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .nav-toggle svg { width: 20px; height: 20px; }
 .nav-toggle .i-show { display: none; }
 html[data-nav="hidden"] .nav-toggle .i-hide { display: none; }
 html[data-nav="hidden"] .nav-toggle .i-show { display: block; }
+@media (hover: none), (pointer: coarse) { .nav-toggle { display: grid; } }
+.nav-toggle:focus-visible, .nav-pin:focus-visible, .nav-hot:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+/* Tombol pin kecil di dalam menu (hanya pointer halus) */
+.nav-pin { display: none; position: absolute; top: 4px; right: 6px; width: 24px; height: 24px; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; z-index: 2; }
+.nav-pin:hover { background: var(--bg); color: var(--accent-blue); }
+.nav-pin svg { width: 16px; height: 16px; transition: transform .2s; }
+html[data-nav="pinned"] .nav-pin svg { transform: rotate(45deg); color: var(--accent-blue); }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .nav-pin { display: grid; } }
+/* Zona sensitif di tepi: garis penanda tipis; pointer masuk = menu muncul */
+.nav-hot { display: none; position: fixed; z-index: 8; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.nav-hot::after { content: ""; position: absolute; background: var(--muted); border-radius: 4px; opacity: .45; transition: opacity .2s, transform .2s; }
+html[data-nav="auto"] .nav-hot { display: block; }
+html[data-nav="auto"].nav-open .nav-hot { pointer-events: none; }
+.nav-hot { left: 0; right: 0; bottom: 0; height: 18px; }
+.nav-hot::after { left: 50%; bottom: 5px; width: 48px; height: 4px; transform: translateX(-50%); }
+.nav-hot:hover::after { opacity: .9; }
+@media (min-width: 1024px) {
+  .nav-hot { right: auto; top: 0; width: 14px; height: auto; }
+  .nav-hot::after { left: 4px; top: 50%; bottom: auto; width: 4px; height: 56px; transform: translateY(-50%); }
+  .nav-hot:hover::after { transform: translateY(-50%) scaleX(1.5); }
+}
+/* Keadaan tersembunyi (auto atau hidden): menu keluar layar, konten selebar penuh */
 html.nav-anim .tabbar { transition: transform .28s cubic-bezier(.4, 0, .2, 1), opacity .2s, visibility 0s; }
 html.nav-anim body { transition: padding .28s cubic-bezier(.4, 0, .2, 1); }
-html[data-nav="hidden"] .tabbar { transform: translateY(100%); opacity: 0; visibility: hidden; pointer-events: none; }
-html[data-nav="hidden"] body { padding-bottom: 0; }
-html.nav-anim[data-nav="hidden"] .tabbar { transition: transform .28s cubic-bezier(.4, 0, .2, 1), opacity .2s, visibility 0s .28s; }
+html:not([data-nav="pinned"]) .tabbar { transform: translateY(100%); opacity: 0; visibility: hidden; pointer-events: none; }
+html:not([data-nav="pinned"]) body { padding-bottom: 0; }
+html.nav-anim:not([data-nav="pinned"]) .tabbar { transition: transform .28s cubic-bezier(.4, 0, .2, 1), opacity .2s, visibility 0s .28s; }
+/* Dibuka sementara (overlay, tidak menggeser konten) */
+html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-within { transform: none; opacity: 1; visibility: visible; pointer-events: auto; box-shadow: 8px 0 32px rgba(15, 27, 45, .14); transition: transform .28s cubic-bezier(.4, 0, .2, 1), opacity .2s, visibility 0s; }
 @media (min-width: 1024px) {
-  html[data-nav="hidden"] .tabbar { transform: translateX(-100%); }
-  html[data-nav="hidden"] body { padding-left: 0; }
-  html[data-nav="hidden"] .bar .brand:not(.side-brand) { visibility: visible; }
-  .bar .brand:not(.side-brand) { transition: opacity .2s; }
-  html:not([data-nav="hidden"]) .bar .brand:not(.side-brand) { visibility: hidden; }
+  html:not([data-nav="pinned"]) .tabbar { transform: translateX(-100%); }
+  html:not([data-nav="pinned"]) body { padding-left: 0; }
+  html:not([data-nav="pinned"]) .bar .brand:not(.side-brand) { visibility: visible; }
+  html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-within { transform: none; }
 }
-@media (max-width: 599px) { .bar .gutter { gap: 8px; } .bar .brand b { font-size: 13px; letter-spacing: .02em; } .bar .live-pill { padding-inline: 8px; } .bar .bar-right { gap: 6px; } }
+@media (max-width: 1023px) { html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-within { box-shadow: 0 -8px 32px rgba(15, 27, 45, .14); } }
 @media (prefers-reduced-motion: reduce) { html.nav-anim .tabbar, html.nav-anim body { transition: none !important; } }
 </style>
 
@@ -1261,7 +1284,8 @@ html.nav-anim[data-nav="hidden"] .tabbar { transition: transform .28s cubic-bezi
   </div>
 </div>
 
-<nav class="tabbar" aria-label="Navigasi utama" id="app-nav"><div class="brand side-brand" aria-hidden="true">
+<nav class="tabbar" aria-label="Navigasi utama" id="app-nav">
+  <button class="nav-pin" id="nav-pin" type="button" aria-pressed="false" aria-label="Pin toolbar" title="Pin toolbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 15v5"/></svg></button><div class="brand side-brand" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
         <rect width="28" height="28" rx="7" fill="var(--accent)"></rect>
         <text x="14" y="16.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="11" fill="var(--accent-ink)">30</text>
@@ -1275,6 +1299,7 @@ html.nav-anim[data-nav="hidden"] .tabbar { transition: transform .28s cubic-bezi
 
   <button class="tb" type="button" data-view="psych"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20v-2.2a6.5 6.5 0 1 1 4.6-1.9"/><path d="M9.5 20h5M12 6.5v1.8M9.2 9.3l1.4 1.1M14.8 9.3l-1.4 1.1"/></svg>Psychology</button>
 </div></nav>
+<button class="nav-hot" id="nav-hot" type="button" aria-label="Show toolbar" tabindex="-1"></button>
 
 <script>
 (() => {
@@ -2698,16 +2723,31 @@ html.nav-anim[data-nav="hidden"] .tabbar { transition: transform .28s cubic-bezi
   if (saved === "hp") apply("hp");
 })();
 
-// ===== Hide / Show Toolbar: simpan pilihan di localStorage =====
+// ===== Toolbar: auto-hide dengan zona sensitif di tepi (mouse), pin, atau tombol (layar sentuh). Pilihan disimpan. =====
 (function () {
-  const root = document.documentElement, btn = document.getElementById("nav-toggle"), KEY = "destranomic.nav";
-  if (!btn) return;
-  const paint = () => { const hid = root.dataset.nav === "hidden"; btn.setAttribute("aria-expanded", String(!hid)); const t = hid ? "Show toolbar" : "Hide toolbar"; btn.setAttribute("aria-label", t); btn.title = t; };
-  btn.addEventListener("click", () => {
-    if (root.dataset.nav === "hidden") delete root.dataset.nav; else root.dataset.nav = "hidden";
-    try { localStorage.setItem(KEY, root.dataset.nav === "hidden" ? "hidden" : "visible"); } catch (e) {}
-    paint();
-  });
+  const root = document.documentElement, KEY = "destranomic.nav", btn = document.getElementById("nav-toggle"), pin = document.getElementById("nav-pin"), hot = document.getElementById("nav-hot"), nav = document.querySelector(".tabbar");
+  if (!nav) return;
+  const save = () => { try { localStorage.setItem(KEY, root.dataset.nav); } catch (e) {} };
+  let t = null;
+  const open = () => { clearTimeout(t); if (root.dataset.nav === "auto") root.classList.add("nav-open"); };
+  const close = (d) => { clearTimeout(t); t = setTimeout(() => root.classList.remove("nav-open"), d == null ? 260 : d); };
+  const paint = () => {
+    const m = root.dataset.nav;
+    if (btn) { btn.setAttribute("aria-expanded", String(m === "pinned")); const l = m === "pinned" ? "Hide toolbar" : "Show toolbar"; btn.setAttribute("aria-label", l); btn.title = l; }
+    if (pin) { pin.setAttribute("aria-pressed", String(m === "pinned")); const l = m === "pinned" ? "Unpin toolbar (auto-hide)" : "Pin toolbar"; pin.setAttribute("aria-label", l); pin.title = l; }
+    if (hot) hot.tabIndex = m === "auto" ? 0 : -1;
+  };
+  if (btn) btn.addEventListener("click", () => { root.dataset.nav = root.dataset.nav === "pinned" ? "hidden" : "pinned"; save(); paint(); });
+  if (pin) pin.addEventListener("click", () => { pin.blur(); root.classList.remove("nav-open"); root.dataset.nav = root.dataset.nav === "pinned" ? "auto" : "pinned"; save(); paint(); });
+  if (hot) {
+    hot.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(); });
+    hot.addEventListener("click", () => { open(); const f = nav.querySelector(".tb"); if (f) f.focus(); });
+  }
+  nav.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(); });
+  nav.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") close(); });
+  nav.addEventListener("click", (e) => { if (e.target.closest(".tb")) close(120); });
+  document.addEventListener("pointerdown", (e) => { if (root.classList.contains("nav-open") && !e.target.closest(".tabbar, .nav-hot")) close(0); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("nav-open")) close(0); });
   paint();
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("nav-anim")));
 })();
