@@ -6,6 +6,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -s https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json | head -c 1500; echo
-          curl -s https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv | tail -4
-          curl -s -A "Mozilla/5.0" "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=5d" | head -c 600
+          echo "== QUOTE"; curl -sL -A "Mozilla/5.0" https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json | head -c 900; echo
+          echo "== CSV"; curl -sL -A "Mozilla/5.0" https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv | tail -3
