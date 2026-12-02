@@ -1091,6 +1091,12 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
 }
 @media (max-width: 1023px) { html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-within { box-shadow: 0 -8px 32px rgba(15, 27, 45, .14); } }
 @media (prefers-reduced-motion: reduce) { html.nav-anim .tabbar, html.nav-anim body { transition: none !important; } }
+
+/* ---------- Lebar konten proporsional: bilah atas, judul, dan bilah hijau sejajar ---------- */
+@media (min-width: 1024px) {
+  .bar .gutter, #view-news .gutter, #view-research .gutter, #view-macro .gutter, #view-psych .gutter, .controls > .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); }
+  .controls > .gutter { margin: 0 auto; }
+}
 </style>
 
 <header class="bar">
