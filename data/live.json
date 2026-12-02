@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T14:43:42+07:00",
+ "updated": "2026-12-02T14:46:42+07:00",
  "window": {
-  "start": "2026-12-01T14:43:42+07:00",
-  "end": "2026-12-02T14:43:42+07:00",
+  "start": "2026-12-01T14:46:42+07:00",
+  "end": "2026-12-02T14:46:42+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 217
+   "items": 174,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 73
+   "items": 74
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -591,42 +594,6 @@
    ]
   },
   {
-   "id": "40edd981ad57",
-   "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUAT"
-   ],
-   "summary": "PT Bumi Atsiri Prima Tbk (BUAT) menetapkan harga IPO sebesar Rp168 per saham, sejalan dengan rencana perseroan untuk melantai perdana di BEI. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:44:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bumi-atsiri-prima-buat-patok-harga-ipo-rp168-per-saham",
-     "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:44:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOWpGeS1JU3JWejN4ZGRLb3diN25xZW9rRVdlR3lsdGFkRjJpTkozWWJtYXNzQkRPb3lYdTJSZkpDdTB3QTJSSnB2N1NPb3BzYTZVTnBwVExNRmFpRGlzOTJ2THpLQ05rM3ByQlVFZU9wZi1ISUZVTG9zTE5kSDhoT2thb216aEFkQ3U3d3ZrUjhKTzFwcmNiMNIBngFBVV95cUxPdmoxWXdlOFhITDUtcE50UDgtckN5ZVZBbE9hMXd6RXZGamVLUU5nckVqbm5uaGpNN2pRUjBrUFE5R09pUzlvbTNNUzhyLWR1WlFlUlIxeVJUZDV5cXV3aF9nbHpGaDRPNmw2bDJybjQ2dHdWeEdoY05qcUcyOTlpYzlibTBfeHpQV0FuWEc3R3JzSzBJV2M5bFlNSGhEZw?oc=5",
-     "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-01T17:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129436/harga-pelaksanaan-ipo-buat-tak-sampai-batas-kanan",
-     "title": "Harga Pelaksanaan IPO BUAT Tak Sampai Batas Kanan"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T20:04:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWWFITzVNTEFFRFVuelFienpralExb01JbE56ZWt1VE9NamJuMy1YT0VJVnhSYVhGcXRPUVBJbzl4RlFTOTk2cThJWTdtSUZiZnYwbzdSZkNYcjRRenppUVB2cldrOHZickFlR1BPc1ZQZ1A1SVE5a2xjU0E4cW0xT1FpQ0x2cUplNTFZTjlZR05OTUEwUHI0a0JxbTF5SDJuY3I2ZUtFSFFBVFFReHhVS1ZGX05sN1A2cWRkSw?oc=5",
-     "title": "IPO Bumi Atsiri (BUAT) Incar Rp89,71 Miliar, Harga Pelaksanaan Di Tengah"
-    }
-   ]
-  },
-  {
    "id": "bfaed479856e",
    "title": "Amar Bank (AMAR) Cetak Laba Bersih Rp227,7 Miliar Kuartal III/2026",
    "category": "Kinerja",
@@ -954,6 +921,30 @@
      "time": "2026-12-02T10:32:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdzJRMFVEY0pEYTlNNW9xS0tPWEpTbUMyQmVVNThjYkp3MWlIOTdRb0JGa21BSXNOVGo4WW1MX25tSmkxQWVNLXY4SFJFMnlpUms0U3JJTjFWYzE0dGRpZU42V3RoazJyZk5mc3NIWXFmM09NYklQNFhqM21uRXN2NVFEM184YXZqRW1laktoWjlCUlp6YlBZcUtSRVZTeTcyZkdyYy02UmNqc01XeVVKUjhFOUc1ZnhyclhsM0ZyNV85el9pSl91X0l3?oc=5",
      "title": "Bank Nobu (NOBU) Buka Opsi Merger Usai Batal dengan Bank Milik Hary Tanoe BABP"
+    }
+   ]
+  },
+  {
+   "id": "bf965b266e54",
+   "title": "Harga Pelaksanaan IPO BUAT Tak Sampai Batas Kanan",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUAT"
+   ],
+   "summary": "BUAT menawarkan sebanyak 534 juta saham baru atau setara 25,02% dari modal ditempatkan dan disetor penuh setelah IPO.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T17:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129436/harga-pelaksanaan-ipo-buat-tak-sampai-batas-kanan",
+     "title": "Harga Pelaksanaan IPO BUAT Tak Sampai Batas Kanan"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T20:04:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWWFITzVNTEFFRFVuelFienpralExb01JbE56ZWt1VE9NamJuMy1YT0VJVnhSYVhGcXRPUVBJbzl4RlFTOTk2cThJWTdtSUZiZnYwbzdSZkNYcjRRenppUVB2cldrOHZickFlR1BPc1ZQZ1A1SVE5a2xjU0E4cW0xT1FpQ0x2cUplNTFZTjlZR05OTUEwUHI0a0JxbTF5SDJuY3I2ZUtFSFFBVFFReHhVS1ZGX05sN1A2cWRkSw?oc=5",
+     "title": "IPO Bumi Atsiri (BUAT) Incar Rp89,71 Miliar, Harga Pelaksanaan Di Tengah"
     }
    ]
   },
@@ -2903,20 +2894,18 @@
    ]
   },
   {
-   "id": "833a213295a9",
-   "title": "BRMS Bullish Menatap Prospek Tembaga",
-   "category": "Kinerja",
-   "tickers": [
-    "BRMS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
+   "id": "01cd4155f762",
+   "title": "Penghasilan Tak Menentu, Ini Tips Atur Keuangan Buat Freelancer",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Freelancer perlu strategi keuangan khusus. Gunakan pendapatan terendah untuk alokasi kebutuhan dan pentingnya dana darurat dan asuransi",
+   "summaryFrom": "CNBC Indonesia",
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-01T14:45:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE50NUZJbzJlZmFuTG8tYTVLTFF4eHlCcS04RGl5clhjVVJZZXNFWGFlZkd3dnU3UWZpdnp1b3F0TVBwSXdvVlE5blUtUTBVbWg5Z3hiSlpmQ21qaFQxTEJEM21CWFZiVm1zSXRmQ1FmV2l6ektCbWhSaHFR?oc=5",
-     "title": "BRMS Bullish Menatap Prospek Tembaga"
+     "media": "CNBC Indonesia",
+     "time": "2026-12-02T14:43:37+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261202143939-17-790504/penghasilan-tak-menentu-ini-tips-atur-keuangan-buat-freelancer",
+     "title": "Penghasilan Tak Menentu, Ini Tips Atur Keuangan Buat Freelancer"
     }
    ]
   },
