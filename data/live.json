@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T02:51:57+07:00",
+ "updated": "2026-12-03T03:00:57+07:00",
  "window": {
-  "start": "2026-12-02T02:51:57+07:00",
-  "end": "2026-12-03T02:51:57+07:00",
+  "start": "2026-12-02T03:00:57+07:00",
+  "end": "2026-12-03T03:00:57+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 199
+   "items": 158,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 51
+   "items": 50
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +52,16 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 111
+   "items": 109
   },
   "Investor.id": {
-   "via": "google",
-   "items": 169
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -4007,22 +4015,6 @@
      "time": "2026-12-02T05:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129463/lps-gandeng-albi-perkuat-kompetensi-likuidator-bank",
      "title": "LPS Gandeng ALBI Perkuat Kompetensi Likuidator Bank"
-    }
-   ]
-  },
-  {
-   "id": "1d1d525a67d8",
-   "title": "Menhub Target Formula Baru Tarif Batas Atas Tiket Pesawat Rampung Akhir 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T03:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPb2h3OXhNbDdnMGZmWVNCY0FoTkJpRU5Cc0Jxakp2cDRRSlFyR1lURlVDYWxjQmhqRmcxRkpCMkRRY0NabXBFazdqWUxJQXFVcnVBYWJiMzF1cDA5TFRSWEpnOU1JNHNYRGhFUlBDd2Z3NEZLVWQ4REplR29HSnExY09HdWRhYjgxN0dUS1MyaXBIVFBSZzZrcHBTZ1lDckRDT1pMTXFwOEctbHV2QVlEYkk5ZnhTNGVUbGliejF2NmFpRXRXZnAw?oc=5",
-     "title": "Menhub Target Formula Baru Tarif Batas Atas Tiket Pesawat Rampung Akhir 2026"
     }
    ]
   }
