@@ -229,10 +229,22 @@ def to_pdf(r, path):
         "note": ParagraphStyle("n", fontName=base, fontSize=8, leading=11, textColor=colors.HexColor("#758396"), spaceBefore=10),
     }
 
+    cite = {}
+    for k, x in enumerate(r.get("sumber", [])):
+        u = x.get("url") or ""
+        if u.startswith("https://"):
+            cite[str(x.get("n") or k + 1)] = u
+    cite_re = re.compile(r"\[(\d{1,3}(?:\s*[,;\u2013-]\s*\d{1,3})*)\]")
+
+    def cite_links(t):
+        def one(m):
+            return "[" + re.sub(r"\d+", lambda d: f'<link href="{escape(cite[d.group(0)])}" color="#2447C7"><u>{d.group(0)}</u></link>' if d.group(0) in cite else d.group(0), m.group(1)) + "]"
+        return cite_re.sub(one, t)
+
     def inline(text):
         out = []
         for t, b, url in runs(text):
-            t = escape(t)
+            t = cite_links(escape(t))
             if url:
                 out.append(f'<link href="{escape(url)}" color="#2447C7"><u>{t}</u></link>')
             else:
