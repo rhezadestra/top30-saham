@@ -134,3 +134,6 @@ CATATAN IMPLEMENTASI (Destranomic)
   Arus asing di saham hanya memakai indikator 3 (net foreign harian 3 hari bursa terakhir). Kelompok Asing
   berisi 6 indikator: net foreign harian 3 hari, arus asing SBN, yield SBN 10Y, spread SBN vs UST, rupiah,
   cadangan devisa. Total 10 indikator.
+- KEPUTUSAN PENGGUNA (2 Des 2026): insight poin 3 TIDAK memakai bacaan Howard Marks. Poin 3 fokus pada
+  kondisi Ritel & Kripto saja (nilai Crypto Fear & Greed terbaru, perubahannya dari kemarin dan sepekan lalu,
+  dan catatan bahwa indikator ini global sebagai proksi sentimen ritel).
