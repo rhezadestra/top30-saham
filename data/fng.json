@@ -2,8 +2,8 @@
  "as_of": "2026-12-01",
  "generated_at": "2026-12-02T16:05:00+07:00",
  "composite": {
-  "score": 34,
-  "score_raw": 34.0,
+  "score": 32,
+  "score_raw": 31.75,
   "zone": "Takut"
  },
  "weights": {
@@ -17,26 +17,16 @@
    "name": "Institusi Asing",
    "indicators": [
     {
-     "name": "Net foreign saham harian, 3 hari terakhir",
-     "value": "27 Nov +Rp1,01 T · 30 Nov −Rp823,90 M · 1 Des +Rp618,89 M",
-     "score": 50,
-     "reading": "campuran: dua hari net buy, satu hari net sell; net buy 27 Nov terbesar sejak 3 Sep 2026",
-     "rule": "campuran → 35–50 (dua dari tiga hari net buy → 50)",
-     "source": "Kontan (data BEI)",
-     "url": "https://pusatdata.kontan.co.id/news/ihsg-melejit-ke-posisi-5476-disertai-net-buy-asing-pada-selasa-112",
-     "data_date": "2026-12-01",
-     "stale": false,
-     "also": [
-      {
-       "source": "Kontan, 30 Nov",
-       "url": "https://investasi.kontan.co.id/news/ihsg-melonjak-105-ke-5394-cermati-saham-net-buy-terbesar-asing-senin-3011"
-      },
-      {
-       "source": "CNBC Indonesia, 27 Nov",
-       "url": "https://www.cnbcindonesia.com/research/20261128082307-128-789271/asing-mulai-ramai-masuk-ri-net-buy-di-ihsg-tertinggi-hampir-3-bulan"
-      }
-     ],
-     "zone": "Netral"
+     "name": "Net foreign saham ±1 bulan terakhir",
+     "value": "−Rp10,22 T (17 Okt–17 Nov 2026, seluruh pasar)",
+     "score": 20,
+     "reading": "net sell sebulan di atas Rp10 T; pasar reguler bahkan −Rp13,19 T. Angka sebulan penuh November belum dipublikasikan media",
+     "rule": "net sell > Rp10 T → 20",
+     "source": "KabarBursa (data BEI)",
+     "url": "https://www.kabarbursa.com/market-hari-ini/asing-jual-bersih-rp1022-triliun-di-bei-ihsg-diprediksi-masih-tertekan",
+     "data_date": "2026-11-17",
+     "stale": true,
+     "zone": "Takut"
     },
     {
      "name": "Arus asing di SBN",
@@ -127,9 +117,9 @@
      "zone": "Netral"
     }
    ],
-   "score_raw": 40.0,
-   "score": 40,
-   "zone": "Netral",
+   "score_raw": 35.0,
+   "score": 35,
+   "zone": "Takut",
    "n_used": 6
   },
   {
@@ -202,13 +192,13 @@
   }
  ],
  "insight": [
-  "Asing campur aduk: arus saham tiga hari terakhir dua kali beli bersih dan sekali jual bersih (net buy 27 Nov terbesar sejak September), kepemilikan SBN naik Rp12,91 T sejak akhir Oktober, tetapi rupiah dekat rekor terlemah dan yield SBN 10 tahun di level tertinggi sejak 2020.",
+  "Asing masih takut: net sell saham sebulan (17 Okt–17 Nov) Rp10,22 T, rupiah dekat rekor terlemah, dan yield SBN 10 tahun di level tertinggi sejak 2020. Di obligasi arahnya berbeda: kepemilikan asing di SBN naik Rp12,91 T sejak akhir Oktober.",
   "Domestik lebih berperan sebagai peredam daripada penggerak: bank agresif menambah SBN (+11,4% sebulan), tetapi belum ada bukti institusi domestik aktif menyerap saham big caps, dan emisi obligasi korporasi turun 12,75% yoy.",
   "Ritel & kripto: Crypto Fear & Greed Index di 12 (Ketakutan Ekstrem) per 2 Des 2026, turun dari 19 sehari sebelumnya dan nyaris sama dengan 11 sepekan lalu. Sentimen ritel masih tertekan kuat; catatan: indikator ini global, jadi hanya proksi untuk ritel Indonesia."
  ],
  "excluded": [
+  "net foreign saham harian 3 hari",
   "net foreign saham YTD",
-  "net foreign saham 1 bulan",
   "CDS",
   "volatilitas USD/IDR",
   "credit spread",
@@ -217,6 +207,6 @@
   "sentimen media sosial",
   "Google Trends"
  ],
- "method": "Skor tiap indikator 0–100 mengikuti aturan tertulis. Arus asing di saham hanya memakai net foreign harian 3 hari terakhir. Sub-indeks = rata-rata indikator yang tersedia dalam kelompok. Komposit = 0,45 × Asing + 0,30 × Domestik + 0,25 × Ritel & Kripto. Hanya data nyata dari sumber gratis; data terbaru yang tidak tersedia memakai nilai valid terakhir dengan tanggal aslinya. Diperbarui setiap Senin dan Kamis setelah pukul 17.00 WIB.",
+ "method": "Skor tiap indikator 0–100 mengikuti aturan tertulis. Arus asing di saham hanya memakai net foreign ±1 bulan terakhir. Sub-indeks = rata-rata indikator yang tersedia dalam kelompok. Komposit = 0,45 × Asing + 0,30 × Domestik + 0,25 × Ritel & Kripto. Hanya data nyata dari sumber gratis; data terbaru yang tidak tersedia memakai nilai valid terakhir dengan tanggal aslinya. Diperbarui setiap Senin dan Kamis setelah pukul 17.00 WIB.",
  "disclaimer": "Bukan rekomendasi investasi."
 }

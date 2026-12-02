@@ -137,3 +137,7 @@ CATATAN IMPLEMENTASI (Destranomic)
 - KEPUTUSAN PENGGUNA (2 Des 2026): insight poin 3 TIDAK memakai bacaan Howard Marks. Poin 3 fokus pada
   kondisi Ritel & Kripto saja (nilai Crypto Fear & Greed terbaru, perubahannya dari kemarin dan sepekan lalu,
   dan catatan bahwa indikator ini global sebagai proksi sentimen ritel).
+- KEPUTUSAN PENGGUNA (2 Des 2026, menggantikan keputusan sebelumnya soal arus asing saham): arus asing di
+  saham HANYA memakai indikator 2 (net foreign ±1 bulan terakhir, seluruh pasar). Indikator 1 (YTD) dan
+  indikator 3 (harian 3 hari) TIDAK dipakai. Cari angka net foreign sebulan terbaru (mis. sebulan penuh
+  terakhir atau 30 hari terakhir) dari berita yang mengutip data BEI.
