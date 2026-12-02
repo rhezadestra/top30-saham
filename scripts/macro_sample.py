@@ -205,6 +205,15 @@ GL = {
                 {"name": "KabarBursa: foreigners net sell Rp10.22 trillion", "url": ind["Net foreign saham ±1 bulan terakhir"]["url"]}],
 }
 
+SERIES_KPI = {"GDP yoy": "pdb", "CPI inflation": "ihk", "BI-Rate": "birate", "Surplus/deficit": "nd", "USD/IDR": "kurs", "FX reserves": "cadev",
+              "State budget deficit": "apbn", "Manufacturing PMI": "pmi", "CCI": "ikk", "DXY": "dxy", "UST 10Y": "ust", "Brent": "brent", "Coal": "coal",
+              "CPO": "cpo", "Nickel": "nikel", "China PMI": "pmicn", "Global PMI": "pmigl", "VIX": "vix", "CDS 5Y": "cds", "US CPI yoy": "cpius", "Fed Funds Rate": "ffr"}
+for _r in (ID, GL):
+    for _c in _r["charts"]:
+        for _s in _c["series"]:
+            if _s["name"] in SERIES_KPI:
+                _s["kpi"] = SERIES_KPI[_s["name"]]
+
 out = {"updated": "2026-12-02", "note": "Most figures on this page are still SAMPLE data for the design stage and must not be used as real data. Indicators without the Sample label use real, sourced data.",
        "calendar_note": "Release dates are estimates; check the publisher's official calendar.",
        "axes": {"d": DAYS, "m": MONTHS, "q": QS}, "id": ID, "global": GL}

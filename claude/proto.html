@@ -2000,8 +2000,33 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   async function loadMacro() {
     if (macroState === "loading") return;
     macroState = "loading"; renderMacro();
-    try { MACRO = await getJSON("data/macro.json"); macroState = "ready"; } catch (e) { MACRO = null; macroState = "error"; }
+    try { MACRO = await getJSON("data/macro.json"); try { mcApplyLive(await getJSON("data/macro_live.json")); } catch (e2) {} macroState = "ready"; } catch (e) { MACRO = null; macroState = "error"; }
     renderMacro();
+  }
+  // Lapisan data harian (data/macro_live.json, diisi tugas terjadwal): menimpa kartu KPI, seri grafik, kalender, dan kesimpulan dengan data nyata bersumber.
+  function mcApplyLive(live) {
+    if (!live) return;
+    if (live.updated) MACRO.updated = live.updated;
+    ["id", "global"].forEach((reg) => {
+      const d = MACRO[reg], L = live[reg]; if (!d || !L) return;
+      const K = L.kpis || {}, hist = {};
+      d.kpis.forEach((k) => {
+        const o = K[k.key]; if (!o || o.value == null) return;
+        const h = Array.isArray(o.history) ? o.history.filter((p) => p && p[0] && p[1] != null) : [];
+        k.value = o.value; if (o.prev != null) k.prev = o.prev; k.change = k.prev != null ? k.value - k.prev : null;
+        if (o.period) k.period = o.period; if (o.source) k.source = o.source; if (o.url) k.note = o.url;
+        k.prelim = !!o.prelim; k.sample = false;
+        if (h.length >= 2) { k.ts = { freq: o.freq || "d", dates: h.map((p) => p[0]), values: h.map((p) => p[1]) }; k.spark = k.ts.values.slice(-12); hist[k.key] = k.ts; }
+      });
+      d.charts.forEach((c) => {
+        let real = 0;
+        c.series.forEach((s) => { const t = s.kpi && hist[s.kpi]; if (t) { s.freq = t.freq; s.dates = t.dates; s.values = t.values; real++; } });
+        if (real === c.series.length && real) c.sample = false;
+      });
+      if (Array.isArray(L.calendar) && L.calendar.length) d.calendar = L.calendar;
+      if (L.meaning) d.meaning = L.meaning;
+      if (Array.isArray(L.sources) && L.sources.length) d.sources = L.sources;
+    });
   }
   function macroData(region) {
     if (!MACRO || !MACRO[region]) return null;
