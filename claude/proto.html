@@ -2157,7 +2157,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const isRp = k.unit === "Rp";
     if (k.pending) return '<article class="mc-kpi is-pending" data-kpi="' + esc(k.key) + '" role="button" tabindex="0" aria-label="' + esc(k.label) + ', awaiting data"><span class="lb"><span>' + esc(k.label) + '</span></span><span class="v">–</span><span class="per">Awaiting data · Trading Economics</span></article>';
     const tags = (k.sample ? '<span class="mc-tag sample">Sample</span>' : "") + (k.prelim ? '<span class="mc-tag prelim" title="Preliminary figure, may be revised">Preliminary</span>' : "");
-    return '<article class="mc-kpi" role="button" tabindex="0" data-kpi="' + esc(k.key) + '" aria-label="' + esc(k.label) + ', buka grafik lengkap"><span class="lb"><span>' + esc(k.label) + "</span><span>" + tags + "</span></span>" +
+    return '<article class="mc-kpi" role="button" tabindex="0" data-kpi="' + esc(k.key) + '" aria-label="' + esc(k.label) + ', open full chart"><span class="lb"><span>' + esc(k.label) + "</span><span>" + tags + "</span></span>" +
       '<span class="v">' + (isRp ? "Rp" : "") + nfId(k.value, k.dec) + (isRp ? "" : "<small>" + esc(k.unit) + "</small>") + "</span>" +
       '<span class="ch ' + good + '">' + sign + (dir ? nfId(Math.abs(ch), k.dec) + (k.unit === "%" || k.unit === "% PDB" ? " pts" : "") : "") + "</span>" +
       mcSpark(k.spark, good === "bad" ? "var(--badge-down-text)" : good === "good" ? "var(--badge-up-text)" : "var(--muted)") +
@@ -2261,7 +2261,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '<p class="mc-note">Source: ' + (k.note && /^https:\/\//.test(k.note) ? '<a href="' + esc(k.note) + '" target="_blank" rel="noopener">' + esc(k.source) + "</a>" : esc(k.source)) + (k.sample ? " · Figures on this page are still sample data." : "") + "</p></div>";
   }
   const MC_ART = {
-    id: '<svg viewBox="0 0 400 240" role="img" aria-label="Ilustrasi kepulauan Indonesia"><rect width="400" height="240" fill="var(--green-soft)"/>' +
+    id: '<svg viewBox="0 0 400 240" role="img" aria-label="Illustration of the Indonesian archipelago"><rect width="400" height="240" fill="var(--green-soft)"/>' +
       '<g fill="none" stroke="var(--primary-green)" stroke-opacity=".18"><circle cx="330" cy="40" r="90"/><circle cx="330" cy="40" r="130"/></g>' +
       '<g fill="var(--primary-green)"><path d="M38 70c14 6 30 22 44 40s26 36 30 46c-8 2-20-6-32-20S52 104 42 90s-10-22-4-20z"/>' +
       '<path d="M118 172c22-2 52 0 78 2s40 6 40 10-24 4-50 2-60-4-70-8 0-6 2-6z"/>' +
@@ -2269,12 +2269,12 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '<path d="M238 96c8-8 22-8 26 0s-4 16-10 22c10 2 20 0 24 6s-10 8-18 6c4 10 6 22 0 26s-10-10-12-20c-6 6-14 8-16 2s6-12 10-16c-6-6-12-18-4-26z"/>' +
       '<path d="M304 128c18-8 44-6 60 4s14 26-2 30-40-4-54-12-16-16-4-22z"/>' +
       '<circle cx="250" cy="188" r="4"/><circle cx="268" cy="190" r="3"/><circle cx="284" cy="192" r="3"/><circle cx="210" cy="142" r="2.5"/></g></svg>',
-    global: '<svg viewBox="0 0 400 240" role="img" aria-label="Ilustrasi bola dunia"><rect width="400" height="240" fill="var(--blue-soft)"/>' +
+    global: '<svg viewBox="0 0 400 240" role="img" aria-label="Illustration of a globe"><rect width="400" height="240" fill="var(--blue-soft)"/>' +
       '<g fill="none" stroke="var(--accent-blue)" stroke-width="1.6"><circle cx="200" cy="120" r="86"/><ellipse cx="200" cy="120" rx="40" ry="86"/><ellipse cx="200" cy="120" rx="70" ry="86"/><path d="M114 120h172M126 78h148M126 162h148"/></g>' +
       '<g fill="none" stroke="var(--accent-blue)" stroke-opacity=".25"><ellipse cx="200" cy="120" rx="150" ry="40" transform="rotate(-18 200 120)"/></g>' +
       '<circle cx="342" cy="74" r="6" fill="var(--accent-blue)"/><circle cx="62" cy="168" r="4" fill="var(--accent-blue)"/></svg>',
   };
-  MC_ART.commodities = '<svg viewBox="0 0 400 240" role="img" aria-label="Ilustrasi komoditas"><rect width="400" height="240" fill="var(--star-soft)"/>' +
+  MC_ART.commodities = '<svg viewBox="0 0 400 240" role="img" aria-label="Illustration of commodities"><rect width="400" height="240" fill="var(--star-soft)"/>' +
     '<g fill="none" stroke="var(--star)" stroke-opacity=".2"><circle cx="70" cy="40" r="80"/><circle cx="70" cy="40" r="120"/></g>' +
     '<g fill="var(--star)"><path d="M120 190h72l-8-28h-56z" fill-opacity=".9"/><path d="M148 162l-8-26h40l-8 26z" fill-opacity=".7"/><path d="M160 136l-6-22h24l-6 22z" fill-opacity=".5"/></g>' +
     '<g fill="none" stroke="var(--star)" stroke-width="2.4" stroke-linejoin="round"><path d="M250 190v-64h30v64M250 126l15-18 15 18"/><path d="M296 190v-40h28v40"/><path d="M262 148h6M262 164h6"/></g>' +
@@ -2304,35 +2304,35 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '</tbody></table></div><p class="mc-note">' + esc(MACRO.calendar_note || "") + "</p></section>" +
       '<section class="mc-sec" id="mc-arti"><h2>Conclusion</h2><div class="mc-mean"><p>' + esc(d.meaning) + '</p><p class="mc-srch">Sources</p><ul>' + d.sources.map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a></li>").join("") + "</ul></div></section></div>";
   }
-  // ===== Pasar komoditas =====
+  // ===== Commodities market =====
   // Lapisan data terpisah: getQuotes(category), getHistory(symbol, range), getFxRate().
   // SOURCE "dummy" = data contoh dengan struktur seperti API. Setel ke "file" saat data/komoditas.json
   // diisi skrip sisi server (scripts/update_komoditas.py; API key hanya di secret/env server, tidak di klien).
   const KomData = (() => {
     const SOURCE = "file"; // data/komoditas.json dari Trading Economics (tugas terjadwal)
     const CATS = [
-      { id: "energi", label: "Energi", items: ["WTI", "BRENT", "GAS", "COAL"] },
-      { id: "mulia", label: "Logam mulia", items: ["XAU", "XAG", "XPT"] },
-      { id: "industri", label: "Logam industri", items: ["CU", "AL", "NI", "SN"] },
+      { id: "energi", label: "Energy", items: ["WTI", "BRENT", "GAS", "COAL"] },
+      { id: "mulia", label: "Precious metals", items: ["XAU", "XAG", "XPT"] },
+      { id: "industri", label: "Industrial metals", items: ["CU", "AL", "NI", "SN"] },
       { id: "cpo", label: "CPO", items: ["FCPO", "CPO-RTM"] },
     ];
     // base/vol hanya untuk data contoh.
     const SYM = {
-      WTI: { name: "Minyak WTI", unit: "USD/barel", currency: "USD", decimals: 2, base: 68.9, vol: 0.017 },
-      BRENT: { name: "Minyak Brent", unit: "USD/barel", currency: "USD", decimals: 2, base: 72.4, vol: 0.016 },
-      GAS: { name: "Gas alam", unit: "USD/MMBtu", currency: "USD", decimals: 3, base: 3.62, vol: 0.03 },
-      COAL: { name: "Batu bara", unit: "USD/ton", currency: "USD", decimals: 2, base: 118.5, vol: 0.014 },
-      XAU: { name: "Emas", unit: "USD/troy ons", currency: "USD", decimals: 2, base: 4185, vol: 0.009 },
-      XAG: { name: "Perak", unit: "USD/troy ons", currency: "USD", decimals: 2, base: 52.3, vol: 0.016 },
-      XPT: { name: "Platina", unit: "USD/troy ons", currency: "USD", decimals: 2, base: 1580, vol: 0.014 },
-      CU: { name: "Tembaga", unit: "USD/ton", currency: "USD", decimals: 0, base: 10950, vol: 0.011 },
+      WTI: { name: "WTI crude oil", unit: "USD/barrel", currency: "USD", decimals: 2, base: 68.9, vol: 0.017 },
+      BRENT: { name: "Brent crude oil", unit: "USD/barrel", currency: "USD", decimals: 2, base: 72.4, vol: 0.016 },
+      GAS: { name: "Natural gas", unit: "USD/MMBtu", currency: "USD", decimals: 3, base: 3.62, vol: 0.03 },
+      COAL: { name: "Coal", unit: "USD/ton", currency: "USD", decimals: 2, base: 118.5, vol: 0.014 },
+      XAU: { name: "Gold", unit: "USD/troy oz", currency: "USD", decimals: 2, base: 4185, vol: 0.009 },
+      XAG: { name: "Silver", unit: "USD/troy oz", currency: "USD", decimals: 2, base: 52.3, vol: 0.016 },
+      XPT: { name: "Platinum", unit: "USD/troy oz", currency: "USD", decimals: 2, base: 1580, vol: 0.014 },
+      CU: { name: "Copper", unit: "USD/ton", currency: "USD", decimals: 0, base: 10950, vol: 0.011 },
       AL: { name: "Aluminium", unit: "USD/ton", currency: "USD", decimals: 0, base: 2780, vol: 0.01 },
-      NI: { name: "Nikel", unit: "USD/ton", currency: "USD", decimals: 0, base: 15200, vol: 0.013 },
-      SN: { name: "Timah", unit: "USD/ton", currency: "USD", decimals: 0, base: 35800, vol: 0.014 },
-      FCPO: { name: "CPO berjangka", unit: "MYR/ton", currency: "MYR", decimals: 0, base: 4050, vol: 0.012 },
+      NI: { name: "Nickel", unit: "USD/ton", currency: "USD", decimals: 0, base: 15200, vol: 0.013 },
+      SN: { name: "Tin", unit: "USD/ton", currency: "USD", decimals: 0, base: 35800, vol: 0.014 },
+      FCPO: { name: "CPO futures", unit: "MYR/ton", currency: "MYR", decimals: 0, base: 4050, vol: 0.012 },
       "CPO-RTM": { name: "CPO Rotterdam", unit: "USD/ton", currency: "USD", decimals: 0, base: 1150, vol: 0.01 },
     };
-    const RANGES = { "1H": 0, "1M": 22, "3M": 65, "1T": 260 };
+    const RANGES = { "1D": 0, "1M": 22, "3M": 65, "1Y": 260 };
     const TTL_Q = 60e3, TTL_H = 15 * 60e3;
     const cache = new Map();
     function cached(key, ttl, fn) {
@@ -2346,31 +2346,31 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     function bdays(n) { const out = [], d = new Date(); d.setUTCHours(12, 0, 0, 0); while (out.length < n) { const w = d.getUTCDay(); if (w && w !== 6) out.unshift(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() - 1); } return out; }
     const daily = {};
     function dDaily(sym) { if (!daily[sym]) { const s = SYM[sym], dt = bdays(260), v = walkBack(sym, 260, s.base, s.vol); daily[sym] = dt.map((t, i) => [t, +v[i].toFixed(s.decimals + 2)]); } return daily[sym]; }
-    function dIntraday(sym) { const s = SYM[sym], d = dDaily(sym), n = 96, end = Math.floor((Date.now() - 15 * 60e3) / 900e3) * 900e3, v = walkBack(sym + ":1H", n, d[d.length - 1][1], s.vol / 6); return v.map((x, i) => [new Date(end - (n - 1 - i) * 900e3).toISOString(), +x.toFixed(s.decimals + 2)]); }
+    function dIntraday(sym) { const s = SYM[sym], d = dDaily(sym), n = 96, end = Math.floor((Date.now() - 15 * 60e3) / 900e3) * 900e3, v = walkBack(sym + ":1D", n, d[d.length - 1][1], s.vol / 6); return v.map((x, i) => [new Date(end - (n - 1 - i) * 900e3).toISOString(), +x.toFixed(s.decimals + 2)]); }
     const latency = () => new Promise((r) => setTimeout(r, 250));
     const asOfNow = () => new Date(Math.floor((Date.now() - 15 * 60e3) / 60e3) * 60e3).toISOString();
     async function dummyQuotes(cat) {
-      await latency(); const c = CATS.find((x) => x.id === cat); if (!c) throw new Error("Kategori tidak dikenal");
+      await latency(); const c = CATS.find((x) => x.id === cat); if (!c) throw new Error("Unknown category");
       return { category: cat, asOf: asOfNow(), delayedMinutes: 15, sample: true, items: c.items.map((sym) => { const d = dDaily(sym), p = d[d.length - 1][1], pv = d[d.length - 2][1]; return Object.assign(meta(sym), { price: p, prevClose: pv, changePct: (p / pv - 1) * 100, spark7: d.slice(-7).map((x) => x[1]) }); }) };
     }
     async function dummyHistory(sym, range) {
-      await latency(); if (!SYM[sym] || !(range in RANGES)) throw new Error("Permintaan tidak dikenal");
-      return { symbol: sym, range, interval: range === "1H" ? "15m" : "1d", sample: true, points: range === "1H" ? dIntraday(sym) : dDaily(sym).slice(-RANGES[range]) };
+      await latency(); if (!SYM[sym] || !(range in RANGES)) throw new Error("Unknown request");
+      return { symbol: sym, range, interval: range === "1D" ? "15m" : "1d", sample: true, points: range === "1D" ? dIntraday(sym) : dDaily(sym).slice(-RANGES[range]) };
     }
     // --- data/komoditas.json (diisi tugas terjadwal dari tradingeconomics.com) ---
     // { asOf, delayedMinutes, source, items: {SYM: {price, prevClose, asOf, url}}, history: {SYM: [[iso, harga], ...]} }
     const file = () => cached("file", TTL_Q, () => getJSON("data/komoditas.json"));
-    const DAY = 864e5, SPAN = { "1H": DAY, "1M": 31 * DAY, "3M": 92 * DAY, "1T": 366 * DAY };
+    const DAY = 864e5, SPAN = { "1D": DAY, "1M": 31 * DAY, "3M": 92 * DAY, "1Y": 366 * DAY };
     function closes(h) { const last = {}; (h || []).forEach((p) => { last[p[0].slice(0, 10)] = p[1]; }); return Object.keys(last).sort().map((k) => last[k]); }
     async function fileQuotes(cat) {
-      const j = await file(), c = CATS.find((x) => x.id === cat); if (!c) throw new Error("Kategori tidak dikenal");
+      const j = await file(), c = CATS.find((x) => x.id === cat); if (!c) throw new Error("Unknown category");
       return { category: cat, asOf: j.asOf, delayedMinutes: j.delayedMinutes || 0, sample: false, source: j.source || "Trading Economics",
         items: c.items.filter((s) => j.items && j.items[s] && j.items[s].price != null).map((s) => { const q = j.items[s]; return Object.assign(meta(s), { price: q.price, prevClose: q.prevClose, url: q.url, changePct: q.prevClose ? (q.price / q.prevClose - 1) * 100 : 0, spark7: closes(j.history && j.history[s]).slice(-7) }); }) };
     }
     async function fileHistory(sym, range) {
       const j = await file(), all = (j.history && j.history[sym]) || [], end = all.length ? Date.parse(all[all.length - 1][0]) : Date.now();
       const pts = all.filter((p) => Date.parse(p[0]) >= end - SPAN[range]);
-      return { symbol: sym, range, interval: range === "1H" ? "15m" : "1d", sample: false, points: pts };
+      return { symbol: sym, range, interval: range === "1D" ? "15m" : "1d", sample: false, points: pts };
     }
     return {
       CATS,
@@ -2379,7 +2379,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       // Kurs USD/IDR dari data makro (diperbarui harian oleh tugas terjadwal).
       getFxRate: () => cached("fx", TTL_Q, async () => {
         const M = MACRO || await getJSON("data/macro.json"), k = M && M.id && M.id.kpis.find((x) => x.key === "kurs");
-        if (!k || !k.value) throw new Error("Kurs belum tersedia");
+        if (!k || !k.value) throw new Error("Rate not available yet");
         return { pair: "USD/IDR", rate: k.value, asOf: k.period, source: k.source, sample: !!k.sample };
       }),
       invalidate: () => cache.clear(),
@@ -2391,7 +2391,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   const km = { cat: "energi", sym: null, range: "1M", cur: "USD", q: null, fx: null, h: null, watch: new Set() };
   try {
     const s = JSON.parse(localStorage.getItem("destranomic.km") || "{}");
-    if (KomData.CATS.some((c) => c.id === s.cat)) km.cat = s.cat; if (s.cur === "IDR") km.cur = "IDR"; if (["1H", "1M", "3M", "1T"].includes(s.range)) km.range = s.range; if (s.sym) km.sym = s.sym;
+    if (KomData.CATS.some((c) => c.id === s.cat)) km.cat = s.cat; if (s.cur === "IDR") km.cur = "IDR"; if (["1D", "1M", "3M", "1Y"].includes(s.range)) km.range = s.range; if (s.sym) km.sym = s.sym;
     km.watch = new Set(JSON.parse(localStorage.getItem("destranomic.kmWatch") || "[]"));
   } catch (e) {}
   function kmSave() { try { localStorage.setItem("destranomic.km", JSON.stringify({ cat: km.cat, cur: km.cur, range: km.range, sym: km.sym })); localStorage.setItem("destranomic.kmWatch", JSON.stringify([...km.watch])); } catch (e) {} }
@@ -2404,29 +2404,29 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     bell: KM_SVG('<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
   };
-  const KM_RNG = [["1H", "1 hari"], ["1M", "1 bulan"], ["3M", "3 bulan"], ["1T", "1 tahun"]];
-  const kmNF = (v, d) => new Intl.NumberFormat("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  const KM_RNG = [["1D", "1 day"], ["1M", "1 month"], ["3M", "3 months"], ["1Y", "1 year"]];
+  const kmNF = (v, d) => new Intl.NumberFormat("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
   const kmIdr = (it) => km.cur === "IDR" && it.currency === "USD" && !!km.fx;
   function kmMoney(v, it) {
     if (v == null || isNaN(v)) return "–";
     if (kmIdr(it)) return "Rp " + kmNF(v * km.fx.rate, 0);
     return (it.currency === "USD" ? "US$ " : it.currency + " ") + kmNF(v, it.decimals);
   }
-  const kmUnit = (it) => kmIdr(it) ? it.unit.replace("USD", "Rp") : it.unit + (km.cur === "IDR" && it.currency !== "USD" ? " (tidak dikonversi)" : "");
+  const kmUnit = (it) => kmIdr(it) ? it.unit.replace("USD", "Rp") : it.unit + (km.cur === "IDR" && it.currency !== "USD" ? " (not converted)" : "");
   function kmPct(p, cls) { const dir = p > 0.005 ? "up" : p < -0.005 ? "down" : "flat"; return '<span class="' + cls + " " + dir + '">' + (dir === "up" ? "▲ +" : dir === "down" ? "▼ −" : "■ ") + kmNF(Math.abs(p), 2) + "%</span>"; }
-  const kmTime = (iso) => new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).format(new Date(iso)).replace(".", ":");
-  const kmDay = (iso, long) => new Intl.DateTimeFormat("id-ID", Object.assign({ day: "numeric", month: "short", timeZone: "Asia/Jakarta" }, long ? { year: "numeric" } : {})).format(new Date(iso.length === 10 ? iso + "T12:00:00+07:00" : iso));
+  const kmTime = (iso) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).format(new Date(iso)).replace(".", ":");
+  const kmDay = (iso, long) => new Intl.DateTimeFormat("en-GB", Object.assign({ day: "numeric", month: "short", timeZone: "Asia/Jakarta" }, long ? { year: "numeric" } : {})).format(new Date(iso.length === 10 ? iso + "T12:00:00+07:00" : iso));
   const kmItem = () => km.q && km.q.items.find((x) => x.symbol === km.sym);
   const kmRngLabel = () => (KM_RNG.find((r) => r[0] === km.range) || KM_RNG[1])[1];
 
   function kmMount() {
     const root = $("km-root"); if (!root) return;
     root.innerHTML =
-      '<div class="km-head"><h1>Pasar komoditas</h1><div class="km-meta"><span id="km-upd">Diperbarui –</span><span class="mc-tag prelim" id="km-delay" hidden></span><span class="mc-tag sample" id="km-sample" hidden>Data contoh</span></div>' +
-      '<div class="km-tools"><div class="mc-seg" role="group" aria-label="Mata uang">' + ["USD", "IDR"].map((c) => '<button type="button" data-km-cur="' + c + '" aria-pressed="' + (km.cur === c) + '">' + c + "</button>").join("") + "</div>" +
-      '<button class="km-ico" type="button" data-km-bell aria-label="Notifikasi harga (segera hadir)" title="Notifikasi harga (segera hadir)">' + KM_ICON.bell + "</button></div></div>" +
-      '<div class="mc-seg km-tabs" role="tablist" aria-label="Kategori komoditas">' + KomData.CATS.map((c) => { const on = km.cat === c.id; return '<button type="button" role="tab" id="km-tab-' + c.id + '" aria-controls="km-panel" data-km-cat="' + c.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '">' + KM_ICON[c.id] + esc(c.label) + "</button>"; }).join("") + "</div>" +
-      '<div class="km-grid" id="km-panel" role="tabpanel" aria-labelledby="km-tab-' + km.cat + '"><section class="km-card" aria-label="Daftar harga"><ul class="km-list" id="km-list"></ul></section><section class="km-card km-detail" id="km-detail" aria-label="Detail komoditas"></section></div>' +
+      '<div class="km-head"><h1>Commodities market</h1><div class="km-meta"><span id="km-upd">Updated –</span><span class="mc-tag prelim" id="km-delay" hidden></span><span class="mc-tag sample" id="km-sample" hidden>Sample data</span></div>' +
+      '<div class="km-tools"><div class="mc-seg" role="group" aria-label="Currency">' + ["USD", "IDR"].map((c) => '<button type="button" data-km-cur="' + c + '" aria-pressed="' + (km.cur === c) + '">' + c + "</button>").join("") + "</div>" +
+      '<button class="km-ico" type="button" data-km-bell aria-label="Price alerts (coming soon)" title="Price alerts (coming soon)">' + KM_ICON.bell + "</button></div></div>" +
+      '<div class="mc-seg km-tabs" role="tablist" aria-label="Commodity categories">' + KomData.CATS.map((c) => { const on = km.cat === c.id; return '<button type="button" role="tab" id="km-tab-' + c.id + '" aria-controls="km-panel" data-km-cat="' + c.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '">' + KM_ICON[c.id] + esc(c.label) + "</button>"; }).join("") + "</div>" +
+      '<div class="km-grid" id="km-panel" role="tabpanel" aria-labelledby="km-tab-' + km.cat + '"><section class="km-card" aria-label="Price list"><ul class="km-list" id="km-list"></ul></section><section class="km-card km-detail" id="km-detail" aria-label="Commodity detail"></section></div>' +
       '<p class="km-note" id="km-note"></p>';
     kmLoadList(false);
   }
@@ -2434,34 +2434,34 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   async function kmLoadList(quiet) {
     const list = $("km-list"); if (!list) return; const seq = ++kmSeq;
     if (!quiet) {
-      list.innerHTML = '<li class="km-skrow is-skel" aria-label="Memuat"><span class="sk sk-a"></span><span class="sk"></span></li>'.repeat(4);
+      list.innerHTML = '<li class="km-skrow is-skel" aria-label="Loading"><span class="sk sk-a"></span><span class="sk"></span></li>'.repeat(4);
       $("km-detail").innerHTML = '<div class="km-skrow is-skel"><span class="sk sk-a"></span><span class="sk sk-b"></span><span class="sk sk-b"></span></div>';
     }
     try {
       const [q, fx] = await Promise.all([KomData.getQuotes(km.cat), KomData.getFxRate().catch(() => null)]);
       if (seq !== kmSeq || !$("km-list")) return;
       km.q = q; km.fx = fx;
-      if (!q.items.length) { list.innerHTML = '<li class="km-state">Belum ada data untuk kategori ini.</li>'; $("km-detail").innerHTML = ""; kmPaintMeta(); return; }
+      if (!q.items.length) { list.innerHTML = '<li class="km-state">No data for this category yet.</li>'; $("km-detail").innerHTML = ""; kmPaintMeta(); return; }
       if (!q.items.some((x) => x.symbol === km.sym)) km.sym = q.items[0].symbol;
       kmPaintList(); kmPaintMeta();
       if (quiet && km.h && km.h.symbol === km.sym && km.h.range === km.range) kmPaintDetail(); else kmLoadDetail();
     } catch (e) {
       if (seq !== kmSeq || !$("km-list")) return;
-      list.innerHTML = '<li class="km-state"><span>Harga komoditas belum tersedia atau gagal dimuat.</span><button class="btn" type="button" data-km-retry>Coba lagi</button></li>'; $("km-detail").innerHTML = "";
+      list.innerHTML = '<li class="km-state"><span>Commodity prices are not available yet or failed to load.</span><button class="btn" type="button" data-km-retry>Try again</button></li>'; $("km-detail").innerHTML = "";
     }
   }
   function kmPaintMeta() {
     const q = km.q; if (!q || !$("km-upd")) return;
-    $("km-upd").textContent = "Diperbarui " + kmTime(q.asOf) + " WIB";
-    const dl = $("km-delay"); dl.hidden = !q.delayedMinutes; dl.textContent = "Tertunda " + q.delayedMinutes + " menit";
+    $("km-upd").textContent = "Updated " + kmTime(q.asOf) + " WIB";
+    const dl = $("km-delay"); dl.hidden = !q.delayedMinutes; dl.textContent = "Delayed " + q.delayedMinutes + " min";
     $("km-sample").hidden = !q.sample;
-    $("km-note").textContent = (q.sample ? "Data contoh: harga dan grafik belum berasal dari sumber resmi. " : "Sumber harga: " + (q.source || "Trading Economics") + ". ") +
-      (km.fx ? "Tampilan IDR memakai kurs USD/IDR " + kmNF(km.fx.rate, 0) + " (" + km.fx.source + ", " + km.fx.asOf + "). Harga MYR tidak dikonversi." : "Kurs USD/IDR belum tersedia, harga ditampilkan dalam mata uang asal.");
+    $("km-note").textContent = (q.sample ? "Sample data: prices and charts are not from an official source yet. " : "Price source: " + (q.source || "Trading Economics") + ". ") +
+      (km.fx ? "IDR view uses the USD/IDR rate " + kmNF(km.fx.rate, 0) + " (" + km.fx.source + ", " + km.fx.asOf + "). MYR prices are not converted." : "The USD/IDR rate is not available yet; prices are shown in their original currency.");
   }
   function kmPaintList() {
     const list = $("km-list"); if (!list || !km.q) return;
     list.innerHTML = km.q.items.map((it) => '<li><button class="km-row" type="button" data-km-sym="' + esc(it.symbol) + '" aria-current="' + (it.symbol === km.sym) + '">' +
-      '<span class="km-nm"><b>' + esc(it.name) + (km.watch.has(it.symbol) ? '<i class="km-w" aria-label="ada di watchlist">★</i>' : "") + "</b><span>" + esc(kmUnit(it)) + "</span></span>" +
+      '<span class="km-nm"><b>' + esc(it.name) + (km.watch.has(it.symbol) ? '<i class="km-w" aria-label="in watchlist">★</i>' : "") + "</b><span>" + esc(kmUnit(it)) + "</span></span>" +
       mcSpark(it.spark7, "var(--primary-green)") + '<span class="km-px"><b>' + kmMoney(it.price, it) + "</b>" + kmPct(it.changePct, "km-pct") + "</span></button></li>").join("");
   }
   async function kmLoadDetail() {
@@ -2472,7 +2472,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       if (seq !== kmHSeq || !$("km-detail")) return; km.h = h; kmPaintDetail();
     } catch (e) {
       if (seq !== kmHSeq || !$("km-chart")) return;
-      $("km-chart").innerHTML = '<div class="km-state"><span>Riwayat harga gagal dimuat.</span><button class="btn" type="button" data-km-retry>Coba lagi</button></div>';
+      $("km-chart").innerHTML = '<div class="km-state"><span>Price history failed to load.</span><button class="btn" type="button" data-km-retry>Try again</button></div>';
     }
   }
   function kmPaintDetail() {
@@ -2481,29 +2481,29 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const stat = (l, v) => '<div class="km-stat"><span>' + l + "</span><b>" + v + "</b></div>";
     box.innerHTML = '<div class="km-dtop"><div><h2>' + esc(it.name) + '</h2><span class="u">' + esc(kmUnit(it)) + "</span></div>" +
       '<button class="km-star" type="button" data-km-star="' + esc(it.symbol) + '" aria-pressed="' + km.watch.has(it.symbol) + '">' + KM_ICON.star + "Watchlist</button></div>" +
-      '<div class="km-pxrow"><span class="km-big">' + kmMoney(it.price, it) + "</span>" + kmPct(it.changePct, "km-badge") + '<span class="km-vs">vs penutupan sebelumnya</span></div>' +
-      '<div class="mc-seg km-rng" role="group" aria-label="Periode grafik">' + KM_RNG.map(([k, a]) => '<button type="button" data-km-rng="' + k + '" aria-pressed="' + (km.range === k) + '" aria-label="' + a + '">' + k + "</button>").join("") + "</div>" +
-      '<div class="km-chart" id="km-chart">' + (h ? "" : '<span class="sk" aria-label="Memuat grafik"></span>') + "</div>" +
-      '<div class="km-stats">' + stat("Tertinggi " + kmRngLabel(), vals.length ? kmMoney(Math.max(...vals), it) : "–") + stat("Terendah " + kmRngLabel(), vals.length ? kmMoney(Math.min(...vals), it) : "–") + stat("Satuan", esc(kmUnit(it))) + "</div>";
+      '<div class="km-pxrow"><span class="km-big">' + kmMoney(it.price, it) + "</span>" + kmPct(it.changePct, "km-badge") + '<span class="km-vs">vs previous close</span></div>' +
+      '<div class="mc-seg km-rng" role="group" aria-label="Chart period">' + KM_RNG.map(([k, a]) => '<button type="button" data-km-rng="' + k + '" aria-pressed="' + (km.range === k) + '" aria-label="' + a + '">' + k + "</button>").join("") + "</div>" +
+      '<div class="km-chart" id="km-chart">' + (h ? "" : '<span class="sk" aria-label="Loading chart"></span>') + "</div>" +
+      '<div class="km-stats">' + stat("High " + kmRngLabel(), vals.length ? kmMoney(Math.max(...vals), it) : "–") + stat("Low " + kmRngLabel(), vals.length ? kmMoney(Math.min(...vals), it) : "–") + stat("Unit", esc(kmUnit(it))) + "</div>";
     if (h) kmDraw();
   }
   // Grafik garis: satu sumbu Y, gridline horizontal tipis, area fill 10%, tooltip.
   function kmDraw() {
     const box = $("km-chart"), it = kmItem(), h = km.h; if (!box || !it || !h) return;
-    if (h.points.length < 2) { box.innerHTML = '<div class="km-state">Riwayat harga untuk periode ini belum cukup. Grafik terisi seiring pembaruan data dari Trading Economics.</div>'; box._g = null; return; }
+    if (h.points.length < 2) { box.innerHTML = '<div class="km-state">Not enough price history for this period yet. The chart fills in as Trading Economics data updates.</div>'; box._g = null; return; }
     const W = Math.max(260, Math.round(box.clientWidth)), H = W < 480 ? 200 : 240, L = 64, R = 12, T = 10, B = 26;
     const conv = (v) => kmIdr(it) ? v * km.fx.rate : v, vals = h.points.map((p) => conv(p[1]));
     let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1; lo -= pad; hi += pad;
     const n = vals.length, x = (i) => L + i / (n - 1) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
     const line = vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
     const area = line + "L" + x(n - 1).toFixed(1) + " " + (H - B) + "L" + L + " " + (H - B) + "Z";
-    const fy = (v) => kmIdr(it) ? new Intl.NumberFormat("id-ID", { notation: "compact", maximumSignificantDigits: 4 }).format(v) : kmNF(v, v >= 1000 ? 0 : Math.min(it.decimals, 2));
+    const fy = (v) => kmIdr(it) ? new Intl.NumberFormat("en-GB", { notation: "compact", maximumSignificantDigits: 4 }).format(v) : kmNF(v, v >= 1000 ? 0 : Math.min(it.decimals, 2));
     let grid = "";
     for (let g = 0; g <= 4; g++) { const yy = y(lo + (hi - lo) * g / 4).toFixed(1); grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1"/><text x="' + (L - 8) + '" y="' + yy + '" dy="3.5" text-anchor="end">' + fy(lo + (hi - lo) * g / 4) + "</text>"; }
     const dl = (iso) => h.interval === "15m" ? kmTime(iso) : kmDay(iso);
     const xl = [0, Math.floor((n - 1) / 2), n - 1].map((i, j) => '<text x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + ["start", "middle", "end"][j] + '">' + esc(dl(h.points[i][0])) + "</text>").join("");
     const raw = h.points.map((p) => p[1]);
-    const label = "Grafik harga " + it.name + " " + kmRngLabel() + ": dari " + kmMoney(raw[0], it) + " ke " + kmMoney(raw[n - 1], it) + ", tertinggi " + kmMoney(Math.max(...raw), it) + ", terendah " + kmMoney(Math.min(...raw), it) + ".";
+    const label = "Price chart for " + it.name + " " + kmRngLabel() + ": from " + kmMoney(raw[0], it) + " to " + kmMoney(raw[n - 1], it) + ", high " + kmMoney(Math.max(...raw), it) + ", low " + kmMoney(Math.min(...raw), it) + ".";
     box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(label) + '">' + grid +
       '<path d="' + area + '" fill="var(--primary-green)" fill-opacity=".1"/><path d="' + line + '" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + xl +
       '<circle class="km-dot" r="4.5" fill="var(--primary-green)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/></svg><div class="mc-tip" hidden></div>';
