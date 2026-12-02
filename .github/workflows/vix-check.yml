@@ -6,10 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 - <<'PY'
-          import sys; sys.path.insert(0, "scripts")
-          import update_harga as u
-          v, e = u.fetch_vix()
-          print("ERR", e)
-          if v: print("VIX", v["price"], v["prev"], v["pct"], v["asof"], v["source"], len(v["c"]), v["c"][-5:])
-          PY
+          curl -s https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json | head -c 1500; echo
+          curl -s https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv | tail -4
+          curl -s -A "Mozilla/5.0" "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=5d" | head -c 600
