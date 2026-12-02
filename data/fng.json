@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-01",
- "generated_at": "2026-12-02T16:30:00+07:00",
+ "generated_at": "2026-12-02T16:05:00+07:00",
  "composite": {
-  "score": 31,
-  "score_raw": 31.08,
+  "score": 34,
+  "score_raw": 34.0,
   "zone": "Takut"
  },
  "weights": {
@@ -16,36 +16,6 @@
    "key": "asing",
    "name": "Institusi Asing",
    "indicators": [
-    {
-     "name": "Net foreign sell saham year-to-date",
-     "value": "−Rp100,23 T (per 20 Nov 2026)",
-     "score": 8,
-     "reading": "akumulasi net sell asing 2026 jauh melampaui krisis 2020 (Rp53,84 T) dan 2008 (Rp50,17 T)",
-     "rule": "rekor net sell tahunan → ≤10",
-     "source": "Katadata (data BEI)",
-     "url": "https://katadata.co.id/finansial/bursa/6b0101f0bad2c/net-sell-asing-tembus-rp-2-6-t-sepekan-saham-goto-dan-bumi-ramai-diperdagangkan",
-     "data_date": "2026-11-20",
-     "stale": false,
-     "also": [
-      {
-       "source": "Kontan (pembanding 2008 & 2020)",
-       "url": "https://investasi.kontan.co.id/news/net-sell-asing-lampaui-krisis-2008-dan-2020-investor-global-tunggu-aksi-ojk-dan-sro"
-      }
-     ],
-     "zone": "Ketakutan Ekstrem"
-    },
-    {
-     "name": "Net foreign saham ±1 bulan terakhir",
-     "value": "−Rp10,22 T (17 Okt–17 Nov 2026, seluruh pasar)",
-     "score": 20,
-     "reading": "net sell sebulan di atas Rp10 T; pasar reguler bahkan −Rp13,19 T",
-     "rule": "net sell > Rp10 T → 20",
-     "source": "KabarBursa (data BEI)",
-     "url": "https://www.kabarbursa.com/market-hari-ini/asing-jual-bersih-rp1022-triliun-di-bei-ihsg-diprediksi-masih-tertekan",
-     "data_date": "2026-11-17",
-     "stale": true,
-     "zone": "Takut"
-    },
     {
      "name": "Net foreign saham harian, 3 hari terakhir",
      "value": "27 Nov +Rp1,01 T · 30 Nov −Rp823,90 M · 1 Des +Rp618,89 M",
@@ -157,10 +127,10 @@
      "zone": "Netral"
     }
    ],
-   "score_raw": 33.5,
-   "score": 34,
-   "zone": "Takut",
-   "n_used": 8
+   "score_raw": 40.0,
+   "score": 40,
+   "zone": "Netral",
+   "n_used": 6
   },
   {
    "key": "domestik",
@@ -232,11 +202,13 @@
   }
  ],
  "insight": [
-  "Asing masih takut di saham: net sell 2026 sudah Rp100,23 T dan rupiah dekat rekor terlemah, sementara yield SBN 10 tahun di level tertinggi sejak 2020. Di obligasi arahnya berbeda: kepemilikan asing di SBN justru naik Rp12,91 T sejak akhir Oktober.",
+  "Asing campur aduk: arus saham tiga hari terakhir dua kali beli bersih dan sekali jual bersih (net buy 27 Nov terbesar sejak September), kepemilikan SBN naik Rp12,91 T sejak akhir Oktober, tetapi rupiah dekat rekor terlemah dan yield SBN 10 tahun di level tertinggi sejak 2020.",
   "Domestik lebih berperan sebagai peredam daripada penggerak: bank agresif menambah SBN (+11,4% sebulan), tetapi belum ada bukti institusi domestik aktif menyerap saham big caps, dan emisi obligasi korporasi turun 12,75% yoy.",
-  "Bacaan ala Howard Marks: asing takut, ritel ketakutan ekstrem (proksi kripto 12), dan domestik menyerap secara pasif, pola yang mirip fase akhir pesimisme. Konfirmasi pembalikan arus asing belum ada: net buy 27 Nov terbesar sejak September, tapi arus harian masih campuran dan net sell sebulan masih di atas Rp10 T."
+  "Bacaan ala Howard Marks: ritel ketakutan ekstrem (proksi kripto 12), asing di batas takut dan netral, domestik menyerap secara pasif, pola yang mirip fase akhir pesimisme. Konfirmasi pembalikan arus asing belum ada: arus harian masih campuran dan tekanan di rupiah serta yield belum mereda."
  ],
  "excluded": [
+  "net foreign saham YTD",
+  "net foreign saham 1 bulan",
   "CDS",
   "volatilitas USD/IDR",
   "credit spread",
@@ -245,6 +217,6 @@
   "sentimen media sosial",
   "Google Trends"
  ],
- "method": "Skor tiap indikator 0–100 mengikuti aturan tertulis. Sub-indeks = rata-rata indikator yang tersedia dalam kelompok. Komposit = 0,45 × Asing + 0,30 × Domestik + 0,25 × Ritel & Kripto. Hanya data nyata dari sumber gratis; data terbaru yang tidak tersedia memakai nilai valid terakhir dengan tanggal aslinya. Diperbarui tiap hari bursa setelah pukul 17.00 WIB.",
+ "method": "Skor tiap indikator 0–100 mengikuti aturan tertulis. Arus asing di saham hanya memakai net foreign harian 3 hari terakhir. Sub-indeks = rata-rata indikator yang tersedia dalam kelompok. Komposit = 0,45 × Asing + 0,30 × Domestik + 0,25 × Ritel & Kripto. Hanya data nyata dari sumber gratis; data terbaru yang tidak tersedia memakai nilai valid terakhir dengan tanggal aslinya. Diperbarui setiap Senin dan Kamis setelah pukul 17.00 WIB.",
  "disclaimer": "Bukan rekomendasi investasi."
 }

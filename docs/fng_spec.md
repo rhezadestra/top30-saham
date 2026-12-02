@@ -15,7 +15,7 @@ ATURAN DATA (WAJIB)
   tanggal aslinya. Jika tidak ada sama sekali, tulis "data belum tersedia"
   dan keluarkan indikator itu dari rata-rata sub-indeks.
 - Jangan pakai sumber berbayar (Bloomberg Terminal, Refinitiv, CDS, IBPA, dsb).
-- Waktu pembaruan: hari bursa, setelah pukul 17:00 WIB.
+- Waktu pembaruan: setiap Senin dan Kamis, setelah pukul 17:00 WIB (hemat token).
 
 SKALA ZONA
 0–19 Ketakutan Ekstrem | 20–39 Takut | 40–59 Netral | 60–79 Serakah |
@@ -130,3 +130,7 @@ CATATAN IMPLEMENTASI (Destranomic)
   Katadata, KabarBursa, Bloomberg Technoz) yang mengutip data BEI.
 - BI tidak lagi merilis data aliran modal asing mingguan (sejak Feb 2026); untuk SBN pakai data
   Kemenkeu/DJPPR yang dikutip media.
+- KEPUTUSAN PENGGUNA (2 Des 2026): indikator 1 (net foreign YTD) dan 2 (net foreign ±1 bulan) TIDAK dipakai.
+  Arus asing di saham hanya memakai indikator 3 (net foreign harian 3 hari bursa terakhir). Kelompok Asing
+  berisi 6 indikator: net foreign harian 3 hari, arus asing SBN, yield SBN 10Y, spread SBN vs UST, rupiah,
+  cadangan devisa. Total 10 indikator.
