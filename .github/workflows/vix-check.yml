@@ -1,14 +1,13 @@
-name: Cek sumber VIX (sementara)
+name: Isi VIX sekali (sementara)
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
-  cek:
+  isi:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 - <<'PY'
-          import sys; sys.path.insert(0, "scripts")
-          import update_harga as u
-          v, e = u.fetch_vix()
-          print("RES", e, v and (v["price"], v["prev"], v["pct"], v["asof"], v["source"], len(v["c"]), v["c"][-3:]))
-          PY
+          python3 scripts/update_harga.py
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/harga.json && git commit -m "Harga + VIX" && for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done || true

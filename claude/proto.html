@@ -1238,7 +1238,9 @@ body.psych-on { background: #0a0e19; }
   // Grafik VIX (CBOE Volatility Index) dari data/harga.json: penutupan harian 3 bulan + harga terakhir.
   function vixHTML(v) {
     if (!v || !v.c || v.c.length < 2) return '<div class="fg-vix"><div class="fg-vix-top"><b>CBOE VIX</b></div><p class="fg-rule">VIX data is not available yet. It loads with the next price update.</p></div>';
-    const W = 320, H = 120, P = 6, c = v.c, t = v.t;
+    const W = 320, H = 120, P = 6, c = v.c.slice(), t = v.t.slice();
+    // Tambahkan harga terkini sebagai titik terakhir jika lebih baru dari penutupan harian terakhir.
+    if (v.price != null && v.asof && Date.parse(v.asof) / 1000 > t[t.length - 1] + 3600) { t.push(Math.floor(Date.parse(v.asof) / 1000)); c.push(v.price); }
     const lo = Math.min(10, ...c), hi = Math.max(35, ...c) + 2;
     const x = (i) => P + (i / (c.length - 1)) * (W - 2 * P), y = (val) => P + (1 - (val - lo) / (hi - lo)) * (H - 2 * P);
     const pts = c.map((val, i) => x(i).toFixed(1) + "," + y(val).toFixed(1)).join(" ");
@@ -1258,7 +1260,7 @@ body.psych-on { background: #0a0e19; }
       '<polyline points="' + pts + '" fill="none" stroke="#8fb0ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' +
       '<circle cx="' + x(c.length - 1).toFixed(1) + '" cy="' + y(c[c.length - 1]).toFixed(1) + '" r="3" fill="#8fb0ff"/></svg>' +
       '<div class="fg-scale-lab"><span>' + f(d0) + "</span><span>" + f(d1) + "</span></div>" +
-      '<p class="fg-rule">S&amp;P 500 volatility index, a global fear gauge: under 15 calm, 15–20 normal, 20–30 elevated, above 30 high fear. Daily closes, 3 months · Yahoo Finance · as of ' + esc(asof) + "</p></div>";
+      '<p class="fg-rule">S&amp;P 500 volatility index, a global fear gauge: under 15 calm, 15–20 normal, 20–30 elevated, above 30 high fear. Daily closes (Cboe) + latest delayed quote (Yahoo Finance), 3 months · as of ' + esc(asof) + "</p></div>";
   }
   function renderFng() {
     const body = $("fg-body"), badge = $("fg-badge");
