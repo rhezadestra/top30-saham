@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T09:57:57+07:00",
+ "updated": "2026-12-02T10:00:58+07:00",
  "window": {
-  "start": "2026-12-01T09:57:57+07:00",
-  "end": "2026-12-02T09:57:57+07:00",
+  "start": "2026-12-01T10:00:58+07:00",
+  "end": "2026-12-02T10:00:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 233
+   "items": 148,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +53,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 126
+   "items": 18,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -558,6 +566,12 @@
      "media": "Kontan",
      "time": "2026-12-02T08:30:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQU01zdXprejNJQmxpZGRwR2k5MGFiNVVYV3pNWFNqMm1jbk5JYWNldXhVMXl1WXFNcGI5dXNocURHbXhTYXlpOFZNSk5NTnFVbDNaLXhCTGJWU0puang4anNvTDFEN2tNbHEtbDNkN09GVXh3VVFfU2tGanQ2Y2ZlckxRSElidlZfMjJOeGhoNHRVeVlSNERXdm1VaWUtZw?oc=5",
+     "title": "PTPP Kebut Divestasi Aset Rp 5,1 Triliun dan Target Kontrak Baru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T08:46:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMakNnWUxYMHVRVDlVUHZGWXdUbGc2QXk1cGpYVC1jd3UtckFCazRPcDZfdFZfdndwNm9wN2h0ZWE2NXNmVVctUEFoR3h6dW5TUk1Bb21HYUdtZlpjcjIyYzA5Rkw?oc=5",
      "title": "PTPP Kebut Divestasi Aset Rp 5,1 Triliun dan Target Kontrak Baru"
     }
    ]
@@ -1162,30 +1176,6 @@
      "time": "2026-12-01T10:50:32+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYVY3dDNDQThDNTRLcXVaUjdxZ2V2RTBVa1pidnBBclpjTVR4eGU0OTJmS1pJdHllSnA1bTBtd2N5ZFhNdFplaG1ZNW1xSmNQcGtjb0x4UXF0T19ndGJtUHhaRHFHanhBTWh1eXBYaVpmaXdGM29aOFpBLS14R1RhMnBweHI4OElWU096QVhSalhlZXQ5dlUxVjdlcTZRYmlVaWtTYlV3Q0QtdXhSMXJsMmctZ2lpUVXSAa8BQVVfeXFMTnZqb0NuZWowMVh1MDZWWV85UEY0cDNXek4ydUs4bV9PTEdzNjE2SmczaHZmTjRTSTNtNGF0VS1TR3dqNkxQd3Z5eFN3RVhzMVBOc25VdFZKWDY2NklHel9MaEk4bWR0VUh0bGpBUnVJZkpLVUNpZElWZUZJbXJVOFlZdkJTdG9CbGF2NXBHdUItYmlSQU9Lb2txbmYzY09uZ0h6M3RZbWhWUVZMd2lCbw?oc=5",
      "title": "6 Hari Menjabat, Nurfaizi Suwandi Tinggalkan Kursi Komisaris Bayan Resources (BYAN)"
-    }
-   ]
-  },
-  {
-   "id": "0dec44897b67",
-   "title": "BEI Ungkap Alasan Saham BSI (BRIS) Tak Masuk Indeks Saham Syariah",
-   "category": "Regulasi",
-   "tickers": [
-    "BRIS"
-   ],
-   "summary": "BEI memastikan BRIS tetap emiten syariah meski keluar dari Indeks Saham Syariah Indonesia (ISSI) per 1 Desember 2026.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T09:58:32+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201095546-17-789979/bei-ungkap-alasan-saham-bsi--bris--tak-masuk-indeks-saham-syariah",
-     "title": "BEI Ungkap Alasan Saham BSI (BRIS) Tak Masuk Indeks Saham Syariah"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T10:33:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVlBCeTlXN1A4bC16Y1QzWXpHM19Bc3NXeVhJa2VmaW00Y3I0SjBOM19HT3RRaElWN3RZYU1TS29MbFNHWHRYWE5CaWJvM19VckRGNmFNanozbGNUblJLeFhVM1p1WERGeDFPMmhoNDhfTWdVNjJVazBENEVOZzdLb3AzTlJjVmctdVF0X0FLWWtBb2tyQlBOeFpMcklXSUl3aVFoMi14SmxxNU9IekRzRzVXVWFLWnV1NEE?oc=5",
-     "title": "BEI: BRIS Tetap Emiten Syariah Meski Terdepak dari Perhitungan Indeks"
     }
    ]
   },
@@ -2797,6 +2787,24 @@
      "time": "2026-12-01T10:44:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbEFwd1pWRFZkSDhsUWcwY3ExNHBNbWVXVjBYTWNITUJXcDEwU3VYTTlSa3R2b0xwcGV3amg3ZWE2NUhOQl9rZzI3MTNNSXJCdERZNFNrZGdvdXotbnF4Y2ZoYkFMODRBQkZreFgzYlpPeGlyWHk0QTlWakFSMGh1d3NUWko0bk9DTHZuS29GcVM5SU1GNHpBS2hpRUhnUnVjeVdQUzkxc21ySWI1SGtjYjV30gGrAUFVX3lxTFBsNkcxaVBtS0dlV3pFUHUyM3hFc3RPTDhvYVNyQWtYSWhCQzVid0VGNzdpTGlLTDFrNGZxNExpWlNGQWowM25UT1plRFR3YVVDcU9pcWliXy1lcnp3MW9LMndaWUwzNUt6VjI3NUNtNEdLUS1wZV9xRXBqeVp5dS1qUUJNNnNBZzJjTEJrR3hiVzU2YjZua0p0VEttU0tNNk5xUnB3TlpCNUlFMA?oc=5",
      "title": "BSI Gencar Kerek Free Float hingga 20,8%, Bidik Kembali ke Indeks Saham Unggulan"
+    }
+   ]
+  },
+  {
+   "id": "c29ef4af7376",
+   "title": "BEI: BRIS Tetap Emiten Syariah Meski Terdepak dari Perhitungan Indeks",
+   "category": "Regulasi",
+   "tickers": [
+    "BRIS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T10:33:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVlBCeTlXN1A4bC16Y1QzWXpHM19Bc3NXeVhJa2VmaW00Y3I0SjBOM19HT3RRaElWN3RZYU1TS29MbFNHWHRYWE5CaWJvM19VckRGNmFNanozbGNUblJLeFhVM1p1WERGeDFPMmhoNDhfTWdVNjJVazBENEVOZzdLb3AzTlJjVmctdVF0X0FLWWtBb2tyQlBOeFpMcklXSUl3aVFoMi14SmxxNU9IekRzRzVXVWFLWnV1NEE?oc=5",
+     "title": "BEI: BRIS Tetap Emiten Syariah Meski Terdepak dari Perhitungan Indeks"
     }
    ]
   },
