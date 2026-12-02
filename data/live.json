@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T10:33:58+07:00",
+ "updated": "2026-12-02T10:36:58+07:00",
  "window": {
-  "start": "2026-12-01T10:33:58+07:00",
-  "end": "2026-12-02T10:33:58+07:00",
+  "start": "2026-12-01T10:36:58+07:00",
+  "end": "2026-12-02T10:36:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 262
+   "items": 259
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 124
+   "items": 90,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -808,6 +811,36 @@
    ]
   },
   {
+   "id": "bade070955a4",
+   "title": "Usai Batal Merger dengan MNC Bank, Bank Nobu Tetap Bidik KBMI 2",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "NOBU"
+   ],
+   "summary": "PT Bank Nationalnobu Tbk. (NOBU) terbuka untuk aksi korporasi baru setelah batal merger dengan Bank MNC.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-01T12:20:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTmd2MVRIc3BKR2JONFlxSnpRNi1Jdi1Cc0pkdnpzc2JlUkZXSG9rbDdadkpsT2N0RGtnbEdwbXJmRXFocjMxb2pwb29CQndsU2tkTEtQTDA0Y0NzQVdWWEJmZ1I0ODI1M0RZV3BnZFozTG5mVHdnNDZhU1FpdlBCZ1huWWJNaFlkMml3U05YOVRnaEZVVDB3MWZmQVZtUdIBlwFBVV95cUxQeFFHMFAxWVNfRHZHNEpHWTlBVS1oOXBlMzZ6ZnZqR2M2cHFVZ3VBM09pdWxyN2dqY2hIRXgzUzVTTzlTUThPVXk5cHhlS0JTdVlnQ3ZSM25DOHpDbktBOUF2ajdQY2JWdlBLVDdFcVJnam5HNDllU3Y2eGEwa2N4el90QWNBcGl6Zmx4bkpBcnhLLWIzVnBn?oc=5",
+     "title": "Usai Batal Merger dengan MNC Bank, Bank Nobu Tetap Bidik KBMI 2"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-01T18:40:30+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261201164430-17-790193/batal-merger-dengan-mnc-bank-nobu-siapkan-opsi-perkuat-modal",
+     "title": "Batal Merger dengan MNC Bank, NOBU Siapkan Opsi Perkuat Modal"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T10:32:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdzJRMFVEY0pEYTlNNW9xS0tPWEpTbUMyQmVVNThjYkp3MWlIOTdRb0JGa21BSXNOVGo4WW1MX25tSmkxQWVNLXY4SFJFMnlpUms0U3JJTjFWYzE0dGRpZU42V3RoazJyZk5mc3NIWXFmM09NYklQNFhqM21uRXN2NVFEM184YXZqRW1laktoWjlCUlp6YlBZcUtSRVZTeTcyZkdyYy02UmNqc01XeVVKUjhFOUc1ZnhyclhsM0ZyNV85el9pSl91X0l3?oc=5",
+     "title": "Bank Nobu (NOBU) Buka Opsi Merger Usai Batal dengan Bank Milik Hary Tanoe BABP"
+    }
+   ]
+  },
+  {
    "id": "0746233effb6",
    "title": "Chandra Asri (TPIA) Jadwalkan Pemeliharaan Pabrik Petrokimia Mulai April 2027",
    "category": "Aksi korporasi",
@@ -1129,28 +1162,6 @@
      "time": "2026-12-01T21:38:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbWFDNVdlZVVZUjFua2pDMHU2czJlNDJzS09CX1NYRGlKb1c4MnR0bW9GRkQxcThQekwtaENZNDh5bWFoWndXLWlRckk2bUg0QmNfSHpCOENsZnlIaWRleEFGdC00bUloREZqcjVSVFpWMVdvR3FhOWJadVA2RVdFMmNiQ212WENqOExRd1RBaEZ1TUZYaXR6RDg2bTlNSE42NXlUbkx0eldSSmE2VHhRM9IBqgFBVV95cUxOOW5fcFZGcldJX3FRcTFGcHJ0MzVhNWxIaGgtNWFzcnJybzE5TDczdnRwNkdrRlBMMmRGTDhGRzVEZFdwWnhHX3Myb21tT09LOWU5d2tTNEZ6a2UyaXRnLW5KMmNhbnJPVGgyRlVQQ25IbWZvTk1fakNsaTg4YkNld0RSYV9JcXAyM0IyS2Z5QS1RZlBZYjdoVXZjSnlvWlFlV3htNUs4aGVkZw?oc=5",
      "title": "Bank Maspion (BMAS) Catat 258.073 HMETD dalam Rights Issue per 30 November 2026"
-    }
-   ]
-  },
-  {
-   "id": "bade070955a4",
-   "title": "Usai Batal Merger dengan MNC Bank, Bank Nobu Tetap Bidik KBMI 2",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "PT Bank Nationalnobu Tbk. (NOBU) terbuka untuk aksi korporasi baru setelah batal merger dengan Bank MNC.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-01T12:20:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTmd2MVRIc3BKR2JONFlxSnpRNi1Jdi1Cc0pkdnpzc2JlUkZXSG9rbDdadkpsT2N0RGtnbEdwbXJmRXFocjMxb2pwb29CQndsU2tkTEtQTDA0Y0NzQVdWWEJmZ1I0ODI1M0RZV3BnZFozTG5mVHdnNDZhU1FpdlBCZ1huWWJNaFlkMml3U05YOVRnaEZVVDB3MWZmQVZtUdIBlwFBVV95cUxQeFFHMFAxWVNfRHZHNEpHWTlBVS1oOXBlMzZ6ZnZqR2M2cHFVZ3VBM09pdWxyN2dqY2hIRXgzUzVTTzlTUThPVXk5cHhlS0JTdVlnQ3ZSM25DOHpDbktBOUF2ajdQY2JWdlBLVDdFcVJnam5HNDllU3Y2eGEwa2N4el90QWNBcGl6Zmx4bkpBcnhLLWIzVnBn?oc=5",
-     "title": "Usai Batal Merger dengan MNC Bank, Bank Nobu Tetap Bidik KBMI 2"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T18:40:30+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201164430-17-790193/batal-merger-dengan-mnc-bank-nobu-siapkan-opsi-perkuat-modal",
-     "title": "Batal Merger dengan MNC Bank, NOBU Siapkan Opsi Perkuat Modal"
     }
    ]
   },
@@ -3372,24 +3383,6 @@
    ]
   },
   {
-   "id": "6ed69c648f50",
-   "title": "Daftar Saham Tercuan dan Terboncos November 2026, Ada Saham BRPT",
-   "category": "Kinerja",
-   "tickers": [
-    "BRPT"
-   ],
-   "summary": "Banyak saham memberikan imbal hasil signifikan pada November, terlebih ada saham tercuan 190%. Di samping itu, ada saham terboncos yaitu saham BRPT.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-01T10:35:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129376/daftar-saham-tercuan-dan-terboncos-november-2026-ada-saham-brpt",
-     "title": "Daftar Saham Tercuan dan Terboncos November 2026, Ada Saham BRPT"
-    }
-   ]
-  },
-  {
    "id": "243c2d9e4bce",
    "title": "Berkat IEU-CEPA, Ekspor RI ke UE Diproyeksi Melonjak Lebih dari 50%",
    "category": "Makro",
@@ -4346,6 +4339,22 @@
      "time": "2026-12-01T15:52:16+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129418/neraca-dagang-masih-surplus-tapi-penyangga-eksternal-makin-tipis",
      "title": "Neraca Dagang Masih Surplus, Tapi Penyangga Eksternal Makin Tipis"
+    }
+   ]
+  },
+  {
+   "id": "a5655fdaaf37",
+   "title": "Mentan Amran Minta BUMN Peternakan Unggas Tak Ambil Untung Lebih dari 5%, Ini Sebabnya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T15:49:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQOVZBZ09Pb2M3UlNhUHNZS1phQTJtNTlEbXljMnE1TTM4LWlMYW1aMUFETEhabXZLZkhhdjEzTm85YVVfUWJrN1ZnLU42eE9ZbUE1QjhrS0xXbkZnTHRrT01aeUpBRnFianowcE43SkQ3cm5JYlc5bU9jMkRpSURBWmc3d1g4UW9YcFBzVDFpMldKOXYxVmxEM0ZZdEdNWE9vNDA5dTByRndBMms0NXhHbENsbGl0RW5UZEwtam9IcC10QzRTOVoxR2VROFNqaXd2T2c?oc=5",
+     "title": "Mentan Amran Minta BUMN Peternakan Unggas Tak Ambil Untung Lebih dari 5%, Ini Sebabnya"
     }
    ]
   }
