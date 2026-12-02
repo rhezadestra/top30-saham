@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T13:49:01+07:00",
+ "updated": "2026-12-02T13:52:00+07:00",
  "window": {
-  "start": "2026-12-01T13:49:01+07:00",
-  "end": "2026-12-02T13:49:01+07:00",
+  "start": "2026-12-01T13:52:00+07:00",
+  "end": "2026-12-02T13:52:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 217
+   "items": 216
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 121
+   "items": 104,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 179
+   "items": 178
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -265,25 +268,13 @@
  },
  "topics": [
   {
-   "id": "95a994a17812",
-   "title": "Breaking! Pandu Sjahrir Mundur dari Danantara",
+   "id": "4ec2e5d31d69",
+   "title": "Pandu Sjahrir Mundur dari Danantara, DIM Dipimpin Langsung Rosan Roeslani",
    "category": "Regulasi",
    "tickers": [],
-   "summary": "Pandu Sjahrir mengundurkan diri dari Danantara Indonesia setelah hampir dua tahun.",
-   "summaryFrom": "CNBC Indonesia",
+   "summary": "Pandu Sjahrir mundur dari jabatannya sebagai Chief Investment Officer (CIO) BPI Danantara per 30 November 2026.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T13:49:11+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201134528-17-790109/breaking-pandu-sjahrir-mundur-dari-danantara",
-     "title": "Breaking! Pandu Sjahrir Mundur dari Danantara"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T13:50:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ydi1KWGpGUmxSaHFXUHlrWUtkcVRsS0M2Zk9KcmN5M0tfcHE3c0dHQUtzMExCaFlYR0NqSktVSnYzczhyRElvN1pKVm8yS2lCVGhKMGV2TW9pOWR6Rno0WmxFSTcwZ3FsTkd2MDZhaTBVd2hJZDNmWkt0RS1tZw?oc=5",
-     "title": "Pandu Sjahrir Akhiri Tugas di Danantara"
-    },
     {
      "media": "Bisnis",
      "time": "2026-12-01T13:53:35+07:00",
@@ -2928,6 +2919,22 @@
    ]
   },
   {
+   "id": "2842ec128d4b",
+   "title": "Bahlil: Boleh Ekspor Listrik ke Singapura, tetapi Harganya 27 Sen",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T13:47:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSkFQaFVnbmxqNDdXMW9DcE9WR2hOMjBTY1pPM25iR2F6WDV0MG50YTcxNjJUX0hPRmxBallxcUdrZjFvY0g1d2NXdERFbkg5UlYxYjRBR1BqTE5HS2ZnbVJ5TmNSUmFRbmZqZkEtbF83V05lMElKM3JwTWs0QmpEUWhnWXZVQWhzWmhVbFFkYzJ6T1dJQ29pMTNkQ3RKbXp4dVVJWTZ2NUhBT1pUZUU3bXAxS3VBQQ?oc=5",
+     "title": "Bahlil: Boleh Ekspor Listrik ke Singapura, tetapi Harganya 27 Sen"
+    }
+   ]
+  },
+  {
    "id": "ce2860e69e8e",
    "title": "Venezuela Simpan Cadangan Nikel Raksasa, Diincar 3 Penambang",
    "category": "Makro",
@@ -4252,22 +4259,6 @@
      "time": "2026-12-01T15:35:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcWNhZXdxUzl2a3dhanVlUE5GdUE5V0E3NUFvU2REUmRTZWlBbnlIMDJLUTZIQ0QzVkg1VkVFckxwdEFnbmJKOFdUTmlHMXZHakl1NnViUEg3d09SZ0JLUTBlWnpoNVBFb0pCaWhrbldSX3dRYWtlMTFhM2xsYk93QmJYZTByS1hJS2NmYV95emw5b1N1R3ZsMFdxdWlRTUdYX2VpSlFWdUZRdVl5akY2VHZyc29lS2gzd2kzbFUzbDctT1FuVnVIMFJSaXItSWZE?oc=5",
      "title": "Sektor Padat Karya Sumbang 50% PDB, Pemerintah dan BI Racik Insentif hingga Pembiayaan"
-    }
-   ]
-  },
-  {
-   "id": "5f232ea9d082",
-   "title": "Tiga Besar Negara Tujuan Ekspor RI Hingga Oktober: China Terbesar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Badan Pusat Statistik mencatat tiga besar negara tujuan ekspor Indonesia pada periode Januari hingga Oktober 2026 yakni China, Amerika Serikat dan Ind",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-01T15:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129416/tiga-besar-negara-tujuan-ekspor-ri-hingga-oktober-china-terbesar",
-     "title": "Tiga Besar Negara Tujuan Ekspor RI Hingga Oktober: China Terbesar"
     }
    ]
   }
