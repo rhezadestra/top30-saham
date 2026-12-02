@@ -868,6 +868,39 @@ body.psych-on { background: var(--bg); }
 @media (max-width: 767px) { .controls > .gutter { padding-inline: 16px; } .controls .search { flex: 1 0 100%; } }
 .brand b, .side-brand b { text-transform: uppercase; letter-spacing: .06em; }
 
+
+/* ---------- Trending Stocks: kartu compact + kartu IHSG ---------- */
+.trend { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; gap: 12px !important; }
+@media (max-width: 599px) { .trend { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.tr { padding: 12px 14px; border-radius: 12px; gap: 6px; background-size: 100% 2px; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.tr:hover { transform: translateY(-1px); border-color: var(--muted); }
+.tr-top b { font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.tr .px { font-family: var(--font-ui); font-size: 20px; font-weight: 700; }
+.tr .pct, .ihsg .pct { font-size: 11px; padding: 2px 8px; }
+.tr .spark { height: 36px; width: 100%; }
+.tr .spark polyline { stroke-width: 1.5px; }
+.ihsg { display: flex; align-items: center; gap: 24px; min-height: 110px; margin-bottom: 20px; padding: 14px 20px; box-sizing: border-box;
+  background-color: var(--surface); background-image: var(--card-line); background-repeat: no-repeat; background-size: 100% 2px;
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+.ihsg-info { flex: none; display: grid; gap: 6px; }
+.ihsg-name b { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--accent-blue); }
+.ihsg-name span { font-size: 12px; color: var(--muted); }
+.ihsg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ihsg-px { font-family: var(--font-ui); font-size: 28px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ihsg-chart { flex: 1; min-width: 0; }
+.ihsg-chart svg { width: 100%; height: 80px; display: block; }
+.ihsg-stats { flex: none; margin: 0; display: grid; grid-template-columns: auto auto; gap: 4px 14px; font-size: 12px; }
+.ihsg-stats div { display: flex; gap: 6px; justify-content: space-between; }
+.ihsg-stats dt { color: var(--muted); }
+.ihsg-stats dd { margin: 0; color: var(--navy); font-variant-numeric: tabular-nums; font-weight: 600; }
+.ihsg.is-err { justify-content: center; }
+.is-skel { pointer-events: none; display: grid; gap: 10px; align-content: center; }
+.ihsg.is-skel { display: grid; }
+.sk { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--border) 25%, var(--bg) 50%, var(--border) 75%); background-size: 200% 100%; animation: sk 1.2s linear infinite; }
+.sk-a { width: 40%; } .sk-b { height: 36px; width: 100%; }
+@keyframes sk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+@media (max-width: 767px) { .ihsg { flex-direction: column; align-items: stretch; gap: 12px; } .ihsg-stats { grid-template-columns: repeat(4, auto); justify-content: space-between; } .ihsg-stats div { flex-direction: column; gap: 0; } }
 </style>
 
 <header class="bar">
@@ -986,6 +1019,7 @@ body.psych-on { background: var(--bg); }
     </section>
     <div class="rs-grid">
     <section class="rs-sec rs-a-trend">
+      <div class="ihsg" id="rs-ihsg" aria-live="polite"></div>
       <h2>Trending Stocks</h2>
       <div class="trend" id="rs-trend"></div>
     </section>
@@ -1492,8 +1526,23 @@ body.psych-on { background: var(--bg); }
     const area = big ? '<polygon points="0,' + h + " " + pts + " " + X(d.t[d.t.length - 1]).toFixed(1) + "," + h + '" fill="' + col + '" opacity=".1"/>' : "";
     return '<svg class="' + (big ? "big" : "spark") + '" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' + base + area + '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="' + (big ? 2 : 1.6) + '" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
   }
+  // Kartu IHSG (^JKSE): grafik intraday lebih lebar, area fill, baseline prev close.
+  function renderIhsg() {
+    const box = $("rs-ihsg"); if (!box) return;
+    if (!PX) { box.className = "ihsg is-skel"; box.innerHTML = '<span class="sk sk-a"></span><span class="sk sk-b"></span>'; return; }
+    const d = PX.ihsg;
+    if (!d || !d.c || d.c.length < 2) { box.className = "ihsg is-err"; box.innerHTML = '<p class="hint">IHSG data is not available yet. It loads with the next price update.</p>'; return; }
+    const ch = d.prev ? d.price - d.prev : null, f2 = (v) => new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+    box.className = "ihsg";
+    box.innerHTML = '<div class="ihsg-info"><div class="ihsg-name"><b>IHSG</b><span>Indeks Harga Saham Gabungan</span></div>' +
+      '<div class="ihsg-row"><span class="ihsg-px">' + f2(d.price) + '</span><span class="pct ' + cls(d.pct) + '">' + (ch == null ? "" : (ch > 0 ? "+" : "") + f2(ch) + " (") + pctTxt(d.pct) + (ch == null ? "" : ")") + "</span></div></div>" +
+      '<div class="ihsg-chart">' + line(d, 600, 80, true) + "</div>" +
+      '<dl class="ihsg-stats"><div><dt>Open</dt><dd>' + (d.open != null ? f2(d.open) : "–") + "</dd></div><div><dt>High</dt><dd>" + (d.high != null ? f2(d.high) : "–") + "</dd></div><div><dt>Low</dt><dd>" + (d.low != null ? f2(d.low) : "–") + "</dd></div><div><dt>Prev Close</dt><dd>" + (d.prev != null ? f2(d.prev) : "–") + "</dd></div></dl>";
+  }
   function renderTrend() {
+    renderIhsg();
     const box = $("rs-trend"); if (!box) return;
+    if (!PX) { box.innerHTML = Array.from({ length: 6 }, () => '<span class="tr is-skel"><span class="sk sk-a"></span><span class="sk sk-b"></span></span>').join(""); return; }
     const tk = PX && PX.tickers ? Object.entries(PX.tickers) : [];
     box.innerHTML = tk.map(([k, d]) => '<button class="tr" type="button" data-tk="' + esc(k) + '" aria-pressed="' + (rsTicker === k) + '"><span class="tr-top"><b>' + esc(k) + '</b><span class="pct ' + cls(d.pct) + '">' + pctTxt(d.pct) + '</span></span><span class="px">' + fmtPx(d.price) + "</span>" + line(d, 140, 36, false) + "</button>").join("");
   }

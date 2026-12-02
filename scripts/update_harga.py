@@ -108,6 +108,7 @@ def parse(res):
         "asof": datetime.fromtimestamp(meta.get("regularMarketTime") or pts[-1][0], WIB).isoformat(timespec="seconds"),
         "t": [p[0] for p in pts],
         "c": [round(p[1], 2) for p in pts],
+        "open": next((o for o in (q.get("open") or []) if o is not None), None),
     }
 
 
@@ -152,17 +153,26 @@ def main():
     if not vix:
         vix = old.get("vix")
         errs["^VIX"] = verr
+    # Indeks Harga Saham Gabungan (IHSG), simbol Yahoo ^JKSE, intraday 5 menit.
+    ires, ierr = fetch(None, symbol="^JKSE")
+    ihsg = parse(ires) if ires else None
+    if not ihsg:
+        ihsg = old.get("ihsg")
+        errs["^JKSE"] = ierr or "tanpa data"
     payload = {"updated": datetime.now(WIB).isoformat(timespec="seconds"), "source": "Yahoo Finance (tertunda ±10 menit)",
                "ok": len(out) - sum(1 for c in errs if c in out), "errors": errs, "tickers": out}
     if vix:
         payload["vix"] = vix
+    if ihsg:
+        payload["ihsg"] = ihsg
+        print("  IHSG", ihsg["price"], ihsg["pct"], len(ihsg["c"]), "titik")
     if vix:
         print("  VIX", vix["price"], vix["pct"], len(vix["c"]), "hari, per", vix["asof"])
     print(f"harga: {payload['ok']}/{len(codes)} berhasil", {k: v for k, v in list(errs.items())[:3]})
     for k, v in list(out.items())[:3]:
         print(" ", k, v["price"], v["pct"], len(v["c"]), "titik, per", v["asof"])
     if args.test is None and payload["ok"]:
-        same = json.dumps([old.get("tickers"), old.get("vix")], sort_keys=True) == json.dumps([out, vix], sort_keys=True)
+        same = json.dumps([old.get("tickers"), old.get("vix"), old.get("ihsg")], sort_keys=True) == json.dumps([out, vix, ihsg], sort_keys=True)
         if not same:
             with open(OUT, "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
