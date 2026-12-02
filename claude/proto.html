@@ -2309,7 +2309,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   // SOURCE "dummy" = data contoh dengan struktur seperti API. Setel ke "file" saat data/komoditas.json
   // diisi skrip sisi server (scripts/update_komoditas.py; API key hanya di secret/env server, tidak di klien).
   const KomData = (() => {
-    const SOURCE = "dummy";
+    const SOURCE = "file"; // data/komoditas.json dari Trading Economics (tugas terjadwal)
     const CATS = [
       { id: "energi", label: "Energi", items: ["WTI", "BRENT", "GAS", "COAL"] },
       { id: "mulia", label: "Logam mulia", items: ["XAU", "XAG", "XPT"] },
@@ -2357,14 +2357,21 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       await latency(); if (!SYM[sym] || !(range in RANGES)) throw new Error("Permintaan tidak dikenal");
       return { symbol: sym, range, interval: range === "1H" ? "15m" : "1d", sample: true, points: range === "1H" ? dIntraday(sym) : dDaily(sym).slice(-RANGES[range]) };
     }
-    // --- data dari file sisi server: { asOf, delayedMinutes, sample, items: {SYM: {price, prevClose, spark7}}, history: {SYM: {"1H": [[iso, v]], "1M": [...], ...}} } ---
+    // --- data/komoditas.json (diisi tugas terjadwal dari tradingeconomics.com) ---
+    // { asOf, delayedMinutes, source, items: {SYM: {price, prevClose, asOf, url}}, history: {SYM: [[iso, harga], ...]} }
     const file = () => cached("file", TTL_Q, () => getJSON("data/komoditas.json"));
+    const DAY = 864e5, SPAN = { "1H": DAY, "1M": 31 * DAY, "3M": 92 * DAY, "1T": 366 * DAY };
+    function closes(h) { const last = {}; (h || []).forEach((p) => { last[p[0].slice(0, 10)] = p[1]; }); return Object.keys(last).sort().map((k) => last[k]); }
     async function fileQuotes(cat) {
       const j = await file(), c = CATS.find((x) => x.id === cat); if (!c) throw new Error("Kategori tidak dikenal");
-      return { category: cat, asOf: j.asOf, delayedMinutes: j.delayedMinutes || 0, sample: !!j.sample, items: c.items.filter((s) => j.items && j.items[s] && j.items[s].price != null).map((s) => { const q = j.items[s]; return Object.assign(meta(s), { price: q.price, prevClose: q.prevClose, changePct: q.prevClose ? (q.price / q.prevClose - 1) * 100 : 0, spark7: q.spark7 || [] }); }) };
+      return { category: cat, asOf: j.asOf, delayedMinutes: j.delayedMinutes || 0, sample: false, source: j.source || "Trading Economics",
+        items: c.items.filter((s) => j.items && j.items[s] && j.items[s].price != null).map((s) => { const q = j.items[s]; return Object.assign(meta(s), { price: q.price, prevClose: q.prevClose, url: q.url, changePct: q.prevClose ? (q.price / q.prevClose - 1) * 100 : 0, spark7: closes(j.history && j.history[s]).slice(-7) }); }) };
     }
-    async function fileHistory(sym, range) { const j = await file(), pts = j.history && j.history[sym] && j.history[sym][range]; if (!pts) throw new Error("Riwayat belum tersedia"); return { symbol: sym, range, interval: range === "1H" ? "15m" : "1d", sample: !!j.sample, points: pts }; }
-
+    async function fileHistory(sym, range) {
+      const j = await file(), all = (j.history && j.history[sym]) || [], end = all.length ? Date.parse(all[all.length - 1][0]) : Date.now();
+      const pts = all.filter((p) => Date.parse(p[0]) >= end - SPAN[range]);
+      return { symbol: sym, range, interval: range === "1H" ? "15m" : "1d", sample: false, points: pts };
+    }
     return {
       CATS,
       getQuotes: (cat) => cached("q:" + cat, TTL_Q, () => SOURCE === "file" ? fileQuotes(cat) : dummyQuotes(cat)),
@@ -2440,7 +2447,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       if (quiet && km.h && km.h.symbol === km.sym && km.h.range === km.range) kmPaintDetail(); else kmLoadDetail();
     } catch (e) {
       if (seq !== kmSeq || !$("km-list")) return;
-      list.innerHTML = '<li class="km-state"><span>Harga komoditas gagal dimuat.</span><button class="btn" type="button" data-km-retry>Coba lagi</button></li>'; $("km-detail").innerHTML = "";
+      list.innerHTML = '<li class="km-state"><span>Harga komoditas belum tersedia atau gagal dimuat.</span><button class="btn" type="button" data-km-retry>Coba lagi</button></li>'; $("km-detail").innerHTML = "";
     }
   }
   function kmPaintMeta() {
@@ -2448,7 +2455,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     $("km-upd").textContent = "Diperbarui " + kmTime(q.asOf) + " WIB";
     const dl = $("km-delay"); dl.hidden = !q.delayedMinutes; dl.textContent = "Tertunda " + q.delayedMinutes + " menit";
     $("km-sample").hidden = !q.sample;
-    $("km-note").textContent = (q.sample ? "Data contoh: harga dan grafik belum berasal dari sumber resmi. " : "") +
+    $("km-note").textContent = (q.sample ? "Data contoh: harga dan grafik belum berasal dari sumber resmi. " : "Sumber harga: " + (q.source || "Trading Economics") + ". ") +
       (km.fx ? "Tampilan IDR memakai kurs USD/IDR " + kmNF(km.fx.rate, 0) + " (" + km.fx.source + ", " + km.fx.asOf + "). Harga MYR tidak dikonversi." : "Kurs USD/IDR belum tersedia, harga ditampilkan dalam mata uang asal.");
   }
   function kmPaintList() {
@@ -2482,7 +2489,8 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   }
   // Grafik garis: satu sumbu Y, gridline horizontal tipis, area fill 10%, tooltip.
   function kmDraw() {
-    const box = $("km-chart"), it = kmItem(), h = km.h; if (!box || !it || !h || h.points.length < 2) return;
+    const box = $("km-chart"), it = kmItem(), h = km.h; if (!box || !it || !h) return;
+    if (h.points.length < 2) { box.innerHTML = '<div class="km-state">Riwayat harga untuk periode ini belum cukup. Grafik terisi seiring pembaruan data dari Trading Economics.</div>'; box._g = null; return; }
     const W = Math.max(260, Math.round(box.clientWidth)), H = W < 480 ? 200 : 240, L = 64, R = 12, T = 10, B = 26;
     const conv = (v) => kmIdr(it) ? v * km.fx.rate : v, vals = h.points.map((p) => conv(p[1]));
     let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1; lo -= pad; hi += pad;
