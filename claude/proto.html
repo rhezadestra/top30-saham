@@ -268,6 +268,19 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .tk-arts .when { font-family: var(--font-data); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
 .idea { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
 .idea-top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.idea { position: relative; }
+.idea .bm { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 8px; }
+.idea .bm svg { width: 16px; height: 16px; }
+.idea-top { padding-right: 34px; }
+.saved-box { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 12px; }
+.saved-box summary { cursor: pointer; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.saved-box summary svg { width: 15px; height: 15px; color: var(--accent); fill: currentColor; }
+.saved-box ul { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; gap: 6px; }
+.saved-box li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; }
+.saved-box li button { border: 0; background: none; padding: 0; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.saved-box li button:hover { color: var(--accent); }
+.toast { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); z-index: 30; background: var(--ink); color: var(--paper); font-size: 13px; padding: 8px 14px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; white-space: nowrap; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
 .idea-top b { font-family: var(--font-display); font-size: 16px; line-height: 1.3; flex: 1 1 200px; }
 .status { display: flex; gap: 4px; }
 .status button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; cursor: pointer; color: var(--ink-2); }
@@ -506,6 +519,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     </section>
     <section class="rs-sec">
       <h2>My Research List</h2>
+      <div id="rs-saved"></div>
       <div id="rs-ideas" style="display:grid;gap:10px"></div>
       <div class="lynch" id="rs-lynch" style="margin-top:10px"></div>
       <div id="rs-lynch-open"></div>
@@ -534,6 +548,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="dl-pop" id="bm-pop" hidden role="dialog" aria-modal="true" aria-labelledby="bm-title">
   <div class="dl-box">
     <h3 id="bm-title">Save to folder</h3>
@@ -1016,13 +1031,36 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         '<button class="btn ghost" type="button" data-save-tk="' + esc(rsTicker) + '">' + (state.saved["tk:" + rsTicker] ? "In research list" : "Add to research list") + "</button></div>";
     }
     const ideas = Object.entries(state.saved).sort((a, b) => (b[1].time || "").localeCompare(a[1].time || ""));
+    renderSavedItems(ideas);
     $("rs-ideas").innerHTML = ideas.length ? ideas.map(([id, s]) => {
       const st = ({ Pantau: "Watch", Riset: "Research", Selesai: "Done" })[s.status] || s.status || "Watch";
-      return '<div class="idea" data-id="' + esc(id) + '"><div class="idea-top">' + ((s.tickers || [])[0] ? '<span class="tk">' + esc(s.tickers[0]) + "</span>" : "") + "<b>" + esc(s.title) + '</b></div>' +
+      const on = !!SI[id];
+      return '<div class="idea" data-id="' + esc(id) + '"><button class="bm" type="button" data-si="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove from Saved Items" : "Save item") + '" title="' + (on ? "Saved" : "Save") + '">' + BM_ICON + '</button><div class="idea-top">' + ((s.tickers || [])[0] ? '<span class="tk">' + esc(s.tickers[0]) + "</span>" : "") + "<b>" + esc(s.title) + '</b></div>' +
         '<div class="status">' + STATUS.map((x) => '<button type="button" data-st="' + x + '" aria-pressed="' + (x === st) + '">' + x + "</button>").join("") + "</div>" +
         '<textarea placeholder="Notes: why it looks interesting, what to check…">' + esc(s.note || "") + "</textarea></div>";
     }).join("") : "";
   }
+  // Saved Items di My Research List (tersimpan di browser, tetap ada saat aplikasi dibuka lagi).
+  const SI_KEY = "destranomic.savedItems";
+  const BM_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg>';
+  let SI = {}; try { SI = JSON.parse(localStorage.getItem(SI_KEY) || "{}") || {}; } catch (e) { SI = {}; }
+  const siSave = () => { try { localStorage.setItem(SI_KEY, JSON.stringify(SI)); } catch (e) {} };
+  let toastT = 0;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
+  function renderSavedItems(ideas) {
+    const box = $("rs-saved"); if (!box) return;
+    for (const id of Object.keys(SI)) if (!state.saved[id]) delete SI[id];
+    const list = ideas.filter(([id]) => SI[id]).sort((a, b) => SI[b[0]] - SI[a[0]]);
+    const wasOpen = box.querySelector("details") ? box.querySelector("details").open : true;
+    box.innerHTML = list.length ? '<details class="saved-box" style="margin-bottom:10px"' + (wasOpen ? " open" : "") + "><summary>" + BM_ICON + "Saved Items (" + list.length + ")</summary><ul>" +
+      list.map(([id, s]) => "<li>" + ((s.tickers || [])[0] ? '<span class="tk">' + esc(s.tickers[0]) + "</span>" : "") + '<button type="button" data-si-go="' + esc(id) + '">' + esc(s.title) + "</button></li>").join("") + "</ul></details>" : "";
+  }
+  $("view-research").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-si]");
+    if (b) { const id = b.dataset.si; if (SI[id]) { delete SI[id]; siSave(); toast("Removed from Saved Items"); } else { SI[id] = Date.now(); siSave(); toast("Successfully saved"); } renderResearch(); return; }
+    const g = e.target.closest("[data-si-go]");
+    if (g) { const el = document.querySelector('.idea[data-id="' + CSS.escape(g.dataset.siGo) + '"]'); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.borderColor = "var(--accent)"; setTimeout(() => { el.style.borderColor = ""; }, 1200); } }
+  });
   function setView(v) {
     $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
@@ -1367,7 +1405,6 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   const lyName = (id) => (LYNCH.find((c) => c.id === id) || {}).n || id;
   const LY_KEY = "destranomic.lynch";
   const FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>';
-  const BM_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg>';
   let LY = {}; try { LY = JSON.parse(localStorage.getItem(LY_KEY) || "{}") || {}; } catch (e) { LY = {}; }
   const lySave = () => { try { localStorage.setItem(LY_KEY, JSON.stringify(LY)); } catch (e) {} };
   let lyOpen = null;
