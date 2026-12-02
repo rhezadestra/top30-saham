@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T16:18:07+07:00",
+ "updated": "2026-12-02T16:21:07+07:00",
  "window": {
-  "start": "2026-12-01T16:18:07+07:00",
-  "end": "2026-12-02T16:18:07+07:00",
+  "start": "2026-12-01T16:21:07+07:00",
+  "end": "2026-12-02T16:21:07+07:00",
   "hours": 24
  },
  "target": 30,
@@ -49,11 +49,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 121
+   "items": 88,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 173
+   "items": 66,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -548,43 +555,6 @@
    ]
   },
   {
-   "id": "bfaed479856e",
-   "title": "Amar Bank (AMAR) Cetak Laba Bersih Rp227,7 Miliar Kuartal III/2026",
-   "category": "Kinerja",
-   "tickers": [
-    "AMAR",
-    "SINI"
-   ],
-   "summary": "Amar Bank Bukukan Laba Rp227,7 Miliar hingga Kuartal III-2026, Tumbuh 30,35 Persen. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T16:20:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQW53UERBaFFITlVLQjQ0YU8zTnhhUkxfQ3JBVWtPbkJ6TmFnNU9uS25Ha3p6UWhJTkgzbUtOQ3BMeWZRakZ5akRMZkluejZRSFdJX0p1dHp4SDhKMGZOMkstd3NNZ1pPQ2RfaF9ydmNYbHhVaGZnbVRrbHl3ZXVvMFRyQUhjcmlvaHphaW9laUhBSjVJY3Z2dDdkVHFsN0prcnNGU1JxMUcteWJmZUxOc0RLTWhpWEU?oc=5",
-     "title": "Amar Bank (AMAR) Cetak Laba Bersih Rp227,7 Miliar Kuartal III/2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T08:00:00+07:00",
-     "url": "https://www.idxchannel.com/banking/amar-bank-bukukan-laba-rp2277-miliar-hingga-kuartal-iii-2026-tumbuh-3035-persen",
-     "title": "Amar Bank Bukukan Laba Rp227,7 Miliar hingga Kuartal III-2026, Tumbuh 30,35 Persen"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T13:43:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc0lhaVhPRVprMXJPQVA5RC13TUt5dGdwbEVEZXgtWnIzcFRuNDlIR2VvTXNvZzBlZFdSMUVuY2xCYlJDYVJWNy1DYWpiVnRrR0xHbDlhRW1CZ3h6dmNlT0hvZWtsOG5rd1JrQW90ZWVuQVdlNXUxQkNaM1NERjJNY2R3clg1SmdqVUxqNk12RXdxdzlRTENpUmxGMkxTVXpwY1FweFJoNW1ja250Wm9J0gGnAUFVX3lxTE9LelhPZ0VtSmhtclRSS3ZfTmROODdFekZaRlp0VW5XRzlpZkowWDc5TW44RzdXX2FrVVFfcVJxYVFNSERRbnVvdER5bE9KaDFYaEVTU3dGLXRHVHp2STN3MnRwOW9yX2ZRYlF1blNGNzRXRXM3aXF6QTdReS12NFZyMllXTG1Yc3Q2RndmTXdEX1dVLUhJcE1COWJFYVpXeFJTXzNZLVE0?oc=5",
-     "title": "Laba Singaraja Putra (SINI) Melambung di Kuartal III 2026, Begini Kata Analis"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T14:19:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRkdjb2luUnREbVFDVHR6cmFIRXljYUJkM0VDWUFzdU4taGZNbDFnV3ZKczhfTW1aQVp0aEVtT2dDcFM3SE5XS3p4SzU3UXdlY2FyemhWV2Joa2hFUkNWNGJVWUNsakNEQzJRSllJQVhJWjY3dk1XS3BNZjBDazhMdjFSYm52TWdRMm82UC0zNnBSd0VTWFFfc0tDVkthclpOZDkxS0ZjWHk5aHNL0gGmAUFVX3lxTE1jUlh0T1o2ak1mSGpQQXUxZVZYRjlWWmJvQVJrNUxYdHRKTEdHSkhSMk4yWG9Uc0pkNjNHaXRYY2RKdGR6X05tMFJGVE9QQTNQNHF6bm11bEVfNXFzMjBkMFk5RUs0WU1rcjNYX1IwbVFGbUdPeXdFNFdfODdCVGRmOTIyb0hwZnkyVFZQTEgtdmc5SFhwYW9NWlZUbFM4ZENIVUFNeVE?oc=5",
-     "title": "Laba Bank Besar Tumbuh 10% hingga Oktober 2026, Margin Bunga Masih Tertekan"
-    }
-   ]
-  },
-  {
    "id": "866de9c804c9",
    "title": "Pamit dari Danantara, Pandu Sjahrir Ungkap Capaian Investasi Selama 2 Tahun",
    "category": "Makro",
@@ -609,6 +579,49 @@
      "time": "2026-12-02T10:15:04+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129499/pencapaian-danantara-selama-dipimpin-pandu-sjahrir",
      "title": "Pencapaian Danantara Selama Dipimpin Pandu Sjahrir"
+    }
+   ]
+  },
+  {
+   "id": "2ab5dc8f4813",
+   "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026",
+   "category": "Kinerja",
+   "tickers": [
+    "KRAS",
+    "SINI"
+   ],
+   "summary": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T01:10:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/laba-krakatau-steel-kras-melonjak-246-persen-jadi-usd831-juta-hingga-kuartal-iii-2026",
+     "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T01:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQV1FIMUk0ZVVaVWhMd2hDX3I1VVluZzRDdFFBRkVILU1rSTZWMEt1LUQ1T3I4UEt1SUhETnIxaHh1VUZFMXdzdzBJOVhWY21wSC1tY3NvRElxVE5oWjNUTUJ6cjNqTHdydE9LeE4yOGJTNGZMWU01YUhCbkpOWTFWV0RTMzRKb21iYkt4TmpoakFVZHhDOExtRGV6ZHlmZmhCdm1wRE13LUVXNS1xSkhRdlQwdE9kX3Bjd0xxd2pyc3ZhQdIBxwFBVV95cUxORlEtcjdjQlJadllyZldpeTl2QzBNSFdEUlNPLWFnNjJrR1NtQ093bmtXQlpyNkw2dkRuX1FBWHV4QVIwQUtkbDNGY0hycm5hcl9Ea0d4c0Fybzc4elNOZmUwVUg2LXhvVnFJcjdlYVk5NmRqWjhSVGlzQ2hEV2FxWXJvczh2RE9ZUVJ2YVlkZW1jcVBjcERGSUpkRmhDeHNVM2lHbXd3WXNaNzVJcmx3QkJBUjlJMFM3ci1Ec1BvQjBvLTM2aks4?oc=5",
+     "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T08:00:00+07:00",
+     "url": "https://www.idxchannel.com/banking/amar-bank-bukukan-laba-rp2277-miliar-hingga-kuartal-iii-2026-tumbuh-3035-persen",
+     "title": "Amar Bank Bukukan Laba Rp227,7 Miliar hingga Kuartal III-2026, Tumbuh 30,35 Persen"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T13:43:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc0lhaVhPRVprMXJPQVA5RC13TUt5dGdwbEVEZXgtWnIzcFRuNDlIR2VvTXNvZzBlZFdSMUVuY2xCYlJDYVJWNy1DYWpiVnRrR0xHbDlhRW1CZ3h6dmNlT0hvZWtsOG5rd1JrQW90ZWVuQVdlNXUxQkNaM1NERjJNY2R3clg1SmdqVUxqNk12RXdxdzlRTENpUmxGMkxTVXpwY1FweFJoNW1ja250Wm9J0gGnAUFVX3lxTE9LelhPZ0VtSmhtclRSS3ZfTmROODdFekZaRlp0VW5XRzlpZkowWDc5TW44RzdXX2FrVVFfcVJxYVFNSERRbnVvdER5bE9KaDFYaEVTU3dGLXRHVHp2STN3MnRwOW9yX2ZRYlF1blNGNzRXRXM3aXF6QTdReS12NFZyMllXTG1Yc3Q2RndmTXdEX1dVLUhJcE1COWJFYVpXeFJTXzNZLVE0?oc=5",
+     "title": "Laba Singaraja Putra (SINI) Melambung di Kuartal III 2026, Begini Kata Analis"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T14:19:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRkdjb2luUnREbVFDVHR6cmFIRXljYUJkM0VDWUFzdU4taGZNbDFnV3ZKczhfTW1aQVp0aEVtT2dDcFM3SE5XS3p4SzU3UXdlY2FyemhWV2Joa2hFUkNWNGJVWUNsakNEQzJRSllJQVhJWjY3dk1XS3BNZjBDazhMdjFSYm52TWdRMm82UC0zNnBSd0VTWFFfc0tDVkthclpOZDkxS0ZjWHk5aHNL0gGmAUFVX3lxTE1jUlh0T1o2ak1mSGpQQXUxZVZYRjlWWmJvQVJrNUxYdHRKTEdHSkhSMk4yWG9Uc0pkNjNHaXRYY2RKdGR6X05tMFJGVE9QQTNQNHF6bm11bEVfNXFzMjBkMFk5RUs0WU1rcjNYX1IwbVFGbUdPeXdFNFdfODdCVGRmOTIyb0hwZnkyVFZQTEgtdmc5SFhwYW9NWlZUbFM4ZENIVUFNeVE?oc=5",
+     "title": "Laba Bank Besar Tumbuh 10% hingga Oktober 2026, Margin Bunga Masih Tertekan"
     }
    ]
   },
@@ -1260,30 +1273,6 @@
      "time": "2026-12-02T06:00:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObmNEajltdjZrUXFILXhlVldST2dXSkpJaXQ0dW01ZjFqNzNlNE5VZFBTMDV4bmd1RHRnZUUyeTNDWDR5LXMta2UtNkxxTWdEajZacExrdk1SZm9iX2FvanpJZmxmSVlZV2JXWWFBcDdJV0lDaXdOcVlpcXZOZnBfcDFJTTFHTVE2Z2dHRlBxS3IzaXZoZjB2UmtLZHU?oc=5",
      "title": "Hartadinata Abadi Tbk (HRTA) Terangkat Ekosistem Bullion Banking"
-    }
-   ]
-  },
-  {
-   "id": "2ab5dc8f4813",
-   "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026",
-   "category": "Kinerja",
-   "tickers": [
-    "KRAS"
-   ],
-   "summary": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T01:10:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/laba-krakatau-steel-kras-melonjak-246-persen-jadi-usd831-juta-hingga-kuartal-iii-2026",
-     "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T01:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQV1FIMUk0ZVVaVWhMd2hDX3I1VVluZzRDdFFBRkVILU1rSTZWMEt1LUQ1T3I4UEt1SUhETnIxaHh1VUZFMXdzdzBJOVhWY21wSC1tY3NvRElxVE5oWjNUTUJ6cjNqTHdydE9LeE4yOGJTNGZMWU01YUhCbkpOWTFWV0RTMzRKb21iYkt4TmpoakFVZHhDOExtRGV6ZHlmZmhCdm1wRE13LUVXNS1xSkhRdlQwdE9kX3Bjd0xxd2pyc3ZhQdIBxwFBVV95cUxORlEtcjdjQlJadllyZldpeTl2QzBNSFdEUlNPLWFnNjJrR1NtQ093bmtXQlpyNkw2dkRuX1FBWHV4QVIwQUtkbDNGY0hycm5hcl9Ea0d4c0Fybzc4elNOZmUwVUg2LXhvVnFJcjdlYVk5NmRqWjhSVGlzQ2hEV2FxWXJvczh2RE9ZUVJ2YVlkZW1jcVBjcERGSUpkRmhDeHNVM2lHbXd3WXNaNzVJcmx3QkJBUjlJMFM3ci1Ec1BvQjBvLTM2aks4?oc=5",
-     "title": "Laba Krakatau Steel (KRAS) Melonjak 246 Persen Jadi USD83,1 Juta hingga Kuartal III-2026"
     }
    ]
   },
