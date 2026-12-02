@@ -22,10 +22,11 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
 
 
-def fetch(code, interval="5m", rng="1d"):
+def fetch(code, interval="5m", rng="1d", symbol=None):
     last = None
     for host in HOSTS:
-        url = f"https://{host}/v8/finance/chart/{code}.JK?interval={interval}&range={rng}&includePrePost=false"
+        sym = symbol or f"{code}.JK"
+        url = f"https://{host}/v8/finance/chart/{sym}?interval={interval}&range={rng}&includePrePost=false"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=15) as r:
@@ -99,13 +100,27 @@ def main():
             if code in old.get("tickers", {}) and len(out) < args.limit:
                 out[code] = old["tickers"][code]  # pertahankan data lama jika gagal sekali
         time.sleep(0.4)
+    # Indeks volatilitas CBOE (VIX): harga terakhir + penutupan harian 3 bulan, untuk tab Psychology.
+    vix = old.get("vix")
+    res, err = fetch("VIX", interval="1d", rng="3mo", symbol="%5EVIX")
+    row = parse(res) if res else None
+    if row:
+        row.pop("volume", None)
+        row["asof"] = datetime.fromtimestamp(res.get("meta", {}).get("regularMarketTime") or row["t"][-1], WIB).isoformat(timespec="seconds")
+        vix = row
+    else:
+        errs["^VIX"] = err or "tanpa data"
     payload = {"updated": datetime.now(WIB).isoformat(timespec="seconds"), "source": "Yahoo Finance (tertunda ±10 menit)",
                "ok": len(out) - sum(1 for c in errs if c in out), "errors": errs, "tickers": out}
+    if vix:
+        payload["vix"] = vix
+    if vix:
+        print("  VIX", vix["price"], vix["pct"], len(vix["c"]), "hari, per", vix["asof"])
     print(f"harga: {payload['ok']}/{len(codes)} berhasil", {k: v for k, v in list(errs.items())[:3]})
     for k, v in list(out.items())[:3]:
         print(" ", k, v["price"], v["pct"], len(v["c"]), "titik, per", v["asof"])
     if args.test is None and payload["ok"]:
-        same = json.dumps(old.get("tickers"), sort_keys=True) == json.dumps(out, sort_keys=True)
+        same = json.dumps([old.get("tickers"), old.get("vix")], sort_keys=True) == json.dumps([out, vix], sort_keys=True)
         if not same:
             with open(OUT, "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
