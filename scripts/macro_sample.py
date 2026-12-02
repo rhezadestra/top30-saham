@@ -70,9 +70,9 @@ def monthly_from_daily(vals):
     return [last[k] for k in sorted(last)]
 
 
-def kpi(key, label, unit, series, period, source, sample=True, prelim=False, better="up", fmt=2, note=""):
+def kpi(key, label, unit, series, period, source, sample=True, prelim=False, better="up", fmt=2, note="", ts=None):
     v, p = series[-1], series[-2]
-    return {"key": key, "label": label, "unit": unit, "value": v, "prev": p, "change": round(v - p, 4),
+    return {"ts": {"freq": ts[0], "values": ts[1]} if ts else None, "key": key, "label": label, "unit": unit, "value": v, "prev": p, "change": round(v - p, 4),
             "period": period, "source": source, "sample": sample, "prelim": prelim, "better": better,
             "dec": fmt, "spark": series, "note": note}
 
@@ -103,21 +103,21 @@ ID = {
     "title": "Makroekonomi Indonesia",
     "lead": "Indikator domestik utama: pertumbuhan, harga, suku bunga, nilai tukar, eksternal, dan fiskal.",
     "kpis": [
-        kpi("pdb", "PDB (yoy)", "%", pdb, "Q3 2026", src["bps"]),
-        kpi("ihk", "Inflasi IHK (yoy)", "%", infl[-12:], "Nov 2026", src["bps"], better="down"),
-        kpi("inti", "Inflasi inti (yoy)", "%", core[-12:], "Nov 2026", src["bps"], better="down"),
-        kpi("birate", "BI-Rate", "%", bi[-12:], "Nov 2026", src["bi"], better="none"),
+        kpi("pdb", "PDB (yoy)", "%", pdb, "Q3 2026", src["bps"], ts=("q", pdb)),
+        kpi("ihk", "Inflasi IHK (yoy)", "%", infl[-12:], "Nov 2026", src["bps"], better="down", ts=("m", infl)),
+        kpi("inti", "Inflasi inti (yoy)", "%", core[-12:], "Nov 2026", src["bps"], better="down", ts=("m", core)),
+        kpi("birate", "BI-Rate", "%", bi[-12:], "Nov 2026", src["bi"], better="none", ts=("m", bi)),
         kpi("kurs", "Kurs USD/IDR", "Rp", monthly_from_daily(kurs)[-12:], "1 Des 2026", ind["Tekanan rupiah"]["source"], sample=False, better="down", fmt=0,
-            note=ind["Tekanan rupiah"]["url"]),
+            note=ind["Tekanan rupiah"]["url"], ts=("d", kurs)),
         kpi("cadev", "Cadangan devisa", "US$ mlr", cad[-12:], "Okt 2026", "Bank Indonesia", sample=False, fmt=1,
-            note=ind["Cadangan devisa"]["url"]),
-        kpi("nd", "Neraca perdagangan", "US$ mlr", nd[-12:], "Okt 2026", src["bps"], prelim=True),
-        kpi("pmi", "PMI Manufaktur", "indeks", pmi[-12:], "Nov 2026", src["sp"], fmt=1),
-        kpi("ikk", "Indeks Keyakinan Konsumen", "indeks", ikk[-12:], "Okt 2026", src["bi"], fmt=1),
+            note=ind["Cadangan devisa"]["url"], ts=("m", cad)),
+        kpi("nd", "Neraca perdagangan", "US$ mlr", nd[-12:], "Okt 2026", src["bps"], prelim=True, ts=("m", nd)),
+        kpi("pmi", "PMI Manufaktur", "indeks", pmi[-12:], "Nov 2026", src["sp"], fmt=1, ts=("m", pmi)),
+        kpi("ikk", "Indeks Keyakinan Konsumen", "indeks", ikk[-12:], "Okt 2026", src["bi"], fmt=1, ts=("m", ikk)),
         kpi("tpt", "Tingkat pengangguran (TPT)", "%", tpt, "Agu 2026", src["bps"], better="down"),
-        kpi("apbn", "Defisit APBN", "% PDB", apbn[-12:], "Okt 2026", src["kemenkeu"], prelim=True),
+        kpi("apbn", "Defisit APBN", "% PDB", apbn[-12:], "Okt 2026", src["kemenkeu"], prelim=True, ts=("m", apbn)),
         kpi("sbn10", "Yield SBN 10 tahun", "%", monthly_from_daily(ysbn)[-12:], "1 Des 2026", ind["Yield SBN 10 tahun"]["source"], sample=False, better="down", fmt=3,
-            note=ind["Yield SBN 10 tahun"]["url"]),
+            note=ind["Yield SBN 10 tahun"]["url"], ts=("d", ysbn)),
     ],
     "charts": [
         {"id": "pdb", "title": "Pertumbuhan PDB", "unit": "% yoy, kuartalan", "type": "bar", "series": [ser("q", pdb, "PDB yoy")], "source": "BPS", "sample": True},
@@ -160,18 +160,18 @@ GL = {
     "title": "Makroekonomi Global",
     "lead": "Faktor eksternal yang menekan atau menopang ekonomi dan pasar Indonesia.",
     "kpis": [
-        kpi("ffr", "Fed Funds Rate (atas)", "%", ffr[-12:], "Nov 2026", "Federal Reserve", better="none"),
-        kpi("ust", "Yield UST 10 tahun", "%", monthly_from_daily(ust)[-12:], "1 Des 2026", "CNBC Indonesia", sample=False, better="down", note=ind["Yield SBN 10 tahun"]["url"]),
-        kpi("dxy", "Indeks Dolar (DXY)", "indeks", monthly_from_daily(dxy)[-12:], "Nov 2026", "ICE", better="down", fmt=1),
-        kpi("vix", "VIX", "indeks", monthly_from_daily(vix)[-12:], "Harian", "Cboe", better="down"),
-        kpi("pmicn", "PMI Tiongkok", "indeks", cn[-12:], "Nov 2026", "NBS Tiongkok", fmt=1),
-        kpi("pmigl", "PMI Global", "indeks", gl[-12:], "Nov 2026", "S&P Global", fmt=1),
-        kpi("brent", "Brent", "US$/barel", monthly_from_daily(brent)[-12:], "Nov 2026", "ICE", better="none", fmt=1),
-        kpi("coal", "Batu bara Newcastle", "US$/ton", monthly_from_daily(coal)[-12:], "Nov 2026", "ICE Newcastle", better="none", fmt=1),
-        kpi("cpo", "CPO", "MYR/ton", monthly_from_daily(cpo)[-12:], "Nov 2026", "Bursa Malaysia", better="none", fmt=0),
-        kpi("nikel", "Nikel LME", "US$/ton", monthly_from_daily(nik)[-12:], "Nov 2026", "LME", better="none", fmt=0),
-        kpi("cds", "CDS Indonesia 5 tahun", "bps", monthly_from_daily(cds)[-12:], "Nov 2026", "Refinitiv", better="down", fmt=0),
-        kpi("cpius", "CPI AS (yoy)", "%", cpi[-12:], "Okt 2026", "BLS", better="down", fmt=1),
+        kpi("ffr", "Fed Funds Rate (atas)", "%", ffr[-12:], "Nov 2026", "Federal Reserve", better="none", ts=("m", ffr)),
+        kpi("ust", "Yield UST 10 tahun", "%", monthly_from_daily(ust)[-12:], "1 Des 2026", "CNBC Indonesia", sample=False, better="down", note=ind["Yield SBN 10 tahun"]["url"], ts=("d", ust)),
+        kpi("dxy", "Indeks Dolar (DXY)", "indeks", monthly_from_daily(dxy)[-12:], "Nov 2026", "ICE", better="down", fmt=1, ts=("d", dxy)),
+        kpi("vix", "VIX", "indeks", monthly_from_daily(vix)[-12:], "Harian", "Cboe", better="down", ts=("d", vix)),
+        kpi("pmicn", "PMI Tiongkok", "indeks", cn[-12:], "Nov 2026", "NBS Tiongkok", fmt=1, ts=("m", cn)),
+        kpi("pmigl", "PMI Global", "indeks", gl[-12:], "Nov 2026", "S&P Global", fmt=1, ts=("m", gl)),
+        kpi("brent", "Brent", "US$/barel", monthly_from_daily(brent)[-12:], "Nov 2026", "ICE", better="none", fmt=1, ts=("d", brent)),
+        kpi("coal", "Batu bara Newcastle", "US$/ton", monthly_from_daily(coal)[-12:], "Nov 2026", "ICE Newcastle", better="none", fmt=1, ts=("d", coal)),
+        kpi("cpo", "CPO", "MYR/ton", monthly_from_daily(cpo)[-12:], "Nov 2026", "Bursa Malaysia", better="none", fmt=0, ts=("d", cpo)),
+        kpi("nikel", "Nikel LME", "US$/ton", monthly_from_daily(nik)[-12:], "Nov 2026", "LME", better="none", fmt=0, ts=("d", nik)),
+        kpi("cds", "CDS Indonesia 5 tahun", "bps", monthly_from_daily(cds)[-12:], "Nov 2026", "Refinitiv", better="down", fmt=0, ts=("d", cds)),
+        kpi("cpius", "CPI AS (yoy)", "%", cpi[-12:], "Okt 2026", "BLS", better="down", fmt=1, ts=("m", cpi)),
     ],
     "charts": [
         {"id": "dxy", "title": "DXY vs yield UST 10 tahun", "unit": "indeks (kiri) · % (kanan), harian", "type": "line",
