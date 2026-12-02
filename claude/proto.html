@@ -2088,7 +2088,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   }
   // Lapisan data harian (data/macro_live.json, diisi tugas terjadwal): menimpa kartu KPI, seri grafik, kalender, dan kesimpulan dengan data nyata bersumber.
   // Gabungan riwayat (per hari/bulan/kuartal) untuk titik baru dari tugas harian.
-  const mcPKey = (d, f) => f === "q" ? d.slice(0, 4) + "Q" + Math.ceil(+d.slice(5, 7) / 3) : f === "m" ? d.slice(0, 7) : d.slice(0, 10);
+  const mcPKey = (d, f) => f === "y" ? d.slice(0, 4) : f === "q" ? d.slice(0, 4) + "Q" + Math.ceil(+d.slice(5, 7) / 3) : f === "m" ? d.slice(0, 7) : d.slice(0, 10);
   function mcMergeTs(ts, h, freq) {
     const f = ts.freq || freq, m = new Map();
     ts.dates.forEach((d, i) => m.set(mcPKey(d, f), [d, ts.values[i]]));
@@ -2100,9 +2100,14 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   // Semua angka Macroeconomy berasal dari Trading Economics (data/macro_live.json, tugas harian).
   // Indikator/seri yang belum punya data nyata tidak ditampilkan sebagai data contoh.
   function mcStripSample() {
-    MACRO.note = "All figures come from Trading Economics and are refreshed daily. Indicators without data yet are marked as pending; chart history grows with each update.";
+    MACRO.note = "All figures come from Trading Economics (tradingeconomics.com) and are refreshed daily. Chart history grows with each update.";
+    const NOT_ON_TE = new Set(["vix", "cds", "pmigl"]); // tidak tersedia di Trading Economics: dihapus dari halaman
     ["id", "global"].forEach((reg) => {
       const d = MACRO[reg]; if (!d) return;
+      d.kpis = d.kpis.filter((k) => !NOT_ON_TE.has(k.key));
+      d.charts = d.charts.filter((c) => c.id !== "vix" || reg !== "global");
+      d.charts.forEach((c) => { c.series = c.series.filter((x) => !NOT_ON_TE.has(x.kpi)); if (reg === "global" && c.id === "pmi") { c.title = "China manufacturing PMI (NBS)"; c.unit = "index, monthly, 50 = expansion threshold"; } });
+      d.charts.forEach((c) => { if (c.series.some((x) => x.freq === "y")) c.defRange = "5y"; });
       d.kpis.forEach((k) => {
         k.sample = false;
         if (!k.live) { k.pending = true; k.value = k.prev = k.change = null; k.ts = null; k.spark = []; k.period = "Awaiting data"; k.source = "Trading Economics"; k.note = ""; return; }
@@ -2139,18 +2144,6 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function macroData(region) {
     if (!MACRO || !MACRO[region]) return null;
     const d = MACRO[region];
-    // VIX real-time: harga terbaru dari data/harga.json (Cboe via Yahoo Finance, ±3 menit) digabung ke riwayat.
-    if (region === "global" && PX && PX.vix && PX.vix.price != null) {
-      const k = d.kpis.find((x) => x.key === "vix");
-      if (k && !k.pending && k.ts) {
-        const day = new Date(Date.parse(PX.vix.asof || Date.now()) - 5 * 3600e3).toISOString().slice(0, 10);
-        k.ts = mcMergeTs(k.ts, [[day, PX.vix.price]], "d"); k.spark = mcSparkOf(k.ts);
-        k.value = PX.vix.price; if (PX.vix.prev != null) k.prev = PX.vix.prev; k.change = k.prev != null ? k.value - k.prev : null;
-        if (PX.vix.asof) k.period = fmtDateId(PX.vix.asof) + " " + new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date(PX.vix.asof)) + " WIB";
-        k.source = "Cboe via Yahoo Finance (live)";
-        d.charts.forEach((c) => c.series.forEach((s) => { if (s.kpi === "vix") { s.dates = k.ts.dates; s.values = k.ts.values; s.freq = "d"; } }));
-      }
-    }
     return d;
   }
   const nfId = (v, dec) => v == null || isNaN(v) ? "–" : new Intl.NumberFormat("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
@@ -2177,7 +2170,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   }
   // Rentang waktu grafik. Seri memakai sumbu tanggal di MACRO.axes (d = daily, m = monthly, q = quarterly).
   const MC_RNG = [["1d", "1D"], ["1w", "1W"], ["1m", "1M"], ["3m", "3M"], ["ytd", "YTD"], ["1y", "1Y"], ["5y", "5Y"]];
-  const MC_FREQ = { d: "daily", m: "monthly", q: "quarterly" };
+  const MC_FREQ = { d: "daily", m: "monthly", q: "quarterly", y: "annual" };
   let mcRange = {}; try { mcRange = JSON.parse(localStorage.getItem("destranomic.macroRange") || "{}") || {}; } catch (e) {}
   const mcView = {};
   function mcCut(last, r) {
@@ -2201,13 +2194,13 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     });
     return { ser, dropped };
   }
-  function mcPer(t, f) { const d = new Date(t); return f === "q" ? "Q" + (Math.floor(d.getUTCMonth() / 3) + 1) + " " + d.getUTCFullYear() : new Intl.DateTimeFormat("en-GB", f === "m" ? { month: "short", year: "numeric", timeZone: "UTC" } : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d); }
+  function mcPer(t, f) { const d = new Date(t); return f === "y" ? String(d.getUTCFullYear()) : f === "q" ? "Q" + (Math.floor(d.getUTCMonth() / 3) + 1) + " " + d.getUTCFullYear() : new Intl.DateTimeFormat("en-GB", f === "m" ? { month: "short", year: "numeric", timeZone: "UTC" } : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d); }
   function mcDateFmt(t, span) {
     const o = span <= 100 * 864e5 ? { day: "numeric", month: "short" } : span <= 800 * 864e5 ? { month: "short", year: "2-digit" } : { year: "numeric" };
     return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, o)).format(new Date(t));
   }
   function mcChart(c, big) {
-    const key = mcRegion + ":" + c.id, r = mcRange[key] || "1y";
+    const key = mcRegion + ":" + c.id, r = mcRange[key] || c.defRange || "1y";
     const rng = '<div class="mc-rng" role="group" aria-label="Time range ' + esc(c.title) + '">' + MC_RNG.map(([v, t]) => '<button type="button" data-rng="' + v + '" aria-pressed="' + (v === r) + '">' + t + "</button>").join("") + "</div>";
     const head = '<h3><span>' + esc(c.title) + "</span>" + (c.sample ? '<span class="mc-tag sample">Sample</span>' : "") + '</h3><p class="u">' + esc(c.unit) + "</p>" + rng;
     const { ser, dropped } = MACRO && MACRO.axes ? mcSlice(c, r) : { ser: [], dropped: [] };
@@ -2252,7 +2245,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   let mcDetail = null;
   function mcKpiChart(k) {
     return { id: "kpi-" + k.key, title: k.label, unit: k.unit + (k.ts ? ", " + MC_FREQ[k.ts.freq] : ""), type: k.key === "nd" || k.key === "pdb" || k.key === "apbn" ? "bar" : "line",
-      series: k.ts ? [{ name: k.label, freq: k.ts.freq, values: k.ts.values, dates: k.ts.dates }] : [], source: k.source, sample: k.sample, ref: /^pmi/.test(k.key) ? 50 : undefined };
+      series: k.ts ? [{ name: k.label, freq: k.ts.freq, values: k.ts.values, dates: k.ts.dates }] : [], defRange: k.ts && k.ts.freq === "y" ? "5y" : undefined, source: k.source, sample: k.sample, ref: /^pmi/.test(k.key) ? 50 : undefined };
   }
   function mcFindChart(id) {
     const d = macroData(mcRegion); if (!d) return null;
@@ -2262,7 +2255,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function mcDetailHTML(r, key) {
     const d = macroData(r), k = d && d.kpis.find((x) => x.key === key);
     if (!k) return '<p class="mc-state">Indicator not found.</p>';
-    const c = mcKpiChart(k), rg = mcRange[r + ":" + c.id] || "1y", sl = MACRO.axes && c.series.length ? mcSlice(c, rg).ser[0] : null;
+    const c = mcKpiChart(k), rg = mcRange[r + ":" + c.id] || c.defRange || "1y", sl = MACRO.axes && c.series.length ? mcSlice(c, rg).ser[0] : null;
     let stats = "";
     if (sl) { const v = sl.pts.map((p) => p[1]), a = v[0], z = v[v.length - 1], ch = z - a;
       stats = '<dl class="mc-dstats"><div><dt>Range start</dt><dd>' + nfId(a, k.dec) + "</dd></div><div><dt>Latest</dt><dd>" + nfId(z, k.dec) + "</dd></div><div><dt>High</dt><dd>" + nfId(Math.max(...v), k.dec) + "</dd></div><div><dt>Low</dt><dd>" + nfId(Math.min(...v), k.dec) + "</dd></div><div><dt>Change " + rg.toUpperCase() + "</dt><dd>" + (ch > 0 ? "▲ +" : ch < 0 ? "▼ " : "■ ") + nfId(ch, k.dec) + (a ? " (" + (ch >= 0 ? "+" : "") + nfId(ch / Math.abs(a) * 100, 2) + "%)" : "") + "</dd></div></dl>"; }
