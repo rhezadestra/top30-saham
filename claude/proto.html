@@ -1216,7 +1216,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     <div class="live-row" id="live-row">
       <p class="hint" id="live-hint"></p>
       <div class="live-btns">
-        <button class="btn" id="update-now" type="button" hidden>Perbarui sekarang</button>
+        <button class="btn" id="update-now" type="button" title="Fetch the latest data and refresh this card so the status returns to Live">Update</button>
         <button class="btn ghost" id="refresh" type="button">Reload</button>
       </div>
     </div>
@@ -1690,7 +1690,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function lockButton() {
     const b = $("update-now"), left = COOLDOWN_MS - (Date.now() - lastFire());
     b.disabled = left > 0;
-    b.textContent = left > 0 ? "Sedang diperbarui…" : "Perbarui sekarang";
+    b.textContent = left > 0 ? "Updating…" : "Update";
     if (left > 0) setTimeout(lockButton, Math.min(left, 30000));
   }
   // Setelah tugas dipicu: cek berkala apakah data kartu sudah berganti.
@@ -1734,7 +1734,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
         tool_error: "Tugas pembaruan tidak bisa dijalankan sekarang. Coba lagi beberapa menit lagi."
       }[code] || "Pembaruan belum terkirim. Coba lagi sebentar lagi.";
       setStatus(msg, "err");
-      b.disabled = false; b.textContent = "Perbarui sekarang";
+      b.disabled = false; b.textContent = "Update";
     }
   }
   $("update-now").addEventListener("click", updateNow);
@@ -1747,7 +1747,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
         const srv = (list.servers || []).find((s) => s.server === CC_SERVER);
         if (srv && srv.tools.length && !srv.tools.some((t) => t.name === "fire_trigger")) return;
       } catch (e) { /* daftar tidak tersedia: tetap tampilkan, panggilan pertama yang menentukan */ }
-      // Prototipe: tombol "Perbarui sekarang" disembunyikan; koneksi dipakai tombol "Create Research".
+      lockButton();
     }).catch(() => {});
   }
   $("sort").addEventListener("click", (e) => {
