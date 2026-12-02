@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T18:59:03+07:00",
+ "updated": "2026-12-02T19:02:03+07:00",
  "window": {
-  "start": "2026-12-01T18:59:03+07:00",
-  "end": "2026-12-02T18:59:03+07:00",
+  "start": "2026-12-01T19:02:03+07:00",
+  "end": "2026-12-02T19:02:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 194
+   "items": 193
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 115
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 172
+   "items": 65,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1852,18 +1859,18 @@
    ]
   },
   {
-   "id": "15709f6856c2",
-   "title": "ESDM Izinkan Pengolahan & Penjualan BBM Solar dari Sampah Plastik",
-   "category": "Regulasi",
+   "id": "6590b682424c",
+   "title": "Penjualan SBN Ritel 2026 Berpotensi Tembus Rp 167 Triliun, ST017 Jadi Penopang",
+   "category": "Kinerja",
    "tickers": [],
-   "summary": "Kementerian ESDM resmi menerbitkan izin usaha perdana untuk pengolahan dan penjualan bahan bakar minyak (BBM) jenis solar dari sampah plastik.",
-   "summaryFrom": "Bloomberg Technoz",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-01T19:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129443/esdm-izinkan-pengolahan-penjualan-bbm-solar-dari-sampah-plastik",
-     "title": "ESDM Izinkan Pengolahan & Penjualan BBM Solar dari Sampah Plastik"
+     "media": "Kontan",
+     "time": "2026-12-02T18:51:51+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZ0xDVkFRekFRcmNXaGlKcW05bEFVdXFGNTIzcUNmTWJYYTdpUzBzQ1lIX2gwZHZKMmVzemdhMUhxSjN1djZ6TW5hT25NajVzVlVCZWdMVmxwLWsxTENYWTlZVmRoRkc5bDc2eDNLYnduMUt4Wmw5N3FISFR0Zm5qNGdwVDdiWnE3OFhSQTJLbFlveFR0UlA0U1lXZkZpMmpXb0RBSW1kNnA3cy11NUlYZDlwc9IBqwFBVV95cUxOc29lME5LT3MwODY4SUF0QmE0QlpwTVYzQ3lrVEhhdHlxUHJWSVZwakRLQmxmTk9kZllJMWhXOGhVY0tNU3M2Wm96MDdoVkRwSFR5X1djQlNJcnlQRFQzZFVFYkZGalN0YUg5c29rTlA4eWNKZFhuUE5iVVBMZWExV2ZVaGhIV0NYVzJpSU1ZM2I0YVVhYVdTbDdDRDRQRlJZcVNEMlAtQW1fU0E?oc=5",
+     "title": "Penjualan SBN Ritel 2026 Berpotensi Tembus Rp 167 Triliun, ST017 Jadi Penopang"
     }
    ]
   },
