@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T10:27:57+07:00",
+ "updated": "2026-12-02T10:30:57+07:00",
  "window": {
-  "start": "2026-12-01T10:27:57+07:00",
-  "end": "2026-12-02T10:27:57+07:00",
+  "start": "2026-12-01T10:30:57+07:00",
+  "end": "2026-12-02T10:30:57+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 237
+   "items": 189,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 127
+   "items": 125
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 77,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2426,24 +2432,6 @@
    ]
   },
   {
-   "id": "9f21fbf4a81e",
-   "title": "GMFI Bidik Free Float 12,5% Lewat Rights Issue, RUPSLB Digelar 8 Desember 2026",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "GMFI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T10:29:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRlpGeUptd2hSYkFlU2xNV3NhTkxZdmdPM1BjMzF6Si1kSDdDZU40ZzdxREo5M2NDTVhLNjRlQWZibDRvY2o5Z1poMmFOUFZkUUJNYmZLZEhMTUQ5VklwV0o0Wkg5OGlrZGlnVHhnVGF4ZktZN1hxS3JIazlOSko5UVNQR3BORTltTWFpU3Aya1AzOUxjYW43cmFhRjZ4Nlp6V0hXdVBUNE9naVItQ2czbWRMWG5oNTVpREVOUFRVTjd0SnpGZXc?oc=5",
-     "title": "GMFI Bidik Free Float 12,5% Lewat Rights Issue, RUPSLB Digelar 8 Desember 2026"
-    }
-   ]
-  },
-  {
    "id": "23a1a6fb6809",
    "title": "Saham HSC Hanya 6,7% Transaksi BEI Rp10,69 Triliun pada 1 Desember 2026",
    "category": "Regulasi",
@@ -4344,6 +4332,22 @@
      "time": "2026-12-01T16:04:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRE1HTWw4eFoxN09yaHdIRnJLTWZweGVQYjhhTzFtaGJNZmg5czVWd0VNTTU0MUtVdkVhc0pZbjlYMDdmTkREMEtWSHNKTDFrNF9VaXQ5dzdkeGd4T2RIbkJFT2hRMm9nRDVka2NqRGN1OTRvaG5qZnZTSlh6TmxsRWdkREd2V0RaeF81YngySm9HRURzMW0tT3luQzUxaDFncld5VXFxb3c?oc=5",
      "title": "Mirae Asset Proyeksi BI Rate di Level 6,50% pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "97db7d91a0bb",
+   "title": "Neraca Dagang Masih Surplus, Tapi Penyangga Eksternal Makin Tipis",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekspor memang tercatat masih tumbuh, tapi kebutuhan impor juga meningkat lebih cepat.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T15:52:16+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129418/neraca-dagang-masih-surplus-tapi-penyangga-eksternal-makin-tipis",
+     "title": "Neraca Dagang Masih Surplus, Tapi Penyangga Eksternal Makin Tipis"
     }
    ]
   }
