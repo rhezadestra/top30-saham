@@ -2107,7 +2107,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       d.kpis = d.kpis.filter((k) => !NOT_ON_TE.has(k.key));
       d.charts = d.charts.filter((c) => c.id !== "vix" || reg !== "global");
       d.charts.forEach((c) => { c.series = c.series.filter((x) => !NOT_ON_TE.has(x.kpi)); if (reg === "global" && c.id === "pmi") { c.title = "China manufacturing PMI (NBS)"; c.unit = "index, monthly, 50 = expansion threshold"; } });
-      d.charts.forEach((c) => { if (c.series.some((x) => x.freq === "y")) c.defRange = "5y"; });
+      d.charts.forEach((c) => { if (c.series.some((x) => x.freq === "y" || x.kpi === "sbn10")) c.defRange = "5y"; });
       d.kpis.forEach((k) => {
         k.sample = false;
         if (!k.live) { k.pending = true; k.value = k.prev = k.change = null; k.ts = null; k.spark = []; k.period = "Awaiting data"; k.source = "Trading Economics"; k.note = ""; return; }
@@ -2245,7 +2245,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   let mcDetail = null;
   function mcKpiChart(k) {
     return { id: "kpi-" + k.key, title: k.label, unit: k.unit + (k.ts ? ", " + MC_FREQ[k.ts.freq] : ""), type: k.key === "nd" || k.key === "pdb" || k.key === "apbn" ? "bar" : "line",
-      series: k.ts ? [{ name: k.label, freq: k.ts.freq, values: k.ts.values, dates: k.ts.dates }] : [], defRange: k.ts && k.ts.freq === "y" ? "5y" : undefined, source: k.source, sample: k.sample, ref: /^pmi/.test(k.key) ? 50 : undefined };
+      series: k.ts ? [{ name: k.label, freq: k.ts.freq, values: k.ts.values, dates: k.ts.dates }] : [], defRange: k.key === "sbn10" || (k.ts && k.ts.freq === "y") ? "5y" : undefined, source: k.source, sample: k.sample, ref: /^pmi/.test(k.key) ? 50 : undefined };
   }
   function mcFindChart(id) {
     const d = macroData(mcRegion); if (!d) return null;
