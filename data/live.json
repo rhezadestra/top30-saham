@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T17:12:46+07:00",
+ "updated": "2026-12-02T17:15:47+07:00",
  "window": {
-  "start": "2026-12-01T17:12:46+07:00",
-  "end": "2026-12-02T17:12:46+07:00",
+  "start": "2026-12-01T17:15:47+07:00",
+  "end": "2026-12-02T17:15:47+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,15 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 214
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 82
+   "items": 83
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +53,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 115
+   "items": 114
   },
   "Investor.id": {
    "via": "google",
@@ -422,6 +426,46 @@
    ]
   },
   {
+   "id": "4e96a07e0244",
+   "title": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T18:45:00+07:00",
+     "url": "https://www.idxchannel.com/economics/pandu-sjahrir-mundur-dari-danantara-ini-rekam-jejak-dan-investasi-strategis-yang-dijalankannya",
+     "title": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-01T18:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcUdMZWhqRTJWazE1VFpGdFVvdmZJTi1wY1N0cXU1X1g5cGRPTjBTWTJ4LXVmTGR5N1JQS2Q2b3lQaUVEaDZJX3l4M0RtcUxCTVBiWms2bndyZzQ0WVhIQ29RNWw1TGw0Uk1iZGN0OXBfN08tVC1Fc2pnbTdtaTl2ejR2LTdEVE9aVERUUU9hdVg3VnVzU0lKVUxEbTFZYjN2T012UHN2dUZUck1LSXVUb0F4V0k0M3hnZU9WTXZyeTdYdXNhMUFCN05JNNIB0AFBVV95cUxONlBPNnNoQ1BQS3J5c1g1bDZnYXFET2I4b3FnRXhSdWp5akdjR000RC1NbF9YajBoVkdPQnA2RnpwVlFzZmgxUmNmS1h0TGo3a0dIWVBMaDFXREk3RloxRmxkbERiLVhiVHB0VFRkX2VqN2dZTl9mckNHa05UNXZKSVJIczRyamR1YXdoRW41QXZocDBQeDFtdWtFc1laeUtxc0VJZXI1cGljUDZZODNxQ2RGeE9VNkVIQlR0dTRSZXY4Y2I2NWZaOWJFWkluSG9m?oc=5",
+     "title": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T04:20:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbTFLNDVmVlVRSkN2UDVOb3duWk54cEk3WVJRTEZodW1sd3FSTW1rdkxuam1Ccms1MHBQcFNsWXRyczhhRkYxX0MxVjA3bHNYMnhqR3M5QWVMRHdlRWc4VEw3TjRPUUdyc3NWUDQ5SHVjQldXaG1PWGw0cDh5eVpaRGw4czU5alowSGc3d0kwd2hwSktma0VkSE9oSVBickxONFE?oc=5",
+     "title": "Pandu Sjahrir Mundur Dari Danantara, Ini Profil dan Jejak Karirnya"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-02T07:00:21+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261202060221-17-790281/ini-jejak-investasi-danantara-era-pandu-sjahrir",
+     "title": "Ini Jejak Investasi Danantara Era Pandu Sjahrir"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-02T16:35:18+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261202151902-17-790529/portofolio-investasi-danantara--dim--era-pandu-sjahrir-86-di-luar-ri",
+     "title": "Portofolio Investasi Danantara (DIM) Era Pandu Sjahrir, 86% di Luar RI"
+    }
+   ]
+  },
+  {
    "id": "30afcc5d72f1",
    "title": "Investor Legendaris Warren Buffett Meninggal Dunia pada Usia 96 Tahun",
    "category": "Makro",
@@ -495,40 +539,6 @@
      "time": "2026-12-02T10:38:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMlMwX1dXY2pCSndLY2VyUTJlNmRFRHJvY0pTbWpPZ1FXNUtCSG1pbzNpUnBRcUJMUmlaZ2NQcEllNThjQkJRWjdaOVpTb3p5T2g2LVNTVU9NS3FIQmtzd1BBM1Y0aVRUSWJkTW56dmtBQkdWdUJWeXNEVDlkcTJWMk1RTGdBbUtTTDJCWmhIckEtTG50aGtCVUV3?oc=5",
      "title": "OCBC (NISP) Batalkan Rencana Akuisisi Ekuator Swarna Investama"
-    }
-   ]
-  },
-  {
-   "id": "866de9c804c9",
-   "title": "Pamit dari Danantara, Pandu Sjahrir Ungkap Capaian Investasi Selama 2 Tahun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pandu Sjahrir mengundurkan diri sebagai CIO BPI Danantara, setelah hampir dua tahun membangun kredibilitas dan portofolio investasi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T17:12:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPeHA0MVFneVczUTdZbHJJUjBEMVIxYTVDeXprMF82RnhhNWtaUUUxMWplMW9XckV5QW90Y3puZUVCZkZ4NjN6dHJDOUZqX19wZHBOWDZhaGlBaF9OVmdQdkZCc1pXZ3M1cFh4d1JUNlhyNDc4cVpKNjZ3ZktPNFEtX0VJWU9PSUl2MGdZak1oMVNia0FTWDJMZ1gyUE5KOVJHR1VjQndWMXdyNXZsYUlpMUlIeHpZWVRtWU9vTjVIWkRITFpW?oc=5",
-     "title": "Pamit dari Danantara, Pandu Sjahrir Ungkap Capaian Investasi Selama 2 Tahun"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-02T07:00:21+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261202060221-17-790281/ini-jejak-investasi-danantara-era-pandu-sjahrir",
-     "title": "Ini Jejak Investasi Danantara Era Pandu Sjahrir"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-02T10:15:04+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129499/pencapaian-danantara-selama-dipimpin-pandu-sjahrir",
-     "title": "Pencapaian Danantara Selama Dipimpin Pandu Sjahrir"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-02T16:35:18+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261202151902-17-790529/portofolio-investasi-danantara--dim--era-pandu-sjahrir-86-di-luar-ri",
-     "title": "Portofolio Investasi Danantara (DIM) Era Pandu Sjahrir, 86% di Luar RI"
     }
    ]
   },
@@ -700,34 +710,6 @@
      "time": "2026-12-02T12:20:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNOFdGNUVHV1U0Vm9zZkQ3WFhodWFOWHFKRl9OM1REZ29YcURKMUJ6enpDWHlLaUtBbDJSUGhBUk5aZlRoYUcweGxBWF9wczlqbEFBdlh6Vm9tYVpfb2pQSzMtLW1NOFhRcVR3V2ZWMVlaTkxXc3ExbXl5bGFjclEycTZ2NjVIcWNyZGxuMFU3UGphUnNvam9ZWVE1bjAtOUtlQndYVFhmUWJJT2ZuOHZWUHk0WDJBcktZUWJTSU1KYmxEODVZ0gHHAUFVX3lxTFBoWmc4blJTLW5ORVM5Zl9WaVdQMXdSank0QUprS0hXallybVBiN3lqR3N0Qm85Y1JMSmVqUTRtNkZVdTk5b3Fqdk16OC1BOHpVOTRKUUxwQlZFS0hoWDZMcUoxM0ZJMXA2aXZheW0ydXNhVVF1M24xRTJ2bDdQT3VnOGliOEFqalZtdEZvSkw5a2g2QkRKOGhjeEFQTjFzSGI5OEtuNmdGVEVMajV5VWlqRWdlb3EzemtyMlBSZExNWlRJVlFGT00?oc=5",
      "title": "MEDC Catat Produksi Migas Tembus 170,4 Ribu BOEPD Ditopang Blok Corridor hingga Senoro"
-    }
-   ]
-  },
-  {
-   "id": "4e96a07e0244",
-   "title": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T18:45:00+07:00",
-     "url": "https://www.idxchannel.com/economics/pandu-sjahrir-mundur-dari-danantara-ini-rekam-jejak-dan-investasi-strategis-yang-dijalankannya",
-     "title": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T18:45:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcUdMZWhqRTJWazE1VFpGdFVvdmZJTi1wY1N0cXU1X1g5cGRPTjBTWTJ4LXVmTGR5N1JQS2Q2b3lQaUVEaDZJX3l4M0RtcUxCTVBiWms2bndyZzQ0WVhIQ29RNWw1TGw0Uk1iZGN0OXBfN08tVC1Fc2pnbTdtaTl2ejR2LTdEVE9aVERUUU9hdVg3VnVzU0lKVUxEbTFZYjN2T012UHN2dUZUck1LSXVUb0F4V0k0M3hnZU9WTXZyeTdYdXNhMUFCN05JNNIB0AFBVV95cUxONlBPNnNoQ1BQS3J5c1g1bDZnYXFET2I4b3FnRXhSdWp5akdjR000RC1NbF9YajBoVkdPQnA2RnpwVlFzZmgxUmNmS1h0TGo3a0dIWVBMaDFXREk3RloxRmxkbERiLVhiVHB0VFRkX2VqN2dZTl9mckNHa05UNXZKSVJIczRyamR1YXdoRW41QXZocDBQeDFtdWtFc1laeUtxc0VJZXI1cGljUDZZODNxQ2RGeE9VNkVIQlR0dTRSZXY4Y2I2NWZaOWJFWkluSG9m?oc=5",
-     "title": "Pandu Sjahrir Mundur dari Danantara, Ini Rekam Jejak dan Investasi Strategis yang Dijalankannya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T04:20:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbTFLNDVmVlVRSkN2UDVOb3duWk54cEk3WVJRTEZodW1sd3FSTW1rdkxuam1Ccms1MHBQcFNsWXRyczhhRkYxX0MxVjA3bHNYMnhqR3M5QWVMRHdlRWc4VEw3TjRPUUdyc3NWUDQ5SHVjQldXaG1PWGw0cDh5eVpaRGw4czU5alowSGc3d0kwd2hwSktma0VkSE9oSVBickxONFE?oc=5",
-     "title": "Pandu Sjahrir Mundur Dari Danantara, Ini Profil dan Jejak Karirnya"
     }
    ]
   },
@@ -1507,6 +1489,22 @@
      "time": "2026-12-01T18:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129434/penjelasan-november-2026-deflasi-vs-november-2025-inflasi",
      "title": "Penjelasan November 2026 Deflasi Vs November 2025 Inflasi"
+    }
+   ]
+  },
+  {
+   "id": "6737f3d92803",
+   "title": "KAI Merger Anak Usaha, KAI Wisata dan KAI Service Digabung",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "PT Kereta Api Indonesia menggabungkan KAI Wisata dan KAI Services untuk efisiensi operasional. Karyawan tidak terkena PHK.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-02T17:13:34+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261202171008-17-790586/kai-merger-anak-usaha-kai-wisata-dan-kai-service-digabung",
+     "title": "KAI Merger Anak Usaha, KAI Wisata dan KAI Service Digabung"
     }
    ]
   },
@@ -2712,6 +2710,22 @@
    ]
   },
   {
+   "id": "6d08fc2f3a12",
+   "title": "Harga Tembaga Melemah, Analis Rekomendasikan Saham Berikut Ini",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T17:10:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2FUbzUwSEZER3ZTenRpYTZ5UmREVEpCektaazgzTm5UMWMwbjJYNGVFbWJqdVIwTGNZOHItR0p4NUIxcVRaTURNVzBjTWlJWUs3U29sdUxiVzk0MlZLNUxPanBoOVZ6MW80N2IxSmswbmF1TXZGWXFJQU1pU2tfY25MNDlYNldKTFgwMlJzVHo2LU1yRW5pMmV1U2tQZ9IBlgFBVV95cUxPYWgzcWVzVTF5MnZncnZyQmtPUWpvQXlLR3Q0M0FxQk1hTFNyTHZ1SDJLQlFXUFNUZi10aHg4aFpsTlZ3b1haaWRRbzFiMUVVR3lTYWl6UVA4emZ2cFN6SGVWMEtVMWd2V0ZtelF4bWJ2Zm90Yk94ZUREaDZXRGlKeGdhdXNmcHI2aUpWZVhkRGhDZlFyaUE?oc=5",
+     "title": "Harga Tembaga Melemah, Analis Rekomendasikan Saham Berikut Ini"
+    }
+   ]
+  },
+  {
    "id": "c0e1401d9868",
    "title": "Warren Buffett Tutup Usia, Ini Deretan Saham Andalan Berkshire Hathaway",
    "category": "Makro",
@@ -3236,6 +3250,22 @@
      "time": "2026-12-02T10:25:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZmVqX2Y1ajlkMmpFZnMzV1R0QndfdnNYa3FtV2IxVGpPNE1tMWloV0kxNl91eTdWZFRlT0VfSDlzUkxCOUFWREVkUGNVTVlOb1RWejVJaUZFY0o0VS14UXRiUEdFVGpvYWl3RXdhSFNtTEg3S2NTNHZ1cnFmRXVqbUdTdWZSQnRvY003TFpuc3JwLTYwQ3hzX3Y5eEI5WENYZFdpeThwQnQ3UjVzT2VlNnNacENfRVFHSk5OODFDQdIBxAFBVV95cUxNM1o0c2ZlVUhEUEs3ZG0yVjJXTW5DN3hpMk55WEV0RW1MUTlKVWF5SXRTWDhSNE1MeDRlcjgtNWxvakRrQUFtV0NrYXJFdzZvNWZjbjdVVVl0bGFCenprSUtjcTlRXzdsSFIwVGViUndDaDZHclk3b29wMmFRWWJxMVQwbzBTaWlDNFJKUUhNRUtuVEwzTXZSd1BKM3lsT2staDh0OTR2UHh0eFdWa0kyWFVXMzgyaHFCNkxxdUp2bm1zOVMw?oc=5",
      "title": "Bukan Cuma Jago Pilih Saham, Ini Mesin Uang yang Membesarkan Kerajaan Warren Buffett"
+    }
+   ]
+  },
+  {
+   "id": "1950496e7d6f",
+   "title": "Pencapaian Danantara Selama Dipimpin Pandu Sjahrir",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Selama memimpin, Pandu Sjahrir membawa Danantara mencatatkan sejumlah kinerja, terutama di Danantara Investment Management (DIM).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-02T10:15:04+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129499/pencapaian-danantara-selama-dipimpin-pandu-sjahrir",
+     "title": "Pencapaian Danantara Selama Dipimpin Pandu Sjahrir"
     }
    ]
   },
@@ -4020,22 +4050,6 @@
      "time": "2026-12-01T17:26:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbGtNVlJuZk53WEpsSENlR1hwTS0xWGlMSnJuMTh1Xy16bkozSHJmWldRY1VwWXN6SVoyT3hMV3c1UEJpRFZXSmxyNTFXYjVJYmVESm42MDBFbkhTejMwNzIxQ1BEQlItNWR6ZWMtenhoSlRTdldlR1Zrc1I5Wmg2amNSTEUxWVZ0Q2o3TDJyazRRcVdyam5EYlFXSzdSaFNJSzlqYWEyazBTWHJDTGxOU2FhZFVnUdIBrwFBVV95cUxPc2tnZjdRSkRoLWp0dVV3TTJiVHhQWjVTejZCNUxFMEF2cVFOLXp4VFN2eHlZMWpkS2Y1N1RQTUhmZFo4UE45dF9CYmpjc0RhZHlKXzlOdXFVbjhJOVlGTnlCNWt0NnFSeGk1MVJlRmdhLTFNNl9qa091ZWM0VHE5Q0JrQk1XWmh0cWwxY2E4VTNUZnk2blFBanV3WC1fazVsWTExTzdhd2FiWkNHZ0Nz?oc=5",
      "title": "Bunga Deposito Naik Lagi, Ini Daftar Bunga Berdasarkan Kelompok Bank Oktober 2026"
-    }
-   ]
-  },
-  {
-   "id": "1429ff8a4325",
-   "title": "Saham AS Sudah Kemahalan, Ini Ramalan DBS",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Investasi AI di AS memicu belanja modal, namun produktivitas ekonomi stagnan. Valuasi pasar saham mahal, berpotensi menekan imbal hasil",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T17:24:37+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201171437-17-790213/saham-as-sudah-kemahalan-ini-ramalan-dbs",
-     "title": "Saham AS Sudah Kemahalan, Ini Ramalan DBS"
     }
    ]
   }
