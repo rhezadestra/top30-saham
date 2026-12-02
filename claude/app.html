@@ -352,6 +352,7 @@ footer p { margin: 0; }
   const AI_FILE = "data/ringkasan.json";
   const SPARK = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg>';
   const POLL_MS = 60 * 1000;          // cek data baru tiap 1 menit
+  const CARD_STALE_MIN = 150;        // di kartu Claude: tugas terjadwal memasang data tiap 2 jam
   const STALE_MIN = 20;               // label "terlambat" jika data lebih tua dari ini
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 
@@ -427,7 +428,9 @@ footer p { margin: 0; }
 
   function renderHead() {
     const ed = state.ed, target = ed.target || 30, n = state.ranked.length;
-    const stale = Date.now() - Date.parse(ed.updated) > STALE_MIN * 60000;
+    // Kartu Claude diperbarui tiap ±2 jam (dan lewat tombol reload), jadi batas "Delayed" di kartu lebih longgar.
+    const inCard = !!(window.claude && typeof window.claude.use === "function") && !document.querySelector('link[rel="manifest"]');
+    const stale = Date.now() - Date.parse(ed.updated) > (inCard ? CARD_STALE_MIN : STALE_MIN) * 60000;
     $("live-pill").classList.toggle("stale", stale);
     $("live-pill").lastChild.textContent = stale ? "Terlambat" : "Live";
     $("ed-eyebrow").innerHTML = '<span class="dot" aria-hidden="true"></span>Diperbarui ' + esc(fmtTime(ed.updated)) + " WIB · " + esc(ago(ed.updated));
