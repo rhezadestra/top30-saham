@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T10:06:57+07:00",
+ "updated": "2026-12-02T10:09:58+07:00",
  "window": {
-  "start": "2026-12-01T10:06:57+07:00",
-  "end": "2026-12-02T10:06:57+07:00",
+  "start": "2026-12-01T10:09:58+07:00",
+  "end": "2026-12-02T10:09:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 257
+   "items": 195,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 62
+   "items": 63
   },
   "IDX Channel": {
    "via": "rss",
@@ -2471,6 +2474,24 @@
    ]
   },
   {
+   "id": "4d784a8e8c0d",
+   "title": "Harga Saham Turun Tajam, BEI Gembok Perdagangan Ekamas Mora (MORA)",
+   "category": "Regulasi",
+   "tickers": [
+    "MORA"
+   ],
+   "summary": "BEI menghentikan sementara perdagangan saham PT Ekamas Mora (MORA) akibat penurunan harga signifikan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-02T10:05:25+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261202095323-17-790348/harga-saham-turun-tajam-bei-gembok-perdagangan-ekamas-mora--mora-",
+     "title": "Harga Saham Turun Tajam, BEI Gembok Perdagangan Ekamas Mora (MORA)"
+    }
+   ]
+  },
+  {
    "id": "23a1a6fb6809",
    "title": "Saham HSC Hanya 6,7% Transaksi BEI Rp10,69 Triliun pada 1 Desember 2026",
    "category": "Regulasi",
@@ -4338,22 +4359,6 @@
      "time": "2026-12-01T15:52:16+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129418/neraca-dagang-masih-surplus-tapi-penyangga-eksternal-makin-tipis",
      "title": "Neraca Dagang Masih Surplus, Tapi Penyangga Eksternal Makin Tipis"
-    }
-   ]
-  },
-  {
-   "id": "a5655fdaaf37",
-   "title": "Mentan Amran Minta BUMN Peternakan Unggas Tak Ambil Untung Lebih dari 5%, Ini Sebabnya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T15:49:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQOVZBZ09Pb2M3UlNhUHNZS1phQTJtNTlEbXljMnE1TTM4LWlMYW1aMUFETEhabXZLZkhhdjEzTm85YVVfUWJrN1ZnLU42eE9ZbUE1QjhrS0xXbkZnTHRrT01aeUpBRnFianowcE43SkQ3cm5JYlc5bU9jMkRpSURBWmc3d1g4UW9YcFBzVDFpMldKOXYxVmxEM0ZZdEdNWE9vNDA5dTByRndBMms0NXhHbENsbGl0RW5UZEwtam9IcC10QzRTOVoxR2VROFNqaXd2T2c?oc=5",
-     "title": "Mentan Amran Minta BUMN Peternakan Unggas Tak Ambil Untung Lebih dari 5%, Ini Sebabnya"
     }
    ]
   }
