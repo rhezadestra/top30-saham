@@ -1001,6 +1001,15 @@ html[data-view="hp"].is-dark { background: #05080d; }
 @media (max-width: 599px) { .mc-path { flex-direction: column; align-items: stretch; } .mc-path .ar { text-align: center; transform: rotate(90deg); } }
 .mc-state { color: var(--muted); font-size: 14px; padding: 16px 0; }
 .mc-empty { font-size: 13px; color: var(--muted); padding: 24px 0; text-align: center; }
+
+.mc-rng { display: inline-flex; flex-wrap: wrap; padding: 2px; gap: 2px; background: var(--th-bg); border: 1px solid var(--border); border-radius: 8px; justify-self: start; max-width: 100%; }
+.mc-rng button { all: unset; cursor: pointer; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: var(--text); display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+.mc-rng button:hover { color: var(--navy); }
+.mc-rng button[aria-pressed="true"] { background: var(--surface); color: var(--acc); box-shadow: 0 1px 2px rgba(15, 27, 45, .12); }
+.mc-rng button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+.mc-chart h3 .mc-tag { align-self: flex-start; }
+.mc-leg li.off { color: var(--muted); font-style: italic; }
+.mc-chart .mc-empty { min-height: 180px; display: grid; place-items: center; padding: 0 12px; }
 </style>
 
 <header class="bar">
@@ -1930,33 +1939,77 @@ html[data-view="hp"].is-dark { background: #05080d; }
       mcSpark(k.spark, good === "bad" ? "var(--badge-down-text)" : good === "good" ? "var(--badge-up-text)" : "var(--muted)") +
       '<span class="per">Data per ' + esc(k.period) + " · " + (k.note && /^https:\/\//.test(k.note) ? '<a href="' + esc(k.note) + '" target="_blank" rel="noopener">' + esc(k.source) + "</a>" : esc(k.source)) + "</span></article>";
   }
+  // Rentang waktu grafik. Seri memakai sumbu tanggal di MACRO.axes (d = harian, m = bulanan, q = kuartalan).
+  const MC_RNG = [["1d", "1D"], ["1w", "1W"], ["1m", "1M"], ["3m", "3M"], ["ytd", "YTD"], ["1y", "1Y"], ["5y", "5Y"]];
+  const MC_FREQ = { d: "harian", m: "bulanan", q: "kuartalan" };
+  let mcRange = {}; try { mcRange = JSON.parse(localStorage.getItem("destranomic.macroRange") || "{}") || {}; } catch (e) {}
+  const mcView = {};
+  function mcCut(last, r) {
+    const d = new Date(last + "T00:00:00Z");
+    if (r === "1d") d.setUTCDate(d.getUTCDate() - 1); else if (r === "1w") d.setUTCDate(d.getUTCDate() - 7);
+    else if (r === "1m") d.setUTCMonth(d.getUTCMonth() - 1); else if (r === "3m") d.setUTCMonth(d.getUTCMonth() - 3);
+    else if (r === "ytd") { d.setUTCMonth(0, 1); d.setUTCDate(0); } else if (r === "1y") d.setUTCFullYear(d.getUTCFullYear() - 1); else d.setUTCFullYear(d.getUTCFullYear() - 5);
+    return d.toISOString().slice(0, 10);
+  }
+  function mcSlice(c, r) {
+    const ax = MACRO.axes || {}, all = (c.series || []).filter((s) => s.values && ax[s.freq]);
+    if (!all.length) return { ser: [], dropped: [] };
+    const last = all.map((s) => ax[s.freq][s.values.length - 1]).sort().pop(), cut = mcCut(last, r);
+    const ser = [], dropped = [];
+    all.forEach((s, j) => {
+      let pts = s.values.map((v, i) => [ax[s.freq][i], v]).filter((p) => p[0] > cut && p[1] != null);
+      if (pts.length < 2) { dropped.push(s); return; }
+      if (c.rebase) { const b0 = pts[0][1]; pts = pts.map((p) => [p[0], Math.round(p[1] / b0 * 1000) / 10]); }
+      if (pts.length > 260) { const k = Math.ceil(pts.length / 260), keep = pts.filter((p, i) => i % k === 0); if (keep[keep.length - 1] !== pts[pts.length - 1]) keep.push(pts[pts.length - 1]); pts = keep; }
+      ser.push({ name: s.name, axis: s.axis, freq: s.freq, col: MC_COL[j % 4], pts: pts.map((p) => [Date.parse(p[0] + "T00:00:00Z"), p[1]]) });
+    });
+    return { ser, dropped };
+  }
+  function mcDateFmt(t, span) {
+    const o = span <= 100 * 864e5 ? { day: "numeric", month: "short" } : span <= 800 * 864e5 ? { month: "short", year: "2-digit" } : { year: "numeric" };
+    return new Intl.DateTimeFormat("id-ID", Object.assign({ timeZone: "UTC" }, o)).format(new Date(t));
+  }
   function mcChart(c) {
-    const ser = (c.series || []).filter((s) => s.values && s.values.length);
-    if (!ser.length) return '<article class="mc-chart"><h3>' + esc(c.title) + '</h3><p class="mc-empty">Data belum tersedia.</p></article>';
-    const W = 360, H = 180, L = 36, R = ser.some((s) => s.axis === "r") ? 40 : 10, T = 8, B = 22, n = c.labels.length;
-    const ax = (side) => { const v = ser.filter((s) => (s.axis === "r") === (side === "r")).flatMap((s) => s.values).concat(c.ref != null && side === "l" ? [c.ref] : []); if (!v.length) return null; let lo = Math.min(...v), hi = Math.max(...v); if (c.type === "bar") { lo = Math.min(0, lo); hi = Math.max(0, hi); } const pad = (hi - lo) * .08 || 1; return { lo: lo - (c.type === "bar" ? 0 : pad), hi: hi + pad }; };
+    const key = mcRegion + ":" + c.id, r = mcRange[key] || "1y";
+    const rng = '<div class="mc-rng" role="group" aria-label="Rentang waktu ' + esc(c.title) + '">' + MC_RNG.map(([v, t]) => '<button type="button" data-rng="' + v + '" aria-pressed="' + (v === r) + '">' + t + "</button>").join("") + "</div>";
+    const head = '<h3><span>' + esc(c.title) + "</span>" + (c.sample ? '<span class="mc-tag sample">Contoh</span>' : "") + '</h3><p class="u">' + esc(c.unit) + "</p>" + rng;
+    const { ser, dropped } = MACRO && MACRO.axes ? mcSlice(c, r) : { ser: [], dropped: [] };
+    if (!ser.length) {
+      const fq = [...new Set((c.series || []).map((s) => MC_FREQ[s.freq]).filter(Boolean))].join(" dan ");
+      const msg = r === "1d" ? "Rentang 1D butuh data intraday, yang belum tersedia untuk indikator ini." : "Data " + (fq || "") + " tidak cukup untuk rentang " + r.toUpperCase() + ". Pilih rentang yang lebih panjang.";
+      delete mcView[c.id];
+      return '<article class="mc-chart" data-chart="' + esc(c.id) + '">' + head + '<p class="mc-empty">' + msg + "</p></article>";
+    }
+    const W = 360, H = 180, L = 36, R = ser.some((s) => s.axis === "r") ? 40 : 10, T = 8, B = 22;
+    const t0 = Math.min(...ser.map((s) => s.pts[0][0])), t1 = Math.max(...ser.map((s) => s.pts[s.pts.length - 1][0])), span = Math.max(t1 - t0, 1);
+    const isBar = c.type === "bar", nBar = isBar ? ser[0].pts.length : 0, bw = isBar ? (W - L - R) / nBar : 0;
+    const ax = (side) => { const v = ser.filter((s) => (s.axis === "r") === (side === "r")).flatMap((s) => s.pts.map((p) => p[1])).concat(c.ref != null && side === "l" ? [c.ref] : []); if (!v.length) return null; let lo = Math.min(...v), hi = Math.max(...v); if (isBar) { lo = Math.min(0, lo); hi = Math.max(0, hi); } const pad = (hi - lo) * .08 || 1; return { lo: lo - (isBar ? 0 : pad), hi: hi + pad }; };
     const A = { l: ax("l"), r: ax("r") };
-    const X = (i) => L + (n === 1 ? 0 : i / (n - 1)) * (W - L - R), bw = (W - L - R) / n;
-    const XB = (i) => L + bw * i + bw / 2;
-    const Y = (v, s) => { const a = A[s] || A.l; return T + (1 - (v - a.lo) / (a.hi - a.lo)) * (H - T - B); };
+    if (!A.l) A.l = A.r;
+    const X = (t) => L + (t - t0) / span * (W - L - R), XB = (i) => L + bw * i + bw / 2;
+    const Y = (v, sd) => { const a = A[sd] || A.l; return T + (1 - (v - a.lo) / (a.hi - a.lo)) * (H - T - B); };
     const dec = (a) => a && a.hi - a.lo < 10 ? 1 : 0;
     let g = "";
     [0, .5, 1].forEach((f) => { const a = A.l, v = a.lo + (a.hi - a.lo) * f, y = Y(v, "l"); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + nfId(v, dec(a)) + "</text>";
       if (A.r) { const vr = A.r.lo + (A.r.hi - A.r.lo) * f; g += '<text x="' + (W - R + 5) + '" y="' + (y + 3).toFixed(1) + '">' + nfId(vr, dec(A.r)) + "</text>"; } });
-    if (c.ref != null) { const y = Y(c.ref, "l"); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width="1"/>'; }
-    [0, Math.floor((n - 1) / 2), n - 1].forEach((i) => { g += '<text x="' + (c.type === "bar" ? XB(i) : X(i)).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 && c.type !== "bar" ? "start" : i === n - 1 && c.type !== "bar" ? "end" : "middle") + '">' + esc(c.labels[i]) + "</text>"; });
-    if (c.type === "bar") {
-      const s = ser[0], y0 = Y(0, "l");
-      s.values.forEach((v, i) => { const y = Y(v, "l"); g += '<rect x="' + (XB(i) - bw * .32).toFixed(1) + '" y="' + Math.min(y, y0).toFixed(1) + '" width="' + (bw * .64).toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - y)).toFixed(1) + '" rx="2" fill="' + (v < 0 ? "var(--badge-down-text)" : "var(--acc)") + '" opacity=".85"/>'; });
+    if (c.ref != null) { const y = Y(c.ref, "l"); if (y >= T && y <= H - B) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width="1"/>'; }
+    if (isBar) {
+      const pts = ser[0].pts, idx = [0, Math.floor((nBar - 1) / 2), nBar - 1];
+      [...new Set(idx)].forEach((i) => { g += '<text x="' + XB(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + mcDateFmt(pts[i][0], Math.max(span, 101 * 864e5)) + "</text>"; });
+      const y0 = Y(0, "l");
+      pts.forEach((p, i) => { const y = Y(p[1], "l"); g += '<rect x="' + (XB(i) - bw * .32).toFixed(1) + '" y="' + Math.min(y, y0).toFixed(1) + '" width="' + Math.max(1, bw * .64).toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - y)).toFixed(1) + '" rx="1.5" fill="' + (p[1] < 0 ? "var(--badge-down-text)" : "var(--acc)") + '" opacity=".85"/>'; });
     } else {
-      ser.forEach((s, j) => { const pts = s.values.map((v, i) => X(i).toFixed(1) + "," + Y(v, s.axis === "r" ? "r" : "l").toFixed(1)).join(" ");
-        g += '<polyline points="' + pts + '" fill="none" stroke="' + MC_COL[j % 4] + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' + (s.axis === "r" ? ' stroke-dasharray="5 3"' : "") + "/>"; });
+      [[t0, "start"], [t0 + span / 2, "middle"], [t1, "end"]].forEach(([t, an]) => { g += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + an + '">' + mcDateFmt(t, span) + "</text>"; });
+      ser.forEach((s) => { g += '<polyline points="' + s.pts.map((p) => X(p[0]).toFixed(1) + "," + Y(p[1], s.axis === "r" ? "r" : "l").toFixed(1)).join(" ") + '" fill="none" stroke="' + s.col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' + (s.axis === "r" ? ' stroke-dasharray="5 3"' : "") + "/>"; });
     }
+    g += '<line class="mc-cross" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>';
     g += '<rect class="mc-hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/>';
-    const desc = c.title + ", " + c.unit + ". " + ser.map((s) => s.name + " terakhir " + nfId(s.values[s.values.length - 1], 2)).join("; ") + ".";
-    return '<article class="mc-chart" data-chart="' + esc(c.id) + '"><h3><span>' + esc(c.title) + "</span>" + (c.sample ? '<span class="mc-tag sample">Contoh</span>' : "") + '</h3><p class="u">' + esc(c.unit) + "</p>" +
+    mcView[c.id] = { ser, t0, span, isBar, L, W: W - L - R };
+    const desc = c.title + ", " + c.unit + ", rentang " + r.toUpperCase() + ". " + ser.map((s) => s.name + " terakhir " + nfId(s.pts[s.pts.length - 1][1], 2)).join("; ") + ".";
+    return '<article class="mc-chart" data-chart="' + esc(c.id) + '">' + head +
       '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(desc) + '">' + g + "</svg>" +
-      '<ul class="mc-leg">' + ser.map((s, j) => '<li><i class="' + (s.axis === "r" ? "dash" : "") + '" style="background:' + (c.type === "bar" ? "var(--acc)" : MC_COL[j % 4]) + ";color:" + MC_COL[j % 4] + '"></i>' + esc(s.name) + (s.axis === "r" ? " (sumbu kanan)" : "") + "</li>").join("") + "</ul>" +
+      '<ul class="mc-leg">' + ser.map((s) => '<li><i class="' + (s.axis === "r" ? "dash" : "") + '" style="background:' + (isBar ? "var(--acc)" : s.col) + ";color:" + s.col + '"></i>' + esc(s.name) + (s.axis === "r" ? " (sumbu kanan)" : "") + "</li>").join("") +
+      dropped.map((s) => '<li class="off">' + esc(s.name) + " (data " + MC_FREQ[s.freq] + ", tidak tampil di rentang ini)</li>").join("") + "</ul>" +
       '<p class="mc-src">Sumber: ' + esc(c.source) + '</p><div class="mc-tip" hidden></div></article>';
   }
   function mcPickHTML() {
@@ -2000,6 +2053,10 @@ html[data-view="hp"].is-dark { background: #05080d; }
     return "﻿" + rows.map((r2) => r2.map(q).join(";")).join("\r\n");
   }
   $("mc-root").addEventListener("click", async (e) => {
+    const rb = e.target.closest("[data-rng]");
+    if (rb) { const art = rb.closest(".mc-chart"), c = (macroData(mcRegion) || { charts: [] }).charts.find((x) => x.id === art.dataset.chart); if (!c) return;
+      mcRange[mcRegion + ":" + c.id] = rb.dataset.rng; try { localStorage.setItem("destranomic.macroRange", JSON.stringify(mcRange)); } catch (er) {}
+      art.outerHTML = mcChart(c); const nb = document.querySelector('.mc-chart[data-chart="' + c.id + '"] [data-rng="' + rb.dataset.rng + '"]'); if (nb) nb.focus(); return; }
     const p = e.target.closest("[data-pick]");
     if (p) { mcRegion = p.dataset.pick; try { localStorage.setItem("destranomic.macro", mcRegion); } catch (er) {} renderMacro(); if (p.classList.contains("mc-opt")) window.scrollTo(0, 0); return; }
     if (e.target.closest("[data-mc-back]")) { mcRegion = null; try { localStorage.removeItem("destranomic.macro"); } catch (er) {} renderMacro(); window.scrollTo(0, 0); return; }
@@ -2016,15 +2073,18 @@ html[data-view="hp"].is-dark { background: #05080d; }
   });
   $("mc-root").addEventListener("pointermove", (e) => {
     const hit = e.target.closest(".mc-hit"), art = e.target.closest(".mc-chart");
-    document.querySelectorAll(".mc-tip").forEach((t) => { if (!art || t.parentNode !== art) t.hidden = true; });
+    document.querySelectorAll(".mc-chart").forEach((a2) => { if (a2 !== art || !hit) { const t = a2.querySelector(".mc-tip"), x = a2.querySelector(".mc-cross"); if (t) t.hidden = true; if (x) x.setAttribute("visibility", "hidden"); } });
     if (!hit || !art) return;
-    const c = (macroData(mcRegion) || { charts: [] }).charts.find((x) => x.id === art.dataset.chart); if (!c) return;
+    const v = mcView[art.dataset.chart]; if (!v) return;
     const svg = hit.ownerSVGElement, bb = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
-    const x = (e.clientX - bb.left) / bb.width * vb.width, L = +hit.getAttribute("x"), w = +hit.getAttribute("width"), n = c.labels.length;
-    const i = Math.max(0, Math.min(n - 1, c.type === "bar" ? Math.floor((x - L) / w * n) : Math.round((x - L) / w * (n - 1))));
+    const x = Math.max(v.L, Math.min(v.L + v.W, (e.clientX - bb.left) / bb.width * vb.width));
+    let t, rows;
+    if (v.isBar) { const pts = v.ser[0].pts, i = Math.max(0, Math.min(pts.length - 1, Math.floor((x - v.L) / v.W * pts.length))); t = pts[i][0]; rows = [v.ser[0].name + " " + nfId(pts[i][1], 2)]; }
+    else { t = v.t0 + (x - v.L) / v.W * v.span; rows = v.ser.map((s) => { let best = s.pts[0]; for (const p of s.pts) if (Math.abs(p[0] - t) < Math.abs(best[0] - t)) best = p; return s.name + " " + nfId(best[1], 2); }); }
+    const cr = art.querySelector(".mc-cross"); if (cr && !v.isBar) { cr.setAttribute("x1", x.toFixed(1)); cr.setAttribute("x2", x.toFixed(1)); cr.setAttribute("visibility", "visible"); }
     const tip = art.querySelector(".mc-tip"), ab = art.getBoundingClientRect();
-    tip.textContent = c.labels[i] + " · " + c.series.map((s) => s.name + " " + nfId(s.values[i], 2)).join(" · ");
-    tip.style.left = (e.clientX - ab.left) + "px"; tip.style.top = (e.clientY - ab.top) + "px"; tip.hidden = false;
+    tip.textContent = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(t)) + " · " + rows.join(" · ");
+    tip.style.left = Math.max(80, Math.min(ab.width - 80, e.clientX - ab.left)) + "px"; tip.style.top = (e.clientY - ab.top) + "px"; tip.hidden = false;
   });
   $("mc-root").addEventListener("pointerleave", () => document.querySelectorAll(".mc-tip").forEach((t) => { t.hidden = true; }));
   
