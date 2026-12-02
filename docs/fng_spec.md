@@ -15,7 +15,7 @@ ATURAN DATA (WAJIB)
   tanggal aslinya. Jika tidak ada sama sekali, tulis "data belum tersedia"
   dan keluarkan indikator itu dari rata-rata sub-indeks.
 - Jangan pakai sumber berbayar (Bloomberg Terminal, Refinitiv, CDS, IBPA, dsb).
-- Waktu pembaruan: setiap Senin dan Kamis, setelah pukul 17:00 WIB (hemat token).
+- Waktu pembaruan: setiap hari bursa (Senin–Jumat) pukul 17:03 WIB.
 
 SKALA ZONA
 0–19 Ketakutan Ekstrem | 20–39 Takut | 40–59 Netral | 60–79 Serakah |
