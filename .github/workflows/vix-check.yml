@@ -1,0 +1,15 @@
+name: Cek sumber VIX (sementara)
+on: workflow_dispatch
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import sys; sys.path.insert(0, "scripts")
+          import update_harga as u
+          v, e = u.fetch_vix()
+          print("ERR", e)
+          if v: print("VIX", v["price"], v["prev"], v["pct"], v["asof"], v["source"], len(v["c"]), v["c"][-5:])
+          PY

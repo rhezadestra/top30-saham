@@ -41,6 +41,61 @@ def fetch(code, interval="5m", rng="1d", symbol=None):
     return None, last
 
 
+CBOE_HIST = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+CBOE_QUOTE = "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json"
+
+
+def get(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def fetch_vix(days=63):
+    """VIX: penutupan harian (Cboe VIX_History.csv) + harga tertunda 15 menit (Cboe delayed quote).
+    Jika Cboe gagal, pakai Yahoo ^VIX. Hasil: {price, prev, pct, asof, t[], c[], source}."""
+    errs = []
+    t, c = [], []
+    try:
+        rows = [ln.split(",") for ln in get(CBOE_HIST).strip().splitlines()[1:]]
+        for r in rows[-days:]:
+            m, d, y = (int(x) for x in r[0].split("/"))
+            t.append(int(datetime(y, m, d, 16, 0, tzinfo=timezone(timedelta(hours=-5))).timestamp()))
+            c.append(round(float(r[4]), 2))
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"cboe csv: {type(e).__name__}: {e}")
+        t, c = [], []
+    price = prev = pct = asof = None
+    try:
+        q = json.loads(get(CBOE_QUOTE)).get("data") or {}
+        price = q.get("current_price") or q.get("close")
+        prev = q.get("prev_day_close")
+        pct = q.get("price_change_percent")
+        lt = q.get("last_trade_time")
+        if lt:
+            asof = datetime.fromisoformat(lt).replace(tzinfo=timezone(timedelta(hours=-5))).astimezone(WIB).isoformat(timespec="seconds")
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"cboe quote: {type(e).__name__}: {e}")
+    src = "Cboe (tertunda ±15 menit)"
+    if len(c) < 2 or price is None:
+        res, err = fetch("VIX", interval="1d", rng="3mo", symbol="%5EVIX")
+        row = parse(res) if res else None
+        if row:
+            if len(c) < 2:
+                t, c = row["t"], row["c"]
+            if price is None:
+                price, prev, pct, asof = row["price"], row["prev"], row["pct"], row["asof"]
+            src = "Cboe + Yahoo Finance" if len(c) >= 2 and price is not None and errs else "Yahoo Finance"
+        else:
+            errs.append(f"yahoo: {err}")
+    if len(c) < 2 or price is None:
+        return None, "; ".join(errs) or "tanpa data"
+    if pct is None and prev:
+        pct = round((price - prev) / prev * 100, 2)
+    return {"price": round(float(price), 2), "prev": prev, "pct": round(float(pct), 2) if pct is not None else None,
+            "asof": asof or datetime.fromtimestamp(t[-1], WIB).isoformat(timespec="seconds"), "t": t, "c": c, "source": src}, None
+
+
 def parse(res):
     meta = res.get("meta", {})
     ts = res.get("timestamp") or []
@@ -100,16 +155,11 @@ def main():
             if code in old.get("tickers", {}) and len(out) < args.limit:
                 out[code] = old["tickers"][code]  # pertahankan data lama jika gagal sekali
         time.sleep(0.4)
-    # Indeks volatilitas CBOE (VIX): harga terakhir + penutupan harian 3 bulan, untuk tab Psychology.
-    vix = old.get("vix")
-    res, err = fetch("VIX", interval="1d", rng="3mo", symbol="%5EVIX")
-    row = parse(res) if res else None
-    if row:
-        row.pop("volume", None)
-        row["asof"] = datetime.fromtimestamp(res.get("meta", {}).get("regularMarketTime") or row["t"][-1], WIB).isoformat(timespec="seconds")
-        vix = row
-    else:
-        errs["^VIX"] = err or "tanpa data"
+    # Indeks volatilitas CBOE (VIX) untuk tab Psychology: sumber utama Cboe (resmi), cadangan Yahoo.
+    vix, verr = fetch_vix()
+    if not vix:
+        vix = old.get("vix")
+        errs["^VIX"] = verr
     payload = {"updated": datetime.now(WIB).isoformat(timespec="seconds"), "source": "Yahoo Finance (tertunda ±10 menit)",
                "ok": len(out) - sum(1 for c in errs if c in out), "errors": errs, "tickers": out}
     if vix:
