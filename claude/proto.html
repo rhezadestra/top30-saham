@@ -306,6 +306,11 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .rep { display: grid; gap: 10px; }
 .rep-head h2 { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.15; }
 .rep-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; }
+.kt { margin: 0; padding: 12px 14px 12px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--surface); }
+.kt h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 16px; color: var(--accent); }
+.kt ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
+.kt li.neg { color: var(--regulasi); }
+.kt li.neg strong { color: var(--regulasi); }
 .rep-sum { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 14.5px; }
 .scores { display: flex; flex-wrap: wrap; gap: 6px; }
 .scores span { font-family: var(--font-data); font-size: 12.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
@@ -1089,6 +1094,7 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     const secs = (r.sections || []).map((x, i) => "<details open" + (x.id === "redflag" ? ' class="neg-sec"' : "") + "><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + mdToHtml(x.md, x.id) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("AI Research") + "</p></div>" +
+      ((r.takeaways || []).length ? '<section class="kt"><h3>Key Takeaways</h3><ol>' + r.takeaways.map((t) => "<li" + (isNeg(t) ? ' class="neg"' : "") + ">" + inlineMd(t) + "</li>").join("") + "</ol></section>" : "") +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + '<p class="neg-key"><i></i>Red box = bearish view, risk, or negative sentiment</p>' + secs +
       (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
       '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Back</button></div>' +
@@ -1177,7 +1183,12 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     body.push(para(run(r.kode + " Research Report · " + (r.nama || "")), "Title"));
     const sc = r.skor || {};
     body.push(para(run(fmtFull(r.at) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : ""), { c: "4A586A", sz: 18 })));
+    if ((r.takeaways || []).length) {
+      body.push(para(run("Key Takeaways", { b: true, c: "2447C7", sz: 28 }), "Heading1"));
+      r.takeaways.forEach((t, k) => body.push(para(run((k + 1) + ".\t", { b: true, c: "2447C7" }) + inl(t, isNeg(t) ? { c: "B13A22" } : {}), null, '<w:spacing w:after="80"/><w:ind w:left="360" w:hanging="360"/>')));
+    }
     if (r.ringkas) body.push(para(inl(r.ringkas, { i: true }), null, '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>'));
+    if ((r.takeaways || []).length) body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
     const RED = "C0392B";
     const BD = (sd) => '<w:' + sd + ' w:val="single" w:sz="12" w:space="4" w:color="' + RED + '"/>';
     const negP = '<w:pBdr>' + BD("top") + BD("left") + BD("bottom") + BD("right") + '</w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="FDECEA"/>';

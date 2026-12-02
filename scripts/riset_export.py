@@ -151,6 +151,10 @@ def to_docx(r, path):
         meta.add_run(f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5")
     for run in meta.runs:
         run.font.color.rgb = RGBColor(0x4A, 0x58, 0x6A)
+    for i, x in enumerate(r.get("takeaways") or [], 1):
+        if i == 1:
+            doc.add_heading("Key Takeaways", 1)
+        fill(doc.add_paragraph(style="List Number"), x)
     if r.get("ringkas"):
         p = doc.add_paragraph()
         fill(p, r["ringkas"])
@@ -207,7 +211,7 @@ def to_pdf(r, path):
     from reportlab.lib.units import mm
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.platypus import ListFlowable, ListItem, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     base, bold = "Helvetica", "Helvetica-Bold"
     for reg, bd in (("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),):
@@ -275,10 +279,21 @@ def to_pdf(r, path):
         return out
     story = [Paragraph(escape(f"{r['kode']} Research Report · {r.get('nama', '')}"), S["title"])]
     sk = r.get("skor") or {}
-    meta = when(r["at"]) + " · Riset AI" + (f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5" if sk else "")
+    meta = when(r["at"]) + " · AI Research" + (f" · Red flag score {sk.get('redflag', '-')}/10 · Management score {sk.get('manajemen', '-')}/5" if sk else "")
     story.append(Paragraph(escape(meta), S["meta"]))
+    tk = r.get("takeaways") or []
+    if tk:
+        story.append(Paragraph("Key Takeaways", ParagraphStyle("kt", parent=S["h1"], textColor=colors.HexColor("#2447C7"))))
+        kst = ParagraphStyle("ktp", parent=S["p"], fontSize=10, leading=14.5, spaceAfter=5, leftIndent=14, firstLineIndent=-14)
+        for i, x in enumerate(tk, 1):
+            neg = bool(NEG_RE.search(x)) and not BULL_START.search(x)
+            col = ' color="#B13A22"' if neg else ""
+            story.append(Paragraph(f'<font color="#2447C7"><b>{i}.</b></font>&nbsp;&nbsp;<font{col}>{inline(x)}</font>', kst))
+        story.append(Spacer(1, 6))
     if r.get("ringkas"):
         story.append(Paragraph(inline(r["ringkas"]), S["sum"]))
+    if tk:
+        story.append(PageBreak())
     for n, s in enumerate(r.get("sections", []), 1):
         story.append(Paragraph(escape(f"{n}. {title_of(s)}"), S["h1"]))
         sec_flow = []
