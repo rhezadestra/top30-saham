@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T14:10:01+07:00",
+ "updated": "2026-12-02T14:13:01+07:00",
  "window": {
-  "start": "2026-12-01T14:10:01+07:00",
-  "end": "2026-12-02T14:10:01+07:00",
+  "start": "2026-12-01T14:13:01+07:00",
+  "end": "2026-12-02T14:13:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 178,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 125
+   "items": 57,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1695,28 +1701,6 @@
    ]
   },
   {
-   "id": "d3bf2cb48d22",
-   "title": "DBS Soroti Kerentanan Ekonomi Indonesia meski Ekspor Melonjak",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Indonesia mencatat penurunan peringkat tertajam dalam pemetaan kerentanan makro di antara 27 negara berkembang yang dilakukan DBS Group Research. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:12:00+07:00",
-     "url": "https://www.idxchannel.com/economics/dbs-soroti-kerentanan-ekonomi-indonesia-meski-ekspor-melonjak",
-     "title": "DBS Soroti Kerentanan Ekonomi Indonesia meski Ekspor Melonjak"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-01T14:12:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONXI4djBTQzVoSGswUXJ2d2ZYbmVoaWJoRHZJeXRYVVZXSVV6a2RZUXNGU0NmTmxiNHp5RGI3WHhQa20tNGdjM0NYbzJnR29TMjcwVm1kbTBNWHlMZWpibGlyUFVMT3dMN1R2dzN1VFk4WWNldXZyLUdIUXRDaWFEdGJwdXMxUlBuNkxSZW4yaU52UDFfQjYwQndlUnZzVXZ5bUHSAaQBQVVfeXFMTUR6dWc1UndrZ0xlRTRia1ctcmNEOU9ZcmgzZTVveTJMRUFJTjlNYkNhZEd0NW1NbWJpNnMtV19UaEU0S0RxMTltdUREV3pXWGJ2N21SUUZsenp3VWEtREhVc3V2Y3NvX1l1bXBCdXc0cnlFZzktOWRTM0FUUzFkTFBTRm1DLXNPRk1fV3ljaXVJel82MS1TV285bzRXdUw2ODE2bDI?oc=5",
-     "title": "DBS Soroti Kerentanan Ekonomi Indonesia meski Ekspor Melonjak"
-    }
-   ]
-  },
-  {
    "id": "0264f8835fa0",
    "title": "Manufaktur Ekspansif per November 2026, Permintaan Domestik dan Ekspor Menguat",
    "category": "Aksi korporasi",
@@ -2903,6 +2887,22 @@
      "time": "2026-12-01T14:15:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMTdwbExZdno1YnRuemZjMmxoUzNPTmNqUXJ3NWVqakVMZTZkMjEtZVF6TmN6clROaVVQT3gzVmViOXJuQU5yYkFHRGRfN0dBcmJja2NyQXFfOHcyc01XS2JGdXFDTHR1N0h1M0JtT0ZrN1VMbXFYM2tITTFsZXB5X0l0d0NxWDYtTUc3aU9hUFNDT2tJcVFQRlg2UzVyM01qTzNTMFB3?oc=5",
      "title": "Keamanan Data Seller Jadi Fokus Blibli (BELI), Sertifikasi ISO Diperluas"
+    }
+   ]
+  },
+  {
+   "id": "d094f8a120c0",
+   "title": "Inflasi November 2026 Melandai, Pemerintah Masih Waspadai Tekanan Harga Pangan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T14:04:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMVRpX3cxWTlhZ1UtSlVyVnI3ai1NRWFNTG9vek54Um1HLUhEU3F6MlNBNzhLT0M5WU9oOHJWcDV6bFREMmtOT3NSaE5RaGZzZU16eEJtUjROam1LMzQwdkZNYlA2WDd2bEtZYXZxaEZWX3ZJOFdkUWxsdzhMVWk3S1ZmYkNXajgxQVZnTjNENm9iUXRqY1pQbTBYZl82WWJNci1hNURqTnJsTlczbHZtXy1pN3VQT25URDVPMmdoLWR1REsyUXVTNzlZaHnSAasBQVVfeXFMT25HU01iYkt3LXhLWFlDZ08zUHRwUjViZlp2VTFqUjNDbnM3YXc2aFItWnRlUTVxYWFaLU5GR0I1LWZZTVNLUWIyVW05OHQ0eVBMc1R5ZGhrTWhWcldhSXlmd1lOTlB5bkVubU5EX2ljbGNUeG1BVTNzcUNYRG1TdEhBZUkyekNIaGVIS2lxWkRCOGtjS2IyR0ZNdUlLRUdnQXRQWWxlUWN0U3hN?oc=5",
+     "title": "Inflasi November 2026 Melandai, Pemerintah Masih Waspadai Tekanan Harga Pangan"
     }
    ]
   },
