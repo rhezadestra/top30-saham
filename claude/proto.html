@@ -848,14 +848,14 @@ body.psych-on { background: var(--bg); }
 @media (max-width: 599px) { .trend { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Compact sub-nav + brand uppercase ---------- */
-.controls { padding-block: 6px; box-shadow: 0 2px 8px rgba(46,125,50,.10); }
+.controls { padding-block: 10px; box-shadow: 0 2px 8px rgba(46,125,50,.10); }
 .controls > .gutter { gap: 6px !important; }
 .controls .search input { padding: 7px 12px; font-size: 14px; }
 .controls .tab { padding: 4px 10px; font-size: 13px; }
-.controls .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.controls .chips { flex-wrap: wrap; gap: 6px; padding-top: 2px; }
 .controls .chips::-webkit-scrollbar { display: none; }
 .controls .chip { padding: 3px 10px; font-size: 12px; white-space: nowrap; flex: 0 0 auto; }
-@media (min-width: 900px) { .controls > .gutter { grid-template-columns: minmax(220px, 340px) auto 1fr; align-items: center; } .controls .sortbar { margin: 0; } }
+@media (min-width: 900px) { .controls > .gutter { grid-template-columns: minmax(220px, 340px) 1fr; align-items: center; } .controls .sortbar { margin: 0; } .controls .chips { grid-column: 1 / -1; } }
 .brand b, .side-brand b { text-transform: uppercase; letter-spacing: .06em; }
 
 </style>
