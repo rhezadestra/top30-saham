@@ -1023,6 +1023,8 @@ html[data-view="hp"].is-dark { background: #05080d; }
 .mc-chart.mc-big svg { height: 320px; }
 .mc-chart.mc-big .mc-empty { min-height: 320px; }
 @media (max-width: 767px) { .mc-dhead { grid-template-columns: minmax(0, 1fr); } .mc-chart.mc-big svg { height: 220px; } }
+.mc-last { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.mc-lastd { font-size: 11px; color: var(--muted); }
 </style>
 
 <header class="bar">
@@ -2021,7 +2023,7 @@ html[data-view="hp"].is-dark { background: #05080d; }
     const desc = c.title + ", " + c.unit + ", rentang " + r.toUpperCase() + ". " + ser.map((s) => s.name + " terakhir " + nfId(s.pts[s.pts.length - 1][1], 2)).join("; ") + ".";
     return '<article class="mc-chart' + (big ? " mc-big" : "") + '" data-chart="' + esc(c.id) + '">' + head +
       '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(desc) + '">' + g + "</svg>" +
-      '<ul class="mc-leg">' + ser.map((s) => '<li><i class="' + (s.axis === "r" ? "dash" : "") + '" style="background:' + (isBar ? "var(--acc)" : s.col) + ";color:" + s.col + '"></i>' + esc(s.name) + (s.axis === "r" ? " (sumbu kanan)" : "") + "</li>").join("") +
+      '<ul class="mc-leg">' + ser.map((s) => '<li><i class="' + (s.axis === "r" ? "dash" : "") + '" style="background:' + (isBar ? "var(--acc)" : s.col) + ";color:" + s.col + '"></i>' + esc(s.name) + (s.axis === "r" ? " (sumbu kanan)" : "") + ' <b class="mc-last">' + nfId(s.pts[s.pts.length - 1][1], 2) + '</b> <span class="mc-lastd">' + new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(s.pts[s.pts.length - 1][0])) + "</span></li>").join("") +
       dropped.map((s) => '<li class="off">' + esc(s.name) + " (data " + MC_FREQ[s.freq] + ", tidak tampil di rentang ini)</li>").join("") + "</ul>" +
       '<p class="mc-src">Sumber: ' + esc(c.source) + '</p><div class="mc-tip" hidden></div></article>';
   }
