@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T11:19:40+07:00",
+ "updated": "2026-12-02T11:22:41+07:00",
  "window": {
-  "start": "2026-12-01T11:19:40+07:00",
-  "end": "2026-12-02T11:19:40+07:00",
+  "start": "2026-12-01T11:22:41+07:00",
+  "end": "2026-12-02T11:22:41+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,23 +37,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 258
+   "items": 231
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 65
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 71,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 123
+   "items": 124
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -468,6 +471,54 @@
    ]
   },
   {
+   "id": "f33de45028a8",
+   "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton",
+   "category": "Kinerja",
+   "tickers": [
+    "RKAB"
+   ],
+   "summary": "Kementerian ESDM menargetkan kuota produksi batu bara dalam RKAB 2027 tidak melampaui 700 juta ton.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T16:09:34+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129427/rkab-2027-batu-bara-tak-lebih-700-juta-ton-nikel-250-juta-ton",
+     "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T16:44:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSVF4d1l1SjBOV1NKYnE0WXU3LVUtZlhIYVV5bHFhTXMxZmdjZ1c2THJyVnhRZk5hdk9JQllTQ0tpZlA0d2FTYkJLNHU2MERQNWY4bHVkYmJ2Q1oxYWlXOC1xQXhmR291RWxzSGtUNlNyOEI0WFJKdXlWR0pFLWJ1M0MxS0gyM1lVMGY4ZWV1SlBVYmlHQ1RvV3BsU3ZsXzljemdQZ1RpRkpHYzFNR1REa0tXUTM4VGl5?oc=5",
+     "title": "RKAB 2027: ESDM Pangkas Produksi Bijih Nikel, Maksimal 250 Juta Ton"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T18:59:02+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNGljeHktUmROcTVZdlNZVGg4RTdxblJkeVVQdFZTQURHbG9xdTFSaDNhOHdHRUlPMmhZQXV6RVp2cjdQei1fd0J4ZF81M2hMNmRyRXdpZ0tEQlFCdmYyTjlPb2p0MFJsaXBmZ1p2Sm53cnRva29obl9rOVM0WkpLSHRmVjkwcG1jeDJDTmZnTjhBQzlVMFprVHIyYkVqNDMxYUFCRmdoaF9xQjB1RFpXQkF6SXJ5UQ?oc=5",
+     "title": "ESDM Sebut Target Produksi Batu Bara 2027 di Level 700 Juta Ton"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T20:08:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOGEyUTJMR3laWElZUUYxSTh5LTg1LVBBb2huWUY2NHdGOUhKOEpyVmtwSmJxMWxtNVVOTlM4NDFZNmtmbHlGam4xWVV4WW9XSUEtSWVoWXZianBUT2MyczZWeHYtaUZQSGZuM3d0d3l1UlpQZDRUbDdkbWlhQmNJMWRUVi1PeG5fTlFFdVVVdXY3c2M0V2R0a1BSSQ?oc=5",
+     "title": "Produksi Batu Bara 2026 Diperkirakan Kurang dari 700 Juta Ton"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T11:12:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/target-produksi-batu-bara-2027-sekitar-700-juta-ton-apa-artinya-bagi-emiten",
+     "title": "Target Produksi Batu Bara 2027 Sekitar 700 Juta Ton, Apa Artinya bagi Emiten?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T11:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNTA0VTN3NUpKbDVmSGdQamh4ZDRPTEY4Z1FUUWtJcVFET0RSLUZWZTlITGtRZllzeWVKdExLTXpxdDc4dnpCdXVnYW5nRWJlckJmd0haUkVoejdCR1FiRlhDZ2w3LW9iVGo3cFduYmUtUW1JX3RTZHV4WElCOWxCWVF4Rm91SW1Sc1hfVVl0bklpN3VSUDhwQnZoVWRSMzM3QXBWWWl1MV9HRVFRZHFZU0tudnTSAboBQVVfeXFMT1M3WFF1aHg2SjZtQ0FJUzVJQjJPWUt2RzZLaHhQclFsMFFGZlFyVHVLazduZkR3X1VlMlhZWnVrRTN0Sm5vTl9yZzVlS1VqS3ZkZ0d1dTFQX0NRaHk4Mnk0djBDVnBoblNoYW5TV003WDZwNEU2alRpWld1b0NGZ3ZIeGI2MHB1dXlIRThxV0FrTWtrcFlDVG5MaUJmNzd4eGIyVGhLRk1YMzRmUHNkUGdkSDZaZ1dGTEFR?oc=5",
+     "title": "Target Produksi Batu Bara 2027 Sekitar 700 Juta Ton, Apa Artinya bagi Emiten?"
+    }
+   ]
+  },
+  {
    "id": "b7a86f7b0cff",
    "title": "Breaking! Neraca Perdagangan Indonesia Surplus US$1,65 Miliar Oktober 2026",
    "category": "Makro",
@@ -510,48 +561,6 @@
      "time": "2026-12-01T16:55:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQV08zN01jLXBFR25WZDNmc3NjdEtJR3VFS2dxTHhiWjFpbE50endZUExoMTN5ZG9hbUtxTHFNallYY0tQVldOWlZUTnhBLXBjeW1kOE9LSnpaWllJcDJsQlZIWEVrN1UzUnZEdzcwSzA0RGlNU1JIUDdvMGFBd3JhUHdsZ1RwNmF3NHFCZzVCNEc3d1htcDFfenc2ckI2aU9pZkhHVVVsdnFyLXFNNTE5NmUtbVpTZnlMTG1adzJ2NU9hdGFiR2lTOE5nY3BNeDJJUmZn?oc=5",
      "title": "Defisit Neraca Perdagangan Migas RI Membengkak Jadi US$27,76 Miliar hingga Oktober 2026"
-    }
-   ]
-  },
-  {
-   "id": "f33de45028a8",
-   "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton",
-   "category": "Kinerja",
-   "tickers": [
-    "RKAB"
-   ],
-   "summary": "Kementerian ESDM menargetkan kuota produksi batu bara dalam RKAB 2027 tidak melampaui 700 juta ton.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-01T16:09:34+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129427/rkab-2027-batu-bara-tak-lebih-700-juta-ton-nikel-250-juta-ton",
-     "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T16:44:42+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSVF4d1l1SjBOV1NKYnE0WXU3LVUtZlhIYVV5bHFhTXMxZmdjZ1c2THJyVnhRZk5hdk9JQllTQ0tpZlA0d2FTYkJLNHU2MERQNWY4bHVkYmJ2Q1oxYWlXOC1xQXhmR291RWxzSGtUNlNyOEI0WFJKdXlWR0pFLWJ1M0MxS0gyM1lVMGY4ZWV1SlBVYmlHQ1RvV3BsU3ZsXzljemdQZ1RpRkpHYzFNR1REa0tXUTM4VGl5?oc=5",
-     "title": "RKAB 2027: ESDM Pangkas Produksi Bijih Nikel, Maksimal 250 Juta Ton"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T18:59:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNGljeHktUmROcTVZdlNZVGg4RTdxblJkeVVQdFZTQURHbG9xdTFSaDNhOHdHRUlPMmhZQXV6RVp2cjdQei1fd0J4ZF81M2hMNmRyRXdpZ0tEQlFCdmYyTjlPb2p0MFJsaXBmZ1p2Sm53cnRva29obl9rOVM0WkpLSHRmVjkwcG1jeDJDTmZnTjhBQzlVMFprVHIyYkVqNDMxYUFCRmdoaF9xQjB1RFpXQkF6SXJ5UQ?oc=5",
-     "title": "ESDM Sebut Target Produksi Batu Bara 2027 di Level 700 Juta Ton"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T20:08:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOGEyUTJMR3laWElZUUYxSTh5LTg1LVBBb2huWUY2NHdGOUhKOEpyVmtwSmJxMWxtNVVOTlM4NDFZNmtmbHlGam4xWVV4WW9XSUEtSWVoWXZianBUT2MyczZWeHYtaUZQSGZuM3d0d3l1UlpQZDRUbDdkbWlhQmNJMWRUVi1PeG5fTlFFdVVVdXY3c2M0V2R0a1BSSQ?oc=5",
-     "title": "Produksi Batu Bara 2026 Diperkirakan Kurang dari 700 Juta Ton"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T11:12:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/target-produksi-batu-bara-2027-sekitar-700-juta-ton-apa-artinya-bagi-emiten",
-     "title": "Target Produksi Batu Bara 2027 Sekitar 700 Juta Ton, Apa Artinya bagi Emiten?"
     }
    ]
   },
@@ -659,6 +668,46 @@
    ]
   },
   {
+   "id": "30afcc5d72f1",
+   "title": "Investor Legendaris Warren Buffett Meninggal Dunia pada Usia 96 Tahun",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Profil Warren Buffett, Investor Legendaris yang Meninggal Dunia di Usia 96 Tahun. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T06:24:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUHZvMmFiWVIzaE1scnFGZFlIVHMyN051UVJhLVowWXVfNzMwQnVNWDRabFVLZnhvLWliYzRiS2JNbDNpYUM2T3RtUkNrWEJISk5uR3NlMEFmRmdrSjhFQlNESFlHS09VMjF1a1c3VXZscmN0MVJ1T1p5d1IxV2lROHFrZXBUS1N0anF3dmdQYWtsSDZ3a1E2YjdIUXNwRFFDMFp6dTZ0X3hXQ29o0gGyAUFVX3lxTE45UzBDQTg4bnltRDFYRC1CWm5GTG5KVFFFeWV0QmJ4S1hNbDdSbDJhdXdzVEhfRkplRWJ1eGhOMGxTajc1QWRZaTBPU2lEdHd3Rm1LZWFGMy1tanZFejN3eWVvT2xtSVlBSDRvX2tBQXpSeXFvXzNmNGpBRXhQTkQwZzZtbVc1MUJiZHRtaUVETmFTaXdBRnBoRmtCVkVzZVBtMFhiQ2FIdEdCT3pEc3RXU1E?oc=5",
+     "title": "Investor Legendaris Warren Buffett Meninggal Dunia pada Usia 96 Tahun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T07:18:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/profil-warren-buffett-investor-legendaris-yang-meninggal-dunia-di-usia-96-tahun",
+     "title": "Profil Warren Buffett, Investor Legendaris yang Meninggal Dunia di Usia 96 Tahun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T07:18:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZ3Vjbmg3TWZ0Ulk4OWExY0xQZkdSOWFnYi1rSXZLSEN0VGtuTFYtc1JPTFFJUHF3RkxUaDdXRzJvOUxBdFRhUWtqQkptRUozRU4xd0hOVGxYa05ncDVlUHVqLTZvc0dxOHo4d2V6WU9aSGhMU2FhdDJINElkaVl0SGFJMU1xY1dOQTF4SF9wMzlJTTJfbk1EbGx4S0VBMkNhYzFlTi05WlFGellvTjdPNUozcVhaejFObEHSAb8BQVVfeXFMTkxtSV80ZEhEdW1IMkZqWVJMLVI4NFYwQmhSbGNoVjBySVdZX0tYSndQb0c0M2R3QlFNQ1BhUDZtVDN5OENJUEpaeDg0VHk3X0c4cTh5bFA1LUVCQnpuZTBiVUxfcEJqZlBnbXpSMGJKTDhXb2RNZlNTSUYzV3RVZkx2cGdZZVFmbDQxbzZrWUx1cVowR2hmQmlZM2lFZ3lVS1hrVWpyOUtIODczbktQbzZ4dUZGZDhFN21hNXFiTDg?oc=5",
+     "title": "Profil Warren Buffett, Investor Legendaris yang Meninggal Dunia di Usia 96 Tahun"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-02T08:51:40+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261202084902-17-790312/investor-legendaris-warren-buffett-meninggal-dunia-di-usia-96-tahun",
+     "title": "Investor Legendaris Warren Buffett Meninggal Dunia di Usia 96 Tahun"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-02T10:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQTM2WW1jYzF4ZVNmelhvT3I3M042cll1NTVDaEhMWV9uSVVDSkNmcGZ6X0JqT0FaMGpQS0lKc0NSNEkza2xZZnZTdzVmbVBsYkloV1RPaGc0ZkREbDN1dHZueTVkN0VpblgtZUhuX0J4b2J1VHkxZ0l5d0Z2bmhGOVNwbEo1RmpDVWVoQ1hrVnZ5MU5qS3c?oc=5",
+     "title": "Mengenang Sosok Investor Legendaris Warren Buffett"
+    }
+   ]
+  },
+  {
    "id": "40edd981ad57",
    "title": "Bumi Atsiri Prima (BUAT) Patok Harga IPO Rp168 per Saham",
    "category": "Aksi korporasi",
@@ -727,40 +776,6 @@
      "time": "2026-12-01T18:19:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZkhHTlpPOGp5cU4xMHFvbl8yY21LcGhoczM4QWdrd3hLWnNidUJKcWsxektzWi1xOUgtbXNoRUJWZkFRM3dYQlhENDI0TTBtUnNXQ3NJY0x5YnFMOElBdjJqcUNxR2NQQm1MRVo4ckhQMXF6OG5SanR6ZGNGTWdPV1ppX3NZM3dHaTZSMk00WW1VcHlPUS1SaGU0cjBlUmwxMWlFdV9FWTFuR25kcUp3MzlYc0huUHFl0gGwAUFVX3lxTE1Ob2kxT3VKR0JBVGczTTVpOHQ2MWdwY3c3cG95U0F0NnJ0bER6dy13bm9CNkhMLURCdjEzV19zYXdqanB2RXpNUXVTelg5NE1XNDJIM0NkUlNuVjk0WHpSZERoQUtJQVVaMFFQUVNWWEVoU0VnVVQ3RkRlMmU3ejNqVW1Cb1ZHUmVmR0syRzBUa3dkdFBDUTRKdm11X05YVER4VTBmNGpEd1EtaVo1Sk1L?oc=5",
      "title": "Alamtri Resources (ADRO) Bagikan Dividen Interim US$ 350 Juta, Simak Prospek Sahamnya"
-    }
-   ]
-  },
-  {
-   "id": "30afcc5d72f1",
-   "title": "Investor Legendaris Warren Buffett Meninggal Dunia pada Usia 96 Tahun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Profil Warren Buffett, Investor Legendaris yang Meninggal Dunia di Usia 96 Tahun. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T06:24:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUHZvMmFiWVIzaE1scnFGZFlIVHMyN051UVJhLVowWXVfNzMwQnVNWDRabFVLZnhvLWliYzRiS2JNbDNpYUM2T3RtUkNrWEJISk5uR3NlMEFmRmdrSjhFQlNESFlHS09VMjF1a1c3VXZscmN0MVJ1T1p5d1IxV2lROHFrZXBUS1N0anF3dmdQYWtsSDZ3a1E2YjdIUXNwRFFDMFp6dTZ0X3hXQ29o0gGyAUFVX3lxTE45UzBDQTg4bnltRDFYRC1CWm5GTG5KVFFFeWV0QmJ4S1hNbDdSbDJhdXdzVEhfRkplRWJ1eGhOMGxTajc1QWRZaTBPU2lEdHd3Rm1LZWFGMy1tanZFejN3eWVvT2xtSVlBSDRvX2tBQXpSeXFvXzNmNGpBRXhQTkQwZzZtbVc1MUJiZHRtaUVETmFTaXdBRnBoRmtCVkVzZVBtMFhiQ2FIdEdCT3pEc3RXU1E?oc=5",
-     "title": "Investor Legendaris Warren Buffett Meninggal Dunia pada Usia 96 Tahun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T07:18:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/profil-warren-buffett-investor-legendaris-yang-meninggal-dunia-di-usia-96-tahun",
-     "title": "Profil Warren Buffett, Investor Legendaris yang Meninggal Dunia di Usia 96 Tahun"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-02T08:51:40+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261202084902-17-790312/investor-legendaris-warren-buffett-meninggal-dunia-di-usia-96-tahun",
-     "title": "Investor Legendaris Warren Buffett Meninggal Dunia di Usia 96 Tahun"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T10:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQTM2WW1jYzF4ZVNmelhvT3I3M042cll1NTVDaEhMWV9uSVVDSkNmcGZ6X0JqT0FaMGpQS0lKc0NSNEkza2xZZnZTdzVmbVBsYkloV1RPaGc0ZkREbDN1dHZueTVkN0VpblgtZUhuX0J4b2J1VHkxZ0l5d0Z2bmhGOVNwbEo1RmpDVWVoQ1hrVnZ5MU5qS3c?oc=5",
-     "title": "Mengenang Sosok Investor Legendaris Warren Buffett"
     }
    ]
   },
@@ -908,6 +923,36 @@
    ]
   },
   {
+   "id": "3ac3060d6711",
+   "title": "Astra Agro (AALI) Hentikan Buyback Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "AALI"
+   ],
+   "summary": "Akhiri Buyback, AALI Serap 39,41 Juta Saham (Foto: dok AALI)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T21:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5xRHg3bGVlMDZvdW9fWDVXRGs3eW1XS1huNHBJNnJNbHRPcVprQmNReUtsZWdBZ0hScGZoZWNLaFNtdjIwZGVzenhzck41Q0psS1JoeG84YjVSU2E3ZmZneEZqWXNkVDBTb3BnY29SRkN6VGxEaTJHc0FKdm8?oc=5",
+     "title": "Astra Agro (AALI) Hentikan Buyback Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T10:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/akhiri-buyback-aali-serap-3941-juta-saham",
+     "title": "Akhiri Buyback, AALI Serap 39,41 Juta Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T10:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNYy1yV1BqM1VPWkdoNDE0dVBfbFVRYjVteWpRWHFyVmRURk5tNExzbDJpQUstWVRrdGxZUF9BbU5RcThUdU5xQW1pUVUxMGVYOG9XejVYS2w5RHFoSnBPblZFcm9JcWx3N1pqVEM4MkUzOHY1bGU5SkxXeUNNZ3BpRTZFalFnWVXSAYwBQVVfeXFMT2tkRVlyREtxcGs0Z083LUFuclllRW9XeFhKZGhCQ28zQlNqRGJYZmFqRmMwV21UMzBvbjlkOTZwaUpuTDRGSGswWGgxY0JZaXFBcy1FcHFGSDRHRGlkQllBLXdGeUFIcVgwZks2MDlJMjE4cno5UlVjQWgtT0t3NVdNY00zeFVsVlliSEQ?oc=5",
+     "title": "Akhiri Buyback, AALI Serap 39,41 Juta Saham"
+    }
+   ]
+  },
+  {
    "id": "bff6a7a68776",
    "title": "Kala Unilever (UNVR) Tulis Ulang Peta Bisnisnya Lewat Divestasi",
    "category": "Aksi korporasi",
@@ -1050,30 +1095,6 @@
      "time": "2026-12-01T15:22:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbmdNVjd1cnVZQXB2RlNrdXZpNEdQSkhsRmxrWlVwV25yREZkclN4V0lsQ1B4U29XVmRybWgyNlJoUFdheUF0R1RvNmQ0aGhncG9XWGFoWjVHeFhOMExzb0t5RHJYZGppcFhleEF5SDJwUDJmYWE2OXZpOUh4ZUlyMW1UUV95OERiOVhyai1UbkszMFAwaURsLUxPaVVBeXczUTl4SmotVFJLbXVRV0hnNnItT3VaTUHSAbwBQVVfeXFMTjdvVnlWYWpia1cyNW1YNmc1dmkzMmViVTd4MkVIc1gxbUc3SEZ0YmpqRURIdXk4UGc3bGoxS2pWbzh4UHl5X3hwQVFSUXdSVHJURzZjRVg1OUdYUlRRV0VxWHFjQlAwYTZsQVdxTV9neEpoeUlSSVhmRm5nRW9iWTN3bGtIUlBGMmYxaUdkUmwzTmdsbGNsbzQtTmFlWXJVUEx2VUswd0wyU1h2MTlDakt4ZG5IU1ZXM0owVWw?oc=5",
      "title": "Airlangga Yakin Mundurnya Pandu Sjahrir dari Danantara Tak berdampak ke Ekonomi"
-    }
-   ]
-  },
-  {
-   "id": "3ac3060d6711",
-   "title": "Astra Agro (AALI) Hentikan Buyback Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "AALI"
-   ],
-   "summary": "Akhiri Buyback, AALI Serap 39,41 Juta Saham (Foto: dok AALI)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T21:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5xRHg3bGVlMDZvdW9fWDVXRGs3eW1XS1huNHBJNnJNbHRPcVprQmNReUtsZWdBZ0hScGZoZWNLaFNtdjIwZGVzenhzck41Q0psS1JoeG84YjVSU2E3ZmZneEZqWXNkVDBTb3BnY29SRkN6VGxEaTJHc0FKdm8?oc=5",
-     "title": "Astra Agro (AALI) Hentikan Buyback Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T10:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/akhiri-buyback-aali-serap-3941-juta-saham",
-     "title": "Akhiri Buyback, AALI Serap 39,41 Juta Saham"
     }
    ]
   },
@@ -1288,6 +1309,62 @@
    ]
   },
   {
+   "id": "2333a8046b8c",
+   "title": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027?",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027? (Foto: Getty Images)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T06:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/momentum-laba-emiten-komoditas-melemah-bagaimana-peluang-2027",
+     "title": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T06:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTDcybTVWOGhmOWVkeGl3SXNtRG1hRDNKcmRIaFZ1YWRFZXY3LW5MYXlFNDl6NkJzcHMxQV9NelQ3SEtTcW5jMzl0dUU0Z1o1a3ZqMXVFRGNYWHBvVXdhaVc2aFl1V3Nxbkk5MnBtUExPUm1YdF9md2lObW5PeXhZcGhGZUxieWZjUG9hbGJEbVJ3QjZJYVBFaEh6Si0ybG5Eb1HSAacBQVVfeXFMT1otbk1PVUhUem9XbFlmZHdlU2RtX0NxUkdIZFFkTHctOC1sQlpvdk5CQzBzOFIweGZzVUpJRDNvVHRtUnloQ3Yyeng5VWRPb2ZEaVhKMWsxNmtFcC1EWWFDTHdhOVZBTjhBYWNOTWVWV3FNRDBMbVRKTHhicDd1elpCeTNnRUJOUHpBYWc5MmN6YWtxVGlRNGI1eE5BNlhYWGZQWnBUWVk?oc=5",
+     "title": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T06:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaDRmcWhzNms4TFhDU05LNkNkUTFSWkFBLVlKTllPNDM3SkFPZXh0dHlKTElBZ1NCLVE4VG9Gd01qaHQxMmE2V2R3czgweDUwNm1QY2I4TEwwbjNiTGlFTndVNmhrQTFSYzA2QkRGcVhXbkt3bEw5d3JWQXQ0YmJsZ2NoV3I2RUNVeloxbGRKM1c3ancwWHhXSFV5MTAyQ1dsNG9ELdIBpwFBVV95cUxPWi1uTU9VSFR6b1dsWWZkd2VTZG1fQ3FSR0hkUWRMdy04LWxCWm92TkJDMHM4UjB4ZnNVSklEM29UdG1SeWhDdjJ6eDlVZE9vZkRpWEoxazE2a0VwLURZYUNMd2E5VkFOOEFhY05NZVZXcU1EMExtVEpMeGJwN3V6WkJ5M2dFQk5QekFhZzkyY3pha3FUaVE0YjV4TkE2WFhYZlBacFRZWQ?oc=5",
+     "title": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027?"
+    }
+   ]
+  },
+  {
+   "id": "8f8ef9c9d01e",
+   "title": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T07:25:00+07:00",
+     "url": "https://www.idxchannel.com/economics/pelanggan-data-center-perlu-tarif-keekonomian-berpeluang-kembangkan-skema-investasi-bersama",
+     "title": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T07:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZHJkazBFR1pZc05UWG85TnRLaF9ra1J2VllnOGJ1TkZjLUczdnVoOWRiUWlra20yZDhwMlF0V0JYLTFYclF4U2NadUxBODh0dGtvdXdEakRzWkhrLVFkWTg4bEY1OUZLMDViWjFxbGhhTzU2N242RzRweTZPM3lfdzlib1hiQnNHNXhZZFZVel9yY1N5T3hMRDFicDcyZXFjUmtXMkQ5dTBFWUZsY3phbGNpNXhaaVdydTUxeFBKU011ZVpKdllr?oc=5",
+     "title": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T07:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZHJkazBFR1pZc05UWG85TnRLaF9ra1J2VllnOGJ1TkZjLUczdnVoOWRiUWlra20yZDhwMlF0V0JYLTFYclF4U2NadUxBODh0dGtvdXdEakRzWkhrLVFkWTg4bEY1OUZLMDViWjFxbGhhTzU2N242RzRweTZPM3lfdzlib1hiQnNHNXhZZFZVel9yY1N5T3hMRDFicDcyZXFjUmtXMkQ5dTBFWUZsY3phbGNpNXhaaVdydTUxeFBKU011ZVpKdllr0gHMAUFVX3lxTE5Sak5NSzFiVHM4QXBrc3RiR2czZ1lKWEIzU2hWT0tsajRBdjZ2eGJHSE5DcDFodGcwTmx0ZDlZYS1oalZMNkNtR1ZvNEI4bU5EeDBvaW43VURIeW5zRjNlR3Q5UUJVRVJhSU50dVpwN2U1Ny16UHR5dXNLV2VKbHhURVBKUzdadEptQnB3dW5xc1QteWF5V1d3RXFaR2NVeTdrcGlHNk9NQVJNV2s5WDAtV0dmNkFfQ0xyRGRlS3JKMjJpSWxOWTVHeVFWTQ?oc=5",
+     "title": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama"
+    }
+   ]
+  },
+  {
    "id": "bff277180bd3",
    "title": "Sepakat dengan Danantara, Pramono Targetkan Proyek PSEL Bantargebang Dibangun Mulai 2027",
    "category": "Makro",
@@ -1368,6 +1445,30 @@
      "time": "2026-12-01T11:37:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUmM5R0wyandtZUVnNlktU1lUZUZMSW1nU09GSzRrZURubDZoU2Vpb1JjOXdBdjlFS3lIZWF5cm5Ua3plOGRJSGNaelY2dTRPLUpOWjJfU05VakFwM3pkMmQwOFAxYmN4MFBqdjJoUlVUQ1ZaV3hLMVVCVUs4WDlqa2h3YU9fY0lFWW5QZWhhRXltOVBnWkVETGhON2piTTgteEdYNERsQ1RkZkIwRW52dVdyQzI1b1lYbkc00gG-AUFVX3lxTE1nZHlnSWx5NjQzaVFOVW85VUJBTEpBc2xLNlFUZVBaMkZRaVhJb3d4cEp3RHhqN3dYSjkydVo4MnJZemhjQ2ZXZGluZHJDaHBGQ0ZDdHZTeG04M09hQm9FZURDdVp6Z0FiUDJwT0NZQTVuWmZCSTgtVWhSMVdCZjFRTUZ0WEN5T0tDUTlVeGxRYnBncjlTdUhPZ2xCbWlDbVBKOGxzWndKU0I5RG40bmtJNVZaUXVKOWlDaHhLWVE?oc=5",
      "title": "Harga Patokan Ekspor dan Referensi Emas Turun pada Periode Pertama Desember 2026"
+    }
+   ]
+  },
+  {
+   "id": "42a886531edb",
+   "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MTEL"
+   ],
+   "summary": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027 (Foto: dok MTEL)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T09:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mtel-berencana-buyback-rp500-miliar-hingga-februari-2027",
+     "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T09:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNa2Z1TjRGdFd1TDJuOGM3Y3VMaFV4OU13V2JOVGlCMUh2T0pzcGhucnJUaHQzM21hX1E5aVlTTy1CdDNYMFhqWEg0WGFBSmQ5b0p1NE1UZGdsd0FtdUpRUUlWdmNaVTE2TVl4Uk5mel9OU3lNcEN6VGVDTlhreU4zLWNDRE9LOEY3LW5fR3hjYkJGU28waUtuQ3NXVdIBoAFBVV95cUxORHZPUmpienVWUlc5bklyUjN3TjFoelBUamp0bHE0cFNqdFQ1aEdOdkRsRUhuVTQ0YmU2aVB3UE9KVmsza0dqLVFyRGQwSm0wTXBlSUJGcjg1aHpkSGJwR1ppTVBMVVhUUHFEOFN6cG51ZnNSSVdiVGl6N1YzOHRGZmVpY3Q4S21QbUJBMGlGQUpob1gxbU9iUWpkcjk5OTNS?oc=5",
+     "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027"
     }
    ]
   },
@@ -1462,24 +1563,24 @@
    ]
   },
   {
-   "id": "2333a8046b8c",
-   "title": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027?",
+   "id": "e7fc0070f04a",
+   "title": "Tambah Armada, ASSA Kantongi Pembiayaan Rp300 Miliar dari Bank Nano Syariah",
    "category": "Kinerja",
    "tickers": [],
-   "summary": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027? (Foto: Getty Images)",
+   "summary": "Tambah Armada, ASSA Kantongi Pembiayaan Rp300 Miliar dari Bank Nano Syariah (Foto: dok ASSA)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-02T06:45:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/momentum-laba-emiten-komoditas-melemah-bagaimana-peluang-2027",
-     "title": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027?"
+     "time": "2026-12-02T11:06:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tambah-armada-assa-kantongi-pembiayaan-rp300-miliar-dari-bank-nano-syariah",
+     "title": "Tambah Armada, ASSA Kantongi Pembiayaan Rp300 Miliar dari Bank Nano Syariah"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-02T06:45:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTDcybTVWOGhmOWVkeGl3SXNtRG1hRDNKcmRIaFZ1YWRFZXY3LW5MYXlFNDl6NkJzcHMxQV9NelQ3SEtTcW5jMzl0dUU0Z1o1a3ZqMXVFRGNYWHBvVXdhaVc2aFl1V3Nxbkk5MnBtUExPUm1YdF9md2lObW5PeXhZcGhGZUxieWZjUG9hbGJEbVJ3QjZJYVBFaEh6Si0ybG5Eb1HSAacBQVVfeXFMT1otbk1PVUhUem9XbFlmZHdlU2RtX0NxUkdIZFFkTHctOC1sQlpvdk5CQzBzOFIweGZzVUpJRDNvVHRtUnloQ3Yyeng5VWRPb2ZEaVhKMWsxNmtFcC1EWWFDTHdhOVZBTjhBYWNOTWVWV3FNRDBMbVRKTHhicDd1elpCeTNnRUJOUHpBYWc5MmN6YWtxVGlRNGI1eE5BNlhYWGZQWnBUWVk?oc=5",
-     "title": "Momentum Laba Emiten Komoditas Melemah, Bagaimana Peluang 2027?"
+     "time": "2026-12-02T11:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQODJlSlFoN3VHRlZveDcyY3lDQlhMWnpmT2N6OWVDU1FkVE1YSnptdUEzUlJRQ1psTFd1Smp1UFA2a2pfWFBHczBiWUtjRnR5RHZXUVlxQVlGbG5ubGlFUGs2MWFtbXV3QnFQWk9NazFRRjdRYVpqc3pQSS1pNVlDejE3d3NTOEtyR0lJdzQ0R1VLRHRQcWxnVXAyS19PdnlPZU9fOXlEM1pTQjQ5Z2h2Q2l3RdIBuAFBVV95cUxNdUl2Rl9QNHhGcm5jMU9LZ2tJc19CR3B5VnlYQV9vbUphTVpGRXFMUnk4Y3RWZ2FWUDZQV3VmN0lYZUdyXzJhLXBGNEVQcFlGYkVzam8xb1RzNnJzTUlUNmM3bTlldDZFYU5TTFZxN09wTUd5ZmFsZmpKeVpZckRGeTVuTUJmYTQ4S1pzZGRYdnBsNkRSQm5ocmVpclNPYWVfYmVKZmlaT1VnenlOdm01THJ4cDhzc2hh?oc=5",
+     "title": "Tambah Armada, ASSA Kantongi Pembiayaan Rp300 Miliar dari Bank Nano Syariah"
     }
    ]
   },
@@ -1581,6 +1682,28 @@
    ]
   },
   {
+   "id": "2e9f997db9e1",
+   "title": "PHE Gelar PHE VISTA 2026 Untuk Perkuat Kolaborasi, Rantai Pasok dan Inovasi Hulu Migas",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "PHE Gelar PHE VISTA 2026 Untuk Perkuat Kolaborasi, Rantai Pasok dan Inovasi Hulu Migas. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T10:51:00+07:00",
+     "url": "https://www.idxchannel.com/economics/phe-gelar-phe-vista-2026-untuk-perkuat-kolaborasi-rantai-pasok-dan-inovasi-hulu-migas",
+     "title": "PHE Gelar PHE VISTA 2026 Untuk Perkuat Kolaborasi, Rantai Pasok dan Inovasi Hulu Migas"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T10:51:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNenhuanpBZTNwNml5SF85bW53N0RYQXFNS1JNazNqOVFBc2VzVG9XLTJaLTZQZlBaVmExM09zNUcxeTVzM1U2X2JsMTZIYnRWU2w4QUt1WjNONHRFSVpwd2NyUHE0bXRSckVManh0dUdGLTR3SHlYdGVxejF2SWZHSk1XX3NkcDBfS1AtRS1mbnN2MDVhUEtuT0Q3UlgtZklUT0xRZXgyYXVLNzc0SUEyTEVSOUNuWlFMbmdCYVhCUdIBxAFBVV95cUxNR0V2a3pOWnZ6MTVWcmdJYi1COE1wVUIzVE1BTjVQNU9FcThkWmU5M1pGZEVSb1Y2bXJXelRDbGhaV0daU2J6bEUtUlY2alc1RklYRDFVbTRaY0pVNjVDUEVQSXpFOFJHNkRGdlExSFRFTVNxV3labGFJM3FxN1FMSWxPV1lBV2o2NTRhVnBvWTVPaHZWMFdpTUZsa2ZpaVVQSjJ3YmNlNFdPZjNrQk8yRFFhdUJxX241ejlER1AyTFNtb2tx?oc=5",
+     "title": "PHE Gelar PHE VISTA 2026 Untuk Perkuat Kolaborasi, Rantai Pasok dan Inovasi Hulu Migas"
+    }
+   ]
+  },
+  {
    "id": "a14d1f54b344",
    "title": "Inklusi Syariah Renda, Sun Life dan Bank Muamalat Perluas Pasar Asuransi Syariah",
    "category": "Makro",
@@ -1603,6 +1726,50 @@
    ]
   },
   {
+   "id": "822b0226e468",
+   "title": "Warren Buffett Berpulang: Dari Pemburu Saham Murah hingga Pemilik Bisnis Hebat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Warren Buffett Berpulang: Dari Pemburu Saham Murah hingga Pemilik Bisnis Hebat. (Foto: Investopedia)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T10:02:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/warren-buffett-berpulang-dari-pemburu-saham-murah-hingga-pemilik-bisnis-hebat",
+     "title": "Warren Buffett Berpulang: Dari Pemburu Saham Murah hingga Pemilik Bisnis Hebat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T10:02:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZUhsamU5TGFtc05pQkdwekpxT3JRQTREaFkwbU9mUUwyY0dEd0FtcEg3WEdtUGVVZjhkbFF1ZXhvV2pEOXdRc29WT1V2NUJmWkRBVWJ0OTBSeFkzQTZTRGh6V0FZX1dmWTVCWjUwYW5MZ1RFTm1INWRiN0VFOVU5UFhDQ1B3VVE0RzQyNTR5R1YxT2FZU193bHIyUWlTMm1QTUY5NUVnS2xIa1otbE9OMUY4Sm55YWs?oc=5",
+     "title": "Warren Buffett Berpulang: Dari Pemburu Saham Murah hingga Pemilik Bisnis Hebat"
+    }
+   ]
+  },
+  {
+   "id": "872a598c4cd4",
+   "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS. (Foto: Reuters)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T09:24:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bursa-asia-menguat-lagi-ditopang-reli-saham-chip-as",
+     "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T09:24:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTFNLclJaaXJsZ1V3RXU3ZGJTdm9zM3FBeHp1dktoek84SlZXamF1Q2lTcHBYRjhBTDYwLXdWbV9TRXlIbWJvVy1GUFVjRjFLLWo1YnlDaUNKRlFhbms3VHExVzEwcm5wdy1aSk1vREZIanlSYnpxVXdPZXRQa2ZxbWxxaGhzckVOR2FiNjRBa1NLVXJQ0gGaAUFVX3lxTE5Za3N6dTV2dzdLWFVMb0hJa0JBd2FpQV9leFIxdEo2R0NwdHNHR2ZKUmJISjFFQjNvS0xfRDdqV3FrLTZmNGJCbmFfTGpycXFNUExtOWJnZnpnQ0p1WHIxZlVzNlNESVlVc1U4dlZVVHRjRERGNTJkd1BvS3NXYzcwdnMweG40SS13YU1McEo1QW03VGdQaWExQmc?oc=5",
+     "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS"
+    }
+   ]
+  },
+  {
    "id": "9e643a0d4197",
    "title": "Harga Pertamax Dorong Inflasi Juni Naik",
    "category": "Makro",
@@ -1621,28 +1788,6 @@
      "time": "2026-12-02T07:44:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5tWlI1U25RMmQ0RWVmZFhpN3g0enllVDVTYnl3dVU0eHNmWllFTndfY1RJWlZpNTF3TFY0d0V0RDVOVzlkalZpZHl5NE1aeEtLUnREdThxRUFjbGdrT2FOSWY2OXVKZw?oc=5",
      "title": "Harga Pangan Bisa Picu Inflasi Juni"
-    }
-   ]
-  },
-  {
-   "id": "8f8ef9c9d01e",
-   "title": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T07:25:00+07:00",
-     "url": "https://www.idxchannel.com/economics/pelanggan-data-center-perlu-tarif-keekonomian-berpeluang-kembangkan-skema-investasi-bersama",
-     "title": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T07:25:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZHJkazBFR1pZc05UWG85TnRLaF9ra1J2VllnOGJ1TkZjLUczdnVoOWRiUWlra20yZDhwMlF0V0JYLTFYclF4U2NadUxBODh0dGtvdXdEakRzWkhrLVFkWTg4bEY1OUZLMDViWjFxbGhhTzU2N242RzRweTZPM3lfdzlib1hiQnNHNXhZZFZVel9yY1N5T3hMRDFicDcyZXFjUmtXMkQ5dTBFWUZsY3phbGNpNXhaaVdydTUxeFBKU011ZVpKdllr?oc=5",
-     "title": "Pelanggan Data Center Perlu Tarif Keekonomian, Berpeluang Kembangkan Skema Investasi Bersama"
     }
    ]
   },
@@ -1889,28 +2034,6 @@
    ]
   },
   {
-   "id": "afe7e38716d2",
-   "title": "RI Alami Deflasi 0,04%pada November 2026, Daging Ayam Jadi Pendorong!",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "BPS mencatat deflasi 0,04% pada November 2026, dipicu oleh penurunan harga makanan dan perawatan pribadi. Inflasi year to date mencapai 2,36%.i",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T11:21:05+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201110353-17-790034/ri-alami-deflasi-004pada-november-2026-daging-ayam-jadi-pendorong",
-     "title": "RI Alami Deflasi 0,04%pada November 2026, Daging Ayam Jadi Pendorong!"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-01T11:21:05+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261201110353-17-790034/ri-alami-deflasi-004-pada-november-2026-daging-ayam-jadi-pendorong",
-     "title": "RI Alami Deflasi 0,04% pada November 2026, Daging Ayam Jadi Pendorong!"
-    }
-   ]
-  },
-  {
    "id": "1013f7e0032f",
    "title": "Bank BJB Tawarkan Sukuk ST017, Imbal Hasil Tertinggi 7,05%",
    "category": "Aksi korporasi",
@@ -1958,24 +2081,6 @@
      "time": "2026-12-02T09:50:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqRWswLWRuVHNqWWtsN0hwNVRSc2FfbDZ6NGhDRE9SSmg4TFN0ZjRKWlVfRUhLYmtkZWMtV2RfQWxfSXl1VERPdHZOUjVVOXg4SjJob3owNjYyX3o5SGE1YWdja3dMNzhWSW1XeVJCNnN2RHFacThYdFlUQ3pxckk?oc=5",
      "title": "Cum Date Dividen 2 Emiten Jatuh Hari Ini"
-    }
-   ]
-  },
-  {
-   "id": "42a886531edb",
-   "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MTEL"
-   ],
-   "summary": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027 (Foto: dok MTEL)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mtel-berencana-buyback-rp500-miliar-hingga-februari-2027",
-     "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027"
     }
    ]
   },
@@ -2530,6 +2635,24 @@
    ]
   },
   {
+   "id": "62e6c9afbd4e",
+   "title": "Adira Finance (ADMF) Catat Pembiayaan Investasi Rp5,7 Triliun per Oktober 2026",
+   "category": "Kinerja",
+   "tickers": [
+    "ADMF"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T11:19:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUzRFeXcyQ3NGODV3RUxnLW0wSWI3UzlCdVRDWHJ3aTdLMWFLa1JZRnc1UXFZMGwxcFhjZ0RpM1ZTWWJzMHItNV9BNkRLRnRIYmdDWlhmbDBUS3ItRHFJTGNGWDV3aFdqaDJqMnFLVlk5ak9Nbmo0a2tkYTdGS2JHbXBQc0JBMm5KQ2JUbXdlOUZfRUhwVU9qWFRZUloya05lcHU1YklOeGZIYjNOVE5ibkZZcHpQZEZjQUxuWlUyTGdsT0RlSFA4MQ?oc=5",
+     "title": "Adira Finance (ADMF) Catat Pembiayaan Investasi Rp5,7 Triliun per Oktober 2026"
+    }
+   ]
+  },
+  {
    "id": "79586d3002d3",
    "title": "Biaya Dana Naik, Bank Nobu (NOBU) Hadapi Lonjakan Beban Operasional",
    "category": "Kinerja",
@@ -2544,22 +2667,6 @@
      "time": "2026-12-02T11:10:47+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOd05iY2hKYjRGVjlpMTlvR3k3UUh5bHZOOWozVTM4M1hMOGY4WVUwTlUyWUdLZ0FoQ3c2S1FsVzV0Y01OQnBncWZGTzdyMF9OYlFiQm4ycEthSTE0NThnd2d0aFpvcmtBS0F0cHczUHBZOW1aajZPeURQTmZUS3djQXVaRU4xYmpLcGFWR3l6TVByWE11VDk5bGx5cHc3c3hQdk5adTY4YWUxckw4NWQ0aXQwRmNxaXZYeVE?oc=5",
      "title": "Biaya Dana Naik, Bank Nobu (NOBU) Hadapi Lonjakan Beban Operasional"
-    }
-   ]
-  },
-  {
-   "id": "e7fc0070f04a",
-   "title": "Tambah Armada, ASSA Kantongi Pembiayaan Rp300 Miliar dari Bank Nano Syariah",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Tambah Armada, ASSA Kantongi Pembiayaan Rp300 Miliar dari Bank Nano Syariah (Foto: dok ASSA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T11:06:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tambah-armada-assa-kantongi-pembiayaan-rp300-miliar-dari-bank-nano-syariah",
-     "title": "Tambah Armada, ASSA Kantongi Pembiayaan Rp300 Miliar dari Bank Nano Syariah"
     }
    ]
   },
@@ -3207,22 +3314,6 @@
    ]
   },
   {
-   "id": "2e9f997db9e1",
-   "title": "PHE Gelar PHE VISTA 2026 Untuk Perkuat Kolaborasi, Rantai Pasok dan Inovasi Hulu Migas",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PHE Gelar PHE VISTA 2026 Untuk Perkuat Kolaborasi, Rantai Pasok dan Inovasi Hulu Migas. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T10:51:00+07:00",
-     "url": "https://www.idxchannel.com/economics/phe-gelar-phe-vista-2026-untuk-perkuat-kolaborasi-rantai-pasok-dan-inovasi-hulu-migas",
-     "title": "PHE Gelar PHE VISTA 2026 Untuk Perkuat Kolaborasi, Rantai Pasok dan Inovasi Hulu Migas"
-    }
-   ]
-  },
-  {
    "id": "80d434e76563",
    "title": "Inflasi Melandai, Ancaman Kenaikan Bunga BI Belum Hilang",
    "category": "Makro",
@@ -3271,6 +3362,22 @@
    ]
   },
   {
+   "id": "faee2976525e",
+   "title": "Bukan Cuma Jago Pilih Saham, Ini Mesin Uang yang Membesarkan Kerajaan Warren Buffett",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T10:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZmVqX2Y1ajlkMmpFZnMzV1R0QndfdnNYa3FtV2IxVGpPNE1tMWloV0kxNl91eTdWZFRlT0VfSDlzUkxCOUFWREVkUGNVTVlOb1RWejVJaUZFY0o0VS14UXRiUEdFVGpvYWl3RXdhSFNtTEg3S2NTNHZ1cnFmRXVqbUdTdWZSQnRvY003TFpuc3JwLTYwQ3hzX3Y5eEI5WENYZFdpeThwQnQ3UjVzT2VlNnNacENfRVFHSk5OODFDQdIBxAFBVV95cUxNM1o0c2ZlVUhEUEs3ZG0yVjJXTW5DN3hpMk55WEV0RW1MUTlKVWF5SXRTWDhSNE1MeDRlcjgtNWxvakRrQUFtV0NrYXJFdzZvNWZjbjdVVVl0bGFCenprSUtjcTlRXzdsSFIwVGViUndDaDZHclk3b29wMmFRWWJxMVQwbzBTaWlDNFJKUUhNRUtuVEwzTXZSd1BKM3lsT2staDh0OTR2UHh0eFdWa0kyWFVXMzgyaHFCNkxxdUp2bm1zOVMw?oc=5",
+     "title": "Bukan Cuma Jago Pilih Saham, Ini Mesin Uang yang Membesarkan Kerajaan Warren Buffett"
+    }
+   ]
+  },
+  {
    "id": "243c2d9e4bce",
    "title": "Berkat IEU-CEPA, Ekspor RI ke UE Diproyeksi Melonjak Lebih dari 50%",
    "category": "Makro",
@@ -3303,22 +3410,6 @@
    ]
   },
   {
-   "id": "822b0226e468",
-   "title": "Warren Buffett Berpulang: Dari Pemburu Saham Murah hingga Pemilik Bisnis Hebat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Warren Buffett Berpulang: Dari Pemburu Saham Murah hingga Pemilik Bisnis Hebat. (Foto: Investopedia)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T10:02:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/warren-buffett-berpulang-dari-pemburu-saham-murah-hingga-pemilik-bisnis-hebat",
-     "title": "Warren Buffett Berpulang: Dari Pemburu Saham Murah hingga Pemilik Bisnis Hebat"
-    }
-   ]
-  },
-  {
    "id": "8221038e511d",
    "title": "Harga Acuan Batu Bara (HBA) Awal Desember 2026, Kalori Tinggi Tembus US$136,01 per Ton",
    "category": "Makro",
@@ -3331,22 +3422,6 @@
      "time": "2026-12-02T09:32:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPOXZUWjdzTHNpbGxwVEhXTEJMMDJQbHdydmZJY3k0aXBxekZhUV9WaXFQbC1WZXpqbTdjdERRSFZVLWdOMDRyS21EaFZTZGRRdW1GU01Pa3BIb2dHSEZKd0kzSTl6cG8xZ2V6QmliN2hFN3BneWZhMlVPSGhSeFdtelhaU2EwLUxjb2RQR2ZLeWs5UGtCZk5qR21FWnFKUzRfcjhKd2pMM1plVTZBS0xuNHpYS3c1SVZqTVhFX283N1hXbUFWS2xXaHZQR1Vjdw?oc=5",
      "title": "Harga Acuan Batu Bara (HBA) Awal Desember 2026, Kalori Tinggi Tembus US$136,01 per Ton"
-    }
-   ]
-  },
-  {
-   "id": "872a598c4cd4",
-   "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS. (Foto: Reuters)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:24:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bursa-asia-menguat-lagi-ditopang-reli-saham-chip-as",
-     "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS"
     }
    ]
   },
@@ -4291,22 +4366,6 @@
      "time": "2026-12-01T15:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129416/tiga-besar-negara-tujuan-ekspor-ri-hingga-oktober-china-terbesar",
      "title": "Tiga Besar Negara Tujuan Ekspor RI Hingga Oktober: China Terbesar"
-    }
-   ]
-  },
-  {
-   "id": "6930f7672a2a",
-   "title": "Reksa Dana Bebas Pajak? Ini Ketentuan yang Perlu Dipahami",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T15:23:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRGdhWFZOOHlKQlBZZTFfWlM0V0VYWDZRdGxHZHpmOUE2SHllS1Q5XzlXQ1M2czhZRURIcF9PdDVNSFRGcFZRbTRFS1YyVkpWZGhwMDVQZFdGMkxOWWtPQlVQV0s1UEgyNWY0dmY3d2d6V3kzN2h0dnVzNEFsbExwdVJheVBISXlmamYxcjhJendCWGx2aHFIcg?oc=5",
-     "title": "Reksa Dana Bebas Pajak? Ini Ketentuan yang Perlu Dipahami"
     }
    ]
   }
