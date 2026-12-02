@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-02T14:28:42+07:00",
+ "updated": "2026-12-02T14:31:43+07:00",
  "window": {
-  "start": "2026-12-01T14:28:42+07:00",
-  "end": "2026-12-02T14:28:42+07:00",
+  "start": "2026-12-01T14:31:43+07:00",
+  "end": "2026-12-02T14:31:43+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,23 +37,29 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 239
+   "items": 164,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 72
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 63,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 124
+   "items": 125
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -345,54 +351,6 @@
    ]
   },
   {
-   "id": "f33de45028a8",
-   "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton",
-   "category": "Kinerja",
-   "tickers": [
-    "RKAB"
-   ],
-   "summary": "Kementerian ESDM menargetkan kuota produksi batu bara dalam RKAB 2027 tidak melampaui 700 juta ton.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-01T16:09:34+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129427/rkab-2027-batu-bara-tak-lebih-700-juta-ton-nikel-250-juta-ton",
-     "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T16:44:42+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSVF4d1l1SjBOV1NKYnE0WXU3LVUtZlhIYVV5bHFhTXMxZmdjZ1c2THJyVnhRZk5hdk9JQllTQ0tpZlA0d2FTYkJLNHU2MERQNWY4bHVkYmJ2Q1oxYWlXOC1xQXhmR291RWxzSGtUNlNyOEI0WFJKdXlWR0pFLWJ1M0MxS0gyM1lVMGY4ZWV1SlBVYmlHQ1RvV3BsU3ZsXzljemdQZ1RpRkpHYzFNR1REa0tXUTM4VGl5?oc=5",
-     "title": "RKAB 2027: ESDM Pangkas Produksi Bijih Nikel, Maksimal 250 Juta Ton"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-01T18:59:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNGljeHktUmROcTVZdlNZVGg4RTdxblJkeVVQdFZTQURHbG9xdTFSaDNhOHdHRUlPMmhZQXV6RVp2cjdQei1fd0J4ZF81M2hMNmRyRXdpZ0tEQlFCdmYyTjlPb2p0MFJsaXBmZ1p2Sm53cnRva29obl9rOVM0WkpLSHRmVjkwcG1jeDJDTmZnTjhBQzlVMFprVHIyYkVqNDMxYUFCRmdoaF9xQjB1RFpXQkF6SXJ5UQ?oc=5",
-     "title": "ESDM Sebut Target Produksi Batu Bara 2027 di Level 700 Juta Ton"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T20:08:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOGEyUTJMR3laWElZUUYxSTh5LTg1LVBBb2huWUY2NHdGOUhKOEpyVmtwSmJxMWxtNVVOTlM4NDFZNmtmbHlGam4xWVV4WW9XSUEtSWVoWXZianBUT2MyczZWeHYtaUZQSGZuM3d0d3l1UlpQZDRUbDdkbWlhQmNJMWRUVi1PeG5fTlFFdVVVdXY3c2M0V2R0a1BSSQ?oc=5",
-     "title": "Produksi Batu Bara 2026 Diperkirakan Kurang dari 700 Juta Ton"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T11:12:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/target-produksi-batu-bara-2027-sekitar-700-juta-ton-apa-artinya-bagi-emiten",
-     "title": "Target Produksi Batu Bara 2027 Sekitar 700 Juta Ton, Apa Artinya bagi Emiten?"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T11:12:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNTA0VTN3NUpKbDVmSGdQamh4ZDRPTEY4Z1FUUWtJcVFET0RSLUZWZTlITGtRZllzeWVKdExLTXpxdDc4dnpCdXVnYW5nRWJlckJmd0haUkVoejdCR1FiRlhDZ2w3LW9iVGo3cFduYmUtUW1JX3RTZHV4WElCOWxCWVF4Rm91SW1Sc1hfVVl0bklpN3VSUDhwQnZoVWRSMzM3QXBWWWl1MV9HRVFRZHFZU0tudnTSAboBQVVfeXFMT1M3WFF1aHg2SjZtQ0FJUzVJQjJPWUt2RzZLaHhQclFsMFFGZlFyVHVLazduZkR3X1VlMlhZWnVrRTN0Sm5vTl9yZzVlS1VqS3ZkZ0d1dTFQX0NRaHk4Mnk0djBDVnBoblNoYW5TV003WDZwNEU2alRpWld1b0NGZ3ZIeGI2MHB1dXlIRThxV0FrTWtrcFlDVG5MaUJmNzd4eGIyVGhLRk1YMzRmUHNkUGdkSDZaZ1dGTEFR?oc=5",
-     "title": "Target Produksi Batu Bara 2027 Sekitar 700 Juta Ton, Apa Artinya bagi Emiten?"
-    }
-   ]
-  },
-  {
    "id": "94b311cb4369",
    "title": "PP (PTPP) Ungkap Update Progres Merger dengan Adhi Karya (ADHI)",
    "category": "Aksi korporasi",
@@ -450,6 +408,66 @@
      "time": "2026-12-02T08:46:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMakNnWUxYMHVRVDlVUHZGWXdUbGc2QXk1cGpYVC1jd3UtckFCazRPcDZfdFZfdndwNm9wN2h0ZWE2NXNmVVctUEFoR3h6dW5TUk1Bb21HYUdtZlpjcjIyYzA5Rkw?oc=5",
      "title": "PTPP Kebut Divestasi Aset Rp 5,1 Triliun dan Target Kontrak Baru"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T14:27:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGhDRW44X2E1cEVuOGdXdW5pcGJPTzlmT1B4cGdLRzJ0VDhpNzFBVE5IWGFVVlpJV3p5SzZXa3M1U0t6eFV1eFNwdU96UjJCQzZyWGVyOHljb09QMkdoSUM2eG92ZnZlcmNhdWIwaDI4b0VDX1FjZzZYOF9TOTBCcjNkMHVuUTBQSm5xS0xHRC1PekVHbHZvLXdQU0JuZE42elNJVTNYM3BvaEthZFZ6QUgtUmhORHpxY1Y2Nk04ZEhJOF80?oc=5",
+     "title": "PTPP Jual Seluruh Saham di Bisnis Pengelolaan Air Minum Batam Rp63,5 Miliar"
+    }
+   ]
+  },
+  {
+   "id": "f33de45028a8",
+   "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton",
+   "category": "Kinerja",
+   "tickers": [
+    "RKAB"
+   ],
+   "summary": "Kementerian ESDM menargetkan kuota produksi batu bara dalam RKAB 2027 tidak melampaui 700 juta ton.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-01T16:09:34+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129427/rkab-2027-batu-bara-tak-lebih-700-juta-ton-nikel-250-juta-ton",
+     "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T16:44:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSVF4d1l1SjBOV1NKYnE0WXU3LVUtZlhIYVV5bHFhTXMxZmdjZ1c2THJyVnhRZk5hdk9JQllTQ0tpZlA0d2FTYkJLNHU2MERQNWY4bHVkYmJ2Q1oxYWlXOC1xQXhmR291RWxzSGtUNlNyOEI0WFJKdXlWR0pFLWJ1M0MxS0gyM1lVMGY4ZWV1SlBVYmlHQ1RvV3BsU3ZsXzljemdQZ1RpRkpHYzFNR1REa0tXUTM4VGl5?oc=5",
+     "title": "RKAB 2027: ESDM Pangkas Produksi Bijih Nikel, Maksimal 250 Juta Ton"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-01T18:59:02+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNGljeHktUmROcTVZdlNZVGg4RTdxblJkeVVQdFZTQURHbG9xdTFSaDNhOHdHRUlPMmhZQXV6RVp2cjdQei1fd0J4ZF81M2hMNmRyRXdpZ0tEQlFCdmYyTjlPb2p0MFJsaXBmZ1p2Sm53cnRva29obl9rOVM0WkpLSHRmVjkwcG1jeDJDTmZnTjhBQzlVMFprVHIyYkVqNDMxYUFCRmdoaF9xQjB1RFpXQkF6SXJ5UQ?oc=5",
+     "title": "ESDM Sebut Target Produksi Batu Bara 2027 di Level 700 Juta Ton"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-01T20:08:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOGEyUTJMR3laWElZUUYxSTh5LTg1LVBBb2huWUY2NHdGOUhKOEpyVmtwSmJxMWxtNVVOTlM4NDFZNmtmbHlGam4xWVV4WW9XSUEtSWVoWXZianBUT2MyczZWeHYtaUZQSGZuM3d0d3l1UlpQZDRUbDdkbWlhQmNJMWRUVi1PeG5fTlFFdVVVdXY3c2M0V2R0a1BSSQ?oc=5",
+     "title": "Produksi Batu Bara 2026 Diperkirakan Kurang dari 700 Juta Ton"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T11:12:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/target-produksi-batu-bara-2027-sekitar-700-juta-ton-apa-artinya-bagi-emiten",
+     "title": "Target Produksi Batu Bara 2027 Sekitar 700 Juta Ton, Apa Artinya bagi Emiten?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T11:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNTA0VTN3NUpKbDVmSGdQamh4ZDRPTEY4Z1FUUWtJcVFET0RSLUZWZTlITGtRZllzeWVKdExLTXpxdDc4dnpCdXVnYW5nRWJlckJmd0haUkVoejdCR1FiRlhDZ2w3LW9iVGo3cFduYmUtUW1JX3RTZHV4WElCOWxCWVF4Rm91SW1Sc1hfVVl0bklpN3VSUDhwQnZoVWRSMzM3QXBWWWl1MV9HRVFRZHFZU0tudnTSAboBQVVfeXFMT1M3WFF1aHg2SjZtQ0FJUzVJQjJPWUt2RzZLaHhQclFsMFFGZlFyVHVLazduZkR3X1VlMlhZWnVrRTN0Sm5vTl9yZzVlS1VqS3ZkZ0d1dTFQX0NRaHk4Mnk0djBDVnBoblNoYW5TV003WDZwNEU2alRpWld1b0NGZ3ZIeGI2MHB1dXlIRThxV0FrTWtrcFlDVG5MaUJmNzd4eGIyVGhLRk1YMzRmUHNkUGdkSDZaZ1dGTEFR?oc=5",
+     "title": "Target Produksi Batu Bara 2027 Sekitar 700 Juta Ton, Apa Artinya bagi Emiten?"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-02T14:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129545/produksi-batu-bara-per-oktober-649-juta-ton-dmo-193-juta-ton",
+     "title": "Produksi Batu Bara per Oktober 649 Juta Ton, DMO 193 Juta Ton"
     }
    ]
   },
@@ -532,44 +550,6 @@
      "time": "2026-12-02T10:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQTM2WW1jYzF4ZVNmelhvT3I3M042cll1NTVDaEhMWV9uSVVDSkNmcGZ6X0JqT0FaMGpQS0lKc0NSNEkza2xZZnZTdzVmbVBsYkloV1RPaGc0ZkREbDN1dHZueTVkN0VpblgtZUhuX0J4b2J1VHkxZ0l5d0Z2bmhGOVNwbEo1RmpDVWVoQ1hrVnZ5MU5qS3c?oc=5",
      "title": "Mengenang Sosok Investor Legendaris Warren Buffett"
-    }
-   ]
-  },
-  {
-   "id": "da8389a73d23",
-   "title": "Dividen Jumbo UNVR, Yield Berpotensi Tembus 25%",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNVR",
-    "AADI",
-    "TLKM"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-01T14:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPa1BZQTRSUnRhZjRJd3Q5b0NlTW0yWjdWZVRsUWk0Rm5lYktfM0JHYnA3TW1paTZoM25xSkJQNm5GOW5XLS1lZXEtcFd6eC1KODVXeUpXcDllcjRHRFhfbFBKeW5KRnFiZ04tUUMyQlpDdnA4eFJ6bnBMYUtuRVpydVluQzNoZw?oc=5",
-     "title": "Dividen Jumbo UNVR, Yield Berpotensi Tembus 25%"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T09:07:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZWNEbmF2OUZ4UWJuYy01MWZGRmQxZk12WmE2YU9MQ3VKbkR1ek1CNUlBNnAtcG02ajNoT1hjRUtCbmtJRHd4Z2N2UFRiRzk0SXh3ekJtcllhbkoxWE5DcjFHSEhkTTR1bkpfZXF4Ry1NbU92cG8xVkRfVGRsSlNRd1M1THNkdFN3OTJUZHV0THo0SkZKLTc0LTBoLUhmMC1aZzlFQVBsNFV5V1JJaDFIdlY1ZFI0VkdGTU95WU9yMVJlTnpiLUVlRWN1WmJlTnFJdlE?oc=5",
-     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T09:07:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOTFhb3R6Z2JyeGFoT29lYWRlNkVFdWVTLUVXMFFENkhTeTA3bm5ITFY1Y1RDcnppSzdqMTRNMzlBQjh4d011YnppQllYTVROMTZzTks3UFk1ekhLeHBpZHRmRnhIRS01NFlPOWc0d1JwWUxHcW1CRUpDS2tzejBlRjhKQ3o3WnpJcmJHMFZrTndHQm9DWW1uSkFHQk1DQ2NGMkNMcG11emkwYzN0QzZzOUhHUjRGLXc?oc=5",
-     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T13:28:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOU1uNWVhdWZleWFwZnpJNWFDMTU1SzBIa0FuWkFjOGFyNy1rblZFWFk3cU5DZE1YTXZqVTVyQVlnOVgydTZFTUhxeVVFdmZTVV9uc2JscGF1MWozZ1lkY1JRWXdSYUZ4Tmhod1hxSzdkMDdZTmdyQXllRVVyam9lbU8xR3MtUjdWUEZKeldySEpZRmk5UlVHLUl2RUE1TjZLbHpkV3pHajYwZW9kWUMxbnVEZTkyR2Y2cWtJREk0aFJkZ00?oc=5",
-     "title": "Deretan Emiten yang Divestasi Bisnis Sepanjang 2026: UNVR, AADI, hingga TLKM"
     }
    ]
   },
@@ -674,6 +654,12 @@
      "time": "2026-12-02T13:43:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc0lhaVhPRVprMXJPQVA5RC13TUt5dGdwbEVEZXgtWnIzcFRuNDlIR2VvTXNvZzBlZFdSMUVuY2xCYlJDYVJWNy1DYWpiVnRrR0xHbDlhRW1CZ3h6dmNlT0hvZWtsOG5rd1JrQW90ZWVuQVdlNXUxQkNaM1NERjJNY2R3clg1SmdqVUxqNk12RXdxdzlRTENpUmxGMkxTVXpwY1FweFJoNW1ja250Wm9J0gGnAUFVX3lxTE9LelhPZ0VtSmhtclRSS3ZfTmROODdFekZaRlp0VW5XRzlpZkowWDc5TW44RzdXX2FrVVFfcVJxYVFNSERRbnVvdER5bE9KaDFYaEVTU3dGLXRHVHp2STN3MnRwOW9yX2ZRYlF1blNGNzRXRXM3aXF6QTdReS12NFZyMllXTG1Yc3Q2RndmTXdEX1dVLUhJcE1COWJFYVpXeFJTXzNZLVE0?oc=5",
      "title": "Laba Singaraja Putra (SINI) Melambung di Kuartal III 2026, Begini Kata Analis"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T14:19:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRkdjb2luUnREbVFDVHR6cmFIRXljYUJkM0VDWUFzdU4taGZNbDFnV3ZKczhfTW1aQVp0aEVtT2dDcFM3SE5XS3p4SzU3UXdlY2FyemhWV2Joa2hFUkNWNGJVWUNsakNEQzJRSllJQVhJWjY3dk1XS3BNZjBDazhMdjFSYm52TWdRMm82UC0zNnBSd0VTWFFfc0tDVkthclpOZDkxS0ZjWHk5aHNL0gGmAUFVX3lxTE1jUlh0T1o2ak1mSGpQQXUxZVZYRjlWWmJvQVJrNUxYdHRKTEdHSkhSMk4yWG9Uc0pkNjNHaXRYY2RKdGR6X05tMFJGVE9QQTNQNHF6bm11bEVfNXFzMjBkMFk5RUs0WU1rcjNYX1IwbVFGbUdPeXdFNFdfODdCVGRmOTIyb0hwZnkyVFZQTEgtdmc5SFhwYW9NWlZUbFM4ZENIVUFNeVE?oc=5",
+     "title": "Laba Bank Besar Tumbuh 10% hingga Oktober 2026, Margin Bunga Masih Tertekan"
     }
    ]
   },
@@ -736,6 +722,38 @@
      "time": "2026-12-01T15:22:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbmdNVjd1cnVZQXB2RlNrdXZpNEdQSkhsRmxrWlVwV25yREZkclN4V0lsQ1B4U29XVmRybWgyNlJoUFdheUF0R1RvNmQ0aGhncG9XWGFoWjVHeFhOMExzb0t5RHJYZGppcFhleEF5SDJwUDJmYWE2OXZpOUh4ZUlyMW1UUV95OERiOVhyai1UbkszMFAwaURsLUxPaVVBeXczUTl4SmotVFJLbXVRV0hnNnItT3VaTUHSAbwBQVVfeXFMTjdvVnlWYWpia1cyNW1YNmc1dmkzMmViVTd4MkVIc1gxbUc3SEZ0YmpqRURIdXk4UGc3bGoxS2pWbzh4UHl5X3hwQVFSUXdSVHJURzZjRVg1OUdYUlRRV0VxWHFjQlAwYTZsQVdxTV9neEpoeUlSSVhmRm5nRW9iWTN3bGtIUlBGMmYxaUdkUmwzTmdsbGNsbzQtTmFlWXJVUEx2VUswd0wyU1h2MTlDakt4ZG5IU1ZXM0owVWw?oc=5",
      "title": "Airlangga Yakin Mundurnya Pandu Sjahrir dari Danantara Tak berdampak ke Ekonomi"
+    }
+   ]
+  },
+  {
+   "id": "b4edf21d84f3",
+   "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNVR",
+    "AADI",
+    "TLKM"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T09:07:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZWNEbmF2OUZ4UWJuYy01MWZGRmQxZk12WmE2YU9MQ3VKbkR1ek1CNUlBNnAtcG02ajNoT1hjRUtCbmtJRHd4Z2N2UFRiRzk0SXh3ekJtcllhbkoxWE5DcjFHSEhkTTR1bkpfZXF4Ry1NbU92cG8xVkRfVGRsSlNRd1M1THNkdFN3OTJUZHV0THo0SkZKLTc0LTBoLUhmMC1aZzlFQVBsNFV5V1JJaDFIdlY1ZFI0VkdGTU95WU9yMVJlTnpiLUVlRWN1WmJlTnFJdlE?oc=5",
+     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T09:07:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOTFhb3R6Z2JyeGFoT29lYWRlNkVFdWVTLUVXMFFENkhTeTA3bm5ITFY1Y1RDcnppSzdqMTRNMzlBQjh4d011YnppQllYTVROMTZzTks3UFk1ekhLeHBpZHRmRnhIRS01NFlPOWc0d1JwWUxHcW1CRUpDS2tzejBlRjhKQ3o3WnpJcmJHMFZrTndHQm9DWW1uSkFHQk1DQ2NGMkNMcG11emkwYzN0QzZzOUhHUjRGLXc?oc=5",
+     "title": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T13:28:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOU1uNWVhdWZleWFwZnpJNWFDMTU1SzBIa0FuWkFjOGFyNy1rblZFWFk3cU5DZE1YTXZqVTVyQVlnOVgydTZFTUhxeVVFdmZTVV9uc2JscGF1MWozZ1lkY1JRWXdSYUZ4Tmhod1hxSzdkMDdZTmdyQXllRVVyam9lbU8xR3MtUjdWUEZKeldySEpZRmk5UlVHLUl2RUE1TjZLbHpkV3pHajYwZW9kWUMxbnVEZTkyR2Y2cWtJREk0aFJkZ00?oc=5",
+     "title": "Deretan Emiten yang Divestasi Bisnis Sepanjang 2026: UNVR, AADI, hingga TLKM"
     }
    ]
   },
@@ -826,6 +844,36 @@
      "time": "2026-12-01T18:19:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZkhHTlpPOGp5cU4xMHFvbl8yY21LcGhoczM4QWdrd3hLWnNidUJKcWsxektzWi1xOUgtbXNoRUJWZkFRM3dYQlhENDI0TTBtUnNXQ3NJY0x5YnFMOElBdjJqcUNxR2NQQm1MRVo4ckhQMXF6OG5SanR6ZGNGTWdPV1ppX3NZM3dHaTZSMk00WW1VcHlPUS1SaGU0cjBlUmwxMWlFdV9FWTFuR25kcUp3MzlYc0huUHFl0gGwAUFVX3lxTE1Ob2kxT3VKR0JBVGczTTVpOHQ2MWdwY3c3cG95U0F0NnJ0bER6dy13bm9CNkhMLURCdjEzV19zYXdqanB2RXpNUXVTelg5NE1XNDJIM0NkUlNuVjk0WHpSZERoQUtJQVVaMFFQUVNWWEVoU0VnVVQ3RkRlMmU3ejNqVW1Cb1ZHUmVmR0syRzBUa3dkdFBDUTRKdm11X05YVER4VTBmNGpEd1EtaVo1Sk1L?oc=5",
      "title": "Alamtri Resources (ADRO) Bagikan Dividen Interim US$ 350 Juta, Simak Prospek Sahamnya"
+    }
+   ]
+  },
+  {
+   "id": "91e1fb6e8b3f",
+   "title": "Produksi Migas Meningkat, Laba Bersih MEDC Melesat",
+   "category": "Kinerja",
+   "tickers": [
+    "MEDC"
+   ],
+   "summary": "MEDC Catat Produksi Migas Tembus 170,4 Ribu BOEPD Ditopang Blok Corridor hingga Senoro (Foto: dok MEDC)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T06:45:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORnA2aGVpZUNJTEVRZ1ZPOFZ5RDlRbHE1ZlZwNU9pbkVfTFh4RUEyZXNsSjd5WWRCRUdTUE01Qk4xZnJoR2hCM3RGeHhEYkxfNVN4ZktyVGVESmt6WGd3WElpLXF2czFYYjBIZjFzT19SZ3lTZTlqZjJKcGVpQnpZMmhEeTBhQ0JBRmdB?oc=5",
+     "title": "Produksi Migas Meningkat, Laba Bersih MEDC Melesat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T12:20:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/medc-catat-produksi-migas-tembus-1704-ribu-boepd-ditopang-blok-corridor-hingga-senoro",
+     "title": "MEDC Catat Produksi Migas Tembus 170,4 Ribu BOEPD Ditopang Blok Corridor hingga Senoro"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T12:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNOFdGNUVHV1U0Vm9zZkQ3WFhodWFOWHFKRl9OM1REZ29YcURKMUJ6enpDWHlLaUtBbDJSUGhBUk5aZlRoYUcweGxBWF9wczlqbEFBdlh6Vm9tYVpfb2pQSzMtLW1NOFhRcVR3V2ZWMVlaTkxXc3ExbXl5bGFjclEycTZ2NjVIcWNyZGxuMFU3UGphUnNvam9ZWVE1bjAtOUtlQndYVFhmUWJJT2ZuOHZWUHk0WDJBcktZUWJTSU1KYmxEODVZ0gHHAUFVX3lxTFBoWmc4blJTLW5ORVM5Zl9WaVdQMXdSank0QUprS0hXallybVBiN3lqR3N0Qm85Y1JMSmVqUTRtNkZVdTk5b3Fqdk16OC1BOHpVOTRKUUxwQlZFS0hoWDZMcUoxM0ZJMXA2aXZheW0ydXNhVVF1M24xRTJ2bDdQT3VnOGliOEFqalZtdEZvSkw5a2g2QkRKOGhjeEFQTjFzSGI5OEtuNmdGVEVMajV5VWlqRWdlb3EzemtyMlBSZExNWlRJVlFGT00?oc=5",
+     "title": "MEDC Catat Produksi Migas Tembus 170,4 Ribu BOEPD Ditopang Blok Corridor hingga Senoro"
     }
    ]
   },
@@ -954,30 +1002,6 @@
      "time": "2026-12-02T10:14:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQanFzZ3hZaWNJZTVsRFBWUXRKbkhlX0liZHdfVURIZmNPR2liV3JadFFoTnczT05ERGdITkJCeWIyNTBsUVUyek1kS01QUF9zbWx2bUZ5RjNwSkxkYmoxdEJ0bGFrR3cwbVkyYlhwRzdYQ0NRUS1PcGNRamhlZko1OUdzLVljSFg4NXlLaVM0TmdMVENVMEZCUEcyZEY5Z1l1ZDNvZGRxdVMxdFlQdG1uVHBEWQ?oc=5",
      "title": "Saham Ekamas (MORA) Digembok BEI, Harga Turun 91,78% Sejak Awal 2026"
-    }
-   ]
-  },
-  {
-   "id": "91e1fb6e8b3f",
-   "title": "Produksi Migas Meningkat, Laba Bersih MEDC Melesat",
-   "category": "Kinerja",
-   "tickers": [
-    "MEDC"
-   ],
-   "summary": "MEDC Catat Produksi Migas Tembus 170,4 Ribu BOEPD Ditopang Blok Corridor hingga Senoro (Foto: dok MEDC)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T06:45:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORnA2aGVpZUNJTEVRZ1ZPOFZ5RDlRbHE1ZlZwNU9pbkVfTFh4RUEyZXNsSjd5WWRCRUdTUE01Qk4xZnJoR2hCM3RGeHhEYkxfNVN4ZktyVGVESmt6WGd3WElpLXF2czFYYjBIZjFzT19SZ3lTZTlqZjJKcGVpQnpZMmhEeTBhQ0JBRmdB?oc=5",
-     "title": "Produksi Migas Meningkat, Laba Bersih MEDC Melesat"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T12:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/medc-catat-produksi-migas-tembus-1704-ribu-boepd-ditopang-blok-corridor-hingga-senoro",
-     "title": "MEDC Catat Produksi Migas Tembus 170,4 Ribu BOEPD Ditopang Blok Corridor hingga Senoro"
     }
    ]
   },
@@ -1244,6 +1268,30 @@
    ]
   },
   {
+   "id": "d2450af898cd",
+   "title": "Dyandra (DYAN) Perkuat Posisi sebagai Pemilik Amaris Hotel Pekanbaru",
+   "category": "Kinerja",
+   "tickers": [
+    "DYAN"
+   ],
+   "summary": "PT Dyandra Media International Tbk (DYAN) resmi memperkuat posisinya di PT Grha Mahaatman (GM), pemilik dan pengelola Amaris Hotel Pekanbaru. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T13:50:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dyandra-dyan-perkuat-posisi-sebagai-pemilik-amaris-hotel-pekanbaru",
+     "title": "Dyandra (DYAN) Perkuat Posisi sebagai Pemilik Amaris Hotel Pekanbaru"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T13:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTjRzN2lhaHByUG51TU1JdDRiVm5MX1YtQ0hNeXZvY3kxM3g3NkRHb3UwVHVGWHJjSDNNd1Y2N0R3MFZHWUpZLTZuMGxuaWEwS0JQVy1jWjNFUU04MVJhTGNaTWFnYWVHeHA3dkFjTTdBaWRMQjB3b1RTQ3N3dktKeTE3QV81WXc5SEswVnQ2cUZQUnZUaW5KMEN3Ni1GMlVKbVBtZ0ZWTjY?oc=5",
+     "title": "Dyandra (DYAN) Perkuat Posisi sebagai Pemilik Amaris Hotel Pekanbaru"
+    }
+   ]
+  },
+  {
    "id": "334a8fb11637",
    "title": "Mengenal Pepe Coin (PEPE) dan Risikonya bagi Investor Pemula",
    "category": "Kinerja",
@@ -1405,6 +1453,28 @@
      "time": "2026-12-02T14:04:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ1c0eHo3N2p1YjhxZUliaEpOd3BoOXhqQmFPRmF6eWdHRi1vNVMxMU5DYUo4dDNIbFEzeFBjOHFCMDJ0U3Q5OFFsUzNQbXdSMlJOVnBXX3J5REJ3alZDS3R6bG95cGJFcVp0M1hpYkdLb3BZbUdFazlWb0FpSmZUNEpvWDBIWkxuZjJDVS1tbHBkYkY5VHlkZG9qaVRrS2ZrLXBnR1lhckdZSndIODNjRGt30gGrAUFVX3lxTE9uR1NNYmJLdy14S1hZQ2dPM1B0cFI1YmZadlUxalIzQ25zN2F3NmhSLVp0ZVE1cWFhWi1ORkdCNS1mWU1TS1FiMlVtOTh0NHlQTHNUeWRoa01oVnJXYUl5ZndZTk5QeW5Fbm1ORF9pY2xjVHhtQVUzc3FDWERtU3RIQWVJMnpDSGhlSEtpcVpEQjhrY0tiMkdGTXVJS0VHZ0F0UFlsZVFjdFN4TQ?oc=5",
      "title": "Inflasi November 2026 Melandai, Pemerintah Masih Waspadai Tekanan Harga Pangan"
+    }
+   ]
+  },
+  {
+   "id": "25ba9abec7ea",
+   "title": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia. (Foto: Wikimedia Commons)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T12:33:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/warren-buffett-tutup-usia-ini-7-prinsip-investasi-yang-bisa-dipelajari-investor-saham-indonesia",
+     "title": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-02T12:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNck5BaGhJYUV6bEc2bTRxWjBtdkI0SE9rb2hfNmFsXzBRczY0TGk0VmVlQTc2OXZZeDU1dWF3dkJmSEJjcHRkSHVfMGxuSTRTTTg0NFlhRGV6OEI4SFNRcGZPTDY5eGZlZXotYVR1bXFBUnZlWHREWUVyMF9PMVVvUkk5dURRTXA2VndNMEthVGlxWUYwbTZJdi1hbUUwbDlLa3ZzZ2hyRlZPRzhRUmRycERTWmJTX2l4QWJZeWxITnBEbG5qZFBlTFZ4eWNjWl9HZlE?oc=5",
+     "title": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia"
     }
    ]
   },
@@ -2270,24 +2340,6 @@
    ]
   },
   {
-   "id": "d2450af898cd",
-   "title": "Dyandra (DYAN) Perkuat Posisi sebagai Pemilik Amaris Hotel Pekanbaru",
-   "category": "Kinerja",
-   "tickers": [
-    "DYAN"
-   ],
-   "summary": "PT Dyandra Media International Tbk (DYAN) resmi memperkuat posisinya di PT Grha Mahaatman (GM), pemilik dan pengelola Amaris Hotel Pekanbaru. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T13:50:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dyandra-dyan-perkuat-posisi-sebagai-pemilik-amaris-hotel-pekanbaru",
-     "title": "Dyandra (DYAN) Perkuat Posisi sebagai Pemilik Amaris Hotel Pekanbaru"
-    }
-   ]
-  },
-  {
    "id": "27c2e3abcd57",
    "title": "Pendapatan Emiten Menara Kompak Naik hingga Kuartal III-2026, Ini Pendorongnya",
    "category": "Kinerja",
@@ -3047,22 +3099,6 @@
      "time": "2026-12-02T12:45:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLVpQX1dxZm1Qekt1SHlMeUEtWFBrMlVoS09DM1BGa0FWaFRXOEJPajhfRkhOUll5MnZWVlpMQ1IxXzczY1NuRXRka0pJT2lkWks5OWRHM3h3QjNCS3RlQXVXZFNKb1h4WmpvMmFoTFpUZDRocEFJOVozb3pRVVdQRVYySmVyVVp4WEJGRU9NZlJGVkhjX19OYnRNTDVjQkZSYXFad19oZWV0bUVIQms5UXp5WFd6RWVPLUE?oc=5",
      "title": "Prabowo Sebut RI Sudah 3 Tahun Setop Impor Beras, Kini Mulai Ekspor"
-    }
-   ]
-  },
-  {
-   "id": "25ba9abec7ea",
-   "title": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia. (Foto: Wikimedia Commons)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T12:33:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/warren-buffett-tutup-usia-ini-7-prinsip-investasi-yang-bisa-dipelajari-investor-saham-indonesia",
-     "title": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia"
     }
    ]
   },
