@@ -930,9 +930,11 @@ html[data-view="hp"].is-dark { background: #05080d; }
 .mc { padding-block: 32px 48px; }
 .mc [data-acc="id"] { --acc: var(--primary-green); --acc-soft: var(--green-soft); }
 .mc [data-acc="global"] { --acc: var(--accent-blue); --acc-soft: var(--blue-soft); }
+.mc [data-acc="commodities"] { --acc: #B7791F; --acc-soft: color-mix(in srgb, #B7791F 14%, var(--surface)); }
 .mc h1 { font-family: var(--font-ui); font-weight: 700; color: var(--navy); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 6px 0 10px; text-wrap: balance; }
 .mc .mc-sub { color: var(--text); font-size: 16px; max-width: 64ch; margin: 0 0 24px; line-height: 1.55; }
-.mc-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.mc-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1023px) and (min-width: 768px) { .mc-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .mc-pick { grid-template-columns: minmax(0, 1fr); } }
 .mc-opt { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 14px; padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); border-top: 3px solid var(--acc); transition: transform .15s, box-shadow .15s; min-width: 0; }
 .mc-opt:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
@@ -1034,6 +1036,10 @@ html[data-view="hp"].is-dark { background: #05080d; }
 .mc-no { font-family: var(--font-kpi); font-weight: 800; font-size: 14px; color: var(--acc); letter-spacing: .08em; }
 .mc-opt h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.01em; }
 .mc-opt:hover .mc-go { text-decoration: underline; }
+.mc-opt { width: 100%; grid-template-columns: minmax(0, 1fr); }
+.mc-optx { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+.mc-optx .mc-go { grid-column: 1 / -1; }
+.mc-opt h2 { font-size: clamp(22px, 2.3vw, 32px); overflow-wrap: anywhere; }
 .mc-srch { font-size: 12px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) !important; margin: 14px 0 4px !important; }
 .mc h1, .mc h2, .mc-seg button, .mc-back { text-transform: uppercase; }
 .mc h1, .mc-opt h2 { letter-spacing: .02em; }
@@ -2168,17 +2174,26 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '<g fill="none" stroke="var(--accent-blue)" stroke-opacity=".25"><ellipse cx="200" cy="120" rx="150" ry="40" transform="rotate(-18 200 120)"/></g>' +
       '<circle cx="342" cy="74" r="6" fill="var(--accent-blue)"/><circle cx="62" cy="168" r="4" fill="var(--accent-blue)"/></svg>',
   };
+  MC_ART.commodities = '<svg viewBox="0 0 400 240" role="img" aria-label="Ilustrasi komoditas"><rect width="400" height="240" fill="color-mix(in srgb, #B7791F 14%, var(--surface))"/>' +
+    '<g fill="none" stroke="#B7791F" stroke-opacity=".2"><circle cx="70" cy="40" r="80"/><circle cx="70" cy="40" r="120"/></g>' +
+    '<g fill="#B7791F"><path d="M120 190h72l-8-28h-56z" fill-opacity=".9"/><path d="M148 162l-8-26h40l-8 26z" fill-opacity=".7"/><path d="M160 136l-6-22h24l-6 22z" fill-opacity=".5"/></g>' +
+    '<g fill="none" stroke="#B7791F" stroke-width="2.4" stroke-linejoin="round"><path d="M250 190v-64h30v64M250 126l15-18 15 18"/><path d="M296 190v-40h28v40"/><path d="M262 148h6M262 164h6"/></g>' +
+    '<g fill="#B7791F"><path d="M330 112c-10 12-10 28 0 40 10-12 10-28 0-40z" fill-opacity=".85"/><circle cx="352" cy="176" r="12" fill-opacity=".9"/><circle cx="352" cy="176" r="7" fill="none" stroke="var(--surface)" stroke-width="1.6"/></g>' +
+    '<path d="M24 200h352" stroke="#B7791F" stroke-width="2"/></svg>';
+  const MC_NAME = { id: "Indonesia", global: "Global", commodities: "Commodities" };
   function mcPickHTML() {
     const card = (r, title, n) => '<button class="mc-opt" type="button" data-acc="' + r + '" data-pick="' + r + '"><span class="mc-art">' + MC_ART[r] + '</span><span class="mc-optx"><span class="mc-no">' + n + "</span><h2>" + title + '</h2><span class="mc-go">Open dashboard →</span></span></button>';
     return '<p class="eyebrow">Macroeconomy</p><h1>Track <span class="kw">macroeconomic</span> indicators</h1><div class="mc-pick">' +
-      card("id", "Indonesia", "01") + card("global", "Global", "02") + "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
+      card("id", "Indonesia", "01") + card("global", "Global", "02") + card("commodities", "Commodities", "03") + "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
   }
+  function mcSeg(r) { return '<div class="mc-seg" role="group" aria-label="Region" data-acc="' + r + '">' + ["id", "global", "commodities"].map((x) => '<button type="button" data-pick="' + x + '" aria-pressed="' + (r === x) + '">' + MC_NAME[x] + "</button>").join("") + "</div>"; }
+  function mcSegTop(r) { return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) + "</div>"; }
   function mcDashHTML(r) {
+    if (r === "commodities") return mcSegTop(r) + '<div data-acc="commodities"><p class="eyebrow">Commodities</p><h1>Commodities Macroeconomy</h1></div>';
     const d = macroData(r); if (!d) return '<p class="mc-state">No data available yet.</p>';
     const secs = [["kpi", "Key indicators"], ["grafik", "Charts"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
     const today = new Date().toISOString().slice(0, 10);
-    return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' +
-      '<div class="mc-seg" role="group" aria-label="Region" data-acc="' + r + '"><button type="button" data-pick="id" aria-pressed="' + (r === "id") + '">Indonesia</button><button type="button" data-pick="global" aria-pressed="' + (r === "global") + '">Global</button></div>' +
+    return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) +
       '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Download CSV</button></div>' +
       '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Page sections">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
@@ -2194,7 +2209,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     if (macroState === "loading" && !MACRO) { root.innerHTML = '<p class="mc-state">Loading macroeconomic data…</p>'; return; }
     if (macroState === "error") { root.innerHTML = '<p class="mc-state">Macroeconomic data could not be loaded.</p><button class="btn" type="button" data-mc-retry>Try again</button>'; return; }
     if (!MACRO) return;
-    root.innerHTML = mcRegion === "id" || mcRegion === "global" ? (mcDetail ? mcDetailHTML(mcRegion, mcDetail) : mcDashHTML(mcRegion)) : mcPickHTML();
+    root.innerHTML = mcRegion === "id" || mcRegion === "global" || mcRegion === "commodities" ? (mcDetail ? mcDetailHTML(mcRegion, mcDetail) : mcDashHTML(mcRegion)) : mcPickHTML();
   }
   function showMacro() { if (!MACRO) loadMacro(); else renderMacro(); }
   function mcCSV(r) {
