@@ -922,6 +922,85 @@ html[data-view="hp"].is-dark { background: #05080d; }
 .tabbar-in { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1023px) { .tb { font-size: 10px; letter-spacing: .03em; } }
 @media (min-width: 1024px) { .tabbar-in { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   MAKROEKONOMI: memakai token yang sudah ada. Indonesia = hijau primer, Global = biru aksen.
+   ===================================================================== */
+.mc { padding-block: 32px 48px; }
+.mc [data-acc="id"] { --acc: var(--primary-green); --acc-soft: var(--green-soft); }
+.mc [data-acc="global"] { --acc: var(--accent-blue); --acc-soft: var(--blue-soft); }
+.mc h1 { font-family: var(--font-ui); font-weight: 700; color: var(--navy); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 6px 0 10px; text-wrap: balance; }
+.mc .mc-sub { color: var(--text); font-size: 16px; max-width: 64ch; margin: 0 0 24px; line-height: 1.55; }
+.mc-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 767px) { .mc-pick { grid-template-columns: minmax(0, 1fr); } }
+.mc-opt { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 14px; padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); border-top: 3px solid var(--acc); transition: transform .15s, box-shadow .15s; min-width: 0; }
+.mc-opt:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.mc-opt:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.mc-opt h2 { margin: 0; font-family: var(--font-ui); font-size: 22px; font-weight: 700; color: var(--navy); }
+.mc-opt p { margin: 0; color: var(--text); font-size: 14.5px; line-height: 1.5; }
+.mc-opt .mc-go { color: var(--acc); font-weight: 600; font-size: 14px; }
+.mc-opt svg.deco { width: 100%; height: 56px; display: block; }
+.mc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--acc-soft, var(--blue-soft)); color: var(--navy); white-space: nowrap; }
+.mc-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.mc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.mc-back { all: unset; cursor: pointer; color: var(--accent-blue); font-weight: 600; font-size: 14px; padding: 6px 2px; }
+.mc-back:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; border-radius: 4px; }
+.mc-seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--th-bg); border: 1px solid var(--border); border-radius: 10px; }
+.mc-seg button { all: unset; cursor: pointer; height: 30px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text); display: inline-flex; align-items: center; }
+.mc-seg button[aria-pressed="true"] { background: var(--surface); color: var(--acc); box-shadow: 0 1px 2px rgba(15, 27, 45, .12); }
+.mc-seg button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.mc-upd { font-size: 13px; color: var(--muted); margin-left: auto; }
+.mc-anchors { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 24px; }
+.mc-anchors button { all: unset; cursor: pointer; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--navy); }
+.mc-anchors button:hover { border-color: var(--acc); color: var(--acc); }
+.mc-anchors button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.mc-sec { scroll-margin-top: 90px; margin-bottom: 32px; }
+.mc-sec > h2 { font-family: var(--font-ui); font-size: 18px; font-weight: 700; color: var(--navy); margin: 0 0 12px; }
+.mc-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+@media (max-width: 599px) { .mc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mc-kpi { background-color: var(--surface); background-image: var(--card-line); background-repeat: no-repeat; background-size: 100% 2px; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.mc-kpi .lb { font-size: 12px; font-weight: 600; color: var(--text); display: flex; gap: 6px; align-items: flex-start; justify-content: space-between; }
+.mc-kpi .v { font-family: var(--font-ui); font-size: 20px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.mc-kpi .v small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+.mc-kpi .ch { font-size: 11.5px; font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+.mc-kpi .ch.good { color: var(--badge-up-text); } .mc-kpi .ch.bad { color: var(--badge-down-text); } .mc-kpi .ch.neu { color: var(--text); }
+.mc-kpi svg { width: 100%; height: 30px; display: block; }
+.mc-kpi .per { font-size: 11.5px; color: var(--muted); }
+.mc-tag { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; white-space: nowrap; flex: none; }
+.mc-tag.sample { background: var(--th-bg); color: var(--text); border: 1px dashed var(--muted); }
+.mc-tag.prelim { background: var(--blue-soft); color: var(--accent-blue); }
+.mc-charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+@media (max-width: 599px) { .mc-charts { grid-template-columns: minmax(0, 1fr); } }
+.mc-chart { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; display: grid; gap: 8px; min-width: 0; position: relative; }
+.mc-chart h3 { margin: 0; font-family: var(--font-ui); font-size: 15px; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; gap: 8px; }
+.mc-chart .u { margin: -4px 0 0; font-size: 12.5px; color: var(--muted); }
+.mc-chart svg { width: 100%; height: 180px; display: block; overflow: visible; }
+.mc-chart svg text { font-family: var(--font-ui); font-size: 10px; fill: var(--muted); }
+.mc-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--text); margin: 0; padding: 0; list-style: none; }
+.mc-leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.mc-leg i.dash { background-image: linear-gradient(90deg, currentColor 50%, transparent 50%) !important; background-size: 6px 3px; }
+.mc-src { font-size: 11.5px; color: var(--muted); margin: 0; }
+.mc-tip { position: absolute; pointer-events: none; background: var(--navy); color: #fff; font-size: 12px; padding: 6px 9px; border-radius: 6px; white-space: nowrap; box-shadow: var(--shadow); z-index: 2; transform: translate(-50%, -110%); }
+.mc-tip[hidden] { display: none; }
+.is-dark .mc-tip { background: var(--surface); color: var(--navy); border: 1px solid var(--border); }
+.mc-cal { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 14px; }
+.mc-cal th { text-align: left; background: var(--th-bg); color: var(--text); font-size: 12px; font-weight: 600; padding: 10px 14px; }
+.mc-cal td { padding: 10px 14px; border-top: 1px solid var(--border); color: var(--navy); }
+.mc-cal td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mc-cal tr.past td { color: var(--muted); }
+.mc-wrapx { overflow-x: auto; }
+.mc-mean { background: var(--acc-soft); border: 1px solid var(--border); border-left: 4px solid var(--acc); border-radius: 12px; padding: 18px 20px; }
+.mc-mean p { margin: 0 0 10px; color: var(--navy); line-height: 1.6; max-width: 75ch; }
+.mc-mean ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.mc-flow { display: grid; gap: 12px; }
+.mc-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mc-node { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--navy); box-shadow: var(--shadow); }
+.mc-path .ar { color: var(--acc); font-weight: 700; }
+.mc-path-lb { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+@media (max-width: 599px) { .mc-path { flex-direction: column; align-items: stretch; } .mc-path .ar { text-align: center; transform: rotate(90deg); } }
+.mc-state { color: var(--muted); font-size: 14px; padding: 16px 0; }
+.mc-empty { font-size: 13px; color: var(--muted); padding: 24px 0; text-align: center; }
 </style>
 
 <header class="bar">
@@ -1080,12 +1159,7 @@ html[data-view="hp"].is-dark { background: #05080d; }
 </main>
 
 <main id="view-macro" hidden>
-  <div class="gutter">
-    <header class="fg-head">
-      <p class="fg-eyebrow">Macroeconomy</p>
-      <h1>MACRO<span class="kw">ECONOMY</span></h1>
-    </header>
-  </div>
+  <div class="gutter mc" id="mc-root"><p class="mc-state">Memuat…</p></div>
 </main>
 
 <main id="view-report" hidden>
@@ -1805,6 +1879,155 @@ html[data-view="hp"].is-dark { background: #05080d; }
       paint();
     });
   })();
+
+  // ===== Makroekonomi =====
+  // Lapisan data: macroData(region) mengembalikan bentuk seragam { kpis, charts, calendar, ... }.
+  // Tahap awal membaca data/macro.json (mayoritas CONTOH); VIX diisi live dari data/harga.json.
+  // Adapter sumber resmi disiapkan di MACRO_ADAPTERS: tiap adapter nanti mengisi nilai, perubahan, periode, sumber
+  // dengan bentuk yang sama, sehingga tampilan tidak perlu berubah.
+  const MACRO_ADAPTERS = {
+    BPS: { url: "https://webapi.bps.go.id", keys: ["pdb", "ihk", "inti", "nd", "tpt"] },
+    BI: { url: "https://www.bi.go.id", keys: ["birate", "cadev", "ikk", "kurs"] },
+    Kemenkeu: { url: "https://www.kemenkeu.go.id", keys: ["apbn", "sbn10"] },
+    FRED: { url: "https://fred.stlouisfed.org", keys: ["ffr", "ust", "cpius", "dxy"] },
+    WorldBank: { url: "https://www.worldbank.org/en/research/commodity-markets", keys: ["brent", "coal", "cpo", "nikel"] },
+    IMF: { url: "https://data.imf.org", keys: [] },
+  };
+  let MACRO = null, macroState = "idle", mcRegion = null;
+  try { mcRegion = localStorage.getItem("destranomic.macro") || null; } catch (e) {}
+  async function loadMacro() {
+    if (macroState === "loading") return;
+    macroState = "loading"; renderMacro();
+    try { MACRO = await getJSON("data/macro.json"); macroState = "ready"; } catch (e) { MACRO = null; macroState = "error"; }
+    renderMacro();
+  }
+  function macroData(region) {
+    if (!MACRO || !MACRO[region]) return null;
+    const d = MACRO[region];
+    if (region === "global" && PX && PX.vix && PX.vix.price != null) {
+      d.kpis = d.kpis.map((k) => k.key !== "vix" ? k : Object.assign({}, k, { value: PX.vix.price, prev: PX.vix.prev, change: PX.vix.prev != null ? PX.vix.price - PX.vix.prev : null, spark: (PX.vix.c || []).slice(-30), sample: false, period: PX.vix.asof ? fmtDateId(PX.vix.asof) : "Harian", source: "Cboe / Yahoo Finance" }));
+    }
+    return d;
+  }
+  const nfId = (v, dec) => v == null || isNaN(v) ? "–" : new Intl.NumberFormat("id-ID", { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
+  function fmtDateId(x) { const d = new Date(x); return isNaN(d) ? String(x) : new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }).format(d); }
+  const MC_COL = ["var(--accent-blue)", "var(--primary-green)", "var(--navy)", "var(--muted)"];
+  function mcSpark(vals, col) {
+    if (!vals || vals.length < 2) return "";
+    const w = 120, h = 30, lo = Math.min(...vals), hi = Math.max(...vals), r = hi - lo || 1;
+    const pts = vals.map((v, i) => (i / (vals.length - 1) * w).toFixed(1) + "," + (h - 3 - (v - lo) / r * (h - 6)).toFixed(1)).join(" ");
+    return '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+  }
+  function mcKpi(k) {
+    const ch = k.change, dir = ch == null || Math.abs(ch) < 1e-9 ? 0 : ch > 0 ? 1 : -1;
+    const good = k.better === "none" || dir === 0 ? "neu" : (dir > 0) === (k.better === "up") ? "good" : "bad";
+    const sign = dir > 0 ? "▲ naik " : dir < 0 ? "▼ turun " : "■ tetap";
+    const isRp = k.unit === "Rp";
+    const tags = (k.sample ? '<span class="mc-tag sample">Contoh</span>' : "") + (k.prelim ? '<span class="mc-tag prelim" title="Angka sementara, dapat direvisi">Sementara</span>' : "");
+    return '<article class="mc-kpi" aria-label="' + esc(k.label) + '"><span class="lb"><span>' + esc(k.label) + "</span><span>" + tags + "</span></span>" +
+      '<span class="v">' + (isRp ? "Rp" : "") + nfId(k.value, k.dec) + (isRp ? "" : "<small>" + esc(k.unit) + "</small>") + "</span>" +
+      '<span class="ch ' + good + '">' + sign + (dir ? nfId(Math.abs(ch), k.dec) + (k.unit === "%" || k.unit === "% PDB" ? " poin" : "") : "") + "</span>" +
+      mcSpark(k.spark, good === "bad" ? "var(--badge-down-text)" : good === "good" ? "var(--badge-up-text)" : "var(--muted)") +
+      '<span class="per">Data per ' + esc(k.period) + " · " + (k.note && /^https:\/\//.test(k.note) ? '<a href="' + esc(k.note) + '" target="_blank" rel="noopener">' + esc(k.source) + "</a>" : esc(k.source)) + "</span></article>";
+  }
+  function mcChart(c) {
+    const ser = (c.series || []).filter((s) => s.values && s.values.length);
+    if (!ser.length) return '<article class="mc-chart"><h3>' + esc(c.title) + '</h3><p class="mc-empty">Data belum tersedia.</p></article>';
+    const W = 360, H = 180, L = 36, R = ser.some((s) => s.axis === "r") ? 40 : 10, T = 8, B = 22, n = c.labels.length;
+    const ax = (side) => { const v = ser.filter((s) => (s.axis === "r") === (side === "r")).flatMap((s) => s.values).concat(c.ref != null && side === "l" ? [c.ref] : []); if (!v.length) return null; let lo = Math.min(...v), hi = Math.max(...v); if (c.type === "bar") { lo = Math.min(0, lo); hi = Math.max(0, hi); } const pad = (hi - lo) * .08 || 1; return { lo: lo - (c.type === "bar" ? 0 : pad), hi: hi + pad }; };
+    const A = { l: ax("l"), r: ax("r") };
+    const X = (i) => L + (n === 1 ? 0 : i / (n - 1)) * (W - L - R), bw = (W - L - R) / n;
+    const XB = (i) => L + bw * i + bw / 2;
+    const Y = (v, s) => { const a = A[s] || A.l; return T + (1 - (v - a.lo) / (a.hi - a.lo)) * (H - T - B); };
+    const dec = (a) => a && a.hi - a.lo < 10 ? 1 : 0;
+    let g = "";
+    [0, .5, 1].forEach((f) => { const a = A.l, v = a.lo + (a.hi - a.lo) * f, y = Y(v, "l"); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + nfId(v, dec(a)) + "</text>";
+      if (A.r) { const vr = A.r.lo + (A.r.hi - A.r.lo) * f; g += '<text x="' + (W - R + 5) + '" y="' + (y + 3).toFixed(1) + '">' + nfId(vr, dec(A.r)) + "</text>"; } });
+    if (c.ref != null) { const y = Y(c.ref, "l"); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width="1"/>'; }
+    [0, Math.floor((n - 1) / 2), n - 1].forEach((i) => { g += '<text x="' + (c.type === "bar" ? XB(i) : X(i)).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 && c.type !== "bar" ? "start" : i === n - 1 && c.type !== "bar" ? "end" : "middle") + '">' + esc(c.labels[i]) + "</text>"; });
+    if (c.type === "bar") {
+      const s = ser[0], y0 = Y(0, "l");
+      s.values.forEach((v, i) => { const y = Y(v, "l"); g += '<rect x="' + (XB(i) - bw * .32).toFixed(1) + '" y="' + Math.min(y, y0).toFixed(1) + '" width="' + (bw * .64).toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - y)).toFixed(1) + '" rx="2" fill="' + (v < 0 ? "var(--badge-down-text)" : "var(--acc)") + '" opacity=".85"/>'; });
+    } else {
+      ser.forEach((s, j) => { const pts = s.values.map((v, i) => X(i).toFixed(1) + "," + Y(v, s.axis === "r" ? "r" : "l").toFixed(1)).join(" ");
+        g += '<polyline points="' + pts + '" fill="none" stroke="' + MC_COL[j % 4] + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' + (s.axis === "r" ? ' stroke-dasharray="5 3"' : "") + "/>"; });
+    }
+    g += '<rect class="mc-hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/>';
+    const desc = c.title + ", " + c.unit + ". " + ser.map((s) => s.name + " terakhir " + nfId(s.values[s.values.length - 1], 2)).join("; ") + ".";
+    return '<article class="mc-chart" data-chart="' + esc(c.id) + '"><h3><span>' + esc(c.title) + "</span>" + (c.sample ? '<span class="mc-tag sample">Contoh</span>' : "") + '</h3><p class="u">' + esc(c.unit) + "</p>" +
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(desc) + '">' + g + "</svg>" +
+      '<ul class="mc-leg">' + ser.map((s, j) => '<li><i class="' + (s.axis === "r" ? "dash" : "") + '" style="background:' + (c.type === "bar" ? "var(--acc)" : MC_COL[j % 4]) + ";color:" + MC_COL[j % 4] + '"></i>' + esc(s.name) + (s.axis === "r" ? " (sumbu kanan)" : "") + "</li>").join("") + "</ul>" +
+      '<p class="mc-src">Sumber: ' + esc(c.source) + '</p><div class="mc-tip" hidden></div></article>';
+  }
+  function mcPickHTML() {
+    const card = (r, title, desc, chips, vals) => '<button class="mc-opt" type="button" data-acc="' + r + '" data-pick="' + r + '"><h2>' + title + "</h2><p>" + desc + '</p><div class="mc-chips">' + chips.map((c) => '<span class="mc-chip">' + c + "</span>").join("") + "</div>" +
+      '<svg class="deco" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + vals.map((v, i) => (i * 200 / (vals.length - 1)).toFixed(0) + "," + v).join(" ") + '" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="mc-go">Buka dasbor →</span></button>';
+    return '<p class="eyebrow">Macroeconomy</p><h1>Pantau indikator <span class="kw">makroekonomi</span></h1>' +
+      '<p class="mc-sub">Pilih Indonesia untuk indikator domestik, atau Global untuk faktor eksternal yang memengaruhi perekonomian nasional.</p><div class="mc-pick">' +
+      card("id", "Indonesia", "Pertumbuhan, inflasi, BI-Rate, rupiah, neraca dagang, dan fiskal.", ["PDB", "Inflasi", "BI-Rate", "USD/IDR", "Cadangan devisa", "APBN"], [40, 34, 38, 26, 30, 20, 24, 14, 18, 10]) +
+      card("global", "Global", "The Fed, dolar AS, yield UST, PMI Tiongkok, harga komoditas, dan risiko.", ["Fed Funds", "DXY", "UST 10Y", "VIX", "PMI Tiongkok", "Komoditas"], [20, 28, 18, 32, 26, 38, 30, 42, 34, 44]) +
+      "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
+  }
+  function mcDashHTML(r) {
+    const d = macroData(r); if (!d) return '<p class="mc-state">Data belum tersedia.</p>';
+    const secs = [["kpi", "Indikator utama"], ["grafik", "Grafik"]].concat(d.flow ? [["alur", "Dari dunia ke Indonesia"]] : []).concat([["kalender", "Kalender rilis"], ["arti", "Apa artinya?"]]);
+    const today = new Date().toISOString().slice(0, 10);
+    return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Pilihan wilayah</button>' +
+      '<div class="mc-seg" role="group" aria-label="Wilayah" data-acc="' + r + '"><button type="button" data-pick="id" aria-pressed="' + (r === "id") + '">Indonesia</button><button type="button" data-pick="global" aria-pressed="' + (r === "global") + '">Global</button></div>' +
+      '<span class="mc-upd">Pembaruan terakhir: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Unduh CSV</button></div>' +
+      '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + '</h1><p class="mc-sub">' + esc(d.lead) + "</p>" +
+      '<nav class="mc-anchors" aria-label="Bagian halaman">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
+      '<section class="mc-sec" id="mc-kpi"><h2>Indikator utama</h2><div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">Data belum tersedia.</p>') + "</div></section>" +
+      '<section class="mc-sec" id="mc-grafik"><h2>Grafik</h2><div class="mc-charts">' + d.charts.map(mcChart).join("") + "</div></section>" +
+      (d.flow ? '<section class="mc-sec" id="mc-alur"><h2>Dari dunia ke Indonesia</h2><div class="mc-flow" role="list">' + d.flow.map((p, i) => '<div role="listitem"><p class="mc-path-lb">Jalur ' + (i + 1) + (i === 0 ? ": suku bunga dan dolar" : ": permintaan dan komoditas") + '</p><div class="mc-path">' + p.map((n) => '<span class="mc-node">' + esc(n) + "</span>").join('<span class="ar" aria-hidden="true">→</span>') + "</div></div>").join("") + "</div></section>" : "") +
+      '<section class="mc-sec" id="mc-kalender"><h2>Kalender rilis data</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Tanggal</th><th scope="col">Data</th><th scope="col">Penerbit</th></tr></thead><tbody>' +
+      d.calendar.map((c) => '<tr class="' + (c.date < today ? "past" : "") + '"><td>' + esc(fmtDateId(c.date + "T12:00:00+07:00")) + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.publisher) + "</td></tr>").join("") +
+      '</tbody></table></div><p class="mc-note">' + esc(MACRO.calendar_note || "") + "</p></section>" +
+      '<section class="mc-sec" id="mc-arti"><h2>Apa artinya?</h2><div class="mc-mean"><p>' + esc(d.meaning) + '</p><ul>' + d.sources.map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a></li>").join("") + "</ul></div></section></div>";
+  }
+  function renderMacro() {
+    const root = $("mc-root"); if (!root) return;
+    if (macroState === "loading" && !MACRO) { root.innerHTML = '<p class="mc-state">Memuat data makroekonomi…</p>'; return; }
+    if (macroState === "error") { root.innerHTML = '<p class="mc-state">Data makroekonomi belum bisa dimuat.</p><button class="btn" type="button" data-mc-retry>Coba lagi</button>'; return; }
+    if (!MACRO) return;
+    root.innerHTML = mcRegion === "id" || mcRegion === "global" ? mcDashHTML(mcRegion) : mcPickHTML();
+  }
+  function showMacro() { if (!MACRO) loadMacro(); else renderMacro(); }
+  function mcCSV(r) {
+    const d = macroData(r); if (!d) return "";
+    const q = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+    const rows = [["indikator", "nilai", "satuan", "perubahan", "periode", "sumber", "contoh", "sementara"]].concat(d.kpis.map((k) => [k.label, k.value, k.unit, k.change, k.period, k.source, k.sample ? "ya" : "tidak", k.prelim ? "ya" : "tidak"]));
+    return "﻿" + rows.map((r2) => r2.map(q).join(";")).join("\r\n");
+  }
+  $("mc-root").addEventListener("click", async (e) => {
+    const p = e.target.closest("[data-pick]");
+    if (p) { mcRegion = p.dataset.pick; try { localStorage.setItem("destranomic.macro", mcRegion); } catch (er) {} renderMacro(); if (p.classList.contains("mc-opt")) window.scrollTo(0, 0); return; }
+    if (e.target.closest("[data-mc-back]")) { mcRegion = null; try { localStorage.removeItem("destranomic.macro"); } catch (er) {} renderMacro(); window.scrollTo(0, 0); return; }
+    if (e.target.closest("[data-mc-retry]")) { loadMacro(); return; }
+    const go = e.target.closest("[data-mc-go]"); if (go) { const t = $(go.dataset.mcGo); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const csv = e.target.closest("[data-mc-csv]");
+    if (csv) {
+      const old = csv.textContent;
+      try {
+        if (!dlApi) throw { code: "unavailable" };
+        await dlApi.save({ filename: "Destranomic-makro-" + mcRegion + "-" + MACRO.updated + ".csv", data: new Blob([mcCSV(mcRegion)], { type: "text/csv" }) });
+      } catch (er) { if (!(er && er.code === "declined")) { csv.textContent = "Unduhan tidak tersedia di tampilan ini"; setTimeout(() => { csv.textContent = old; }, 2500); } }
+    }
+  });
+  $("mc-root").addEventListener("pointermove", (e) => {
+    const hit = e.target.closest(".mc-hit"), art = e.target.closest(".mc-chart");
+    document.querySelectorAll(".mc-tip").forEach((t) => { if (!art || t.parentNode !== art) t.hidden = true; });
+    if (!hit || !art) return;
+    const c = (macroData(mcRegion) || { charts: [] }).charts.find((x) => x.id === art.dataset.chart); if (!c) return;
+    const svg = hit.ownerSVGElement, bb = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const x = (e.clientX - bb.left) / bb.width * vb.width, L = +hit.getAttribute("x"), w = +hit.getAttribute("width"), n = c.labels.length;
+    const i = Math.max(0, Math.min(n - 1, c.type === "bar" ? Math.floor((x - L) / w * n) : Math.round((x - L) / w * (n - 1))));
+    const tip = art.querySelector(".mc-tip"), ab = art.getBoundingClientRect();
+    tip.textContent = c.labels[i] + " · " + c.series.map((s) => s.name + " " + nfId(s.values[i], 2)).join(" · ");
+    tip.style.left = (e.clientX - ab.left) + "px"; tip.style.top = (e.clientY - ab.top) + "px"; tip.hidden = false;
+  });
+  $("mc-root").addEventListener("pointerleave", () => document.querySelectorAll(".mc-tip").forEach((t) => { t.hidden = true; }));
+  
   function setView(v) {
     $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
@@ -1812,6 +2035,7 @@ html[data-view="hp"].is-dark { background: #05080d; }
     if (v === "research") renderResearch();
     document.body.classList.toggle("psych-on", v === "psych");
     if (v === "psych") showFng();
+    if (v === "macro") showMacro();
     window.scrollTo(0, 0);
   }
   document.querySelector(".tabbar").addEventListener("click", (e) => { const b = e.target.closest(".tb"); if (b) setView(b.dataset.view); });
