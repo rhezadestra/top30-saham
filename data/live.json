@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T06:12:39+07:00",
+ "updated": "2026-12-03T06:15:39+07:00",
  "window": {
-  "start": "2026-12-02T06:12:39+07:00",
-  "end": "2026-12-03T06:12:39+07:00",
+  "start": "2026-12-02T06:15:39+07:00",
+  "end": "2026-12-03T06:15:39+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 199
+   "items": 197
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 108
+   "items": 109
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1225,30 +1228,6 @@
    ]
   },
   {
-   "id": "89e4c1fa21c6",
-   "title": "Pasar Cybersecurity Indonesia Tumbuh Pesat, Saham Itsec (CYBR) Ditargetkan ke Rp 610",
-   "category": "Kinerja",
-   "tickers": [
-    "CYBR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T06:15:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNREF3NWpJU1VYY1g5bmY0emFLYV9NREJMeV9rWXRERDh2TGY4UExBMVpOTGRlc1ZPX3MxNFl5ME4xbUlESGk4R0V4NnBWd211QW1LNlZwamQ0Ym5fZHlCWkM1UmNhNHBHckJiaTFldXAxUnVoazhfdk1YT2xuT1hKcnliUDVKUk5ySURKSUNvSjZHTWUzRVFSWDZTUWRjU1ZaZ2oyT3h3bjFEVkdVcGN5QTFDdjAzamVLanlhM1lzSzlXNnphZ1RoWFFKUFhnWmFqaGt0a9IBsAFBVV95cUxPMWhrN0R6NDF5QVRUQTJWSnVqdktZTXN5ZDBuY3h6SlVHNHl5WUllanpJcXlEcnJiQzhDelRnN3dMM2FqOFAzeXRVaUR2RElRUWlSZHI3c3F0cXhUbmNWVHBIb0VHVGxJblNVLVNuWnc1bWdzdVFoSFU2dU42RWxVOXNXXzB3LXpSUmhaMlEteVlnWVU5UkxNdEs4MEF2MUg4U09fbGpBTnBVMkRKX01URA?oc=5",
-     "title": "Pasar Cybersecurity Indonesia Tumbuh Pesat, Saham Itsec (CYBR) Ditargetkan ke Rp 610"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T06:15:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUjNDTW9yVkJwU25jQUcxTmEzUHlWNzZ1dU5meHI1MFRqQzZxcUE3SjBfY2dIRmxSMXRLTU9INmpCMDFqSXN5dzlteEREeWFNbExjdEVqQllBQzVNY0JPLWpiaHZSTGtfYXZVLTRVTGctRDl2d19aS1dvTkNYTlVOMlNRNDVLeUlZMW5UVkJ2b3BYWjhQT0x6RTJ3djF0bnRxeWRiQmZDMWxqaFVBM3JkN09CS3ltQkNo0gGwAUFVX3lxTE8xaGs3RHo0MXlBVFRBMlZKdWp2S1lNc3lkMG5jeHpKVUc0eXlZSWVqeklxeURycmJDOEN6VGc3d0wzYWo4UDN5dFVpRHZESVFRaVJkcjdzcXRxeFRuY1ZUcEhvRUdUbEluU1UtU25adzVtZ3N1UWhIVTZ1TjZFbFU5c1dfMHctelJSaFoyUS15WWdZVTlSTE10SzgwQXYxSDhTT19sakFOcFUyREpfTVRE?oc=5",
-     "title": "Pasar Cybersecurity Indonesia Tumbuh Pesat, Saham Itsec (CYBR) Ditargetkan ke Rp 610"
-    }
-   ]
-  },
-  {
    "id": "7d5fe496affb",
    "title": "Investor SBN Ritel Lebih Pilih Tenor Pendek, Selisih Kupon Jadi Pertimbangan",
    "category": "Makro",
@@ -2033,6 +2012,22 @@
      "time": "2026-12-02T06:20:02+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261201172854-17-790218/penjelasan-bareskrim-ojk-soal-kasus-goreng-saham-dssa-milik-sinar-mas",
      "title": "Penjelasan Bareskrim-OJK Soal Kasus Goreng Saham DSSA Milik Sinar Mas"
+    }
+   ]
+  },
+  {
+   "id": "de69a8769dc0",
+   "title": "PLTP Patuha 2 Ditargetkan Beroperasi Kuartal I/2027, Tambah Pasokan Listrik 55 MW",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T06:11:31+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNeGVDb0FvaE9FVHRBZzI1Ymlrd1Rmblo4ajdVaDFMUThseDFrbkZDVHFIdlF5VTBuUnNOVHUxTFZTZzlPb0ZBT2JfVkgwTHl6NkxpcUxrWlJBWFRJSHJkdllLYndTTlJVTTFSM0JySUFoRWtUb09iOHc4TjNZZExxUjUyVmlPaEtXSUFZZThkckxqYUdHN25UN0pMNzJHczZ5Tkx2NjNkM3lOX1RBWWE3b2FrWnduT3FOeEZfRmR1djFlUmt0YklxYk80OA?oc=5",
+     "title": "PLTP Patuha 2 Ditargetkan Beroperasi Kuartal I/2027, Tambah Pasokan Listrik 55 MW"
     }
    ]
   },
@@ -3976,22 +3971,6 @@
      "time": "2026-12-02T06:26:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GUHlHMG91UnUxbmt6VDNjMTBXdUlJdlBlOWExSnk4aFFqSENoaVhNV1VIV043TFhQbDhjUktFYVNvUDFDX0xIQlR4SDdTd1A2MUVPb2F5SjQ3VUlvdkZsTjVJZldIUQ?oc=5",
      "title": "Suku Bunga Acuan"
-    }
-   ]
-  },
-  {
-   "id": "ccdd06677f52",
-   "title": "Harga CPO Lanjut Tertekan, Ini Biang Keroknya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T06:13:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPOVlPY1ExVVVEYXB6aDZUd3NBY3NoVHVwaVM2SFI0dXBKOG8tSXpybGZiZ25rREpUNGV3MlhIbHI2N2U2ZmdPZnhfZm9CZUlMUF9ubjI5Y2wxN1BTRnVwVjM4aW14OGpRbExLV1BZUzJKZHlXaW5VLXZhQUZmZVF6WHlOeVo?oc=5",
-     "title": "Harga CPO Lanjut Tertekan, Ini Biang Keroknya"
     }
    ]
   }
