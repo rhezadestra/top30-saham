@@ -41,8 +41,7 @@ def fetch(code, interval="5m", rng="1d", symbol=None):
     return None, last
 
 
-CBOE_HIST = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
-CBOE_QUOTE = "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json"
+CBOE_HIST = "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
 
 
 def get(url, timeout=20):
@@ -52,10 +51,10 @@ def get(url, timeout=20):
 
 
 def fetch_vix(days=63):
-    """VIX: penutupan harian (Cboe VIX_History.csv) + harga tertunda 15 menit (Cboe delayed quote).
-    Jika Cboe gagal, pakai Yahoo ^VIX. Hasil: {price, prev, pct, asof, t[], c[], source}."""
-    errs = []
-    t, c = [], []
+    """VIX: penutupan harian resmi dari Cboe (VIX_History.csv) + harga terkini dari Yahoo ^VIX
+    (tertunda ±15 menit). Jika Cboe gagal, riwayat harian juga dari Yahoo.
+    Hasil: {price, prev, pct, asof, t[], c[], source}."""
+    errs, t, c = [], [], []
     try:
         rows = [ln.split(",") for ln in get(CBOE_HIST).strip().splitlines()[1:]]
         for r in rows[-days:]:
@@ -63,37 +62,30 @@ def fetch_vix(days=63):
             t.append(int(datetime(y, m, d, 16, 0, tzinfo=timezone(timedelta(hours=-5))).timestamp()))
             c.append(round(float(r[4]), 2))
     except Exception as e:  # noqa: BLE001
-        errs.append(f"cboe csv: {type(e).__name__}: {e}")
+        errs.append(f"cboe: {type(e).__name__}: {e}")
         t, c = [], []
-    price = prev = pct = asof = None
-    try:
-        q = json.loads(get(CBOE_QUOTE)).get("data") or {}
-        price = q.get("current_price") or q.get("close")
-        prev = q.get("prev_day_close")
-        pct = q.get("price_change_percent")
-        lt = q.get("last_trade_time")
-        if lt:
-            asof = datetime.fromisoformat(lt).replace(tzinfo=timezone(timedelta(hours=-5))).astimezone(WIB).isoformat(timespec="seconds")
-    except Exception as e:  # noqa: BLE001
-        errs.append(f"cboe quote: {type(e).__name__}: {e}")
-    src = "Cboe (tertunda ±15 menit)"
-    if len(c) < 2 or price is None:
-        res, err = fetch("VIX", interval="1d", rng="3mo", symbol="%5EVIX")
-        row = parse(res) if res else None
-        if row:
-            if len(c) < 2:
+    res, err = fetch("VIX", interval="1d", rng="3mo", symbol="%5EVIX")
+    price = pct = asof = None
+    if res:
+        meta = res.get("meta", {})
+        price, pct = meta.get("regularMarketPrice"), meta.get("regularMarketChangePercent")
+        if meta.get("regularMarketTime"):
+            asof = datetime.fromtimestamp(meta["regularMarketTime"], WIB).isoformat(timespec="seconds")
+        if len(c) < 2:
+            row = parse(res)
+            if row:
                 t, c = row["t"], row["c"]
-            if price is None:
-                price, prev, pct, asof = row["price"], row["prev"], row["pct"], row["asof"]
-            src = "Cboe + Yahoo Finance" if len(c) >= 2 and price is not None and errs else "Yahoo Finance"
-        else:
-            errs.append(f"yahoo: {err}")
+    else:
+        errs.append(f"yahoo: {err}")
+    if price is None and len(c) >= 2:
+        price, pct = c[-1], round((c[-1] - c[-2]) / c[-2] * 100, 2)
+        asof = datetime.fromtimestamp(t[-1], WIB).isoformat(timespec="seconds")
     if len(c) < 2 or price is None:
         return None, "; ".join(errs) or "tanpa data"
-    if pct is None and prev:
-        pct = round((price - prev) / prev * 100, 2)
+    prev = round(price / (1 + pct / 100), 2) if pct is not None else None
+    src = ("Cboe" if not any(x.startswith("cboe") for x in errs) else "Yahoo Finance") + " (harian) + Yahoo Finance (terkini, tertunda ±15 menit)"
     return {"price": round(float(price), 2), "prev": prev, "pct": round(float(pct), 2) if pct is not None else None,
-            "asof": asof or datetime.fromtimestamp(t[-1], WIB).isoformat(timespec="seconds"), "t": t, "c": c, "source": src}, None
+            "asof": asof, "t": t, "c": c, "source": src}, None
 
 
 def parse(res):

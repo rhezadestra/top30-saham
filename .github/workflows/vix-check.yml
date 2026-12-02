@@ -6,5 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          echo "== QUOTE"; curl -sL -A "Mozilla/5.0" https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json | head -c 900; echo
-          echo "== CSV"; curl -sL -A "Mozilla/5.0" https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv | tail -3
+          python3 - <<'PY'
+          import sys; sys.path.insert(0, "scripts")
+          import update_harga as u
+          v, e = u.fetch_vix()
+          print("RES", e, v and (v["price"], v["prev"], v["pct"], v["asof"], v["source"], len(v["c"]), v["c"][-3:]))
+          PY
