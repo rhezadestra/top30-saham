@@ -2139,6 +2139,18 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function macroData(region) {
     if (!MACRO || !MACRO[region]) return null;
     const d = MACRO[region];
+    // VIX real-time: harga terbaru dari data/harga.json (Cboe via Yahoo Finance, ±3 menit) digabung ke riwayat.
+    if (region === "global" && PX && PX.vix && PX.vix.price != null) {
+      const k = d.kpis.find((x) => x.key === "vix");
+      if (k && !k.pending && k.ts) {
+        const day = new Date(Date.parse(PX.vix.asof || Date.now()) - 5 * 3600e3).toISOString().slice(0, 10);
+        k.ts = mcMergeTs(k.ts, [[day, PX.vix.price]], "d"); k.spark = mcSparkOf(k.ts);
+        k.value = PX.vix.price; if (PX.vix.prev != null) k.prev = PX.vix.prev; k.change = k.prev != null ? k.value - k.prev : null;
+        if (PX.vix.asof) k.period = fmtDateId(PX.vix.asof) + " " + new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date(PX.vix.asof)) + " WIB";
+        k.source = "Cboe via Yahoo Finance (live)";
+        d.charts.forEach((c) => c.series.forEach((s) => { if (s.kpi === "vix") { s.dates = k.ts.dates; s.values = k.ts.values; s.freq = "d"; } }));
+      }
+    }
     return d;
   }
   const nfId = (v, dec) => v == null || isNaN(v) ? "–" : new Intl.NumberFormat("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
