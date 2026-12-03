@@ -19,7 +19,7 @@ NOTE = "Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat
 SEC_EN = {"laporan": "Full Stock Research Report", "kinerja": "Earnings Call Breakdown", "redflag": "Red Flag Detector",
           "moat": "Competitive Moat Analysis", "valuasi": "Valuation Comparison", "katalis": "Stock Catalyst Calendar",
           "manajemen": "Management Quality Review", "debat": "Bull vs. Bear Debate", "pemula": "Beginner Stock Checklist",
-          "kepemilikan": "Analisa Transaksi Kepemilikan Saham"}
+          "kepemilikan": "Analisa Transaksi Kepemilikan Saham", "tesis": "Matriks Tesis"}
 title_of = lambda s: SEC_EN.get(s.get("id"), s.get("judul", ""))
 BULAN = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
 
@@ -32,7 +32,32 @@ def when(iso):
 # ---------- Markdown terbatas -> blok (dengan penanda sentimen negatif) ----------
 NEG_RE = re.compile(r"(bear|risiko(?!\s*naik)|\brisk|bahaya|red\s*flag|ancaman|threat|downside|kelemahan|kekhawatiran|khawatir|negatif|devil|advokat setan|pesimis|tantangan|hambatan|concern|penurunan|melemah|merosot|jebakan|kontra\b|waspada|dicermati|\bminus\b|\brugi\b|\blemah\b|melambat)", re.I)
 BULL_START = re.compile(r"^\s*\**\s*(analis\s+)?(bull|upside|optimis|kekuatan|keunggulan)", re.I)
-is_neg = lambda t: not BULL_START.match(t) and bool(NEG_RE.search(t))
+STATUS_LEGEND = re.compile(r"^\s*\U0001F7E2")  # baris legenda status 🟢/🟡/🔴 bukan kalimat negatif
+is_neg = lambda t: not STATUS_LEGEND.match(t) and not BULL_START.match(t) and bool(NEG_RE.search(t))
+# Status Matriks Tesis: emoji tidak ada di font PDF, jadi diganti titik berwarna.
+STATUS_DOT = {"\U0001F7E2": "#1E8E5A", "\U0001F7E1": "#C99A06", "\U0001F534": "#C0392B"}
+ASTRAL = re.compile("[\U00010000-\U0010FFFF\uFE0F]")
+
+
+def col_widths(rows, total, min_w):
+    """Lebar kolom: rata untuk tabel kecil; proporsional ke panjang isi untuk tabel lebar (>= 6 kolom)."""
+    n = len(rows[0])
+    if n < 6:
+        return [total / n] * n
+    clean = lambda c: re.sub(r"\[\d+\]|\*\*", "", c)
+    wt = [max(sum(len(clean(r[ci])) for r in rows[1:]) / max(1, len(rows) - 1), len(rows[0][ci]) * 1.0, 3) for ci in range(n)]
+    wt = [min(w, 60) for w in wt]
+    fixed = [False] * n
+    for _ in range(n):
+        free = total - sum(min_w for f in fixed if f)
+        s = sum(w for w, f in zip(wt, fixed) if not f)
+        out = [min_w if f else free * w / s for w, f in zip(wt, fixed)]
+        low = [i for i in range(n) if not fixed[i] and out[i] < min_w]
+        if not low:
+            return out
+        for i in low:
+            fixed[i] = True
+    return out
 neg_col = lambda h: bool(NEG_RE.search(h)) and not re.search(r"(naik|upside|bull)", h, re.I)
 
 
@@ -251,6 +276,9 @@ def to_pdf(r, path):
         out = []
         for t, b, url in runs(text):
             t = cite_links(escape(t))
+            for e, col in STATUS_DOT.items():
+                t = t.replace(e, f'<font color="{col}">\u25cf</font>')
+            t = ASTRAL.sub("", t)
             if url:
                 out.append(f'<link href="{escape(url)}" color="#2447C7"><u>{t}</u></link>')
             else:
@@ -310,8 +338,11 @@ def to_pdf(r, path):
                     sec_flow.append((Paragraph(inline(it["v"]), ParagraphStyle("li", parent=S["p"], leftIndent=12, bulletIndent=2), bulletText=mark), it["neg"]))
             else:
                 val = bl["rows"]
-                data = [[Paragraph(inline(c), S["cellh"] if ri == 0 else S["cell"]) for c in row] for ri, row in enumerate(val)]
-                t = Table(data, colWidths=[(width - 18) / len(val[0])] * len(val[0]), repeatRows=1)
+                wide = len(val[0]) >= 8
+                ch = ParagraphStyle("chw", parent=S["cellh"], fontSize=6.8, leading=8.6) if wide else S["cellh"]
+                cc = ParagraphStyle("cw", parent=S["cell"], fontSize=6.8, leading=8.6) if wide else S["cell"]
+                data = [[Paragraph(inline(c), ch if ri == 0 else cc) for c in row] for ri, row in enumerate(val)]
+                t = Table(data, colWidths=col_widths(val, width - 18, 36 if wide else 22), repeatRows=1)
                 ts = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE2EA")), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F3F5F8")),
                       ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]
                 for ci, nc in enumerate(bl["negcols"]):

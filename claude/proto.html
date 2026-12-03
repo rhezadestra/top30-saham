@@ -2910,7 +2910,23 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   // Penanda sentimen negatif (bear, risiko, tanda bahaya, devil's advocate, dll.) -> garis merah.
   const NEG_RE = /(bear|risiko(?!\s*naik)|\brisk|bahaya|red\s*flag|ancaman|threat|downside|kelemahan|kekhawatiran|khawatir|negatif|devil|advokat setan|pesimis|tantangan|hambatan|concern|penurunan|melemah|merosot|jebakan|kontra\b|waspada|dicermati|\bminus\b|\brugi\b|\blemah\b|melambat)/i;
   const BULL_START = /^\s*\**\s*(analis\s+)?(bull|upside|optimis|kekuatan|keunggulan)/i;
-  const isNeg = (t) => !BULL_START.test(t) && NEG_RE.test(t);
+  const isNeg = (t) => !/^\s*\u{1F7E2}/u.test(t) && !BULL_START.test(t) && NEG_RE.test(t); // legenda status 🟢🟡🔴 bukan kalimat negatif
+  // Lebar kolom tabel lebar (>= 6 kolom, mis. Matriks Tesis): proporsional ke panjang isi, minimal minW.
+  function colWidths(rows, total, minW) {
+    const n = Math.max(...rows.map((q) => q.length));
+    if (n < 6) return Array(n).fill(Math.floor(total / n));
+    const clean = (c) => String(c || "").replace(/\[\d+\]|\*\*/g, "");
+    const wt = Array.from({ length: n }, (_, ci) => Math.min(60, Math.max(rows.slice(1).reduce((a, r) => a + clean(r[ci]).length, 0) / Math.max(1, rows.length - 1), clean(rows[0][ci]).length * 1.0, 3)));
+    const fixed = Array(n).fill(false);
+    let out = [];
+    for (let k = 0; k < n; k++) {
+      const free = total - fixed.filter(Boolean).length * minW, s = wt.reduce((a, w, i) => a + (fixed[i] ? 0 : w), 0);
+      out = wt.map((w, i) => fixed[i] ? minW : free * w / s);
+      const low = out.map((w, i) => !fixed[i] && w < minW ? i : -1).filter((i) => i >= 0);
+      if (!low.length) break; low.forEach((i) => { fixed[i] = true; });
+    }
+    return out.map(Math.floor);
+  }
   const NEG_COL = (h) => NEG_RE.test(h) && !/(naik|upside|bull)/i.test(h);
   function mdParse(src, secId) {
     const L = String(src || "").replace(/\r/g, "").split("\n"), out = []; let i = 0;
@@ -2957,7 +2973,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   const safeUrl = (u) => /^https:\/\//.test(u || "") ? u : null;
 
   const SEC_EN = { laporan: "Full Stock Research Report", kinerja: "Earnings Call Breakdown", redflag: "Red Flag Detector", moat: "Competitive Moat Analysis",
-    valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist", kepemilikan: "Analisa Transaksi Kepemilikan Saham" };
+    valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist", kepemilikan: "Analisa Transaksi Kepemilikan Saham", tesis: "Matriks Tesis" };
   const secTitle = (x) => SEC_EN[x.id] || x.judul;
   async function getReport(it) {
     if (repCache[it.id]) return repCache[it.id];
@@ -3095,16 +3111,16 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
         else if (b.t === "p") body.push(para(inl(b.v), null, b.neg ? negP : ""));
         else if (b.t === "ul" || b.t === "ol") b.items.forEach((x, k) => body.push(para(run(b.t === "ul" ? "•\t" : (k + 1) + ".\t") + inl(x.v), null, (x.neg ? negP : "") + ind)));
         else {
-          const data = b.rows, n = Math.max(...data.map((q) => q.length)), w = Math.floor(9000 / n);
-          body.push('<w:tbl><w:tblPr><w:tblStyle w:val="TabelRiset"/><w:tblW w:w="5000" w:type="pct"/>' + (b.neg ? '<w:tblBorders>' + ["top","left","bottom","right"].map((d) => '<w:' + d + ' w:val="single" w:sz="12" w:color="' + RED + '"/>').join("") + '</w:tblBorders>' : "") + '</w:tblPr><w:tblGrid>' + Array(n).fill('<w:gridCol w:w="' + w + '"/>').join("") + "</w:tblGrid>" +
+          const data = b.rows, n = Math.max(...data.map((q) => q.length)), ws = colWidths(data, 9000, n >= 8 ? 700 : 450), csz = n >= 8 ? 15 : 18;
+          body.push('<w:tbl><w:tblPr><w:tblStyle w:val="TabelRiset"/><w:tblW w:w="5000" w:type="pct"/>' + (b.neg ? '<w:tblBorders>' + ["top","left","bottom","right"].map((d) => '<w:' + d + ' w:val="single" w:sz="12" w:color="' + RED + '"/>').join("") + '</w:tblBorders>' : "") + '</w:tblPr><w:tblGrid>' + ws.map((w) => '<w:gridCol w:w="' + w + '"/>').join("") + "</w:tblGrid>" +
             data.map((row, ri) => "<w:tr>" + Array.from({ length: n }, (_, ci) => {
               const neg = ri > 0 && (b.neg || b.negCols[ci] || b.negRows[ri]);
               const RB = (d) => '<w:' + d + ' w:val="single" w:sz="12" w:color="' + RED + '"/>';
               let bd = "";
               if (b.neg) bd = (ri === 0 ? RB("top") : "") + (ci === 0 ? RB("left") : "") + (ri === data.length - 1 ? RB("bottom") : "") + (ci === n - 1 ? RB("right") : "");
               else if (neg && (ci === 0 || b.negCols[ci])) bd = RB("left");
-              return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (bd ? "<w:tcBorders>" + bd + "</w:tcBorders>" : "") +
-                (ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="F3F5F8"/>' : neg ? '<w:shd w:val="clear" w:color="auto" w:fill="FBE8E3"/>' : "") + "</w:tcPr>" + para(inl(row[ci] || "", { b: ri === 0, sz: 18 })) + "</w:tc>";
+              return '<w:tc><w:tcPr><w:tcW w:w="' + ws[ci] + '" w:type="dxa"/>' + (bd ? "<w:tcBorders>" + bd + "</w:tcBorders>" : "") +
+                (ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="F3F5F8"/>' : neg ? '<w:shd w:val="clear" w:color="auto" w:fill="FBE8E3"/>' : "") + "</w:tcPr>" + para(inl(row[ci] || "", { b: ri === 0, sz: csz })) + "</w:tc>";
             }).join("") + "</w:tr>").join("") + "</w:tbl>");
           body.push(para(""));
         }
