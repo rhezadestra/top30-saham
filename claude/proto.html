@@ -1012,6 +1012,12 @@ html[data-view="hp"].is-dark { background: #05080d; }
 .mc-rng button[aria-pressed="true"] { background: var(--surface); color: var(--acc); box-shadow: 0 1px 2px rgba(15, 27, 45, .12); }
 .mc-rng button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
 .mc-chart h3 .mc-tag { align-self: flex-start; }
+.mc-hint { margin: -4px 0 12px; font-size: 13px; color: var(--muted); }
+.mc-add { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.mc-add select { flex: 1 1 220px; min-width: 0; max-width: 420px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--navy); padding: 9px 12px; font: inherit; font-size: 14px; }
+#mc-my .mc-chart h3 { padding-right: 30px; }
+.mc-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; z-index: 1; }
+.mc-x:hover { color: var(--badge-down-text); border-color: var(--badge-down-text); }
 .mc-leg li.off { color: var(--muted); font-style: italic; }
 .mc-chart .mc-empty { min-height: 180px; display: grid; place-items: center; padding: 0 12px; }
 
@@ -2235,6 +2241,16 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '<p class="mc-src">Source: ' + esc(c.source) + '</p><div class="mc-tip" hidden></div></article>';
   }
   let mcDetail = null;
+  const MC_MY_DEF = { id: ["kurs", "sbn10"], global: ["brent", "coal"] };
+  function mcMyGet(r) { try { const v = JSON.parse(localStorage.getItem("destranomic.mcMy") || "{}"); return Array.isArray(v[r]) ? v[r] : MC_MY_DEF[r] || []; } catch (e) { return MC_MY_DEF[r] || []; } }
+  function mcMySet(r, list) { try { const v = JSON.parse(localStorage.getItem("destranomic.mcMy") || "{}"); v[r] = list; localStorage.setItem("destranomic.mcMy", JSON.stringify(v)); } catch (e) {} }
+  function mcMyChart(c) { return mcChart(c).replace("<h3>", '<button type="button" class="mc-x" data-mc-del="' + esc(c.id.slice(4)) + '" aria-label="Remove chart ' + esc(c.title) + '" title="Remove chart">&times;</button><h3>'); }
+  function mcMyHTML(r, d) {
+    const keys = mcMyGet(r).filter((k) => d.kpis.some((x) => x.key === k)), rest = d.kpis.filter((k) => keys.indexOf(k.key) < 0);
+    const pick = rest.length ? '<div class="mc-add"><label class="sr-only" for="mc-add-sel">Indicator to chart</label><select id="mc-add-sel">' + rest.map((k) => '<option value="' + esc(k.key) + '">' + esc(k.label) + "</option>").join("") + '</select><button type="button" class="btn" data-mc-add>+ Add chart</button></div>' : "";
+    return '<section class="mc-sec" id="mc-grafik"><h2>My charts</h2><p class="mc-hint">Pick any key indicator to add its chart. Charts fill in as daily Trading Economics updates add history.</p>' + pick +
+      '<div class="mc-charts" id="mc-my">' + (keys.length ? keys.map((k) => mcMyChart(mcKpiChart(d.kpis.find((x) => x.key === k)))).join("") : '<p class="mc-empty">No charts yet. Add one from the list above.</p>') + "</div></section>";
+  }
   function mcKpiChart(k) {
     return { id: "kpi-" + k.key, title: k.label, unit: k.unit + (k.ts ? ", " + MC_FREQ[k.ts.freq] : ""), type: k.key === "nd" || k.key === "pdb" || k.key === "apbn" ? "bar" : "line",
       series: k.ts ? [{ name: k.label, freq: k.ts.freq, values: k.ts.values, dates: k.ts.dates }] : [], defRange: k.key === "sbn10" || (k.ts && k.ts.freq === "y") ? "5y" : undefined, source: k.source, sample: k.sample, ref: /^pmi/.test(k.key) ? 50 : undefined };
@@ -2288,14 +2304,14 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function mcDashHTML(r) {
     if (r === "commodities") return mcSegTop(r) + '<div class="km" data-acc="km" id="km-root"></div>';
     const d = macroData(r); if (!d) return '<p class="mc-state">No data available yet.</p>';
-    const secs = [["kpi", "Key indicators"], ["grafik", "Charts"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
+    const secs = [["kpi", "Key indicators"], ["grafik", "My charts"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
     const today = new Date().toISOString().slice(0, 10);
     return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) +
       '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Download CSV</button></div>' +
       '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Page sections">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
       '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2><div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">No data available yet.</p>') + "</div></section>" +
-      '<section class="mc-sec" id="mc-grafik"><h2>Charts</h2><div class="mc-charts">' + d.charts.map((c) => mcChart(c)).join("") + "</div></section>" +
+      mcMyHTML(r, d) +
         '<section class="mc-sec" id="mc-kalender"><h2>Data release calendar</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Date</th><th scope="col">Data</th><th scope="col">Publisher</th></tr></thead><tbody>' +
       d.calendar.map((c) => '<tr class="' + (c.date < today ? "past" : "") + '"><td>' + esc(fmtDateId(c.date + "T12:00:00+07:00")) + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.publisher) + "</td></tr>").join("") +
       '</tbody></table></div><p class="mc-note">' + esc(MACRO.calendar_note || "") + "</p></section>" +
@@ -2535,7 +2551,10 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const rb = e.target.closest("[data-rng]");
     if (rb) { const art = rb.closest(".mc-chart"), c = mcFindChart(art.dataset.chart); if (!c) return;
       mcRange[mcRegion + ":" + c.id] = rb.dataset.rng; try { localStorage.setItem("destranomic.macroRange", JSON.stringify(mcRange)); } catch (er) {}
-      if (mcDetail) { renderMacro(); } else art.outerHTML = mcChart(c); const nb = document.querySelector('.mc-chart[data-chart="' + c.id + '"] [data-rng="' + rb.dataset.rng + '"]'); if (nb) nb.focus(); return; }
+      if (mcDetail) { renderMacro(); } else art.outerHTML = art.closest("#mc-my") ? mcMyChart(c) : mcChart(c); const nb = document.querySelector('.mc-chart[data-chart="' + c.id + '"] [data-rng="' + rb.dataset.rng + '"]'); if (nb) nb.focus(); return; }
+    if (e.target.closest("[data-mc-add]")) { const v = $("mc-add-sel").value; mcMySet(mcRegion, mcMyGet(mcRegion).concat([v])); renderMacro(); const n = document.getElementById("mc-grafik"); if (n) n.scrollIntoView(); return; }
+    const del = e.target.closest("[data-mc-del]");
+    if (del) { mcMySet(mcRegion, mcMyGet(mcRegion).filter((k) => k !== del.dataset.mcDel)); renderMacro(); const n = document.getElementById("mc-grafik"); if (n) n.scrollIntoView(); return; }
     const kc = e.target.closest("[data-kpi]");
     if (kc && !e.target.closest("a")) { mcDetail = kc.dataset.kpi; renderMacro(); window.scrollTo(0, 0); return; }
     if (e.target.closest("[data-mc-detail-back]")) { const k0 = mcDetail; mcDetail = null; renderMacro(); const el = document.querySelector('[data-kpi="' + k0 + '"]'); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
