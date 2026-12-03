@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T09:23:36+07:00",
+ "updated": "2026-12-03T09:26:37+07:00",
  "window": {
-  "start": "2026-12-02T09:23:36+07:00",
-  "end": "2026-12-03T09:23:36+07:00",
+  "start": "2026-12-02T09:26:37+07:00",
+  "end": "2026-12-03T09:26:37+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 188
+   "items": 138,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 111
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -827,42 +830,6 @@
    ]
   },
   {
-   "id": "42a886531edb",
-   "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MTEL"
-   ],
-   "summary": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027 (Foto: dok MTEL)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mtel-berencana-buyback-rp500-miliar-hingga-februari-2027",
-     "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:25:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNa2Z1TjRGdFd1TDJuOGM3Y3VMaFV4OU13V2JOVGlCMUh2T0pzcGhucnJUaHQzM21hX1E5aVlTTy1CdDNYMFhqWEg0WGFBSmQ5b0p1NE1UZGdsd0FtdUpRUUlWdmNaVTE2TVl4Uk5mel9OU3lNcEN6VGVDTlhreU4zLWNDRE9LOEY3LW5fR3hjYkJGU28waUtuQ3NXVdIBoAFBVV95cUxORHZPUmpienVWUlc5bklyUjN3TjFoelBUamp0bHE0cFNqdFQ1aEdOdkRsRUhuVTQ0YmU2aVB3UE9KVmsza0dqLVFyRGQwSm0wTXBlSUJGcjg1aHpkSGJwR1ppTVBMVVhUUHFEOFN6cG51ZnNSSVdiVGl6N1YzOHRGZmVpY3Q4S21QbUJBMGlGQUpob1gxbU9iUWpkcjk5OTNS?oc=5",
-     "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:25:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMmpuWUwxaFhEMHMzZ0dvRHZMam9JQ0NDUDBRTjZmazBJSWFmazRaTzBVeHF3bC1KQ3BqVjNMSjB2MC1iX2YtSEpqQzNVdy1MS1dKQUpDbGNIVS16OWxnUnEzVFU0RXdGT1RaVXFacUZmcFVNZ2NzX2dlV0NtWlNZeHNxVlRfTkxCUlkxd2dtOS10WFVBM3hCcUZ3eVg3UdIBoAFBVV95cUxORHZPUmpienVWUlc5bklyUjN3TjFoelBUamp0bHE0cFNqdFQ1aEdOdkRsRUhuVTQ0YmU2aVB3UE9KVmsza0dqLVFyRGQwSm0wTXBlSUJGcjg1aHpkSGJwR1ppTVBMVVhUUHFEOFN6cG51ZnNSSVdiVGl6N1YzOHRGZmVpY3Q4S21QbUJBMGlGQUpob1gxbU9iUWpkcjk5OTNS?oc=5",
-     "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:25:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVnhjLXM3T0c2cDJxeFctM3JTeEZZUXR2R3g2WG14YVRfd21JbFktZW1aTFFkVEVTYlNqbzV1RGNvby14MEpVNmtIWjdkSFh0TFZLR095Zjh1VUVXSHhUelRXMVRSa0lwdWhmTndFUlVVdThEaWJSX3Y0NmhoQUQ1WThJY1BaaVM1ZW1xU0phTUpVbjVPNFRMaHJRdTBIaWtk0gGgAUFVX3lxTE5Edk9SamJ6dVZSVzluSXJSM3dOMWh6UFRqanRscTRwU2p0VDVoR052RGxFSG5VNDRiZTZpUHdQT0pWazNrR2otUXJEZDBKbTBNcGVJQkZyODVoemRIYnBHWmlNUExVWFRQcUQ4U3pwbnVmc1JJV2JUaXo3VjM4dEZmZWljdDhLbVBtQkEwaUZBSmhvWDFtT2JRamRyOTk5M1I?oc=5",
-     "title": "MTEL Berencana Buyback Rp500 Miliar hingga Februari 2027"
-    }
-   ]
-  },
-  {
    "id": "25ba9abec7ea",
    "title": "Warren Buffett Tutup Usia, Ini 7 Prinsip Investasi yang Bisa Dipelajari Investor Saham Indonesia",
    "category": "Makro",
@@ -1434,28 +1401,6 @@
      "time": "2026-12-02T10:25:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNVVF5UmYyMzZiVTBBVGdMMDFNcUg0QWRJa2lrcW9COC1oMTQ3NWtRNnlYODdJZFVQUG9ha1FoV0tuQ082ZDNBRTVjQ0t4bmdiX3NfcUpmbDlSNU10Vm9KMlA3Ujl4cDJYM0F6QjhDalppQzRPOG05YnZTQndWalltVk9uZjNNRWw2U1BEd00wemw3N2lBbEM5WEFyTTB6ZUVhektuRXZWU2hmQ2RjSm5PZVJfRVJDWXQ0d1VGVjRyV1pJLWc1?oc=5",
      "title": "Bukan Cuma Jago Pilih Saham, Ini Mesin Uang yang Membesarkan Kerajaan Warren Buffett"
-    }
-   ]
-  },
-  {
-   "id": "872a598c4cd4",
-   "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS. (Foto: Reuters)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:24:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bursa-asia-menguat-lagi-ditopang-reli-saham-chip-as",
-     "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T09:24:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTFNLclJaaXJsZ1V3RXU3ZGJTdm9zM3FBeHp1dktoek84SlZXamF1Q2lTcHBYRjhBTDYwLXdWbV9TRXlIbWJvVy1GUFVjRjFLLWo1YnlDaUNKRlFhbms3VHExVzEwcm5wdy1aSk1vREZIanlSYnpxVXdPZXRQa2ZxbWxxaGhzckVOR2FiNjRBa1NLVXJQ0gGaAUFVX3lxTE5Za3N6dTV2dzdLWFVMb0hJa0JBd2FpQV9leFIxdEo2R0NwdHNHR2ZKUmJISjFFQjNvS0xfRDdqV3FrLTZmNGJCbmFfTGpycXFNUExtOWJnZnpnQ0p1WHIxZlVzNlNESVlVc1U4dlZVVHRjRERGNTJkd1BvS3NXYzcwdnMweG40SS13YU1McEo1QW03VGdQaWExQmc?oc=5",
-     "title": "Bursa Asia Menguat Lagi Ditopang Reli Saham Chip AS"
     }
    ]
   },
@@ -2557,24 +2502,6 @@
      "time": "2026-12-02T09:34:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRUxORlBkTVdtT0VPd3FCWm81cmFGamR2Y1VTOVNvY19oemUtSFlQTWI3bE0tYWhtSnZhMUJmUWFucVUxM0R2bDluVXpMeF9kaFZpdUxSM1p0YjUwSnA5ZTZjVkZ5ZG1VRTFka0RsSzhGSWNwcTAwcFFXUUJGRGZ3Y0FhNkJISWpkMUNj?oc=5",
      "title": "Sakit Hati Lihat Saham Merah, Dijual Rugi Besar"
-    }
-   ]
-  },
-  {
-   "id": "3c4841bea97c",
-   "title": "Adhi Karya (ADHI) Digugat PKPU, Manajemen Buka Suara",
-   "category": "Kinerja",
-   "tickers": [
-    "ADHI"
-   ],
-   "summary": "PT Adhi Karya menghadapi permohonan PKPU di Pengadilan Niaga Surabaya. Manajemen menyatakan tidak ada dampak signifikan terhadap operasional dan keuangan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-02T09:26:07+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261202092422-17-790331/adhi-karya--adhi--digugat-pkpu-manajemen-buka-suara",
-     "title": "Adhi Karya (ADHI) Digugat PKPU, Manajemen Buka Suara"
     }
    ]
   },
