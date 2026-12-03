@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T22:25:05+07:00",
+ "updated": "2026-12-03T22:31:08+07:00",
  "window": {
-  "start": "2026-12-02T22:25:05+07:00",
-  "end": "2026-12-03T22:25:05+07:00",
+  "start": "2026-12-02T22:31:08+07:00",
+  "end": "2026-12-03T22:31:08+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 153,
+   "items": 142,
    "errors": [
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
@@ -52,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 108
+   "items": 109
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 69,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -666,36 +669,6 @@
    ]
   },
   {
-   "id": "8619be136754",
-   "title": "Bank Mandiri (BMRI) Siapkan Rp 1 Triliun untuk Lunasi Obligasi Desember 2026",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T22:28:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObXQ2V2s5WEk3MExHanBrMWtWbl8zMGlqc01Cb0RxTVEydjc5bDkyQWJ6bkwtcUJncXVRUmVGMWZyTWdwUlh5QkFNbFJIRVNsQW5MYTYtZkRjQW5fc3hFLXlrbk1VejJOMGIwS3hFTTZ3WTdGdW1vNEdwNHBUSFhHVE5pRzBPejVPTXBkRnZmZUVKQlR4WUtLVHR2YUJjWTdCOEtGdEdWU3hLYTVXRXfSAacBQVVfeXFMTzJTSUlLOV9ZMkFhNEhIMzdnUXpMMWZWWkhVQUtZdThMeTRfZlZIOGUxcG5feDg1M19nM05wejkxRkp4OEZ3SENfdDBJS1dLengtSHJzWGlRZXEzYkU3aS1mZGppZG9DZTJDWUNCYWFJZzJRY2RWcmMxczl3UGhqa3diZ05iN2JXRnhWbzJXR0ltRmZ5YnVpN1BJUTNFM25XV21Qb2VUeTQ?oc=5",
-     "title": "Bank Mandiri (BMRI) Siapkan Rp 1 Triliun untuk Lunasi Obligasi Desember 2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T10:29:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQlpIT3FxcnNUQ1lLeVBscVMzSlZNd19iZmdRNm1PTVVqbUFYU2xqTTZhSkhpYXUzeHRuSnN4S2xSRzZqN0Q2c2tubVlZbUp6Q2FEQkJ5VzE0SGs2dEc0aVBYZ0FVSG5WWDNlQ1gxSUk0Q19IUkF3ejk0M3VPOWpQbWkzNXM3UXFKLTRDTXdER1pBa1JnTkVRTzU1NFN6ZnRyS1BJbmxIT1A5UVFOZzljWXNFNljSAa4BQVVfeXFMT1JkSEZoeWExRmNjZkU2Nk40cXNYZVZXQ08wTE5tREZncERid21qSjJZNXRhMmw2OUotUmJzNlhrNVc1VWxMV012cTh5bDBzZTktNnhhNDRPSFBCT3BEdzVQaW9IdnVqUnJjZVg2RnlBb05rSjJHaXZtSW1TbzQwdFNtTGRCUUR6UVdHdGowbnhjQjZpTTdZUHh6bnA1RnVCeUZGeVh5QkEtTFBQZGhB?oc=5",
-     "title": "Bank Mandiri (BMRI) Siapkan Rp 1 Triliun untuk Bayar Pokok Obligasi Keberlanjutan"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-03T12:17:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdkFibk5OeXozdXYteW9hUkU4SzJrT3JWVHhET25ka2ZvM1NlRVRDYmRrX2R5Xzdvb1Zlc0NVRFZxNkMzTDhfU0NKbUFUZklySGpYYTB1V3FHaE9YOU00Z0JsamRIbkMyd2d0OWIyQjl5dFg4anNZM1BhbUpyUWx0dWJB?oc=5",
-     "title": "Momentum Pemulihan Saham Bank Mandiri (BMRI)"
-    }
-   ]
-  },
-  {
    "id": "2d5036b2b060",
    "title": "BEI Tetapkan Ambang Keluar HSC di Konsentrasi Kepemilikan 85%",
    "category": "Regulasi",
@@ -773,6 +746,30 @@
      "time": "2026-12-03T21:00:00+07:00",
      "url": "https://www.idxchannel.com/market-news/smbc-indonesia-bayar-bunga-obligasi-seri-a-dan-b-total-rp1248-miliar",
      "title": "SMBC Indonesia Bayar Bunga Obligasi Seri A dan B, Total Rp12,48 Miliar"
+    }
+   ]
+  },
+  {
+   "id": "77728482d2d2",
+   "title": "Bank Mandiri (BMRI) Siapkan Rp 1 Triliun untuk Bayar Pokok Obligasi Keberlanjutan",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BMRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T10:29:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQlpIT3FxcnNUQ1lLeVBscVMzSlZNd19iZmdRNm1PTVVqbUFYU2xqTTZhSkhpYXUzeHRuSnN4S2xSRzZqN0Q2c2tubVlZbUp6Q2FEQkJ5VzE0SGs2dEc0aVBYZ0FVSG5WWDNlQ1gxSUk0Q19IUkF3ejk0M3VPOWpQbWkzNXM3UXFKLTRDTXdER1pBa1JnTkVRTzU1NFN6ZnRyS1BJbmxIT1A5UVFOZzljWXNFNljSAa4BQVVfeXFMT1JkSEZoeWExRmNjZkU2Nk40cXNYZVZXQ08wTE5tREZncERid21qSjJZNXRhMmw2OUotUmJzNlhrNVc1VWxMV012cTh5bDBzZTktNnhhNDRPSFBCT3BEdzVQaW9IdnVqUnJjZVg2RnlBb05rSjJHaXZtSW1TbzQwdFNtTGRCUUR6UVdHdGowbnhjQjZpTTdZUHh6bnA1RnVCeUZGeVh5QkEtTFBQZGhB?oc=5",
+     "title": "Bank Mandiri (BMRI) Siapkan Rp 1 Triliun untuk Bayar Pokok Obligasi Keberlanjutan"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T12:17:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdkFibk5OeXozdXYteW9hUkU4SzJrT3JWVHhET25ka2ZvM1NlRVRDYmRrX2R5Xzdvb1Zlc0NVRFZxNkMzTDhfU0NKbUFUZklySGpYYTB1V3FHaE9YOU00Z0JsamRIbkMyd2d0OWIyQjl5dFg4anNZM1BhbUpyUWx0dWJB?oc=5",
+     "title": "Momentum Pemulihan Saham Bank Mandiri (BMRI)"
     }
    ]
   },
@@ -3007,24 +3004,6 @@
    ]
   },
   {
-   "id": "79d450a11271",
-   "title": "ASSA Dapat Pembiayaan Rp 300 Miliar dari Bank Nano Syariah",
-   "category": "Kinerja",
-   "tickers": [
-    "ASSA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T22:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZEZ4UEhOWEF1UkM2X01JdmJjMzNMcEM4M2EwUjRqdnV6Z1R3cjk5X3NweVdzVS1FR3Z4NmNUS29NOXVrcU9zQk1jSzlUSG92Mnhud3BRWURra2ZHSUhCZVFEV1paNEc5dTdJWUV0dDJza1B4dUxVQ3BTSExzdWZONzlSaUNMQkl2UmthMmI2VTNxYnM5Ujk0?oc=5",
-     "title": "ASSA Dapat Pembiayaan Rp 300 Miliar dari Bank Nano Syariah"
-    }
-   ]
-  },
-  {
    "id": "2616d9ac8966",
    "title": "Danantara Gandeng Stonepeak, Ada Potensi Investasi US$ 5 Miliar di Indonesia",
    "category": "Makro",
@@ -4031,6 +4010,22 @@
      "time": "2026-12-03T08:33:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLXBkdnNfUGotWnZUZE1JdnRzN1hsREpuM0VQeE5zb3g2V2dVOVpLLXo5eF9TSTEybUdrVnpCRzQxdkdkc3VtRnBwZWRVNlBSckV2ZTZVRjh3OExxbnBPVjlZTUhPLWJaYlp5XzRBYlhGTzBfdUIwMjN5dDB2SjZkSUpIUzhRUEJ3bU8zaUwzcWoyQTNVb29keWhCMUFoSGxxa1BaWV9xZ1Mxb01OLTY5SHFIZ2NPdw?oc=5",
      "title": "Window Dressing Desember 2026: Kejar Saham High Return atau Cari Aman di Blue Chip?"
+    }
+   ]
+  },
+  {
+   "id": "ddcc1d63c0da",
+   "title": "Daftar Bunga Deposito Bank Digital Desember 2026, Tertinggi 9%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Simak suku bunga deposito tertinggi dari bank digital.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T08:25:41+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203070954-17-790664/daftar-bunga-deposito-bank-digital-desember-2026-tertinggi-9",
+     "title": "Daftar Bunga Deposito Bank Digital Desember 2026, Tertinggi 9%"
     }
    ]
   }
