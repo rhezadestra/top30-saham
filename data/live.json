@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T16:59:05+07:00",
+ "updated": "2026-12-03T17:02:05+07:00",
  "window": {
-  "start": "2026-12-02T16:59:05+07:00",
-  "end": "2026-12-03T16:59:05+07:00",
+  "start": "2026-12-02T17:02:05+07:00",
+  "end": "2026-12-03T17:02:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 204
+   "items": 154,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 77,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1016,30 +1022,6 @@
      "time": "2026-12-03T06:59:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdWFMdl9zOWVUUEZUWVF5UmhrTXp1WWliWlNwUlJFYnJaSUxpMEpDUHpxdkI3bjZpSXRkeWNvNUpxaFR6enNPMUJXazl1anFxMXJvdE54TzFEdDFHaGNvQWZyTDFDeGlCdE9vNzU1OG5Kemw1T2lnY241V1lsZ1hrR0ZYYkQySGFaNThzeEFxQThZcFRpR3BJOEF1RzZ4bnZIRTdzLTRFRmo0eUV1cGMzVnhkNTNPSjVwdG1Qc19WZXA5WFcyaVE?oc=5",
      "title": "Dorong Pertumbuhan Bisnis, Nusantara Sawit (NSSS) Bersiap Ekspansi Pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "f30bc4bdbb8e",
-   "title": "Gabriel Rey Mau Jadi Pengendali TRUK, Budi Gunawan Masih Tetap Jadi Pemegang Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TRUK"
-   ],
-   "summary": "Pengusaha Gabriel Rey melalui PT Pukul Rata Kanan (PRK) bakal menjadi pemegang saham pengendali PT Guna Timur Raya Tbk (TRUK). (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T17:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/gabriel-rey-mau-jadi-pengendali-truk-budi-gunawan-masih-tetap-jadi-pemegang-saham",
-     "title": "Gabriel Rey Mau Jadi Pengendali TRUK, Budi Gunawan Masih Tetap Jadi Pemegang Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T17:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRFdDTFB6dk5wU1FEMjRvXzZBOWdHb3dZWjBmSlBjOGk4UHZSVnJEeXNHdFVTbkNJQ3Q4OU9mRWxNRHY4WEYyYlJzZFIycldKQnkwdlVRblVZZzdlN3lNZXg3Vk9lYlpkZk9oWUNMUEt4WmxzRHEwZkpfY1N4anIzSUpKV3JZb0xjRDNGQlRKd2RBZEtLVmQxR2RHRmhMa0M0THpWSTBrNmp4WmcxcXlnTFp6TmRpUnhueF94SNIBwgFBVV95cUxQR3J5VG1qdkt1RmUwZG1LcUp1dkYwbHRmMGZNaUlBbkhRejUxWkpQbW1JODFoTnlzV2xHRGVrTWlmeGtia2tTTF96TUtrb3BZR0k1eVU2NlczMHFCOWNISTQyNWJWeG5Pa25icjBQNnZIa3FLUGMzNWlNazgtTXZtRm1rS09ZVElJZ0JHWjFGc3RoV2V2dE5RTWZ3bl9aSnJFM1ZBSGh1S1RNWndfWU9JVFU2SmtmTk5aaXpsekd4TllZQQ?oc=5",
-     "title": "Gabriel Rey Mau Jadi Pengendali TRUK, Budi Gunawan Masih Tetap Jadi Pemegang Saham"
     }
    ]
   },
@@ -3989,6 +3971,22 @@
      "time": "2026-12-02T20:40:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNVk2QmhGd3c2UVhaaEdIMzRsWWZ2RjZFQkQtcFd3c09FdmpKQzJDXy0zZ0hlaF9KY05KSTUwLUdqd21OcmNlRzdxZUFuQnhCOVQwLWZpMlZrOTFDSksxSmRqNFpEaG96QnFkV19TdWtWLWpSZ05SWk8zaUlSYjhxUS1OX1JTMlJocDF5T1lNb0ptX3F2eXEtdFVCTWdZX1pfQWxGbE1B0gGfAUFVX3lxTE8wVHYyQk9JcUpFVldDRXk4WVN3WmRhV3ktM0JFSVlnQjJZN1lFYk8xTm1DOUpJN2pVMGZBblNEWEVveXp6Y2ZYR25DdzhIc01rM2k4LWpGc25Kd0FkcHpEOEhSa1p3ejc5dXltRy1HZ2dLQVR1SXpJRW03OEpLdWNCdG5sT1dnQ0tOaWxodmlZcDNxSzlVMFE1b0t6WmMtSQ?oc=5",
      "title": "Bank Perkuat Ketahanan Siber di Tengah Pertumbuhan Transaksi Digital"
+    }
+   ]
+  },
+  {
+   "id": "9a406c592f7f",
+   "title": "Ada Tekanan Eksternal dan Domestik, BI Rate Diprediksi Naik ke Level 6,5% pada 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T20:25:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNnluTVhHYzlJY0g5am9mQll1dm91NlB6RkxqMURJM1RFWmxKaEdGMVU2U2lzQ3l6bGg5N0xnUzhYOXJncWlZTzd4a2Q4Y3N6Z2VMRDA3MFFleERzd2dRNHBzT3F6eVM0WXhnSlEzeG1lS3FCckZXZjU1UWJKa1lsQ25xLXVyeXpodnY5ckNEMG5jb3hia0ZDR1dOaTVGRXk5cktoV2FCZWtvblB2MjZpc0UwX19Xd9IBrwFBVV95cUxPdXNaYzNNbVJsNmpnTTZjdmVXSDUtYkFjRGpQTVJQUmZzcUVaOFczbGRpMktxNGRfTU82WUFFcGVkQzUwVTFlaWxWUFZTd0otakRIMmFZbnhKV0xfd2dnRXd6eE5ncGY2ZkxyYWI0NHllVVdpNlNoVW50cm1mZGVtLVdncnNJcHZkejE5S0p6NW9HbXhLYlBpUFdwV0dkemYyZnpXdU02MmdBb1JrYjBB?oc=5",
+     "title": "Ada Tekanan Eksternal dan Domestik, BI Rate Diprediksi Naik ke Level 6,5% pada 2027"
     }
    ]
   }
