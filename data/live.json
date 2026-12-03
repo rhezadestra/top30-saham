@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T18:42:49+07:00",
+ "updated": "2026-12-03T18:45:48+07:00",
  "window": {
-  "start": "2026-12-02T18:42:49+07:00",
-  "end": "2026-12-03T18:42:49+07:00",
+  "start": "2026-12-02T18:45:48+07:00",
+  "end": "2026-12-03T18:45:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 209
+   "items": 154,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 110
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 158,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2229,22 +2235,6 @@
    ]
   },
   {
-   "id": "2bc09522622e",
-   "title": "Trading Halt: Aturan, Pemicu, dan Dampaknya bagi Investor",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T18:45:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcWhMVFhDSnA1c3hJSXZGTGhJc3pLVHU2VmZrdVBHMGNma1UyTTF4bmRxSXBkX25RNXpuSjNVY25EQUYzYXJiWWt5T0EzVm5ieUhDc3FBeFVmUzE5VFFhZnMycG1UbVhYSFlMQ1BuVnh6QXNBSVJIZ2NTM2VkTEZCcjQzdmFoLTV4eS1tMWNqdGJCd0xq?oc=5",
-     "title": "Trading Halt: Aturan, Pemicu, dan Dampaknya bagi Investor"
-    }
-   ]
-  },
-  {
    "id": "db96396ec679",
    "title": "BKSL Pacu Pendapatan dan Recurring Income, Siapkan Hotel Baru hingga Bio Town",
    "category": "Kinerja",
@@ -4019,6 +4009,22 @@
      "time": "2026-12-02T21:27:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTmtpMTdoS3RrWDQxRnpTbmdxRXQzaXJacU9JdzBjNDBCbGlrejhYYVJkQmowRzZMMW8tTzhJclUxZzhETDdKQl9JSmUyd3ROWGdfLWFBbjNPclAzRjZUMnZKWVE0dVpXNFRZWTVMaDh6OERscURBRzNLLXluamVOdHJtVGd3V3BNLTMtYlVfX3R1M1dDSGdGeHNoN0Q2dVlPdlVjSThoTTEtU1RoZmd4MXdFVWjSAa4BQVVfeXFMT0hFaW1Ed1pFZm1pcjl0Um0tcHA4cVFZdlh0clpJOGpYQmVLa0syWHF5TnFZNG13MC1UQ2tXM28zWXR3TXl2eVUtVExKRzR1cjNrSlM3ZHV5aEMzU0VZcVM4bUhJM0dmV1l4Yi1wYWwtNjBwS21MS2ZoT19DbUJQaEQtellLODM0bWtwcDdpRmQ5WHVibTF4c2dQaFpMVzVpZC1wS0xGYzRjYXhxSzhR?oc=5",
      "title": "BI Rate Naik 125 Basis Poin, BRI Finance Mengaku Belum Naikkan Suku Bunga Kredit"
+    }
+   ]
+  },
+  {
+   "id": "439411733f80",
+   "title": "Mimpi Bahlil: Nikel Limonit Jadi Alat Tawar RI seperti LTJ China",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bahlil Lahadalia memimpikan komoditas nikel limonite milik Indonesia mampu menjadi alat tawar tinggi atas AS, bahkan dunia, suatu saat nanti.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-02T21:20:03+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129590/mimpi-bahlil-nikel-limonit-jadi-alat-tawar-ri-seperti-ltj-china",
+     "title": "Mimpi Bahlil: Nikel Limonit Jadi Alat Tawar RI seperti LTJ China"
     }
    ]
   }
