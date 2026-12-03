@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T15:58:27+07:00",
+ "updated": "2026-12-03T16:01:27+07:00",
  "window": {
-  "start": "2026-12-02T15:58:27+07:00",
-  "end": "2026-12-03T15:58:27+07:00",
+  "start": "2026-12-02T16:01:27+07:00",
+  "end": "2026-12-03T16:01:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,10 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 153,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 197
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -51,12 +48,17 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 111
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 165
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -268,6 +270,40 @@
  },
  "topics": [
   {
+   "id": "64278d9ed773",
+   "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T14:15:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeXlmOG1jdG1nSURsTHZDakZPNUp3dGRndmxhS0ZhbFRMMmhPdno4UUVpaXdWV3o1TlVycU1LSlY1SVp0aHdKc1V4X3MwNEt0cXJpZ2Ytc051SnJwYVdObVhjUmxKVGplR2F5ZTByTmQxY1pfOEx6U2dXbHlhT2toakNSWDVUVi0tdVY2ckd5elRUbG5BUHkwQW5XVjhBd1N2YXNfUGZ6ZUtQdw?oc=5",
+     "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T14:53:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT1BZLW02Vm1acGZIYTlKYXNjY3dlVkV2cUdCXzlObG5PZnI2WVpLNE0zUWw5bWJ5Z3QtM1JJSGRhQlpJVDYxcC0wZ1dTUS1pdmJhZnZTVmRBVGREd3ZKS2dZbXFqRV9waWdnMlZYOGxkNW1rLS1RcG9wRHJfSEZFVlh4S3RXMUdqMVVOVE1LV1N3TmJURl8wX1VYdlBpbDNaODg40gGbAUFVX3lxTE85WVhoSkNtTXhFelJ0Szg3RS1CYzJwY0tFTF90Uzh4TXJ6V2VtdHFuVGNhM2toWmppcEExT0N6YjZ4V3NHM3VwMV9RNWVKUkZQVHRnZUYxWkt0NkNvUlM2WkQ0M3Joc2VFdHlvNnRFTml1bGVjeGhJTDNSZ2I2MkN6eHk2WHlJMGVHb09HdVZGUzRSWjFnQU9CcHVF?oc=5",
+     "title": "Pastikan BEI IPO di Indonesia, OJK Bakal Siapkan Aturan Pengawasan"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T15:37:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTzBRcVdCR281S3g3YTRseGVEd184eUM2anRJRGZpOENFcmhWZ1N2Njh4MHZ2b3E4X29HRVppSnFoSkdjSFhoWG9HSjZzWDVWcTlzTktsOUhUZGl2aUNXTFJiTEJIQVZVOVlwUllJbERpaGgxX3luOUJaZWpoQ3J3SGdzM3ktOFc0cUNGc2kwRTF3YzlHenBtajh3Z2N1RWVmR0Q3RHZSNnFZZ9IBogFBVV95cUxQY0pJaDI3VTJNUUlHa2czSDlGemdVT3c0SGM4YUJjX2xQM3g2b3hfQUZjTy1ZdTEzQ0ZtY19mY0hyWUNiYzhoZzJZTTBjWVlmcU5FNEF0NExkbXVEcFhiancwVU5JZUpqRTI4Q2I4clY5WXRZeDdfRXhrZ0hURlU4S2hzMFBDWFM4RUhyNWRUeE1fcmtRWW9OMVRhcnNxckpUQ2c?oc=5",
+     "title": "OJK Siapkan Aturan Independensi Direksi BEI dalam Proses Demutualisasi"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T15:56:31+07:00",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBJd2dKWlN5ampiX3ZOWXhqczlELVcydVZMNU1WZk5fdTlKbGlldHNBZEV3NXNiT1I2ZlFPSHZnNk5SSFZxbmFrVzFWZUkyMV9aOGRvd0RCR3pRUmRQMkN2STFESGdYSkFGWk9ZY2tiWHV4dXFTQnc?oc=5",
+     "title": "OJK Siapkan Aturan Khusus IPO BEI"
+    }
+   ]
+  },
+  {
    "id": "785c9657be98",
    "title": "Insentif Pajak Emiten Masih Sepi Peminat, Kemenkeu Bakal Evaluasi",
    "category": "Makro",
@@ -400,34 +436,6 @@
      "time": "2026-12-03T09:20:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTWNWTXR2YzNPY01TOFF3Si0wdDZrYk1rVjVYbUxSQmV4VXFNQ3dtclFlTkF0TlE1OGdWbWc3ajFBOTB6T1ktQXNmVmFGNGxfUUNYOVBQOFBMNDNPOThpYnlVU3VwNEJmMEg1SDd4cm9KT0JmRU5aR3ZNYTB1QXV6YWtYMHNHLTYzRlU1Y29ZOWZCOFFpUldiUW5xbDV5RVNLREdtYUtaRUzSAa4BQVVfeXFMT2ZGTkdZVzN0TmxQWlRoMGdvUURVS0NUTVc0b3VWUE96dE5qVjJRX1hyRnlwdTVacnVROWlmYXhlakRCOThXQmZqd2xmd21OQl8zd242Q2N3dHp1NG93MXZZcmh5WFJMVERLMW85aDdkX1BsS3BhU1N5dVNwdWJCN2hBQ1JxVFllNjRjWDZFREhmRGJGOFpDNExFcjJfb1RKekotR2ZMY0NDd0lpZExn?oc=5",
      "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
-    }
-   ]
-  },
-  {
-   "id": "64278d9ed773",
-   "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T14:15:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeXlmOG1jdG1nSURsTHZDakZPNUp3dGRndmxhS0ZhbFRMMmhPdno4UUVpaXdWV3o1TlVycU1LSlY1SVp0aHdKc1V4X3MwNEt0cXJpZ2Ytc051SnJwYVdObVhjUmxKVGplR2F5ZTByTmQxY1pfOEx6U2dXbHlhT2toakNSWDVUVi0tdVY2ckd5elRUbG5BUHkwQW5XVjhBd1N2YXNfUGZ6ZUtQdw?oc=5",
-     "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T14:53:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT1BZLW02Vm1acGZIYTlKYXNjY3dlVkV2cUdCXzlObG5PZnI2WVpLNE0zUWw5bWJ5Z3QtM1JJSGRhQlpJVDYxcC0wZ1dTUS1pdmJhZnZTVmRBVGREd3ZKS2dZbXFqRV9waWdnMlZYOGxkNW1rLS1RcG9wRHJfSEZFVlh4S3RXMUdqMVVOVE1LV1N3TmJURl8wX1VYdlBpbDNaODg40gGbAUFVX3lxTE85WVhoSkNtTXhFelJ0Szg3RS1CYzJwY0tFTF90Uzh4TXJ6V2VtdHFuVGNhM2toWmppcEExT0N6YjZ4V3NHM3VwMV9RNWVKUkZQVHRnZUYxWkt0NkNvUlM2WkQ0M3Joc2VFdHlvNnRFTml1bGVjeGhJTDNSZ2I2MkN6eHk2WHlJMGVHb09HdVZGUzRSWjFnQU9CcHVF?oc=5",
-     "title": "Pastikan BEI IPO di Indonesia, OJK Bakal Siapkan Aturan Pengawasan"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T15:37:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTzBRcVdCR281S3g3YTRseGVEd184eUM2anRJRGZpOENFcmhWZ1N2Njh4MHZ2b3E4X29HRVppSnFoSkdjSFhoWG9HSjZzWDVWcTlzTktsOUhUZGl2aUNXTFJiTEJIQVZVOVlwUllJbERpaGgxX3luOUJaZWpoQ3J3SGdzM3ktOFc0cUNGc2kwRTF3YzlHenBtajh3Z2N1RWVmR0Q3RHZSNnFZZ9IBogFBVV95cUxQY0pJaDI3VTJNUUlHa2czSDlGemdVT3c0SGM4YUJjX2xQM3g2b3hfQUZjTy1ZdTEzQ0ZtY19mY0hyWUNiYzhoZzJZTTBjWVlmcU5FNEF0NExkbXVEcFhiancwVU5JZUpqRTI4Q2I4clY5WXRZeDdfRXhrZ0hURlU4S2hzMFBDWFM4RUhyNWRUeE1fcmtRWW9OMVRhcnNxckpUQ2c?oc=5",
-     "title": "OJK Siapkan Aturan Independensi Direksi BEI dalam Proses Demutualisasi"
     }
    ]
   },
