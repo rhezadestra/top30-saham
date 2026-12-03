@@ -39,25 +39,34 @@ STATUS_DOT = {"\U0001F7E2": "#1E8E5A", "\U0001F7E1": "#C99A06", "\U0001F534": "#
 ASTRAL = re.compile("[\U00010000-\U0010FFFF\uFE0F]")
 
 
-def col_widths(rows, total, min_w):
-    """Lebar kolom: rata untuk tabel kecil; proporsional ke panjang isi untuk tabel lebar (>= 6 kolom)."""
+def col_widths(rows, total, min_w, char_w=4.7, pad=10):
+    """Lebar kolom: rata untuk tabel kecil; untuk tabel lebar (>= 6 kolom) proporsional ke panjang isi,
+    dan tiap kolom minimal selebar kata terpanjangnya supaya kata tidak terpotong."""
     n = len(rows[0])
     if n < 6:
         return [total / n] * n
-    clean = lambda c: re.sub(r"\[\d+\]|\*\*", "", c)
-    wt = [max(sum(len(clean(r[ci])) for r in rows[1:]) / max(1, len(rows) - 1), len(rows[0][ci]) * 1.0, 3) for ci in range(n)]
-    wt = [min(w, 60) for w in wt]
+    clean = lambda c: re.sub(r"\[([^\]]+)\]\(https?://[^)]+\)", r"\1", re.sub(r"\[\d+\]|\*\*", "", c))
+    longest = [max((len(w) for r in rows for w in clean(r[ci]).split()), default=1) for ci in range(n)]
+    avg = [sum(len(clean(r[ci])) for r in rows[1:]) / max(1, len(rows) - 1) for ci in range(n)]
+    # kolom pendek (#, Pilar, Status, tanggal) tidak boleh memotong kata; kolom teks panjang cukup proporsional
+    mins = [max(min_w, longest[ci] * char_w + pad) if avg[ci] <= 30 else min_w for ci in range(n)]
+    if sum(mins) > total * .6:
+        mins = [m * total * .6 / sum(mins) for m in mins]
+    wt = [min(60, max(avg[ci], len(rows[0][ci]), 3)) for ci in range(n)]
     fixed = [False] * n
+    out = []
     for _ in range(n):
-        free = total - sum(min_w for f in fixed if f)
+        free = total - sum(m for m, f in zip(mins, fixed) if f)
         s = sum(w for w, f in zip(wt, fixed) if not f)
-        out = [min_w if f else free * w / s for w, f in zip(wt, fixed)]
-        low = [i for i in range(n) if not fixed[i] and out[i] < min_w]
+        out = [mins[i] if fixed[i] else free * wt[i] / s for i in range(n)]
+        low = [i for i in range(n) if not fixed[i] and out[i] < mins[i]]
         if not low:
             return out
         for i in low:
             fixed[i] = True
     return out
+
+
 neg_col = lambda h: bool(NEG_RE.search(h)) and not re.search(r"(naik|upside|bull)", h, re.I)
 
 
@@ -65,6 +74,7 @@ def blocks(md, sec_id=""):
     """Hasil: daftar dict. t: h/p/ul/ol/table; neg = bagian bernada negatif (diberi garis merah)."""
     L = (md or "").replace("\r", "").split("\n")
     out, i, allneg, region = [], 0, sec_id == "redflag", False
+    calm = sec_id == "tesis"  # Matriks Tesis: sinyal lewat status 🟢🟡🔴, paragraf tidak diberi kotak merah
     is_sep = lambda r: re.match(r"^\s*\|?\s*:?-{2,}", r) and re.match(r"^[\s|:-]+$", r)
     cells = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
     special = re.compile(r"^\s*(#{1,6}\s|\||[-*•]\s|\d+[.)]\s)")
@@ -97,7 +107,7 @@ def blocks(md, sec_id=""):
                 items = []
                 while i < len(L) and re.match(pat, L[i]):
                     v = re.sub(pat, "", L[i])
-                    items.append({"v": v, "neg": allneg or region or is_neg(v)})
+                    items.append({"v": v, "neg": not calm and (allneg or region or is_neg(v))})
                     i += 1
                 out.append({"t": kind, "items": items})
                 done = True
@@ -110,7 +120,7 @@ def blocks(md, sec_id=""):
             p.append(L[i].strip())
             i += 1
         v = " ".join(p)
-        out.append({"t": "p", "v": v, "neg": allneg or region or is_neg(v)})
+        out.append({"t": "p", "v": v, "neg": not calm and (allneg or region or is_neg(v))})
     return out
 
 
@@ -238,7 +248,9 @@ def to_pdf(r, path):
     from reportlab.lib.units import mm
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import ListFlowable, ListItem, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.lib.pagesizes import landscape
+    from reportlab.platypus import (BaseDocTemplate, Frame, ListFlowable, ListItem, NextPageTemplate, PageBreak, PageTemplate,
+                                    Paragraph, Spacer, Table, TableStyle)
 
     base, bold = "Helvetica", "Helvetica-Bold"
     for reg, bd in (("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),):
@@ -286,6 +298,7 @@ def to_pdf(r, path):
         return "".join(out)
 
     width = A4[0] - 36 * mm
+    land_w = landscape(A4)[0] - 36 * mm
     red, red_bg = colors.HexColor("#C0392B"), colors.HexColor("#FBE8E3")
 
     def redline(items):
@@ -327,7 +340,24 @@ def to_pdf(r, path):
     for n, s in enumerate(r.get("sections", []), 1):
         story.append(Paragraph(escape(f"{n}. {title_of(s)}"), S["h1"]))
         sec_flow = []
-        for bl in blocks(s.get("md", ""), s.get("id", "")):
+        bls = blocks(s.get("md", ""), s.get("id", ""))
+        # Tabel sangat lebar (>= 8 kolom, mis. Matriks Tesis) dicetak di halaman mendatar: dari subjudulnya
+        # sampai sebelum subjudul berikutnya, lalu kembali ke halaman tegak.
+        land_start, land_end = set(), set()
+        for k, bl in enumerate(bls):
+            if bl["t"] == "table" and len(bl["rows"][0]) >= 8:
+                st = k - 1 if k and bls[k - 1]["t"] == "h" else k
+                en = next((j for j in range(k + 1, len(bls)) if bls[j]["t"] == "h"), len(bls))
+                land_start.add(st)
+                land_end.add(en)
+        in_land = False
+        for k, bl in enumerate(bls):
+            if k in land_end and in_land:
+                sec_flow += [(NextPageTemplate("port"), False), (PageBreak(), False)]
+                in_land = False
+            if k in land_start and not in_land:
+                sec_flow += [(NextPageTemplate("land"), False), (PageBreak(), False)]
+                in_land = True
             if bl["t"] == "h":
                 sec_flow.append((Paragraph(inline(bl["v"]), S["h2"]), bl["neg"]))
             elif bl["t"] == "p":
@@ -338,11 +368,11 @@ def to_pdf(r, path):
                     sec_flow.append((Paragraph(inline(it["v"]), ParagraphStyle("li", parent=S["p"], leftIndent=12, bulletIndent=2), bulletText=mark), it["neg"]))
             else:
                 val = bl["rows"]
-                wide = len(val[0]) >= 8
-                ch = ParagraphStyle("chw", parent=S["cellh"], fontSize=6.8, leading=8.6) if wide else S["cellh"]
-                cc = ParagraphStyle("cw", parent=S["cell"], fontSize=6.8, leading=8.6) if wide else S["cell"]
+                wide = in_land
+                ch = ParagraphStyle("chw", parent=S["cellh"], fontSize=7.4, leading=9.4) if wide else S["cellh"]
+                cc = ParagraphStyle("cw", parent=S["cell"], fontSize=7.4, leading=9.4) if wide else S["cell"]
                 data = [[Paragraph(inline(c), ch if ri == 0 else cc) for c in row] for ri, row in enumerate(val)]
-                t = Table(data, colWidths=col_widths(val, width - 18, 36 if wide else 22), repeatRows=1)
+                t = Table(data, colWidths=col_widths(val, (land_w if wide else width) - 18, 18, 5.1 if wide else 5.3), repeatRows=1)
                 ts = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE2EA")), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F3F5F8")),
                       ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]
                 for ci, nc in enumerate(bl["negcols"]):
@@ -354,6 +384,8 @@ def to_pdf(r, path):
                 t.setStyle(TableStyle(ts))
                 sec_flow.append((t, bl["neg"]))
                 sec_flow.append((Spacer(1, 6), False))
+        if in_land:
+            sec_flow += [(NextPageTemplate("port"), False), (PageBreak(), False)]
         story += redline(sec_flow)
     story.append(Paragraph("Sources", S["h1"]))
     src = []
@@ -373,11 +405,16 @@ def to_pdf(r, path):
         c.setFont(base, 7.5)
         c.setFillColor(ink2)
         c.drawString(18 * mm, 10 * mm, f"Destranomic · {r['kode']} Research Report")
-        c.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Hal. {d.page}")
+        c.drawRightString(c._pagesize[0] - 18 * mm, 10 * mm, f"Hal. {d.page}")
         c.restoreState()
 
-    SimpleDocTemplate(path, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
-                      title=f"Riset {r['kode']}", author="Destranomic").build(story, onFirstPage=footer, onLaterPages=footer)
+    doc = BaseDocTemplate(path, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
+                          title=f"Riset {r['kode']}", author="Destranomic")
+    def tpl(pid, size):
+        fr = Frame(18 * mm, 18 * mm, size[0] - 36 * mm, size[1] - 34 * mm, id=pid)
+        return PageTemplate(id=pid, frames=[fr], pagesize=size, onPage=footer)
+    doc.addPageTemplates([tpl("port", A4), tpl("land", landscape(A4))])
+    doc.build(story)
 
 
 def main():

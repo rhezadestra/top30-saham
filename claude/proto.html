@@ -2912,25 +2912,31 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   const BULL_START = /^\s*\**\s*(analis\s+)?(bull|upside|optimis|kekuatan|keunggulan)/i;
   const isNeg = (t) => !/^\s*\u{1F7E2}/u.test(t) && !BULL_START.test(t) && NEG_RE.test(t); // legenda status 🟢🟡🔴 bukan kalimat negatif
   // Lebar kolom tabel lebar (>= 6 kolom, mis. Matriks Tesis): proporsional ke panjang isi, minimal minW.
-  function colWidths(rows, total, minW) {
+  function colWidths(rows, total, minW, charW, pad) {
     const n = Math.max(...rows.map((q) => q.length));
     if (n < 6) return Array(n).fill(Math.floor(total / n));
-    const clean = (c) => String(c || "").replace(/\[\d+\]|\*\*/g, "");
-    const wt = Array.from({ length: n }, (_, ci) => Math.min(60, Math.max(rows.slice(1).reduce((a, r) => a + clean(r[ci]).length, 0) / Math.max(1, rows.length - 1), clean(rows[0][ci]).length * 1.0, 3)));
+    const clean = (c) => String(c || "").replace(/\[\d+\]|\*\*/g, "").replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, "$1");
+    // minimal selebar kata terpanjang di kolom itu, supaya kata tidak terpotong
+    // kolom pendek (#, Pilar, Status, tanggal) tidak boleh memotong kata; kolom teks panjang cukup proporsional
+    const avg = Array.from({ length: n }, (_, ci) => rows.slice(1).reduce((a, r) => a + clean(r[ci]).length, 0) / Math.max(1, rows.length - 1));
+    let mins = Array.from({ length: n }, (_, ci) => avg[ci] <= 30 ? Math.max(minW, Math.max(1, ...rows.flatMap((r) => clean(r[ci]).split(/\s+/).map((w) => w.length))) * charW + pad) : minW);
+    const sm = mins.reduce((a, b) => a + b, 0); if (sm > total * .6) mins = mins.map((m) => m * total * .6 / sm);
+    const wt = Array.from({ length: n }, (_, ci) => Math.min(60, Math.max(avg[ci], clean(rows[0][ci]).length, 3)));
     const fixed = Array(n).fill(false);
     let out = [];
     for (let k = 0; k < n; k++) {
-      const free = total - fixed.filter(Boolean).length * minW, s = wt.reduce((a, w, i) => a + (fixed[i] ? 0 : w), 0);
-      out = wt.map((w, i) => fixed[i] ? minW : free * w / s);
-      const low = out.map((w, i) => !fixed[i] && w < minW ? i : -1).filter((i) => i >= 0);
+      const free = total - mins.reduce((a, m, i) => a + (fixed[i] ? m : 0), 0), s = wt.reduce((a, w, i) => a + (fixed[i] ? 0 : w), 0);
+      out = wt.map((w, i) => fixed[i] ? mins[i] : free * w / s);
+      const low = out.map((w, i) => !fixed[i] && w < mins[i] ? i : -1).filter((i) => i >= 0);
       if (!low.length) break; low.forEach((i) => { fixed[i] = true; });
     }
     return out.map(Math.floor);
   }
+
   const NEG_COL = (h) => NEG_RE.test(h) && !/(naik|upside|bull)/i.test(h);
   function mdParse(src, secId) {
     const L = String(src || "").replace(/\r/g, "").split("\n"), out = []; let i = 0;
-    const all = secId === "redflag"; let region = false;
+    const all = secId === "redflag", calm = secId === "tesis"; let region = false; // Matriks Tesis: sinyal lewat status 🟢🟡🔴, paragraf tanpa kotak merah
     const cells = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
     const isSep = (r) => /^\s*\|?\s*:?-{2,}/.test(r) && /^[\s|:-]+$/.test(r);
     const special = /^\s*(#{1,6}\s|\||[-*•]\s|\d+[.)]\s)/;
@@ -2947,14 +2953,14 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
         continue;
       }
       for (const [t, re] of [["ul", /^\s*[-*•]\s+/], ["ol", /^\s*\d+[.)]\s+/]]) {
-        if (re.test(l)) { const items = []; while (i < L.length && re.test(L[i])) { const v = L[i++].replace(re, ""); items.push({ v, neg: all || region || isNeg(v) }); } out.push({ t, items }); m = true; break; }
+        if (re.test(l)) { const items = []; while (i < L.length && re.test(L[i])) { const v = L[i++].replace(re, ""); items.push({ v, neg: !calm && (all || region || isNeg(v)) }); } out.push({ t, items }); m = true; break; }
       }
       if (m === true) continue;
       // Paragraf: baris yang diawali label tebal ("**Bear:**") memulai paragraf baru.
       const p = [L[i++]];
       while (i < L.length && !/^\s*$/.test(L[i]) && !special.test(L[i]) && !/^\s*\*\*[^*]{1,40}:?\*\*/.test(L[i])) p.push(L[i++]);
       const v = p.join(" ");
-      out.push({ t: "p", v, neg: all || region || isNeg(v) });
+      out.push({ t: "p", v, neg: !calm && (all || region || isNeg(v)) });
     }
     return out;
   }
@@ -3105,13 +3111,26 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const RED = "C0392B";
     const BD = (sd) => '<w:' + sd + ' w:val="single" w:sz="12" w:space="4" w:color="' + RED + '"/>';
     const negP = '<w:pBdr>' + BD("top") + BD("left") + BD("bottom") + BD("right") + '</w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="FDECEA"/>';
+    // Tabel sangat lebar (>= 8 kolom, mis. Matriks Tesis) diletakkan di section mendatar, sama seperti PDF.
+    const MAR = '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>';
+    const SECT_P = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' + MAR + "</w:sectPr>", SECT_L = '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' + MAR + "</w:sectPr>";
     const mdBlocks = (src, secId) => {
-      for (const b of mdParse(src, secId)) {
+      const bls = mdParse(src, secId), lStart = new Set(), lEnd = new Set();
+      bls.forEach((b, k) => {
+        if (b.t !== "table" || Math.max(...b.rows.map((q) => q.length)) < 8) return;
+        lStart.add(k && bls[k - 1].t === "h" ? k - 1 : k);
+        let e = bls.length; for (let j = k + 1; j < bls.length; j++) if (bls[j].t === "h") { e = j; break; }
+        lEnd.add(e);
+      });
+      let inLand = false;
+      bls.forEach((b, k) => {
+        if (lEnd.has(k) && inLand) { body.push(para("", null, SECT_L)); inLand = false; }
+        if (lStart.has(k) && !inLand) { body.push(para("", null, SECT_P)); inLand = true; }
         if (b.t === "h") body.push(para(inl(b.v.replace(/\*\*/g, "")), "Heading2", b.neg ? negP : ""));
         else if (b.t === "p") body.push(para(inl(b.v), null, b.neg ? negP : ""));
         else if (b.t === "ul" || b.t === "ol") b.items.forEach((x, k) => body.push(para(run(b.t === "ul" ? "•\t" : (k + 1) + ".\t") + inl(x.v), null, (x.neg ? negP : "") + ind)));
         else {
-          const data = b.rows, n = Math.max(...data.map((q) => q.length)), ws = colWidths(data, 9000, n >= 8 ? 700 : 450), csz = n >= 8 ? 15 : 18;
+          const data = b.rows, n = Math.max(...data.map((q) => q.length)), ws = inLand ? colWidths(data, 14400, 400, 105, 230) : colWidths(data, 9000, 400, 115, 230), csz = inLand ? 16 : 18;
           body.push('<w:tbl><w:tblPr><w:tblStyle w:val="TabelRiset"/><w:tblW w:w="5000" w:type="pct"/>' + (b.neg ? '<w:tblBorders>' + ["top","left","bottom","right"].map((d) => '<w:' + d + ' w:val="single" w:sz="12" w:color="' + RED + '"/>').join("") + '</w:tblBorders>' : "") + '</w:tblPr><w:tblGrid>' + ws.map((w) => '<w:gridCol w:w="' + w + '"/>').join("") + "</w:tblGrid>" +
             data.map((row, ri) => "<w:tr>" + Array.from({ length: n }, (_, ci) => {
               const neg = ri > 0 && (b.neg || b.negCols[ci] || b.negRows[ri]);
@@ -3124,7 +3143,8 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
             }).join("") + "</w:tr>").join("") + "</w:tbl>");
           body.push(para(""));
         }
-      }
+      });
+      if (inLand) body.push(para("", null, SECT_L));
     };
     (r.sections || []).forEach((s2, n) => { body.push(para(run((n + 1) + ". " + secTitle(s2)), "Heading1", s2.id === "redflag" ? negP : "")); mdBlocks(s2.md, s2.id); });
     body.push(para(run("Sources"), "Heading1"));
