@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T19:19:59+07:00",
+ "updated": "2026-12-03T19:25:59+07:00",
  "window": {
-  "start": "2026-12-02T19:19:59+07:00",
-  "end": "2026-12-03T19:19:59+07:00",
+  "start": "2026-12-02T19:25:59+07:00",
+  "end": "2026-12-03T19:25:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 208
+   "items": 150,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 86
+   "items": 84
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 110
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 167
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -473,34 +476,6 @@
    ]
   },
   {
-   "id": "5f554dbb398f",
-   "title": "Nippon Paint Group Tuntaskan Akuisisi ICI Paints Indonesia",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Bank Tabungan Negara (BBTN) selesaikan pengalihan aset kredit dari SMBC Indonesia senilai Rp7,46 triliun.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T19:24:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNX0NySThqMG1wc1JnRFE5Z1ltc21ITU5ld0xYMElXMmFYU1lqQ0x2bTl1aXBYV2Y0Q0R3bnA5TUtOWUtxVWJlWWlIYmlOWjBMNk5iV3R0U25SZ29vdV92bjEtaVpiblpDcHk2QVljZG1ROUJveDNWNFpJR1cwNkFndElRUTRyZXB1Njh0bmgxbTE0MmhWM2VVdkNB?oc=5",
-     "title": "Nippon Paint Group Tuntaskan Akuisisi ICI Paints Indonesia"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T10:02:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORGdzNmZQNUloT1JMc0VjWlBOU1RzMGhiSXZITkhwOGdvM193Wmlud1pIUWZVcVBid0NYTnFvc1JpWVNNaGlnVjg1WEZlbkRlVDBaN2hNVjFFQlNpYVJXUHAyVGFtY09LV2pRMTQ1VHNKWG5uU3FKdHBCT3FNSzFmbTRHWnAxdHdoM1BmWFQ4eVBXZTlFSjlnbm9qQdIBlAFBVV95cUxOVW1ONS1BLVFQdDFyYk9raGtBSHEtRE4zekdzZ1JoRm54c3pnZHJnZ3pEeVBYZHpPcVBKUWNydk9CQWNqMmpkMmh6SXhmQU9PMkxKaGpUODNiaFRQRmE0ZlQzRW5sVE9kT1pLUDlrRFNiVUwzOHEyRXllX0FiWXB1aEdWSk9HdmFuWURTckhlc2x6THFN?oc=5",
-     "title": "BTN Tuntaskan Akuisisi Portofolio Kredit dari SMBC Indonesia"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-03T11:25:01+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261203110200-17-790772/nilai-akhir-kredit-pensiunan-smbc-yang-diakuisisi-btn-naik-rp1236-m",
-     "title": "Nilai Akhir Kredit Pensiunan SMBC yang Diakuisisi BTN Naik Rp123,6 M"
-    }
-   ]
-  },
-  {
    "id": "d49f4ab9d694",
    "title": "Prabowo: RI Bakal Punya Industri Otomotif, Produksi Massal Sedan Listrik Mulai Akhir 2028",
    "category": "Kinerja",
@@ -707,6 +682,28 @@
      "time": "2026-12-03T18:30:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNUNBZ1lnWG1wU3QwbUs0WXdGNXE4WFUtbXNJZ1prS0NEZFhjb3Fnb202RkNCOXZTcGtyakFvQXNPU2gxbExpZjRiUkZRc0NQc3BKRVZvXzhIUm9TcWlyZ1lQYktsZE9xR1FmMGQ1SU1GYVFpdHdyX0NGZEZoaHNQaTRJWnVYUkZ6Z0F1MA?oc=5",
      "title": "OJK Larang PT BEI Gelar IPO di Bursa Luar Negeri"
+    }
+   ]
+  },
+  {
+   "id": "998c85c4c9be",
+   "title": "BTN Tuntaskan Akuisisi Portofolio Kredit dari SMBC Indonesia",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Bank Tabungan Negara (BBTN) selesaikan pengalihan aset kredit dari SMBC Indonesia senilai Rp7,46 triliun.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T10:02:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORGdzNmZQNUloT1JMc0VjWlBOU1RzMGhiSXZITkhwOGdvM193Wmlud1pIUWZVcVBid0NYTnFvc1JpWVNNaGlnVjg1WEZlbkRlVDBaN2hNVjFFQlNpYVJXUHAyVGFtY09LV2pRMTQ1VHNKWG5uU3FKdHBCT3FNSzFmbTRHWnAxdHdoM1BmWFQ4eVBXZTlFSjlnbm9qQdIBlAFBVV95cUxOVW1ONS1BLVFQdDFyYk9raGtBSHEtRE4zekdzZ1JoRm54c3pnZHJnZ3pEeVBYZHpPcVBKUWNydk9CQWNqMmpkMmh6SXhmQU9PMkxKaGpUODNiaFRQRmE0ZlQzRW5sVE9kT1pLUDlrRFNiVUwzOHEyRXllX0FiWXB1aEdWSk9HdmFuWURTckhlc2x6THFN?oc=5",
+     "title": "BTN Tuntaskan Akuisisi Portofolio Kredit dari SMBC Indonesia"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T11:25:01+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203110200-17-790772/nilai-akhir-kredit-pensiunan-smbc-yang-diakuisisi-btn-naik-rp1236-m",
+     "title": "Nilai Akhir Kredit Pensiunan SMBC yang Diakuisisi BTN Naik Rp123,6 M"
     }
    ]
   },
@@ -2960,6 +2957,22 @@
    ]
   },
   {
+   "id": "8375589c2776",
+   "title": "Ekspor Listrik ke Singapura dan Hilirisasi Energi Dinilai Bisa Berjalan Bersamaan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T19:15:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPWGVNU1hCeEJVbzRYV2pGRUV6U01VS3g3RFVVN0RRd0J1SGttUk5mRkMyVGdNbWRQRnR1bHpjRkFrUkVEZkVJZVhnSVEycjBMaFZlOVY5eUNwS3VGUlh4V29SUWFhNTJmNFZOR2Vrak5Bd1MtS09RbjRvRWV5UWRha3JaQkpHZTlWcVV0c1dXNUl4T1g5d0tqb29EVzlqMll3YktKLWNVRGZ1ZHJ5SHlNOWNiVnZIdmltLW56aHQzdnB6YmpBYV95SDJVQzVSQQ?oc=5",
+     "title": "Ekspor Listrik ke Singapura dan Hilirisasi Energi Dinilai Bisa Berjalan Bersamaan"
+    }
+   ]
+  },
+  {
    "id": "9bae5d3d75a5",
    "title": "Temuan Kemenkeu: Diskon Pajak Emiten Tak Tepat Sasaran, Dinikmati Segelintir Pihak",
    "category": "Makro",
@@ -4014,22 +4027,6 @@
      "time": "2026-12-02T21:52:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYWpHWnVjVmNUOXdNVTRQVWc0X1BScWRhcmlMaDl1SXViMTlUVGFGT1RoN08ySl9YSjFFMWdfZW0yb2p3YmUtb0o4cEl0X0txbzRISGtfcTlkeGtkLTFWNVQ4MTkzb0E4TVJTUDNISm5GUDFJWnpHY2RNMHNVUjV3LTlBNjVINi15SHVEYXZZNnNKTUhscjdn0gGcAUFVX3lxTE90Ty1JN3pHbXdjNkhkMFl2UkJWY2JwODBrMEFHeDNOUElhNEhMVWNvR1h2T2JyVDhRMVFEQ3I2R2FhVFlvcGFlVTRqWEFYQmZWcmhVX0E0ZzlSZlZLNzctdnFEZHBlUk9rQng2a2lxUEJVaU92THdDaFlZTVFvSnZIcDVPY0k1WG4wTDRJTEo5RW1RN1F2RFhkMVlwdw?oc=5",
      "title": "Wall Street Dibuka Variatif, Saham AI Kembali Tertekan"
-    }
-   ]
-  },
-  {
-   "id": "fae99678b516",
-   "title": "BI Rate Naik 125 Basis Poin, BRI Finance Mengaku Belum Naikkan Suku Bunga Kredit",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T21:27:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTmtpMTdoS3RrWDQxRnpTbmdxRXQzaXJacU9JdzBjNDBCbGlrejhYYVJkQmowRzZMMW8tTzhJclUxZzhETDdKQl9JSmUyd3ROWGdfLWFBbjNPclAzRjZUMnZKWVE0dVpXNFRZWTVMaDh6OERscURBRzNLLXluamVOdHJtVGd3V3BNLTMtYlVfX3R1M1dDSGdGeHNoN0Q2dVlPdlVjSThoTTEtU1RoZmd4MXdFVWjSAa4BQVVfeXFMT0hFaW1Ed1pFZm1pcjl0Um0tcHA4cVFZdlh0clpJOGpYQmVLa0syWHF5TnFZNG13MC1UQ2tXM28zWXR3TXl2eVUtVExKRzR1cjNrSlM3ZHV5aEMzU0VZcVM4bUhJM0dmV1l4Yi1wYWwtNjBwS21MS2ZoT19DbUJQaEQtellLODM0bWtwcDdpRmQ5WHVibTF4c2dQaFpMVzVpZC1wS0xGYzRjYXhxSzhR?oc=5",
-     "title": "BI Rate Naik 125 Basis Poin, BRI Finance Mengaku Belum Naikkan Suku Bunga Kredit"
     }
    ]
   }
