@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T19:31:59+07:00",
+ "updated": "2026-12-03T19:34:59+07:00",
  "window": {
-  "start": "2026-12-02T19:31:59+07:00",
-  "end": "2026-12-03T19:31:59+07:00",
+  "start": "2026-12-02T19:34:59+07:00",
+  "end": "2026-12-03T19:34:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,21 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 210
+   "items": 154,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 84
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 50,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -657,6 +663,30 @@
      "time": "2026-12-03T17:40:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZTl3bHRVQUZjMnEzM2tNYUFtVUc3ajBBbTliU0dGc2RPcnllYUJ4bUEwRDVRUzZKWldSTlNfUkZxN0ZNS3FybWpjSDBjaWRVT2RzemllQUZjbUE1NXEtSGFDcVVEVmphdk1NMXdPZWV6eE9SYW84aUJ2SjZwVFphXzdUNlFXNGVxQUtsRGpBTzZmT0FVXzZ0N0JNVUI3ZmdzS3BEbFVuY0lWMFZRRGR0Q1lB?oc=5",
      "title": "Prabowo Bakal Tutup 1.000 BUMN pada 2027, Sisakan 70 Perusahaan"
+    }
+   ]
+  },
+  {
+   "id": "153d5eb4f202",
+   "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNVR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T18:58:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOd1hlSmZ4ck1zYWExTUFLMXNlTnhFeEM3aEllSDRjQTNfWFhnalNfTXNtVXZFVTJoUlhlemVJRUxmV3JOWS1WVzVWQlQwcE53T1J4Nml0YWlwRl9WMzYzNm92WFJYbkIzWDZNZlcwTU9CYVdOeDZFdV9xOThNT0VSZmhTejFBT2xudWUtT1ZHSm1tU0hiREVSN0VabjVFZjhmb0pPZFd1U2VBQQ?oc=5",
+     "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T19:24:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQWNxUXB6eDRvbi11ejlnNGh4YzFxc25lUDFoZzREa3ZJeDZ4blZaVDFkazJHVUxZdlVBVW9MVFNFZkRqckFsWUt3c3BmV181X2liRV84SE1ZWWowMHduN0pORE1mSGlzQ3dCdHpRQkphYlU0NThIdzFGa09BdnBKdzlIdTRrVDRrSGZkSFZFOHdkVk1INWVMZjUwS2J4eVdjeXByc3hiTVhJN1JtcGV30gGnAUFVX3lxTE9ZN2o1REZNYnJXMFNVcGp0a0FFMGhnbUg3OG1oeEM5cEJmcVBMV1BKc1VDRlpWOXgya3hER2llcG92UDRpVHkxUTFPT2cyZFlVVnBHXzh5c0JxMUxBRnFTU005REhfT2hhcVlKVm1ac09mTGx2VDNoZmY1aUM5VDhOOFZweWltS1ZfOUxCbEpoNkF0NG41Y1FQYThaRW8wUXNJbGpRS2xn?oc=5",
+     "title": "Unilever Indonesia (UNVR) Tebar Dividen Interim Rp 2,27 Triliun, Cek Jadwalnya"
     }
    ]
   },
@@ -1489,24 +1519,6 @@
      "time": "2026-12-03T05:55:16+07:00",
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVFlKMjZFbHgxTXZTYV9xUzZncTZaNXVCLUlfQzR4S2NFemNlUUVJZnpRZVpGazMxMVJMa2duZlAyaHptMkh3dzJWX0dhUlZ0dEtMWjlWbDgyQXdDRU1qYVp0bmxJS1hPdjQ0aUVBREs2VnhxM0dmZjBacEJUbzRjd294eHRSUW9aQUl5UXBYazloUQ?oc=5",
      "title": "Harga CPO Mengamuk, Tiga Sentimen Bikin Pasar Meledak"
-    }
-   ]
-  },
-  {
-   "id": "153d5eb4f202",
-   "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNVR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-03T18:58:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOd1hlSmZ4ck1zYWExTUFLMXNlTnhFeEM3aEllSDRjQTNfWFhnalNfTXNtVXZFVTJoUlhlemVJRUxmV3JOWS1WVzVWQlQwcE53T1J4Nml0YWlwRl9WMzYzNm92WFJYbkIzWDZNZlcwTU9CYVdOeDZFdV9xOThNT0VSZmhTejFBT2xudWUtT1ZHSm1tU0hiREVSN0VabjVFZjhmb0pPZFd1U2VBQQ?oc=5",
-     "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo"
     }
    ]
   },
