@@ -2491,14 +2491,13 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function mcDashHTML(r) {
     if (r === "commodities") return mcSegTop(r) + '<div class="km" data-acc="km" id="km-root"></div>';
     const d = macroData(r); if (!d) return '<p class="mc-state">No data available yet.</p>';
-    const secs = [["kpi", "Key indicators"], ["grafik", "My chart"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
+    const secs = [["kpi", "Key indicators"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
     const today = new Date().toISOString().slice(0, 10);
     return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) +
       '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Download CSV</button></div>' +
       '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Page sections">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
       '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2>' + (r === "global" ? '<div class="gd" id="gd-root"></div>' : '<div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">No data available yet.</p>') + "</div>") + "</section>" +
-      mcbHTML(r, d) +
         '<section class="mc-sec" id="mc-kalender"><h2>Data release calendar</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Date</th><th scope="col">Data</th><th scope="col">Publisher</th></tr></thead><tbody>' +
       d.calendar.map((c) => '<tr class="' + (c.date < today ? "past" : "") + '"><td>' + esc(fmtDateId(c.date + "T12:00:00+07:00")) + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.publisher) + "</td></tr>").join("") +
       '</tbody></table></div><p class="mc-note">' + esc(MACRO.calendar_note || "") + "</p></section>" +
