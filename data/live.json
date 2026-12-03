@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T15:09:47+07:00",
+ "updated": "2026-12-03T15:12:47+07:00",
  "window": {
-  "start": "2026-12-02T15:09:47+07:00",
-  "end": "2026-12-03T15:09:47+07:00",
+  "start": "2026-12-02T15:12:47+07:00",
+  "end": "2026-12-03T15:12:47+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 203
+   "items": 199
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 107
+   "items": 80,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 159
+   "items": 160
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1631,6 +1634,22 @@
    ]
   },
   {
+   "id": "d3bd880fe822",
+   "title": "Belum Mampu Penuhi Kewajiban, Suspensi WIKA Berlanjut",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Keputusan tersebut diambil otoritas bursa menyusul WIKA yang kembali menunda pembayaran kewajiban jatuh tempo.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-03T15:10:46+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129653/belum-mampu-penuhi-kewajiban-suspensi-wika-berlanjut",
+     "title": "Belum Mampu Penuhi Kewajiban, Suspensi WIKA Berlanjut"
+    }
+   ]
+  },
+  {
    "id": "f85678d4cd71",
    "title": "OJK Berikan Relaksasi Penambahan Modal untuk Tujuan Free Float",
    "category": "Regulasi",
@@ -2688,6 +2707,22 @@
      "time": "2026-12-02T15:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129550/penjualan-induk-zara-melambat-di-tengah-tekanan-biaya-hidup",
      "title": "Penjualan Induk Zara Melambat di Tengah Tekanan Biaya Hidup"
+    }
+   ]
+  },
+  {
+   "id": "fa8b5cbeeabb",
+   "title": "Gebrakan Senyap Saham Emiten Prajogo Pangestu",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T15:06:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUVQxcEZ1ZkZjVzZuWi0xWVFGWDBRbGVaMmVpdzdiWlg1Wjl2Q3NiODVCcEpNYWcwckc0c0xZdU16WWFsUXo3N2hMNmFobGh6NHdGMEdMYkFCMl9EcDdaLWdreFljT2NfbnhCOG9ESnE2aExWQkFRMHVwUXNJbmZwSk5TNHdLZw?oc=5",
+     "title": "Gebrakan Senyap Saham Emiten Prajogo Pangestu"
     }
    ]
   },
@@ -3872,38 +3907,6 @@
      "time": "2026-12-02T16:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129556/esdm-sebut-pltu-pln-butuh-173-juta-ton-batu-bara-pada-2027",
      "title": "ESDM Sebut PLTU PLN Butuh 173 Juta Ton Batu Bara pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "707f0583bb9c",
-   "title": "Pelindo Tawarkan Proyek Pelabuhan ke Investor Global",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T16:28:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcE5nTnlIVlFVOTBOZDlscF9aRTFzTjltN0FJOWZENHlob0k1QVBkSFYtdzU1TXdWR1RmTjZqQmx0bk5Pal9IcHMzdUtOcjJheUxLSkwwNm8zN3I4SjRTREZhd1pDSW1kczkwTW91bVpiV0EtZWpvTkU0dkZ1WWJzUlJ4TlBCYlhlR3dRZ2N2ekhHQQ?oc=5",
-     "title": "Pelindo Tawarkan Proyek Pelabuhan ke Investor Global"
-    }
-   ]
-  },
-  {
-   "id": "39a580d4f5c4",
-   "title": "Saham Bulan-bulanan JP Morgan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T16:18:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hSXB0UjBFRk83MDFvZ3hjSXF5TVNFVGluQWx3WDRNMV9GaVRPSUgzQkFZNHV3VHI0QzlzYVV1X0QzdEw0R0dmX3NHbzVTODNpOVNfN3hNMEN2WEQ2RzQyakZncmluQk9sZms2REM3Zw?oc=5",
-     "title": "Saham Bulan-bulanan JP Morgan"
     }
    ]
   }
