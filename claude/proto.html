@@ -1012,12 +1012,31 @@ html[data-view="hp"].is-dark { background: #05080d; }
 .mc-rng button[aria-pressed="true"] { background: var(--surface); color: var(--acc); box-shadow: 0 1px 2px rgba(15, 27, 45, .12); }
 .mc-rng button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
 .mc-chart h3 .mc-tag { align-self: flex-start; }
-.mc-hint { margin: -4px 0 12px; font-size: 13px; color: var(--muted); }
-.mc-add { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.mc-add select { flex: 1 1 220px; min-width: 0; max-width: 420px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--navy); padding: 9px 12px; font: inherit; font-size: 14px; }
-#mc-my .mc-chart h3 { padding-right: 30px; }
-.mc-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; z-index: 1; }
-.mc-x:hover { color: var(--badge-down-text); border-color: var(--badge-down-text); }
+.mcb { gap: 12px; }
+.mcb-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mcb-addw { position: relative; }
+.mcb-pop { position: absolute; z-index: 6; top: calc(100% + 6px); left: 0; width: min(320px, 80vw); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-hover); padding: 8px; display: grid; gap: 6px; }
+.mcb-pop input { width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--navy); padding: 8px 10px; font: inherit; font-size: 14px; }
+.mcb-pop ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; display: grid; gap: 2px; }
+.mcb-pop li button { width: 100%; display: grid; gap: 1px; text-align: left; border: 0; background: none; border-radius: 8px; padding: 7px 9px; cursor: pointer; color: var(--navy); font: inherit; }
+.mcb-pop li button:hover, .mcb-pop li button:focus-visible { background: var(--blue-soft); }
+.mcb-pop li button b { font-size: 13.5px; font-weight: 600; }
+.mcb-pop li button span { font-size: 12px; color: var(--muted); }
+.mcb-none { padding: 8px; font-size: 13px; color: var(--muted); }
+.mcb-leg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mcb-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: 13px; color: var(--navy); background: var(--bg); }
+.mc-chart .mcb-chip svg { width: 26px; height: 10px; flex: none; }
+.mcb-chip small { color: var(--muted); font-size: 11.5px; }
+.mcb-chip em { color: var(--badge-down-text); font-size: 11.5px; font-style: normal; }
+.mcb-chip button { width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }
+.mcb-chip button:hover { color: var(--badge-down-text); background: var(--badge-down-bg); }
+.mcb-warn { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--star-soft); color: var(--navy); font-size: 13px; }
+.mcb-warn button { border: 0; background: none; padding: 0; color: var(--accent-blue); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.mc-chart svg.mcb-svg { width: 100%; height: auto; display: block; }
+.mcb-svg .mcb-msg { font-size: 13px; fill: var(--muted); }
+.mcb .mc-tip { transform: none; }
+.mcb .mc-tip div { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mcb .mc-tip i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .mc-leg li.off { color: var(--muted); font-style: italic; }
 .mc-chart .mc-empty { min-height: 180px; display: grid; place-items: center; padding: 0 12px; }
 
@@ -2241,15 +2260,86 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '<p class="mc-src">Source: ' + esc(c.source) + '</p><div class="mc-tip" hidden></div></article>';
   }
   let mcDetail = null;
-  const MC_MY_DEF = { id: ["kurs", "sbn10"], global: ["brent", "coal"] };
-  function mcMyGet(r) { try { const v = JSON.parse(localStorage.getItem("destranomic.mcMy") || "{}"); return Array.isArray(v[r]) ? v[r] : MC_MY_DEF[r] || []; } catch (e) { return MC_MY_DEF[r] || []; } }
-  function mcMySet(r, list) { try { const v = JSON.parse(localStorage.getItem("destranomic.mcMy") || "{}"); v[r] = list; localStorage.setItem("destranomic.mcMy", JSON.stringify(v)); } catch (e) {} }
-  function mcMyChart(c) { return mcChart(c).replace("<h3>", '<button type="button" class="mc-x" data-mc-del="' + esc(c.id.slice(4)) + '" aria-label="Remove chart ' + esc(c.title) + '" title="Remove chart">&times;</button><h3>'); }
-  function mcMyHTML(r, d) {
-    const keys = mcMyGet(r).filter((k) => d.kpis.some((x) => x.key === k)), rest = d.kpis.filter((k) => keys.indexOf(k.key) < 0);
-    const pick = rest.length ? '<div class="mc-add"><label class="sr-only" for="mc-add-sel">Indicator to chart</label><select id="mc-add-sel">' + rest.map((k) => '<option value="' + esc(k.key) + '">' + esc(k.label) + "</option>").join("") + '</select><button type="button" class="btn" data-mc-add>+ Add chart</button></div>' : "";
-    return '<section class="mc-sec" id="mc-grafik"><h2>My charts</h2><p class="mc-hint">Pick any key indicator to add its chart. Charts fill in as daily Trading Economics updates add history.</p>' + pick +
-      '<div class="mc-charts" id="mc-my">' + (keys.length ? keys.map((k) => mcMyChart(mcKpiChart(d.kpis.find((x) => x.key === k)))).join("") : '<p class="mc-empty">No charts yet. Add one from the list above.</p>') + "</div></section>";
+  // ===== My chart: chart builder. Seri diambil dari macroData(region).kpis (data Key Indicator yang sama). =====
+  const MCB_PAL = ["var(--accent-blue)", "var(--primary-green)", "var(--star)", "var(--badge-down-text)", "var(--navy)", "var(--accent-green)", "var(--muted)", "var(--text)"];
+  const MCB_DASH = ["", "6 4", "2 3", "10 4 2 4"];
+  const MCB_RNG = [["1m", "1M"], ["3m", "3M"], ["6m", "6M"], ["1y", "1Y"], ["ytd", "YTD"], ["all", "All"]];
+  const mcbOpen = {};
+  let mcbQ = "";
+  function mcbGet(r) { let v = {}; try { v = JSON.parse(localStorage.getItem("destranomic.myChart") || "{}")[r] || {}; } catch (e) {} return { keys: Array.isArray(v.keys) ? v.keys : [], mode: v.mode === "index" ? "index" : "raw", rng: MCB_RNG.some((x) => x[0] === v.rng) ? v.rng : "1y" }; }
+  function mcbSet(r, cfg) { try { const v = JSON.parse(localStorage.getItem("destranomic.myChart") || "{}"); v[r] = cfg; localStorage.setItem("destranomic.myChart", JSON.stringify(v)); } catch (e) {} }
+  function mcbStyle(d, key) { const i = Math.max(0, d.kpis.findIndex((k) => k.key === key)); return { col: MCB_PAL[i % MCB_PAL.length], dash: MCB_DASH[i % MCB_DASH.length] }; }
+  function mcbCut(lastMs, r) {
+    if (r === "all") return -Infinity;
+    const d = new Date(lastMs);
+    if (r === "1m") d.setUTCMonth(d.getUTCMonth() - 1); else if (r === "3m") d.setUTCMonth(d.getUTCMonth() - 3); else if (r === "6m") d.setUTCMonth(d.getUTCMonth() - 6);
+    else if (r === "1y") d.setUTCFullYear(d.getUTCFullYear() - 1); else { d.setUTCMonth(0, 1); d.setUTCHours(0, 0, 0, 0); return d.getTime() - 1; }
+    return d.getTime();
+  }
+  function mcbSeries(d, cfg) {
+    const ax = MACRO.axes || {};
+    const raw = cfg.keys.map((key) => d.kpis.find((k) => k.key === key)).filter(Boolean).map((k) => {
+      const ts = k.ts, dts = ts ? ts.dates || ax[ts.freq] : null;
+      const pts = ts && dts ? ts.values.map((v, i) => [Date.parse(dts[i] + "T00:00:00Z"), v]).filter((p) => !isNaN(p[0])).sort((a, b) => a[0] - b[0]) : [];
+      return { k, pts, ...mcbStyle(d, k.key) };
+    });
+    const last = Math.max(...raw.flatMap((s) => s.pts.filter((p) => p[1] != null).map((p) => p[0])), -Infinity);
+    const cut = isFinite(last) ? mcbCut(last, cfg.rng) : -Infinity;
+    return raw.map((s) => {
+      let pts = s.pts.filter((p) => p[0] >= cut);
+      const vals = pts.filter((p) => p[1] != null);
+      if (cfg.mode === "index" && vals.length) { const b0 = vals[0][1]; pts = b0 ? pts.map((p) => [p[0], p[1] == null ? null : p[1] / b0 * 100]) : []; }
+      return { ...s, pts, n: pts.filter((p) => p[1] != null).length };
+    });
+  }
+  function mcbHTML(r, d) {
+    const cfg = mcbGet(r), ser = mcbSeries(d, cfg), shown = ser.filter((s) => s.n);
+    const avail = d.kpis.filter((k) => cfg.keys.indexOf(k.key) < 0), q = mcbQ.trim().toLowerCase(), list = avail.filter((k) => !q || (k.label + " " + k.unit).toLowerCase().indexOf(q) >= 0);
+    const units = [...new Set(shown.map((s) => s.k.unit))];
+    const legend = ser.map((s) => '<li class="mcb-chip"><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="' + s.col + '" stroke-width="2.5" stroke-dasharray="' + s.dash + '"/></svg><span>' + esc(s.k.label) + ' <small>' + esc(cfg.mode === "index" ? "index, start = 100" : s.k.unit) + "</small>" + (s.n ? "" : ' <em>no data in this range</em>') + '</span><button type="button" data-mcb-del="' + esc(s.k.key) + '" aria-label="Remove ' + esc(s.k.label) + '" title="Remove">&times;</button></li>').join("");
+    const add = '<div class="mcb-addw"><button type="button" class="btn" data-mcb-add aria-expanded="' + !!mcbOpen[r] + '"' + (avail.length ? "" : " disabled") + '>+ Add indicator</button>' +
+      (mcbOpen[r] ? '<div class="mcb-pop"><input type="search" id="mcb-q" placeholder="Search indicators" aria-label="Search indicators" value="' + esc(mcbQ) + '" autocomplete="off"><ul role="listbox" aria-label="Indicators">' +
+        (list.length ? list.map((k) => '<li><button type="button" role="option" data-mcb-pick="' + esc(k.key) + '"><b>' + esc(k.label) + "</b><span>" + esc(k.unit) + "</span></button></li>").join("") : '<li class="mcb-none">No matching indicators.</li>') + "</ul></div>" : "") + "</div>";
+    const ctl = '<div class="mcb-ctl">' + add + (cfg.keys.length ? '<button type="button" class="btn ghost" data-mcb-clear>Clear all</button>' : "") +
+      '<div class="mc-rng" role="group" aria-label="Value mode"><button type="button" data-mcb-mode="raw" aria-pressed="' + (cfg.mode === "raw") + '">Actual values</button><button type="button" data-mcb-mode="index" aria-pressed="' + (cfg.mode === "index") + '">Index (start = 100)</button></div>' +
+      '<div class="mc-rng" role="group" aria-label="Time range">' + MCB_RNG.map(([v, t]) => '<button type="button" data-mcb-rng="' + v + '" aria-pressed="' + (v === cfg.rng) + '">' + t + "</button>").join("") + "</div></div>";
+    const warn = cfg.mode === "raw" && units.length > 1 ? '<p class="mcb-warn">These series use different units (' + units.map(esc).join(", ") + '). Switch to <button type="button" data-mcb-mode="index">Index (start = 100)</button> to compare them on one axis.</p>' : "";
+    return '<section class="mc-sec" id="mc-grafik"><h2>My chart</h2><div class="mc-chart mcb">' + ctl + (ser.length ? '<ul class="mcb-leg">' + legend + "</ul>" : "") + warn + mcbSvg(ser, cfg) +
+      '<p class="mc-src">Source: Trading Economics, same data as Key indicators.</p><div class="mc-tip" hidden></div></div></section>';
+  }
+  let mcbView = null;
+  function mcbSvg(ser, cfg) {
+    const root = document.getElementById("mc-root") || document.body, wide = root.clientWidth >= 700, W = wide ? 960 : 380, H = wide ? 340 : 240, L = wide ? 64 : 46, R = 12, T = 10, B = 24;
+    const shown = ser.filter((s) => s.n), all = shown.flatMap((s) => s.pts.filter((p) => p[1] != null));
+    let t0, t1, lo, hi;
+    if (all.length) { t0 = Math.min(...all.map((p) => p[0])); t1 = Math.max(...all.map((p) => p[0])); lo = Math.min(...all.map((p) => p[1])); hi = Math.max(...all.map((p) => p[1])); }
+    else { t1 = Date.now(); t0 = mcbCut(t1, cfg.rng === "all" ? "1y" : cfg.rng); lo = 0; hi = 100; }
+    if (t1 === t0) { t0 -= 15 * 864e5; t1 += 15 * 864e5; }
+    const pad = (hi - lo) * .08 || Math.abs(hi) * .05 || 1; lo -= pad; hi += pad;
+    const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B), span = t1 - t0, dec = hi - lo < 10 ? 2 : hi - lo < 100 ? 1 : 0;
+    let g = "";
+    [0, .25, .5, .75, 1].forEach((f) => { const v = lo + (hi - lo) * f, y = Y(v); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)"/><text x="' + (L - 6) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + nfId(v, dec) + "</text>"; });
+    [[t0, "start"], [t0 + span / 2, "middle"], [t1, "end"]].forEach(([t, an]) => { g += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + an + '">' + mcDateFmt(t, span) + "</text>"; });
+    g += '<line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--border)"/>';
+    if (cfg.mode === "index" && all.length) { const y = Y(100); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--muted)" stroke-dasharray="3 3"/>'; }
+    shown.forEach((s) => {
+      const segs = []; let cur = [];
+      s.pts.forEach((p) => { if (p[1] == null) { if (cur.length) segs.push(cur); cur = []; } else cur.push(p); });
+      if (cur.length) segs.push(cur);
+      segs.forEach((sg) => { if (sg.length > 1) g += '<polyline points="' + sg.map((p) => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ") + '" fill="none" stroke="' + s.col + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="' + s.dash + '"/>'; });
+      if (s.n <= 40) s.pts.forEach((p) => { if (p[1] != null) g += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="2.6" fill="' + s.col + '"/>'; });
+    });
+    if (!ser.length) g += '<text class="mcb-msg" x="' + ((L + W - R) / 2) + '" y="' + ((T + H - B) / 2) + '" text-anchor="middle">No series yet. Pick an indicator to add.</text>';
+    else if (!shown.length) g += '<text class="mcb-msg" x="' + ((L + W - R) / 2) + '" y="' + ((T + H - B) / 2) + '" text-anchor="middle">No data for the selected indicators in this range. Choose a longer range.</text>';
+    g += '<line class="mc-cross" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" visibility="hidden"/><rect class="mcb-hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/>';
+    mcbView = { shown, t0, t1, L, W, R, mode: cfg.mode };
+    const desc = "My chart. " + (shown.length ? shown.map((s) => s.k.label + " latest " + nfId(s.pts.filter((p) => p[1] != null).pop()[1], 2)).join("; ") : "No series.");
+    return '<svg class="mcb-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(desc) + '">' + g + "</svg>";
+  }
+  function mcbRepaint(focusSel) {
+    const d = macroData(mcRegion), sec = document.getElementById("mc-grafik"); if (!d || !sec) return;
+    sec.outerHTML = mcbHTML(mcRegion, d);
+    const f = focusSel && document.querySelector(focusSel); if (f) f.focus();
   }
   function mcKpiChart(k) {
     return { id: "kpi-" + k.key, title: k.label, unit: k.unit + (k.ts ? ", " + MC_FREQ[k.ts.freq] : ""), type: k.key === "nd" || k.key === "pdb" || k.key === "apbn" ? "bar" : "line",
@@ -2304,14 +2394,14 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function mcDashHTML(r) {
     if (r === "commodities") return mcSegTop(r) + '<div class="km" data-acc="km" id="km-root"></div>';
     const d = macroData(r); if (!d) return '<p class="mc-state">No data available yet.</p>';
-    const secs = [["kpi", "Key indicators"], ["grafik", "My charts"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
+    const secs = [["kpi", "Key indicators"], ["grafik", "My chart"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
     const today = new Date().toISOString().slice(0, 10);
     return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) +
       '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Download CSV</button></div>' +
       '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Page sections">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
       '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2><div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">No data available yet.</p>') + "</div></section>" +
-      mcMyHTML(r, d) +
+      mcbHTML(r, d) +
         '<section class="mc-sec" id="mc-kalender"><h2>Data release calendar</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Date</th><th scope="col">Data</th><th scope="col">Publisher</th></tr></thead><tbody>' +
       d.calendar.map((c) => '<tr class="' + (c.date < today ? "past" : "") + '"><td>' + esc(fmtDateId(c.date + "T12:00:00+07:00")) + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.publisher) + "</td></tr>").join("") +
       '</tbody></table></div><p class="mc-note">' + esc(MACRO.calendar_note || "") + "</p></section>" +
@@ -2547,14 +2637,45 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const rows = [["indicator", "value", "unit", "change", "period", "source", "sample", "preliminary"]].concat(d.kpis.map((k) => [k.label, k.value, k.unit, k.change, k.period, k.source, k.sample ? "yes" : "no", k.prelim ? "yes" : "no"]));
     return "﻿" + rows.map((r2) => r2.map(q).join(",")).join("\r\n");
   }
+  $("mc-root").addEventListener("input", (e) => {
+    if (e.target.id !== "mcb-q") return;
+    mcbQ = e.target.value; const d = macroData(mcRegion), cfg = mcbGet(mcRegion), q = mcbQ.trim().toLowerCase(), ul = e.target.nextElementSibling; if (!d || !ul) return;
+    const list = d.kpis.filter((k) => cfg.keys.indexOf(k.key) < 0 && (!q || (k.label + " " + k.unit).toLowerCase().indexOf(q) >= 0));
+    ul.innerHTML = list.length ? list.map((k) => '<li><button type="button" role="option" data-mcb-pick="' + esc(k.key) + '"><b>' + esc(k.label) + "</b><span>" + esc(k.unit) + "</span></button></li>").join("") : '<li class="mcb-none">No matching indicators.</li>';
+  });
+  $("mc-root").addEventListener("keydown", (e) => { if (e.key === "Escape" && mcbOpen[mcRegion]) { mcbOpen[mcRegion] = false; mcbRepaint("[data-mcb-add]"); } });
+  $("mc-root").addEventListener("pointermove", (e) => {
+    const box = e.target.closest(".mcb"); if (!box || !mcbView) return;
+    const svg = box.querySelector(".mcb-svg"), tip = box.querySelector(".mc-tip"), cr = box.querySelector(".mc-cross"), v = mcbView;
+    const hide = () => { tip.hidden = true; if (cr) cr.setAttribute("visibility", "hidden"); };
+    if (!e.target.closest(".mcb-hit") || !v.shown.length) return hide();
+    const rc = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, x = (e.clientX - rc.left) / rc.width * vb.width;
+    const t = v.t0 + (x - v.L) / (vb.width - v.L - v.R) * (v.t1 - v.t0);
+    const rows = v.shown.map((s) => { const p = s.pts.filter((q) => q[1] != null).reduce((a, b) => Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a); return { s, p }; });
+    const near = rows.reduce((a, b) => Math.abs(b.p[0] - t) < Math.abs(a.p[0] - t) ? b : a).p[0];
+    cr.setAttribute("x1", v.L + (near - v.t0) / (v.t1 - v.t0) * (vb.width - v.L - v.R)); cr.setAttribute("x2", cr.getAttribute("x1")); cr.setAttribute("visibility", "visible");
+    tip.innerHTML = rows.map(({ s, p }) => '<div><i style="background:' + s.col + '"></i><b>' + esc(s.k.label) + "</b> " + nfId(p[1], 2) + " " + esc(v.mode === "index" ? "(index)" : s.k.unit) + ' <span class="mc-lastd">' + esc(mcPer(p[0], s.k.ts && s.k.ts.freq)) + "</span></div>").join("");
+    tip.hidden = false; const br = box.getBoundingClientRect(); let lx = e.clientX - br.left + 14; if (lx + tip.offsetWidth > br.width - 8) lx = e.clientX - br.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(8, lx) + "px"; tip.style.top = (e.clientY - br.top + 14) + "px";
+  });
+  $("mc-root").addEventListener("pointerleave", () => { const t = document.querySelector(".mcb .mc-tip"); if (t) t.hidden = true; });
   $("mc-root").addEventListener("click", async (e) => {
     const rb = e.target.closest("[data-rng]");
     if (rb) { const art = rb.closest(".mc-chart"), c = mcFindChart(art.dataset.chart); if (!c) return;
       mcRange[mcRegion + ":" + c.id] = rb.dataset.rng; try { localStorage.setItem("destranomic.macroRange", JSON.stringify(mcRange)); } catch (er) {}
-      if (mcDetail) { renderMacro(); } else art.outerHTML = art.closest("#mc-my") ? mcMyChart(c) : mcChart(c); const nb = document.querySelector('.mc-chart[data-chart="' + c.id + '"] [data-rng="' + rb.dataset.rng + '"]'); if (nb) nb.focus(); return; }
-    if (e.target.closest("[data-mc-add]")) { const v = $("mc-add-sel").value; mcMySet(mcRegion, mcMyGet(mcRegion).concat([v])); renderMacro(); const n = document.getElementById("mc-grafik"); if (n) n.scrollIntoView(); return; }
-    const del = e.target.closest("[data-mc-del]");
-    if (del) { mcMySet(mcRegion, mcMyGet(mcRegion).filter((k) => k !== del.dataset.mcDel)); renderMacro(); const n = document.getElementById("mc-grafik"); if (n) n.scrollIntoView(); return; }
+      if (mcDetail) { renderMacro(); } else art.outerHTML = mcChart(c); const nb = document.querySelector('.mc-chart[data-chart="' + c.id + '"] [data-rng="' + rb.dataset.rng + '"]'); if (nb) nb.focus(); return; }
+    const mb = e.target.closest("[data-mcb-add],[data-mcb-pick],[data-mcb-del],[data-mcb-clear],[data-mcb-mode],[data-mcb-rng]");
+    if (mb) {
+      const cfg = mcbGet(mcRegion), ds = mb.dataset;
+      if (ds.mcbAdd != null) { mcbOpen[mcRegion] = !mcbOpen[mcRegion]; mcbQ = ""; mcbRepaint(mcbOpen[mcRegion] ? "#mcb-q" : "[data-mcb-add]"); return; }
+      if (ds.mcbPick) { if (cfg.keys.indexOf(ds.mcbPick) < 0) cfg.keys.push(ds.mcbPick); mcbOpen[mcRegion] = false; mcbQ = ""; }
+      else if (ds.mcbDel) cfg.keys = cfg.keys.filter((k) => k !== ds.mcbDel);
+      else if (ds.mcbClear != null) cfg.keys = [];
+      else if (ds.mcbMode) cfg.mode = ds.mcbMode;
+      else if (ds.mcbRng) cfg.rng = ds.mcbRng;
+      mcbSet(mcRegion, cfg); mcbRepaint(ds.mcbMode ? '[data-mcb-mode="' + ds.mcbMode + '"]' : ds.mcbRng ? '[data-mcb-rng="' + ds.mcbRng + '"]' : "[data-mcb-add]"); return;
+    }
+    if (mcbOpen[mcRegion] && !e.target.closest(".mcb-pop")) { mcbOpen[mcRegion] = false; mcbRepaint(); }
     const kc = e.target.closest("[data-kpi]");
     if (kc && !e.target.closest("a")) { mcDetail = kc.dataset.kpi; renderMacro(); window.scrollTo(0, 0); return; }
     if (e.target.closest("[data-mc-detail-back]")) { const k0 = mcDetail; mcDetail = null; renderMacro(); const el = document.querySelector('[data-kpi="' + k0 + '"]'); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
