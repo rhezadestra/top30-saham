@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T23:53:30+07:00",
+ "updated": "2026-12-04T00:05:30+07:00",
  "window": {
-  "start": "2026-12-02T23:53:30+07:00",
-  "end": "2026-12-03T23:53:30+07:00",
+  "start": "2026-12-03T00:05:30+07:00",
+  "end": "2026-12-04T00:05:30+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,30 +37,33 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 205
+   "items": 223
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 72
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 50,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 107
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
-   "items": 157
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
    "items": 100
   }
  },
- "prevAt": "2026-12-03T22:58:52+07:00",
+ "prevAt": "2026-12-04T00:05:30+07:00",
  "prevRanks": {
   "b669357f79d7": 1,
   "5f057794f245": 2,
@@ -83,187 +86,265 @@
   "1e355512d527": 19,
   "36e354d42368": 20,
   "6cfd4a4fc72d": 21,
-  "3556c3c640a2": 22,
-  "53b6220fc004": 23,
+  "53b6220fc004": 22,
+  "3556c3c640a2": 23,
   "3d379f1a699f": 24,
-  "07c769abf3c4": 25,
-  "ff335c195d4d": 26,
-  "46ca24d5eecf": 27,
-  "eadb3fa39d36": 28,
-  "dccf46f4baf7": 29,
-  "d6480eeed7c3": 30,
-  "0411b519d897": 31,
-  "7f55eefe3fac": 32,
-  "34aacd914b7d": 33,
-  "f20db2187608": 34,
-  "971b3d6276c3": 35,
-  "f448f2628f8d": 36,
-  "db96396ec679": 37,
-  "af65f9931bf2": 38,
-  "da45408cf5d4": 39,
-  "c8c6daf683ad": 40,
-  "94c25bfdf115": 41,
-  "43eeaa0e9eea": 42,
-  "4b5303b5fc7a": 43,
-  "bbaa8204a9ff": 44,
-  "220e6ee51cd6": 45,
-  "7ad3fa42c92e": 46,
-  "9f7195eb9836": 47,
-  "dcb5d3c2c6be": 48,
-  "534699b06a50": 49,
-  "7e521911ea1c": 50,
-  "deb91cbfd3c2": 51,
-  "59d487be27c3": 52,
-  "23bb7122c790": 53,
-  "a4454d9c2d0a": 54,
-  "8fa22620c348": 55,
-  "38a7f17e1472": 56,
-  "50f9af095616": 57,
-  "4d710f29e66e": 58,
-  "c3ada7f4e7bb": 59,
-  "78741ce24cc9": 60,
-  "c72aee2c88f6": 61,
-  "74fa0384e347": 62,
-  "845cb2545408": 63,
-  "a597042b8d9e": 64,
-  "306d761f4c5f": 65,
-  "3718de960bd6": 66,
-  "bf788a62d825": 67,
-  "e856d12e7c17": 68,
-  "9a4bd407be18": 69,
-  "b1763f0fa540": 70,
-  "5291933f62d3": 71,
-  "10d92d337319": 72,
-  "43f6ffcaa8f8": 73,
-  "546223030206": 74,
-  "b76254e7003d": 75,
-  "66551595564d": 76,
-  "805dd75deefa": 77,
-  "e4cdace1758a": 78,
-  "7e199519be94": 79,
-  "1ac6652a9b69": 80,
-  "d3bd880fe822": 81,
-  "f85678d4cd71": 82,
-  "88ed6027cd62": 83,
-  "f2c9ee77981e": 84,
-  "0908ad636860": 85,
-  "c1c24641bcee": 86,
-  "db25c5da8307": 87,
-  "71628b60362b": 88,
-  "101a1263a3bb": 89,
-  "9c5a7528870f": 90,
-  "d9bdfa85089f": 91,
-  "cece00eb64f0": 92,
-  "6505f0f8f3ef": 93,
-  "c14c216f97af": 94,
-  "92853a45e882": 95,
-  "48b67798b297": 96,
-  "181e5ce1afc6": 97,
-  "93cd68d7af59": 98,
-  "d07aef477c3e": 99,
-  "ae603f05ae12": 100,
-  "8a5368e62ef8": 101,
-  "2e708722bda6": 102,
-  "c83acc795008": 103,
-  "72a586d003ac": 104,
-  "3f52012ee530": 105,
-  "357cefd2b327": 106,
-  "138fab8f2519": 107,
-  "a1441556ddd3": 108,
-  "e44f2664a309": 109,
-  "f80f0dfdf3e6": 110,
-  "50ffbfa3cd16": 111,
-  "147afb923f60": 112,
-  "cfccee0b7194": 113,
-  "e419ecdf8ade": 114,
-  "cc9da5ed9284": 115,
-  "d34060b0167d": 116,
-  "4effd71fd178": 117,
-  "ceb7e941371d": 118,
-  "66b9cfdb342a": 119,
-  "54508719278e": 120,
-  "308d60ba2fa3": 121,
-  "5ebc8b8f305e": 122,
-  "c368ce88c01c": 123,
-  "cc758a78a661": 124,
-  "54a695430ff7": 125,
-  "983ce5690fce": 126,
-  "635ae7bf1d33": 127,
-  "d32b93c2abda": 128,
-  "de69a8769dc0": 129,
-  "5a41981018ca": 130,
-  "878ce7d7a0f8": 131,
-  "4d08131de152": 132,
-  "b36d2dd2e35c": 133,
-  "29fb6e7f1391": 134,
-  "fd456cae1377": 135,
-  "2627dc5254b5": 136,
-  "d14d53e25405": 137,
-  "2616d9ac8966": 138,
-  "1c8f8cfa8389": 139,
-  "316473f94af1": 140,
-  "1a3b1101734f": 141,
-  "423d0479f00c": 142,
-  "9185ce654816": 143,
-  "8375589c2776": 144,
-  "718e04f0035e": 145,
-  "9bae5d3d75a5": 146,
-  "0dec27a67b61": 147,
-  "2481df857d2c": 148,
-  "cdd929c6779e": 149,
-  "9877de362413": 150,
-  "983ad388e85b": 151,
-  "c1b0b4094ba3": 152,
-  "d8ac68378825": 153,
-  "bbed203935b0": 154,
-  "e902c8c5c746": 155,
-  "3e4857d403d2": 156,
-  "52cef9525c8d": 157,
-  "b6e5b6ac494e": 158,
-  "9bcc2f40a3a9": 159,
-  "fa8b5cbeeabb": 160,
-  "50a176ce350b": 161,
-  "8b6e2eb257c8": 162,
-  "d7d301d691e4": 163,
-  "347542500d1e": 164,
-  "20415eb538b5": 165,
-  "97d015166d61": 166,
-  "538cf49a780b": 167,
-  "0a7430daf199": 168,
-  "505ed25ecf40": 169,
-  "59d7bf745552": 170,
-  "24433f747cfa": 171,
-  "90148ad7489e": 172,
-  "b10ee64f55ff": 173,
-  "05a5c1794845": 174,
-  "c70dcc26db5d": 175,
-  "51688ad60c6b": 176,
-  "831d85c058b1": 177,
-  "0eb6a427c823": 178,
-  "e14940d2dbb9": 179,
-  "8d7221027488": 180,
-  "ef46da9bdd39": 181,
-  "715e56e63c41": 182,
-  "90854f50305f": 183,
-  "806033428b81": 184,
-  "34556b66aa0b": 185,
-  "f7d947a89966": 186,
-  "c32544625a0b": 187,
-  "3633eefcfe18": 188,
-  "e31a546c4a19": 189,
-  "4c0675dc86ab": 190,
-  "090772bb87cd": 191,
-  "aaca8918b737": 192,
-  "bfd291681f96": 193,
-  "7b67d18494dc": 194,
-  "2aaff4967754": 195,
-  "64ade372f58b": 196,
-  "7eba74e9615e": 197,
-  "c36a686be547": 198,
-  "9f3fe53bea1d": 199,
-  "74ac1aae7e03": 200
+  "43eeaa0e9eea": 25,
+  "07c769abf3c4": 26,
+  "ff335c195d4d": 27,
+  "46ca24d5eecf": 28,
+  "eadb3fa39d36": 29,
+  "dccf46f4baf7": 30,
+  "d6480eeed7c3": 31,
+  "0411b519d897": 32,
+  "7f55eefe3fac": 33,
+  "34aacd914b7d": 34,
+  "f20db2187608": 35,
+  "971b3d6276c3": 36,
+  "f448f2628f8d": 37,
+  "db96396ec679": 38,
+  "af65f9931bf2": 39,
+  "da45408cf5d4": 40,
+  "c8c6daf683ad": 41,
+  "637a703439db": 42,
+  "94c25bfdf115": 43,
+  "4b5303b5fc7a": 44,
+  "bbaa8204a9ff": 45,
+  "220e6ee51cd6": 46,
+  "7ad3fa42c92e": 47,
+  "9f7195eb9836": 48,
+  "dcb5d3c2c6be": 49,
+  "534699b06a50": 50,
+  "7e521911ea1c": 51,
+  "deb91cbfd3c2": 52,
+  "59d487be27c3": 53,
+  "23bb7122c790": 54,
+  "a4454d9c2d0a": 55,
+  "8fa22620c348": 56,
+  "38a7f17e1472": 57,
+  "50f9af095616": 58,
+  "4d710f29e66e": 59,
+  "c3ada7f4e7bb": 60,
+  "78741ce24cc9": 61,
+  "c72aee2c88f6": 62,
+  "74fa0384e347": 63,
+  "845cb2545408": 64,
+  "a597042b8d9e": 65,
+  "306d761f4c5f": 66,
+  "3718de960bd6": 67,
+  "bf788a62d825": 68,
+  "e856d12e7c17": 69,
+  "9a4bd407be18": 70,
+  "b1763f0fa540": 71,
+  "5291933f62d3": 72,
+  "10d92d337319": 73,
+  "43f6ffcaa8f8": 74,
+  "546223030206": 75,
+  "b76254e7003d": 76,
+  "66551595564d": 77,
+  "805dd75deefa": 78,
+  "e4cdace1758a": 79,
+  "7e199519be94": 80,
+  "1ac6652a9b69": 81,
+  "d3bd880fe822": 82,
+  "f85678d4cd71": 83,
+  "88ed6027cd62": 84,
+  "f2c9ee77981e": 85,
+  "0908ad636860": 86,
+  "c1c24641bcee": 87,
+  "db25c5da8307": 88,
+  "71628b60362b": 89,
+  "101a1263a3bb": 90,
+  "9c5a7528870f": 91,
+  "d9bdfa85089f": 92,
+  "cece00eb64f0": 93,
+  "6505f0f8f3ef": 94,
+  "c14c216f97af": 95,
+  "92853a45e882": 96,
+  "48b67798b297": 97,
+  "181e5ce1afc6": 98,
+  "93cd68d7af59": 99,
+  "d07aef477c3e": 100,
+  "ae603f05ae12": 101,
+  "8a5368e62ef8": 102,
+  "2e708722bda6": 103,
+  "c83acc795008": 104,
+  "72a586d003ac": 105,
+  "3f52012ee530": 106,
+  "357cefd2b327": 107,
+  "138fab8f2519": 108,
+  "a1441556ddd3": 109,
+  "e44f2664a309": 110,
+  "f80f0dfdf3e6": 111,
+  "50ffbfa3cd16": 112,
+  "147afb923f60": 113,
+  "cfccee0b7194": 114,
+  "e419ecdf8ade": 115,
+  "cc9da5ed9284": 116,
+  "d34060b0167d": 117,
+  "4effd71fd178": 118,
+  "ceb7e941371d": 119,
+  "66b9cfdb342a": 120,
+  "54508719278e": 121,
+  "308d60ba2fa3": 122,
+  "5ebc8b8f305e": 123,
+  "c368ce88c01c": 124,
+  "cc758a78a661": 125,
+  "54a695430ff7": 126,
+  "983ce5690fce": 127,
+  "635ae7bf1d33": 128,
+  "d32b93c2abda": 129,
+  "de69a8769dc0": 130,
+  "5a41981018ca": 131,
+  "878ce7d7a0f8": 132,
+  "4d08131de152": 133,
+  "b36d2dd2e35c": 134,
+  "29fb6e7f1391": 135,
+  "fd456cae1377": 136,
+  "2627dc5254b5": 137,
+  "d14d53e25405": 138,
+  "2616d9ac8966": 139,
+  "1c8f8cfa8389": 140,
+  "316473f94af1": 141,
+  "1a3b1101734f": 142,
+  "423d0479f00c": 143,
+  "9185ce654816": 144,
+  "8375589c2776": 145,
+  "718e04f0035e": 146,
+  "9bae5d3d75a5": 147,
+  "0dec27a67b61": 148,
+  "2481df857d2c": 149,
+  "cdd929c6779e": 150,
+  "9877de362413": 151,
+  "983ad388e85b": 152,
+  "c1b0b4094ba3": 153,
+  "d8ac68378825": 154,
+  "bbed203935b0": 155,
+  "e902c8c5c746": 156,
+  "3e4857d403d2": 157,
+  "52cef9525c8d": 158,
+  "b6e5b6ac494e": 159,
+  "9bcc2f40a3a9": 160,
+  "fa8b5cbeeabb": 161,
+  "50a176ce350b": 162,
+  "8b6e2eb257c8": 163,
+  "d7d301d691e4": 164,
+  "347542500d1e": 165,
+  "20415eb538b5": 166,
+  "97d015166d61": 167,
+  "538cf49a780b": 168,
+  "0a7430daf199": 169,
+  "505ed25ecf40": 170,
+  "59d7bf745552": 171,
+  "24433f747cfa": 172,
+  "90148ad7489e": 173,
+  "b10ee64f55ff": 174,
+  "05a5c1794845": 175,
+  "c70dcc26db5d": 176,
+  "51688ad60c6b": 177,
+  "831d85c058b1": 178,
+  "0eb6a427c823": 179,
+  "e14940d2dbb9": 180,
+  "8d7221027488": 181,
+  "ef46da9bdd39": 182,
+  "715e56e63c41": 183,
+  "90854f50305f": 184,
+  "806033428b81": 185,
+  "34556b66aa0b": 186,
+  "f7d947a89966": 187,
+  "c32544625a0b": 188,
+  "3633eefcfe18": 189,
+  "e31a546c4a19": 190,
+  "4c0675dc86ab": 191,
+  "090772bb87cd": 192,
+  "aaca8918b737": 193,
+  "bfd291681f96": 194,
+  "7b67d18494dc": 195,
+  "2aaff4967754": 196,
+  "64ade372f58b": 197,
+  "7eba74e9615e": 198,
+  "c36a686be547": 199,
+  "9f3fe53bea1d": 200
  },
  "topics": [
+  {
+   "id": "5f057794f245",
+   "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T11:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/berstatus-dormant-wskt-bubarkan-cucu-usaha-waskita-bali-mandara",
+     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T11:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOTZ0MzBOcWVQeXNiZnZILWM2dDN4Y1VqaThGMjNwaS1PMEk2WV9UYTQ0MHhDREt1SFB4QlhvX25EZmtKamZrb21XRm1IVll4a1h1RndUUkdnbzIzelp1dVhZc2hueFdIZHBYQUY4LTdEam8wcUdmSXRKMW40RFgyVDFkaDFNVHVGdkZkN0pXajUyRTFLV202U0xMN1l5LWRMRVFOWg?oc=5",
+     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T11:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOTZ0MzBOcWVQeXNiZnZILWM2dDN4Y1VqaThGMjNwaS1PMEk2WV9UYTQ0MHhDREt1SFB4QlhvX25EZmtKamZrb21XRm1IVll4a1h1RndUUkdnbzIzelp1dVhZc2hueFdIZHBYQUY4LTdEam8wcUdmSXRKMW40RFgyVDFkaDFNVHVGdkZkN0pXajUyRTFLV202U0xMN1l5LWRMRVFOWtIBqgFBVV95cUxQU1NWQXBaV3hUX2preTlFRGx6QURLellaeWI1dFYxS2RkTkszUEwxRVVRVWtnSEpiM0RDZG1kYUZsNXRtek9EZG5wMHZTYU9xRzd1Qy1QVFVtaElTamdHWUxyQzhVMHI2YWk5R3pFXzl1R0pPVnZzTWJHbHVCb1JHMERIeUdVRmdzYnlCakNJejhZZUpBVjlaV0NKQ1BjTnJkeDBiZ21wczJBdw?oc=5",
+     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T14:18:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMHI2dE9ESUcyd2dHUVNvc3ZfWnd3TnpJcWQ5TGFZVHdOaUxTWkZ6ckE4alBLVWIzNzg2c0s1Nm1USTBWYW5qMTkwQkJ0WDlUQXE0Vk01UThVdUJ2a0l2M2NmUUJuN3A0bTZyTlZtUUNyYmdoem5fOEZWcXdiQy1jN01ocjRTRDIxR0JHaFhvTHRPSGNjaWl6YzJhQzNFclhMcUdURE5tWUlxVWNHUFhJ0gGnAUFVX3lxTE9xTzB5SEJSVHE4OGYwbWZVV1lrb3JQSlhCaUZvVzJzN2hjb3VzYlJDa0h3Yng5NGJGa1hOV0o0VHZ3cGtlVUhRNXA1Z015dzZPM3FXQkx6ZU9sMm1jN1NZcHhpWFRYRnhyano2WUZwYUI0MlFuX21POWp4MHc3V2RibkROWlVGbEZIcjFGSlRadU05ZU01UzNVc1JzRTNRTldBWDVwNHgw?oc=5",
+     "title": "Upaya Restrukturisasi, Waskita Karya (WSKT) Bubarkan dan Likuidasi Anak Usaha"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T16:38:13+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203162813-17-790947/waskita-karya--wskt--likuidasi-anak-usaha-ini-alasannya",
+     "title": "Waskita Karya (WSKT) Likuidasi Anak Usaha, Ini Alasannya"
+    }
+   ]
+  },
+  {
+   "id": "153d5eb4f202",
+   "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNVR"
+   ],
+   "summary": "PT Unilever Indonesia Tbk (UNVR) bersiap membagikan dividen interim pada akhir tahun kepada seluruh pemegang saham perseroan. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T18:58:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOd1hlSmZ4ck1zYWExTUFLMXNlTnhFeEM3aEllSDRjQTNfWFhnalNfTXNtVXZFVTJoUlhlemVJRUxmV3JOWS1WVzVWQlQwcE53T1J4Nml0YWlwRl9WMzYzNm92WFJYbkIzWDZNZlcwTU9CYVdOeDZFdV9xOThNT0VSZmhTejFBT2xudWUtT1ZHSm1tU0hiREVSN0VabjVFZjhmb0pPZFd1U2VBQQ?oc=5",
+     "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T19:24:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQWNxUXB6eDRvbi11ejlnNGh4YzFxc25lUDFoZzREa3ZJeDZ4blZaVDFkazJHVUxZdlVBVW9MVFNFZkRqckFsWUt3c3BmV181X2liRV84SE1ZWWowMHduN0pORE1mSGlzQ3dCdHpRQkphYlU0NThIdzFGa09BdnBKdzlIdTRrVDRrSGZkSFZFOHdkVk1INWVMZjUwS2J4eVdjeXByc3hiTVhJN1JtcGV30gGnAUFVX3lxTE9ZN2o1REZNYnJXMFNVcGp0a0FFMGhnbUg3OG1oeEM5cEJmcVBMV1BKc1VDRlpWOXgya3hER2llcG92UDRpVHkxUTFPT2cyZFlVVnBHXzh5c0JxMUxBRnFTU005REhfT2hhcVlKVm1ac09mTGx2VDNoZmY1aUM5VDhOOFZweWltS1ZfOUxCbEpoNkF0NG41Y1FQYThaRW8wUXNJbGpRS2xn?oc=5",
+     "title": "Unilever Indonesia (UNVR) Tebar Dividen Interim Rp 2,27 Triliun, Cek Jadwalnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T20:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/unilever-indonesia-unvr-siapkan-dividen-interim-rp23-triliun-untuk-tahun-buku-2026",
+     "title": "Unilever Indonesia (UNVR) Siapkan Dividen Interim Rp2,3 Triliun untuk Tahun Buku 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T20:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdUI0dkhqZGlkTGx5X0pYZ2cxdXRBZ1JhdWp2UzlhNFVOOUg1VkM5bkN1N3VWODRpNEJLbTZWMDJOdzhrcUNnaHQtN1dQd193cGpjR1N6ZkhFRERxLWoyblZTS19MbkQxdERnaVpGM1AxVlcxekJwak5jRHdXbmxMS0F4ZUtITmxQWmE0VkpqV3IxWUlEZHN4MzNiN3UwMmx0aFhjNlUtV0RvT2pZNk13NVJqUDJEMzU1WExzNWJ30gHDAUFVX3lxTE9RcllGb3pmNmYxajFUS2E3dkM1ZDJJb25nQW1SdktoRzFSTXlmUnN6T3l5bEVfM185LUhjci1jZGY4Uko3cnlfYWtybjJWYzRPeG5JT2FIN1ZYeHd0Q2U5T0xBNW9USVpmMlR6cU9NQ0I4b3p0dkJVZDlELThTT3hNVnFub09aV3FQc1UtVkxYUVd0U1R6SFdZckVCczV1blJOcm9hNlZ2TjdBeEZJbnZHdm1zWmJJblpxOVlqMUhDNmtQMA?oc=5",
+     "title": "Unilever Indonesia (UNVR) Siapkan Dividen Interim Rp2,3 Triliun untuk Tahun Buku 2026"
+    }
+   ]
+  },
   {
    "id": "b669357f79d7",
    "title": "Dorong Pemenuhan Free Float, OJK Akan Merelaksasi Aturan Private Placement",
@@ -295,42 +376,6 @@
      "time": "2026-12-03T17:54:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYm1hS21hZjU2R1BtRFZZek5qaGVMdnBaM2JWVzRZT0VvTnk1VlA4SjdHSHZKZW9TRnB3VHA0YkFkM19VWWV2U0o1cWtIREJFUi1ILWtpci12bHBCNXE0cnRqVHZfcDJrNVE2X0xZUnZjNHdFY0FiNmhscWFvOFlvN3d0NEJONXE0YjlkWDVyMFVyN05kREdfbHRoYThPZHhfZ1VPdDF2TnlfbVFsSEFLYjZMc3huYWM0U05US1Zld3JVSV8yWW45SNIBzgFBVV95cUxNaHVWQnc1VE1Na0Jyc21YbEpHMVdSMlRwTU9pNGJnZWtrTlhVWVBaWFdwNUJRNTFzRHBDS0pEY1NlYWJaalRjNVhCOEFnWG84ZnpGSEFhcG5lVGpiaDd3Q3psZV9OUEtrcHBjbUVyRkVueGp1ZmxKYi1nakFaQnloWjJtUzJkbFV5QzBmTC1WWl8xNFdJSFlrb2N1NlBOal9wUzNBQ2hVM2Q1V0pOUGlOTE1tRzN0V09KOElqd0R4ak82b1VFNzNWOGc1UExPdw?oc=5",
      "title": "Kejar Free Float 15 Persen, OJK Longgarkan Aturan Private Placement dan Rights Issue Emiten"
-    }
-   ]
-  },
-  {
-   "id": "5f057794f245",
-   "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T11:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/berstatus-dormant-wskt-bubarkan-cucu-usaha-waskita-bali-mandara",
-     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T11:03:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOTZ0MzBOcWVQeXNiZnZILWM2dDN4Y1VqaThGMjNwaS1PMEk2WV9UYTQ0MHhDREt1SFB4QlhvX25EZmtKamZrb21XRm1IVll4a1h1RndUUkdnbzIzelp1dVhZc2hueFdIZHBYQUY4LTdEam8wcUdmSXRKMW40RFgyVDFkaDFNVHVGdkZkN0pXajUyRTFLV202U0xMN1l5LWRMRVFOWg?oc=5",
-     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T14:18:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMHI2dE9ESUcyd2dHUVNvc3ZfWnd3TnpJcWQ5TGFZVHdOaUxTWkZ6ckE4alBLVWIzNzg2c0s1Nm1USTBWYW5qMTkwQkJ0WDlUQXE0Vk01UThVdUJ2a0l2M2NmUUJuN3A0bTZyTlZtUUNyYmdoem5fOEZWcXdiQy1jN01ocjRTRDIxR0JHaFhvTHRPSGNjaWl6YzJhQzNFclhMcUdURE5tWUlxVWNHUFhJ0gGnAUFVX3lxTE9xTzB5SEJSVHE4OGYwbWZVV1lrb3JQSlhCaUZvVzJzN2hjb3VzYlJDa0h3Yng5NGJGa1hOV0o0VHZ3cGtlVUhRNXA1Z015dzZPM3FXQkx6ZU9sMm1jN1NZcHhpWFRYRnhyano2WUZwYUI0MlFuX21POWp4MHc3V2RibkROWlVGbEZIcjFGSlRadU05ZU01UzNVc1JzRTNRTldBWDVwNHgw?oc=5",
-     "title": "Upaya Restrukturisasi, Waskita Karya (WSKT) Bubarkan dan Likuidasi Anak Usaha"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-03T16:38:13+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261203162813-17-790947/waskita-karya--wskt--likuidasi-anak-usaha-ini-alasannya",
-     "title": "Waskita Karya (WSKT) Likuidasi Anak Usaha, Ini Alasannya"
     }
    ]
   },
@@ -473,36 +518,6 @@
    ]
   },
   {
-   "id": "153d5eb4f202",
-   "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNVR"
-   ],
-   "summary": "PT Unilever Indonesia Tbk (UNVR) bersiap membagikan dividen interim pada akhir tahun kepada seluruh pemegang saham perseroan. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-03T18:58:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOd1hlSmZ4ck1zYWExTUFLMXNlTnhFeEM3aEllSDRjQTNfWFhnalNfTXNtVXZFVTJoUlhlemVJRUxmV3JOWS1WVzVWQlQwcE53T1J4Nml0YWlwRl9WMzYzNm92WFJYbkIzWDZNZlcwTU9CYVdOeDZFdV9xOThNT0VSZmhTejFBT2xudWUtT1ZHSm1tU0hiREVSN0VabjVFZjhmb0pPZFd1U2VBQQ?oc=5",
-     "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T19:24:35+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQWNxUXB6eDRvbi11ejlnNGh4YzFxc25lUDFoZzREa3ZJeDZ4blZaVDFkazJHVUxZdlVBVW9MVFNFZkRqckFsWUt3c3BmV181X2liRV84SE1ZWWowMHduN0pORE1mSGlzQ3dCdHpRQkphYlU0NThIdzFGa09BdnBKdzlIdTRrVDRrSGZkSFZFOHdkVk1INWVMZjUwS2J4eVdjeXByc3hiTVhJN1JtcGV30gGnAUFVX3lxTE9ZN2o1REZNYnJXMFNVcGp0a0FFMGhnbUg3OG1oeEM5cEJmcVBMV1BKc1VDRlpWOXgya3hER2llcG92UDRpVHkxUTFPT2cyZFlVVnBHXzh5c0JxMUxBRnFTU005REhfT2hhcVlKVm1ac09mTGx2VDNoZmY1aUM5VDhOOFZweWltS1ZfOUxCbEpoNkF0NG41Y1FQYThaRW8wUXNJbGpRS2xn?oc=5",
-     "title": "Unilever Indonesia (UNVR) Tebar Dividen Interim Rp 2,27 Triliun, Cek Jadwalnya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T20:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/unilever-indonesia-unvr-siapkan-dividen-interim-rp23-triliun-untuk-tahun-buku-2026",
-     "title": "Unilever Indonesia (UNVR) Siapkan Dividen Interim Rp2,3 Triliun untuk Tahun Buku 2026"
-    }
-   ]
-  },
-  {
    "id": "babd85d12f49",
    "title": "OJK Larang BEI Melantai di Bursa Asing",
    "category": "Aksi korporasi",
@@ -559,6 +574,49 @@
    ]
   },
   {
+   "id": "055184e7b3b9",
+   "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "OCBC",
+    "NISP"
+   ],
+   "summary": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T06:06:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVy1MdVR1cC1DUDlSNkNtNGNfY0pXaGJkakNMTVdHZlcxVkt4Q08zZ3dtcDdwMFdBeUhESC03ZTVfcWhNNVM0blZBUHBobEtCLXkyZUlkakl2dVVZV0J1b1JvNDJKbm5kUzFJVXBqSXdnSXJ5ZXRIeVhBSzV2QW9pYk04QzJiTkswWk42dXRYYktLWVNDa3NvN0FFR2JLWnJVY0Q0RXZDSnJBcFYyUE5JXzZOSlUxN2JL?oc=5",
+     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T06:06:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOelVEVzUwaXJjT1R0RnZpckNKWk42czhKd1lqNDRPZ3dZQVRrQnpkN2VaZHBjc2FZX1hXZWZuWThLYTNGX0FKMURMLXpVUGVLNDZLcHlNOXJ0R2d3VHhMSU03RGtxMjZ4cGtkdE9yYUhkbVdjQlA0X0dYMHh6SW1JbURVeWg5V3NfOXg1YUpqeWhtai1hTTlfaGwyOW0ySkZ2RXRnMTFsOWhDY21IR01LVy1yZ0dSVEU?oc=5",
+     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T09:20:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ocbc-nisp-batalkan-rencana-akuisisi-saham-ekuator-swarna-investama",
+     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T09:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTWNWTXR2YzNPY01TOFF3Si0wdDZrYk1rVjVYbUxSQmV4VXFNQ3dtclFlTkF0TlE1OGdWbWc3ajFBOTB6T1ktQXNmVmFGNGxfUUNYOVBQOFBMNDNPOThpYnlVU3VwNEJmMEg1SDd4cm9KT0JmRU5aR3ZNYTB1QXV6YWtYMHNHLTYzRlU1Y29ZOWZCOFFpUldiUW5xbDV5RVNLREdtYUtaRUzSAa4BQVVfeXFMT2ZGTkdZVzN0TmxQWlRoMGdvUURVS0NUTVc0b3VWUE96dE5qVjJRX1hyRnlwdTVacnVROWlmYXhlakRCOThXQmZqd2xmd21OQl8zd242Q2N3dHp1NG93MXZZcmh5WFJMVERLMW85aDdkX1BsS3BhU1N5dVNwdWJCN2hBQ1JxVFllNjRjWDZFREhmRGJGOFpDNExFcjJfb1RKekotR2ZMY0NDd0lpZExn?oc=5",
+     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T09:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTWNWTXR2YzNPY01TOFF3Si0wdDZrYk1rVjVYbUxSQmV4VXFNQ3dtclFlTkF0TlE1OGdWbWc3ajFBOTB6T1ktQXNmVmFGNGxfUUNYOVBQOFBMNDNPOThpYnlVU3VwNEJmMEg1SDd4cm9KT0JmRU5aR3ZNYTB1QXV6YWtYMHNHLTYzRlU1Y29ZOWZCOFFpUldiUW5xbDV5RVNLREdtYUtaRUw?oc=5",
+     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
+    }
+   ]
+  },
+  {
    "id": "8a42accbd2a4",
    "title": "BTN (BBTN) Rampungkan Pengalihan Aset Kredit Bank SMBC Rp7,46 Triliun",
    "category": "Aksi korporasi",
@@ -596,39 +654,33 @@
    ]
   },
   {
-   "id": "055184e7b3b9",
-   "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu",
+   "id": "a53fdfdddab2",
+   "title": "SMBC Indonesia (BTPN) Bayar Kupon Obligasi Rp 12,48 Miliar pada Desember 2026",
    "category": "Aksi korporasi",
    "tickers": [
-    "OCBC",
-    "NISP"
+    "SMBC",
+    "BTPN"
    ],
-   "summary": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama (Foto: iNews Media Group)",
+   "summary": "SMBC Indonesia Bayar Bunga Obligasi Seri A dan B, Total Rp12,48 Miliar. (Foto: Ilustrasi)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "Kontan",
-     "time": "2026-12-03T06:06:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVy1MdVR1cC1DUDlSNkNtNGNfY0pXaGJkakNMTVdHZlcxVkt4Q08zZ3dtcDdwMFdBeUhESC03ZTVfcWhNNVM0blZBUHBobEtCLXkyZUlkakl2dVVZV0J1b1JvNDJKbm5kUzFJVXBqSXdnSXJ5ZXRIeVhBSzV2QW9pYk04QzJiTkswWk42dXRYYktLWVNDa3NvN0FFR2JLWnJVY0Q0RXZDSnJBcFYyUE5JXzZOSlUxN2JL?oc=5",
-     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T06:06:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOelVEVzUwaXJjT1R0RnZpckNKWk42czhKd1lqNDRPZ3dZQVRrQnpkN2VaZHBjc2FZX1hXZWZuWThLYTNGX0FKMURMLXpVUGVLNDZLcHlNOXJ0R2d3VHhMSU03RGtxMjZ4cGtkdE9yYUhkbVdjQlA0X0dYMHh6SW1JbURVeWg5V3NfOXg1YUpqeWhtai1hTTlfaGwyOW0ySkZ2RXRnMTFsOWhDY21IR01LVy1yZ0dSVEU?oc=5",
-     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
+     "time": "2026-12-03T10:16:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONVdrOXJDeEpEZUkzZ1dLQUdLWkVSYzRJQXF4TkNxRlQyLUZzeEp1VTJ4c05qS19YSlVFQjNIM2pMQnJnRGh3ekRabjRPck5iWDVaVGlob3ZkeHVja2wxdUUwZ2tVeWZGN0FaMmg4c2Y1cHJRSHpUb0N3a1kycFZxS2pWdWRzR2dhZTh2Y0hKYUx6eEJpTnQ0TER5Sk02bzYydjNSZUV5TDAzaHZmakHSAacBQVVfeXFMTklJa0RCSnRiSXl2X0NmQnp0Zm14OXJrWEZUU0k5aWdWT2lDZWJmYnhJMnNCUnoyeDRCMTk4dno3eE5IWFkzbW8xYklBXy1VN0p0WW1BVmh4OC15NDc2TklaVzc5QU1fMTVvZHcxX1ZhMDR4R3BlQmh5WGlDTkFST1haemxRY1RVbGtkZVBIZzhuWExVQ25DSjByWGxOdVU2U2NKdXBra28?oc=5",
+     "title": "SMBC Indonesia (BTPN) Bayar Kupon Obligasi Rp 12,48 Miliar pada Desember 2026"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-03T09:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ocbc-nisp-batalkan-rencana-akuisisi-saham-ekuator-swarna-investama",
-     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
+     "time": "2026-12-03T21:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/smbc-indonesia-bayar-bunga-obligasi-seri-a-dan-b-total-rp1248-miliar",
+     "title": "SMBC Indonesia Bayar Bunga Obligasi Seri A dan B, Total Rp12,48 Miliar"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-03T09:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTWNWTXR2YzNPY01TOFF3Si0wdDZrYk1rVjVYbUxSQmV4VXFNQ3dtclFlTkF0TlE1OGdWbWc3ajFBOTB6T1ktQXNmVmFGNGxfUUNYOVBQOFBMNDNPOThpYnlVU3VwNEJmMEg1SDd4cm9KT0JmRU5aR3ZNYTB1QXV6YWtYMHNHLTYzRlU1Y29ZOWZCOFFpUldiUW5xbDV5RVNLREdtYUtaRUzSAa4BQVVfeXFMT2ZGTkdZVzN0TmxQWlRoMGdvUURVS0NUTVc0b3VWUE96dE5qVjJRX1hyRnlwdTVacnVROWlmYXhlakRCOThXQmZqd2xmd21OQl8zd242Q2N3dHp1NG93MXZZcmh5WFJMVERLMW85aDdkX1BsS3BhU1N5dVNwdWJCN2hBQ1JxVFllNjRjWDZFREhmRGJGOFpDNExFcjJfb1RKekotR2ZMY0NDd0lpZExn?oc=5",
-     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
+     "time": "2026-12-03T21:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUWdyWTBxZENMWW5Wc0wwMDhLLVhwR1B0RXhhZHZ5MTh5Q05vS3VCQWgzejNrMGo5N2RMSERfSXdKSUFfN19oM0JVdTluaU1rdnJMTER1Mkg4TGx6alNwbWZBWnNJdXp4UmxPOUNIVGM3WFVnOGlSMUt6Q1NqQlhHX0RfRnREZU9sdWpyTnprS0lBWWViUVltMFBwdWJqMlRxcDd0U3MxUHp5N2vSAbABQVVfeXFMT3VqNmdLY1JPVG9QVGZlUmgteXAyVnZqWGxSTW9ueG9hMFQ3ckhicmpmWEtGY3FiRWJuYlozNFVkN2VRdnFGdVhNZ1R4Wk95ZlZCV3A5dER1a3dYaGNsd21NdWRjVFVrZmdpMTdyQ2tfY2cwM2NTbHktZGc4RXJma21NdU54SEttcGZfaVZkNXRfdzI4Y0RBZE0yR0d4T3Bwbmo5b01yRkVEdXdmY2o5M3M?oc=5",
+     "title": "SMBC Indonesia Bayar Bunga Obligasi Seri A dan B, Total Rp12,48 Miliar"
     }
    ]
   },
@@ -715,31 +767,6 @@
      "time": "2026-12-03T17:40:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZTl3bHRVQUZjMnEzM2tNYUFtVUc3ajBBbTliU0dGc2RPcnllYUJ4bUEwRDVRUzZKWldSTlNfUkZxN0ZNS3FybWpjSDBjaWRVT2RzemllQUZjbUE1NXEtSGFDcVVEVmphdk1NMXdPZWV6eE9SYW84aUJ2SjZwVFphXzdUNlFXNGVxQUtsRGpBTzZmT0FVXzZ0N0JNVUI3ZmdzS3BEbFVuY0lWMFZRRGR0Q1lB?oc=5",
      "title": "Prabowo Bakal Tutup 1.000 BUMN pada 2027, Sisakan 70 Perusahaan"
-    }
-   ]
-  },
-  {
-   "id": "a53fdfdddab2",
-   "title": "SMBC Indonesia (BTPN) Bayar Kupon Obligasi Rp 12,48 Miliar pada Desember 2026",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMBC",
-    "BTPN"
-   ],
-   "summary": "SMBC Indonesia Bayar Bunga Obligasi Seri A dan B, Total Rp12,48 Miliar. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T10:16:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONVdrOXJDeEpEZUkzZ1dLQUdLWkVSYzRJQXF4TkNxRlQyLUZzeEp1VTJ4c05qS19YSlVFQjNIM2pMQnJnRGh3ekRabjRPck5iWDVaVGlob3ZkeHVja2wxdUUwZ2tVeWZGN0FaMmg4c2Y1cHJRSHpUb0N3a1kycFZxS2pWdWRzR2dhZTh2Y0hKYUx6eEJpTnQ0TER5Sk02bzYydjNSZUV5TDAzaHZmakHSAacBQVVfeXFMTklJa0RCSnRiSXl2X0NmQnp0Zm14OXJrWEZUU0k5aWdWT2lDZWJmYnhJMnNCUnoyeDRCMTk4dno3eE5IWFkzbW8xYklBXy1VN0p0WW1BVmh4OC15NDc2TklaVzc5QU1fMTVvZHcxX1ZhMDR4R3BlQmh5WGlDTkFST1haemxRY1RVbGtkZVBIZzhuWExVQ25DSjByWGxOdVU2U2NKdXBra28?oc=5",
-     "title": "SMBC Indonesia (BTPN) Bayar Kupon Obligasi Rp 12,48 Miliar pada Desember 2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T21:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/smbc-indonesia-bayar-bunga-obligasi-seri-a-dan-b-total-rp1248-miliar",
-     "title": "SMBC Indonesia Bayar Bunga Obligasi Seri A dan B, Total Rp12,48 Miliar"
     }
    ]
   },
@@ -960,6 +987,64 @@
    ]
   },
   {
+   "id": "0411b519d897",
+   "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN (Foto: dok Tuntun Sekuritas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-skema-ganti-rugi-korban-goreng-saham-dana-masuk-ke-rdn",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQmlydE1fcUJ0UXd3N25vX2NlNTliNHU2X05YQ2lnZkdJcTdQbG1QRUtUbXdzS2U2YlVwMUZtU3ZWNUcxeTM3NG9VM2o0LUg3bUNXV3luVzRWeTUzWERJU3FVdlZpbzVEZzd0aHNNR2FTazM2WE8xbmtYTElSdUx3bVVmLTkzcGd2OEpvN3hRaWtaYnQzd1AxaTVCbFNnWk1wMTV3Ri1KVWZtWDjSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUld3NkdHcnBHRUtwR1p1cEpfY3pmMzBlc3pHMGQySFNPQ3MwakMxVFpHUTdadlBvOWFFd2diZjlObnUycUdSNnRhLVNfUmhCNVFVcHZ5NXd6UzVSNE1GTWVEdVRlaVFRbUtaNTc4aEpodWlydVdIM1RlazJOMnk5QXZ6NFhkT3NLV1lxMXJFcUd4R1NRTDdRNlFkeXVCblB4LUdlY2dJXzbSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
+    }
+   ]
+  },
+  {
+   "id": "da45408cf5d4",
+   "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS",
+   "category": "Kinerja",
+   "tickers": [
+    "DOID"
+   ],
+   "summary": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS (Foto: dok BUMA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T10:33:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/direktur-buma-doid-dian-paramita-mengundurkan-diri-manajemen-jadwalkan-rups",
+     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T10:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcFpPNEFkcnVsWGlScUJOZWJCcHZEdktLRnRYN1pWZThBVERGQW9tTzR2aDRqYkgwTWVHS0dSTVY5V05HZXZ5Smw0N1QtMVJNbU1QXzhrMmZNVmx3eDJibURrRmVRaHlRei00Q01acEY3WEZEanZ4TkVrWHBBSURld2tiRlQzMTFTRTBCUjJUZC1jMkNHSFk5Mkt4a2RhSVBQeFpQd1E1c01XU3JyVzFRRk52ZTTSAboBQVVfeXFMUHM0dUFGaWM4aVZabWVtVDRPdk9oMEZNNDBuMXZrVXNQWFJaRzhib0xRUmZOenM3VDI5ZDZ6WGdlVWpuTmFKaXRETDdiYy1zQXZSX2J6M2VUZHcxQXpENDlFaW80Z1plZjVnU3pORTZydG9pTmd0UVdTc1lSLVV0S1V3QVdxOEpoVUhCMVp1VEZZYVBBd0NsVU9zY1BEZVZ5aElpNmlTRW1PWl9pQW9fTUJLcWhFLVU5VWtn?oc=5",
+     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T10:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTVZuZ0pjVF92NTZFclFYSU14eklQbjRhV0FNY1puQ0VXX3plSDlILWp0U3hQVi1nclVVUmxEN3JOelpKcExOeTZEQ3Y2OWQzVV9VajIyYlZiaU9nLWJDLWxJMW5tYzhwaUpSWFBDT1BpNkhyRmVFeTYtbjRKckUzRXJPWUs4RzR4ZXQzOUFoSE85NkxrTzhIaklDN3hzWTJUZ2ZjV2VEY3Rzc2VrdjZnM2xMakVqMGg3WkHSAboBQVVfeXFMUHM0dUFGaWM4aVZabWVtVDRPdk9oMEZNNDBuMXZrVXNQWFJaRzhib0xRUmZOenM3VDI5ZDZ6WGdlVWpuTmFKaXRETDdiYy1zQXZSX2J6M2VUZHcxQXpENDlFaW80Z1plZjVnU3pORTZydG9pTmd0UVdTc1lSLVV0S1V3QVdxOEpoVUhCMVp1VEZZYVBBd0NsVU9zY1BEZVZ5aElpNmlTRW1PWl9pQW9fTUJLcWhFLVU5VWtn?oc=5",
+     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
+    }
+   ]
+  },
+  {
    "id": "3d379f1a699f",
    "title": "Kinerja 10 Bulan Bank Digital Masih Solid, Sahamnya Kian Menarik?",
    "category": "Kinerja",
@@ -1162,28 +1247,6 @@
    ]
   },
   {
-   "id": "0411b519d897",
-   "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN (Foto: dok Tuntun Sekuritas)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T16:33:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-skema-ganti-rugi-korban-goreng-saham-dana-masuk-ke-rdn",
-     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T16:33:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQmlydE1fcUJ0UXd3N25vX2NlNTliNHU2X05YQ2lnZkdJcTdQbG1QRUtUbXdzS2U2YlVwMUZtU3ZWNUcxeTM3NG9VM2o0LUg3bUNXV3luVzRWeTUzWERJU3FVdlZpbzVEZzd0aHNNR2FTazM2WE8xbmtYTElSdUx3bVVmLTkzcGd2OEpvN3hRaWtaYnQzd1AxaTVCbFNnWk1wMTV3Ri1KVWZtWDjSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
-     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
-    }
-   ]
-  },
-  {
    "id": "7f55eefe3fac",
    "title": "Update Terbaru Kasus Manipulasi Saham, Ini Kabar Dari OJK",
    "category": "Regulasi",
@@ -1274,6 +1337,30 @@
    ]
   },
   {
+   "id": "ae603f05ae12",
+   "title": "MUTU International Targetkan 20 Persen Pendapatan dari Pasar Global",
+   "category": "Kinerja",
+   "tickers": [
+    "MUTU"
+   ],
+   "summary": "PT Mutuagung Lestari Tbk (MUTU) menargetkan kontribusi pendapatan dari kerja sama internasional mencapai 20 persen dari total omzet. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T20:15:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mutu-international-targetkan-20-persen-pendapatan-dari-pasar-global",
+     "title": "MUTU International Targetkan 20 Persen Pendapatan dari Pasar Global"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T20:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORFZyY19RT1dtMDFQT1VIajE3TGx5NUk0djBXY1E0R1IyRVlNTnJtMS00VjlXTTdMdEJURGpQckxzaVFnZkc3V295WWxSSVU1Ukpaa0l4S0ZZbFFmWVB4cmx2dGRBNm9DUHNqWXdNS09rUk1sOXJCUDdOUmN3bmFiYml3ek5HOVBTbWtoVUlvTk55eVpsNm5nSVBxYVZqYmFDbTBlWThZNHZIZ9IBrwFBVV95cUxNUlZEMVloQjBCeElqNC1xUGRud3QyUE5lOGk4eEE0YUhQdnFkYWZqSDhPd29mcVpkS19GMldtTkphbnlmYV83SDBmN0hYa0tNdlpSUzNWazVNYkU3SHNYaE92bE5mMU8xcGxQRGVZUWVySno5THZfWksxamRiTzNZMldnazhCLWEwcGpQbS0tX1hiM1dRWHBtejltMGFndWprcklyVHprT1NjRnhLQVY4?oc=5",
+     "title": "MUTU International Targetkan 20 Persen Pendapatan dari Pasar Global"
+    }
+   ]
+  },
+  {
    "id": "f448f2628f8d",
    "title": "GASA Ungkap Kerugian Akibat Penipuan di Indonesia Tembus Rp 104,3 Triliun",
    "category": "Kinerja",
@@ -1340,30 +1427,6 @@
      "time": "2026-12-03T12:26:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWWR0bVVFQTh6RTBQbktTV1pjSHZyUVc5T09Gc3Y2aWpZMngxQnNVbUdzUlNRWTBDek1MNEdUY2o1WGV0eFlSb0t1ZDh3ZndmNGNPcEh6U2NMckprTHo1SExvOWNWSU1PcENrNU1ua2NXWmZHVzlWZUhwWkRKOXltekVWeEgwQm10d0dQVks0c3dnZnNXOXJyYnA2LTVrVEFoR0hWbENxZzFoM2o1Tm5leFBubw?oc=5",
      "title": "Allo Bank Bidik Pertumbuhan Kredit Hingga 20% pada 2027, Andalkan Direct Lending"
-    }
-   ]
-  },
-  {
-   "id": "da45408cf5d4",
-   "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS",
-   "category": "Kinerja",
-   "tickers": [
-    "DOID"
-   ],
-   "summary": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS (Foto: dok BUMA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T10:33:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/direktur-buma-doid-dian-paramita-mengundurkan-diri-manajemen-jadwalkan-rups",
-     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T10:33:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcFpPNEFkcnVsWGlScUJOZWJCcHZEdktLRnRYN1pWZThBVERGQW9tTzR2aDRqYkgwTWVHS0dSTVY5V05HZXZ5Smw0N1QtMVJNbU1QXzhrMmZNVmx3eDJibURrRmVRaHlRei00Q01acEY3WEZEanZ4TkVrWHBBSURld2tiRlQzMTFTRTBCUjJUZC1jMkNHSFk5Mkt4a2RhSVBQeFpQd1E1c01XU3JyVzFRRk52ZTTSAboBQVVfeXFMUHM0dUFGaWM4aVZabWVtVDRPdk9oMEZNNDBuMXZrVXNQWFJaRzhib0xRUmZOenM3VDI5ZDZ6WGdlVWpuTmFKaXRETDdiYy1zQXZSX2J6M2VUZHcxQXpENDlFaW80Z1plZjVnU3pORTZydG9pTmd0UVdTc1lSLVV0S1V3QVdxOEpoVUhCMVp1VEZZYVBBd0NsVU9zY1BEZVZ5aElpNmlTRW1PWl9pQW9fTUJLcWhFLVU5VWtn?oc=5",
-     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
     }
    ]
   },
@@ -2394,24 +2457,6 @@
      "time": "2026-12-03T20:16:07+07:00",
      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE94NUJnemxMb1RqVlYtRFhob3pvRjJpSlR4b0NSaVBVUUhzZFlGNXA3TmtHeU9yel9Lb0FzMzRUSVhFUnlyaS1KcmlwRFl2b2ZhbmtvTmthdFRzb2lkN2w2SVd5NlRIVk1ZTkNnUGJWRmpzeVlvNEhN?oc=5",
      "title": "Di Balik Hantaman Keras Saham BBCA"
-    }
-   ]
-  },
-  {
-   "id": "ae603f05ae12",
-   "title": "MUTU International Targetkan 20 Persen Pendapatan dari Pasar Global",
-   "category": "Kinerja",
-   "tickers": [
-    "MUTU"
-   ],
-   "summary": "PT Mutuagung Lestari Tbk (MUTU) menargetkan kontribusi pendapatan dari kerja sama internasional mencapai 20 persen dari total omzet. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T20:15:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mutu-international-targetkan-20-persen-pendapatan-dari-pasar-global",
-     "title": "MUTU International Targetkan 20 Persen Pendapatan dari Pasar Global"
     }
    ]
   },
