@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T13:30:06+07:00",
+ "updated": "2026-12-03T13:33:06+07:00",
  "window": {
-  "start": "2026-12-02T13:30:06+07:00",
-  "end": "2026-12-03T13:30:06+07:00",
+  "start": "2026-12-02T13:33:06+07:00",
+  "end": "2026-12-03T13:33:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 210
+   "items": 203
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 70
+   "items": 71
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 87,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 161
+   "items": 160
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1638,6 +1641,22 @@
      "time": "2026-12-02T13:39:16+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTJhczdUMWVhQ3ZBQ2U1OXpYM3I0eEZBYVBacG9aUGlPUmNmeXZUcU1fdjV3cE9oeWtUR29pclNjTlF2aUFYaFBkeURlT2ljbHVHUVdELS1UQ2NCS0VmdTMzY0xjckV2Y0VkOTFNVGpkeHlLS2JhX0lFV3VZMGpkS1ozd0I3TGJRY0lyOXRjM0FlUTNsYlZGdFR0SmI5OXlEcTFKYTdHVGdPMWREcFphNkZ30gGrAUFVX3lxTFBiYzVGWl8zRHU1SU9UZGJ2bkJmZ0ZtZ04tOWJ0eUREUG83YkFRQkstcE1rS0RWUzVuOW84QkpuUGVDVE1pUDkxaHhYT1R0RThWSXJzLWhXLWZoSDgzZXJDTmMzLUdyVUZlbWlXUFRTOV8zSWZrRUlTX2oxLXNfRHhQWUZ3U2ZOOVhDSldiWWhHN1NJSXd0SXhHZTFyTnNoYVZ4eUpILWN4ZHBvaw?oc=5",
      "title": "Manufaktur Ekspansif per November 2026, Permintaan Domestik dan Ekspor Menguat"
+    }
+   ]
+  },
+  {
+   "id": "babd85d12f49",
+   "title": "OJK Larang BEI Melantai di Bursa Asing",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK sedang menyusun aturan IPO untuk Bursa Efek Indonesia.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T13:31:21+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203132552-17-790845/ojk-larang-bei-melantai-di-bursa-asing",
+     "title": "OJK Larang BEI Melantai di Bursa Asing"
     }
    ]
   },
