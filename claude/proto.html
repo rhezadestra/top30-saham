@@ -1013,6 +1013,35 @@ html[data-view="hp"].is-dark { background: #05080d; }
 .mc-rng button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
 .mc-chart h3 .mc-tag { align-self: flex-start; }
 .mcb { gap: 12px; }
+.gd { margin-top: 20px; display: grid; gap: 14px; }
+.gd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gd-cats { flex-wrap: wrap; }
+.gd-upd { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+.gd-note { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--star-soft); color: var(--navy); font-size: 13px; }
+.gd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+@media (max-width: 599px) { .gd-grid { grid-template-columns: minmax(0, 1fr); } }
+.gd-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.gd-card h3 { margin: 0; font-family: var(--font-ui); font-size: 14.5px; font-weight: 700; color: var(--navy); }
+.gd-cat { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-blue); }
+.gd-val { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 13px; color: var(--muted); }
+.gd-val b { font-family: var(--font-kpi); font-size: 22px; color: var(--navy); }
+.gd-chg { font-weight: 700; color: var(--muted); }
+.gd-chg.up { color: var(--badge-up-text); } .gd-chg.dn { color: var(--badge-down-text); }
+.gd-spr { margin: 0; font-size: 12.5px; color: var(--text); }
+.gd-leg { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; font-size: 12px; color: var(--text); }
+.gd-leg li { display: inline-flex; align-items: center; gap: 5px; }
+.gd-leg svg { width: 22px; height: 8px; flex: none; }
+.gd-card svg[role=img] { width: 100%; height: auto; display: block; }
+.gd-card svg text { font-family: var(--font-ui); font-size: 9.5px; fill: var(--muted); }
+.gd-card .mc-tip { transform: none; }
+.gd-na { min-height: 150px; display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; font-size: 13px; color: var(--muted); }
+.gd-na p { margin: 0; }
+.gd-skel { height: 28px; width: 45%; border-radius: 6px; background: linear-gradient(90deg, var(--border), var(--bg), var(--border)); background-size: 200% 100%; animation: gdsk 1.2s linear infinite; }
+.gd-skel.s2 { height: 130px; width: 100%; }
+@keyframes gdsk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .gd-skel { animation: none; } }
+.gd-h { margin: 8px 0 0; font-family: var(--font-ui); font-size: 15px; font-weight: 700; color: var(--navy); }
+.gd-foot { margin: 0; font-size: 12.5px; color: var(--muted); }
 .mcb-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .mcb-addw { position: relative; }
 .mcb-pop { position: absolute; z-index: 6; top: calc(100% + 6px); left: 0; width: min(320px, 80vw); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-hover); padding: 8px; display: grid; gap: 6px; }
@@ -2172,6 +2201,71 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const pts = vals.map((v, i) => (i / (vals.length - 1) * w).toFixed(1) + "," + (h - 3 - (v - lo) / r * (h - 6)).toFixed(1)).join(" ");
     return '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
   }
+  // ===== Global macro dashboard: 24 chart dari data/macro_global.json (diisi server dari API resmi Trading Economics) =====
+  const GD_META = [["gdp_qoq","Growth","GDP growth (QoQ)","bar"],["pmi_mfg","Growth","Manufacturing PMI","line"],["retail_yoy","Growth","Retail sales (YoY)","line"],["cons_conf","Growth","Consumer confidence","line"],
+    ["cpi_yoy","Inflation","CPI inflation (YoY)","line"],["core_yoy","Inflation","Core inflation (YoY)","line"],["unemp","Labor","Unemployment rate","line"],["nfp","Labor","Non-Farm Payrolls","bar"],
+    ["claims","Labor","Initial jobless claims","line"],["wages_yoy","Labor","Wage growth (YoY)","line"],["policy_rate","Monetary","Policy interest rate","line"],["yields","Monetary","Treasury yield 2Y vs 10Y","line"],
+    ["m2","Monetary","Money supply M2","line"],["cb_bs","Monetary","Central bank balance sheet","line"],["trade","Trade","Balance of trade","bar"],["fx_res","Trade","Foreign exchange reserves","line"],
+    ["fdi","Trade","Foreign direct investment (FDI)","line"],["spx","Markets","S&P 500","line"],["dxy","Markets","US Dollar Index (DXY)","line"],["usdidr","Markets","USD/IDR","line"],
+    ["usdjpy","Markets","USD/JPY","line"],["btc","Markets","Bitcoin (USD)","line"],["debt_gdp","Fiscal","Government debt (% of GDP)","line"],["budget","Fiscal","Budget balance (% of GDP)","bar"]];
+  const GD_CATS = ["All", "Growth", "Inflation", "Labor", "Monetary", "Trade", "Markets", "Fiscal"];
+  const GD_RNG = [["1y", "1Y", 1], ["3y", "3Y", 3], ["5y", "5Y", 5], ["10y", "10Y", 10]];
+  const gd = { data: null, state: "idle", cat: "All", rng: "5y", view: {} };
+  try { const v = JSON.parse(localStorage.getItem("destranomic.gd") || "{}"); if (GD_CATS.indexOf(v.cat) >= 0) gd.cat = v.cat; if (GD_RNG.some((x) => x[0] === v.rng)) gd.rng = v.rng; } catch (e) {}
+  async function gdLoad() {
+    gd.state = "loading"; gdPaint();
+    try { gd.data = await getJSON("data/macro_global.json"); gd.state = "ok"; } catch (e) { gd.data = null; gd.state = "error"; }
+    gdPaint();
+  }
+  function gdMount() { if (gd.state === "ok" || gd.state === "loading") gdPaint(); else gdLoad(); }
+  function gdFmt(v) { const a = Math.abs(v); return a >= 1e5 ? nfId(v, 0) : a >= 100 ? nfId(v, 1) : nfId(v, 2); }
+  const GD_ERR = { rate_limit: "API rate limit", auth: "API key rejected", empty: "no data from Trading Economics", api: "API error" };
+  function gdCard(meta) {
+    const [id, group, title, type] = meta, c = gd.data && (gd.data.charts || []).find((x) => x.id === id);
+    const head = '<p class="gd-cat">' + esc(group) + "</p><h3>" + esc(title) + "</h3>";
+    if (gd.state === "loading" || gd.state === "idle") return '<article class="gd-card is-skel" data-gd="' + id + '" aria-busy="true">' + head + '<div class="gd-skel"></div><div class="gd-skel s2"></div></article>';
+    const ok = c && (c.series || []).some((s) => (s.points || []).length);
+    if (!ok) return '<article class="gd-card" data-gd="' + id + '">' + head + '<div class="gd-na"><p>Data not available' + (c && c.error ? " (" + esc(GD_ERR[c.error.code] || "fetch failed") + ")" : "") + '.</p><button type="button" class="btn ghost" data-gd-retry>Try again</button></div><p class="mc-src">Source: Trading Economics</p></article>';
+    const yrs = GD_RNG.find((x) => x[0] === gd.rng)[2], all = c.series.flatMap((s) => s.points), tEnd = Math.max(...all.map((p) => p.t)), cut = tEnd - yrs * 365.25 * 864e5;
+    const ser = c.series.map((s, i) => ({ name: s.name, col: i ? "var(--primary-green)" : "var(--accent-blue)", dash: i ? "6 4" : "", pts: (s.points || []).filter((p) => p.t >= cut) })).filter((s) => s.pts.length);
+    const main = c.series[c.series.length - 1].points, last = main[main.length - 1], prev = main[main.length - 2];
+    const ch = prev ? last.v - prev.v : null, up = ch > 0, dn = ch < 0;
+    const fq = { monthly: "m", quarterly: "q", yearly: "y" }[c.frequency] || "d";
+    let extra = "";
+    if (c.spread && c.spread.points && c.spread.points.length) { const sp = c.spread.points[c.spread.points.length - 1]; extra = '<p class="gd-spr">Spread 10Y-2Y: <b>' + nfId(sp.v, 0) + " bps</b> (" + esc(mcPer(sp.t, "d")) + ")</p>"; }
+    const valHTML = '<p class="gd-val"><b>' + gdFmt(last.v) + '</b> <span class="u">' + esc(c.unit || "") + "</span>" + (ch == null ? "" : ' <span class="gd-chg ' + (up ? "up" : dn ? "dn" : "") + '" title="Change from previous period">' + (up ? "▲" : dn ? "▼" : "■") + " " + gdFmt(Math.abs(ch)) + "</span>") + ' <span class="mc-lastd">' + esc(mcPer(last.t, fq)) + "</span>" + (c.status === "stale" ? ' <span class="mc-lastd">(last update failed)</span>' : "") + "</p>";
+    return '<article class="gd-card" data-gd="' + id + '">' + head + valHTML + extra +
+      (ser.length > 1 ? '<ul class="gd-leg">' + ser.map((s) => '<li><svg width="22" height="8" aria-hidden="true"><line x1="1" x2="21" y1="4" y2="4" stroke="' + s.col + '" stroke-width="2.5" stroke-dasharray="' + s.dash + '"/></svg>' + esc(s.name) + "</li>").join("") + "</ul>" : "") +
+      (ser.length ? gdSvg(id, ser, type, c.unit || "") : '<p class="mc-empty">No data in this range.</p>') + '<p class="mc-src">Source: Trading Economics</p><div class="mc-tip" hidden></div></article>';
+  }
+  function gdSvg(id, ser, type, unit) {
+    const W = 360, H = 150, L = 40, R = 8, T = 6, B = 20, all = ser.flatMap((s) => s.pts);
+    const t0 = Math.min(...all.map((p) => p.t)), t1 = Math.max(...all.map((p) => p.t)), span = Math.max(t1 - t0, 864e5);
+    let lo = Math.min(...all.map((p) => p.v)), hi = Math.max(...all.map((p) => p.v));
+    if (type === "bar") { lo = Math.min(0, lo); hi = Math.max(0, hi); }
+    const pad = (hi - lo) * .08 || Math.abs(hi) * .05 || 1; if (type !== "bar" || lo < 0) lo -= pad; hi += pad;
+    const X = (t) => L + (t - t0) / span * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B), dec = hi - lo < 10 ? 1 : 0;
+    let g = "";
+    [0, .5, 1].forEach((f) => { const v = lo + (hi - lo) * f, y = Y(v); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width=".7"/><text x="' + (L - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + (Math.abs(v) >= 1e4 ? nfId(v / 1e3, 0) + "k" : nfId(v, dec)) + "</text>"; });
+    [[t0, "start"], [t1, "end"]].forEach(([t, an]) => { g += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + an + '">' + mcDateFmt(t, span) + "</text>"; });
+    if (type === "bar") {
+      const pts = ser[0].pts, bw = Math.max(1, (W - L - R) / pts.length * .7), y0 = Y(0);
+      pts.forEach((p) => { const y = Y(p.v); g += '<rect x="' + (X(p.t) - bw / 2).toFixed(1) + '" y="' + Math.min(y, y0).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(.8, Math.abs(y0 - y)).toFixed(1) + '" fill="' + (p.v < 0 ? "var(--badge-down-text)" : "var(--accent-blue)") + '" opacity=".85"/>'; });
+    } else ser.forEach((s) => { g += '<polyline points="' + s.pts.map((p) => X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ") + '" fill="none" stroke="' + s.col + '" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="' + s.dash + '"/>'; });
+    g += '<line class="mc-cross" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-width=".8" visibility="hidden"/><rect class="gd-hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/>';
+    gd.view[id] = { ser, t0, span, L, w: W - L - R, unit };
+    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(ser.map((s) => s.name + " latest " + nfId(s.pts[s.pts.length - 1].v, 2)).join("; ")) + '">' + g + "</svg>";
+  }
+  function gdPaint() {
+    const root = document.getElementById("gd-root"); if (!root) return;
+    gd.view = {};
+    const list = GD_META.filter((x) => gd.cat === "All" || x[1] === gd.cat);
+    const upd = gd.data && gd.data.updated ? '<span class="gd-upd">Updated ' + esc(fmtDateId(gd.data.updated)) + "</span>" : "";
+    root.innerHTML = '<h3 class="gd-h">Global macro dashboard</h3><div class="gd-bar"><div class="mc-rng gd-cats" role="group" aria-label="Category">' + GD_CATS.map((c) => '<button type="button" data-gd-cat="' + c + '" aria-pressed="' + (c === gd.cat) + '">' + c + "</button>").join("") +
+      '</div><div class="mc-rng" role="group" aria-label="Time range">' + GD_RNG.map(([v, t]) => '<button type="button" data-gd-rng="' + v + '" aria-pressed="' + (v === gd.rng) + '">' + t + "</button>").join("") + "</div>" + upd + "</div>" +
+      (gd.state === "error" ? '<p class="gd-note">Dashboard data is not available yet. It is filled from the Trading Economics API by a server job once the API key is set.</p>' : "") +
+      '<div class="gd-grid">' + list.map(gdCard).join("") + '</div><p class="gd-foot">Data source: <a href="https://tradingeconomics.com" target="_blank" rel="noopener">Trading Economics</a></p>';
+  }
   function mcKpi(k) {
     const ch = k.change, dir = ch == null || Math.abs(ch) < 1e-9 ? 0 : ch > 0 ? 1 : -1;
     const good = k.better === "none" || dir === 0 ? "neu" : (dir > 0) === (k.better === "up") ? "good" : "bad";
@@ -2400,7 +2494,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Download CSV</button></div>' +
       '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Page sections">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
-      '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2><div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">No data available yet.</p>') + "</div></section>" +
+      '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2><div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">No data available yet.</p>') + "</div>" + (r === "global" ? '<div class="gd" id="gd-root"></div>' : "") + "</section>" +
       mcbHTML(r, d) +
         '<section class="mc-sec" id="mc-kalender"><h2>Data release calendar</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Date</th><th scope="col">Data</th><th scope="col">Publisher</th></tr></thead><tbody>' +
       d.calendar.map((c) => '<tr class="' + (c.date < today ? "past" : "") + '"><td>' + esc(fmtDateId(c.date + "T12:00:00+07:00")) + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.publisher) + "</td></tr>").join("") +
@@ -2629,6 +2723,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     if (!MACRO) return;
     root.innerHTML = mcRegion === "id" || mcRegion === "global" || mcRegion === "commodities" ? (mcDetail ? mcDetailHTML(mcRegion, mcDetail) : mcDashHTML(mcRegion)) : mcPickHTML();
     if (mcRegion === "commodities" && !mcDetail) kmMount();
+    if (mcRegion === "global" && !mcDetail) gdMount();
   }
   function showMacro() { mcRegion = null; mcDetail = null; try { localStorage.removeItem("destranomic.macro"); } catch (er) {} if (!MACRO) loadMacro(); else renderMacro(); }
   function mcCSV(r) {
@@ -2658,12 +2753,31 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     tip.hidden = false; const br = box.getBoundingClientRect(); let lx = e.clientX - br.left + 14; if (lx + tip.offsetWidth > br.width - 8) lx = e.clientX - br.left - tip.offsetWidth - 14;
     tip.style.left = Math.max(8, lx) + "px"; tip.style.top = (e.clientY - br.top + 14) + "px";
   });
+  $("mc-root").addEventListener("pointermove", (e) => {
+    const art = e.target.closest(".gd-card"); document.querySelectorAll(".gd-card .mc-tip").forEach((t) => { if (!art || !t.closest(".gd-card").isSameNode(art)) { t.hidden = true; const x = t.closest(".gd-card").querySelector(".mc-cross"); if (x) x.setAttribute("visibility", "hidden"); } });
+    if (!art || !e.target.closest(".gd-hit")) return;
+    const v = gd.view[art.dataset.gd]; if (!v) return;
+    const svg = art.querySelector("svg[role=img]"), tip = art.querySelector(".mc-tip"), cr = art.querySelector(".mc-cross"), rc = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const t = v.t0 + ((e.clientX - rc.left) / rc.width * vb.width - v.L) / v.w * v.span;
+    const rows = v.ser.map((s) => ({ s, p: s.pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a) }));
+    cr.setAttribute("x1", v.L + (rows[0].p.t - v.t0) / v.span * v.w); cr.setAttribute("x2", cr.getAttribute("x1")); cr.setAttribute("visibility", "visible");
+    tip.innerHTML = '<div class="mc-lastd">' + esc(new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(rows[0].p.t)) + "</div>" + rows.map(({ s, p }) => "<div><b>" + esc(s.name) + "</b> " + nfId(p.v, 2) + " " + esc(v.unit) + "</div>").join("");
+    tip.hidden = false; const br = art.getBoundingClientRect(); let lx = e.clientX - br.left + 12; if (lx + tip.offsetWidth > br.width - 6) lx = e.clientX - br.left - tip.offsetWidth - 12;
+    tip.style.left = Math.max(6, lx) + "px"; tip.style.top = (e.clientY - br.top + 12) + "px";
+  });
   $("mc-root").addEventListener("pointerleave", () => { const t = document.querySelector(".mcb .mc-tip"); if (t) t.hidden = true; });
   $("mc-root").addEventListener("click", async (e) => {
     const rb = e.target.closest("[data-rng]");
     if (rb) { const art = rb.closest(".mc-chart"), c = mcFindChart(art.dataset.chart); if (!c) return;
       mcRange[mcRegion + ":" + c.id] = rb.dataset.rng; try { localStorage.setItem("destranomic.macroRange", JSON.stringify(mcRange)); } catch (er) {}
       if (mcDetail) { renderMacro(); } else art.outerHTML = mcChart(c); const nb = document.querySelector('.mc-chart[data-chart="' + c.id + '"] [data-rng="' + rb.dataset.rng + '"]'); if (nb) nb.focus(); return; }
+    const gb = e.target.closest("[data-gd-cat],[data-gd-rng],[data-gd-retry]");
+    if (gb) {
+      if (gb.dataset.gdRetry != null) { gdLoad(); return; }
+      if (gb.dataset.gdCat) gd.cat = gb.dataset.gdCat; else gd.rng = gb.dataset.gdRng;
+      try { localStorage.setItem("destranomic.gd", JSON.stringify({ cat: gd.cat, rng: gd.rng })); } catch (er) {}
+      gdPaint(); const f = document.querySelector(gb.dataset.gdCat ? '[data-gd-cat="' + gd.cat + '"]' : '[data-gd-rng="' + gd.rng + '"]'); if (f) f.focus(); return;
+    }
     const mb = e.target.closest("[data-mcb-add],[data-mcb-pick],[data-mcb-del],[data-mcb-clear],[data-mcb-mode],[data-mcb-rng]");
     if (mb) {
       const cfg = mcbGet(mcRegion), ds = mb.dataset;
