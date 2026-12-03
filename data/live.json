@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T09:44:36+07:00",
+ "updated": "2026-12-03T09:51:14+07:00",
  "window": {
-  "start": "2026-12-02T09:44:36+07:00",
-  "end": "2026-12-03T09:44:36+07:00",
+  "start": "2026-12-02T09:51:14+07:00",
+  "end": "2026-12-03T09:51:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 193
+   "items": 194
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 112
+   "items": 46,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 170
+   "items": 164,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -452,37 +458,6 @@
    ]
   },
   {
-   "id": "38dadc3b1714",
-   "title": "Cum Date Dividen 2 Emiten Jatuh Hari Ini",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SRTG",
-    "AADI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T09:50:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqRWswLWRuVHNqWWtsN0hwNVRSc2FfbDZ6NGhDRE9SSmg4TFN0ZjRKWlVfRUhLYmtkZWMtV2RfQWxfSXl1VERPdHZOUjVVOXg4SjJob3owNjYyX3o5SGE1YWdja3dMNzhWSW1XeVJCNnN2RHFacThYdFlUQ3pxckk?oc=5",
-     "title": "Cum Date Dividen 2 Emiten Jatuh Hari Ini"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T18:16:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOXzJpbUJQbUd3dzROTXJ2dDJnbC1TRDl5OFlvYVdmQ1BQMmFUNW43RTlVakx0X1FIYXpoQ1pDSDVaek4ybmJPdzRlRHQ4X3ZUQ3ZtZnF2Y3Q4a0NLZVgzMTA2X1Q0RVhYMy10dFJPZmJXUkg1TmlhbVB0UlU5cmxMVVJQN1hoS0lhOU1iNDFfbTU5YmM?oc=5",
-     "title": "Menuju Cum Date Dividen, Saratoga (SRTG) Borong Saham AADI"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T18:46:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQmx5TmhzTi1WV3F4YTB5TWRubWs5SlVRcC1LRjVLTDZ2anVFQzFqbG15bEI1bDQ3dV83ZUNwaGFjT1pieUtmTG04aGJNSHFPdUFGNlNmTTk4VkU4WnZidnlILW1pMTB3RWJIWnV0c0d1VlBoMEh4Z0lUTGVSUHJGVnVudTRWaFoyM19wVjRhSXl3N2w5UFdfMEJyaEFOejhvVFA2b1F6WTFGQ3RPNVNyVHFNM01xNEE?oc=5",
-     "title": "Saratoga (SRTG) Borong 65,46 Juta Saham AADI Senilai Rp663,39 Miliar"
-    }
-   ]
-  },
-  {
    "id": "90f5bbe1c811",
    "title": "Kasus Pengadaan Fiktif Telkom Group Rugikan Negara Rp 333,6 M, KPK Tahan 3 Tersangka",
    "category": "Kinerja",
@@ -539,6 +514,31 @@
      "time": "2026-12-02T22:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZEZ4UEhOWEF1UkM2X01JdmJjMzNMcEM4M2EwUjRqdnV6Z1R3cjk5X3NweVdzVS1FR3Z4NmNUS29NOXVrcU9zQk1jSzlUSG92Mnhud3BRWURra2ZHSUhCZVFEV1paNEc5dTdJWUV0dDJza1B4dUxVQ3BTSExzdWZONzlSaUNMQkl2UmthMmI2VTNxYnM5Ujk0?oc=5",
      "title": "ASSA Dapat Pembiayaan Rp 300 Miliar dari Bank Nano Syariah"
+    }
+   ]
+  },
+  {
+   "id": "a8e9f17beb4a",
+   "title": "Menuju Cum Date Dividen, Saratoga (SRTG) Borong Saham AADI",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SRTG",
+    "AADI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-02T18:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOXzJpbUJQbUd3dzROTXJ2dDJnbC1TRDl5OFlvYVdmQ1BQMmFUNW43RTlVakx0X1FIYXpoQ1pDSDVaek4ybmJPdzRlRHQ4X3ZUQ3ZtZnF2Y3Q4a0NLZVgzMTA2X1Q0RVhYMy10dFJPZmJXUkg1TmlhbVB0UlU5cmxMVVJQN1hoS0lhOU1iNDFfbTU5YmM?oc=5",
+     "title": "Menuju Cum Date Dividen, Saratoga (SRTG) Borong Saham AADI"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T18:46:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQmx5TmhzTi1WV3F4YTB5TWRubWs5SlVRcC1LRjVLTDZ2anVFQzFqbG15bEI1bDQ3dV83ZUNwaGFjT1pieUtmTG04aGJNSHFPdUFGNlNmTTk4VkU4WnZidnlILW1pMTB3RWJIWnV0c0d1VlBoMEh4Z0lUTGVSUHJGVnVudTRWaFoyM19wVjRhSXl3N2w5UFdfMEJyaEFOejhvVFA2b1F6WTFGQ3RPNVNyVHFNM01xNEE?oc=5",
+     "title": "Saratoga (SRTG) Borong 65,46 Juta Saham AADI Senilai Rp663,39 Miliar"
     }
    ]
   },
@@ -2483,6 +2483,22 @@
      "time": "2026-12-02T10:06:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQS2Jvb3pfaUt3UDAzcERwM1JzUFFwRy1kdXlNQ3Ixdm55ZlpnU3NubHJBZUNoMEptWXRNT2tCMVp6QkxkbWlfdjhkNnV0MDdsSC1RTmp5YTN5LXl3NW1GUEN2RFplU3c1ak5VbUdPT1NTZ3p1R0xULWFYNi00VjByV3MxOUVSYm9YVzNoUkFuMzN1Z2cyd0HSAY8BQVVfeXFMTkM0XzhzZ2VJSm5aQ2hfUlRVS0EtOUVNU3E2LVViQjMya08zb1phSW14a2dZOS05SmRkWkFwMjgxTUdHVHEtS04wdE1hY0hwRThtVTdXMVF3cktPT2ZRQUgxZjdzeWFmcXI2aWo0WlF4WVYyLVRNek1DdUdoWW4wZEJ2LV8xWWZvZXptd09FU0k?oc=5",
      "title": "CIMB Niaga Kantongi Laba Rp 4,44 Triliun per Oktober 2026"
+    }
+   ]
+  },
+  {
+   "id": "090772bb87cd",
+   "title": "Ekspor Dilarang Transit, Penambang Sindir Isu DHE & Restitusi PPN",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Perhapi menilai langkah pemerintah membatasi atau melarang transaksi pengapalan ekspor batu bara melalui Singapura tidak realistis.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-03T09:50:05+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129617/ekspor-dilarang-transit-penambang-sindir-isu-dhe-restitusi-ppn",
+     "title": "Ekspor Dilarang Transit, Penambang Sindir Isu DHE & Restitusi PPN"
     }
    ]
   },
