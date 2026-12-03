@@ -2957,7 +2957,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   const safeUrl = (u) => /^https:\/\//.test(u || "") ? u : null;
 
   const SEC_EN = { laporan: "Full Stock Research Report", kinerja: "Earnings Call Breakdown", redflag: "Red Flag Detector", moat: "Competitive Moat Analysis",
-    valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist" };
+    valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist", kepemilikan: "Analisa Transaksi Kepemilikan Saham" };
   const secTitle = (x) => SEC_EN[x.id] || x.judul;
   async function getReport(it) {
     if (repCache[it.id]) return repCache[it.id];
@@ -2967,7 +2967,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function reportHTML(r) {
     setCite(r);
     const sc = r.skor || {};
-    const scores = (sc.redflag != null ? "<span>Red flag score " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Management score " + esc(sc.manajemen) + "/5</span>" : "");
+    const scores = (sc.redflag != null ? "<span>Red flag score " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Management score " + esc(sc.manajemen) + "/5</span>" : "") + (sc.orangdalam != null ? "<span>Insider signal score " + esc(sc.orangdalam) + "/5</span>" : "");
     const secs = (r.sections || []).map((x, i) => "<details open" + (x.id === "redflag" ? ' class="neg-sec"' : "") + "><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + mdToHtml(x.md, x.id) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("AI Research") + "</p></div>" +
@@ -3022,7 +3022,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function toMarkdown(r) {
     const head = "# Riset " + r.kode + " · " + (r.nama || "") + "\n\n" + fmtFull(r.at) + " · " + ("AI Research") + "\n\n" + (r.ringkas ? "> " + r.ringkas + "\n\n" : "");
     const sc = r.skor || {};
-    const skor = (sc.redflag != null || sc.manajemen != null) ? "Skor red flag: " + (sc.redflag ?? "-") + "/10 · Skor manajemen: " + (sc.manajemen ?? "-") + "/5\n\n" : "";
+    const skor = (sc.redflag != null || sc.manajemen != null) ? "Skor red flag: " + (sc.redflag ?? "-") + "/10 · Skor manajemen: " + (sc.manajemen ?? "-") + "/5" + (sc.orangdalam != null ? " · Skor sinyal orang dalam: " + sc.orangdalam + "/5" : "") + "\n\n" : "";
     const body = (r.sections || []).map((x, i) => "## " + (i + 1) + ". " + x.judul + "\n\n" + x.md.trim() + "\n").join("\n");
     const src = (r.sumber || []).map((x) => (x.n || "") + ". " + (x.judul || "") + (x.media ? " — " + x.media : "") + (x.tanggal ? " (" + x.tanggal + ")" : "") + (x.url ? " " + x.url : "")).join("\n");
     return head + skor + body + "\n## Sumber\n\n" + src + "\n\n---\nBahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru.\n";
@@ -3034,7 +3034,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riset ' + esc(r.kode) + "</title><style>" + css + "</style></head><body>" +
       "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(fmtFull(r.at)) + " · " + esc("AI Research") +
-      (sc.redflag != null ? " · Red flag score " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Management score " + esc(sc.manajemen) + "/5" : "") + "</p>" +
+      (sc.redflag != null ? " · Red flag score " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Management score " + esc(sc.manajemen) + "/5" : "") + (sc.orangdalam != null ? " · Insider signal score " + esc(sc.orangdalam) + "/5" : "") + "</p>" +
       (r.ringkas ? '<p class="sum">' + inlineMd(r.ringkas) + "</p>" : "") + secs + "<h2>Sumber</h2><ol>" + src + '</ol><p class="note">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru.</p></body></html>';
   }
 
@@ -3079,7 +3079,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     const body = [];
     body.push(para(run(r.kode + " Research Report · " + (r.nama || "")), "Title"));
     const sc = r.skor || {};
-    body.push(para(run(fmtFull(r.at) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : ""), { c: "4A586A", sz: 18 })));
+    body.push(para(run(fmtFull(r.at) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : "") + (sc.orangdalam != null ? " · Insider signal score " + sc.orangdalam + "/5" : ""), { c: "4A586A", sz: 18 })));
     if ((r.takeaways || []).length) {
       body.push(para(run("Key Takeaways", { b: true, c: "2447C7", sz: 28 }), "Heading1"));
       r.takeaways.forEach((t, k) => body.push(para(run((k + 1) + ".\t", { b: true, c: "2447C7" }) + inl(t, isNeg(t) ? { c: "B13A22" } : {}), null, '<w:spacing w:after="80"/><w:ind w:left="360" w:hanging="360"/>')));

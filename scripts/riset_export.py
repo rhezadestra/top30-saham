@@ -18,7 +18,8 @@ NOTE = "Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat
 # Judul bagian dalam bahasa Inggris; isi laporan tetap bahasa Indonesia.
 SEC_EN = {"laporan": "Full Stock Research Report", "kinerja": "Earnings Call Breakdown", "redflag": "Red Flag Detector",
           "moat": "Competitive Moat Analysis", "valuasi": "Valuation Comparison", "katalis": "Stock Catalyst Calendar",
-          "manajemen": "Management Quality Review", "debat": "Bull vs. Bear Debate", "pemula": "Beginner Stock Checklist"}
+          "manajemen": "Management Quality Review", "debat": "Bull vs. Bear Debate", "pemula": "Beginner Stock Checklist",
+          "kepemilikan": "Analisa Transaksi Kepemilikan Saham"}
 title_of = lambda s: SEC_EN.get(s.get("id"), s.get("judul", ""))
 BULAN = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
 
@@ -148,7 +149,8 @@ def to_docx(r, path):
     meta = doc.add_paragraph(when(r["at"]) + " · Riset AI")
     sk = r.get("skor") or {}
     if sk:
-        meta.add_run(f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5")
+        meta.add_run(f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5"
+                     + (f" · Skor sinyal orang dalam {sk['orangdalam']}/5" if sk.get("orangdalam") is not None else ""))
     for run in meta.runs:
         run.font.color.rgb = RGBColor(0x4A, 0x58, 0x6A)
     for i, x in enumerate(r.get("takeaways") or [], 1):
@@ -279,7 +281,7 @@ def to_pdf(r, path):
         return out
     story = [Paragraph(escape(f"{r['kode']} Research Report · {r.get('nama', '')}"), S["title"])]
     sk = r.get("skor") or {}
-    meta = when(r["at"]) + " · AI Research" + (f" · Red flag score {sk.get('redflag', '-')}/10 · Management score {sk.get('manajemen', '-')}/5" if sk else "")
+    meta = when(r["at"]) + " · AI Research" + (f" · Red flag score {sk.get('redflag', '-')}/10 · Management score {sk.get('manajemen', '-')}/5" if sk else "") + (f" · Insider signal score {sk['orangdalam']}/5" if sk.get("orangdalam") is not None else "")
     story.append(Paragraph(escape(meta), S["meta"]))
     tk = r.get("takeaways") or []
     if tk:
