@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T18:59:00+07:00",
+ "updated": "2026-12-03T19:04:59+07:00",
  "window": {
-  "start": "2026-12-02T18:59:00+07:00",
-  "end": "2026-12-03T18:59:00+07:00",
+  "start": "2026-12-02T19:04:59+07:00",
+  "end": "2026-12-03T19:04:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 206
+   "items": 161,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 87
+   "items": 86
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,10 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 85,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
@@ -1374,6 +1374,28 @@
    ]
   },
   {
+   "id": "43eeaa0e9eea",
+   "title": "Saham Rokok Kompak Menghijau dalam Sebulan Terakhir, Ini Pendorongnya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T18:44:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMkxYQlJOdEJHQTNib1kxbFlFYkhNQ3VzNmE3cVhONUZwT2FNSTNkeDFGWUpZSmU0RTkyZF9kY3VMOTExV19RTXNOSDJyMGkwcXd5bG5DUzRSeVMwNzlMSU44NjFmNEx6R2djT1ZucHJZY2hYUHEyVWZrcXB4Zzl1b3REZVp1UlZ3TXBsblhWc2Y4alJzTV9VTlpkRHdVYzkyTDBpeXlUZ9IBnwFBVV95cUxOdVZPT09RZmFUTk1YTzlHaEdTMENNbkk1UVNiWDllRElxalN1eFZCMkRCbmNzenRObTgtZFJUTDIzdlZzRVVsZDJSU0s1U3hGbWk5WWxSMEhoVTFOU1NxUEVmYm80U20xWGpNZlVUcHViSFpIaGJHTWZtXzBWYjI5TkJ6Qk1aZFA4aVBBZ3JxVEs5d1ZMSHhHbE1Sb1dOOWM?oc=5",
+     "title": "Saham Rokok Kompak Menghijau dalam Sebulan Terakhir, Ini Pendorongnya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T18:44:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMkxYQlJOdEJHQTNib1kxbFlFYkhNQ3VzNmE3cVhONUZwT2FNSTNkeDFGWUpZSmU0RTkyZF9kY3VMOTExV19RTXNOSDJyMGkwcXd5bG5DUzRSeVMwNzlMSU44NjFmNEx6R2djT1ZucHJZY2hYUHEyVWZrcXB4Zzl1b3REZVp1UlZ3TXBsblhWc2Y4alJzTV9VTlpkRHdVYzkyTDBpeXlUZw?oc=5",
+     "title": "Saham Rokok Kompak Menghijau dalam Sebulan Terakhir, Ini Pendorongnya"
+    }
+   ]
+  },
+  {
    "id": "4b5303b5fc7a",
    "title": "Venezuela Teken 85 Kesepakatan Migas dengan 44 Perusahaan dari 16 Negara",
    "category": "Makro",
@@ -1502,6 +1524,24 @@
      "time": "2026-12-02T19:06:57+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdnJLaC1wTGhobVk3QThDLTc4ZXloMVR2bzh0SEJYUGxUOWpUX2p2OGVWRWcwcDF5WjlpY01ocVdyOHhVVng1cDBhcWlXOWJCYU84SEp4aUtCUnlubS1pMGRSTWhzOWNfeVh2WGlRYTB4ZXlyY0ZuajB1UlZjSGdKZ0JScmktNHNSdHppNGg5aHd4cWFYbU9mWVN3T1B0SEozeGlDTGROQnZpNXRlYzNuWA?oc=5",
      "title": "Investor SBN Ritel Lebih Pilih Tenor Pendek, Selisih Kupon Jadi Pertimbangan"
+    }
+   ]
+  },
+  {
+   "id": "153d5eb4f202",
+   "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNVR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T18:58:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOd1hlSmZ4ck1zYWExTUFLMXNlTnhFeEM3aEllSDRjQTNfWFhnalNfTXNtVXZFVTJoUlhlemVJRUxmV3JOWS1WVzVWQlQwcE53T1J4Nml0YWlwRl9WMzYzNm92WFJYbkIzWDZNZlcwTU9CYVdOeDZFdV9xOThNT0VSZmhTejFBT2xudWUtT1ZHSm1tU0hiREVSN0VabjVFZjhmb0pPZFd1U2VBQQ?oc=5",
+     "title": "Usai Jual Aset Rp20 Triliun, Unilever (UNVR) Langsung Bagikan Dividen Jumbo"
     }
    ]
   },
@@ -2967,22 +3007,6 @@
    ]
   },
   {
-   "id": "43eeaa0e9eea",
-   "title": "Saham Rokok Kompak Menghijau dalam Sebulan Terakhir, Ini Pendorongnya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T18:44:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMkxYQlJOdEJHQTNib1kxbFlFYkhNQ3VzNmE3cVhONUZwT2FNSTNkeDFGWUpZSmU0RTkyZF9kY3VMOTExV19RTXNOSDJyMGkwcXd5bG5DUzRSeVMwNzlMSU44NjFmNEx6R2djT1ZucHJZY2hYUHEyVWZrcXB4Zzl1b3REZVp1UlZ3TXBsblhWc2Y4alJzTV9VTlpkRHdVYzkyTDBpeXlUZ9IBnwFBVV95cUxOdVZPT09RZmFUTk1YTzlHaEdTMENNbkk1UVNiWDllRElxalN1eFZCMkRCbmNzenRObTgtZFJUTDIzdlZzRVVsZDJSU0s1U3hGbWk5WWxSMEhoVTFOU1NxUEVmYm80U20xWGpNZlVUcHViSFpIaGJHTWZtXzBWYjI5TkJ6Qk1aZFA4aVBBZ3JxVEs5d1ZMSHhHbE1Sb1dOOWM?oc=5",
-     "title": "Saham Rokok Kompak Menghijau dalam Sebulan Terakhir, Ini Pendorongnya"
-    }
-   ]
-  },
-  {
    "id": "9bae5d3d75a5",
    "title": "Temuan Kemenkeu: Diskon Pajak Emiten Tak Tepat Sasaran, Dinikmati Segelintir Pihak",
    "category": "Makro",
@@ -4021,22 +4045,6 @@
      "time": "2026-12-02T22:01:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1jVUlNRnJOb3E3dXdIcWV6NzZsRGU3dXZscWpJMDhJcHZFWEhvOU5zbllZbC1RdXpGQmlHS1JSYlJEWmFlNUtaclZGaTRLaVhuWmxOQW5xQ3hPU2VreFZCc2xLMGpVR083T1REUG1qcnRXTlBoeFFiQUd3?oc=5",
      "title": "Isyarat Perubahan Nasib Saham Bakrie"
-    }
-   ]
-  },
-  {
-   "id": "b53696e0f8a9",
-   "title": "Wall Street Dibuka Variatif, Saham AI Kembali Tertekan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T21:52:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYWpHWnVjVmNUOXdNVTRQVWc0X1BScWRhcmlMaDl1SXViMTlUVGFGT1RoN08ySl9YSjFFMWdfZW0yb2p3YmUtb0o4cEl0X0txbzRISGtfcTlkeGtkLTFWNVQ4MTkzb0E4TVJTUDNISm5GUDFJWnpHY2RNMHNVUjV3LTlBNjVINi15SHVEYXZZNnNKTUhscjdn0gGcAUFVX3lxTE90Ty1JN3pHbXdjNkhkMFl2UkJWY2JwODBrMEFHeDNOUElhNEhMVWNvR1h2T2JyVDhRMVFEQ3I2R2FhVFlvcGFlVTRqWEFYQmZWcmhVX0E0ZzlSZlZLNzctdnFEZHBlUk9rQng2a2lxUEJVaU92THdDaFlZTVFvSnZIcDVPY0k1WG4wTDRJTEo5RW1RN1F2RFhkMVlwdw?oc=5",
-     "title": "Wall Street Dibuka Variatif, Saham AI Kembali Tertekan"
     }
    ]
   }
