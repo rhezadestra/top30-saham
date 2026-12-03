@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T14:00:06+07:00",
+ "updated": "2026-12-03T14:06:06+07:00",
  "window": {
-  "start": "2026-12-02T14:00:06+07:00",
-  "end": "2026-12-03T14:00:06+07:00",
+  "start": "2026-12-02T14:06:06+07:00",
+  "end": "2026-12-03T14:06:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 204
+   "items": 96,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +57,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 157
+   "items": 156
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1065,6 +1069,28 @@
    ]
   },
   {
+   "id": "593a41383297",
+   "title": "MUF Sebut Kenaikan BI Rate Berpotensi Mempengaruhi Permintaan Pembiayaan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-02T20:44:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSkc0SWlhSjBZdXZ5M2V4T1AtSTRTR0JhTUp5NjRJRTNSZElFUzRSelRQdXVOc09XSExxbFBtUDN2NXJBandIVmI2WkFQdndNZmZiNG42cm5MTklWREFEQmF2OVZUOGZIczlEaGZ2UGtOT2I5M0R4dEJIblVHRHY4Z0pwaTMxQ2pSVGZXMmFBU3lITGlRZjVORjJrdjc1bHg0cEdxUEpuVl9jSU3SAaQBQVVfeXFMTUlkeW16Y1BCZkE3RDBNaEFzUVoxb3R5Tk5pOWhxaGxUdkdKME1LQ0ZSYXJtaE1QT2M4cXBRVGJld1lRYTE0d1BEOEh1b3h6ZzVyX2RrcEhzUk1oejYxYk9EZEZjRjJLT1pVNlU2QjBQdEgySWcxWk9FSGw5SGNxdk90MjBOZGplMnJXd2pGX0RfdlJOQ2FfRDI4NGJ0MEhQcVZZckQ?oc=5",
+     "title": "MUF Sebut Kenaikan BI Rate Berpotensi Mempengaruhi Permintaan Pembiayaan"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T13:48:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQUhNblpjMnJsWVFiLVlldmtvaHdPMVVadzlqNTNRV1AzNjhOQVY3c3V2eHprZzFLN2FONENUWDJOajVGYllqTldyY2VseHJ0Mm5fY1NSRUZWejdzVk4yX2MxTHh0b0VTOUZNRTN6OTdLSWNFYmY1RnlIaU5wV0VjZTA2cWdGOXA2dFFSdmVOVkdBNFBBWEh6QzdRaUR6SmRvbEd4VzRqWUFCb2VlT1ZtMHJEVTdjYVA40gGyAUFVX3lxTFBaRFJDQ1J4U0xpVlVnQnJIeGlJNzNMTTNGNi1ZV3RkVmxNVzF5N0dqVm52MkNKWTd4VXRRdkRBN1NHbnlURUplbXRIZnltQVlSY2Y0T0E1T3dpTzNPUGlKdnlRVWplZXZIakVYN3lkbUtiMWExeXhKcFZXaUpDdXpjSE5wTmdaM1IteXNwU1kwNE5GTVVpU3V0Y2MzWXE3QWc0VkxubkZ0cDVoME54ZU1Cd1E?oc=5",
+     "title": "Kenaikan BI Rate Berpotensi Menekan Permintaan Pembiayaan di Industri Multifinance"
+    }
+   ]
+  },
+  {
    "id": "bbaa8204a9ff",
    "title": "Kekuatan Ekonomi Dunia Bergeser, Rosan Ungkap Potensi Asia",
    "category": "Makro",
@@ -1215,28 +1241,6 @@
      "time": "2026-12-02T15:22:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNTJnMjdjSWh2WG9JY2lDdXpPVVp6a2JYbF9NaHBTalhTNHRtdDNQWEFhUm5zaVpVQjJ0ZlhlLUJQTHhCZjc5NUIyU0pVZ0ZQZ0hYcEpqY3d3eW0zSGd1MFJNdGFDcmJGNDQ4cHdDVklFWDN2YnZsVnFyOG5vcEc3V0xUVUZnSUtVelNRaHZvOW1MYno0cjhLU2FLN0JZUEI5NU1BazdhR3VZX19HSmFHQzFB0gG3AUFVX3lxTE5iMmthZ1R3cUpVaE8wN3VWQVdrUVc1VDByREYxbFNNa2hlV0FsRHVMLXFxOE9ac3R1YXE3UkE2WnRpSTdjX0N0WHV6S1JOdHJoSDJRSHVldDZEY3lYVXJLb2ozcUFtWlVsR1QwV0VtdFZBUU5HdXpDMkJobVhpMFQ5MF9BZjlkOVdTRXBQVlJuZDlPbXhhS2NmOWZ4RW1xVTMyZGdKWjFZZllvZlRuSEJCSzMtNkJ3NA?oc=5",
      "title": "ICA-CEPA Resmi Berlaku 1 Desember 2026, Pintu Ekspor ke Kanada Terbuka Lebar"
-    }
-   ]
-  },
-  {
-   "id": "d094f8a120c0",
-   "title": "Inflasi November 2026 Melandai, Pemerintah Masih Waspadai Tekanan Harga Pangan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T14:04:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMVRpX3cxWTlhZ1UtSlVyVnI3ai1NRWFNTG9vek54Um1HLUhEU3F6MlNBNzhLT0M5WU9oOHJWcDV6bFREMmtOT3NSaE5RaGZzZU16eEJtUjROam1LMzQwdkZNYlA2WDd2bEtZYXZxaEZWX3ZJOFdkUWxsdzhMVWk3S1ZmYkNXajgxQVZnTjNENm9iUXRqY1pQbTBYZl82WWJNci1hNURqTnJsTlczbHZtXy1pN3VQT25URDVPMmdoLWR1REsyUXVTNzlZaHnSAasBQVVfeXFMT25HU01iYkt3LXhLWFlDZ08zUHRwUjViZlp2VTFqUjNDbnM3YXc2aFItWnRlUTVxYWFaLU5GR0I1LWZZTVNLUWIyVW05OHQ0eVBMc1R5ZGhrTWhWcldhSXlmd1lOTlB5bkVubU5EX2ljbGNUeG1BVTNzcUNYRG1TdEhBZUkyekNIaGVIS2lxWkRCOGtjS2IyR0ZNdUlLRUdnQXRQWWxlUWN0U3hN?oc=5",
-     "title": "Inflasi November 2026 Melandai, Pemerintah Masih Waspadai Tekanan Harga Pangan"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T14:04:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ1c0eHo3N2p1YjhxZUliaEpOd3BoOXhqQmFPRmF6eWdHRi1vNVMxMU5DYUo4dDNIbFEzeFBjOHFCMDJ0U3Q5OFFsUzNQbXdSMlJOVnBXX3J5REJ3alZDS3R6bG95cGJFcVp0M1hpYkdLb3BZbUdFazlWb0FpSmZUNEpvWDBIWkxuZjJDVS1tbHBkYkY5VHlkZG9qaVRrS2ZrLXBnR1lhckdZSndIODNjRGt30gGrAUFVX3lxTE9uR1NNYmJLdy14S1hZQ2dPM1B0cFI1YmZadlUxalIzQ25zN2F3NmhSLVp0ZVE1cWFhWi1ORkdCNS1mWU1TS1FiMlVtOTh0NHlQTHNUeWRoa01oVnJXYUl5ZndZTk5QeW5Fbm1ORF9pY2xjVHhtQVUzc3FDWERtU3RIQWVJMnpDSGhlSEtpcVpEQjhrY0tiMkdGTXVJS0VHZ0F0UFlsZVFjdFN4TQ?oc=5",
-     "title": "Inflasi November 2026 Melandai, Pemerintah Masih Waspadai Tekanan Harga Pangan"
     }
    ]
   },
@@ -2189,6 +2193,22 @@
    ]
   },
   {
+   "id": "4d08131de152",
+   "title": "Kinerja LQ45 Berpotensi Tertekan hingga 2027, Ini Pemicunya",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T05:50:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORTVrYU5rTDFyRWpwZW9Ia0xMTEstMkVKYWFfV3BITlNnUC1WR2RGUHREWExyaC1zYnBDNzg0QzZCaFRaa3pzZHZFMjhzaFp1M3VocmE1cWxobXpFRWV1aHNkZ1g4bXlScklmdHRGWGlQY3NqSC1OSmo2ZDV6NHFldVdKbzBZakJwRmdST1U4amRtYkhTRXZ5YWZR0gGSAUFVX3lxTFBrZ29oOHRwMW4yQVBNdi03WnhnQ01PX0ZtUEF2WkxrWmtHYThwb3RZSTVCVEczWHFLQW9YanhLVXRKWVdib2JoUTV0aGJKcy1UWEVzMHlDaFZfeEptbk96M0xoMHY5S3Y2N3dxNzdRdXJBbm9sSFhUanIwd2t3MkVCMnhfQlpGemkxbkVqMzNob2VR?oc=5",
+     "title": "Kinerja LQ45 Berpotensi Tertekan hingga 2027, Ini Pemicunya"
+    }
+   ]
+  },
+  {
    "id": "b36d2dd2e35c",
    "title": "Siasat APM Genjot Penjualan Mobil",
    "category": "Kinerja",
@@ -2569,22 +2589,6 @@
      "time": "2026-12-02T14:27:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGhDRW44X2E1cEVuOGdXdW5pcGJPTzlmT1B4cGdLRzJ0VDhpNzFBVE5IWGFVVlpJV3p5SzZXa3M1U0t6eFV1eFNwdU96UjJCQzZyWGVyOHljb09QMkdoSUM2eG92ZnZlcmNhdWIwaDI4b0VDX1FjZzZYOF9TOTBCcjNkMHVuUTBQSm5xS0xHRC1PekVHbHZvLXdQU0JuZE42elNJVTNYM3BvaEthZFZ6QUgtUmhORHpxY1Y2Nk04ZEhJOF80?oc=5",
      "title": "PTPP Jual Seluruh Saham di Bisnis Pengelolaan Air Minum Batam Rp63,5 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "80822651687b",
-   "title": "Semburan Laba Raja Migas Swasta, Sahamnya Bisa Melejit 71%",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T14:03:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZUFZWVlPT0FIMEU5TDJlZGkzbUpJZVNaUWRPOUlGTWhocWhUWFNtR0laVXBGdXdvVGZ3X3pwSG9fS1J6T3ByVm5UQlVPS3daMWxVTndrakxsUFFja05ESkY3VkV0LW9sbjloLTcxbU1BLU9aWEwwUTZzNFkzWnFJN19IVmxxeFZWMWg1RnNwV2wtRmFr?oc=5",
-     "title": "Semburan Laba Raja Migas Swasta, Sahamnya Bisa Melejit 71%"
     }
    ]
   },
@@ -3385,22 +3389,6 @@
      "time": "2026-12-02T21:13:17+07:00",
      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5mS3h0VU94WS1HblZ6eXljRTloMEhTM0pQVTBteVdaX3RWelRRdnVnd0tLeEYtLWxMZ2hiUnp1ZHdPcXR3a054TjZ0UWIzaHFBY19xRUF5S2lIbmZZSWp3TFB3Y2JxYlp2VTV6aDI0M0xFaUZFVTI2NVRR?oc=5",
      "title": "Asing Balik Kanan, Saham Ini Terseret"
-    }
-   ]
-  },
-  {
-   "id": "593a41383297",
-   "title": "MUF Sebut Kenaikan BI Rate Berpotensi Mempengaruhi Permintaan Pembiayaan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T20:44:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSkc0SWlhSjBZdXZ5M2V4T1AtSTRTR0JhTUp5NjRJRTNSZElFUzRSelRQdXVOc09XSExxbFBtUDN2NXJBandIVmI2WkFQdndNZmZiNG42cm5MTklWREFEQmF2OVZUOGZIczlEaGZ2UGtOT2I5M0R4dEJIblVHRHY4Z0pwaTMxQ2pSVGZXMmFBU3lITGlRZjVORjJrdjc1bHg0cEdxUEpuVl9jSU3SAaQBQVVfeXFMTUlkeW16Y1BCZkE3RDBNaEFzUVoxb3R5Tk5pOWhxaGxUdkdKME1LQ0ZSYXJtaE1QT2M4cXBRVGJld1lRYTE0d1BEOEh1b3h6ZzVyX2RrcEhzUk1oejYxYk9EZEZjRjJLT1pVNlU2QjBQdEgySWcxWk9FSGw5SGNxdk90MjBOZGplMnJXd2pGX0RfdlJOQ2FfRDI4NGJ0MEhQcVZZckQ?oc=5",
-     "title": "MUF Sebut Kenaikan BI Rate Berpotensi Mempengaruhi Permintaan Pembiayaan"
     }
    ]
   },
