@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T08:04:55+07:00",
+ "updated": "2026-12-03T08:07:55+07:00",
  "window": {
-  "start": "2026-12-02T08:04:55+07:00",
-  "end": "2026-12-03T08:04:55+07:00",
+  "start": "2026-12-02T08:07:55+07:00",
+  "end": "2026-12-03T08:07:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 196
+   "items": 194
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 46
+   "items": 47
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 170
+   "items": 72,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2597,24 +2600,6 @@
      "time": "2026-12-02T08:49:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeUhEYURUbXJzSTZSM0RVOHV6VDZ3NFhTTm5SVlJTZWltU0dDWHZYcjBZS0NnV1NSTXRtMUZsdjNwdV9GSXBTbUk4RW1IUUhEc2wxY1U2U1V3UU1NdmJuX2duREYxOGZVLWJDdVRjY0FFLVlibWJnX0RDS2RQWWxXcWR6WWkwWVNxRW1VeGZR?oc=5",
      "title": "Harga Perak Antam (ANTM) Rebound Lagi, Lampaui Rp 30.000"
-    }
-   ]
-  },
-  {
-   "id": "46e728d95592",
-   "title": "Intraco Penta (INTA) Disokong Penyewaan Alat Berat",
-   "category": "Kinerja",
-   "tickers": [
-    "INTA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T08:07:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPazFjeThpOEI0bENIeG1kcE9CTjdlZFM5NWthaFdqd3RGQXkyclNkeGlNMEo2MWt6eG16QnV4SWRPY2MzZWZLRGp3bVA5Zjl6Tkh2UkJGT05jYmM4c2FxZDY5Q055N3VKREhsNWpXbVRGb291R1U4MlhCOHZPWEdINUFPQjRmOHd1Z2c?oc=5",
-     "title": "Intraco Penta (INTA) Disokong Penyewaan Alat Berat"
     }
    ]
   },
