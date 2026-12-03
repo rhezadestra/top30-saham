@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T20:02:43+07:00",
+ "updated": "2026-12-03T20:08:42+07:00",
  "window": {
-  "start": "2026-12-02T20:02:43+07:00",
-  "end": "2026-12-03T20:02:43+07:00",
+  "start": "2026-12-02T20:08:42+07:00",
+  "end": "2026-12-03T20:08:42+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 214
+   "items": 205
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 83
+   "items": 84
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 111
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 162,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -761,6 +764,28 @@
      "time": "2026-12-03T11:25:01+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261203110200-17-790772/nilai-akhir-kredit-pensiunan-smbc-yang-diakuisisi-btn-naik-rp1236-m",
      "title": "Nilai Akhir Kredit Pensiunan SMBC yang Diakuisisi BTN Naik Rp123,6 M"
+    }
+   ]
+  },
+  {
+   "id": "96801780af47",
+   "title": "OJK Beri Sanksi Berlapis Bagi Pelaku Goreng Saham, Ini Ancaman Hukumannya",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T17:21:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRURkcWtyRkczd3NZRmdEWmVDdmRKbUI0WG5BczJmTHNZLV9WbV9XSW9PZVc4SS04M09NVWg3bWdYU2h4end5aGkzcjQ4dlRoWHlkdzZiV2d1X2hQQ1EtelVtTlVNQkw5S2NYb0p1R2RfRzVoSDliekgtdDU2MjBSLTVUMnQ3cHh4U211ZUlSazFtTUpEaTZEVzUwcjItd3d5aUxVR2NSOXBWbXhfWG9vLdIBtgFBVV95cUxNaWFKRnpUTEhQZzN1QXhsLUk3REZLSFE2dG5mdC0wejVQQk0wdnhaejdUYkNjVnJ4bGlYb2hLdnBqZkYxSEpuSlhrS2pvTVVLQ2VmTms2XzdhSTJfbVNZVUlHdlVLcXpmVTVFWXVRVjFlZnYyU0ZkZjNxRjROUW9DTzZLR0E3QWhfb2FkQzI5NXgyMk5mU05VemJKY1Bzc0w5MDk4UkxGU3M1cjczSk15VEZaTUJBZw?oc=5",
+     "title": "OJK Beri Sanksi Berlapis Bagi Pelaku Goreng Saham, Ini Ancaman Hukumannya"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T20:05:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVFhFWkYtTEdqY0NHSHZQM1hRdnRWS0owVHNmTUNjQWlKY2tyVUFpSVZmRVlWVV9ObHZraHFvREI1Yk1vZkR1V3VMZ2pIdGNIYWJpVEhLN2E4OXJxUGdTNU40XzA2NFRza0pnTVBET0tJdlJnS0ZqNGJUTlJ0S2tUSXJ5RWRfT3hBT3EwaVdySEM4ZDVHcFVvNHJ2YzRPUVd5Wi1NQW5Gdkw?oc=5",
+     "title": "OJK Siapkan Sanksi Berlapis bagi Pelaku Goreng Saham, Influencer Diawasi"
     }
    ]
   },
@@ -1517,6 +1542,24 @@
    ]
   },
   {
+   "id": "dcb5d3c2c6be",
+   "title": "Direktur Utama dan Komisaris Paperocks Indonesia (PPRI) Kompak Mundur",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PPRI"
+   ],
+   "summary": "PT Paperocks Indonesia Tbk mengumumkan pengunduran diri Direktur Utama Irsyad Hanif dan Komisaris Budi Aditya.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T20:03:28+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203183128-17-790985/direktur-utama-dan-komisaris-paperocks-indonesia--ppri--kompak-mundur",
+     "title": "Direktur Utama dan Komisaris Paperocks Indonesia (PPRI) Kompak Mundur"
+    }
+   ]
+  },
+  {
    "id": "534699b06a50",
    "title": "Dividen Masuk Hitungan, Target Saham BBRI Segini",
    "category": "Aksi korporasi",
@@ -1984,22 +2027,6 @@
    ]
   },
   {
-   "id": "96801780af47",
-   "title": "OJK Beri Sanksi Berlapis Bagi Pelaku Goreng Saham, Ini Ancaman Hukumannya",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T17:21:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRURkcWtyRkczd3NZRmdEWmVDdmRKbUI0WG5BczJmTHNZLV9WbV9XSW9PZVc4SS04M09NVWg3bWdYU2h4end5aGkzcjQ4dlRoWHlkdzZiV2d1X2hQQ1EtelVtTlVNQkw5S2NYb0p1R2RfRzVoSDliekgtdDU2MjBSLTVUMnQ3cHh4U211ZUlSazFtTUpEaTZEVzUwcjItd3d5aUxVR2NSOXBWbXhfWG9vLdIBtgFBVV95cUxNaWFKRnpUTEhQZzN1QXhsLUk3REZLSFE2dG5mdC0wejVQQk0wdnhaejdUYkNjVnJ4bGlYb2hLdnBqZkYxSEpuSlhrS2pvTVVLQ2VmTms2XzdhSTJfbVNZVUlHdlVLcXpmVTVFWXVRVjFlZnYyU0ZkZjNxRjROUW9DTzZLR0E3QWhfb2FkQzI5NXgyMk5mU05VemJKY1Bzc0w5MDk4UkxGU3M1cjczSk15VEZaTUJBZw?oc=5",
-     "title": "OJK Beri Sanksi Berlapis Bagi Pelaku Goreng Saham, Ini Ancaman Hukumannya"
-    }
-   ]
-  },
-  {
    "id": "66551595564d",
    "title": "OJK: Indonesia Anti Scam Center Terima Hingga 1.000 Laporan per Hari",
    "category": "Regulasi",
@@ -2322,6 +2349,24 @@
    ]
   },
   {
+   "id": "8a5368e62ef8",
+   "title": "CORE Prediksi Defisit APBN Kuartal I 2027 Berpotensi Mencapai Rp 270 Triliun",
+   "category": "Kinerja",
+   "tickers": [
+    "CORE"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T20:00:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcVdaMDFLR0V3SWZ5N3V4Qk9pNVdzUlF0RmVnaWFKRXNQRVJYd1VCVFMtaXhudTBJaDFVSHFmSmtMbFlqN2xXUFMwOW5Fa0hpdExjd0lZd1J5NHg2QVQ2WnNZbkZDQTYzYnY1RGpkRG9GVG5MdVl0X0RzTFpQRFI0emtPRS1pLVBDVFc2bW16UjJUV2dSS0lRMFNNUWV3dDlmS3ZvTkFNVnpYZ1R1eWpuatIBqgFBVV95cUxOQlZIRGVsTHVOTGtINDlhLURtMHQtdktwdFRaX3I4MUxfVlI3UGpYR2VNVkVJaWQzVGUydVh1V3loc3ZvYUsyQThmNV9tU2J4aC1WQm91Z1dOc0V0NWI1ZTVjSk4tMXNHRzFkZGozSjZscTdrTzNTdXFUNmhJMEpqaTdqZTdJTzVNczdOdnJMd1lxaG5KcTRIOUU4S3AzaXVDVkZTLUNpWGcwUQ?oc=5",
+     "title": "CORE Prediksi Defisit APBN Kuartal I 2027 Berpotensi Mencapai Rp 270 Triliun"
+    }
+   ]
+  },
+  {
    "id": "2e708722bda6",
    "title": "Logam Industri Bangkit Awal Desember, Simak Proyeksinya hingga Kuartal I-2027",
    "category": "Kinerja",
@@ -2368,6 +2413,24 @@
      "time": "2026-12-03T19:43:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUgyb0R3eklVN3BQVURtUXd1bUU3czNGMzBiWEZ2bWM3YU9rWXI4bS1YQzVibnlENVVXUGdaYjYwaGVXQTN3OVpseEFOVVRURkJFSkRWaWFtajdJd0pFSEF2QkdJdDlEbzVxeTR4RlhDdkdZeC14THc1ZmFGUTN3LVMzVmtrSHdVZ0dXZ1dTNHQ2em53OWhLV0hYZjRjazQ?oc=5",
      "title": "Sambut 500 Tahun Jakarta, Ancol (PJAA) Incar Lonjakan Pengunjung 20%"
+    }
+   ]
+  },
+  {
+   "id": "3f52012ee530",
+   "title": "PPRI Segera Gelar RUPLSB, Bahas Pengunduran Diri Pengurus",
+   "category": "Kinerja",
+   "tickers": [
+    "PPRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T18:38:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaUNzWllQQmRUZkQ5cXV5eWs2eFQyZElLVVJiLTRLQk0xMmtueVY3OE9DLThnLWZLb2NzbXFNeTI0U2VPdGhoVTRCV0lOTUppQ1FvNlp5b25vWkx0dVdmelFtbkhlNVU0M3dSeXhlNTZXWXo3Qi1qMkRhMXdlTk1WenlYUGtwUVhQQmI0RG84ZE9qM3Nz?oc=5",
+     "title": "PPRI Segera Gelar RUPLSB, Bahas Pengunduran Diri Pengurus"
     }
    ]
   },
@@ -3980,54 +4043,6 @@
      "time": "2026-12-03T07:27:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWkRLZlYxai1pQzFTcENtMC1Vb043azFSU0FJT0w1WWJ3RXJaUmJDM3dZVVQ3aE8zNElrazM1SURZWl9kdnBvRV9FMkJEc1JNcE9od0FodldQTkd1bUlZRFVhT1lzdm5TdDltY05XV28ya3laS3JnT0VBY3ktLXlmT3VqRi0zS2o0WEZZb1poUXJMU1la0gGOAUFVX3lxTE04LW5RMDBFUVpkdmZyZTBFelFLRXduazdzbGZKN0ZxdGtLZWtVM3dibGZVejRqWWdXREFyMnMtR3hmU2RvempvUjlXb2xheGJkSXpNUDRrMllHb2pXakhQUm5aUWZEVFc3QmZDM29LV05oaGNHbmc0eTl3aURWb3NWMmFrWTVScVRfZEVHR1E?oc=5",
      "title": "Menakar Peluang BI Menaikkan Suku Bunga Acuan pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "45c0aa9078ce",
-   "title": "Saham LQ45 Masih Dibayangi Aksi Jual Asing, Simak Prospeknya di Tahun Depan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T07:16:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcm9nNWhFQ2toS1BrUkl2SnJQOEJaRFJjVG15alRTXzhKZF8tUDBMMVc2TmZfWklTS1Q0blBYaVRVUk11cERqYTFaRFVHeldLcTRwb0ZzdFpheXJBX1RlaUR2Y1U0REVSdG4yUGJLZE1uMkx0TnJESnhvY1BqQnlJSFEwZW4tZGJBSDBCNmNPQm55d21zenBjRUxHZkVnSXlkT083cVpoc1FkUDV5?oc=5",
-     "title": "Saham LQ45 Masih Dibayangi Aksi Jual Asing, Simak Prospeknya di Tahun Depan"
-    }
-   ]
-  },
-  {
-   "id": "58db29e97263",
-   "title": "Kenaikan BI Rate Dongkrak Minat Investor ST017",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T06:55:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTXoyTlVQWGJHM0RtR3ZMN0pmcVh3M2llaXhFWGQyWDgtOWg2VmtJeWVsVFA0dExGNlJHMXRBMU1oX0FFQTNvLTFHQkdDUExMcURRcEgzQ29Ta2RQbF9idnZjRWt1SG51a0RzV1V1YzR1WmlibllxLWxWU2JCaTdqWDRDTXh1YlU?oc=5",
-     "title": "Kenaikan BI Rate Dongkrak Minat Investor ST017"
-    }
-   ]
-  },
-  {
-   "id": "8319e369930c",
-   "title": "OPINI: Bank Syariah dan Efisiensi Ekonomi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T06:45:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN2FBVzVLOU1Hbkc4MEZLSmxVRW9fRzA0NkdEcDdudUdzaXU3Z1Z0Yjd4OFZ0T3pPTjAtTUloal85b29uSDFRQnd6R3dTMFBBWFdXMzB1Z1M3QUczdzY1UThtUktFV3l5ZHBMeHlrWXp5SVpYVlZEN2JJV1lScjEtRW5ad3kxYUR1d3RzbVI5VTllSVVHd1dUY2hn?oc=5",
-     "title": "OPINI: Bank Syariah dan Efisiensi Ekonomi"
     }
    ]
   }
