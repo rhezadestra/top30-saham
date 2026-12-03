@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T14:54:47+07:00",
+ "updated": "2026-12-03T14:57:48+07:00",
  "window": {
-  "start": "2026-12-02T14:54:47+07:00",
-  "end": "2026-12-03T14:54:47+07:00",
+  "start": "2026-12-02T14:57:48+07:00",
+  "end": "2026-12-03T14:57:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 201
+   "items": 156,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -477,6 +480,28 @@
      "time": "2026-12-02T20:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZzU5czBrU21Ba1FCY19sdzdhc256MFdoMHRtLUtlVDFoLXRSX1M1Qy02NWZDNm1mYUo3NmFkcTNTMFdGRkJaUVlreDVld0stajZhaHFuUkh5Mld1YjNqREtPYU5aTTRIS3RQNlJRMXFIM0UwdUZrYWdxQVBIRTNpSVFKWTNOQWYxT0FLQ3ByWUFtM2RRb2JxR3hSWmpjQ1ZtLUM1YTdOZw?oc=5",
      "title": "FORU Beri Pinjaman Rp 555 Miliar ke Anak Usaha dari Hasil Rights Issue"
+    }
+   ]
+  },
+  {
+   "id": "64278d9ed773",
+   "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T14:15:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeXlmOG1jdG1nSURsTHZDakZPNUp3dGRndmxhS0ZhbFRMMmhPdno4UUVpaXdWV3o1TlVycU1LSlY1SVp0aHdKc1V4X3MwNEt0cXJpZ2Ytc051SnJwYVdObVhjUmxKVGplR2F5ZTByTmQxY1pfOEx6U2dXbHlhT2toakNSWDVUVi0tdVY2ckd5elRUbG5BUHkwQW5XVjhBd1N2YXNfUGZ6ZUtQdw?oc=5",
+     "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T14:53:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT1BZLW02Vm1acGZIYTlKYXNjY3dlVkV2cUdCXzlObG5PZnI2WVpLNE0zUWw5bWJ5Z3QtM1JJSGRhQlpJVDYxcC0wZ1dTUS1pdmJhZnZTVmRBVGREd3ZKS2dZbXFqRV9waWdnMlZYOGxkNW1rLS1RcG9wRHJfSEZFVlh4S3RXMUdqMVVOVE1LV1N3TmJURl8wX1VYdlBpbDNaODg40gGbAUFVX3lxTE85WVhoSkNtTXhFelJ0Szg3RS1CYzJwY0tFTF90Uzh4TXJ6V2VtdHFuVGNhM2toWmppcEExT0N6YjZ4V3NHM3VwMV9RNWVKUkZQVHRnZUYxWkt0NkNvUlM2WkQ0M3Joc2VFdHlvNnRFTml1bGVjeGhJTDNSZ2I2MkN6eHk2WHlJMGVHb09HdVZGUzRSWjFnQU9CcHVF?oc=5",
+     "title": "Pastikan BEI IPO di Indonesia, OJK Bakal Siapkan Aturan Pengawasan"
     }
    ]
   },
@@ -1224,22 +1249,6 @@
      "time": "2026-12-02T15:22:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNTJnMjdjSWh2WG9JY2lDdXpPVVp6a2JYbF9NaHBTalhTNHRtdDNQWEFhUm5zaVpVQjJ0ZlhlLUJQTHhCZjc5NUIyU0pVZ0ZQZ0hYcEpqY3d3eW0zSGd1MFJNdGFDcmJGNDQ4cHdDVklFWDN2YnZsVnFyOG5vcEc3V0xUVUZnSUtVelNRaHZvOW1MYno0cjhLU2FLN0JZUEI5NU1BazdhR3VZX19HSmFHQzFB0gG3AUFVX3lxTE5iMmthZ1R3cUpVaE8wN3VWQVdrUVc1VDByREYxbFNNa2hlV0FsRHVMLXFxOE9ac3R1YXE3UkE2WnRpSTdjX0N0WHV6S1JOdHJoSDJRSHVldDZEY3lYVXJLb2ozcUFtWlVsR1QwV0VtdFZBUU5HdXpDMkJobVhpMFQ5MF9BZjlkOVdTRXBQVlJuZDlPbXhhS2NmOWZ4RW1xVTMyZGdKWjFZZllvZlRuSEJCSzMtNkJ3NA?oc=5",
      "title": "ICA-CEPA Resmi Berlaku 1 Desember 2026, Pintu Ekspor ke Kanada Terbuka Lebar"
-    }
-   ]
-  },
-  {
-   "id": "64278d9ed773",
-   "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T14:15:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeXlmOG1jdG1nSURsTHZDakZPNUp3dGRndmxhS0ZhbFRMMmhPdno4UUVpaXdWV3o1TlVycU1LSlY1SVp0aHdKc1V4X3MwNEt0cXJpZ2Ytc051SnJwYVdObVhjUmxKVGplR2F5ZTByTmQxY1pfOEx6U2dXbHlhT2toakNSWDVUVi0tdVY2ckd5elRUbG5BUHkwQW5XVjhBd1N2YXNfUGZ6ZUtQdw?oc=5",
-     "title": "Demutualisasi Buka Jalan IPO BEI, OJK Siapkan Aturan Baru"
     }
    ]
   },
