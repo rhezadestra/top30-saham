@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T07:28:17+07:00",
+ "updated": "2026-12-03T07:31:17+07:00",
  "window": {
-  "start": "2026-12-02T07:28:17+07:00",
-  "end": "2026-12-03T07:28:17+07:00",
+  "start": "2026-12-02T07:31:17+07:00",
+  "end": "2026-12-03T07:31:17+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 195
+   "items": 197
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 81,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 164,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1891,6 +1897,24 @@
      "time": "2026-12-02T07:52:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS3pqWXk3MndidFQtMEQ4cGVIWnFfMUJ6OFlFQnRjVGxhbjBLSndMaHp4TWpqRkhWeUdoQkRNM3RaZHo3dDgwYzJzTjFpS2ljUjN2NXN6djljT1RUaDRlXzNxOHNoMUFqTGp5VENvVkg3em5CcDBLMUlQS3AzbkNLd3hFcWZMbGJLY1N4NmxSUnVZclpkWkJwV2VpcDRPU1o0VHprSGxMMDM?oc=5",
      "title": "Disuspensi BEI, Saham MKNT Tetap Ramai Ditransaksikan di Pasar Negosiasi"
+    }
+   ]
+  },
+  {
+   "id": "54a695430ff7",
+   "title": "AVIA Alihkan Saham Tresuri untuk Pengurangan Modal",
+   "category": "Kinerja",
+   "tickers": [
+    "AVIA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T07:27:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSnROay1NNjVlX2Y2ekFLSHZteEp4dVpnV25fUFZBeng4bXRIbnlqNlV6Ty1XS1luZ2laaGtfcDdkakVIMWt3dnpnVDI4NWs2aFFzMGNISFRyeWl0M0xrZG9ZVFZtRzlXbmNDWno0TUFhTXlERGp3bk9SR3A5dU9SbVBGOEE5WGhTNW1pZg?oc=5",
+     "title": "AVIA Alihkan Saham Tresuri untuk Pengurangan Modal"
     }
    ]
   },
@@ -3784,22 +3808,6 @@
      "time": "2026-12-02T07:36:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBTSHgyQi1fSVlWUTQ1RUd0cEdzVURoeXJySkp5bFBwaV93Y3BleXp2T0Z5Y0VhTE5qd2pJRVU0dER2blMyWkxOS0dtWnZYMnhZeDFQNkhIdHZRUnJCUlU1S3BVNzZtYkRNNDd3dkpBNFU4R1o0MlFhTkZ0SmVWZWs?oc=5",
      "title": "Risiko Inflasi Pangan Tinggi Hingga 2027"
-    }
-   ]
-  },
-  {
-   "id": "067c1a977f18",
-   "title": "Dana Asing Masuk Rp618 M, Tapi 10 Saham Ini Banyak Dilepas",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "IHSG ditutup menguat 1,52% di level 5.476,18 pada Selasa, 1 Desember 2026.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-02T07:30:40+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261202063040-17-790286/dana-asing-masuk-rp618-m-tapi-10-saham-ini-banyak-dilepas",
-     "title": "Dana Asing Masuk Rp618 M, Tapi 10 Saham Ini Banyak Dilepas"
     }
    ]
   }
