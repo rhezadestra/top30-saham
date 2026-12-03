@@ -1041,6 +1041,12 @@ html[data-view="hp"].is-dark { background: #05080d; }
 @keyframes gdsk { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .gd-skel { animation: none; } }
 .gd-h { margin: 8px 0 0; font-family: var(--font-ui); font-size: 15px; font-weight: 700; color: var(--navy); }
+.gd-grid { grid-auto-rows: 1fr; }
+.gd-card { display: flex; flex-direction: column; }
+.gd-card > .mc-src { margin-top: auto; }
+.gd-card.is-kpi { cursor: pointer; }
+.gd-card.is-kpi:hover { box-shadow: var(--shadow-hover); }
+.gd-empty { margin: 0; min-height: 120px; display: grid; place-items: center; text-align: center; font-size: 12.5px; color: var(--muted); padding: 0 8px; }
 .gd-foot { margin: 0; font-size: 12.5px; color: var(--muted); }
 .mcb-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .mcb-addw { position: relative; }
@@ -2221,10 +2227,17 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function gdMount() { if (gd.state === "ok" || gd.state === "loading") gdPaint(); else gdLoad(); }
   function gdFmt(v) { const a = Math.abs(v); return a >= 1e5 ? nfId(v, 0) : a >= 100 ? nfId(v, 1) : nfId(v, 2); }
   const GD_ERR = { rate_limit: "API rate limit", auth: "API key rejected", empty: "no data from Trading Economics", api: "API error" };
-  function gdCard(meta) {
-    const [id, group, title, type] = meta, c = gd.data && (gd.data.charts || []).find((x) => x.id === id);
+  function gdKpiCard(k) {
+    const ax = (MACRO && MACRO.axes) || {}, ts = k.ts, dts = ts ? ts.dates || ax[ts.freq] : null;
+    const pts = ts && dts ? ts.values.map((v, i) => ({ t: Date.parse(dts[i] + "T00:00:00Z"), v })).filter((p) => p.v != null && !isNaN(p.t)).sort((a, b) => a.t - b.t) : [];
+    const c = { series: [{ name: k.label, points: pts }], unit: k.unit, frequency: { d: "daily", m: "monthly", q: "quarterly", y: "yearly" }[ts && ts.freq] || "daily", status: "ok" };
+    const type = k.key === "nd" || k.key === "pdb" || k.key === "apbn" ? "bar" : "line";
+    return gdCard(["kpi-" + k.key, GD_KCAT[k.key] || "Markets", k.label, type], c, k.key);
+  }
+  function gdCard(meta, cx, kpiKey) {
+    const [id, group, title, type] = meta, c = cx || (gd.data && (gd.data.charts || []).find((x) => x.id === id));
     const head = '<p class="gd-cat">' + esc(group) + "</p><h3>" + esc(title) + "</h3>";
-    if (gd.state === "loading" || gd.state === "idle") return '<article class="gd-card is-skel" data-gd="' + id + '" aria-busy="true">' + head + '<div class="gd-skel"></div><div class="gd-skel s2"></div></article>';
+    if (!cx && (gd.state === "loading" || gd.state === "idle")) return '<article class="gd-card is-skel" data-gd="' + id + '" aria-busy="true">' + head + '<div class="gd-skel"></div><div class="gd-skel s2"></div></article>';
     const ok = c && (c.series || []).some((s) => (s.points || []).length);
     if (!ok) return '<article class="gd-card" data-gd="' + id + '">' + head + '<div class="gd-na"><p>Data not available' + (c && c.error ? " (" + esc(GD_ERR[c.error.code] || "fetch failed") + ")" : "") + '.</p><button type="button" class="btn ghost" data-gd-retry>Try again</button></div><p class="mc-src">Source: Trading Economics</p></article>';
     const yrs = GD_RNG.find((x) => x[0] === gd.rng)[2], all = c.series.flatMap((s) => s.points), tEnd = Math.max(...all.map((p) => p.t)), cut = tEnd - yrs * 365.25 * 864e5;
@@ -2235,9 +2248,9 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     let extra = "";
     if (c.spread && c.spread.points && c.spread.points.length) { const sp = c.spread.points[c.spread.points.length - 1]; extra = '<p class="gd-spr">Spread 10Y-2Y: <b>' + nfId(sp.v, 0) + " bps</b> (" + esc(mcPer(sp.t, "d")) + ")</p>"; }
     const valHTML = '<p class="gd-val"><b>' + gdFmt(last.v) + '</b> <span class="u">' + esc(c.unit || "") + "</span>" + (ch == null ? "" : ' <span class="gd-chg ' + (up ? "up" : dn ? "dn" : "") + '" title="Change from previous period">' + (up ? "▲" : dn ? "▼" : "■") + " " + gdFmt(Math.abs(ch)) + "</span>") + ' <span class="mc-lastd">' + esc(mcPer(last.t, fq)) + "</span>" + (c.status === "stale" ? ' <span class="mc-lastd">(last update failed)</span>' : "") + "</p>";
-    return '<article class="gd-card" data-gd="' + id + '">' + head + valHTML + extra +
+    return '<article class="gd-card' + (kpiKey ? " is-kpi" : "") + '" data-gd="' + id + '"' + (kpiKey ? ' data-kpi="' + esc(kpiKey) + '" tabindex="0" title="Open details"' : "") + ">" + head + valHTML + extra +
       (ser.length > 1 ? '<ul class="gd-leg">' + ser.map((s) => '<li><svg width="22" height="8" aria-hidden="true"><line x1="1" x2="21" y1="4" y2="4" stroke="' + s.col + '" stroke-width="2.5" stroke-dasharray="' + s.dash + '"/></svg>' + esc(s.name) + "</li>").join("") + "</ul>" : "") +
-      (ser.length ? gdSvg(id, ser, type, c.unit || "") : '<p class="mc-empty">No data in this range.</p>') + '<p class="mc-src">Source: Trading Economics</p><div class="mc-tip" hidden></div></article>';
+      (ser.length && ser[0].pts.length > 1 ? gdSvg(id, ser, type, c.unit || "") : '<p class="gd-empty">' + (all.length < 2 ? "Chart fills in as daily Trading Economics updates add history." : "No data in this range.") + "</p>") + '<p class="mc-src">Source: Trading Economics</p><div class="mc-tip" hidden></div></article>';
   }
   function gdSvg(id, ser, type, unit) {
     const W = 360, H = 150, L = 40, R = 8, T = 6, B = 20, all = ser.flatMap((s) => s.pts);
@@ -2266,8 +2279,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     root.innerHTML = '<div class="gd-bar"><div class="mc-rng gd-cats" role="group" aria-label="Category">' + GD_CATS.map((c) => '<button type="button" data-gd-cat="' + c + '" aria-pressed="' + (c === gd.cat) + '">' + c + "</button>").join("") +
       '</div><div class="mc-rng" role="group" aria-label="Time range">' + GD_RNG.map(([v, t]) => '<button type="button" data-gd-rng="' + v + '" aria-pressed="' + (v === gd.rng) + '">' + t + "</button>").join("") + "</div>" + upd + "</div>" +
       (gd.state === "error" ? '<p class="gd-note">Dashboard data is not available yet. It is filled from the Trading Economics API by a server job once the API key is set.</p>' : "") +
-      (kp.length ? '<div class="mc-kpis">' + kp.map(mcKpi).join("") + "</div>" : "") +
-      (list.length ? '<div class="gd-grid">' + list.map(gdCard).join("") + "</div>" : "") + '<p class="gd-foot">Data source: <a href="https://tradingeconomics.com" target="_blank" rel="noopener">Trading Economics</a></p>';
+      '<div class="gd-grid">' + kp.map(gdKpiCard).join("") + list.map((m) => gdCard(m)).join("") + "</div>" + '<p class="gd-foot">Data source: <a href="https://tradingeconomics.com" target="_blank" rel="noopener">Trading Economics</a></p>';
   }
   function mcKpi(k) {
     const ch = k.change, dir = ch == null || Math.abs(ch) < 1e-9 ? 0 : ch > 0 ? 1 : -1;
