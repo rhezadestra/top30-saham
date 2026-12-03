@@ -2214,8 +2214,9 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     ["m2","Monetary","Money supply M2","line"],["cb_bs","Monetary","Central bank balance sheet","line"],["trade","Trade","Balance of trade","bar"],["fx_res","Trade","Foreign exchange reserves","line"],
     ["fdi","Trade","Foreign direct investment (FDI)","line"],["spx","Markets","S&P 500","line"],["dxy","Markets","US Dollar Index (DXY)","line"],["usdidr","Markets","USD/IDR","line"],
     ["usdjpy","Markets","USD/JPY","line"],["btc","Markets","Bitcoin (USD)","line"],["debt_gdp","Fiscal","Government debt (% of GDP)","line"],["budget","Fiscal","Budget balance (% of GDP)","bar"]];
-  const GD_CATS = ["All", "Growth", "Inflation", "Monetary", "Markets", "Commodities"];
-  const GD_KCAT = { pmicn: "Growth", cpius: "Inflation", ffr: "Monetary", ust: "Monetary", dxy: "Markets", brent: "Commodities", coal: "Commodities", cpo: "Commodities", nikel: "Commodities" };
+  const GD_CATS = ["All", "Growth", "Inflation", "Labor", "Monetary", "Trade", "Markets", "Commodities", "Fiscal"];
+  const GD_KCAT = { pmicn: "Growth", cpius: "Inflation", ffr: "Monetary", ust: "Monetary", dxy: "Markets", brent: "Commodities", coal: "Commodities", cpo: "Commodities", nikel: "Commodities",
+    kurs: "Markets", sbn10: "Monetary", birate: "Monetary", ihk: "Inflation", inti: "Inflation", pdb: "Growth", pmi: "Growth", ikk: "Growth", tpt: "Labor", nd: "Trade", cadev: "Trade", apbn: "Fiscal" };
   const GD_RNG = [["1y", "1Y", 1], ["3y", "3Y", 3], ["5y", "5Y", 5], ["10y", "10Y", 10]];
   const gd = { data: null, state: "idle", cat: "All", rng: "5y", view: {} };
   try { const v = JSON.parse(localStorage.getItem("destranomic.gd") || "{}"); if (GD_CATS.indexOf(v.cat) >= 0) gd.cat = v.cat; if (GD_RNG.some((x) => x[0] === v.rng)) gd.rng = v.rng; } catch (e) {}
@@ -2253,17 +2254,17 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       (ser.length && ser[0].pts.length > 1 ? gdSvg(id, ser, type, c.unit || "") : '<p class="gd-empty">' + (all.length < 2 ? "Chart fills in as daily Trading Economics updates add history." : "No data in this range.") + "</p>") + '<p class="mc-src">Source: Trading Economics</p><div class="mc-tip" hidden></div></article>';
   }
   function gdSvg(id, ser, type, unit) {
-    const W = 360, H = 150, L = 40, R = 8, T = 6, B = 20, all = ser.flatMap((s) => s.pts);
+    const W = 360, H = 150, L = 46, R = 8, T = 6, B = 20, all = ser.flatMap((s) => s.pts);
     const t0 = Math.min(...all.map((p) => p.t)), t1 = Math.max(...all.map((p) => p.t)), span = Math.max(t1 - t0, 864e5);
     let lo = Math.min(...all.map((p) => p.v)), hi = Math.max(...all.map((p) => p.v));
     if (type === "bar") { lo = Math.min(0, lo); hi = Math.max(0, hi); }
     const pad = (hi - lo) * .08 || Math.abs(hi) * .05 || 1; if (type !== "bar" || lo < 0) lo -= pad; hi += pad;
-    const X = (t) => L + (t - t0) / span * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B), dec = hi - lo < 10 ? 1 : 0;
+    const X = (t) => L + (t - t0) / span * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B), rg = hi - lo, dec = rg < 1 ? 2 : rg < 10 ? 1 : 0;
     let g = "";
-    [0, .5, 1].forEach((f) => { const v = lo + (hi - lo) * f, y = Y(v); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width=".7"/><text x="' + (L - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + (Math.abs(v) >= 1e4 ? nfId(v / 1e3, 0) + "k" : nfId(v, dec)) + "</text>"; });
+    [0, .5, 1].forEach((f) => { const v = lo + (hi - lo) * f, y = Y(v); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width=".7"/><text x="' + (L - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + (Math.abs(v) >= 1e4 && rg >= 3000 ? nfId(v / 1e3, 0) + "k" : nfId(v, dec)) + "</text>"; });
     [[t0, "start"], [t1, "end"]].forEach(([t, an]) => { g += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + an + '">' + mcDateFmt(t, span) + "</text>"; });
     if (type === "bar") {
-      const pts = ser[0].pts, bw = Math.max(1, (W - L - R) / pts.length * .7), y0 = Y(0);
+      const pts = ser[0].pts, bw = Math.min(28, Math.max(1, (W - L - R) / pts.length * .6)), y0 = Y(0);
       pts.forEach((p) => { const y = Y(p.v); g += '<rect x="' + (X(p.t) - bw / 2).toFixed(1) + '" y="' + Math.min(y, y0).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(.8, Math.abs(y0 - y)).toFixed(1) + '" fill="' + (p.v < 0 ? "var(--badge-down-text)" : "var(--accent-blue)") + '" opacity=".85"/>'; });
     } else ser.forEach((s) => { g += '<polyline points="' + s.pts.map((p) => X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ") + '" fill="none" stroke="' + s.col + '" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="' + s.dash + '"/>'; });
     g += '<line class="mc-cross" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-width=".8" visibility="hidden"/><rect class="gd-hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/>';
@@ -2273,10 +2274,11 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
   function gdPaint() {
     const root = document.getElementById("gd-root"); if (!root) return;
     gd.view = {};
-    const list = [], md = macroData("global");
+    const list = [], md = macroData(mcRegion), cats = GD_CATS.filter((c) => c === "All" || (md && md.kpis.some((k) => (GD_KCAT[k.key] || "Markets") === c)));
+    if (cats.indexOf(gd.cat) < 0) gd.cat = "All";
     const kp = md ? md.kpis.filter((k) => gd.cat === "All" || (GD_KCAT[k.key] || "Markets") === gd.cat) : [];
     const upd = gd.data && gd.data.updated ? '<span class="gd-upd">Updated ' + esc(fmtDateId(gd.data.updated)) + "</span>" : "";
-    root.innerHTML = '<div class="gd-bar"><div class="mc-rng gd-cats" role="group" aria-label="Category">' + GD_CATS.map((c) => '<button type="button" data-gd-cat="' + c + '" aria-pressed="' + (c === gd.cat) + '">' + c + "</button>").join("") +
+    root.innerHTML = '<div class="gd-bar"><div class="mc-rng gd-cats" role="group" aria-label="Category">' + cats.map((c) => '<button type="button" data-gd-cat="' + c + '" aria-pressed="' + (c === gd.cat) + '">' + c + "</button>").join("") +
       '</div><div class="mc-rng" role="group" aria-label="Time range">' + GD_RNG.map(([v, t]) => '<button type="button" data-gd-rng="' + v + '" aria-pressed="' + (v === gd.rng) + '">' + t + "</button>").join("") + "</div>" + upd + "</div>" +
       
       '<div class="gd-grid">' + kp.map(gdKpiCard).join("") + list.map((m) => gdCard(m)).join("") + "</div>" + '<p class="gd-foot">Data source: <a href="https://tradingeconomics.com" target="_blank" rel="noopener">Trading Economics</a></p>';
@@ -2509,7 +2511,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Download CSV</button></div>' +
       '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Page sections">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
-      '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2>' + (r === "global" ? '<div class="gd" id="gd-root"></div>' : '<div class="mc-kpis">' + (d.kpis.length ? d.kpis.map(mcKpi).join("") : '<p class="mc-empty">No data available yet.</p>') + "</div>") + "</section>" +
+      '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2>' + (d.kpis.length ? '<div class="gd" id="gd-root"></div>' : '<p class="mc-empty">No data available yet.</p>') + "</section>" +
         '<section class="mc-sec" id="mc-kalender"><h2>Data release calendar</h2><div class="mc-wrapx"><table class="mc-cal"><thead><tr><th scope="col">Date</th><th scope="col">Data</th><th scope="col">Publisher</th></tr></thead><tbody>' +
       d.calendar.map((c) => '<tr class="' + (c.date < today ? "past" : "") + '"><td>' + esc(fmtDateId(c.date + "T12:00:00+07:00")) + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.publisher) + "</td></tr>").join("") +
       '</tbody></table></div><p class="mc-note">' + esc(MACRO.calendar_note || "") + "</p></section>" +
@@ -2737,7 +2739,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     if (!MACRO) return;
     root.innerHTML = mcRegion === "id" || mcRegion === "global" || mcRegion === "commodities" ? (mcDetail ? mcDetailHTML(mcRegion, mcDetail) : mcDashHTML(mcRegion)) : mcPickHTML();
     if (mcRegion === "commodities" && !mcDetail) kmMount();
-    if (mcRegion === "global" && !mcDetail) gdMount();
+    if ((mcRegion === "global" || mcRegion === "id") && !mcDetail) gdMount();
   }
   function showMacro() { mcRegion = null; mcDetail = null; try { localStorage.removeItem("destranomic.macro"); } catch (er) {} if (!MACRO) loadMacro(); else renderMacro(); }
   function mcCSV(r) {
