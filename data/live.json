@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T21:33:21+07:00",
+ "updated": "2026-12-03T21:46:05+07:00",
  "window": {
-  "start": "2026-12-02T21:33:21+07:00",
-  "end": "2026-12-03T21:33:21+07:00",
+  "start": "2026-12-02T21:46:05+07:00",
+  "end": "2026-12-03T21:46:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,15 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 199
+   "items": 109,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 76
+   "items": 75
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 50,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 169
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1400,28 +1407,6 @@
      "time": "2026-12-02T21:57:25+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRFZXODVlY3ZnQmhXWHgwODFGVFdRdUk2VUFTdG1XcFIyZmhZbGF4aGZmRFo1RDdqeW85WEw5NE1OdkJTNU9DV2dVVDVHNFRJdkhfVHB0Q25idnhqaFlkbFBPSkQ0dEViQVJrS2FJeThQalRwbW5iOEtpZ1h6OGlSeEZNQWtLZHJjbWVocEhJTklLbDNrTE9tOVlFbk5ud9IBlgFBVV95cUxNY0I0dWwwc05uWE9FSHlxelAyaTA2dmFldEd1bHgzQ3JfVjMtZFp1dFlLRXM4cjNVeDBUY2JseDgyT2lIR241RjhoeEpGNnJHR3dKRGF6N3JKZFh6NkFNXzlhZ3RFTk53ZkZGSkQ3M2tqRm5sTU5JWF9xUWMyVHBxYjhfRXlEc2hnQktkeFdjMkMwTVBSNkE?oc=5",
      "title": "Kinerja Reksadana Sinarmas AM Solid Berkat Kupon dan Deposito"
-    }
-   ]
-  },
-  {
-   "id": "6406522e0123",
-   "title": "Kapasitas Produksi Pupuk Petrokimia Gresik Naik 39%",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T21:45:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWlZ0alc0YjlwSW9MMjdGWlprcGhvaVlTbm1xb1dIUmkyWmtyQll4dlJacEtMYTFsX2RlVFhSamJpWFRuZm1iWWNQVmMwcGh4aVNtcDFmZFRyT3dwOElqMHBua3cyLTBINElyMEVaeUxaRUtGbDQ0Z0oyQkNRcXJTQUxOU01fYUxBMGJSOXp6MA?oc=5",
-     "title": "Kapasitas Produksi Pupuk Petrokimia Gresik Naik 39%"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T21:45:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNQmRWZTFWVUEyaTJXWWlxMERsS3VWV3lHZTI0Q2JicExfMndoS0xVejFsRFc4OU13RVhlZDE5UERxVHRiaUxlN0w3SUVJNTJiTjY0aUlxMFo1cEd1WHhTY0ZESDQ1aXZkemZFRmNiXzhNb0lyQlVGOUsyMlE1WEtSMFZmVmNMb3ZHUTV6VzRvX0UwQQ?oc=5",
-     "title": "Kapasitas Produksi Pupuk Petrokimia Gresik Naik 39% - Halaman 2"
     }
    ]
   },
@@ -4042,6 +4027,22 @@
      "time": "2026-12-03T08:41:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQQWhGYnBzYVJrdjk4cTJtN1ZlQW9hYkZGQjZGSms3N3MwTmxMbDRxeGY3c0Q2QzE2QklLNlBUNjMxbEZDTGZtNWtmeGVEdmJTV0JQSm1DTXNjXzA4bUNrNVpDclpuZ1FsWThGc0s0WDg4MmNnU05pQXFral82cjhXQUlGaHAxZ1hDREpOQU1WY2l5T2hYNVI3ZVc0SnktbDduMDZxU1ZhWQ?oc=5",
      "title": "BI Rate Bisa Naik Lagi Tahun Depan, Cek Proyeksinya"
+    }
+   ]
+  },
+  {
+   "id": "74ac1aae7e03",
+   "title": "Window Dressing Desember 2026: Kejar Saham High Return atau Cari Aman di Blue Chip?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T08:33:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLXBkdnNfUGotWnZUZE1JdnRzN1hsREpuM0VQeE5zb3g2V2dVOVpLLXo5eF9TSTEybUdrVnpCRzQxdkdkc3VtRnBwZWRVNlBSckV2ZTZVRjh3OExxbnBPVjlZTUhPLWJaYlp5XzRBYlhGTzBfdUIwMjN5dDB2SjZkSUpIUzhRUEJ3bU8zaUwzcWoyQTNVb29keWhCMUFoSGxxa1BaWV9xZ1Mxb01OLTY5SHFIZ2NPdw?oc=5",
+     "title": "Window Dressing Desember 2026: Kejar Saham High Return atau Cari Aman di Blue Chip?"
     }
    ]
   }
