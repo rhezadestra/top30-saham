@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T17:56:49+07:00",
+ "updated": "2026-12-03T17:59:48+07:00",
  "window": {
-  "start": "2026-12-02T17:56:49+07:00",
-  "end": "2026-12-03T17:56:49+07:00",
+  "start": "2026-12-02T17:59:48+07:00",
+  "end": "2026-12-03T17:59:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,23 +37,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 199
+   "items": 194
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 88
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 48,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 61,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 112
   },
   "Investor.id": {
    "via": "google",
@@ -269,6 +268,40 @@
  },
  "topics": [
   {
+   "id": "b669357f79d7",
+   "title": "Dorong Pemenuhan Free Float, OJK Akan Merelaksasi Aturan Private Placement",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Kejar Free Float 15 Persen, OJK Longgarkan Aturan Private Placement dan Rights Issue Emiten (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T13:59:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQX0xQOFBVclVpY1JqODE5M1ZwektKaGJOa3NLak9vVThyLUVkQ3N5WWtjdXVOdXFiX1hVYWZwWVBLS2szQVN2T0ZSMGZZbGVFTXFlVEpmU3VZenVMYkxzTUFrdVczRENGcTdiOTlUWEdHRDFJTjJRX0FpX3J2d0E3ODEzMGJJOFFQak5CZUFnZGViV3ROdVhPU0dKT3ZzWFZlWE5BNkEwdnVDSU9NWVHSAaYBQVVfeXFMUF8tdGltX04wY3ZLVTNQYkZoUHhiZ1NkVTJzdk5pR1g0QkJBZlFjdEtVUUhZY1F4MlJqeDhfankzQ1RVRGN3NVJlMDVoUzdESS0wb0hJejVBci1pM3RYa0h1eW9xTF8wVnd4bjhjN3ZxM3U1bzFQaEF3ZG53dlY0dnN6RHF5a2M4T0JCVzhhWkxvbEZXb1BFbndoZmtHOGV0cVRJeWhZQQ?oc=5",
+     "title": "Dorong Pemenuhan Free Float, OJK Akan Merelaksasi Aturan Private Placement"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T15:12:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTd3MDF4bzlCNVBGLW55OUJzSmtobmlJekM3aG9JcWxQYUFNMjQ1RjFSTzIzUDM0bElDQm53SjhZb2R1V1paNGR5cmlYaE5pbHVFQnI3SFRYOVQwSElrbzdvLVBlYVVJZTRvck1BSTJmazVheUxVY2EwSDNYYTdsbjBRRVBTTUJCX3lMcFJsVVV1ZzdtMDcwcXJNX2Q2d0lKdlBQdW1wWWQ5VURRWW9oVHN3?oc=5",
+     "title": "OJK Bakal Terbitkan POJK Baru Atur Relaksasi Private Placement"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T17:54:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/kejar-free-float-15-persen-ojk-longgarkan-aturan-private-placement-dan-rights-issue-emiten",
+     "title": "Kejar Free Float 15 Persen, OJK Longgarkan Aturan Private Placement dan Rights Issue Emiten"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T17:54:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYm1hS21hZjU2R1BtRFZZek5qaGVMdnBaM2JWVzRZT0VvTnk1VlA4SjdHSHZKZW9TRnB3VHA0YkFkM19VWWV2U0o1cWtIREJFUi1ILWtpci12bHBCNXE0cnRqVHZfcDJrNVE2X0xZUnZjNHdFY0FiNmhscWFvOFlvN3d0NEJONXE0YjlkWDVyMFVyN05kREdfbHRoYThPZHhfZ1VPdDF2TnlfbVFsSEFLYjZMc3huYWM0U05US1Zld3JVSV8yWW45SNIBzgFBVV95cUxNaHVWQnc1VE1Na0Jyc21YbEpHMVdSMlRwTU9pNGJnZWtrTlhVWVBaWFdwNUJRNTFzRHBDS0pEY1NlYWJaalRjNVhCOEFnWG84ZnpGSEFhcG5lVGpiaDd3Q3psZV9OUEtrcHBjbUVyRkVueGp1ZmxKYi1nakFaQnloWjJtUzJkbFV5QzBmTC1WWl8xNFdJSFlrb2N1NlBOal9wUzNBQ2hVM2Q1V0pOUGlOTE1tRzN0V09KOElqd0R4ak82b1VFNzNWOGc1UExPdw?oc=5",
+     "title": "Kejar Free Float 15 Persen, OJK Longgarkan Aturan Private Placement dan Rights Issue Emiten"
+    }
+   ]
+  },
+  {
    "id": "5f057794f245",
    "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara",
    "category": "Aksi korporasi",
@@ -405,34 +438,6 @@
      "time": "2026-12-03T15:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129658/sepi-peminat-kemenkeu-kaji-insentif-pph-emiten",
      "title": "Sepi Peminat, Kemenkeu Kaji Insentif PPh Emiten"
-    }
-   ]
-  },
-  {
-   "id": "b669357f79d7",
-   "title": "Dorong Pemenuhan Free Float, OJK Akan Merelaksasi Aturan Private Placement",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Kejar Free Float 15 Persen, OJK Longgarkan Aturan Private Placement dan Rights Issue Emiten (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T13:59:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQX0xQOFBVclVpY1JqODE5M1ZwektKaGJOa3NLak9vVThyLUVkQ3N5WWtjdXVOdXFiX1hVYWZwWVBLS2szQVN2T0ZSMGZZbGVFTXFlVEpmU3VZenVMYkxzTUFrdVczRENGcTdiOTlUWEdHRDFJTjJRX0FpX3J2d0E3ODEzMGJJOFFQak5CZUFnZGViV3ROdVhPU0dKT3ZzWFZlWE5BNkEwdnVDSU9NWVHSAaYBQVVfeXFMUF8tdGltX04wY3ZLVTNQYkZoUHhiZ1NkVTJzdk5pR1g0QkJBZlFjdEtVUUhZY1F4MlJqeDhfankzQ1RVRGN3NVJlMDVoUzdESS0wb0hJejVBci1pM3RYa0h1eW9xTF8wVnd4bjhjN3ZxM3U1bzFQaEF3ZG53dlY0dnN6RHF5a2M4T0JCVzhhWkxvbEZXb1BFbndoZmtHOGV0cVRJeWhZQQ?oc=5",
-     "title": "Dorong Pemenuhan Free Float, OJK Akan Merelaksasi Aturan Private Placement"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T15:12:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTd3MDF4bzlCNVBGLW55OUJzSmtobmlJekM3aG9JcWxQYUFNMjQ1RjFSTzIzUDM0bElDQm53SjhZb2R1V1paNGR5cmlYaE5pbHVFQnI3SFRYOVQwSElrbzdvLVBlYVVJZTRvck1BSTJmazVheUxVY2EwSDNYYTdsbjBRRVBTTUJCX3lMcFJsVVV1ZzdtMDcwcXJNX2Q2d0lKdlBQdW1wWWQ5VURRWW9oVHN3?oc=5",
-     "title": "OJK Bakal Terbitkan POJK Baru Atur Relaksasi Private Placement"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T17:54:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/kejar-free-float-15-persen-ojk-longgarkan-aturan-private-placement-dan-rights-issue-emiten",
-     "title": "Kejar Free Float 15 Persen, OJK Longgarkan Aturan Private Placement dan Rights Issue Emiten"
     }
    ]
   },
@@ -984,6 +989,28 @@
      "time": "2026-12-03T06:59:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdWFMdl9zOWVUUEZUWVF5UmhrTXp1WWliWlNwUlJFYnJaSUxpMEpDUHpxdkI3bjZpSXRkeWNvNUpxaFR6enNPMUJXazl1anFxMXJvdE54TzFEdDFHaGNvQWZyTDFDeGlCdE9vNzU1OG5Kemw1T2lnY241V1lsZ1hrR0ZYYkQySGFaNThzeEFxQThZcFRpR3BJOEF1RzZ4bnZIRTdzLTRFRmo0eUV1cGMzVnhkNTNPSjVwdG1Qc19WZXA5WFcyaVE?oc=5",
      "title": "Dorong Pertumbuhan Bisnis, Nusantara Sawit (NSSS) Bersiap Ekspansi Pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "0411b519d897",
+   "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN (Foto: dok Tuntun Sekuritas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-skema-ganti-rugi-korban-goreng-saham-dana-masuk-ke-rdn",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQmlydE1fcUJ0UXd3N25vX2NlNTliNHU2X05YQ2lnZkdJcTdQbG1QRUtUbXdzS2U2YlVwMUZtU3ZWNUcxeTM3NG9VM2o0LUg3bUNXV3luVzRWeTUzWERJU3FVdlZpbzVEZzd0aHNNR2FTazM2WE8xbmtYTElSdUx3bVVmLTkzcGd2OEpvN3hRaWtaYnQzd1AxaTVCbFNnWk1wMTV3Ri1KVWZtWDjSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
     }
    ]
   },
@@ -1755,6 +1782,22 @@
    ]
   },
   {
+   "id": "96801780af47",
+   "title": "OJK Beri Sanksi Berlapis Bagi Pelaku Goreng Saham, Ini Ancaman Hukumannya",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T17:21:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRURkcWtyRkczd3NZRmdEWmVDdmRKbUI0WG5BczJmTHNZLV9WbV9XSW9PZVc4SS04M09NVWg3bWdYU2h4end5aGkzcjQ4dlRoWHlkdzZiV2d1X2hQQ1EtelVtTlVNQkw5S2NYb0p1R2RfRzVoSDliekgtdDU2MjBSLTVUMnQ3cHh4U211ZUlSazFtTUpEaTZEVzUwcjItd3d5aUxVR2NSOXBWbXhfWG9vLdIBtgFBVV95cUxNaWFKRnpUTEhQZzN1QXhsLUk3REZLSFE2dG5mdC0wejVQQk0wdnhaejdUYkNjVnJ4bGlYb2hLdnBqZkYxSEpuSlhrS2pvTVVLQ2VmTms2XzdhSTJfbVNZVUlHdlVLcXpmVTVFWXVRVjFlZnYyU0ZkZjNxRjROUW9DTzZLR0E3QWhfb2FkQzI5NXgyMk5mU05VemJKY1Bzc0w5MDk4UkxGU3M1cjczSk15VEZaTUJBZw?oc=5",
+     "title": "OJK Beri Sanksi Berlapis Bagi Pelaku Goreng Saham, Ini Ancaman Hukumannya"
+    }
+   ]
+  },
+  {
    "id": "66551595564d",
    "title": "OJK: Indonesia Anti Scam Center Terima Hingga 1.000 Laporan per Hari",
    "category": "Regulasi",
@@ -1767,22 +1810,6 @@
      "time": "2026-12-03T16:33:07+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdEIyZmtOanJ2WGlhb3pDcGJKRHlCaHZFZ3pNY2MtV09iQl82enBlTTJSYVMtUVFieDN0NUMwczRTb2tOZlhBei15Wlljc3cwdTFUc3VpTnc2VzVFMG04SWhBM05kZmJHbkE2MEFlbEplMkNxamMxZHhCR1VKc3htZlp2aUNlQjk3MnBKT2VJTlpxaG5HbzBuRWJlTEphUkpyTElkNdIBnAFBVV95cUxNOVpRVERoV211aGNTTDU0WFR5YlAwU0ZTbXBDSVlfNkdNYzAwbm5zQjE1X0xOalN3VW1kaUNhd2tNb1NnQm5ydW5KSWxvN2wySjlHZXRYLU5pSEh6eG9LM0tGMnpqUVpsSXEyeGZ0R2FfVTh5WE5GeFZIZHJoOWpRdmFmZy16MHptTkd3SHpUU2JFSDg0UFM2bWVsYmo?oc=5",
      "title": "OJK: Indonesia Anti Scam Center Terima Hingga 1.000 Laporan per Hari"
-    }
-   ]
-  },
-  {
-   "id": "0411b519d897",
-   "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN (Foto: dok Tuntun Sekuritas)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T16:33:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-skema-ganti-rugi-korban-goreng-saham-dana-masuk-ke-rdn",
-     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
     }
    ]
   },
@@ -3039,6 +3066,22 @@
    ]
   },
   {
+   "id": "b6e5b6ac494e",
+   "title": "Harga CPO Terkoreksi dari Level Tertinggi Tiga Pekan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T15:14:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOTIxSkhPTW44YlpNa2M2NHh6R3ZSNFVTVGhMdUkxVTFjYm5WdDlERkt2Y0lydjFBOEpyVUNWM2lUU29MSXZUblVheUc1bkFRZkpPNUdYTEpDaTFUS182XzBSRWVmWkd3YlhIVVNaS1ZRelVZTmlQVU5nQ2ZtSlFiaTB4YWsyTDhidERjS0oxbmdaWThvRWfSAZsBQVVfeXFMTlRiTkJwTmo1bWNud0RzY3A1bkFaeF8yY1VvbHBGc1JXV0MzVzJjTHZDbGJiMkg3dGhKT0poYk5qN2pabWQ5RzFmaFhOdEVPQkxEcTdhcWlNNUMwMzcxY0JQRXNYbl9YV1BrUmp6UmQzVmJsbHdtcExBODduXzMxcUwxdGNCdXplLWt1bXlXOXo4c1F2OUw4VTdXOTA?oc=5",
+     "title": "Harga CPO Terkoreksi dari Level Tertinggi Tiga Pekan"
+    }
+   ]
+  },
+  {
    "id": "9bcc2f40a3a9",
    "title": "ESDM Tegaskan Ekspor Listrik ke Singapura Tergantung Kesepakatan B2B",
    "category": "Makro",
@@ -3947,38 +3990,6 @@
      "time": "2026-12-02T20:40:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNVk2QmhGd3c2UVhaaEdIMzRsWWZ2RjZFQkQtcFd3c09FdmpKQzJDXy0zZ0hlaF9KY05KSTUwLUdqd21OcmNlRzdxZUFuQnhCOVQwLWZpMlZrOTFDSksxSmRqNFpEaG96QnFkV19TdWtWLWpSZ05SWk8zaUlSYjhxUS1OX1JTMlJocDF5T1lNb0ptX3F2eXEtdFVCTWdZX1pfQWxGbE1B0gGfAUFVX3lxTE8wVHYyQk9JcUpFVldDRXk4WVN3WmRhV3ktM0JFSVlnQjJZN1lFYk8xTm1DOUpJN2pVMGZBblNEWEVveXp6Y2ZYR25DdzhIc01rM2k4LWpGc25Kd0FkcHpEOEhSa1p3ejc5dXltRy1HZ2dLQVR1SXpJRW03OEpLdWNCdG5sT1dnQ0tOaWxodmlZcDNxSzlVMFE1b0t6WmMtSQ?oc=5",
      "title": "Bank Perkuat Ketahanan Siber di Tengah Pertumbuhan Transaksi Digital"
-    }
-   ]
-  },
-  {
-   "id": "9a406c592f7f",
-   "title": "Ada Tekanan Eksternal dan Domestik, BI Rate Diprediksi Naik ke Level 6,5% pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-02T20:25:42+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNnluTVhHYzlJY0g5am9mQll1dm91NlB6RkxqMURJM1RFWmxKaEdGMVU2U2lzQ3l6bGg5N0xnUzhYOXJncWlZTzd4a2Q4Y3N6Z2VMRDA3MFFleERzd2dRNHBzT3F6eVM0WXhnSlEzeG1lS3FCckZXZjU1UWJKa1lsQ25xLXVyeXpodnY5ckNEMG5jb3hia0ZDR1dOaTVGRXk5cktoV2FCZWtvblB2MjZpc0UwX19Xd9IBrwFBVV95cUxPdXNaYzNNbVJsNmpnTTZjdmVXSDUtYkFjRGpQTVJQUmZzcUVaOFczbGRpMktxNGRfTU82WUFFcGVkQzUwVTFlaWxWUFZTd0otakRIMmFZbnhKV0xfd2dnRXd6eE5ncGY2ZkxyYWI0NHllVVdpNlNoVW50cm1mZGVtLVdncnNJcHZkejE5S0p6NW9HbXhLYlBpUFdwV0dkemYyZnpXdU02MmdBb1JrYjBB?oc=5",
-     "title": "Ada Tekanan Eksternal dan Domestik, BI Rate Diprediksi Naik ke Level 6,5% pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "283ec686630b",
-   "title": "DBS Proyeksi Defisit APBN Sentuh 2,9% pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-02T20:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYWhhNHNxSmU2NkpIcnVIOHoxN2VtaUdmLVhpQTZUOUozSzZFSWZGMHp2djM4Tmt4SE9FMHlMd1RudHJCRDN5aXZYYjVXNV84Zmtvck8xUEw5N3VyWVFrMml5aENrX0xlMHhxSE51SzF4VExzRXBVMUR4bGw3WUNJNjIzMVlWakJIald1VkR3?oc=5",
-     "title": "DBS Proyeksi Defisit APBN Sentuh 2,9% pada 2027"
     }
    ]
   }
