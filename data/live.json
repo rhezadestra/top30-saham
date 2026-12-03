@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T16:38:05+07:00",
+ "updated": "2026-12-03T16:41:05+07:00",
  "window": {
-  "start": "2026-12-02T16:38:05+07:00",
-  "end": "2026-12-03T16:38:05+07:00",
+  "start": "2026-12-02T16:41:05+07:00",
+  "end": "2026-12-03T16:41:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 196
+   "items": 200
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 86
+   "items": 87
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 108
+   "items": 51,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 104,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -264,6 +270,42 @@
   "fb4119051339": 200
  },
  "topics": [
+  {
+   "id": "5f057794f245",
+   "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T11:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/berstatus-dormant-wskt-bubarkan-cucu-usaha-waskita-bali-mandara",
+     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T11:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOTZ0MzBOcWVQeXNiZnZILWM2dDN4Y1VqaThGMjNwaS1PMEk2WV9UYTQ0MHhDREt1SFB4QlhvX25EZmtKamZrb21XRm1IVll4a1h1RndUUkdnbzIzelp1dVhZc2hueFdIZHBYQUY4LTdEam8wcUdmSXRKMW40RFgyVDFkaDFNVHVGdkZkN0pXajUyRTFLV202U0xMN1l5LWRMRVFOWg?oc=5",
+     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T14:18:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMHI2dE9ESUcyd2dHUVNvc3ZfWnd3TnpJcWQ5TGFZVHdOaUxTWkZ6ckE4alBLVWIzNzg2c0s1Nm1USTBWYW5qMTkwQkJ0WDlUQXE0Vk01UThVdUJ2a0l2M2NmUUJuN3A0bTZyTlZtUUNyYmdoem5fOEZWcXdiQy1jN01ocjRTRDIxR0JHaFhvTHRPSGNjaWl6YzJhQzNFclhMcUdURE5tWUlxVWNHUFhJ0gGnAUFVX3lxTE9xTzB5SEJSVHE4OGYwbWZVV1lrb3JQSlhCaUZvVzJzN2hjb3VzYlJDa0h3Yng5NGJGa1hOV0o0VHZ3cGtlVUhRNXA1Z015dzZPM3FXQkx6ZU9sMm1jN1NZcHhpWFRYRnhyano2WUZwYUI0MlFuX21POWp4MHc3V2RibkROWlVGbEZIcjFGSlRadU05ZU01UzNVc1JzRTNRTldBWDVwNHgw?oc=5",
+     "title": "Upaya Restrukturisasi, Waskita Karya (WSKT) Bubarkan dan Likuidasi Anak Usaha"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T16:38:13+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203162813-17-790947/waskita-karya--wskt--likuidasi-anak-usaha-ini-alasannya",
+     "title": "Waskita Karya (WSKT) Likuidasi Anak Usaha, Ini Alasannya"
+    }
+   ]
+  },
   {
    "id": "b90dcc8746b3",
    "title": "Astra Agro (AALI) Lanjutkan Aksi Buyback Saham, Siapkan Dana Rp400 Miliar",
@@ -498,36 +540,6 @@
      "time": "2026-12-03T15:16:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOR0RCa3Yyazdpc2ptTmNwVGR1VW9zZmg2ZlpFSURBa1oyb0ZGU094YTlDNEh5ODVKc3VQbEdvNlpSZXBvZjZFSDFfYjlCcFFTTjJINmFWdFBRZmFWLTRiSi00NThHMnVrbGF6TUpQVzVGMGpXcEFYQkRjT3ZIQlNkTk9QRnlsVFMtNmwwU01vZkFMTzA3eDNtZktzSmtoSm5OTE16UFhJTVNsWWwxajVlbW5WX0w3YkdmczliUFpLSHBnUQ?oc=5",
      "title": "Aksi Awal Desember Edwin Soeryadjaya Borong 1,38 Juta Saham Saratoga (SRTG)"
-    }
-   ]
-  },
-  {
-   "id": "5f057794f245",
-   "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T11:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/berstatus-dormant-wskt-bubarkan-cucu-usaha-waskita-bali-mandara",
-     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T11:03:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOTZ0MzBOcWVQeXNiZnZILWM2dDN4Y1VqaThGMjNwaS1PMEk2WV9UYTQ0MHhDREt1SFB4QlhvX25EZmtKamZrb21XRm1IVll4a1h1RndUUkdnbzIzelp1dVhZc2hueFdIZHBYQUY4LTdEam8wcUdmSXRKMW40RFgyVDFkaDFNVHVGdkZkN0pXajUyRTFLV202U0xMN1l5LWRMRVFOWg?oc=5",
-     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T14:18:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMHI2dE9ESUcyd2dHUVNvc3ZfWnd3TnpJcWQ5TGFZVHdOaUxTWkZ6ckE4alBLVWIzNzg2c0s1Nm1USTBWYW5qMTkwQkJ0WDlUQXE0Vk01UThVdUJ2a0l2M2NmUUJuN3A0bTZyTlZtUUNyYmdoem5fOEZWcXdiQy1jN01ocjRTRDIxR0JHaFhvTHRPSGNjaWl6YzJhQzNFclhMcUdURE5tWUlxVWNHUFhJ0gGnAUFVX3lxTE9xTzB5SEJSVHE4OGYwbWZVV1lrb3JQSlhCaUZvVzJzN2hjb3VzYlJDa0h3Yng5NGJGa1hOV0o0VHZ3cGtlVUhRNXA1Z015dzZPM3FXQkx6ZU9sMm1jN1NZcHhpWFRYRnhyano2WUZwYUI0MlFuX21POWp4MHc3V2RibkROWlVGbEZIcjFGSlRadU05ZU01UzNVc1JzRTNRTldBWDVwNHgw?oc=5",
-     "title": "Upaya Restrukturisasi, Waskita Karya (WSKT) Bubarkan dan Likuidasi Anak Usaha"
     }
    ]
   },
@@ -1773,6 +1785,22 @@
    ]
   },
   {
+   "id": "66551595564d",
+   "title": "OJK: Indonesia Anti Scam Center Terima Hingga 1.000 Laporan per Hari",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T16:33:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdEIyZmtOanJ2WGlhb3pDcGJKRHlCaHZFZ3pNY2MtV09iQl82enBlTTJSYVMtUVFieDN0NUMwczRTb2tOZlhBei15Wlljc3cwdTFUc3VpTnc2VzVFMG04SWhBM05kZmJHbkE2MEFlbEplMkNxamMxZHhCR1VKc3htZlp2aUNlQjk3MnBKT2VJTlpxaG5HbzBuRWJlTEphUkpyTElkNdIBnAFBVV95cUxNOVpRVERoV211aGNTTDU0WFR5YlAwU0ZTbXBDSVlfNkdNYzAwbm5zQjE1X0xOalN3VW1kaUNhd2tNb1NnQm5ydW5KSWxvN2wySjlHZXRYLU5pSEh6eG9LM0tGMnpqUVpsSXEyeGZ0R2FfVTh5WE5GeFZIZHJoOWpRdmFmZy16MHptTkd3SHpUU2JFSDg0UFM2bWVsYmo?oc=5",
+     "title": "OJK: Indonesia Anti Scam Center Terima Hingga 1.000 Laporan per Hari"
+    }
+   ]
+  },
+  {
    "id": "0411b519d897",
    "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN",
    "category": "Regulasi",
@@ -2157,6 +2185,24 @@
      "time": "2026-12-03T16:29:00+07:00",
      "url": "https://www.idxchannel.com/banking/bri-bbri-tegaskan-dukungan-terhadap-new-asia-forum-2026",
      "title": "BRI (BBRI) Tegaskan Dukungan terhadap New Asia Forum 2026"
+    }
+   ]
+  },
+  {
+   "id": "53b6220fc004",
+   "title": "Prime Agri Resources (SGRO) Realisasi Capex Hampir Rp 500 Miliar per September 2026",
+   "category": "Kinerja",
+   "tickers": [
+    "SGRO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T16:24:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeHVQeHQxUS1GbkNxR3ZxWUdfRzdVbEpZTXJvekJZV3hjZlZVUmNIWXFFa2RvU2ZiZnpUQzFGZjRjLVpCTlc2MTVoVm9FTG9UX3Y5ZHJuUVBGT1lRRmJob3FaZjlZenRkOVAtQ3c5Z2VvQThGWDBqU3hraGFveldnMVBXcmYtQVlDZDFuTE9JZnI4bEp5ajJpNHdNdTNDUFVBb0lwNFdDODd6UkpoUXJEWl9qS3FmdE120gGwAUFVX3lxTE1vMkNObW5HT0ZkUUZwZmY2VzRqYnZwYmFaQ3MwanduSjM5R3BKczhFSk93c09UcTlLWUhsMEM4dUk2bEFRSE9vb1ZreW84Y0MzLWphV0RaRDdaY2p1VVpnMnoxODdmYUFscjRVcGhhS2t4X3V2czVhTlExRWFWdjlPY1FQbDFQdkdSc0ZoWHo0OE83RGZwSWhtWE5pc2pCTlF1bkNJSTA0Q2p1cF80ZDZJ?oc=5",
+     "title": "Prime Agri Resources (SGRO) Realisasi Capex Hampir Rp 500 Miliar per September 2026"
     }
    ]
   },
@@ -2870,6 +2916,22 @@
      "time": "2026-12-02T17:07:42+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129575/denera-kunci-kredit-bank-rp2-1-triliun-buat-proyek-psel-denpasar",
      "title": "Denera Kunci Kredit Bank Rp2,1 Triliun Buat Proyek PSEL Denpasar"
+    }
+   ]
+  },
+  {
+   "id": "c1b0b4094ba3",
+   "title": "Harga Minyak Terkoreksi, Analis Ungkap Prospek Saham Emiten Migas",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T16:25:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaGZoamNLSlA3SG5YSmNONzdlMUduYjZxczhSS29mN050cU9NRFFkTFdVVXVETV9FREJuSkprYWtlc182MzlZWTNQQjJMd3IwbXZrUnR5TkNzNlJmQkJJUWRtNFoyU2gtamVFY1dtRjl0R1hyNERLeXRNekUzZ09kdDk1Tl9fLV9LTlVZNmg2YTFRUndrdnJvMHBqc0tQNHd1bFHSAZoBQVVfeXFMTlBEdFRJSUxJTmRBYVZpcGZCS3dxVEFTbENuUk9BVUVhM2lqVVMtNkRIMVA1OTZjZXdHbDA4Y1hXek5yY29tMGNJQjgwbUtzX3pIOGFMNVZfQVI0bkpmcEFuRy01cGVjY0QyOWpDcmxuaThxYlF4Q0xGTUt1YTVWck9CTEY3S01hcFZ0R1NyakxIelM1bEx6QXY5UQ?oc=5",
+     "title": "Harga Minyak Terkoreksi, Analis Ungkap Prospek Saham Emiten Migas"
     }
    ]
   },
@@ -3912,54 +3974,6 @@
      "time": "2026-12-02T20:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYWhhNHNxSmU2NkpIcnVIOHoxN2VtaUdmLVhpQTZUOUozSzZFSWZGMHp2djM4Tmt4SE9FMHlMd1RudHJCRDN5aXZYYjVXNV84Zmtvck8xUEw5N3VyWVFrMml5aENrX0xlMHhxSE51SzF4VExzRXBVMUR4bGw3WUNJNjIzMVlWakJIald1VkR3?oc=5",
      "title": "DBS Proyeksi Defisit APBN Sentuh 2,9% pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "e273e6e631d1",
-   "title": "Produksi Minyak Mentah Masih di Bawah 600.000 Bph, RI Sulit Lepas Impor BBM",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T20:07:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNlZ4LUcyQWVxRUZmZW51UHJtTXpxUTJhMHU0QXJDU3J0c19aNWZOVnFtbG40VnZTcFVXZU1TT1ptSFVOcF9Lc3dMRm9QUkpqQVJnQzQyQ29QTkN3Rm1VWFdBRUh6UVp1MmU5T2dObWZIMnV0NXpXOGttWVo2b3BSUlE0SlI3djRvRkwtNGRmMkJvT09EQTFReWtpVGtzVVF5U1IyUEpQVktkNEkxX0kzTkJMTExSb2hONjdKbEhidGNWdFE?oc=5",
-     "title": "Produksi Minyak Mentah Masih di Bawah 600.000 Bph, RI Sulit Lepas Impor BBM"
-    }
-   ]
-  },
-  {
-   "id": "97787f11bd15",
-   "title": "Bank Besar Eropa dan Asia Kompak Mau Tinggalkan Pusat Data AS, Ini Penyebabnya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T19:20:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUHdJV0lWRHpFaGI3RTlKbVlEQUNRUmZoeDJrTFgzT0VwOEd3TERWOXhISExsa3hpb3FXbmZNVUJKYm1xUFNuSWRpZUZweDZ6NUlaam9kaHpFdkFDSEVGOXpJQUlJSHdYeC10S3VDSGhJeTI4YmRVOXNCSm4zc1VrWmhuSkx6OXFFR2tJcFFnZEdhV0Q3S2xDWmxaQlZVRzRNeFNRa19sZnd0OE05M2JzS1VRN0hVZUhHRkdjM09SYVJYTHFFa0UxU0hB?oc=5",
-     "title": "Bank Besar Eropa dan Asia Kompak Mau Tinggalkan Pusat Data AS, Ini Penyebabnya"
-    }
-   ]
-  },
-  {
-   "id": "307f7881c39f",
-   "title": "LPS Naikkan Bunga, Bank Tak Agresif Kerek Bunga Deposito",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "LPS Naikkan TBP, Bank Belum Agresif Naikkan Bunga",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-02T18:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129570/lps-naikkan-bunga-bank-tak-agresif-kerek-bunga-deposito",
-     "title": "LPS Naikkan Bunga, Bank Tak Agresif Kerek Bunga Deposito"
     }
    ]
   }
