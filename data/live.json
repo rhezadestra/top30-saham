@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T16:07:26+07:00",
+ "updated": "2026-12-03T16:10:26+07:00",
  "window": {
-  "start": "2026-12-02T16:07:26+07:00",
-  "end": "2026-12-03T16:07:26+07:00",
+  "start": "2026-12-02T16:10:26+07:00",
+  "end": "2026-12-03T16:10:26+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 197
+   "items": 148,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 84
+   "items": 85
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 165
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -904,6 +907,30 @@
      "time": "2026-12-02T17:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRFdDTFB6dk5wU1FEMjRvXzZBOWdHb3dZWjBmSlBjOGk4UHZSVnJEeXNHdFVTbkNJQ3Q4OU9mRWxNRHY4WEYyYlJzZFIycldKQnkwdlVRblVZZzdlN3lNZXg3Vk9lYlpkZk9oWUNMUEt4WmxzRHEwZkpfY1N4anIzSUpKV3JZb0xjRDNGQlRKd2RBZEtLVmQxR2RHRmhMa0M0THpWSTBrNmp4WmcxcXlnTFp6TmRpUnhueF94SNIBwgFBVV95cUxQR3J5VG1qdkt1RmUwZG1LcUp1dkYwbHRmMGZNaUlBbkhRejUxWkpQbW1JODFoTnlzV2xHRGVrTWlmeGtia2tTTF96TUtrb3BZR0k1eVU2NlczMHFCOWNISTQyNWJWeG5Pa25icjBQNnZIa3FLUGMzNWlNazgtTXZtRm1rS09ZVElJZ0JHWjFGc3RoV2V2dE5RTWZ3bl9aSnJFM1ZBSGh1S1RNWndfWU9JVFU2SmtmTk5aaXpsekd4TllZQQ?oc=5",
      "title": "Gabriel Rey Mau Jadi Pengendali TRUK, Budi Gunawan Masih Tetap Jadi Pemegang Saham"
+    }
+   ]
+  },
+  {
+   "id": "7f55eefe3fac",
+   "title": "Update Terbaru Kasus Manipulasi Saham, Ini Kabar Dari OJK",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "OJK mengungkap penanganan kasus manipulasi saham, melibatkan DSSA, BREN, dan CUAN. Sanksi administratif dan penegakan hukum",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T14:23:37+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203135236-17-790857/update-terbaru-kasus-manipulasi-saham-ini-kabar-dari-ojk",
+     "title": "Update Terbaru Kasus Manipulasi Saham, Ini Kabar Dari OJK"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T16:08:47+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203160354-17-790928/kasus-manipulasi-saham-dssa-masih-berlanjut-ojk-beri-kabar-terbaru",
+     "title": "Kasus Manipulasi Saham DSSA Masih Berlanjut, OJK Beri Kabar Terbaru"
     }
    ]
   },
@@ -1861,22 +1888,6 @@
    ]
   },
   {
-   "id": "7f55eefe3fac",
-   "title": "Update Terbaru Kasus Manipulasi Saham, Ini Kabar Dari OJK",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK mengungkap penanganan kasus manipulasi saham, melibatkan DSSA, BREN, dan CUAN. Sanksi administratif dan penegakan hukum",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-03T14:23:37+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261203135236-17-790857/update-terbaru-kasus-manipulasi-saham-ini-kabar-dari-ojk",
-     "title": "Update Terbaru Kasus Manipulasi Saham, Ini Kabar Dari OJK"
-    }
-   ]
-  },
-  {
    "id": "c1c24641bcee",
    "title": "Prabowo Instruksikan Reformasi Pasar Modal Sejak Januari, Bakom: Bukan karena MSCI",
    "category": "Regulasi",
@@ -2097,6 +2108,24 @@
      "time": "2026-12-02T16:22:11+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261202162009-17-790558/ojk-tutup-23-gadai-ilegal-ini-daftarnya",
      "title": "OJK Tutup 23 Gadai Ilegal, Ini Daftarnya"
+    }
+   ]
+  },
+  {
+   "id": "e44f2664a309",
+   "title": "Kinerja BBRI Mulai Mengkhawatirkan, Nasib Saham Terancam?",
+   "category": "Kinerja",
+   "tickers": [
+    "BBRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T16:04:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNX1pDakFUNTRqU1M0anBod05FdDBHV3Y0MGV4b1FUQXQ2Nm82d3VNc0Q5NmotMVlnTzYtT1l3clFheTROenJPZnI2QUJwelF1SjZzNjZCTXFLS2dIc253YldxSndmS0hWTU9iTWJCS09YOF82bjhxMTlkcF8zRWgzWUJQcXBOT0lwWmY1NEJjRVk4ZXM?oc=5",
+     "title": "Kinerja BBRI Mulai Mengkhawatirkan, Nasib Saham Terancam?"
     }
    ]
   },
@@ -3916,22 +3945,6 @@
      "time": "2026-12-02T18:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129570/lps-naikkan-bunga-bank-tak-agresif-kerek-bunga-deposito",
      "title": "LPS Naikkan Bunga, Bank Tak Agresif Kerek Bunga Deposito"
-    }
-   ]
-  },
-  {
-   "id": "deaccbb7a9d4",
-   "title": "Warren Buffett Tutup Usia, Kekayaannya Bisa Biayai 8 Bulan APBN RI 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T18:35:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMWhDeDB3dGdqa1lXZ2Z0dFRqTkhwOExYbHVpWXhINU95Y3VJd0VuWWNRNFZLMXpXODE4UFJ4SDBkOUFnOGl3NDAyWGtuSkV1NGNuRnh0RERRdXNHX2toSHNJX0hNdVFfZ1pFb3BJdXJpX3pTVzUtM1VSeWN0ZVhFYXhSZWJtdXMwamVwQTJoNk55eXMtXzNkTmdRWGZmZWx3NUlqczRMVkJoRjZxMktHR2pncjhqM2V4cVA1T05rMA?oc=5",
-     "title": "Warren Buffett Tutup Usia, Kekayaannya Bisa Biayai 8 Bulan APBN RI 2027"
     }
    ]
   }
