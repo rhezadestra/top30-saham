@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T21:58:05+07:00",
+ "updated": "2026-12-03T22:01:06+07:00",
  "window": {
-  "start": "2026-12-02T21:58:05+07:00",
-  "end": "2026-12-03T21:58:05+07:00",
+  "start": "2026-12-02T22:01:06+07:00",
+  "end": "2026-12-03T22:01:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 196
+   "items": 152,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 65,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1358,30 +1365,6 @@
    ]
   },
   {
-   "id": "f0403dce3492",
-   "title": "Perluas Portofolio, Astra Otoparts (AUTO) Pasok Jok Bus DAMRI",
-   "category": "Kinerja",
-   "tickers": [
-    "AUTO"
-   ],
-   "summary": "PT Astra Otoparts Tbk (AUTO memperluas portofolio produk dengan memasok jok untuk bus kelas bisnis milik Perum DAMRI. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T22:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perluas-portofolio-astra-otoparts-auto-pasok-jok-bus-damri",
-     "title": "Perluas Portofolio, Astra Otoparts (AUTO) Pasok Jok Bus DAMRI"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T22:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdENpdldVc2NtSVJhUWNnUzJCVGR4MWkxSVh4ZS1DQVRHRnlYTDdtLTRFTXZ6aWduNVNqQlo2YmMydUJHUEJDRzFUMHZiMGpiSVRYbDJqVndOazd5QkFRak9rTEFwMHpybXU4djZHTGZDM21wOUJwSzM0SklNcFBqeG4wNnVNVzNORHBkb3ZkTlpETGtPSWpNSjV4RVFnd9IBowFBVV95cUxNbzJnZENtMnFfOWl0VERUY0JGU09SOFViTjdiRHdXcll1Y2lhVHJqN1hib0tpckxOMXNtSFpvNTl6NGJEVlVyQ2xuSV9qNDh3V1ZGdVk3S3VDM1hEOVNtVC0wWDJWOEdnXzFBNGZQU013WHBxelZKUWhwZTF6Yjh6RmJXUW4wRzdsTkMwWVlaM19uZU5rTUR3dnBlZFdDa3B5LV9r?oc=5",
-     "title": "Perluas Portofolio, Astra Otoparts (AUTO) Pasok Jok Bus DAMRI"
-    }
-   ]
-  },
-  {
    "id": "43eeaa0e9eea",
    "title": "Saham Rokok Kompak Menghijau dalam Sebulan Terakhir, Ini Pendorongnya",
    "category": "Makro",
@@ -2278,22 +2261,6 @@
      "time": "2026-12-03T06:20:33+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261202173433-17-790603/misi-bebas-hsc-begini-jurus-bank-papan-tengah-tambah-free-float",
      "title": "Misi Bebas HSC, Begini Jurus Bank Papan Tengah Tambah Free Float"
-    }
-   ]
-  },
-  {
-   "id": "3458dfe709f1",
-   "title": "OJK Hentikan 23 Pergadaian Ilegal, Dana Rp970,3 Miliar Diselamatkan",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK Hentikan 23 Pergadaian Ilegal, Dana Rp970,3 Miliar Diselamatkan. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-02T22:00:00+07:00",
-     "url": "https://www.idxchannel.com/news/ojk-hentikan-23-pergadaian-ilegal-dana-rp9703-miliar-diselamatkan",
-     "title": "OJK Hentikan 23 Pergadaian Ilegal, Dana Rp970,3 Miliar Diselamatkan"
     }
    ]
   },
@@ -4030,6 +3997,38 @@
      "time": "2026-12-03T08:33:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLXBkdnNfUGotWnZUZE1JdnRzN1hsREpuM0VQeE5zb3g2V2dVOVpLLXo5eF9TSTEybUdrVnpCRzQxdkdkc3VtRnBwZWRVNlBSckV2ZTZVRjh3OExxbnBPVjlZTUhPLWJaYlp5XzRBYlhGTzBfdUIwMjN5dDB2SjZkSUpIUzhRUEJ3bU8zaUwzcWoyQTNVb29keWhCMUFoSGxxa1BaWV9xZ1Mxb01OLTY5SHFIZ2NPdw?oc=5",
      "title": "Window Dressing Desember 2026: Kejar Saham High Return atau Cari Aman di Blue Chip?"
+    }
+   ]
+  },
+  {
+   "id": "ddcc1d63c0da",
+   "title": "Daftar Bunga Deposito Bank Digital Desember 2026, Tertinggi 9%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Simak suku bunga deposito tertinggi dari bank digital.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T08:25:41+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203070954-17-790664/daftar-bunga-deposito-bank-digital-desember-2026-tertinggi-9",
+     "title": "Daftar Bunga Deposito Bank Digital Desember 2026, Tertinggi 9%"
+    }
+   ]
+  },
+  {
+   "id": "4ff4b473f3bf",
+   "title": "Titik Balik Saham Emiten Grup Bakrie",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T08:13:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9wQjI2SXNzVXU0bXEwY0VZeWpmNm9BbF9SSTIxZHdmNjFDbGRFMnpWelAxR3RKbmFrVUlSZXVlNnlLYkVoZUhVQ1hCOXVTNENsd2U1R1JpemdVQVNjYmRaUk9vNGxRT1lyaVNtYlFtZGZQVldmOVJyWGhn?oc=5",
+     "title": "Titik Balik Saham Emiten Grup Bakrie"
     }
    ]
   }
