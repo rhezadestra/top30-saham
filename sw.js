@@ -1,6 +1,6 @@
 // Service worker Top 30 Berita Saham.
 // Tampilan aplikasi disimpan untuk dibuka offline; data selalu dicoba ambil terbaru dulu.
-const SHELL = "top30-shell-v4";
+const SHELL = "top30-shell-v5";
 const DATA = "top30-data-v3";
 const SHELL_FILES = [
   "./",
