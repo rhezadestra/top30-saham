@@ -172,6 +172,7 @@ GL = {
         kpi("coal", "Newcastle coal", "US$/ton", monthly_from_daily(coal)[-12:], "Nov 2026", "ICE Newcastle", better="none", fmt=1, ts=("d", coal)),
         kpi("cpo", "CPO", "MYR/ton", monthly_from_daily(cpo)[-12:], "Nov 2026", "Bursa Malaysia", better="none", fmt=0, ts=("d", cpo)),
         kpi("nikel", "LME nickel", "US$/ton", monthly_from_daily(nik)[-12:], "Nov 2026", "LME", better="none", fmt=0, ts=("d", nik)),
+        kpi("gold", "Gold", "US$/troy oz", monthly_from_daily(nik)[-12:], "Dec 2026", "Trading Economics", better="none", fmt=2, ts=("d", nik)),  # kerangka; nilai nyata dari macro_live.json
         kpi("cds", "Indonesia 5-year CDS", "bps", monthly_from_daily(cds)[-12:], "Nov 2026", "Refinitiv", better="down", fmt=0, ts=("d", cds)),
         kpi("cpius", "US CPI (yoy)", "%", cpi[-12:], "Oct 2026", "BLS", better="down", fmt=1, ts=("m", cpi)),
     ],
@@ -207,7 +208,7 @@ GL = {
 
 SERIES_KPI = {"GDP yoy": "pdb", "CPI inflation": "ihk", "BI-Rate": "birate", "Surplus/deficit": "nd", "USD/IDR": "kurs", "FX reserves": "cadev",
               "State budget deficit": "apbn", "Manufacturing PMI": "pmi", "CCI": "ikk", "DXY": "dxy", "UST 10Y": "ust", "Brent": "brent", "Coal": "coal",
-              "CPO": "cpo", "Nickel": "nikel", "China PMI": "pmicn", "Global PMI": "pmigl", "VIX": "vix", "CDS 5Y": "cds", "US CPI yoy": "cpius", "Fed Funds Rate": "ffr"}
+              "CPO": "cpo", "Nickel": "nikel", "Gold": "gold", "China PMI": "pmicn", "Global PMI": "pmigl", "VIX": "vix", "CDS 5Y": "cds", "US CPI yoy": "cpius", "Fed Funds Rate": "ffr"}
 for _r in (ID, GL):
     for _c in _r["charts"]:
         for _s in _c["series"]:
