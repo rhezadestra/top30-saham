@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T12:44:25+07:00",
+ "updated": "2026-12-03T12:47:25+07:00",
  "window": {
-  "start": "2026-12-02T12:44:25+07:00",
-  "end": "2026-12-03T12:44:25+07:00",
+  "start": "2026-12-02T12:47:25+07:00",
+  "end": "2026-12-03T12:47:25+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,19 +37,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 201
+   "items": 207
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 63
+   "items": 64
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 54,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
@@ -60,190 +63,198 @@
    "items": 100
   }
  },
- "prevAt": "2026-12-03T11:46:37+07:00",
+ "prevAt": "2026-12-03T12:47:25+07:00",
  "prevRanks": {
-  "079dba2ff2ac": 1,
+  "94ad4262e98f": 1,
   "5f554dbb398f": 2,
   "2842ec128d4b": 3,
-  "055184e7b3b9": 4,
-  "2329e2149448": 5,
-  "90f5bbe1c811": 6,
-  "a8e9f17beb4a": 7,
-  "1f3ef5dc8b3f": 8,
-  "128de7af23c7": 9,
-  "4905a1262428": 10,
-  "f9257465560f": 11,
-  "ed56cb4433e0": 12,
-  "e392f49fec72": 13,
-  "50eb8ce617ae": 14,
-  "5c4c23fd7408": 15,
-  "25ba9abec7ea": 16,
-  "d2450af898cd": 17,
+  "d2450af898cd": 4,
+  "8619be136754": 5,
+  "055184e7b3b9": 6,
+  "2329e2149448": 7,
+  "030879a5fa4c": 8,
+  "a8e9f17beb4a": 9,
+  "1f3ef5dc8b3f": 10,
+  "7c9430095a84": 11,
+  "4905a1262428": 12,
+  "f9257465560f": 13,
+  "ed56cb4433e0": 14,
+  "e392f49fec72": 15,
+  "50eb8ce617ae": 16,
+  "5c4c23fd7408": 17,
   "c0e1401d9868": 18,
   "6639c11ca725": 19,
-  "8619be136754": 20,
-  "b90dcc8746b3": 21,
-  "f30bc4bdbb8e": 22,
-  "adb85230e3d8": 23,
+  "b90dcc8746b3": 20,
+  "f30bc4bdbb8e": 21,
+  "adb85230e3d8": 22,
+  "c8c6daf683ad": 23,
   "3d379f1a699f": 24,
   "f0403dce3492": 25,
   "ae3016223adb": 26,
   "6406522e0123": 27,
   "77452b06e6bf": 28,
-  "f5b828ed5947": 29,
-  "334a8fb11637": 30,
-  "bbaa8204a9ff": 31,
-  "07c769abf3c4": 32,
-  "7ad3fa42c92e": 33,
-  "7d5fe496affb": 34,
-  "f9336734778d": 35,
-  "384875aafff3": 36,
-  "d094f8a120c0": 37,
-  "306d761f4c5f": 38,
-  "3718de960bd6": 39,
-  "a53fdfdddab2": 40,
-  "bf788a62d825": 41,
-  "9a4bd407be18": 42,
-  "5291933f62d3": 43,
-  "10d92d337319": 44,
-  "43f6ffcaa8f8": 45,
-  "7a8e9fc0cf73": 46,
-  "09845411f0e2": 47,
-  "554319d3bf81": 48,
-  "6737f3d92803": 49,
-  "665321bcb6c7": 50,
-  "65d25867521c": 51,
-  "2f661fe8ea07": 52,
-  "030879a5fa4c": 53,
-  "0264f8835fa0": 54,
-  "ac8e5a93958b": 55,
-  "971b3d6276c3": 56,
-  "9c5a7528870f": 57,
-  "cece00eb64f0": 58,
-  "6505f0f8f3ef": 59,
-  "c14c216f97af": 60,
-  "3458dfe709f1": 61,
-  "972b51967c36": 62,
-  "2bc09522622e": 63,
-  "fdf2aa107031": 64,
-  "8cde5cb54e9a": 65,
-  "54508719278e": 66,
-  "308d60ba2fa3": 67,
-  "5ebc8b8f305e": 68,
-  "8a42accbd2a4": 69,
-  "2ca1263fce74": 70,
-  "c368ce88c01c": 71,
-  "cc758a78a661": 72,
-  "54a695430ff7": 73,
-  "983ce5690fce": 74,
-  "635ae7bf1d33": 75,
-  "d32b93c2abda": 76,
-  "de69a8769dc0": 77,
-  "5a41981018ca": 78,
-  "878ce7d7a0f8": 79,
-  "b36d2dd2e35c": 80,
-  "fd456cae1377": 81,
-  "2627dc5254b5": 82,
-  "d14d53e25405": 83,
-  "79d450a11271": 84,
-  "8fea23103427": 85,
-  "b354c0202c37": 86,
-  "21fa29443768": 87,
-  "6b07124a20ec": 88,
-  "6590b682424c": 89,
-  "b28ebb528f0f": 90,
-  "41a0e1303125": 91,
-  "edbd6c7a2522": 92,
-  "fad02053c5fb": 93,
-  "75201c6be76e": 94,
-  "d73c6422d985": 95,
-  "20a7a7acc0ef": 96,
-  "5e017b6c71f9": 97,
-  "9538f19f0e93": 98,
-  "930b9a2141cc": 99,
-  "de44eff0cd2e": 100,
-  "eda087bac6c3": 101,
-  "7fc64d46a25f": 102,
-  "80822651687b": 103,
-  "27c2e3abcd57": 104,
-  "914fdf4b38b8": 105,
-  "715e56e63c41": 106,
-  "90854f50305f": 107,
-  "806033428b81": 108,
-  "6cfd4a4fc72d": 109,
-  "34556b66aa0b": 110,
-  "785c9657be98": 111,
-  "7c9430095a84": 112,
-  "f7d947a89966": 113,
-  "c32544625a0b": 114,
-  "3633eefcfe18": 115,
-  "e31a546c4a19": 116,
-  "4c0675dc86ab": 117,
-  "090772bb87cd": 118,
-  "aaca8918b737": 119,
-  "bfd291681f96": 120,
-  "220e6ee51cd6": 121,
-  "2aaff4967754": 122,
-  "64ade372f58b": 123,
-  "7eba74e9615e": 124,
-  "c36a686be547": 125,
-  "9f3fe53bea1d": 126,
-  "74ac1aae7e03": 127,
-  "4ff4b473f3bf": 128,
-  "ed628b82a611": 129,
-  "e439828d1675": 130,
-  "45c0aa9078ce": 131,
-  "58db29e97263": 132,
-  "8319e369930c": 133,
-  "5cff222b5926": 134,
-  "e25381a05d7b": 135,
-  "de1f8dfd0d8d": 136,
-  "d756c1756492": 137,
-  "b53696e0f8a9": 138,
-  "fae99678b516": 139,
-  "439411733f80": 140,
-  "11be2f31b19b": 141,
-  "593a41383297": 142,
-  "97365d75d3ef": 143,
-  "9a406c592f7f": 144,
-  "283ec686630b": 145,
-  "e273e6e631d1": 146,
-  "97787f11bd15": 147,
-  "307f7881c39f": 148,
-  "deaccbb7a9d4": 149,
-  "a64c1a166344": 150,
-  "3cf406263a3e": 151,
-  "7a2b39c3b67f": 152,
-  "fb4119051339": 153,
-  "58663008b28e": 154,
-  "6dbed70cb81d": 155,
-  "6d08fc2f3a12": 156,
-  "d4b9ed751f78": 157,
-  "c583022c39e5": 158,
-  "3fcdb9525d7c": 159,
-  "a0da28bf38c9": 160,
-  "49f7637400ec": 161,
-  "707f0583bb9c": 162,
-  "39a580d4f5c4": 163,
-  "d3b24ba8415f": 164,
-  "d4d8e0b88f5a": 165,
-  "b79217e82ae0": 166,
-  "5c308b4c153e": 167,
-  "9559cb81738d": 168,
-  "933cc8ec5c6e": 169,
-  "c5157f1a41b7": 170,
-  "01cd4155f762": 171,
-  "ce2860e69e8e": 172,
-  "ccbe455b804b": 173,
-  "08191b7e3a70": 174,
-  "82d5dd4d5418": 175,
-  "83a9007e8a7c": 176,
-  "2f228d2afebd": 177,
-  "b9b1d37ef61f": 178,
-  "edadfc615d65": 179,
-  "fd07e9fdd9b4": 180,
-  "a46c4d9d783a": 181,
-  "cbcc0ef2b617": 182
+  "bbaa8204a9ff": 29,
+  "07c769abf3c4": 30,
+  "7ad3fa42c92e": 31,
+  "7d5fe496affb": 32,
+  "f9336734778d": 33,
+  "384875aafff3": 34,
+  "d094f8a120c0": 35,
+  "c72aee2c88f6": 36,
+  "74fa0384e347": 37,
+  "845cb2545408": 38,
+  "a597042b8d9e": 39,
+  "306d761f4c5f": 40,
+  "3718de960bd6": 41,
+  "a53fdfdddab2": 42,
+  "bf788a62d825": 43,
+  "9a4bd407be18": 44,
+  "5291933f62d3": 45,
+  "10d92d337319": 46,
+  "43f6ffcaa8f8": 47,
+  "7a8e9fc0cf73": 48,
+  "09845411f0e2": 49,
+  "554319d3bf81": 50,
+  "6737f3d92803": 51,
+  "665321bcb6c7": 52,
+  "65d25867521c": 53,
+  "2f661fe8ea07": 54,
+  "0264f8835fa0": 55,
+  "ac8e5a93958b": 56,
+  "71628b60362b": 57,
+  "f20db2187608": 58,
+  "101a1263a3bb": 59,
+  "971b3d6276c3": 60,
+  "9c5a7528870f": 61,
+  "cece00eb64f0": 62,
+  "6505f0f8f3ef": 63,
+  "c14c216f97af": 64,
+  "3458dfe709f1": 65,
+  "972b51967c36": 66,
+  "2bc09522622e": 67,
+  "fdf2aa107031": 68,
+  "8cde5cb54e9a": 69,
+  "af65f9931bf2": 70,
+  "4effd71fd178": 71,
+  "66b9cfdb342a": 72,
+  "54508719278e": 73,
+  "308d60ba2fa3": 74,
+  "5ebc8b8f305e": 75,
+  "5f057794f245": 76,
+  "8a42accbd2a4": 77,
+  "da45408cf5d4": 78,
+  "2ca1263fce74": 79,
+  "c368ce88c01c": 80,
+  "cc758a78a661": 81,
+  "54a695430ff7": 82,
+  "983ce5690fce": 83,
+  "635ae7bf1d33": 84,
+  "d32b93c2abda": 85,
+  "de69a8769dc0": 86,
+  "5a41981018ca": 87,
+  "878ce7d7a0f8": 88,
+  "b36d2dd2e35c": 89,
+  "fd456cae1377": 90,
+  "2627dc5254b5": 91,
+  "d14d53e25405": 92,
+  "79d450a11271": 93,
+  "8fea23103427": 94,
+  "b354c0202c37": 95,
+  "21fa29443768": 96,
+  "6b07124a20ec": 97,
+  "6590b682424c": 98,
+  "b28ebb528f0f": 99,
+  "41a0e1303125": 100,
+  "edbd6c7a2522": 101,
+  "fad02053c5fb": 102,
+  "75201c6be76e": 103,
+  "d73c6422d985": 104,
+  "20a7a7acc0ef": 105,
+  "5e017b6c71f9": 106,
+  "9538f19f0e93": 107,
+  "930b9a2141cc": 108,
+  "de44eff0cd2e": 109,
+  "eda087bac6c3": 110,
+  "7fc64d46a25f": 111,
+  "80822651687b": 112,
+  "27c2e3abcd57": 113,
+  "831d85c058b1": 114,
+  "0eb6a427c823": 115,
+  "e14940d2dbb9": 116,
+  "8d7221027488": 117,
+  "ef46da9bdd39": 118,
+  "715e56e63c41": 119,
+  "90854f50305f": 120,
+  "806033428b81": 121,
+  "6cfd4a4fc72d": 122,
+  "34556b66aa0b": 123,
+  "785c9657be98": 124,
+  "f7d947a89966": 125,
+  "c32544625a0b": 126,
+  "3633eefcfe18": 127,
+  "e31a546c4a19": 128,
+  "4c0675dc86ab": 129,
+  "090772bb87cd": 130,
+  "aaca8918b737": 131,
+  "bfd291681f96": 132,
+  "220e6ee51cd6": 133,
+  "2aaff4967754": 134,
+  "64ade372f58b": 135,
+  "7eba74e9615e": 136,
+  "c36a686be547": 137,
+  "9f3fe53bea1d": 138,
+  "74ac1aae7e03": 139,
+  "4ff4b473f3bf": 140,
+  "ed628b82a611": 141,
+  "e439828d1675": 142,
+  "45c0aa9078ce": 143,
+  "58db29e97263": 144,
+  "8319e369930c": 145,
+  "5cff222b5926": 146,
+  "e25381a05d7b": 147,
+  "de1f8dfd0d8d": 148,
+  "d756c1756492": 149,
+  "b53696e0f8a9": 150,
+  "fae99678b516": 151,
+  "439411733f80": 152,
+  "11be2f31b19b": 153,
+  "593a41383297": 154,
+  "97365d75d3ef": 155,
+  "9a406c592f7f": 156,
+  "283ec686630b": 157,
+  "e273e6e631d1": 158,
+  "97787f11bd15": 159,
+  "307f7881c39f": 160,
+  "deaccbb7a9d4": 161,
+  "a64c1a166344": 162,
+  "3cf406263a3e": 163,
+  "7a2b39c3b67f": 164,
+  "fb4119051339": 165,
+  "58663008b28e": 166,
+  "6dbed70cb81d": 167,
+  "6d08fc2f3a12": 168,
+  "d4b9ed751f78": 169,
+  "c583022c39e5": 170,
+  "3fcdb9525d7c": 171,
+  "a0da28bf38c9": 172,
+  "49f7637400ec": 173,
+  "707f0583bb9c": 174,
+  "39a580d4f5c4": 175,
+  "d3b24ba8415f": 176,
+  "d4d8e0b88f5a": 177,
+  "b79217e82ae0": 178,
+  "5c308b4c153e": 179,
+  "9559cb81738d": 180,
+  "933cc8ec5c6e": 181,
+  "c5157f1a41b7": 182,
+  "01cd4155f762": 183,
+  "ce2860e69e8e": 184,
+  "ccbe455b804b": 185,
+  "08191b7e3a70": 186,
+  "82d5dd4d5418": 187,
+  "83a9007e8a7c": 188,
+  "2f228d2afebd": 189,
+  "b9b1d37ef61f": 190
  },
  "topics": [
   {
@@ -339,6 +350,43 @@
    ]
   },
   {
+   "id": "055184e7b3b9",
+   "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "OCBC",
+    "NISP"
+   ],
+   "summary": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T06:06:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVy1MdVR1cC1DUDlSNkNtNGNfY0pXaGJkakNMTVdHZlcxVkt4Q08zZ3dtcDdwMFdBeUhESC03ZTVfcWhNNVM0blZBUHBobEtCLXkyZUlkakl2dVVZV0J1b1JvNDJKbm5kUzFJVXBqSXdnSXJ5ZXRIeVhBSzV2QW9pYk04QzJiTkswWk42dXRYYktLWVNDa3NvN0FFR2JLWnJVY0Q0RXZDSnJBcFYyUE5JXzZOSlUxN2JL?oc=5",
+     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T06:06:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOelVEVzUwaXJjT1R0RnZpckNKWk42czhKd1lqNDRPZ3dZQVRrQnpkN2VaZHBjc2FZX1hXZWZuWThLYTNGX0FKMURMLXpVUGVLNDZLcHlNOXJ0R2d3VHhMSU03RGtxMjZ4cGtkdE9yYUhkbVdjQlA0X0dYMHh6SW1JbURVeWg5V3NfOXg1YUpqeWhtai1hTTlfaGwyOW0ySkZ2RXRnMTFsOWhDY21IR01LVy1yZ0dSVEU?oc=5",
+     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T09:20:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ocbc-nisp-batalkan-rencana-akuisisi-saham-ekuator-swarna-investama",
+     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T09:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTWNWTXR2YzNPY01TOFF3Si0wdDZrYk1rVjVYbUxSQmV4VXFNQ3dtclFlTkF0TlE1OGdWbWc3ajFBOTB6T1ktQXNmVmFGNGxfUUNYOVBQOFBMNDNPOThpYnlVU3VwNEJmMEg1SDd4cm9KT0JmRU5aR3ZNYTB1QXV6YWtYMHNHLTYzRlU1Y29ZOWZCOFFpUldiUW5xbDV5RVNLREdtYUtaRUzSAa4BQVVfeXFMT2ZGTkdZVzN0TmxQWlRoMGdvUURVS0NUTVc0b3VWUE96dE5qVjJRX1hyRnlwdTVacnVROWlmYXhlakRCOThXQmZqd2xmd21OQl8zd242Q2N3dHp1NG93MXZZcmh5WFJMVERLMW85aDdkX1BsS3BhU1N5dVNwdWJCN2hBQ1JxVFllNjRjWDZFREhmRGJGOFpDNExFcjJfb1RKekotR2ZMY0NDd0lpZExn?oc=5",
+     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
+    }
+   ]
+  },
+  {
    "id": "d2450af898cd",
    "title": "Dyandra (DYAN) Perkuat Posisi sebagai Pemilik Amaris Hotel Pekanbaru",
    "category": "Kinerja",
@@ -401,37 +449,6 @@
      "time": "2026-12-03T12:17:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdkFibk5OeXozdXYteW9hUkU4SzJrT3JWVHhET25ka2ZvM1NlRVRDYmRrX2R5Xzdvb1Zlc0NVRFZxNkMzTDhfU0NKbUFUZklySGpYYTB1V3FHaE9YOU00Z0JsamRIbkMyd2d0OWIyQjl5dFg4anNZM1BhbUpyUWx0dWJB?oc=5",
      "title": "Momentum Pemulihan Saham Bank Mandiri (BMRI)"
-    }
-   ]
-  },
-  {
-   "id": "055184e7b3b9",
-   "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "OCBC",
-    "NISP"
-   ],
-   "summary": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T06:06:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVy1MdVR1cC1DUDlSNkNtNGNfY0pXaGJkakNMTVdHZlcxVkt4Q08zZ3dtcDdwMFdBeUhESC03ZTVfcWhNNVM0blZBUHBobEtCLXkyZUlkakl2dVVZV0J1b1JvNDJKbm5kUzFJVXBqSXdnSXJ5ZXRIeVhBSzV2QW9pYk04QzJiTkswWk42dXRYYktLWVNDa3NvN0FFR2JLWnJVY0Q0RXZDSnJBcFYyUE5JXzZOSlUxN2JL?oc=5",
-     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T06:06:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOelVEVzUwaXJjT1R0RnZpckNKWk42czhKd1lqNDRPZ3dZQVRrQnpkN2VaZHBjc2FZX1hXZWZuWThLYTNGX0FKMURMLXpVUGVLNDZLcHlNOXJ0R2d3VHhMSU03RGtxMjZ4cGtkdE9yYUhkbVdjQlA0X0dYMHh6SW1JbURVeWg5V3NfOXg1YUpqeWhtai1hTTlfaGwyOW0ySkZ2RXRnMTFsOWhDY21IR01LVy1yZ0dSVEU?oc=5",
-     "title": "OCBC Batal Akuisisi Ekuator Swarna Investama yang Sahamnya Dimiliki Juga oleh Pandu"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T09:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ocbc-nisp-batalkan-rencana-akuisisi-saham-ekuator-swarna-investama",
-     "title": "OCBC (NISP) Batalkan Rencana Akuisisi Saham Ekuator Swarna Investama"
     }
    ]
   },
@@ -873,6 +890,28 @@
    ]
   },
   {
+   "id": "f20db2187608",
+   "title": "Belajar dari Turki, Ini Pelajaran bagi Indonesia Menghadapi Peringatan MSCI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Belajar dari Turki, Ini Pelajaran bagi Indonesia Menghadapi Peringatan MSCI. (Foto: MSCI)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T12:08:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/belajar-dari-turki-ini-pelajaran-bagi-indonesia-menghadapi-peringatan-msci",
+     "title": "Belajar dari Turki, Ini Pelajaran bagi Indonesia Menghadapi Peringatan MSCI"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T12:08:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNX2tObnVCTUJRUHVHZ0l3TklEZXRtVUUxVmduYlNuNF9qWDE3Tm8xSHRqM19LWV9wbjJZQkVyNGN6NDFkVzBtNVhnRHE4bkswNmg4SWlOQUtYb2V5bVVieWtfVU9LYzVRQ0xPRGNJWFM3dTYxWTkxNC0xbmhFYlU2MzBfNkV3dlVJMDB3MmxLbE9TeE5pd2pfdVlyRjN1SmxtbkRLemZXZkRZQnZ0N3g4bkVTc9IBuAFBVV95cUxONTFWeU45ZU5nN0dNMG1VVGplb0dkeVpadVk4dGpIQWxBSDZaNXF5eGlvdkF5N3BLNml6VXk3M0hxUFNGWFZXUnBDNmhCN3RpczFIS2w1MkNTb2RBYmpHUXJjNk82cDF5NmRwNFFDSi1OeG5lMDhXWERreHRVcVBpUHEzUG80TXVrcUU2X0dOT3VDcW1tWHdQd0sxMVBnaENVZmg1U2NDOU5nZHgwV2FhaVlZUnBYSEZq?oc=5",
+     "title": "Belajar dari Turki, Ini Pelajaran bagi Indonesia Menghadapi Peringatan MSCI"
+    }
+   ]
+  },
+  {
    "id": "adb85230e3d8",
    "title": "OJK Cabut Izin Usaha Koperasi LKM Agribisnis Mekar Arum",
    "category": "Regulasi",
@@ -891,6 +930,54 @@
      "time": "2026-12-02T20:34:37+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQd19VMTNYS2NkUVFvMENtRlJUeWRjamR4cU5hMXhoYWtiTGVvWFgtQ2xRYlRnRFcwZlQzRnVJQ1FLSkpQWXAxZ3NJeWJhN204aGJhUmFjc0FZaWVuWmNWcmpoS18xcG40eHVWd3ZINDdxcU9mWDk5WkYzOTVtX0xZc1Zvc05RQmR3OWNjTEVTSFRWQUV4?oc=5",
      "title": "OJK Cabut Izin Usaha Koperasi LKM Agribisnis Mekar Arum"
+    }
+   ]
+  },
+  {
+   "id": "5f057794f245",
+   "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara",
+   "category": "Kinerja",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T11:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/berstatus-dormant-wskt-bubarkan-cucu-usaha-waskita-bali-mandara",
+     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T11:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOTZ0MzBOcWVQeXNiZnZILWM2dDN4Y1VqaThGMjNwaS1PMEk2WV9UYTQ0MHhDREt1SFB4QlhvX25EZmtKamZrb21XRm1IVll4a1h1RndUUkdnbzIzelp1dVhZc2hueFdIZHBYQUY4LTdEam8wcUdmSXRKMW40RFgyVDFkaDFNVHVGdkZkN0pXajUyRTFLV202U0xMN1l5LWRMRVFOWg?oc=5",
+     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
+    }
+   ]
+  },
+  {
+   "id": "da45408cf5d4",
+   "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS",
+   "category": "Kinerja",
+   "tickers": [
+    "DOID"
+   ],
+   "summary": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS (Foto: dok BUMA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T10:33:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/direktur-buma-doid-dian-paramita-mengundurkan-diri-manajemen-jadwalkan-rups",
+     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T10:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcFpPNEFkcnVsWGlScUJOZWJCcHZEdktLRnRYN1pWZThBVERGQW9tTzR2aDRqYkgwTWVHS0dSTVY5V05HZXZ5Smw0N1QtMVJNbU1QXzhrMmZNVmx3eDJibURrRmVRaHlRei00Q01acEY3WEZEanZ4TkVrWHBBSURld2tiRlQzMTFTRTBCUjJUZC1jMkNHSFk5Mkt4a2RhSVBQeFpQd1E1c01XU3JyVzFRRk52ZTTSAboBQVVfeXFMUHM0dUFGaWM4aVZabWVtVDRPdk9oMEZNNDBuMXZrVXNQWFJaRzhib0xRUmZOenM3VDI5ZDZ6WGdlVWpuTmFKaXRETDdiYy1zQXZSX2J6M2VUZHcxQXpENDlFaW80Z1plZjVnU3pORTZydG9pTmd0UVdTc1lSLVV0S1V3QVdxOEpoVUhCMVp1VEZZYVBBd0NsVU9zY1BEZVZ5aElpNmlTRW1PWl9pQW9fTUJLcWhFLVU5VWtn?oc=5",
+     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
     }
    ]
   },
@@ -1049,6 +1136,28 @@
      "time": "2026-12-03T10:42:14+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261203103957-17-790760/dunia-ubah-peta-investasi-rosan-ungkap-kebangkitan-ekonomi-asia",
      "title": "Dunia Ubah Peta Investasi, Rosan Ungkap Kebangkitan Ekonomi Asia"
+    }
+   ]
+  },
+  {
+   "id": "220e6ee51cd6",
+   "title": "Reli Bursa Asia Mulai Kehilangan Tenaga, Ekspektasi Kenaikan Bunga The Fed Tekan Sentimen",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Reli Bursa Asia Mulai Kehilangan Tenaga, Ekspektasi Kenaikan Bunga The Fed Tekan Sentimen. (Foto: Reuters)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T09:07:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/reli-bursa-asia-mulai-kehilangan-tenaga-ekspektasi-kenaikan-bunga-the-fed-tekan-sentimen",
+     "title": "Reli Bursa Asia Mulai Kehilangan Tenaga, Ekspektasi Kenaikan Bunga The Fed Tekan Sentimen"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T09:07:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRXhyZnhfWjNhal9yblNlLXdKRmhFOHRKLWZzNC1VQlIwMXJhcWRRd2RTR2FQUmJ4LWVvRTNqNk5EdjJfSXpSX2x1VUNOVkZ5MDQ5aXpyNHRMZENGZ1VjVXctV0IydG02M0lqd25hSlBudGNQNkpNdHFhdFVjZFR2bW15QVhhd19RbDlocmc5S2MtY01PcWpSTTU0UkQyUDVvZlp5MUpvTEY0SVpjRkppZkd0blByUFpoa0tWdGs1SllsWDdvTmfSAcsBQVVfeXFMTmhGQ2N6RkdSN2FvZTV5eXdpbHFGdnNZWERhai12bW5XQ3dlNVZVdWNxTGRSUmItOW9tZzRNTXVLeTQya19acmJWb2QzZmc3RFlHUGZ0bDNBWjZDNWFSWTZyTlMyRnFUSFlPUWZ3S0FCUEhwNTh6Q3J3a0NzeG9pQUN0aWstenNIT2Q2NlY2UjZKUlJQWnFBYU51YXZ5enR2LVQ2UkM0cjczdEdqa0dZOTFRZ09melk3a3dFZHlFVHNLN3R2UEFPcDRORjQ?oc=5",
+     "title": "Reli Bursa Asia Mulai Kehilangan Tenaga, Ekspektasi Kenaikan Bunga The Fed Tekan Sentimen"
     }
    ]
   },
@@ -1554,22 +1663,6 @@
    ]
   },
   {
-   "id": "f20db2187608",
-   "title": "Belajar dari Turki, Ini Pelajaran bagi Indonesia Menghadapi Peringatan MSCI",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Belajar dari Turki, Ini Pelajaran bagi Indonesia Menghadapi Peringatan MSCI. (Foto: MSCI)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T12:08:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/belajar-dari-turki-ini-pelajaran-bagi-indonesia-menghadapi-peringatan-msci",
-     "title": "Belajar dari Turki, Ini Pelajaran bagi Indonesia Menghadapi Peringatan MSCI"
-    }
-   ]
-  },
-  {
    "id": "101a1263a3bb",
    "title": "Berlaku Desember 2026, Tarif Bunga Sanksi Pajak Makin Mahal",
    "category": "Regulasi",
@@ -1846,24 +1939,6 @@
    ]
   },
   {
-   "id": "5f057794f245",
-   "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara",
-   "category": "Kinerja",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T11:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/berstatus-dormant-wskt-bubarkan-cucu-usaha-waskita-bali-mandara",
-     "title": "Berstatus Dormant, WSKT Bubarkan Cucu Usaha Waskita Bali Mandara"
-    }
-   ]
-  },
-  {
    "id": "8a42accbd2a4",
    "title": "BTN (BBTN) Rampungkan Pengalihan Aset Kredit Bank SMBC Rp7,46 Triliun",
    "category": "Kinerja",
@@ -1878,24 +1953,6 @@
      "time": "2026-12-03T10:57:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOV2YzMzZKYUhKRHEyc0t6cl9jR3pSRi1QVlBaUXdXVmt3bEtndXAyNnRPVnluSEtiQjVIUjR2LVBMWEJXYzZNTUNzUUhlU3hlS3Y2OFJfbjlYY3pUcUNaRXZvUEdYQzhvUVFoVnFzU1lTSXZRUnFqdXEwN3NNTWt1V3ZpSG5QX1BpYm4yQXE3ZE03U2V1TXJ0YVhZcnVyNFl6SXVHQjlyOTBkRHh6NTF5NGdzMEdRdmxJb1F4Ug?oc=5",
      "title": "BTN (BBTN) Rampungkan Pengalihan Aset Kredit Bank SMBC Rp7,46 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "da45408cf5d4",
-   "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS",
-   "category": "Kinerja",
-   "tickers": [
-    "DOID"
-   ],
-   "summary": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS (Foto: dok BUMA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T10:33:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/direktur-buma-doid-dian-paramita-mengundurkan-diri-manajemen-jadwalkan-rups",
-     "title": "Direktur BUMA (DOID) Dian Paramita Mengundurkan Diri, Manajemen Jadwalkan RUPS"
     }
    ]
   },
@@ -2487,6 +2544,22 @@
    ]
   },
   {
+   "id": "51688ad60c6b",
+   "title": "Garuda Indonesia dan Pelita Air Segera Disatukan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "BP BUMN dan Danantara Indonesia percepat konsolidasi Garuda Indonesia dan Pelita Air untuk tingkatkan daya saing industri penerbangan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-03T12:45:58+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261203124219-17-790821/garuda-indonesia-dan-pelita-air-segera-disatukan",
+     "title": "Garuda Indonesia dan Pelita Air Segera Disatukan"
+    }
+   ]
+  },
+  {
    "id": "831d85c058b1",
    "title": "Prabowo Buka Peluang Swasta Kelola Pelabuhan hingga Bandara, Hotel BUMN Dijual",
    "category": "Makro",
@@ -2791,18 +2864,18 @@
    ]
   },
   {
-   "id": "220e6ee51cd6",
-   "title": "Reli Bursa Asia Mulai Kehilangan Tenaga, Ekspektasi Kenaikan Bunga The Fed Tekan Sentimen",
+   "id": "7b67d18494dc",
+   "title": "Ekspor Lebih Besar, Surplus Dagang Indonesia Justru Makin Tipis",
    "category": "Makro",
    "tickers": [],
-   "summary": "Reli Bursa Asia Mulai Kehilangan Tenaga, Ekspektasi Kenaikan Bunga The Fed Tekan Sentimen. (Foto: Reuters)",
-   "summaryFrom": "IDX Channel",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-03T09:07:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/reli-bursa-asia-mulai-kehilangan-tenaga-ekspektasi-kenaikan-bunga-the-fed-tekan-sentimen",
-     "title": "Reli Bursa Asia Mulai Kehilangan Tenaga, Ekspektasi Kenaikan Bunga The Fed Tekan Sentimen"
+     "time": "2026-12-03T09:36:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTFRQNXoySlpjNS14c05MVlVpcWtTVlRDWE5lV0NlMmF6WlVpTjdCbEcwQVdsaXZvN2ZuUlBvSENJdVhIdHFtamFJd3B6anp3Q2NZVFlXWHU1UHFFRzdNRm12cHlzR25hT2ZxOTl5LVBfbkx3cDgyMl9yTDdlM0NoQnF2RUpxQ2I1OFUxdGN3T2lxaktMc1g1azFYcXpDcDZY0gGmAUFVX3lxTE54UnU3cTh0ZkNRRVpfdHVyelVKOHJHX09UWmxTbmJ6dkZxMWJNQWdOcGxGN25GYTJPYk40ZTU1NG13VU9weG4tZHcwMDdINkZIMm03QXh0aWJ0MzVBTVkxN1dHX1FQTExlYmJhRjk0WVlza0pDSXlLdENjbDZKeDdLN1E3b04wamZFMTNoRUY2ZVZIa0V4YTNSNDhUa2ZGdS1oeUlDdHc?oc=5",
+     "title": "Ekspor Lebih Besar, Surplus Dagang Indonesia Justru Makin Tipis"
     }
    ]
   },
@@ -3699,22 +3772,6 @@
      "time": "2026-12-02T13:00:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0ySll4cUtnSWM2UUEwSHJWVnZQWi02cFBDV0tlN3NNZTM3WlVaTkJWQW94eDk5VWRZTDRKdEhIMFJYdWcxaXl6aEpzSUtwb09mRkZaQk9ES0xxVXhTLUNJc1pvRjJDZE00T1lYTFgtWmFXZlRXckhiaGl4RQ?oc=5",
      "title": "3 Saham Besar Jor-Joran Ditendang Asing"
-    }
-   ]
-  },
-  {
-   "id": "b9b1d37ef61f",
-   "title": "Prabowo Sebut RI Sudah 3 Tahun Setop Impor Beras, Kini Mulai Ekspor",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T12:45:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLVpQX1dxZm1Qekt1SHlMeUEtWFBrMlVoS09DM1BGa0FWaFRXOEJPajhfRkhOUll5MnZWVlpMQ1IxXzczY1NuRXRka0pJT2lkWks5OWRHM3h3QjNCS3RlQXVXZFNKb1h4WmpvMmFoTFpUZDRocEFJOVozb3pRVVdQRVYySmVyVVp4WEJGRU9NZlJGVkhjX19OYnRNTDVjQkZSYXFad19oZWV0bUVIQms5UXp5WFd6RWVPLUE?oc=5",
-     "title": "Prabowo Sebut RI Sudah 3 Tahun Setop Impor Beras, Kini Mulai Ekspor"
     }
    ]
   }
