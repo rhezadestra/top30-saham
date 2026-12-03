@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-03T13:08:26+07:00",
+ "updated": "2026-12-03T13:11:25+07:00",
  "window": {
-  "start": "2026-12-02T13:08:26+07:00",
-  "end": "2026-12-03T13:08:26+07:00",
+  "start": "2026-12-02T13:11:25+07:00",
+  "end": "2026-12-03T13:11:25+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 203
+   "items": 156,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 65
+   "items": 66
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 162
+   "items": 163
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -416,6 +419,36 @@
    ]
   },
   {
+   "id": "b90dcc8746b3",
+   "title": "Astra Agro (AALI) Lanjutkan Aksi Buyback Saham, Siapkan Dana Rp400 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "AALI"
+   ],
+   "summary": "PT Astra Agro Lestari Tbk (AALI) kembali melanjutkan aksi pembelian kembali saham (share buyback) dengan menyiapkan dana maksimal Rp400 miliar. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T06:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/astra-agro-aali-lanjutkan-aksi-buyback-saham-siapkan-dana-rp400-miliar",
+     "title": "Astra Agro (AALI) Lanjutkan Aksi Buyback Saham, Siapkan Dana Rp400 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T06:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcGF1WVN3TlZON2VTQzNjanNCNDRSUlN1T1F1WU03Sy1RSXFWcDEwX2UxV1B0WndNZ3B3c3BBR3FjZEdTYUk1Y1RYb2xleGtfeUxGdFAwM0hqOGRMTHZpOU5oanA2SURwbWc5REhfZ0oyMmU4SnhfbGVvS2lKZXJheVgwamhMc0J6MEZGTmlZbjF1X0FuLXVfb0N0UUIycFhudkZhQm1lbmd1UC1BVnfSAbMBQVVfeXFMTk9DSmNxUy1Ra0VsWDR6a0V4VHdUVGFXRGJBTGJvSkNfZlhCSklHclZWUW5ocDF0Y0xUdU1KdWVGaFp5MzhuUVdQRlBsX2c1NnJyNUNXN0MwVE05TENUTjdJTTkzdGZyclVycG9hUkNGTFZkMmM2WmZtc2tjLUNxYXM1VmhIaXNoOTZsTGJjcTlhNnllbE1lUlFueEtnbm5rTTU5aFVwRzA4Q1FIZC1LamVNYTQ?oc=5",
+     "title": "Astra Agro (AALI) Lanjutkan Aksi Buyback Saham, Siapkan Dana Rp400 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-03T13:03:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTEdfeGJUcFJWb3Z2WjV6bWRLc09pX0NlOGVrTFNmM05aLTU3MU8zZzBqdkRSTHNiVWtiUXBQOGhkQnpYNWxhWUV6eUFlWlkwU096WGRydG44UDhuM0loazY2b1prOFdEeHRHM2F3THAtN2hlLWs1T3RIaE5SZlBPRlpSaEtyVU5hMTJra2lxMUhIQzdtb04wOENYWjBoLWROZGxaa1hESU5QTFVWaDJkUWIyUnhBMm_SAa8BQVVfeXFMTTgzQ2hXTFRaS2JDUnpOeWxBLXpfb3JVME53aTFqMzZJQXcxOUNzNW9pbTYyck1xOHFHd3R1Z3ZMc0d3ejhvQlUxV2FoTEdNblpWTEdRcmZQajJoeExZMklGa2ZoWUlscHN6QjJ2eEpWRHd6YmZnVFlJeldaYUxYNzFlVUpxYXRvUE0wNF9zODByLWV0WWRCWGVPTHd5SzlwVGdqRHV2OS16ZVdvT2hIMA?oc=5",
+     "title": "Astra Agro Lestari (AALI) Siapkan Buyback Saham Rp 400 Miliar hingga Februari 2027"
+    }
+   ]
+  },
+  {
    "id": "8619be136754",
    "title": "Bank Mandiri (BMRI) Siapkan Rp 1 Triliun untuk Lunasi Obligasi Desember 2026",
    "category": "Aksi korporasi",
@@ -595,28 +628,6 @@
      "time": "2026-12-03T08:25:41+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261203070954-17-790664/daftar-bunga-deposito-bank-digital-desember-2026-tertinggi-9",
      "title": "Daftar Bunga Deposito Bank Digital Desember 2026, Tertinggi 9%"
-    }
-   ]
-  },
-  {
-   "id": "f9257465560f",
-   "title": "15 Bank Tutup, LPS Bayar Klaim Simpanan Nasabah Rp655 Miliar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "LPS telah membayarkan klaim simpanan Rp655,76 miliar untuk 60.889 rekening nasabah dari 15 BPR/BPRS yang dicabut izin usahanya.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-02T13:10:57+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261202124356-17-790460/15-bank-tutup-lps-bayar-klaim-simpanan-nasabah-rp655-miliar",
-     "title": "15 Bank Tutup, LPS Bayar Klaim Simpanan Nasabah Rp655 Miliar"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-02T15:53:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMndDVzZMREVoNlZ6WGlIRkoyNWJ6bkNaZWtaaW5fdUJCLWtRT0hMRjNUcjhEMEoteVRhSnE2TWI2ZFZWcHlndElOcDk1MWNUaHNqamFYX05CSmdQQWFScUdRb1JSY1dodDhiTFQ4S1IwVzZic3ZhdHo2S1JOa0QwYkJOYTRxaXNES211U3NpaUlmWWRERk55aHhZLTE4SGlqZ2hwWHZrWklZWkhRckM1S0FpVmdoWS0xZUE?oc=5",
-     "title": "LPS Bayar Klaim Rp655,7 Miliar ke Nasabah Imbas Penutupan 15 Bank"
     }
    ]
   },
@@ -847,30 +858,6 @@
      "time": "2026-12-02T14:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcWdnSnhhazhfX2NScm1XOUFPSURsMEZNb0J0aHEyekJLLTA5SFdseElFWUd3bkFCWTM4T2ZDQW9UQjNydk1lZTBzX3FwZ3ZhMDkxMzFuYXFvcDFKSllvZC1DUXBOS256dlU3Sm93WC00YWstbWp2UDRXRXZNUVJISXd2ZG5WWW9HaUZMNnZEeUdHcnBnSHfSAZgBQVVfeXFMTmo4eDNxdVNvbmxVdGZUWEdCM0x5UlFfMHBCR2dSanpSOHBzclpBYjk4a043cEhOaGV6OXBjejlXY0pCM1dQZC1uVUczNWNwSmNEQl9yNTJCRWlpQmtuQ0NJME0tQkxwOXRDM216aVNQVDV4TzJJZlBKdjcwSXNBMHBHME5rblFsOVZQMlFpejVCYTZIODNHcGs?oc=5",
      "title": "Warren Buffett Berpulang, Ini Tiga Saham Favoritnya"
-    }
-   ]
-  },
-  {
-   "id": "b90dcc8746b3",
-   "title": "Astra Agro (AALI) Lanjutkan Aksi Buyback Saham, Siapkan Dana Rp400 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "AALI"
-   ],
-   "summary": "PT Astra Agro Lestari Tbk (AALI) kembali melanjutkan aksi pembelian kembali saham (share buyback) dengan menyiapkan dana maksimal Rp400 miliar. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T06:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/astra-agro-aali-lanjutkan-aksi-buyback-saham-siapkan-dana-rp400-miliar",
-     "title": "Astra Agro (AALI) Lanjutkan Aksi Buyback Saham, Siapkan Dana Rp400 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcGF1WVN3TlZON2VTQzNjanNCNDRSUlN1T1F1WU03Sy1RSXFWcDEwX2UxV1B0WndNZ3B3c3BBR3FjZEdTYUk1Y1RYb2xleGtfeUxGdFAwM0hqOGRMTHZpOU5oanA2SURwbWc5REhfZ0oyMmU4SnhfbGVvS2lKZXJheVgwamhMc0J6MEZGTmlZbjF1X0FuLXVfb0N0UUIycFhudkZhQm1lbmd1UC1BVnfSAbMBQVVfeXFMTk9DSmNxUy1Ra0VsWDR6a0V4VHdUVGFXRGJBTGJvSkNfZlhCSklHclZWUW5ocDF0Y0xUdU1KdWVGaFp5MzhuUVdQRlBsX2c1NnJyNUNXN0MwVE05TENUTjdJTTkzdGZyclVycG9hUkNGTFZkMmM2WmZtc2tjLUNxYXM1VmhIaXNoOTZsTGJjcTlhNnllbE1lUlFueEtnbm5rTTU5aFVwRzA4Q1FIZC1LamVNYTQ?oc=5",
-     "title": "Astra Agro (AALI) Lanjutkan Aksi Buyback Saham, Siapkan Dana Rp400 Miliar"
     }
    ]
   },
@@ -1848,6 +1835,24 @@
    ]
   },
   {
+   "id": "d34060b0167d",
+   "title": "BBCA Sempat Diburu Asing Berhari-hari Akhirnya Nyerah Juga",
+   "category": "Kinerja",
+   "tickers": [
+    "BBCA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T13:04:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRVRWYXV1SzVIejZVUnJ0UHc4TGZpcE50dVhxeW91cWJJdXZTQjFOWVZ3WnVUZUdtdThxRFNNRlM2Tnh0OHlJbjB5Q3cxejBGQlNCdXBEZ3B4ZFRfTzc1TUkzSVA2eGZNNVhuUU9oMTZvWXY4dGpsdzc1c2R6dFRCX3N0QlNRYVJ6QjNmUmxfRC1GWlpaZ3c?oc=5",
+     "title": "BBCA Sempat Diburu Asing Berhari-hari Akhirnya Nyerah Juga"
+    }
+   ]
+  },
+  {
    "id": "af65f9931bf2",
    "title": "Allo Bank Bidik Pertumbuhan Kredit Hingga 20% pada 2027, Andalkan Direct Lending",
    "category": "Kinerja",
@@ -2549,6 +2554,22 @@
      "time": "2026-12-02T13:48:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWk9naVhwSGRIYXZMb0E3LVZXRVB3bTJkOXR3X2lqZzRwUmRUaGY4cWlLVXVvZzhCc0ZnNUVHYWpKT2dXa08zZ3FQUlhLMEd0QjY3MHRzMkpfZGN3VTM3VDkybjd4SmhLOUpETjdyYlIyZFRDODNtbjhSR1c3b09jU01COVVWTjdjVXZqcU1aN1l2bFZ6d1NoSzRndm5INWFGWW9uaU44Ui1sR0psVE1WX2lia9IBqwFBVV95cUxQOFlsMTRmMUh4ZUx4TDFqUjRWV2J2SUVaaWVSOGVrSVp6bDIyZkR6OENsNUplVG03d2t6MDlUNEhDbmszR090VXJ3TWVZazlXOXlfMUY2S1ZNXzdWLTh4czNxamhrbzU4a0sxY19lX2RzZjFnWlMzei1fcnp3UnJfOXJsUnZsQzViVjhjbFFBRUdPQldFOEdHTTVQN1RiZFI2QllsZ0VZdmF0aW8?oc=5",
      "title": "Pendapatan Emiten Menara Kompak Naik hingga Kuartal III-2026, Ini Pendorongnya"
+    }
+   ]
+  },
+  {
+   "id": "90148ad7489e",
+   "title": "Kenali Corporate Action : Aksi Perusahaan yang Wajib Dipantau Pemegang Saham",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T13:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNERxRFNVcWk3S2w5REUtUnc0dFFZemM3aGYtVVJZYnhFS1kzbnp4UmxVQWI1VE90ZTlXZGV2N2dsaEdvVmgyWXRzaXlxMWhkaFhpTzBlc05sclZpNEFYamZRZUhwVDFLYVAwZjFkV1ZQekNvOGFIa1lDQ0lKTzd2S1VPRzd0eWkwV2l4X2pDQkNIbWp2V28xdVRyNFBhZE9GOGxTYUYxTVl3NFFjcTB4cg?oc=5",
+     "title": "Kenali Corporate Action : Aksi Perusahaan yang Wajib Dipantau Pemegang Saham"
     }
    ]
   },
@@ -3637,6 +3658,22 @@
      "time": "2026-12-02T16:03:17+07:00",
      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBxTU5OaExTUmtvc1EzU25vM0h6SDd4aDNGZm1RZmh1eU1uMTNDcXI0MVpNWmJKR1JUZ1BRQVJ1YXkybW45dktNclFKWWFoRDFQYm9RYnV0TWlTV2lRdUYxaGJ5d2lYcUo4VGc?oc=5",
      "title": "Ujian Lagi buat Saham RI"
+    }
+   ]
+  },
+  {
+   "id": "afe59000c061",
+   "title": "LPS Bayar Klaim Rp655,7 Miliar ke Nasabah Imbas Penutupan 15 Bank",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-02T15:53:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMndDVzZMREVoNlZ6WGlIRkoyNWJ6bkNaZWtaaW5fdUJCLWtRT0hMRjNUcjhEMEoteVRhSnE2TWI2ZFZWcHlndElOcDk1MWNUaHNqamFYX05CSmdQQWFScUdRb1JSY1dodDhiTFQ4S1IwVzZic3ZhdHo2S1JOa0QwYkJOYTRxaXNES211U3NpaUlmWWRERk55aHhZLTE4SGlqZ2hwWHZrWklZWkhRckM1S0FpVmdoWS0xZUE?oc=5",
+     "title": "LPS Bayar Klaim Rp655,7 Miliar ke Nasabah Imbas Penutupan 15 Bank"
     }
    ]
   },
