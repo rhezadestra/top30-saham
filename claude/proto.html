@@ -1545,6 +1545,112 @@ button.ow-tk { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { .ow *, .ow .glass { transition: none !important; } }
 
+/* =====================================================================
+   DESAIN v2 — bahasa visual halaman Ownership diterapkan ke seluruh app:
+   panel kaca, aksen gradasi biru→hijau, pil aktif bercahaya, hover lembut.
+   Hanya token yang sudah ada.
+   ===================================================================== */
+:root { --g-glass: color-mix(in srgb, var(--surface) 76%, transparent); --g-glass-h: color-mix(in srgb, var(--surface) 94%, transparent);
+  --g-line: color-mix(in srgb, var(--border) 90%, transparent); --g-div: color-mix(in srgb, var(--navy) 6%, transparent);
+  --g-grad: linear-gradient(135deg, var(--accent-blue), color-mix(in srgb, var(--accent-green) 60%, var(--navy)));
+  --g-grad-soft: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  --g-glow: 0 6px 20px color-mix(in srgb, var(--accent-blue) 26%, transparent);
+  --g-ease: cubic-bezier(.2, .7, .2, 1); }
+.is-dark { --g-glass: color-mix(in srgb, var(--navy) 5%, transparent); --g-glass-h: color-mix(in srgb, var(--navy) 8%, transparent);
+  --g-line: color-mix(in srgb, var(--navy) 11%, transparent); }
+body { background: var(--bg); }
+main[id^="view-"]:not(#view-ownership) { position: relative; min-height: 80vh; background:
+  radial-gradient(720px 480px at 6% -4%, color-mix(in srgb, var(--accent-blue) 16%, transparent), transparent 70%),
+  radial-gradient(620px 440px at 100% 6%, color-mix(in srgb, var(--accent-green) 12%, transparent), transparent 70%),
+  var(--bg); }
+@media (prefers-reduced-motion: no-preference) {
+  main[id^="view-"]:not([hidden]) { animation: gView .32s var(--g-ease); }
+  .topic, .tk-card, .idea, .kt, .gd-card, .km-card, .mc-chart, .mc-opt, .rep details, .fg-card, .hist, .lf, .tr, .mc-dstats, .later a, .ow-panel, .ow-kpi { animation: gIn .38s var(--g-ease) both; }
+  .topic:nth-child(2), .tk-card:nth-child(2), .gd-card:nth-child(2), .mc-opt:nth-child(2), .km-card:nth-child(2), .tr:nth-child(2) { animation-delay: .04s; }
+  .topic:nth-child(3), .tk-card:nth-child(3), .gd-card:nth-child(3), .mc-opt:nth-child(3), .km-card:nth-child(3), .tr:nth-child(3) { animation-delay: .08s; }
+  .topic:nth-child(n+4), .tk-card:nth-child(n+4), .gd-card:nth-child(n+4), .km-card:nth-child(n+4), .tr:nth-child(n+4) { animation-delay: .12s; }
+}
+@keyframes gView { from { opacity: 0; } }
+@keyframes gIn { from { opacity: 0; transform: translateY(6px); } }
+
+/* Bilah atas & navigasi: kaca */
+.bar { background: color-mix(in srgb, var(--surface) 72%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); border-bottom: 1px solid var(--g-line); box-shadow: none; }
+.tabbar { background: color-mix(in srgb, var(--surface) 80%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); border-color: var(--g-line); }
+.tb { transition: background .18s, color .18s, box-shadow .18s, transform .18s; }
+.tb[aria-current="page"] { color: var(--accent-blue); }
+@media (max-width: 1023px) { .tb[aria-current="page"] svg { filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--accent-blue) 45%, transparent)); } }
+@media (min-width: 1024px) {
+  .tabbar { border-right: 1px solid var(--g-line); background: color-mix(in srgb, var(--surface) 96%, transparent); }
+  .tb { border-radius: 12px; }
+  .tb:hover { background: var(--g-glass-h); transform: translateX(2px); }
+  .tb[aria-current="page"] { background: var(--g-grad); color: var(--surface); box-shadow: var(--g-glow); }
+}
+.theme-btn, .nav-toggle, .vsw { background: var(--g-glass); border-color: var(--g-line); border-radius: 12px; transition: background .18s, transform .18s; }
+.theme-btn:hover, .nav-toggle:hover { background: var(--g-glass-h); transform: translateY(-1px); }
+
+/* Panel/kartu: kaca dengan radius 18px */
+.tally, .tk-card, .idea, .kt, .gd-card, .km-card, .mc-chart, .mc-opt, .rep details, .hist, .saved-box, .lf, .lf-open, .tr, .mc-dstats, .rules, .later a, .dl-opt, .mc-node {
+  background-color: var(--g-glass); border: 1px solid var(--g-line); border-radius: 18px; box-shadow: none;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background-color .18s, border-color .18s, box-shadow .2s, transform .2s var(--g-ease); }
+.kt { background-image: var(--card-line); }
+.tk-card:hover, .gd-card:hover, .mc-opt:hover, .lf:hover, .tr:hover, .later a:hover, .km-card:hover, .idea:hover, .mc-chart:hover, .dl-opt:hover {
+  background-color: var(--g-glass-h); border-color: color-mix(in srgb, var(--accent-blue) 35%, var(--g-line)); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.mc-opt:hover { transform: translateY(-4px); box-shadow: var(--g-glow), var(--shadow-hover); }
+.fg-card { border-radius: 18px; transition: box-shadow .2s, transform .2s var(--g-ease); }
+.fg-card:hover { box-shadow: var(--g-glow); }
+.tally { padding: 18px 20px; }
+.read { background: var(--g-glass); border: 1px solid var(--g-line); border-radius: 12px; transition: background .18s, border-color .18s; }
+.read:hover { background: var(--g-glass-h); border-color: color-mix(in srgb, var(--accent-blue) 40%, var(--g-line)); }
+
+/* Berita: setiap topik jadi kartu kaca */
+.topics { display: grid; gap: 16px; }
+@media (min-width: 720px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } }
+.topic { padding: 18px 20px; border: 1px solid var(--g-line); border-radius: 18px; background: var(--g-glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: background .18s, border-color .18s, box-shadow .2s, transform .2s var(--g-ease); }
+.topic:hover { background: var(--g-glass-h); border-color: color-mix(in srgb, var(--accent-blue) 35%, var(--g-line)); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.rank { background: var(--g-grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Bilah filter berita: dari pita hijau ke panel kaca seperti Ownership */
+.controls { background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); box-shadow: none; border-bottom: 1px solid var(--g-line); }
+.controls .search input { background-color: var(--g-glass-h); border: 1px solid var(--g-line); color: var(--navy); height: 40px; border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+.controls .search input:focus-visible { outline: none; border-color: var(--accent-blue); box-shadow: var(--focus); }
+.controls .tabs { background: var(--g-glass); border: 1px solid var(--g-line); border-radius: 999px; padding: 3px; }
+.controls .tab { color: var(--text); border-radius: 999px; }
+.controls .tab:hover { background: var(--g-glass-h); color: var(--navy); }
+.controls .chip { background: var(--g-glass); border-color: var(--g-line); color: var(--text); }
+.controls .chip .n { color: var(--muted); }
+.controls .chip:hover { border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--g-line)); color: var(--navy); }
+.controls .tab:focus-visible, .controls .chip:focus-visible { outline: 2px solid var(--accent-blue); }
+
+/* Pil aktif bergradasi (tab, segmen, chip) */
+.tab[aria-pressed="true"], .tab[aria-selected="true"], .controls .tab[aria-pressed="true"], .chip[aria-pressed="true"], .controls .chip[aria-pressed="true"],
+.mc-seg button[aria-pressed="true"], .mc-rng button[aria-pressed="true"], .km-tabs button[aria-selected="true"], .status button[aria-pressed="true"], .pg button[aria-current="page"] {
+  background: var(--g-grad); color: var(--surface); border-color: transparent; box-shadow: var(--g-glow); }
+.chip[aria-pressed="true"] .n, .controls .chip[aria-pressed="true"] .n { color: var(--surface); opacity: .8; }
+.tab, .chip, .mc-seg button, .mc-rng button, .km-tabs button, .status button, .pg button, .mc-anchors button, .tk-chip { transition: background .18s, color .18s, border-color .18s, box-shadow .18s, transform .15s; }
+.mc-seg, .mc-rng, .km-tabs { background: var(--g-glass); border: 1px solid var(--g-line); border-radius: 999px; }
+.mc-seg button, .mc-rng button, .km-tabs button { border-radius: 999px; }
+.tk-chip, .mc-anchors button { background: var(--g-glass); border-color: var(--g-line); }
+.tk-chip:hover, .mc-anchors button:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-1px); }
+
+/* Tombol */
+.btn { background: var(--g-grad); border: 0; color: var(--surface); border-radius: 12px; box-shadow: none; transition: box-shadow .2s, transform .15s, filter .2s; }
+.btn:hover:not([disabled]) { background: var(--g-grad); box-shadow: var(--g-glow); filter: brightness(1.06); transform: translateY(-1px); }
+.btn:active:not([disabled]), .tb:active, .chip:active, .tab:active, .tk-chip:active { transform: scale(.97); }
+.btn.ghost { background: var(--g-glass); color: var(--navy); border: 1px solid var(--g-line); }
+.btn.ghost:hover:not([disabled]) { background: var(--g-glass-h); border-color: var(--accent-blue); color: var(--accent-blue); box-shadow: none; }
+
+/* Input umum */
+.search input, .idea textarea { background: var(--g-glass-h); border: 1px solid var(--g-line); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+.search input:focus-visible, .idea textarea:focus-visible { outline: none; border-color: var(--accent-blue); box-shadow: var(--focus); }
+
+/* Judul halaman: aksen gradasi pada kata berwarna */
+h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eyebrow::before, .fg-eyebrow::before { background: var(--g-grad-soft); }
+
+/* Scrollbar tipis */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--navy) 20%, transparent) transparent; }
+@media (prefers-reduced-motion: reduce) { .tk-card:hover, .gd-card:hover, .mc-opt:hover, .topic:hover, .lf:hover, .tr:hover, .later a:hover, .km-card:hover, .idea:hover, .btn:hover, .tb:hover { transform: none; } }
 </style>
 
 <header class="bar">
