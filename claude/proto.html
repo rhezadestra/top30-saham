@@ -1845,9 +1845,8 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     </header>
     <div class="ow-tabs glass" role="tablist" aria-label="Tampilan kepemilikan" id="ow-tabs">
       <button type="button" role="tab" data-ow-tab="ringkasan" aria-controls="ow-left">Ringkasan Saham</button>
-      <button type="button" role="tab" data-ow-tab="investor" aria-controls="ow-left">Per Investor</button>
+      <button type="button" role="tab" data-ow-tab="investor" aria-controls="ow-left">Investor</button>
       <button type="button" role="tab" data-ow-tab="grup" aria-controls="ow-left">Grup Konglomerasi</button>
-      <button type="button" role="tab" data-ow-tab="ubo" aria-controls="ow-left">Struktur UBO</button>
       <button type="button" role="tab" data-ow-tab="perubahan" aria-controls="ow-left">Perubahan Data</button>
       <button type="button" role="tab" data-ow-tab="metrik" aria-controls="ow-left">Metrik</button>
     </div>
@@ -3410,7 +3409,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   // Data: data/ownership.json (skema: ticker, nama_emiten, sektor, harga, market_cap, periode, pemegang[], ubo_chain[]).
   // File saat ini berisi DATA CONTOH fiktif (sample: true). Impor CSV/JSON hanya berlaku di browser pengguna.
   const OW_T = { "Private Equity": "pe", "Individual": "ind", "Sovereign Wealth": "swf", "Institusi": "ins", "Pemerintah": "gov" };
-  const OW_TABS = ["ringkasan", "investor", "grup", "ubo", "perubahan", "metrik"];
+  const OW_TABS = ["ringkasan", "investor", "grup", "perubahan", "metrik"];
   const ow = { st: "idle", D: null, tab: "ringkasan", q: "", ff: 100, sector: "", sort: "mcap", open: new Set(), sel: null, focus: null, cmp: [], cmpOpen: false, lim: 40, zoom: 1, pan: [0, 0], G: null, gKey: "", bound: false };
   try { const t = localStorage.getItem("destranomic.ownTab"); if (OW_TABS.includes(t)) ow.tab = t; } catch (e) {}
   const owN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -4682,7 +4681,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     ["Bank Indonesia", "Bank Indonesia"], ["Federal Reserve", "Federal Reserve"], ["European Central Bank", "Bank Sentral Eropa"], ["NBS China", "NBS China"], ["Trading Economics", "Trading Economics"],
     ["__OW__", ""],
     // Ownership (urutan di bawah ini: Indonesia, English)
-    ["Struktur Kepemilikan Saham RI", "Indonesian Equity Ownership Structure"], ["Ringkasan Saham", "Stock Summary"], ["Per Investor", "By Investor"], ["Grup Konglomerasi", "Conglomerate Groups"], ["Struktur UBO", "UBO Structure"], ["Perubahan Data", "Data Changes"], ["Metrik", "Metrics"],
+    ["Struktur Kepemilikan Saham RI", "Indonesian Equity Ownership Structure"], ["Ringkasan Saham", "Stock Summary"], ["Per Investor", "Investor"], ["Investor", "Investor"], ["Grup Konglomerasi", "Conglomerate Groups"], ["Struktur UBO", "UBO Structure"], ["Perubahan Data", "Data Changes"], ["Metrik", "Metrics"],
     ["Cari emiten, investor, atau grup…", "Search issuer, investor or group…"], ["Cari emiten, investor, atau grup", "Search issuer, investor or group"], ["Hapus pencarian", "Clear search"], ["Saran pencarian", "Search suggestions"], ["No results found", "No results found"], ["Tidak ada hasil", "No results"],
     ["Impor", "Import"], ["Filter", "Filter"], ["Filter & urutan", "Filter & sort"], ["Tutup filter", "Close filter"], ["Free float ≤", "Free float ≤"], ["Semua sektor", "All sectors"], ["Sektor", "Sector"], ["Urutkan", "Sort"],
     ["Urutkan: Market cap", "Sort: Market cap"], ["Urutkan: % Terkonsentrasi", "Sort: % Concentrated"], ["Urutkan: Free float terendah", "Sort: Lowest free float"], ["Urutkan: Kepemilikan asing", "Sort: Foreign ownership"], ["Urutkan: Perubahan terbesar", "Sort: Largest change"], ["Urutkan: Kode A–Z", "Sort: Ticker A–Z"],
