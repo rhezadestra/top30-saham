@@ -1378,6 +1378,9 @@ button.ow-tk { cursor: pointer; }
 .ow-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: color-mix(in srgb, var(--c, var(--text)) 15%, transparent); color: color-mix(in srgb, var(--c, var(--text)) 55%, var(--navy)); }
 .ow-new, .ow-ctl { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; margin-left: 6px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; vertical-align: 1px; white-space: nowrap; }
 .ow-new { background: var(--badge-up-bg); color: var(--badge-up-text); }
+.ow-out { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; margin-left: 6px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; vertical-align: 1px; white-space: nowrap; background: var(--badge-down-bg); color: var(--badge-down-text); }
+.ow [hidden] { display: none !important; }
+.ow-more { display: block; width: 100%; margin: 4px 0 12px; }
 .ow-ctl { background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: color-mix(in srgb, var(--accent-blue) 60%, var(--navy)); }
 .ow-pc { display: flex; align-items: center; gap: 10px; min-width: 190px; }
 .ow-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--ow-track); overflow: hidden; min-width: 56px; }
@@ -3254,12 +3257,16 @@ button.ow-tk { cursor: pointer; }
   // File saat ini berisi DATA CONTOH fiktif (sample: true). Impor CSV/JSON hanya berlaku di browser pengguna.
   const OW_T = { "Private Equity": "pe", "Individual": "ind", "Sovereign Wealth": "swf", "Institusi": "ins", "Pemerintah": "gov" };
   const OW_TABS = ["ringkasan", "investor", "grup", "ubo", "perubahan", "metrik"];
-  const ow = { st: "idle", D: null, tab: "ringkasan", q: "", ff: 100, sector: "", sort: "mcap", open: new Set(), sel: null, focus: null, cmp: [], cmpOpen: false, zoom: 1, pan: [0, 0], G: null, gKey: "", bound: false };
+  const ow = { st: "idle", D: null, tab: "ringkasan", q: "", ff: 100, sector: "", sort: "mcap", open: new Set(), sel: null, focus: null, cmp: [], cmpOpen: false, lim: 40, zoom: 1, pan: [0, 0], G: null, gKey: "", bound: false };
   try { const t = localStorage.getItem("destranomic.ownTab"); if (OW_TABS.includes(t)) ow.tab = t; } catch (e) {}
   const owN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
   const owP = (v, d = 2) => owN(v, d) + "%";
   const owShort = (v) => { const a = Math.abs(v); return a >= 1e12 ? owN(v / 1e12, 2) + " T" : a >= 1e9 ? owN(v / 1e9, 2) + " M" : a >= 1e6 ? owN(v / 1e6, 1) + " jt" : a >= 1e3 ? owN(v / 1e3, 0) + " rb" : owN(v); };
-  const owRp = (v) => "Rp " + owShort(v);
+  const owRp = (v) => (v ? "Rp " + owShort(v) : "–");
+  const owTh = () => (ow.D && ow.D.ambang) || 1;
+  // Sesuaikan teks ambang (≥1% → ≥5%) dan label pengendali bila sumber data tidak menandainya.
+  function owT(h) { const t = owTh(); h = t === 1 ? h : h.replace(/≥1%/g, "≥" + t + "%").replace(/&lt;1%/g, "&lt;" + t + "%"); return ow.D && !ow.D.ctl ? h.replace(/>Pengendali</g, ">Terbesar<").replace(/Pengendali langsung/g, "Pemegang terbesar") : h; }
+  const owMore = (shown, total) => (total > shown ? '<button class="btn ghost ow-more" type="button" data-ow-more>Tampilkan lebih banyak (' + owN(total - shown) + " lagi)</button>" : "");
   const owDate = (iso) => { if (!iso) return "–"; const d = new Date(String(iso).slice(0, 10) + "T12:00:00+07:00"); return isNaN(d) ? String(iso) : d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); };
   const owIni = (s) => String(s || "?").replace(/^(PT|Pt)\s+/, "").replace(/\(.*?\)/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
   const owTk = (t) => OW_T[t] || "ins";
@@ -3273,6 +3280,7 @@ button.ow-tk { cursor: pointer; }
     const em = arr.filter((e) => e && e.ticker).map((e) => {
       const pem = (e.pemegang || []).map((p) => ({ nama: String(p.nama || "–"), tipe: String(p.tipe || "Institusi"), lokal_asing: String(p.lokal_asing || "Lokal"), negara: String(p.negara || ""),
         lembar: +p.lembar || 0, persen: +p.persen || 0, delta_lembar: +p.delta_lembar || 0, delta_persen: +p.delta_persen || 0, pengendali: !!p.pengendali, baru: !!p.baru || (+p.delta_persen > 0 && Math.abs(+p.persen - +p.delta_persen) < 1e-9) }));
+      const th = (!Array.isArray(doc) && +doc.ambang) || 1;
       pem.sort((a, b) => b.persen - a.persen);
       if (pem.length && !pem.some((p) => p.pengendali)) pem[0].pengendali = true;
       const sum = (f) => pem.reduce((s, p) => s + f(p), 0);
@@ -3282,19 +3290,22 @@ button.ow-tk { cursor: pointer; }
       const asingBig = sum((p) => (p.lokal_asing === "Asing" ? p.persen : 0));
       const asing = e.asing_persen != null ? +e.asing_persen : asingBig;
       const asingPrev = e.asing_persen_prev != null ? +e.asing_persen_prev : asing - sum((p) => (p.lokal_asing === "Asing" ? p.delta_persen : 0));
-      const m = { n: pem.length, nPrev: pem.filter((p) => p.persen - p.delta_persen >= 1 - 1e-9).length, conc, concPrev, ff: Math.max(0, 100 - conc), ffPrev: Math.max(0, 100 - concPrev),
+      const m = { n: pem.length, nPrev: pem.filter((p) => p.persen - p.delta_persen >= th - 1e-9).length, conc, concPrev, ff: Math.max(0, 100 - conc), ffPrev: Math.max(0, 100 - concPrev),
         asing, asingPrev, hhi: sum((p) => p.persen * p.persen), chg: sum((p) => Math.abs(p.delta_persen)), mcap, mcapPrev: +e.market_cap_prev || mcap, harga, hargaPrev: +e.harga_prev || harga, lembarB };
-      return { ticker: String(e.ticker).toUpperCase(), nama_emiten: String(e.nama_emiten || e.ticker), sektor: String(e.sektor || "Lainnya"), papan: e.papan ? String(e.papan) : "", grup: e.grup ? String(e.grup) : "",
-        periode: e.periode || "", pemegang: pem, ubo_chain: (e.ubo_chain || []).map((u) => ({ nama: String(u.nama || "–"), persen: +u.persen || 0 })), m };
+      return { ticker: String(e.ticker).toUpperCase(), nama_emiten: String(e.nama_emiten || e.ticker), sektor: String(e.sektor || ""), papan: e.papan ? String(e.papan) : "", grup: e.grup ? String(e.grup) : "",
+        periode: e.periode || "", pemegang: pem, ubo_chain: (e.ubo_chain || []).map((u) => ({ nama: String(u.nama || "–"), persen: +u.persen || 0 })), m, asingFull: e.asing_persen != null,
+        keluar: (e.keluar || []).map((k) => ({ nama: String(k.nama || "–"), tipe: String(k.tipe || "Institusi"), lokal_asing: String(k.lokal_asing || "Lokal"), negara: String(k.negara || ""), persen: 0, lembar: 0, delta_lembar: 0, delta_persen: -(+k.persen_lalu || 0), keluar: true })) };
     });
     const inv = new Map();
     em.forEach((e) => e.pemegang.forEach((p) => {
       let r = inv.get(p.nama); if (!r) { r = { nama: p.nama, tipe: p.tipe, lokal_asing: p.lokal_asing, negara: p.negara, hold: [] }; inv.set(p.nama, r); }
       r.hold.push({ tk: e.ticker, persen: p.persen, dp: p.delta_persen, baru: p.baru, pengendali: p.pengendali, nilai: p.persen / 100 * e.m.mcap });
     }));
-    inv.forEach((r) => { r.hold.sort((a, b) => b.persen - a.persen); r.nilai = r.hold.reduce((s, h) => s + h.nilai, 0); });
+    inv.forEach((r) => { r.hold.sort((a, b) => b.persen - a.persen); r.nilai = r.hold.reduce((s, h) => s + h.nilai, 0); r.tot = r.hold.reduce((s, h) => s + h.persen, 0); });
+    const nd = !Array.isArray(doc) ? doc : {};
     return { sample: !Array.isArray(doc) && !!doc.sample, periode: (!Array.isArray(doc) && doc.periode) || (em[0] && em[0].periode) || "", periodeLalu: (!Array.isArray(doc) && doc.periode_lalu) || "",
-      catatan: (!Array.isArray(doc) && doc.catatan) || "", em, byTk: new Map(em.map((e) => [e.ticker, e])), inv };
+      catatan: (!Array.isArray(doc) && doc.catatan) || "", em, byTk: new Map(em.map((e) => [e.ticker, e])), inv,
+      ambang: +nd.ambang || 1, ctl: nd.ctl !== false, hasMcap: em.some((e) => e.m.mcap > 0), hasGrup: em.some((e) => e.grup), hasUbo: em.some((e) => e.ubo_chain.length), asingFull: em.some((e) => e.asingFull) };
   }
   function owList() {
     const q = ow.q.trim().toLowerCase();
@@ -3338,10 +3349,10 @@ button.ow-tk { cursor: pointer; }
   function owCard(e) {
     const open = ow.open.has(e.ticker), sel = ow.sel === e.ticker, inC = ow.cmp.includes(e.ticker);
     return '<article class="ow-card glass' + (sel ? " sel" : "") + '" data-ow-card="' + esc(e.ticker) + '"><div class="ow-card-h">' +
-      '<button class="ow-acc" type="button" aria-expanded="' + open + '" aria-controls="ow-b-' + esc(e.ticker) + '" data-ow-acc="' + esc(e.ticker) + '"><span class="ow-tk">' + esc(e.ticker) + '</span><span class="ow-nm"><b>' + esc(e.nama_emiten) + '</b><span class="ow-tags"><span class="ow-tag">' + esc(e.sektor) + "</span>" +
+      '<button class="ow-acc" type="button" aria-expanded="' + open + '" aria-controls="ow-b-' + esc(e.ticker) + '" data-ow-acc="' + esc(e.ticker) + '"><span class="ow-tk">' + esc(e.ticker) + '</span><span class="ow-nm"><b>' + esc(e.nama_emiten) + '</b><span class="ow-tags">' + (e.sektor ? '<span class="ow-tag">' + esc(e.sektor) + "</span>" : "") +
       (e.papan ? '<span class="ow-tag">Papan ' + esc(e.papan) + "</span>" : "") + (e.grup ? '<span class="ow-tag grp">' + esc(e.grup) + "</span>" : "") + "</span></span>" + owDonut(e.m.conc) + OW_CHEV + "</button>" +
       '<label class="ow-chk"><input type="checkbox" data-ow-cmp="' + esc(e.ticker) + '"' + (inC ? " checked" : "") + ' aria-label="Bandingkan ' + esc(e.ticker) + '"><span>Bandingkan</span></label></div>' +
-      '<div class="ow-body" id="ow-b-' + esc(e.ticker) + '"' + (open ? "" : " hidden") + ">" + (open ? owHolders(e) + owChain(e) : "") + "</div></article>";
+      '<div class="ow-body" id="ow-b-' + esc(e.ticker) + '"' + (open ? "" : " hidden") + ">" + (open ? owHolders(e) + (ow.D.hasUbo ? owChain(e) : "") : "") + "</div></article>";
   }
   function owKpi(e) {
     const m = e.m, k = (lab, val, sub) => '<div class="ow-kpi glass"><p class="ow-lab">' + lab + '</p><p class="ow-val">' + val + '</p><p class="ow-sub">' + sub + "</p></div>";
@@ -3349,38 +3360,41 @@ button.ow-tk { cursor: pointer; }
       k("Pemegang ≥1%", owN(m.n), owD(m.n - m.nPrev, " pemegang", 0)) +
       k("% Terkonsentrasi", owP(m.conc), owD(m.conc - m.concPrev, " pp")) +
       k("Free float", owP(m.ff), owD(m.ff - m.ffPrev, " pp")) +
-      k("Kepemilikan asing", owP(m.asing), owD(m.asing - m.asingPrev, " pp")) +
-      k("Market cap", owRp(m.mcap), owD(m.mcapPrev ? (m.mcap / m.mcapPrev - 1) * 100 : 0, "%") + "<span>Harga Rp " + owN(m.harga) + "</span>") + "</div>";
+      k(ow.D.asingFull ? "Kepemilikan asing" : "Asing (≥1%)", owP(m.asing), owD(m.asing - m.asingPrev, " pp")) +
+      (ow.D.hasMcap ? k("Market cap", owRp(m.mcap), owD(m.mcapPrev ? (m.mcap / m.mcapPrev - 1) * 100 : 0, "%") + "<span>Harga Rp " + owN(m.harga) + "</span>")
+        : k("Saham beredar (est.)", owShort(m.lembarB), "<span>dihitung dari pemegang terbesar</span>")) + "</div>";
   }
   function owCmp() {
     if (!ow.cmpOpen) return "";
     const E = ow.cmp.map((t) => ow.D.byTk.get(t)).filter(Boolean);
     if (E.length < 2) return "";
     const R = [["Pemegang ≥1%", (e) => owN(e.m.n)], ["% Terkonsentrasi", (e) => owP(e.m.conc)], ["Free float", (e) => owP(e.m.ff)], ["Kepemilikan asing", (e) => owP(e.m.asing)], ["Indeks HHI", (e) => owN(e.m.hhi, 0)],
-      ["Pengendali", (e) => (e.pemegang[0] ? esc(e.pemegang[0].nama) + " (" + owP(e.pemegang[0].persen, 1) + ")" : "–")], ["UBO", (e) => (e.ubo_chain[0] ? esc(e.ubo_chain[0].nama) : "–")], ["Market cap", (e) => owRp(e.m.mcap)], ["Harga", (e) => "Rp " + owN(e.m.harga)]];
+      ["Pengendali", (e) => (e.pemegang[0] ? esc(e.pemegang[0].nama) + " (" + owP(e.pemegang[0].persen, 1) + ")" : "–")], ["UBO", (e) => (e.ubo_chain[0] ? esc(e.ubo_chain[0].nama) : "–")], ["Market cap", (e) => owRp(e.m.mcap)], ["Harga", (e) => (e.m.harga ? "Rp " + owN(e.m.harga) : "–")]]
+      .filter(([l]) => (ow.D.hasUbo || l !== "UBO") && (ow.D.hasMcap || (l !== "Market cap" && l !== "Harga")));
     return '<section class="ow-panel glass sel" aria-label="Perbandingan emiten"><div class="ow-cmp-h"><h3 style="margin:0;font-size:15px;color:var(--navy);text-transform:none;letter-spacing:0">Perbandingan ' + E.map((e) => esc(e.ticker)).join(" · ") + '</h3><button class="ow-x" type="button" data-ow-cmpx aria-label="Tutup perbandingan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
       '<div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Metrik</th>' + E.map((e) => '<th scope="col">' + esc(e.ticker) + "</th>").join("") + "</tr></thead><tbody>" +
       R.map(([l, f]) => '<tr><td class="wide" data-l="Metrik"><b>' + l + "</b></td>" + E.map((e) => '<td data-l="' + esc(e.ticker) + '">' + f(e) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div></section>";
   }
 
   // ---------- Isi per tab ----------
-  function owTabRingkasan(L) { return owCmp() + L.map(owCard).join(""); }
+  function owTabRingkasan(L) { return owCmp() + '<p class="ow-sec-t">' + owN(L.length) + " emiten" + (ow.q || ow.sector || ow.ff < 100 ? " cocok dengan filter" : "") + ".</p>" + L.slice(0, ow.lim).map(owCard).join("") + owMore(ow.lim, L.length); }
   function owTabInvestor(L) {
     const q = ow.q.trim().toLowerCase(), tks = new Set(L.map((e) => e.ticker));
     let I = [...ow.D.inv.values()];
     const byName = q ? I.filter((r) => r.nama.toLowerCase().includes(q)) : [];
     I = byName.length ? byName : I.filter((r) => r.hold.some((h) => tks.has(h.tk)));
-    I.sort((a, b) => b.nilai - a.nilai);
+    I.sort((a, b) => (ow.D.hasMcap ? b.nilai - a.nilai : 0) || b.hold.length - a.hold.length || b.tot - a.tot);
     if (!I.length) return owEmpty();
     const fi = ow.focus && ow.focus.k === "i" ? ow.focus.id : null;
-    return '<p class="ow-sec-t">' + I.length + " investor dengan kepemilikan ≥1% di emiten yang tampil. Klik nama untuk memfokuskan graf.</p>" + I.map((r) =>
+    return '<p class="ow-sec-t">' + I.length + " investor dengan kepemilikan ≥1% di emiten yang tampil. Klik nama untuk memfokuskan graf.</p>" + I.slice(0, ow.lim).map((r) =>
       '<article class="ow-panel glass' + (fi === r.nama ? " sel" : "") + '" data-ow-inv="' + esc(r.nama) + '"><div class="ow-ph"><span class="ow-av lg" data-t="' + owTk(r.tipe) + '" aria-hidden="true">' + esc(owIni(r.nama)) + "</span>" +
       '<div class="tx"><h3><button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(r.nama) + '">' + esc(r.nama) + "</button></h3><p>" + owBadge(r.tipe) + "<span>" + owLoc(r) + "</span></p></div>" +
-      '<div class="ow-stat"><b>' + owRp(r.nilai) + "</b><small>" + r.hold.length + " emiten · nilai kepemilikan</small></div></div>" +
+      (ow.D.hasMcap ? '<div class="ow-stat"><b>' + owRp(r.nilai) + "</b><small>" + r.hold.length + " emiten · nilai kepemilikan</small></div></div>" : '<div class="ow-stat"><b>' + r.hold.length + " emiten</b><small>dengan kepemilikan ≥1%</small></div></div>") +
       '<ul class="ow-hold">' + r.hold.map((h) => '<li><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(h.tk) + '">' + esc(h.tk) + '</button><span class="ow-bar" aria-hidden="true"><i style="width:' + Math.min(100, h.persen).toFixed(2) + '%"></i></span><span class="pv"><b>' + owP(h.persen) + "</b> " + owD(h.dp, " pp") + "</span>" +
-        (h.pengendali ? '<span class="ow-ctl">Pengendali</span>' : "") + (h.baru ? '<span class="ow-new">Baru</span>' : "") + "</li>").join("") + "</ul></article>").join("");
+        (h.pengendali ? '<span class="ow-ctl">Pengendali</span>' : "") + (h.baru ? '<span class="ow-new">Baru</span>' : "") + "</li>").join("") + "</ul></article>").join("") + owMore(ow.lim, I.length);
   }
   function owTabGrup(L) {
+    if (!ow.D.hasGrup) return owNA("Data grup konglomerasi belum tersedia", "Laporan KSEI pemegang ≥1% tidak mencantumkan afiliasi grup. Tab ini akan terisi bila sumber data menyertakan kolom grup.");
     const G = new Map(); L.forEach((e) => { if (!e.grup) return; if (!G.has(e.grup)) G.set(e.grup, []); G.get(e.grup).push(e); });
     const solo = L.filter((e) => !e.grup).length;
     if (!G.size) return owEmpty("Tidak ada grup konglomerasi pada emiten yang tampil.");
@@ -3396,22 +3410,29 @@ button.ow-tk { cursor: pointer; }
     }).join("");
   }
   function owTabUbo(L) {
+    if (!ow.D.hasUbo) return owNA("Rantai UBO belum tersedia", "Laporan KSEI hanya memuat pemegang saham langsung ≥1%, belum sampai pemilik manfaat akhir (UBO). Lihat pemegang langsung di tab Ringkasan Saham.");
     return '<p class="ow-sec-t">Rantai dari pemilik manfaat akhir (UBO) hingga emiten. Persentase menunjukkan porsi kepemilikan tiap tingkat atas tingkat berikutnya.</p>' + L.map((e) =>
-      '<article class="ow-panel glass' + (ow.sel === e.ticker ? " sel" : "") + '"><div class="ow-ph"><button class="ow-tk" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button><div class="tx"><h3>' + esc(e.nama_emiten) + "</h3><p>" + (e.grup ? '<span class="ow-tag grp">' + esc(e.grup) + "</span>" : "") + '<span class="ow-tag">' + esc(e.sektor) + "</span></p></div></div>" + owChain(e) + "</article>").join("");
+      '<article class="ow-panel glass' + (ow.sel === e.ticker ? " sel" : "") + '"><div class="ow-ph"><button class="ow-tk" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button><div class="tx"><h3>' + esc(e.nama_emiten) + "</h3><p>" + (e.grup ? '<span class="ow-tag grp">' + esc(e.grup) + "</span>" : "") + (e.sektor ? '<span class="ow-tag">' + esc(e.sektor) + "</span>" : "") + "</p></div></div>" + owChain(e) + "</article>").join("");
   }
+  function owChanges(L, lembar) {
+    const R = []; L.forEach((e) => { e.pemegang.forEach((p) => { if (p.delta_persen || (lembar && p.delta_lembar) || p.baru) R.push({ e, p }); }); e.keluar.forEach((p) => R.push({ e, p })); });
+    return R.sort((a, b) => (b.p.baru - a.p.baru) || Math.abs(b.p.delta_persen) - Math.abs(a.p.delta_persen) || Math.abs(b.p.delta_lembar) - Math.abs(a.p.delta_lembar));
+  }
+  const owTag = (p) => (p.baru ? '<span class="ow-new">Baru</span>' : "") + (p.keluar ? '<span class="ow-out">Keluar</span>' : "");
   function owTabPerubahan(L) {
-    const R = []; L.forEach((e) => e.pemegang.forEach((p) => { if (p.delta_persen || p.delta_lembar || p.baru) R.push({ e, p }); }));
-    R.sort((a, b) => (b.p.baru - a.p.baru) || Math.abs(b.p.delta_persen) - Math.abs(a.p.delta_persen));
+    const R = owChanges(L, true);
     if (!R.length) return owEmpty("Tidak ada perubahan kepemilikan pada periode ini.");
     return '<section class="ow-panel glass"><p class="ow-sec-t" style="margin:0">' + R.length + " perubahan kepemilikan ≥1%, " + esc(owDate(ow.D.periodeLalu)) + " → " + esc(owDate(ow.D.periode)) + '.</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Emiten</th><th scope="col">Investor</th><th scope="col" class="num">Δ Lembar</th><th scope="col">% Kini</th></tr></thead><tbody>' +
-      R.map(({ e, p }) => '<tr><td data-l="Emiten"><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button></td><td class="wide" data-l="Investor"><span class="ow-holder"><span class="ow-av" data-t="' + owTk(p.tipe) + '" aria-hidden="true">' + esc(owIni(p.nama)) + '</span><span><button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">' + esc(p.nama) + "</button>" + (p.baru ? '<span class="ow-new">Baru</span>' : "") + "<small>" + esc(p.tipe) + " · " + owLoc(p) + "</small></span></span></td>" +
-        '<td class="num" data-l="Δ Lembar">' + (p.delta_lembar > 0 ? "▲ +" : p.delta_lembar < 0 ? "▼ −" : "") + owShort(Math.abs(p.delta_lembar)) + '</td><td class="wide" data-l="% Kini">' + owPc(p.persen, p.delta_persen) + "</td></tr>").join("") + "</tbody></table></div></section>";
+      R.slice(0, ow.lim * 3).map(({ e, p }) => '<tr><td data-l="Emiten"><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button></td><td class="wide" data-l="Investor"><span class="ow-holder"><span class="ow-av" data-t="' + owTk(p.tipe) + '" aria-hidden="true">' + esc(owIni(p.nama)) + '</span><span><button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">' + esc(p.nama) + "</button>" + owTag(p) + "<small>" + esc(p.tipe) + " · " + owLoc(p) + "</small></span></span></td>" +
+        '<td class="num" data-l="Δ Lembar">' + (p.delta_lembar > 0 ? "▲ +" : p.delta_lembar < 0 ? "▼ −" : "") + owShort(Math.abs(p.delta_lembar)) + '</td><td class="wide" data-l="% Kini">' + owPc(p.persen, p.delta_persen) + "</td></tr>").join("") + "</tbody></table></div></section>" + owMore(ow.lim * 3, R.length);
   }
   function owTabMetrik(L) {
-    return '<section class="ow-panel glass"><p class="ow-sec-t" style="margin:0">HHI = jumlah kuadrat % kepemilikan pemegang ≥1% (0–10.000). Makin tinggi, makin terkonsentrasi.</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Emiten</th><th scope="col" class="num">Pemegang ≥1%</th><th scope="col" class="num">Terkonsentrasi</th><th scope="col" class="num">Free float</th><th scope="col" class="num">Asing</th><th scope="col" class="num">HHI</th><th scope="col" class="num">Market cap</th></tr></thead><tbody>' +
-      L.map((e) => '<tr' + (ow.sel === e.ticker ? ' class="ctl"' : "") + '><td class="wide" data-l="Emiten"><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button></td><td class="num" data-l="Pemegang ≥1%">' + owN(e.m.n) + '</td><td class="num" data-l="Terkonsentrasi">' + owP(e.m.conc) + "<small>" + owD(e.m.conc - e.m.concPrev, " pp") + '</small></td><td class="num" data-l="Free float">' + owP(e.m.ff) +
-        '</td><td class="num" data-l="Asing">' + owP(e.m.asing) + "<small>" + owD(e.m.asing - e.m.asingPrev, " pp") + '</small></td><td class="num" data-l="HHI">' + owN(e.m.hhi, 0) + '</td><td class="num" data-l="Market cap">' + owRp(e.m.mcap) + "</td></tr>").join("") + "</tbody></table></div></section>";
+    const mc = ow.D.hasMcap;
+    return '<section class="ow-panel glass"><p class="ow-sec-t" style="margin:0">HHI = jumlah kuadrat % kepemilikan pemegang ≥1% (0–10.000). Makin tinggi, makin terkonsentrasi.</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Emiten</th><th scope="col" class="num">Pemegang ≥1%</th><th scope="col" class="num">Terkonsentrasi</th><th scope="col" class="num">Free float</th><th scope="col" class="num">Asing</th><th scope="col" class="num">HHI</th>' + (mc ? '<th scope="col" class="num">Market cap</th>' : "") + "</tr></thead><tbody>" +
+      L.slice(0, ow.lim * 2).map((e) => '<tr' + (ow.sel === e.ticker ? ' class="ctl"' : "") + '><td class="wide" data-l="Emiten"><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button></td><td class="num" data-l="Pemegang ≥1%">' + owN(e.m.n) + '</td><td class="num" data-l="Terkonsentrasi">' + owP(e.m.conc) + "<small>" + owD(e.m.conc - e.m.concPrev, " pp") + '</small></td><td class="num" data-l="Free float">' + owP(e.m.ff) +
+        '</td><td class="num" data-l="Asing">' + owP(e.m.asing) + "<small>" + owD(e.m.asing - e.m.asingPrev, " pp") + '</small></td><td class="num" data-l="HHI">' + owN(e.m.hhi, 0) + "</td>" + (mc ? '<td class="num" data-l="Market cap">' + owRp(e.m.mcap) + "</td>" : "") + "</tr>").join("") + "</tbody></table></div></section>" + owMore(ow.lim * 2, L.length);
   }
+  function owNA(t, msg) { return '<div class="ow-state glass"><h3>' + esc(t) + "</h3><p>" + esc(msg) + "</p></div>"; }
   function owEmpty(msg) {
     return '<div class="ow-state glass"><h3>Tidak ada hasil</h3><p>' + esc(msg || "Tidak ada emiten yang cocok dengan pencarian atau filter.") + '</p><button class="btn ghost" type="button" data-ow-reset>Atur ulang filter</button></div>';
   }
@@ -3475,7 +3496,7 @@ button.ow-tk { cursor: pointer; }
     }
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     N.forEach((n) => { const lh = n.k === "inv" ? 22 : n.k === "ctr" && n.name ? 26 : 0, hw = n.k === "inv" ? Math.max(n.r, Math.min(n.label.length, 22) * 3.8) : n.r; x0 = Math.min(x0, n.x - hw); x1 = Math.max(x1, n.x + hw); y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r + lh); });
-    const pad = 24; G.box = [x0 - pad, y0 - pad, x1 - x0 + pad * 2, y1 - y0 + pad * 2];
+    const pad = 24; let w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; w = Math.max(w, 560); h = Math.max(h, 440); G.box = [cx - w / 2, cy - h / 2, w, h];
   }
   function owVB() {
     const G = ow.G; if (!G) return "0 0 10 10"; const [x, y, w, h] = G.box, z = ow.zoom, cx = x + w / 2 - ow.pan[0], cy = y + h / 2 - ow.pan[1];
@@ -3488,7 +3509,7 @@ button.ow-tk { cursor: pointer; }
     const key = G.f.k + ":" + G.f.id + ":" + G.N.map((n) => n.id).join("|");
     if (key !== ow.gKey) { owLayout(G); ow.G = G; ow.gKey = key; ow.zoom = 1; ow.pan = [0, 0]; }
     G.box = ow.G.box; const by = new Map(ow.G.N.map((n) => [n.id, n])); ow.G = G; G.N.forEach((n) => { const o = by.get(n.id); n.x = o.x; n.y = o.y; });
-    $("ow-gfocus").innerHTML = G.title + (G.f.k === "i" && ow.sel ? ' · <button class="ow-link" type="button" data-ow-go="e" data-id="' + esc(ow.sel) + '">kembali ke ' + esc(ow.sel) + "</button>" : "");
+    $("ow-gfocus").innerHTML = owT(G.title) + (G.f.k === "i" && ow.sel ? ' · <button class="ow-link" type="button" data-ow-go="e" data-id="' + esc(ow.sel) + '">kembali ke ' + esc(ow.sel) + "</button>" : "");
     const P = new Map(G.N.map((n) => [n.id, n]));
     const lines = G.L.map((l) => { const a = P.get(l.s), b = P.get(l.t); return '<line class="' + (l.main ? "main" : "") + '" x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '"/>'; }).join("");
     const labs = G.L.filter((l) => l.main).map((l) => { const a = P.get(l.s), b = P.get(l.t), t = 0.5 + (a.r - b.r) / (2 * (Math.hypot(b.x - a.x, b.y - a.y) || 1)); return '<text class="el" x="' + (a.x + (b.x - a.x) * t).toFixed(1) + '" y="' + (a.y + (b.y - a.y) * t + 3).toFixed(1) + '">' + owN(l.pct, 1) + "%</text>"; }).join("");
@@ -3501,13 +3522,12 @@ button.ow-tk { cursor: pointer; }
       const lb = n.label.length > 22 ? n.label.slice(0, 21) + "…" : n.label;
       return '<g class="ow-n inv" data-t="' + n.t + '"' + tr + at + '><circle r="' + n.r.toFixed(1) + '"/><text class="lb" y="' + (n.r + 16).toFixed(1) + '">' + esc(lb) + "</text></g>";
     }).join("");
-    box.innerHTML = '<svg class="ow-svg" viewBox="' + owVB() + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graf jaringan kepemilikan"><g>' + lines + labs + "</g><g>" + nodes + '</g></svg><div class="ow-tip" hidden></div>';
+    box.innerHTML = owT('<svg class="ow-svg" viewBox="' + owVB() + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graf jaringan kepemilikan"><g>' + lines + labs + "</g><g>" + nodes + '</g></svg><div class="ow-tip" hidden></div>');
   }
   function owFeed(L) {
-    const R = []; L.forEach((e) => e.pemegang.forEach((p) => { if (p.delta_persen || p.baru) R.push({ e, p }); }));
-    R.sort((a, b) => (b.p.baru - a.p.baru) || Math.abs(b.p.delta_persen) - Math.abs(a.p.delta_persen));
+    const R = owChanges(L, false);
     $("ow-fsub").textContent = R.length + " perubahan · " + owDate(ow.D.periodeLalu) + " → " + owDate(ow.D.periode);
-    $("ow-feed").innerHTML = R.length ? R.slice(0, 12).map(({ e, p }) => '<li><button class="ow-fi" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '"><span class="ow-tk sm">' + esc(e.ticker) + '</span><span class="tx"><b>' + esc(p.nama) + "</b><small>" + esc(p.tipe) + " · " + owLoc(p) + '</small></span><span class="r">' + owD(p.delta_persen, " pp") + (p.baru ? '<span class="ow-new">Baru</span>' : "") + "</span></button></li>").join("")
+    $("ow-feed").innerHTML = R.length ? owT( R.slice(0, 12).map(({ e, p }) => '<li><button class="ow-fi" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '"><span class="ow-tk sm">' + esc(e.ticker) + '</span><span class="tx"><b>' + esc(p.nama) + "</b><small>" + esc(p.tipe) + " · " + owLoc(p) + '</small></span><span class="r">' + owD(p.delta_persen, " pp") + owTag(p) + "</span></button></li>").join(""))
       : '<li class="ow-gempty" style="position:static;padding:20px 0">Belum ada perubahan pada emiten yang tampil.</li>';
   }
 
@@ -3529,12 +3549,12 @@ button.ow-tk { cursor: pointer; }
     const D = ow.D, L = owList();
     $("ow-period").lastChild.textContent = (D.sample ? "Data contoh per " : "Data KSEI per ") + owDate(D.periode);
     $("ow-sample").hidden = !D.sample;
-    $("ow-note").textContent = D.sample ? D.catatan || "Data contoh, bukan data riil." : "Sumber: laporan kepemilikan ≥1% KSEI/IDX periode " + owDate(D.periode) + ".";
+    $("ow-note").textContent = D.catatan || (D.sample ? "Data contoh, bukan data riil." : "Sumber: laporan kepemilikan KSEI/IDX periode " + owDate(D.periode) + ".");
     if (!ow.sel || !D.byTk.has(ow.sel) || (L.length && !L.some((e) => e.ticker === ow.sel))) { ow.sel = L[0] ? L[0].ticker : null; if (ow.sel && !ow.open.size) ow.open.add(ow.sel); }
     if (ow.focus && ow.focus.k === "e" && !L.some((e) => e.ticker === ow.focus.id)) ow.focus = null;
-    $("ow-kpi").innerHTML = ow.sel ? owKpi(D.byTk.get(ow.sel)) : "";
+    $("ow-kpi").innerHTML = ow.sel ? owT(owKpi(D.byTk.get(ow.sel))) : "";
     const T = { ringkasan: owTabRingkasan, investor: owTabInvestor, grup: owTabGrup, ubo: owTabUbo, perubahan: owTabPerubahan, metrik: owTabMetrik };
-    $("ow-left").innerHTML = L.length || (ow.tab === "investor" && ow.q) ? T[ow.tab](L) : owEmpty();
+    $("ow-left").innerHTML = owT(L.length || (ow.tab === "investor" && ow.q) ? T[ow.tab](L) : owEmpty());
     const n = ow.cmp.length, cb = $("ow-cmp"); $("ow-cmpn").textContent = "(" + n + ")"; cb.setAttribute("aria-disabled", String(n < 2)); cb.classList.toggle("on", n >= 2);
     cb.title = n < 2 ? "Centang “Bandingkan” pada 2–3 emiten" : "Bandingkan " + ow.cmp.join(", ");
     owGraph(); owFeed(L);
@@ -3546,9 +3566,12 @@ button.ow-tk { cursor: pointer; }
     owRender();
   }
   function owFillSectors() {
-    const s = $("ow-sector"), secs = [...new Set(ow.D.em.map((e) => e.sektor))].sort();
+    const s = $("ow-sector"), secs = [...new Set(ow.D.em.map((e) => e.sektor).filter(Boolean))].sort();
     s.innerHTML = '<option value="">Semua sektor</option>' + secs.map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
     if (!secs.includes(ow.sector)) ow.sector = ""; s.value = ow.sector;
+    s.closest(".ow-sel").hidden = !secs.filter(Boolean).length;
+    const so = $("ow-sort"), mo = so.querySelector('option[value="mcap"]'); mo.hidden = mo.disabled = !ow.D.hasMcap;
+    if (!ow.D.hasMcap && ow.sort === "mcap") ow.sort = "conc"; so.value = ow.sort;
   }
   function owScrollTo(sel) { const el = document.querySelector(sel); if (!el) return; const r = el.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight - 80) el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   function owGo(k, id, from) {
@@ -3594,17 +3617,17 @@ button.ow-tk { cursor: pointer; }
   function owBind() {
     if (ow.bound) return; ow.bound = true;
     $("ow-kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
-    $("ow-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-ow-tab]"); if (!b) return; ow.tab = b.dataset.owTab; try { localStorage.setItem("destranomic.ownTab", ow.tab); } catch (er) {} owRender(); });
+    $("ow-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-ow-tab]"); if (!b) return; ow.tab = b.dataset.owTab; ow.lim = 40; try { localStorage.setItem("destranomic.ownTab", ow.tab); } catch (er) {} owRender(); });
     $("ow-tabs").addEventListener("keydown", (e) => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return; e.preventDefault();
       let i = OW_TABS.indexOf(ow.tab); i = e.key === "Home" ? 0 : e.key === "End" ? OW_TABS.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + OW_TABS.length) % OW_TABS.length;
       ow.tab = OW_TABS[i]; owRender(); const b = document.querySelector('[data-ow-tab="' + ow.tab + '"]'); b.focus(); b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     document.querySelectorAll("[data-ow-tab]").forEach((b) => { b.id = "ow-tab-" + b.dataset.owTab; });
-    let qT = 0; $("ow-q").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { ow.q = e.target.value; if (ow.st === "ready") owRender(); }, 120); });
-    $("ow-ff").addEventListener("input", (e) => { ow.ff = +e.target.value; $("ow-ffv").textContent = ow.ff + "%"; if (ow.st === "ready") owRender(); });
-    $("ow-sector").addEventListener("change", (e) => { ow.sector = e.target.value; if (ow.st === "ready") owRender(); });
-    $("ow-sort").addEventListener("change", (e) => { ow.sort = e.target.value; if (ow.st === "ready") owRender(); });
+    let qT = 0; $("ow-q").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { ow.q = e.target.value; ow.lim = 40; if (ow.st === "ready") owRender(); }, 120); });
+    $("ow-ff").addEventListener("input", (e) => { ow.ff = +e.target.value; ow.lim = 40; $("ow-ffv").textContent = ow.ff + "%"; if (ow.st === "ready") owRender(); });
+    $("ow-sector").addEventListener("change", (e) => { ow.sector = e.target.value; ow.lim = 40; if (ow.st === "ready") owRender(); });
+    $("ow-sort").addEventListener("change", (e) => { ow.sort = e.target.value; ow.lim = 40; if (ow.st === "ready") owRender(); });
     $("ow-cmp").addEventListener("click", () => {
       if (ow.cmp.length < 2) { toast("Centang “Bandingkan” pada 2–3 emiten"); return; }
       ow.cmpOpen = true; ow.tab = "ringkasan"; owSheet(false); owRender(); owScrollTo("#ow-left");
@@ -3634,6 +3657,7 @@ button.ow-tk { cursor: pointer; }
       if (e.target.closest("[data-ow-cmpx]")) { ow.cmpOpen = false; owRender(); return; }
       if (e.target.closest("[data-ow-reset]")) { ow.q = ""; $("ow-q").value = ""; ow.ff = 100; $("ow-ff").value = 100; $("ow-ffv").textContent = "100%"; ow.sector = ""; $("ow-sector").value = ""; owRender(); return; }
       if (e.target.closest("[data-ow-retry]")) { owLoad(); return; }
+      if (e.target.closest("[data-ow-more]")) { ow.lim += 40; owRender(); return; }
       const z = e.target.closest("[data-ow-zoom]");
       if (z && ow.G) { const m = z.dataset.owZoom; if (m === "fit") { ow.zoom = 1; ow.pan = [0, 0]; } else ow.zoom = Math.max(0.5, Math.min(3, ow.zoom * (m === "in" ? 1.25 : 0.8))); const s = document.querySelector(".ow-svg"); if (s) s.setAttribute("viewBox", owVB()); }
     });
