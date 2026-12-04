@@ -408,6 +408,8 @@ body.psych-on { background: #0a0e19; }
 .fg-eyebrow { margin: 0; font: 500 12px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6f7c97; }
 .fg-head h1 { margin: 0; font: 700 clamp(24px, 6.5vw, 32px)/1.1 "Inter", system-ui, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
 .fg-badge { display: inline-flex; gap: 7px; align-items: center; width: fit-content; max-width: 100%; font: 500 12px "JetBrains Mono", monospace; color: #b9c4da; background: #111829; border: 1px solid #1f2a42; border-radius: 999px; padding: 4px 11px; }
+.fg-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#fg-upd { min-height: 40px; }
 .fg-badge i { width: 7px; height: 7px; border-radius: 50%; background: #2fbf71; flex: none; }
 .fg-card { overflow: hidden; background: linear-gradient(180deg, #111829, #0d1322); border: 1px solid #1d2740; border-radius: 16px; padding: 14px 16px; }
 .fg-h2 { margin: 0 0 10px; font: 600 15px "Inter", system-ui, sans-serif; color: #dfe6f3; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -1901,7 +1903,9 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     <header class="fg-head">
       <p class="fg-eyebrow">Psychology</p>
       <h1>IDX <span class="kw">Fear &amp; Greed</span> Index</h1>
-      <span class="fg-badge" id="fg-badge"><i aria-hidden="true"></i>Loading data…</span>
+      <div class="fg-row"><span class="fg-badge" id="fg-badge"><i aria-hidden="true"></i>Loading data…</span>
+        <button class="btn" id="fg-upd" type="button" hidden title="Fetch the latest data and refresh the Fear &amp; Greed Index">Update</button></div>
+      <p class="upd-status" id="fg-upd-st" role="status" hidden></p>
     </header>
     <div id="fg-body"><p class="fg-empty">Loading…</p></div>
   </div>
@@ -2369,7 +2373,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
         const srv = (list.servers || []).find((s) => s.server === CC_SERVER);
         if (srv && srv.tools.length && !srv.tools.some((t) => t.name === "fire_trigger")) return;
       } catch (e) { /* daftar tidak tersedia: tetap tampilkan, panggilan pertama yang menentukan */ }
-      mcCanFire = true; lockButton();
+      mcCanFire = true; lockButton(); if (typeof fgUpdSync === "function") fgUpdSync();
       if (MACRO && mcRegion) renderMacro();
     }).catch(() => {});
   }
@@ -2662,7 +2666,36 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       "<p><b>" + esc(FNG.disclaimer || "") + "</b></p></footer>";
     body.querySelectorAll(".g3d").forEach((g) => { animateGauge(g); bindParallax(g); });
   }
+  // Tombol Update (hanya di kartu Claude): memicu tugas Fear & Greed lalu memuat ulang saat data/fng.json berganti.
+  const FG_TRIG = "trig_01DTX9prqoumiRxxSwYjybK3", FG_COOL = 15 * 60 * 1000; let fgWatch = null, fgT = null;
+  const fgFireAt = () => { try { return Number(localStorage.getItem("destranomic.fgFire")) || 0; } catch (e) { return 0; } };
+  const fgBusy = () => Date.now() - fgFireAt() < FG_COOL;
+  function fgMsg(t, k) { const e = $("fg-upd-st"); e.hidden = !t; e.textContent = t || ""; e.className = "upd-status" + (k ? " " + k : ""); }
+  function fgUpdSync() {
+    const b = $("fg-upd"); if (!b) return; b.hidden = !mcCanFire; const busy = fgBusy(); b.disabled = busy; b.textContent = busy ? "Updating…" : "Update";
+    clearTimeout(fgT); if (busy) fgT = setTimeout(fgUpdSync, 15000);
+  }
+  async function fgUpdate() {
+    if (!mcpApi || fgBusy()) return;
+    let base = ""; try { base = (await (await fetch("data/fng.json?t=" + Date.now(), { cache: "no-store" })).json()).generated_at || ""; } catch (e) {}
+    fgMsg("Sending update request…", "");
+    try {
+      await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: FG_TRIG }, { cache: false });
+      try { localStorage.setItem("destranomic.fgFire", String(Date.now())); } catch (e) {}
+      fgMsg("Collecting the latest market data. This page refreshes by itself, usually within 10–20 minutes.", ""); fgUpdSync();
+      clearInterval(fgWatch); const until = Date.now() + 25 * 60 * 1000;
+      fgWatch = setInterval(async () => {
+        try { const f = await getJSON("data/fng.json?t=" + Date.now()); if (f.generated_at && f.generated_at !== base) { clearInterval(fgWatch); FNG = f; renderFng(); fgMsg("Updated. Now showing data as of " + fgDate(f.as_of) + ".", "ok"); return; } } catch (e) {}
+        if (Date.now() > until) { clearInterval(fgWatch); fgMsg("The update was sent, but no new data has arrived yet. Reopen this page in a few minutes.", ""); }
+      }, 20000);
+    } catch (err) {
+      const m = { approval_required: "Allow this page to use Claude Code Remote so the button can trigger the update.", not_in_manifest: "Claude Code Remote access is off for this page. Turn it on in the page's Permissions menu.", server_not_connected: "Claude Code Remote is not connected." }[err && err.code] || "Could not send the update request. Try again later.";
+      fgMsg(m, "err");
+    }
+  }
+  $("fg-upd").addEventListener("click", fgUpdate);
   async function showFng() {
+    fgUpdSync();
     if (fngState === "ready") { $("fg-body").querySelectorAll(".g3d").forEach(animateGauge); return; }
     if (fngState === "loading") return;
     fngState = "loading";
