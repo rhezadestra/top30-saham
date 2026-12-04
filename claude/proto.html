@@ -1428,6 +1428,14 @@ button.ow-tk { cursor: pointer; }
 .ow-new { background: var(--badge-up-bg); color: var(--badge-up-text); }
 .ow-out { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; margin-left: 6px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; vertical-align: 1px; white-space: nowrap; background: var(--badge-down-bg); color: var(--badge-down-text); }
 .ow [hidden] { display: none !important; }
+.ow-chbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+.ow-chbar .ow-q { flex: 1 1 260px; width: auto; height: 42px; }
+.ow-chs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ow-div); border: 1px solid var(--ow-line); }
+.ow-chs button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text); transition: background .18s, color .18s; }
+.ow-chs button:hover { color: var(--navy); }
+.ow-chs button[aria-pressed="true"] { background: var(--ow-grad); color: var(--surface); box-shadow: var(--ow-glow); }
+.ow-chs button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.ow-chn { margin: 0 0 8px; font-size: 12.5px; color: var(--text); }
 .ow-more { display: block; width: 100%; margin: 4px 0 12px; }
 .ow-ctl { background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: color-mix(in srgb, var(--accent-blue) 60%, var(--navy)); }
 .ow-pc { display: flex; align-items: center; gap: 10px; min-width: 190px; }
@@ -3431,7 +3439,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   // File saat ini berisi DATA CONTOH fiktif (sample: true). Impor CSV/JSON hanya berlaku di browser pengguna.
   const OW_T = { "Private Equity": "pe", "Individual": "ind", "Sovereign Wealth": "swf", "Institusi": "ins", "Pemerintah": "gov" };
   const OW_TABS = ["ringkasan", "investor", "grup", "perubahan", "metrik"];
-  const ow = { lib: [], src: "server", st: "idle", D: null, tab: "ringkasan", q: "", ff: 100, sector: "", sort: "mcap", open: new Set(), sel: null, focus: null, cmp: [], cmpOpen: false, lim: 40, zoom: 1, pan: [0, 0], G: null, gKey: "", bound: false };
+  const ow = { lib: [], cq: "", cs: "", src: "server", st: "idle", D: null, tab: "ringkasan", q: "", ff: 100, sector: "", sort: "mcap", open: new Set(), sel: null, focus: null, cmp: [], cmpOpen: false, lim: 40, zoom: 1, pan: [0, 0], G: null, gKey: "", bound: false };
   try { const t = localStorage.getItem("destranomic.ownTab"); if (OW_TABS.includes(t)) ow.tab = t; } catch (e) {}
   const owN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
   const owP = (v, d = 2) => owN(v, d) + "%";
@@ -3590,10 +3598,21 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     return R.sort((a, b) => (b.p.baru - a.p.baru) || Math.abs(b.p.delta_persen) - Math.abs(a.p.delta_persen) || Math.abs(b.p.delta_lembar) - Math.abs(a.p.delta_lembar));
   }
   const owTag = (p) => (p.baru ? '<span class="ow-new">Baru</span>' : "") + (p.keluar ? '<span class="ow-out">Keluar</span>' : "");
+  function owChBar(n, tot) {
+    const o = [["", "Default"], ["hi", "Tertinggi"], ["lo", "Terendah"]];
+    return '<div class="ow-chbar"><label class="ow-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Cari di perubahan data</span><input type="search" id="ow-cq" placeholder="Cari emiten atau investor di perubahan…" autocomplete="off" value="' + esc(ow.cq) + '"></label>' +
+      '<div class="ow-chs" role="group" aria-label="Urutkan perubahan">' + o.map((x) => '<button type="button" data-ow-cs="' + x[0] + '" aria-pressed="' + (ow.cs === x[0]) + '">' + x[1] + "</button>").join("") + "</div></div>" +
+      '<p class="ow-chn">' + (n === tot ? n + " perubahan" : n + " dari " + tot + " perubahan") + (ow.cs === "hi" ? " · urut kenaikan % tertinggi" : ow.cs === "lo" ? " · urut penurunan % terdalam" : "") + "</p>";
+  }
   function owTabPerubahan(L) {
-    const R = owChanges(L, true);
+    let R = owChanges(L, true); const tot = R.length;
+    if (tot) {
+      const q = ow.cq.trim().toLowerCase();
+      if (q) R = R.filter(({ e, p }) => (e.ticker + " " + (e.nama_emiten || "") + " " + p.nama).toLowerCase().includes(q));
+      if (ow.cs) { const m = ow.cs === "hi" ? -1 : 1; const ef = (x) => (x.p.baru ? x.p.persen : x.p.delta_persen) || 0; R = R.slice().sort((a, b) => m * (ef(a) - ef(b)) || m * ((a.p.delta_lembar || 0) - (b.p.delta_lembar || 0))); }
+    }
     if (!R.length) return ow.D.impor && !ow.D.periodeLalu ? owNA("Belum ada pembanding", "File ≥" + ow.D.ambang + "% hanya memuat satu periode, jadi perubahan belum bisa dihitung. Impor file periode sebelumnya (mis. bulan lalu) lewat tombol Impor, lalu impor lagi file terbaru; perubahan dihitung otomatis dari dua file itu.") : owEmpty("Tidak ada perubahan kepemilikan pada periode ini.");
-    return '<section class="ow-panel glass"><p class="ow-sec-t" style="margin:0">' + R.length + " perubahan kepemilikan ≥1%, " + esc(owDate(ow.D.periodeLalu)) + " → " + esc(owDate(ow.D.periode)) + '.</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Emiten</th><th scope="col">Investor</th><th scope="col" class="num">Δ Lembar</th><th scope="col" class="num">% Sebelum</th><th scope="col" class="num">% Sesudah</th></tr></thead><tbody>' +
+    return '<section class="ow-panel glass">' + owChBar(R.length, tot) + '<p class="ow-sec-t" style="margin:0">' + R.length + " perubahan kepemilikan ≥1%, " + esc(owDate(ow.D.periodeLalu)) + " → " + esc(owDate(ow.D.periode)) + '.</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Emiten</th><th scope="col">Investor</th><th scope="col" class="num">Δ Lembar</th><th scope="col" class="num">% Sebelum</th><th scope="col" class="num">% Sesudah</th></tr></thead><tbody>' +
       R.slice(0, ow.lim * 3).map(({ e, p }) => '<tr><td data-l="Emiten"><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button></td><td class="wide" data-l="Investor"><span class="ow-holder"><span class="ow-av" data-t="' + owTk(p.tipe) + '" aria-hidden="true">' + esc(owIni(p.nama)) + '</span><span><button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">' + esc(p.nama) + "</button>" + owTag(p) + "<small>" + esc(p.tipe) + " · " + owLoc(p) + "</small></span></span></td>" +
         '<td class="num" data-l="Δ Lembar">' + (p.delta_lembar > 0 ? "▲ +" : p.delta_lembar < 0 ? "▼ −" : "") + owShort(Math.abs(p.delta_lembar)) + '</td><td class="num" data-l="% Sebelum">' + (p.baru ? "–" : owP(Math.max(0, p.persen - p.delta_persen))) + '</td><td class="num" data-l="% Sesudah"><b>' + (p.keluar ? "–" : owP(p.persen)) + "</b><small>" + owD(p.delta_persen, " pp") + "</small></td></tr>").join("") + "</tbody></table></div></section>" + owMore(ow.lim * 3, R.length);
   }
@@ -4029,6 +4048,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   function owBind() {
     if (ow.bound) return; ow.bound = true; owSugBind();
     $("ow-kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
+    let ct; document.addEventListener("input", (e) => { const i = e.target; if (!i || i.id !== "ow-cq") return; clearTimeout(ct); ct = setTimeout(() => { const pos = i.selectionStart; ow.cq = i.value; ow.lim = 40; owRender(); const n = $("ow-cq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} } }, 250); });
     $("ow-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-ow-tab]"); if (!b) return; ow.tab = b.dataset.owTab; ow.lim = 40; try { localStorage.setItem("destranomic.ownTab", ow.tab); } catch (er) {} owRender(); });
     $("ow-tabs").addEventListener("keydown", (e) => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return; e.preventDefault();
@@ -4088,6 +4108,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       if (e.target.closest("[data-ow-reset]")) { ow.q = ""; $("ow-q").value = ""; ow.ff = 100; $("ow-ff").value = 100; $("ow-ffv").textContent = "100%"; ow.sector = ""; $("ow-sector").value = ""; owRender(); return; }
       if (e.target.closest("[data-ow-retry]")) { owLoad(); return; }
       if (e.target.closest("[data-ow-srcimp2]")) { $("ow-file").click(); return; }
+      const cs = e.target.closest("[data-ow-cs]"); if (cs) { ow.cs = cs.dataset.owCs; ow.lim = 40; owRender(); return; }
       if (e.target.closest("[data-ow-more]")) { ow.lim += 40; owRender(); return; }
       const z = e.target.closest("[data-ow-zoom]");
       if (z && ow.G) { const m = z.dataset.owZoom; if (m === "fit") { ow.zoom = 1; ow.pan = [0, 0]; } else ow.zoom = Math.max(0.5, Math.min(3, ow.zoom * (m === "in" ? 1.25 : 0.8))); const s = document.querySelector(".ow-svg"); if (s) s.setAttribute("viewBox", owVB()); }
