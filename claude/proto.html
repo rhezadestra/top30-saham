@@ -1500,7 +1500,11 @@ button.ow-tk { cursor: pointer; }
 .ow-state h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); text-transform: none; letter-spacing: 0; }
 .ow-state p { margin: 0 0 14px; font-size: 13.5px; }
 .ow-sk { border-radius: 18px; padding: 16px; margin-bottom: 12px; display: grid; gap: 10px; }
-.ow-note { margin: 18px 0 0; font-size: 12px; color: var(--text); }
+.ow-note { margin: 18px 0 0; font-size: 12px; color: var(--text); padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ow-line); background: var(--ow-glass); }
+.ow-srch { display: block; font: 700 11px var(--font-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--navy); margin-bottom: 6px; }
+.ow-src { margin: 0; padding-left: 18px; display: grid; gap: 4px; line-height: 1.5; }
+.ow-src a { color: var(--accent-blue); }
+.ow-srcbtn { all: unset; cursor: pointer; margin-left: 6px; font-weight: 600; color: var(--accent-blue); text-decoration: underline; }
 
 @media (min-width: 1024px) {
   .ow-grid { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
@@ -1884,7 +1888,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
         </section>
       </aside>
     </div>
-    <p class="ow-note" id="ow-note"></p>
+    <div class="ow-note" id="ow-note"></div>
   </div>
 </main>
 
@@ -3429,10 +3433,10 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     const arr = Array.isArray(doc) ? doc : (doc && doc.emiten) || [];
     const em = arr.filter((e) => e && e.ticker).map((e) => {
       const pem = (e.pemegang || []).map((p) => ({ nama: String(p.nama || "–"), tipe: String(p.tipe || "Institusi"), lokal_asing: String(p.lokal_asing || "Lokal"), negara: String(p.negara || ""),
-        lembar: +p.lembar || 0, persen: +p.persen || 0, delta_lembar: +p.delta_lembar || 0, delta_persen: +p.delta_persen || 0, pengendali: !!p.pengendali, baru: !!p.baru || (+p.delta_persen > 0 && Math.abs(+p.persen - +p.delta_persen) < 1e-9) }));
+        lembar: +p.lembar || 0, persen: +p.persen || 0, delta_lembar: +p.delta_lembar || 0, delta_persen: +p.delta_persen || 0, pengendali: !!p.pengendali, afiliasi: !!p.afiliasi, baru: !!p.baru || (+p.delta_persen > 0 && Math.abs(+p.persen - +p.delta_persen) < 1e-9) }));
       const th = (!Array.isArray(doc) && +doc.ambang) || 1;
       pem.sort((a, b) => b.persen - a.persen);
-      if (pem.length && !pem.some((p) => p.pengendali)) pem[0].pengendali = true;
+      if (pem.length && !pem.some((p) => p.pengendali) && !(doc && doc.ctl === true)) pem[0].pengendali = true;
       const sum = (f) => pem.reduce((s, p) => s + f(p), 0);
       const conc = sum((p) => p.persen), concPrev = sum((p) => Math.max(0, p.persen - p.delta_persen));
       const lembarB = +e.lembar_beredar || (pem[0] && pem[0].persen ? pem[0].lembar / (pem[0].persen / 100) : 0);
@@ -3453,7 +3457,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     }));
     inv.forEach((r) => { r.hold.sort((a, b) => b.persen - a.persen); r.nilai = r.hold.reduce((s, h) => s + h.nilai, 0); r.tot = r.hold.reduce((s, h) => s + h.persen, 0); });
     const nd = !Array.isArray(doc) ? doc : {};
-    return { sample: !Array.isArray(doc) && !!doc.sample, periode: (!Array.isArray(doc) && doc.periode) || (em[0] && em[0].periode) || "", periodeLalu: (!Array.isArray(doc) && doc.periode_lalu) || "",
+    return { impor: !!nd.impor, file: nd.file || "", diimpor: nd.diimpor || "", sumberDoc: nd.sumber || "", sample: !Array.isArray(doc) && !!doc.sample, periode: (!Array.isArray(doc) && doc.periode) || (em[0] && em[0].periode) || "", periodeLalu: (!Array.isArray(doc) && doc.periode_lalu) || "",
       catatan: (!Array.isArray(doc) && doc.catatan) || "", em, byTk: new Map(em.map((e) => [e.ticker, e])), inv,
       ambang: +nd.ambang || 1, ctl: nd.ctl !== false, hasMcap: em.some((e) => e.m.mcap > 0), hasGrup: em.some((e) => e.grup), hasUbo: em.some((e) => e.ubo_chain.length), asingFull: em.some((e) => e.asingFull) };
   }
@@ -3486,7 +3490,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   }
   function owHolders(e) {
     const rows = e.pemegang.map((p) => '<tr class="' + (p.pengendali ? "ctl" : "") + '"><td class="wide" data-l="Pemegang saham"><span class="ow-holder"><span class="ow-av" data-t="' + owTk(p.tipe) + '" aria-hidden="true">' + esc(owIni(p.nama)) + "</span><span>" +
-      '<button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">' + esc(p.nama) + "</button>" + (p.pengendali ? '<span class="ow-ctl">Pengendali</span>' : "") + (p.baru ? '<span class="ow-new">Baru</span>' : "") +
+      '<button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">' + esc(p.nama) + "</button>" + (p.pengendali ? '<span class="ow-ctl">Pengendali</span>' : p.afiliasi ? '<span class="ow-tag">Afiliasi</span>' : "") + (p.baru ? '<span class="ow-new">Baru</span>' : "") +
       "<small>" + owLoc(p) + "</small></span></span></td>" +
       '<td data-l="Tipe">' + owBadge(p.tipe) + "</td>" +
       '<td class="num" data-l="Lembar">' + owShort(p.lembar) + "<small>" + (p.delta_lembar ? (p.delta_lembar > 0 ? "▲ +" : "▼ −") + owShort(Math.abs(p.delta_lembar)) : "tetap") + "</small></td>" +
@@ -3578,6 +3582,17 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     return '<section class="ow-panel glass"><p class="ow-sec-t" style="margin:0">HHI = jumlah kuadrat % kepemilikan pemegang ≥1% (0–10.000). Makin tinggi, makin terkonsentrasi.</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Emiten</th><th scope="col" class="num">Pemegang ≥1%</th><th scope="col" class="num">Terkonsentrasi</th><th scope="col" class="num">Free float</th><th scope="col" class="num">Asing</th><th scope="col" class="num">HHI</th>' + (mc ? '<th scope="col" class="num">Market cap</th>' : "") + "</tr></thead><tbody>" +
       L.slice(0, ow.lim * 2).map((e) => '<tr' + (ow.sel === e.ticker ? ' class="ctl"' : "") + '><td class="wide" data-l="Emiten"><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button></td><td class="num" data-l="Pemegang ≥1%">' + owN(e.m.n) + '</td><td class="num" data-l="Terkonsentrasi">' + owP(e.m.conc) + "<small>" + owD(e.m.conc - e.m.concPrev, " pp") + '</small></td><td class="num" data-l="Free float">' + owP(e.m.ff) +
         '</td><td class="num" data-l="Asing">' + owP(e.m.asing) + "<small>" + owD(e.m.asing - e.m.asingPrev, " pp") + '</small></td><td class="num" data-l="HHI">' + owN(e.m.hhi, 0) + "</td>" + (mc ? '<td class="num" data-l="Market cap">' + owRp(e.m.mcap) + "</td>" : "") + "</tr>").join("") + "</tbody></table></div></section>" + owMore(ow.lim * 2, L.length);
+  }
+  function owSources(D) {
+    const idx = "https://www.idx.co.id/id/perusahaan-tercatat/data-kepemilikan-saham/", a = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + esc(t) + " ↗</a>";
+    const imp = ow.D && ow.D.impor, li = [];
+    li.push("<li><b>Data kepemilikan yang tampil</b>: " + (imp ? esc(ow.D.sumberDoc || "Impor manual") + " · file " + esc(ow.D.file || "–") + " · diimpor " + esc(owDate(ow.D.diimpor)) : "KSEI via IDX, Pemegang Saham di Atas 5% (harian), diperbarui otomatis tiap tanggal 2") + " · periode " + esc(owDate(D.periode)) + (D.periodeLalu ? " (dibanding " + esc(owDate(D.periodeLalu)) + ")" : "") + ". " + a(idx, "IDX: Data Kepemilikan Saham") +
+      (imp ? ' <button class="ow-srcbtn" type="button" data-ow-server>Pakai data server</button>' : "") + "</li>");
+    li.push("<li><b>Pemegang ≥1% (bulanan)</b>: file IDX “Pemegang Saham di Atas 1%”, termasuk status pengendali/afiliasi dan klasifikasi investor KSEI. Unduh dari " + a(idx, "IDX") + " lalu muat lewat tombol Impor.</li>");
+    li.push("<li><b>Grup konglomerasi</b>: " + esc((ow.GR && ow.GR.sumber) || "–") + ". Peta afiliasi untuk riset awal, bukan bukti kepemilikan langsung.</li>");
+    li.push("<li><b>Tipe investor</b>: " + (D.ctl ? "klasifikasi KSEI di file (Individual, Pemerintah/BUMN, Private Equity/Venture/Hedge Fund, Sovereign Wealth, lainnya Institusi)." : "ditebak otomatis dari nama karena file ≥5% tidak memuat klasifikasi, jadi bisa keliru.") + "</li>");
+    li.push("<li><b>Belum tersedia</b>: harga, market cap, sektor, dan rantai UBO (tidak ada di sumber KSEI/IDX ini).</li>");
+    return '<span class="ow-srch">Sumber data</span><ul class="ow-src">' + li.join("") + "</ul>";
   }
   function owNA(t, msg) { return '<div class="ow-state glass"><h3>' + esc(t) + "</h3><p>" + esc(msg) + "</p></div>"; }
   function owEmpty(msg) {
@@ -3697,7 +3712,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     const D = ow.D, L = owList();
     $("ow-period").lastChild.textContent = (D.sample ? "Data contoh per " : "Data KSEI per ") + owDate(D.periode);
     $("ow-sample").hidden = !D.sample;
-    $("ow-note").textContent = D.catatan || (D.sample ? "Data contoh, bukan data riil." : "Sumber: laporan kepemilikan KSEI/IDX periode " + owDate(D.periode) + ".");
+    $("ow-note").innerHTML = owSources(D);
     if (!ow.sel || !D.byTk.has(ow.sel) || (L.length && !L.some((e) => e.ticker === ow.sel))) { ow.sel = L[0] ? L[0].ticker : null; if (ow.sel && !ow.open.size) ow.open.add(ow.sel); }
     if (ow.focus && ow.focus.k === "e" && !L.some((e) => e.ticker === ow.focus.id)) ow.focus = null;
     $("ow-kpi").innerHTML = ow.sel ? owT(owKpi(D.byTk.get(ow.sel))) : "";
@@ -3712,7 +3727,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     try {
       let [doc, gr] = await Promise.all([getJSON("data/ownership.json"), getJSON("data/grup.json").catch(() => null)]);
       try { const lg = JSON.parse(localStorage.getItem("destranomic.ownGrup") || "null"); if (lg && Array.isArray(lg.grup)) gr = lg; } catch (er) {}
-      try { const ld = JSON.parse(localStorage.getItem("destranomic.ownDoc") || "null"); if (ld && ld.emiten && String(ld.periode || "") >= String(doc.periode || "")) doc = ld; } catch (er) {}
+      try { const ld = JSON.parse(localStorage.getItem("destranomic.ownDoc") || "null"); if (ld && ld.emiten && (+ld.ambang !== +doc.ambang || String(ld.periode || "") >= String(doc.periode || ""))) { doc = ld; ow.server = false; } else ow.server = true; } catch (er) {}
       if (gr && Array.isArray(gr.grup)) ow.GR = gr;
       owApplyGrup(doc); ow.D = owPrep(doc); ow.st = "ready"; owFillSectors();
     }
@@ -3810,6 +3825,34 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   const OW_RX = { swf: /GOVERNMENT OF |NORGES BANK|INVESTMENT AUTHORITY|TEMASEK|\bGIC\b|CHINA INVESTMENT CORP|PUBLIC INVESTMENT FUND|LEMBAGA PENGELOLA INVESTASI|KHAZANAH|MUBADALA|SOVEREIGN|KUWAIT INVESTMENT/,
     gov: /NEGARA REPUBLIK INDONESIA|PEMERINTAH|REPUBLIK INDONESIA|PERSERO|PERUSAHAAN UMUM|PERUM |DANANTARA|BADAN PENGELOLA INVESTASI|PEMDA|PROVINSI|KABUPATEN|KEMENTERIAN|BPJS/,
     pe: /PRIVATE EQUITY|EQUITY PARTNERS|CAPITAL PARTNERS|VENTURES?\b|\bKKR\b|CARLYLE|WARBURG|\bTPG\b|NORTHSTAR|BLACKSTONE|BAIN CAPITAL|HILLHOUSE|SEQUOIA|SARATOGA/ };
+  // File IDX "Pemegang Saham di Atas 1%" (bulanan): kolom SHARE_CODE, INVESTOR_CLASSIFICATION, CONTROLLER_OR_AFFILIATE, dst.
+  function owX1pct(sh, prev) {
+    for (const s of sh) {
+      const R = s.rows, hi = R.findIndex((r) => r && r.includes("SHARE_CODE")); if (hi < 0) continue;
+      const H = R[hi].map((v) => String(v || "").trim().toUpperCase()), c = (k) => H.indexOf(k);
+      const iD = c("DATE"), iT = c("SHARE_CODE"), iE = c("ISSUER_NAME"), iN = c("INVESTOR_NAME"), iC = c("INVESTOR_CLASSIFICATION"), iK = c("CONTROLLER_OR_AFFILIATE"), iL = c("LOCAL_FOREIGN"), iNa = c("NATIONALITY"), iDo = c("DOMICILE"), iS = c("TOTAL_HOLDING_SHARES"), iP = c("PERCENTAGE");
+      if (iT < 0 || iN < 0 || iP < 0) continue;
+      const tipe = (k, nm) => { k = String(k || "").toLowerCase(); const u = String(nm || "").toUpperCase();
+        if (/sovereign/.test(k) || OW_RX.swf.test(u)) return "Sovereign Wealth"; if (/government|state owned/.test(k)) return "Pemerintah"; if (/individual|sole proprietorship/.test(k)) return "Individual";
+        if (/private equity|venture capital|hedge fund/.test(k)) return "Private Equity"; return "Institusi"; };
+      const pm = new Map(); if (prev && +prev.ambang === 1 && prev.emiten) prev.emiten.forEach((e) => e.pemegang.forEach((h) => pm.set(e.ticker + "|" + h.nama, h)));
+      const by = new Map(); let per = "";
+      for (const r of R.slice(hi + 1)) {
+        if (!r || !r[iT] || !r[iN]) continue; const pc = +r[iP], lb = +r[iS]; if (isNaN(pc)) continue;
+        if (!per && r[iD] != null) { const v = r[iD]; per = /^\d{5}$/.test(String(v)) ? new Date(Date.UTC(1899, 11, 30) + +v * 864e5).toISOString().slice(0, 10) : String(v).slice(0, 10); }
+        const tk = String(r[iT]).trim().toUpperCase(), nama = String(r[iN]).replace(/\s+/g, " ").trim(), ks = String(r[iK] || "").toUpperCase(), asing = /^(F|A)/i.test(String(r[iL] || ""));
+        if (!by.has(tk)) by.set(tk, { ticker: tk, nama_emiten: String(r[iE] || tk).trim(), sektor: "", papan: "", grup: "", harga: 0, market_cap: 0, periode: "", pemegang: [], ubo_chain: [] });
+        const o = pm.get(tk + "|" + nama), L = isNaN(lb) ? 0 : Math.round(lb), P = Math.round(pc * 100) / 100;
+        by.get(tk).pemegang.push({ nama, tipe: tipe(r[iC], nama), klasifikasi: String(r[iC] || ""), lokal_asing: asing ? "Asing" : "Lokal", negara: asing ? String(r[iDo] || r[iNa] || "").trim() : "", lembar: L, persen: P,
+          delta_lembar: o ? L - o.lembar : 0, delta_persen: o ? Math.round((P - o.persen) * 100) / 100 : 0, baru: !!pm.size && !o, pengendali: ks === "CONTROLLER", afiliasi: ks.includes("AFFILIATE") });
+      }
+      const em = [...by.values()];
+      em.forEach((e) => { e.periode = per; e.pemegang.sort((a, b) => b.persen - a.persen); const t = e.pemegang[0]; e.lembar_beredar = t && t.persen ? Math.round(t.lembar / (t.persen / 100)) : 0;
+        if (pm.size) { const cur = new Set(e.pemegang.map((h) => h.nama)); e.keluar = (prev.emiten.find((x) => x.ticker === e.ticker) || { pemegang: [] }).pemegang.filter((h) => !cur.has(h.nama)).map((h) => ({ nama: h.nama, tipe: h.tipe, lokal_asing: h.lokal_asing, negara: h.negara, persen_lalu: h.persen })); } });
+      return em.length ? { sample: false, ambang: 1, ctl: true, impor: true, sumber: "KSEI via IDX — Pemegang Saham di Atas 1% (bulanan), impor manual", periode: per, periode_lalu: pm.size ? prev.periode : "", emiten: em } : null;
+    }
+    return null;
+  }
   function owXKsei(sh) {
     for (const s of sh) {
       const R = s.rows, hi = R.findIndex((r) => r && r[0] === "No" && r[1] === "Kode Efek"); if (hi < 0) continue;
@@ -3827,7 +3870,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
           delta_lembar: lb0 == null ? Math.round(lb) : Math.round(lb - lb0), delta_persen: pc0 == null ? Math.round(pc * 100) / 100 : Math.round((pc - pc0) * 100) / 100, baru: pc0 == null });
       }
       const em = [...by.values()]; em.forEach((e) => { e.pemegang.sort((a, b) => b.persen - a.persen); const t = e.pemegang[0]; e.lembar_beredar = t && t.persen ? Math.round(t.lembar / (t.persen / 100)) : 0; });
-      return em.length ? { sample: false, ambang: 5, ctl: false, sumber: "Impor Excel KSEI", periode: per, periode_lalu: lalu, emiten: em } : null;
+      return em.length ? { sample: false, ambang: 5, ctl: false, impor: true, sumber: "KSEI via IDX — Pemegang Saham di Atas 5%, impor manual", periode: per, periode_lalu: lalu, emiten: em } : null;
     }
     return null;
   }
@@ -3942,14 +3985,16 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
         if (/\.xlsx$/i.test(f.name)) {
           const sh = await owXlsx(await f.arrayBuffer()), gr = owXGrup(sh);
           if (gr) { owSetGrup(gr, true); toast(gr.grup.length + " grup konglomerasi diimpor"); return; }
-          doc = owXKsei(sh);
+          let prevDoc = null; try { prevDoc = JSON.parse(localStorage.getItem("destranomic.ownDoc") || "null"); } catch (er) {}
+          doc = owX1pct(sh, prevDoc) || owXKsei(sh);
           if (!doc) { const r = sh[0] ? sh[0].rows : []; doc = owCSV(r.map((x) => [...x].map((v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\n")); }
         } else { const txt = await f.text(); doc = /\.json$/i.test(f.name) || /^\s*[[{]/.test(txt) ? JSON.parse(txt) : owCSV(txt); }
         if (doc && Array.isArray(doc.grup) && !doc.emiten) { owSetGrup(doc, true); toast(doc.grup.length + " grup konglomerasi diimpor"); return; }
         owApplyGrup(doc); const D = owPrep(doc);
         if (!D.em.length) throw new Error("kosong");
         ow.D = D; ow.st = "ready"; ow.sel = null; ow.focus = null; ow.open.clear(); ow.cmp = []; ow.cmpOpen = false; ow.gKey = ""; owFillSectors(); owRender();
-        try { localStorage.setItem("destranomic.ownDoc", JSON.stringify(doc)); } catch (er) {}
+        doc.impor = true; doc.diimpor = new Date().toISOString(); doc.file = f.name;
+        try { localStorage.setItem("destranomic.ownDoc", JSON.stringify(doc)); } catch (er) { toast("Data terlalu besar untuk disimpan di browser; hanya berlaku sampai halaman ditutup"); }
         toast(D.em.length + " emiten diimpor (tersimpan di browser ini)");
       } catch (er) { toast("File tidak bisa dibaca. Gunakan Excel KSEI, peta grup, atau CSV/JSON sesuai skema."); }
     });
@@ -3966,6 +4011,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       if (e.target.closest("[data-ow-cmpx]")) { ow.cmpOpen = false; owRender(); return; }
       if (e.target.closest("[data-ow-reset]")) { ow.q = ""; $("ow-q").value = ""; ow.ff = 100; $("ow-ff").value = 100; $("ow-ffv").textContent = "100%"; ow.sector = ""; $("ow-sector").value = ""; owRender(); return; }
       if (e.target.closest("[data-ow-retry]")) { owLoad(); return; }
+      if (e.target.closest("[data-ow-server]")) { try { localStorage.removeItem("destranomic.ownDoc"); } catch (er) {} ow.sel = null; ow.focus = null; ow.open.clear(); owLoad(); toast("Kembali ke data server"); return; }
       if (e.target.closest("[data-ow-more]")) { ow.lim += 40; owRender(); return; }
       const z = e.target.closest("[data-ow-zoom]");
       if (z && ow.G) { const m = z.dataset.owZoom; if (m === "fit") { ow.zoom = 1; ow.pan = [0, 0]; } else ow.zoom = Math.max(0.5, Math.min(3, ow.zoom * (m === "in" ? 1.25 : 0.8))); const s = document.querySelector(".ow-svg"); if (s) s.setAttribute("viewBox", owVB()); }
@@ -4656,6 +4702,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     ["Peta afiliasi grup untuk riset awal, bukan bukti kepemilikan/pengendalian langsung.", "Group affiliation map for initial research, not proof of direct ownership/control."],
     ["Tidak ada pemegang ≥5% di data KSEI", "No holder ≥5% in the KSEI data"], ["Klik untuk fokus ke emiten ini", "Click to focus on this issuer"], ["Tampilkan lebih banyak", "Show more"],
     ["Tidak ada emiten, investor, atau grup yang cocok dengan", "No issuer, investor or group matches"],
+    ["Sumber data", "Data sources"], ["Pakai data server", "Use server data"], ["Kembali ke data server", "Back to server data"], ["Afiliasi", "Affiliate"],
   ];
   const IDFIRST = new Set(["Jumlah artikel per media", "Satu topik", "Ringkasan AI", "Cuplikan", "Indeks Harga Saham Gabungan", "Takut", "Ketakutan Ekstrem", "Netral", "Institusi Asing", "Institusi Domestik", "Ritel & Kripto", "Pasang aplikasi"]);
   const IDLONG = /^(Belum ada ide|Ide yang Anda|Tidak ada topik|Berita belum|Ringkasan AI menyusul|Sebelum ringkasan|Berita diambil|Bahan riset|Bukan rekomendasi|Jumlah media|Pilih 3|Poin-poin|\u201cBaru|Di iPhone|Skor tiap)/;
