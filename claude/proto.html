@@ -3611,6 +3611,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       if (q) R = R.filter(({ e, p }) => (e.ticker + " " + (e.nama_emiten || "") + " " + p.nama).toLowerCase().includes(q));
       if (ow.cs) { const m = ow.cs === "hi" ? -1 : 1; const ef = (x) => (x.p.baru ? x.p.persen : x.p.delta_persen) || 0; R = R.slice().sort((a, b) => m * (ef(a) - ef(b)) || m * ((a.p.delta_lembar || 0) - (b.p.delta_lembar || 0))); }
     }
+    if (!R.length && ow.D.impor && !ow.D.periodeLalu && ow.lib.some((v) => +v.ambang === +ow.D.ambang && String(v.periode) > String(ow.D.periode))) return owNA("Ini periode terlama", "Perubahan dihitung terhadap periode sebelumnya, dan periode ini yang paling awal. Pilih periode yang lebih baru di pilihan sumber (pojok kanan atas) untuk melihat perubahannya.");
     if (!R.length) return ow.D.impor && !ow.D.periodeLalu ? owNA("Belum ada pembanding", "File ≥" + ow.D.ambang + "% hanya memuat satu periode, jadi perubahan belum bisa dihitung. Impor file periode sebelumnya (mis. bulan lalu) lewat tombol Impor, lalu impor lagi file terbaru; perubahan dihitung otomatis dari dua file itu.") : owEmpty("Tidak ada perubahan kepemilikan pada periode ini.");
     return '<section class="ow-panel glass">' + owChBar(R.length, tot) + '<p class="ow-sec-t" style="margin:0">' + R.length + " perubahan kepemilikan ≥1%, " + esc(owDate(ow.D.periodeLalu)) + " → " + esc(owDate(ow.D.periode)) + '.</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Emiten</th><th scope="col">Investor</th><th scope="col" class="num">Δ Lembar</th><th scope="col" class="num">% Sebelum</th><th scope="col" class="num">% Sesudah</th></tr></thead><tbody>' +
       R.slice(0, ow.lim * 3).map(({ e, p }) => '<tr><td data-l="Emiten"><button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + '</button></td><td class="wide" data-l="Investor"><span class="ow-holder"><span class="ow-av" data-t="' + owTk(p.tipe) + '" aria-hidden="true">' + esc(owIni(p.nama)) + '</span><span><button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">' + esc(p.nama) + "</button>" + owTag(p) + "<small>" + esc(p.tipe) + " · " + owLoc(p) + "</small></span></span></td>" +
@@ -3801,7 +3802,8 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     doc.ambang = +doc.ambang || 1; const id = "i" + doc.ambang + "|" + doc.periode, x = { id, ambang: doc.ambang, periode: String(doc.periode || ""), n: (doc.emiten || []).length, file: file || "", at: new Date().toISOString(), doc };
     const i = ow.lib.findIndex((v) => v.id === id); if (i >= 0) ow.lib[i] = x; else ow.lib.push(x);
     const ok = await owIDB.put(x); if (!ok) toast("Browser tidak bisa menyimpan file ini; berlaku sampai halaman ditutup");
-    owActivate(id, true); toast(x.n + " emiten diimpor · " + owSrcLabel(x) + " · " + owDate(x.periode));
+    const nw = ow.lib.filter((v) => +v.ambang === +x.ambang).sort((a, b) => (a.periode < b.periode ? 1 : -1))[0];
+    owActivate(nw.id, true); toast(x.n + " emiten diimpor · " + owSrcLabel(x) + " · " + owDate(x.periode));
   }
   async function owLoad() {
     ow.st = "loading"; owRender();
