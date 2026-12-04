@@ -1519,6 +1519,28 @@ button.ow-tk { cursor: pointer; }
 .ow-n.emi .in { fill: var(--navy); font: 800 12.5px var(--font-kpi); }
 .ow-tip { position: absolute; pointer-events: none; z-index: 2; max-width: 240px; padding: 7px 10px; border-radius: 10px; font-size: 12px; line-height: 1.4; background: var(--surface); color: var(--navy); border: 1px solid var(--border); box-shadow: var(--shadow-hover); transform: translate(-50%, calc(-100% - 12px)); }
 .ow-tip b { display: block; }
+.ow-graph .ow-tip { left: auto !important; top: auto !important; right: 12px; bottom: 12px; transform: none; min-width: 190px; padding: 10px 14px; border-radius: 14px; transition: opacity .25s, transform .25s; }
+.ow-graph { background: radial-gradient(color-mix(in srgb, var(--text) 22%, transparent) 1px, transparent 1.3px) 0 0 / 18px 18px, color-mix(in srgb, var(--bg) 70%, var(--surface)); }
+.ow-svg .ring { fill: none; stroke: var(--text); stroke-opacity: .3; stroke-dasharray: 3 7; }
+.ow-svg .dot { fill: var(--accent-blue); fill-opacity: .6; }
+.ow-orb, .ow-orb\ r { animation: owSpin 60s linear infinite; }
+.ow-orb.r { animation-duration: 90s; animation-direction: reverse; }
+@keyframes owSpin { to { transform: rotate(360deg); } }
+.ow-svg path.flow { fill: none; stroke: color-mix(in srgb, var(--accent-blue) 55%, transparent); stroke-linecap: round; stroke-dasharray: 6 6; animation: owFlow 1.4s linear infinite; transition: opacity .3s, stroke .3s; }
+.ow-svg path.grow { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: owGrow .9s cubic-bezier(.3,.7,.2,1) var(--dl) forwards, owFlow 1.4s linear calc(var(--dl) + .9s) infinite; }
+@keyframes owGrow { to { stroke-dashoffset: 0; stroke-dasharray: 6 6; } }
+@keyframes owFlow { from { stroke-dasharray: 6 6; stroke-dashoffset: 0; } to { stroke-dasharray: 6 6; stroke-dashoffset: -12; } }
+.ow-svg .bob { animation: owBob var(--d) ease-in-out infinite; }
+@keyframes owBob { 50% { transform: translateY(-4px); } }
+.ow-svg .pop { transform-box: fill-box; transform-origin: center; animation: owPop .6s cubic-bezier(.34,1.56,.64,1) var(--dl) both; }
+@keyframes owPop { from { transform: scale(.2); opacity: 0; } }
+.ow-svg .pulse { fill: var(--accent-blue); stroke: none !important; filter: none !important; transform-box: fill-box; transform-origin: center; animation: owPulse 2.6s ease-out infinite; }
+@keyframes owPulse { from { transform: scale(1); opacity: .45; } to { transform: scale(1.7); opacity: 0; } }
+.ow-n .pct { fill: var(--navy); font: 700 12px var(--font-kpi); }
+.ow-svg.hl [data-nid]:not(.on), .ow-svg.hl line:not(.on), .ow-svg.hl path.flow:not(.on) { opacity: .18; }
+.ow-svg.hl path.flow.on { stroke: var(--accent-blue); }
+.ow-svg [data-nid], .ow-svg line { transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .ow-svg *, .ow-orb { animation: none !important; } .ow-svg path.grow { stroke-dasharray: 6 6; stroke-dashoffset: 0; } }
 .ow-gempty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; font-size: 13px; color: var(--text); }
 .ow-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--text); }
 .ow-legend li { display: flex; align-items: center; gap: 6px; }
@@ -3681,7 +3703,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       add({ id: "e:" + e.ticker, k: "ctr", label: e.ticker, r: 30, tip: e.ticker + " · " + e.nama_emiten + "|Terkonsentrasi " + owP(e.m.conc, 1) + " · free float " + owP(e.m.ff, 1) });
       const pills = new Set();
       e.pemegang.forEach((p) => {
-        const n = add({ id: "i:" + p.nama, k: "inv", label: p.nama, t: owTk(p.tipe), r: 8 + Math.sqrt(p.persen) * 2.6, go: { k: "i", id: p.nama }, tip: p.nama + "|" + p.tipe + " · " + p.lokal_asing + " · " + owP(p.persen) + " di " + e.ticker });
+        const n = add({ id: "i:" + p.nama, k: "inv", label: p.nama, t: owTk(p.tipe), r: 11 + Math.sqrt(p.persen) * 3.2, pct: p.persen, go: { k: "i", id: p.nama }, tip: p.nama + "|" + p.tipe + " · " + p.lokal_asing + " · " + owP(p.persen) + " di " + e.ticker });
         L.push({ s: "e:" + e.ticker, t: n.id, len: 125 + n.r, pct: p.persen, main: true });
         D.inv.get(p.nama).hold.filter((h) => h.tk !== e.ticker).forEach((h) => {
           if (pills.size >= 14 && !pills.has(h.tk)) return; pills.add(h.tk);
@@ -3736,6 +3758,11 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     const G = ow.G; if (!G) return "0 0 10 10"; const [x, y, w, h] = G.box, z = ow.zoom, cx = x + w / 2 - ow.pan[0], cy = y + h / 2 - ow.pan[1];
     return (cx - w / z / 2).toFixed(1) + " " + (cy - h / z / 2).toFixed(1) + " " + (w / z).toFixed(1) + " " + (h / z).toFixed(1);
   }
+  // Bungkus node: animasi muncul (pop) bergantian + mengambang pelan (bob); data-nid untuk sorotan koneksi.
+  function owNodeWrap(n, i, html) {
+    return html.replace(/^<g class="([^"]+)"([^>]*?) transform="translate\(([^)]+)\)"([^>]*)>([\s\S]*)<\/g>$/, (m, c, a1, tr, a2, inner) =>
+      '<g class="' + c + '"' + a1 + ' data-nid="' + esc(n.id) + '" transform="translate(' + tr + ')"' + a2 + '><g class="bob" style="--d:' + (5 + (i % 5) * 1.1).toFixed(1) + 's"><g class="pop" style="--dl:' + (n.k === "ctr" ? 0 : 0.12 + Math.min(i, 24) * 0.05).toFixed(2) + 's">' + (n.k === "ctr" ? '<circle class="pulse" r="' + n.r + '"/>' : "") + inner + "</g></g></g>");
+  }
   function owGraph() {
     const box = $("ow-graph"); if (!box) return;
     const G = owModel();
@@ -3745,18 +3772,23 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     G.box = ow.G.box; const by = new Map(ow.G.N.map((n) => [n.id, n])); ow.G = G; G.N.forEach((n) => { const o = by.get(n.id); n.x = o.x; n.y = o.y; });
     $("ow-gfocus").innerHTML = owT(G.title) + (G.f.k === "i" && ow.sel ? ' · <button class="ow-link" type="button" data-ow-go="e" data-id="' + esc(ow.sel) + '">kembali ke ' + esc(ow.sel) + "</button>" : "");
     const P = new Map(G.N.map((n) => [n.id, n]));
-    const lines = G.L.map((l) => { const a = P.get(l.s), b = P.get(l.t); return '<line class="' + (l.main ? "main" : "") + '" x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '"/>'; }).join("");
-    const labs = G.L.filter((l) => l.main).map((l) => { const a = P.get(l.s), b = P.get(l.t), t = 0.5 + (a.r - b.r) / (2 * (Math.hypot(b.x - a.x, b.y - a.y) || 1)); return '<text class="el" x="' + (a.x + (b.x - a.x) * t).toFixed(1) + '" y="' + (a.y + (b.y - a.y) * t + 3).toFixed(1) + '">' + owN(l.pct, 1) + "%</text>"; }).join("");
-    const nodes = G.N.map((n) => {
+    const c0 = G.N[0], cx0 = c0.x.toFixed(1), cy0 = c0.y.toFixed(1);
+    const deco = '<defs><radialGradient id="ow-glow"><stop offset="0" stop-color="var(--accent-blue)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent-blue)" stop-opacity="0"/></radialGradient></defs><circle cx="' + cx0 + '" cy="' + cy0 + '" r="170" fill="url(#ow-glow)"/>' +
+      [[120, ""], [215, " r"]].map(([r, c]) => '<g class="ow-orb' + c + '" style="transform-origin:' + cx0 + "px " + cy0 + 'px"><circle class="ring" cx="' + cx0 + '" cy="' + cy0 + '" r="' + r + '"/><circle class="dot" cx="' + (c0.x + r).toFixed(1) + '" cy="' + cy0 + '" r="3"/></g>').join("");
+    const lines = G.L.map((l, i) => { const a = P.get(l.s), b = P.get(l.t); if (!l.main) return '<line data-s="' + esc(l.s) + '" data-t="' + esc(l.t) + '" x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '"/>';
+      const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, x1 = b.x + ux * b.r, y1 = b.y + uy * b.r, x2 = a.x - ux * a.r, y2 = a.y - uy * a.r, len = Math.hypot(x2 - x1, y2 - y1).toFixed(0);
+      return '<path class="main flow grow" data-s="' + esc(l.s) + '" data-t="' + esc(l.t) + '" style="--len:' + len + ";--dl:" + (0.2 + i * 0.06).toFixed(2) + "s;stroke-width:" + Math.min(8, 1.4 + (l.pct || 0) / 9).toFixed(2) + '" d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + "L" + x2.toFixed(1) + " " + y2.toFixed(1) + '"/>'; }).join("");
+    const labs = G.L.filter((l) => l.main && !(P.get(l.t).k === "inv" && P.get(l.t).r >= 15)).map((l) => { const a = P.get(l.s), b = P.get(l.t), t = 0.5 + (a.r - b.r) / (2 * (Math.hypot(b.x - a.x, b.y - a.y) || 1)); return '<text class="el" x="' + (a.x + (b.x - a.x) * t).toFixed(1) + '" y="' + (a.y + (b.y - a.y) * t + 3).toFixed(1) + '">' + owN(l.pct, 1) + "%</text>"; }).join("");
+    const nodes = G.N.map((n, ni) => owNodeWrap(n, ni, (() => {
       const tip = esc(n.tip || n.label), at = ' data-tip="' + tip + '"' + (n.go ? ' data-ow-go="' + n.go.k + '" data-id="' + esc(n.go.id) + '" role="button" tabindex="0" aria-label="' + esc(n.tip.replace("|", ", ")) + '"' : ' role="img" aria-label="' + esc((n.tip || "").replace("|", ", ")) + '"');
       const tr = ' transform="translate(' + n.x.toFixed(1) + " " + n.y.toFixed(1) + ')"';
       if (n.k === "ctr") return '<g class="ow-n ctr"' + (n.t ? ' data-t="' + n.t + '"' : "") + tr + at + '><circle r="' + n.r + '"/><text class="in">' + esc(n.label) + "</text>" + (n.name ? '<text class="lb" y="' + (n.r + 19) + '">' + esc(n.name.length > 26 ? n.name.slice(0, 25) + "…" : n.name) + "</text>" : "") + "</g>";
       if (n.k === "pill") return '<g class="ow-n pill"' + tr + at + '><rect x="' + (-n.w / 2).toFixed(1) + '" y="-13" width="' + n.w.toFixed(1) + '" height="26" rx="13"/><text class="in">' + esc(n.label) + "</text></g>";
       if (n.k === "emi") return '<g class="ow-n emi"' + tr + at + '><circle r="' + n.r.toFixed(1) + '"/><text class="in">' + esc(n.label) + "</text></g>";
       const lb = n.label.length > 22 ? n.label.slice(0, 21) + "…" : n.label;
-      return '<g class="ow-n inv" data-t="' + n.t + '"' + tr + at + '><circle r="' + n.r.toFixed(1) + '"/><text class="lb" y="' + (n.r + 16).toFixed(1) + '">' + esc(lb) + "</text></g>";
-    }).join("");
-    box.innerHTML = owT('<svg class="ow-svg" viewBox="' + owVB() + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graf jaringan kepemilikan"><g>' + lines + labs + "</g><g>" + nodes + '</g></svg><div class="ow-tip" hidden></div>');
+      return '<g class="ow-n inv" data-t="' + n.t + '"' + tr + at + '><circle r="' + n.r.toFixed(1) + '"/>' + (n.pct != null && n.r >= 15 ? '<text class="in pct">' + owN(n.pct, 1) + "%</text>" : "") + '<text class="lb" y="' + (n.r + 16).toFixed(1) + '">' + esc(lb) + "</text></g>";
+    })())).join("");
+    box.innerHTML = owT('<svg class="ow-svg" viewBox="' + owVB() + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graf jaringan kepemilikan"><g>' + deco + lines + labs + "</g><g>" + nodes + '</g></svg><div class="ow-tip" hidden></div>');
   }
   function owFeed(L) {
     const R = owChanges(L, false);
@@ -4164,12 +4196,13 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     gb.addEventListener("keydown", (e) => { const n = e.target.closest("[data-ow-go]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); owGo(n.dataset.owGo, n.dataset.id, "graph"); } });
     gb.addEventListener("pointerover", (e) => {
       const n = e.target.closest("[data-tip]"), tip = gb.querySelector(".ow-tip"); if (!tip) return;
+      owHi(gb, n && n.dataset.nid);
       if (!n) { tip.hidden = true; return; }
       const [a, b] = n.dataset.tip.split("|"); tip.innerHTML = "<b>" + esc(a) + "</b>" + (b ? esc(b) : "");
       const r = n.getBoundingClientRect(), g = gb.getBoundingClientRect();
-      tip.style.left = Math.max(90, Math.min(g.width - 90, r.left + r.width / 2 - g.left)) + "px"; tip.style.top = Math.max(50, r.top - g.top) + "px"; tip.hidden = false;
+      void r; void g; tip.hidden = false;
     });
-    gb.addEventListener("pointerleave", () => { const t = gb.querySelector(".ow-tip"); if (t) t.hidden = true; });
+    gb.addEventListener("pointerleave", () => { const t = gb.querySelector(".ow-tip"); if (t) t.hidden = true; owHi(gb, null); });
     let drag = null;
     gb.addEventListener("pointerdown", (e) => { if (!ow.G || e.target.closest("[data-ow-go]")) return; drag = { x: e.clientX, y: e.clientY, p: ow.pan.slice() }; gb.classList.add("drag"); gb.setPointerCapture(e.pointerId); });
     gb.addEventListener("pointermove", (e) => {
@@ -4179,6 +4212,12 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     });
     const end = () => { drag = null; gb.classList.remove("drag"); };
     gb.addEventListener("pointerup", end); gb.addEventListener("pointercancel", end);
+  }
+  function owHi(gb, id) {
+    const s = gb.querySelector(".ow-svg"); if (!s) return; s.classList.toggle("hl", !!id);
+    if (!id) { s.classList.remove("hl"); s.querySelectorAll(".on").forEach((x) => x.classList.remove("on")); return; }
+    const keep = new Set([id]); s.querySelectorAll("[data-s]").forEach((l) => { const on = l.dataset.s === id || l.dataset.t === id; l.classList.toggle("on", on); if (on) { keep.add(l.dataset.s); keep.add(l.dataset.t); } });
+    s.querySelectorAll("[data-nid]").forEach((x) => x.classList.toggle("on", keep.has(x.dataset.nid)));
   }
   function showOwnership() { owBind(); if (ow.st === "idle" || ow.st === "error") owLoad(); else owRender(); }
 
