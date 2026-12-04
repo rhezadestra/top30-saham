@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-04T14:28:16+07:00",
+ "updated": "2026-12-04T14:31:17+07:00",
  "window": {
-  "start": "2026-12-03T14:28:16+07:00",
-  "end": "2026-12-04T14:28:16+07:00",
+  "start": "2026-12-03T14:31:17+07:00",
+  "end": "2026-12-04T14:31:17+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 181
+   "items": 128,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 95
+   "items": 82,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 167
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1985,6 +1991,22 @@
      "time": "2026-12-03T15:46:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE44aF9FNkVwa2lwYVdVaFdUam5xc1dpengyY3JCcEZlQnRkSWFvSkFSZkprZHhHcmhSU1hfVFdTUDhxQ2tjRUtlZ0lHUVBfeklSQlBENWl6OFBFcXQ4anJVMXJjYzc4eUVoMDlLVlE1a1lZOGZsNXc?oc=5",
      "title": "Lika-liku IPO Bursa Efek Indonesia"
+    }
+   ]
+  },
+  {
+   "id": "d04b4519e9d1",
+   "title": "CPOPC Bentuk Satgas Hadapi Aturan Antideforestasi Uni Eropa",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "CPOPC sepakat membentuk satuan tugas untuk menghadapi penerapan European Union Deforestation Regulation (EUDR). (Foto: IMG/Tangguh Yudha)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-04T14:27:00+07:00",
+     "url": "https://www.idxchannel.com/economics/cpopc-bentuk-satgas-hadapi-aturan-antideforestasi-uni-eropa",
+     "title": "CPOPC Bentuk Satgas Hadapi Aturan Antideforestasi Uni Eropa"
     }
    ]
   },
