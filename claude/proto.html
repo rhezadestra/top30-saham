@@ -921,7 +921,9 @@ html[data-view="hp"].is-dark { background: #05080d; }
 /* ---------- Tab navigasi: huruf kapital + 4 tab ---------- */
 .tb, .side-lbl { text-transform: uppercase; letter-spacing: .06em; }
 .tabbar-in { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (max-width: 1023px) { .tb { font-size: 9px; letter-spacing: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tabbar-in { gap: 2px; } }
+.tb-s { display: none; }
+@media (max-width: 599px) { .tb-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .tb-s { display: inline; } }
+@media (max-width: 1023px) { .tb { font-size: 9px; letter-spacing: 0; padding-inline: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tabbar-in { gap: 2px; } }
 @media (min-width: 1024px) { .tabbar-in { grid-template-columns: 1fr; } }
 
 /* =====================================================================
@@ -1768,7 +1770,7 @@ button.ow-tk { cursor: pointer; }
     </div><p class="side-lbl">Menu</p><div class="tabbar-in">
   <button class="tb" type="button" data-view="news" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/></svg>News</button>
   <button class="tb" type="button" data-view="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12l2-2.5 2 1.5 2-3"/></svg>Research</button>
-  <button class="tb" type="button" data-view="macro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.2 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.2-3.8-8.5S9.5 5.9 12 3.5z"/></svg>Macroeconomy</button>
+  <button class="tb" type="button" data-view="macro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.2 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.2-3.8-8.5S9.5 5.9 12 3.5z"/></svg><span class="tb-l">Macroeconomy</span><span class="tb-s" aria-hidden="true">Macro</span></button>
 
   <button class="tb" type="button" data-view="psych"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20v-2.2a6.5 6.5 0 1 1 4.6-1.9"/><path d="M9.5 20h5M12 6.5v1.8M9.2 9.3l1.4 1.1M14.8 9.3l-1.4 1.1"/></svg>Psychology</button>
   <button class="tb" type="button" data-view="ownership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6 6"/></svg>Ownership</button>
