@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-04T11:54:52+07:00",
+ "updated": "2026-12-04T12:00:52+07:00",
  "window": {
-  "start": "2026-12-03T11:54:52+07:00",
-  "end": "2026-12-04T11:54:52+07:00",
+  "start": "2026-12-03T12:00:52+07:00",
+  "end": "2026-12-04T12:00:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 199
+   "items": 197
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 100
+   "items": 49,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 7,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -977,28 +984,6 @@
    ]
   },
   {
-   "id": "8e8c2979a26a",
-   "title": "Prabowo Bakal Pangkas BUMN, Sisakan 70 Perusahaan yang Bisa Setor Keuntungan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T11:59:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSlUyYjJNc25mOW1pTnI2Nm9Tb25RbUlKaThDdGFRQ1BYY2g3ZkNGcHFndTEtU0d3dENFbDlSYlltclJYSU1xZUZvbVdlN1N6MTNzdG9lMmZiMjV6TzdoSVdNR3B1UlhNYU1vVnc0c2lSd1NjaU1pYVhBOWhJUnQ5ZURuLXpMUDZUUk9OS04yejRmOG1ZUW1iRG5DUVgzQ2xZT0lMbE1TMFMyWVZ3ZnFN0gGoAUFVX3lxTE9XUm1vZE1PM0xzRkJxaXlKa2lHSGFrenNSVjNsZHpZRU9hUzcxaWZPUWM1NnpYdDhSbkhDdzU5TE9lQjNnbk5OTHlnT3JIcDRCRWpOWF82NXFHdFg1LTN4VDF0TzVrc0lBRy1Fakl4MzNHRlJyQ2hzZ2J1VEREa2E3OVVQdXZkNXpVelZsRnUtZTBFOGtoTkR1ZlNxU1NjcE93Qlc0Mldoeg?oc=5",
-     "title": "Prabowo Bakal Pangkas BUMN, Sisakan 70 Perusahaan yang Bisa Setor Keuntungan"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T17:40:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZTl3bHRVQUZjMnEzM2tNYUFtVUc3ajBBbTliU0dGc2RPcnllYUJ4bUEwRDVRUzZKWldSTlNfUkZxN0ZNS3FybWpjSDBjaWRVT2RzemllQUZjbUE1NXEtSGFDcVVEVmphdk1NMXdPZWV6eE9SYW84aUJ2SjZwVFphXzdUNlFXNGVxQUtsRGpBTzZmT0FVXzZ0N0JNVUI3ZmdzS3BEbFVuY0lWMFZRRGR0Q1lB?oc=5",
-     "title": "Prabowo Bakal Tutup 1.000 BUMN pada 2027, Sisakan 70 Perusahaan"
-    }
-   ]
-  },
-  {
    "id": "36e354d42368",
    "title": "Danantara Memastikan Kegiatan Investasi Tak Terganggu Usai Pandu Sjahrir Mundur",
    "category": "Makro",
@@ -1069,34 +1054,6 @@
    ]
   },
   {
-   "id": "0411b519d897",
-   "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN (Foto: dok Tuntun Sekuritas)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T16:33:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-skema-ganti-rugi-korban-goreng-saham-dana-masuk-ke-rdn",
-     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T16:33:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQmlydE1fcUJ0UXd3N25vX2NlNTliNHU2X05YQ2lnZkdJcTdQbG1QRUtUbXdzS2U2YlVwMUZtU3ZWNUcxeTM3NG9VM2o0LUg3bUNXV3luVzRWeTUzWERJU3FVdlZpbzVEZzd0aHNNR2FTazM2WE8xbmtYTElSdUx3bVVmLTkzcGd2OEpvN3hRaWtaYnQzd1AxaTVCbFNnWk1wMTV3Ri1KVWZtWDjSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
-     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T16:33:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUld3NkdHcnBHRUtwR1p1cEpfY3pmMzBlc3pHMGQySFNPQ3MwakMxVFpHUTdadlBvOWFFd2diZjlObnUycUdSNnRhLVNfUmhCNVFVcHZ5NXd6UzVSNE1GTWVEdVRlaVFRbUtaNTc4aEpodWlydVdIM1RlazJOMnk5QXZ6NFhkT3NLV1lxMXJFcUd4R1NRTDdRNlFkeXVCblB4LUdlY2dJXzbSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
-     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
-    }
-   ]
-  },
-  {
    "id": "076afd4dbf80",
    "title": "RKAB 2027 Dipangkas: Pasar Nikel Lebih Terdampak dari Batu Bara",
    "category": "Kinerja",
@@ -1123,6 +1080,40 @@
      "time": "2026-12-04T10:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129716/pengetatan-kuota-rkab-2027-ancam-margin-smelter-nikel-ri",
      "title": "Pengetatan Kuota RKAB 2027 Ancam Margin Smelter Nikel RI"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-04T12:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129720/rkab-2027-ditekan-nikel-berpeluang-pulih-ke-us-18-000-us-19-000",
+     "title": "RKAB 2027 Ditekan, Nikel Berpeluang Pulih ke US$18.000—US$19.000"
+    }
+   ]
+  },
+  {
+   "id": "0411b519d897",
+   "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN (Foto: dok Tuntun Sekuritas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-skema-ganti-rugi-korban-goreng-saham-dana-masuk-ke-rdn",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQmlydE1fcUJ0UXd3N25vX2NlNTliNHU2X05YQ2lnZkdJcTdQbG1QRUtUbXdzS2U2YlVwMUZtU3ZWNUcxeTM3NG9VM2o0LUg3bUNXV3luVzRWeTUzWERJU3FVdlZpbzVEZzd0aHNNR2FTazM2WE8xbmtYTElSdUx3bVVmLTkzcGd2OEpvN3hRaWtaYnQzd1AxaTVCbFNnWk1wMTV3Ri1KVWZtWDjSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T16:33:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUld3NkdHcnBHRUtwR1p1cEpfY3pmMzBlc3pHMGQySFNPQ3MwakMxVFpHUTdadlBvOWFFd2diZjlObnUycUdSNnRhLVNfUmhCNVFVcHZ5NXd6UzVSNE1GTWVEdVRlaVFRbUtaNTc4aEpodWlydVdIM1RlazJOMnk5QXZ6NFhkT3NLV1lxMXJFcUd4R1NRTDdRNlFkeXVCblB4LUdlY2dJXzbSAa4BQVVfeXFMT1g3cDNIdFdtSVlIWmlleUc2NlRLazJJYUZ5dUEtc3hDdnZxSjJWNjMyZEJRbjE3Z1VuYjU4LXl1S0ZrQW9LM0tRUVlfenc5NEdZLXJfT3JIUS1SWUJ3M1NqbjJnZE14WUV6ZW9aUVZiaExPYVhSVGU5S2pQMDFIemdPVGMzYjVBSVd2TWRXR3JuNUVLT2NqTklHMy1NaExJUFNqQWVBM0xPZHYxS0pn?oc=5",
+     "title": "OJK Siapkan Skema Ganti Rugi Korban Goreng Saham, Dana Masuk ke RDN"
     }
    ]
   },
@@ -2087,22 +2078,6 @@
      "time": "2026-12-03T12:22:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcDRlRlM1dTFzT01PZUhMSWNtZldodGxfVGtJN0EybU5sZkFoNlcxM3hLN3NSdzRUbFBDN19vUWpCem9YZmx0RWkyakFCQ3NqOUVzV1JtcUgyN1B1NnNqeHlKUjQ4VFVqTXgyOTdxeXhXUU5IMTBWbGVqUmtvczlRek1UeDBxandQOUw0WlVKRFFEMWFHem5reHBQbXhKVGVpdDRGdHF1anE1R3lGZU1aRFdrVkRLYVFTQzUtcTBGd09YSUE?oc=5",
      "title": "Waskita (WSKT) Raih Kontrak Proyek Pengendali Banjir di Sumut Rp361,2 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "74fa0384e347",
-   "title": "RUU Obligasi Daerah Mendesak Disahkan, Jadi Alternatif Pembiayaan Pembangunan",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-03T11:59:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObk9YdkQwcmthVHd6Zi1jTTZ2d0VreXF4bjhmblJRakNsRnhXbTBKcVNwbkxlTXIzcjI5T0JMdjNuOW8zTHVtclpPUmRZejFOUFg0Ri1CZy1JVjVDOWxVU2taMU11bWhmVXdhaEpwQXM0Vy1fa3JhQjM0V3VXcVlqNHpSbzR3cU02QXMtUDVwRTh3N0lhck9rMmt0UWh6M1d3VGwwbzctbXpsX0lqeTRRMdIBqgFBVV95cUxPUUxHN0dwSEdqd0dyNmh1MEVET2NJeGh0ZjJkX2pJWkM2OWo5RkI1dVhETks4Q3RfdHJieXMxYXpJX2ZTY1l3eDI1akJON2dlbHUzd09qWnVSRDJLQnJqWHQ5a204di01V1JIWHRncnhvbTBVdjJ5a0xHWUtvWjhOWEZEZHhtRkVzcTZ4ZE9Pd2lfbEgxYTREVmtGa2hwYlF6OHZMQVVmOTE1UQ?oc=5",
-     "title": "RUU Obligasi Daerah Mendesak Disahkan, Jadi Alternatif Pembiayaan Pembangunan"
     }
    ]
   },
@@ -3179,24 +3154,6 @@
    ]
   },
   {
-   "id": "ceb7e941371d",
-   "title": "Dyandra (DYAN) Kuasai Saham Amaris Hotel Pekanbaru",
-   "category": "Kinerja",
-   "tickers": [
-    "DYAN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-03T12:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ0ZHUE4ycmdkUGppbnc5LTFoQnF0dFNjTk9ZOHNHcE9QUEg4cXB2dnNNVEI3ZFZwQjZDeDk1eEl1c0dzY3FOdnpZNE1zMHhSd0FwYjdVT012WGdIcjJRa1BpUnlldnpQUFVJcTAtN0kxczlqU0dXZ0VpeG9WQ2lJcjdDZlpiaHM?oc=5",
-     "title": "Dyandra (DYAN) Kuasai Saham Amaris Hotel Pekanbaru"
-    }
-   ]
-  },
-  {
    "id": "bb14334dbc1e",
    "title": "Investor Ambil Posisi Jual di Pasar Surat Utang, Yield Melonjak",
    "category": "Makro",
@@ -3791,6 +3748,22 @@
    ]
   },
   {
+   "id": "fa026c274538",
+   "title": "Prabowo Bakal Tutup 1.000 BUMN pada 2027, Sisakan 70 Perusahaan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T17:40:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZTl3bHRVQUZjMnEzM2tNYUFtVUc3ajBBbTliU0dGc2RPcnllYUJ4bUEwRDVRUzZKWldSTlNfUkZxN0ZNS3FybWpjSDBjaWRVT2RzemllQUZjbUE1NXEtSGFDcVVEVmphdk1NMXdPZWV6eE9SYW84aUJ2SjZwVFphXzdUNlFXNGVxQUtsRGpBTzZmT0FVXzZ0N0JNVUI3ZmdzS3BEbFVuY0lWMFZRRGR0Q1lB?oc=5",
+     "title": "Prabowo Bakal Tutup 1.000 BUMN pada 2027, Sisakan 70 Perusahaan"
+    }
+   ]
+  },
+  {
    "id": "2481df857d2c",
    "title": "Koreksi Harga Tembaga Bayangi Emiten Tambang, Cek Rekomendasi Analis",
    "category": "Makro",
@@ -4157,6 +4130,38 @@
      "time": "2026-12-03T13:20:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNelU0bEtRM3NMZG9feExXcFBVbHRLMjRfQTVvZUFoOEphaEowRHRpaXdkTkhPQ2xiVGQ3X2ZFTnlneVZadVRQWFRJdG5UZU5FcHktcVZIMVFScnFKajI3NGdCNU1ETHdTejZsM2FRamVJRUUzQ2pteS0yODdla2hOSDc3c0N6YlU1WUo1aVk1WGp1SXlwVkVYaFdzeVlVTURPVFNJQTY1b3BrdjZnRE1UaHpNWjBJaVp5RlRtc1Rra1N1TXM?oc=5",
      "title": "Efek Domino Dolar AS: Sektor Saham Ini Wajib Diwaspadai Investor pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "24433f747cfa",
+   "title": "Penerimaan Negara dari Migas Capai Rp120,14 Triliun per November 2026, Lampaui Target APBN",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T13:14:54+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOYWJSLWVKWWdmalN4aXlsaFhPTGdPXzZLbUtXNUxsOEJabGFialdnNUFKb1lCbW5zRFdpOXhOa1UzWkJHME90am56d3cyOUo4MDdJSkdmNnk3VjgzZ096b0x3R052X0NVU0ZhRUpDUkwwZUtQdmlvdDlzTG9CQWZRRHV3OTlfLXd1UW11RjFLZzZyWnhUMkxFeXZGeHlzUUpTQ0U0NmZGOHBsMHdtT25WdVhmSXRWeWJLSEFINzZTdjZNMzBPVmk1N1J0TzA5bXIxbFBzSWJXWQ?oc=5",
+     "title": "Penerimaan Negara dari Migas Capai Rp120,14 Triliun per November 2026, Lampaui Target APBN"
+    }
+   ]
+  },
+  {
+   "id": "90148ad7489e",
+   "title": "Kenali Corporate Action : Aksi Perusahaan yang Wajib Dipantau Pemegang Saham",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-03T13:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNERxRFNVcWk3S2w5REUtUnc0dFFZemM3aGYtVVJZYnhFS1kzbnp4UmxVQWI1VE90ZTlXZGV2N2dsaEdvVmgyWXRzaXlxMWhkaFhpTzBlc05sclZpNEFYamZRZUhwVDFLYVAwZjFkV1ZQekNvOGFIa1lDQ0lKTzd2S1VPRzd0eWkwV2l4X2pDQkNIbWp2V28xdVRyNFBhZE9GOGxTYUYxTVl3NFFjcTB4cg?oc=5",
+     "title": "Kenali Corporate Action : Aksi Perusahaan yang Wajib Dipantau Pemegang Saham"
     }
    ]
   }
