@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-05T05:55:13+07:00",
+ "updated": "2026-12-05T06:01:12+07:00",
  "window": {
-  "start": "2026-12-04T05:55:13+07:00",
-  "end": "2026-12-05T05:55:13+07:00",
+  "start": "2026-12-04T06:01:12+07:00",
+  "end": "2026-12-05T06:01:12+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 142
+   "items": 140
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 45
+   "items": 43
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 78
+   "items": 45,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 117
+   "items": 68,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -441,34 +447,6 @@
      "time": "2026-12-04T11:24:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObDMwV2poNEgxTjVxNkZiRE9RdjhiY0wxZFBlTnhjbHRUdXBKbnJyc2FvRkZFT0VMVUkwUmFxZTBkMnJOSXFtT2g3NEswblc3THZCa0wxcnJiRHlRZ0ZpbUpTR0hVbkRZdTZDZ2VvcWp0eGk3cVJSNlQxQ0I1QmE4dlN3Sm4waDM2NzUwQllLa3BiOXk4clFDcHBPQ2J3V0pveThGcl81UE1fdEtvVWRhUkdvXzlTeVhlYnfSAb8BQVVfeXFMTzdmMUlxbjJMeVIwSmp2UVcyX3BhQ1A2aWd4OWdJeUVmejNOSS11ZFhzbDYyeXhWNTZOQ3RybEhuNjlXaHVzZW9OdzhvaEZPbkFvd0o3cUkwcUpsVGVaTEt0Q3NMN0NreGNLamVFQjc0RllRMV9ST1FUeUVyZDJaekNHTDdkZGdwUm5yYTQyZFAwZmhPeW5uTnk1dDJMUk5waU4wbXM3Z1BNZWFHc2w1ZVIzZ1BtZEtFUXBqU18yQlE?oc=5",
      "title": "Esa Medika (EMMI) Kantongi Proyek Pengadaan Alat Kesehatan Senilai Rp810,13 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "93144ece1f9b",
-   "title": "Saham AUTO, DGIK, dan NSSS Resmi Masuk Daftar HSC",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI menambah tiga saham baru ke dalam daftar High Shareholding Concentration (HSC), yakni AUTO, DGIK, dan NSSS. (Foto: IMG/Isra Triansyah)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-04T06:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/saham-auto-dgik-dan-nsss-resmi-masuk-daftar-hsc",
-     "title": "Saham AUTO, DGIK, dan NSSS Resmi Masuk Daftar HSC"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-04T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNU19yTVFoUGlqdDcyaV8xdndFam1jQVQxeUUwZFNxNFdranRFVHZaZEY0a2s0bFozekxCX1kxZVZfb0c2emFMb3ZQbjhtWm9jZ1ZmSm0yeGZ0TExVUnluSmpmMmp3NEZ0Qm5oRkM1ZW0zLXZJRnJ3dFNYSjQ0dDhKRWVLV1FkTUZUX1E4OTYwZ9IBlAFBVV95cUxPQ2ZJMlNMN2NWV2FfTTc0b2RvcmNEajcxWk1yRzBWWUg2ZXV6dkhTZlJHZG5qY0hwbEJrMGJyTEM0MFM1cGFiYi0xRGVRLWFfeTBJd0FRajJsTjRZS1FfUThMTzl2dGVqQVdrZVJJSVlKOXlwT3d3ZXlNVkE1bjhfaWlKeWd1T0ZVWHB3TEJzcTJXNkJ2?oc=5",
-     "title": "Saham AUTO, DGIK, dan NSSS Resmi Masuk Daftar HSC"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-04T11:42:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMFZPWi1ic3lUWFVoSmdUSDFKV051aTFja3NQUWdWQVZxdm13SV9ZUEQ1TkhoaEVpY2VVaWJ4TEE2N09UeWV6WFU0VDhRQUpIYkNDM1RfNUdkSnI4dmt0d3ktMGZ3ZlBoVm91NXhmVnExcUx4VzRGaEdrSHRQYUpMbHd6SG8yam0wUHVZc1g5VW9LdWpMUTJEaHpRSkRNcmFnRWRMemJ5cHdjOHVVR0c1WDh0VXl0UVYtTHpHSA?oc=5",
-     "title": "Daftar Saham HSC Total Jadi 386, Emiten Grup Astra AUTO–NSSS Ikut Masuk"
     }
    ]
   },
@@ -1642,6 +1620,22 @@
      "time": "2026-12-04T12:19:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQTHpCb1gtcWQwVHRsbWxOUlZHLVFJTWg5UWpjeEJpZ01iSjdRQ0JGQXhEUjM5eG00WUwySEhMR19QQkowb1BBdnJ0NXJIWmN4M29JTnlEWHczR0lNY2tkQ0dTNHJXVUg4WDJ0QkhrNmRjZnpXcktRQUxGanhyUWFJb3Jvb3ZMT2ZuUWZoWmJXY19zazNtWWVJRE1ucE5PUjFpYWJWV3RDbTZHMzZfYW5kbmtvNG5fZmI4?oc=5",
      "title": "OJK Ungkap IASC Menerima 780.706 Laporan Kasus Penipuan hingga Akhir November 2026"
+    }
+   ]
+  },
+  {
+   "id": "26744d3c34c3",
+   "title": "Daftar Saham HSC Total Jadi 386, Emiten Grup Astra AUTO–NSSS Ikut Masuk",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-04T11:42:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMFZPWi1ic3lUWFVoSmdUSDFKV051aTFja3NQUWdWQVZxdm13SV9ZUEQ1TkhoaEVpY2VVaWJ4TEE2N09UeWV6WFU0VDhRQUpIYkNDM1RfNUdkSnI4dmt0d3ktMGZ3ZlBoVm91NXhmVnExcUx4VzRGaEdrSHRQYUpMbHd6SG8yam0wUHVZc1g5VW9LdWpMUTJEaHpRSkRNcmFnRWRMemJ5cHdjOHVVR0c1WDh0VXl0UVYtTHpHSA?oc=5",
+     "title": "Daftar Saham HSC Total Jadi 386, Emiten Grup Astra AUTO–NSSS Ikut Masuk"
     }
    ]
   },
@@ -3197,22 +3191,6 @@
      "time": "2026-12-04T06:04:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVGU2SnB6ZE1tblVkZVlDVEZHZ3JpTzM4a3docmI3aURscEo0SWdlUjZ2Nm1NRUpKTzFxUm1uNDlwMzFZXzVVNzhhUmlrQU9LN3owbG5MbmJydnJ5aXVYbERBNnlBMjAyMVplaVNhbGpmZGFzblFtU0JxMEVkNktvRzgyaXJ1T1k3TFV4amZneXg?oc=5",
      "title": "Jasa Marga (JSMR) Tertopang Tol Baru dan Kenaikan Tarif"
-    }
-   ]
-  },
-  {
-   "id": "fa1d54892b9d",
-   "title": "Prabowo Tawarkan Proyek Infrastruktur ke Swasta dan Jual Hotel BUMN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-04T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObUo5aTlGZktvMllpZ25HOWQ5YzNPNzUtT3pmMVZCZHFIQndfYjEyaDlrZExBUUJzdzlRM0V0R1NEYUloSUg3cFhtSzYycmxVMnFPTU1mUTZpcVJWenNhcDV4WHItN2tpSy1Zb3V4a2tOalMzVEU5bDY4YnFHUUhpTi1INDN0Smlqa29FMFQwZ3lzNFladVdWM05DZVdMSkFTeUJndm5BM0Ztbm9sRlNzRWhNMlE3ZktVSHNv?oc=5",
-     "title": "Prabowo Tawarkan Proyek Infrastruktur ke Swasta dan Jual Hotel BUMN"
     }
    ]
   }
