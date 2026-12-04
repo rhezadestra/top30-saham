@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-05T05:12:35+07:00",
+ "updated": "2026-12-05T05:15:34+07:00",
  "window": {
-  "start": "2026-12-04T05:12:35+07:00",
-  "end": "2026-12-05T05:12:35+07:00",
+  "start": "2026-12-04T05:15:34+07:00",
+  "end": "2026-12-05T05:15:34+07:00",
   "hours": 24
  },
  "target": 30,
@@ -44,16 +44,23 @@
    "items": 45
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 32,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 80
+   "items": 79
   },
   "Investor.id": {
    "via": "google",
-   "items": 118
+   "items": 68,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -371,34 +378,6 @@
    ]
   },
   {
-   "id": "8748d6a58e1d",
-   "title": "Danantara Gandeng Stonepeak Jajaki Investasi Infrastruktur di Indonesia",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Danantara menjalin kemitraan dengan Stonepeak untuk investasi infrastruktur. Kerja sama ini diharapkan mendorong pertumbuhan ekonomi",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-04T05:14:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWWJNOGM0OWV5YldqMTBpb3pYQUZJd3pTZHBGYlRKbDdnZjBPdHlIOGtwZzktS3gtYWJVWGxnbHZ2SWlTTXpkVXQ3SFBxeTVzV3gtQUdwRU5wX1l4by00VmFsVnNUOS1jak5iM0daaU00ZjhLRU5oNlBIalJsVWNHcUJYSUlVdE1pZUJmNHJ1ZU00a3I3dUJOZXM0YjJ4emU3NFJ4RHFLc1o3UjRPT3ZyR2JaakZHa2tZa0c2RWZBYw?oc=5",
-     "title": "Danantara Gandeng Stonepeak Jajaki Investasi Infrastruktur di Indonesia"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-04T09:35:02+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261204072953-17-791030/danantara-gandeng-perusahaan-investasi-as-bidik-proyek-infrastruktur",
-     "title": "Danantara Gandeng Perusahaan Investasi AS, Bidik Proyek Infrastruktur"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-04T13:31:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdWV1dmF2bnlQOVJVOHBfemxraW1BQVFvbG56Qmd6SnVMcEhobDMwbEhqdFJlTmFfTmZmZ0R6dkV3cVVycDM4WEJlOHJIODg5LV80SjlmZ0V4QXk5RnBac21ab2t0M0RvSnJrMXVlcUNySmNRT3dyc0dubGFGYWVFRUt1T09zd0k4M29feFctWFdYQktnQUhVQUVHUWN6OXdGR2luN3pB?oc=5",
-     "title": "Perluas Peluang Investasi Infrastruktur, Danantara Gandeng Stonepeak"
-    }
-   ]
-  },
-  {
    "id": "3599d6991a12",
    "title": "BBNI Gandeng DIM Dukung Pengembangan BMKS",
    "category": "Makro",
@@ -577,6 +556,28 @@
      "time": "2026-12-04T17:57:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129778/dplk-bri-buka-peluang-integrasi-saham-karyawan-dan-dana-pensiun",
      "title": "DPLK BRI Buka Peluang Integrasi Saham Karyawan dan Dana Pensiun"
+    }
+   ]
+  },
+  {
+   "id": "36fa73cf254b",
+   "title": "Danantara Gandeng Perusahaan Investasi AS, Bidik Proyek Infrastruktur",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Danantara menjalin kemitraan dengan Stonepeak untuk investasi infrastruktur. Kerja sama ini diharapkan mendorong pertumbuhan ekonomi",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-04T09:35:02+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261204072953-17-791030/danantara-gandeng-perusahaan-investasi-as-bidik-proyek-infrastruktur",
+     "title": "Danantara Gandeng Perusahaan Investasi AS, Bidik Proyek Infrastruktur"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-04T13:31:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdWV1dmF2bnlQOVJVOHBfemxraW1BQVFvbG56Qmd6SnVMcEhobDMwbEhqdFJlTmFfTmZmZ0R6dkV3cVVycDM4WEJlOHJIODg5LV80SjlmZ0V4QXk5RnBac21ab2t0M0RvSnJrMXVlcUNySmNRT3dyc0dubGFGYWVFRUt1T09zd0k4M29feFctWFdYQktnQUhVQUVHUWN6OXdGR2luN3pB?oc=5",
+     "title": "Perluas Peluang Investasi Infrastruktur, Danantara Gandeng Stonepeak"
     }
    ]
   },
@@ -968,6 +969,30 @@
      "time": "2026-12-04T07:25:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZnlCYWlQb1hiQllZMEgzNjZMcEZQU0J6bWQ4bDhlX0xrNUZENmxwcDdKNzhjZFdKaWtJZnl1TUFTWTBWNVZKNUhrWjhNeFRWX1BwVzFlUnNUWGsxcG05WGxHQ0piVjJwWDdWU3V2MnZYWUZwdFhCbjZPSktyTC1vTGlSVHlqVXJUTnhKdWhRVFdaYmRpYjdPd0VOMGhzOUlTOThxWDJQcVpMWEZoS1EwQmJuOTl0SHRF0gG-AUFVX3lxTE5uZHNRdmVGX01MMHF3cDRxNVNxQVRkSlJEZnlmcHQtUE1wRG1MOU8wZldYRngzVmJVZzh2QXExZTFqTlBzcWVnaFVtNTRFQ2VNN2M1dmtsaFFJWGFDcm1MMzBzSkpaVTl0ZElkRmdSdDlLT1V3a0RDQm9ybUdaX2JrRjlDQm9FcUFoSkotQ3E2RDJBdU9yTzIzS0M2VHNsQ2lGZ1pDX1VHeFQybUxsZTd3NXVXZG5xX0JmNGdhUWc?oc=5",
      "title": "Kerugian Akibat Scam Capai USD358 Miliar, OJK Perkuat Pemberantasan Lintas Negara"
+    }
+   ]
+  },
+  {
+   "id": "0e7248fe32cf",
+   "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama",
+   "category": "Kinerja",
+   "tickers": [
+    "INTP"
+   ],
+   "summary": "PT Indocement Tunggal Prakarsa Tbk (INTP) menunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama menggantikan Christian Kartawijaya. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T05:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/indocement-intp-tunjuk-jose-maria-magrina-vadillo-sebagai-direktur-utama",
+     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T05:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWEYyNWJfNU9KU0FFcnc4SVU1R0h2eWE4NTlaeExJcm82SEtGU1kzeUVQUm53M0pmYTY5SE5NSkotVk9abGxlUVNwUnZjdW04Zk01NzRVRF9oaS1yTjlJRllGYmFlbWphQktPQWM2SGt5QmlwR1BBcVVXZ3c1ZmNHLTk5WE02SmxwMm1ZRUJ0VzFkR0NRS2RFdjJ5UTcyVEZkNTlnVzFCU3paNm5TQk1fcNIBtgFBVV95cUxNZ0tudVBFNjB2Y3JTeTcxallwSzVxRWhDS0wzQktFREM2VU9ZcE1qdGlfNXR1UUVOSXVFcTRUMjNBaENUektmRi1zWWdVc0k3cFN1aG5SV1hKSVFkLXVCaXg3eUJ5WE5PZHVpTmVleE4xdXRPTjNyWEh0c3g3RlM2eDkza3lQMGZQdHhXM1d6azc3eXlIU29fQ1o3SGljUzlYeDYzd2dlNFZlZlJPOUw0S0F5NElvdw?oc=5",
+     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
     }
    ]
   },
@@ -1841,24 +1866,6 @@
      "time": "2026-12-05T05:02:16+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdnVSS0p2QmNPOVpoSEprcGV6aGI3dEpsb1hIYXBHTDE1ZE9ObGxCTC1xZDFCNnFNY3ppa0N2TU55WVp1QXBkMVE1NXJ5bDVWZmtCbnE5OC1TZmZEUkJxTDlybE1qSVZrMzNjcWJ5cndnczN0dFV4ZnNib0ptczUzbE40QjFGQlczM3RCWUFJVWc4Qm96YTl0UXJqX3hoRjcyOVZpRFI1bmZmQQ?oc=5",
      "title": "BERITA POPULER: Andry Hakim Lepas AIMS hingga Potensi Cuan Gede PIK2 (PANI)"
-    }
-   ]
-  },
-  {
-   "id": "0e7248fe32cf",
-   "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama",
-   "category": "Kinerja",
-   "tickers": [
-    "INTP"
-   ],
-   "summary": "PT Indocement Tunggal Prakarsa Tbk (INTP) menunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama menggantikan Christian Kartawijaya. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T05:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/indocement-intp-tunjuk-jose-maria-magrina-vadillo-sebagai-direktur-utama",
-     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
     }
    ]
   },
