@@ -1287,11 +1287,34 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
 
 /* Bar pencarian + filter */
 .ow-search { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px; border-radius: 18px; margin-block: 14px 18px; }
-.ow-q { flex: 1 1 300px; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ow-line); background: var(--ow-div); transition: border-color .15s, box-shadow .15s; box-sizing: border-box; }
+.ow-search { position: relative; z-index: 30; }
+.ow-qw { flex: 1 1 300px; min-width: 0; position: relative; }
+.ow-q { width: 100%; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ow-line); background: var(--ow-div); transition: border-color .15s, box-shadow .15s; box-sizing: border-box; }
 .ow-q:focus-within { border-color: var(--accent-blue); box-shadow: var(--focus); }
 .ow-q svg { width: 18px; height: 18px; color: var(--text); flex: none; }
 .ow-q input { all: unset; flex: 1; min-width: 0; font-size: 15px; color: var(--navy); }
 .ow-q input::placeholder { color: var(--text); }
+.ow-q input::-webkit-search-cancel-button, .ow-q input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.ow .ow-q input:focus-visible { outline: none; }
+.ow-q.has kbd { display: none; }
+.ow-qx { all: unset; box-sizing: border-box; flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: var(--text); transition: background .15s; }
+.ow-qx:hover { background: var(--ow-track); }
+.ow-qx:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+.ow-qx svg { width: 14px; height: 14px; }
+.ow-sug { list-style: none; margin: 8px 0 0; padding: 6px; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-hover); transform-origin: top center; animation: owSug .16s ease-out; }
+@keyframes owSug { from { opacity: 0; transform: translateY(-4px) scale(.99); } }
+@media (prefers-reduced-motion: reduce) { .ow-sug { animation: none; } }
+.ow-sg { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 11px; cursor: pointer; min-width: 0; transition: background .12s; }
+.ow-sg svg { width: 16px; height: 16px; flex: none; color: var(--text); opacity: .7; }
+.ow-sg .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ow-sg b { font-weight: 600; font-size: 14px; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-sg small { font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-sg em { font-style: normal; flex: none; font: 600 10px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--ow-line); color: var(--text); }
+.ow-sg mark { background: color-mix(in srgb, var(--accent-green) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.ow-sg:hover, .ow-sg.on { background: color-mix(in srgb, var(--accent-blue) 12%, transparent); }
+.ow-sg.on svg { color: var(--accent-blue); opacity: 1; }
+.ow-sn { padding: 14px 12px; font-size: 14px; color: var(--text); display: flex; flex-direction: column; gap: 2px; }
+.ow-sn b { color: var(--navy); font-weight: 600; }
 .ow-q kbd { font: 600 11px var(--font-ui); padding: 3px 7px; border-radius: 6px; border: 1px solid var(--ow-line); color: var(--text); white-space: nowrap; }
 .ow-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ow-sheet-h { display: none; }
@@ -1699,7 +1722,8 @@ button.ow-tk { cursor: pointer; }
       <button type="button" role="tab" data-ow-tab="metrik" aria-controls="ow-left">Metrik</button>
     </div>
     <div class="ow-search glass">
-      <label class="ow-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Cari emiten, investor, atau grup</span><input type="search" id="ow-q" placeholder="Cari emiten, investor, atau grup…" autocomplete="off"><kbd id="ow-kbd">⌘K</kbd></label>
+      <div class="ow-qw"><label class="ow-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Cari emiten, investor, atau grup</span><input type="search" id="ow-q" placeholder="Cari emiten, investor, atau grup…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ow-sug" aria-haspopup="listbox"><button type="button" class="ow-qx" id="ow-qx" aria-label="Hapus pencarian" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><kbd id="ow-kbd">⌘K</kbd></label>
+        <ul class="ow-sug" id="ow-sug" role="listbox" aria-label="Saran pencarian" hidden></ul></div>
       <button class="ow-fbtn" type="button" id="ow-fopen" aria-controls="ow-filters" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter</button>
       <div class="ow-filters" id="ow-filters" role="group" aria-label="Filter">
         <div class="ow-sheet-h"><span>Filter &amp; urutan</span><button class="ow-x" type="button" id="ow-fclose" aria-label="Tutup filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -3539,6 +3563,7 @@ button.ow-tk { cursor: pointer; }
     $("ow-feed").innerHTML = '<li style="padding:10px 0"><span class="sk"></span></li>'.repeat(5);
   }
   function owRender() {
+    owQSync();
     document.querySelectorAll("[data-ow-tab]").forEach((b) => { const on = b.dataset.owTab === ow.tab; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on) $("ow-left").setAttribute("aria-labelledby", b.id || ""); });
     if (ow.st === "loading") return owSkeleton();
     if (ow.st === "error") {
@@ -3614,8 +3639,83 @@ button.ow-tk { cursor: pointer; }
     });
     const em = [...by.values()]; return { sample: false, periode: em[0] && em[0].periode, emiten: em };
   }
+  // ---------- Autocomplete pencarian ----------
+  const OWS = { idx: null, items: [], act: -1, key: "" };
+  const OW_SGL = { e: "Emiten", i: "Investor", g: "Grup", s: "Sektor" };
+  const OW_SGI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+  function owSugIndex() {
+    if (OWS.idx && OWS.idx.D === ow.D) return OWS.idx.L;
+    const L = [], D = ow.D, g = new Set(), sc = new Set();
+    D.em.forEach((e) => { L.push({ t: "e", id: e.ticker, a: e.ticker, b: e.nama_emiten || "" }); if (e.grup) g.add(e.grup); if (e.sektor) sc.add(e.sektor); });
+    D.inv.forEach((r) => L.push({ t: "i", id: r.nama, a: r.nama, b: r.hold.length + " emiten · " + r.tipe }));
+    g.forEach((x) => L.push({ t: "g", id: x, a: x, b: "Grup konglomerasi" }));
+    sc.forEach((x) => L.push({ t: "s", id: x, a: x, b: "Sektor" }));
+    L.forEach((x) => { x.la = x.a.toLowerCase(); x.lb = x.b.toLowerCase(); });
+    OWS.idx = { D, L }; return L;
+  }
+  function owSugFind(q) {
+    const tk = q.toLowerCase().split(/\s+/).filter(Boolean); if (!tk.length) return [];
+    const ph = tk.join(" "), out = [], wb = (s, w) => s.startsWith(w) || s.includes(" " + w);
+    for (const x of owSugIndex()) {
+      if (!tk.every((w) => x.la.includes(w) || x.lb.includes(w))) continue;
+      let sc = x.la === ph ? 120 : x.la.startsWith(ph) ? 100 : tk.every((w) => wb(x.la, w)) ? 80 : tk.every((w) => x.la.includes(w)) ? 60 : tk.every((w) => wb(x.lb, w)) ? 40 : 20;
+      sc += x.t === "e" ? 6 : x.t === "i" ? 3 : 0; sc -= Math.min(x.a.length, 60) / 100;
+      out.push([sc, x]);
+    }
+    return out.sort((a, b) => b[0] - a[0]).slice(0, 8).map((r) => r[1]);
+  }
+  function owHl(txt, q) {
+    const tk = [...new Set(q.trim().split(/\s+/).filter(Boolean))].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!tk.length) return esc(txt);
+    return txt.split(new RegExp("(" + tk.join("|") + ")", "i")).map((p, i) => (i % 2 ? "<mark>" + esc(p) + "</mark>" : esc(p))).join("");
+  }
+  function owSugClose() { const u = $("ow-sug"); if (!u) return; u.hidden = true; OWS.act = -1; const i = $("ow-q"); i.setAttribute("aria-expanded", "false"); i.removeAttribute("aria-activedescendant"); }
+  function owSugAct(n) {
+    const li = [...$("ow-sug").querySelectorAll("[data-sg]")]; if (!li.length) return;
+    OWS.act = (n + li.length) % li.length;
+    li.forEach((el, i) => { const on = i === OWS.act; el.classList.toggle("on", on); el.setAttribute("aria-selected", String(on)); if (on) { $("ow-q").setAttribute("aria-activedescendant", el.id); el.scrollIntoView({ block: "nearest" }); } });
+  }
+  function owSugOpen() {
+    const raw = $("ow-q").value, q = raw.trim(), u = $("ow-sug");
+    if (!q || ow.st !== "ready") { owSugClose(); return; }
+    OWS.items = owSugFind(q); OWS.act = -1;
+    u.innerHTML = OWS.items.length
+      ? OWS.items.map((x, i) => '<li class="ow-sg" role="option" id="ow-sg-' + i + '" data-sg="' + i + '" aria-selected="false">' + OW_SGI + '<span class="tx"><b>' + owHl(x.a, q) + "</b><small>" + owHl(x.b, q) + "</small></span><em>" + OW_SGL[x.t] + "</em></li>").join("")
+      : '<li class="ow-sn" role="option" aria-selected="false"><b>No results found</b><span>Tidak ada emiten, investor, atau grup yang cocok dengan “' + esc(q) + "”.</span></li>";
+    u.hidden = false; $("ow-q").setAttribute("aria-expanded", "true");
+  }
+  function owSugPick(i) {
+    const x = OWS.items[i]; if (!x) return; owSugClose();
+    const inp = $("ow-q"); ow.lim = 40; ow.cmpOpen = ow.cmpOpen && false;
+    if (x.t === "s") { ow.q = ""; inp.value = ""; ow.sector = x.id; $("ow-sector").value = x.id; ow.tab = "ringkasan"; owRender(); owScrollTo("#ow-left"); return; }
+    ow.q = x.id; inp.value = x.id;
+    if (x.t === "e") { ow.tab = "ringkasan"; owGo("e", x.id); }
+    else if (x.t === "i") { ow.tab = "investor"; owGo("i", x.id); }
+    else { ow.tab = "grup"; owRender(); owScrollTo("#ow-left"); }
+    inp.blur();
+  }
+  function owQSync() { const v = $("ow-q").value; $("ow-qx").hidden = !v; $("ow-q").closest(".ow-q").classList.toggle("has", !!v); }
+  function owSugBind() {
+    const inp = $("ow-q"), box = $("ow-sug");
+    let t = 0;
+    inp.addEventListener("input", () => { owQSync(); clearTimeout(t); t = setTimeout(() => { ow.q = inp.value; ow.lim = 40; if (ow.st === "ready") { owRender(); owSugOpen(); } }, 250); });
+    inp.addEventListener("focus", () => { if (inp.value.trim()) owSugOpen(); });
+    inp.addEventListener("keydown", (e) => {
+      const open = !box.hidden;
+      if (e.key === "ArrowDown") { e.preventDefault(); if (!open) owSugOpen(); else owSugAct(OWS.act + 1); }
+      else if (e.key === "ArrowUp") { if (open) { e.preventDefault(); owSugAct(OWS.act < 0 ? -1 : OWS.act - 1); } }
+      else if (e.key === "Enter") { e.preventDefault(); clearTimeout(t); if (open && OWS.act >= 0) owSugPick(OWS.act); else { ow.q = inp.value; ow.lim = 40; owSugClose(); if (ow.st === "ready") owRender(); } }
+      else if (e.key === "Escape") { if (open) { e.preventDefault(); e.stopPropagation(); owSugClose(); } }
+      else if (e.key === "Tab") owSugClose();
+    });
+    box.addEventListener("pointerdown", (e) => e.preventDefault());
+    box.addEventListener("click", (e) => { const li = e.target.closest("[data-sg]"); if (li) owSugPick(+li.dataset.sg); });
+    box.addEventListener("pointermove", (e) => { const li = e.target.closest("[data-sg]"); if (li && +li.dataset.sg !== OWS.act) owSugAct(+li.dataset.sg); });
+    $("ow-qx").addEventListener("click", () => { clearTimeout(t); inp.value = ""; ow.q = ""; ow.lim = 40; owQSync(); owSugClose(); inp.focus(); if (ow.st === "ready") owRender(); });
+    document.addEventListener("pointerdown", (e) => { if (!box.hidden && !e.target.closest(".ow-qw")) owSugClose(); });
+  }
   function owBind() {
-    if (ow.bound) return; ow.bound = true;
+    if (ow.bound) return; ow.bound = true; owSugBind();
     $("ow-kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
     $("ow-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-ow-tab]"); if (!b) return; ow.tab = b.dataset.owTab; ow.lim = 40; try { localStorage.setItem("destranomic.ownTab", ow.tab); } catch (er) {} owRender(); });
     $("ow-tabs").addEventListener("keydown", (e) => {
@@ -3624,7 +3724,6 @@ button.ow-tk { cursor: pointer; }
       ow.tab = OW_TABS[i]; owRender(); const b = document.querySelector('[data-ow-tab="' + ow.tab + '"]'); b.focus(); b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     document.querySelectorAll("[data-ow-tab]").forEach((b) => { b.id = "ow-tab-" + b.dataset.owTab; });
-    let qT = 0; $("ow-q").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { ow.q = e.target.value; ow.lim = 40; if (ow.st === "ready") owRender(); }, 120); });
     $("ow-ff").addEventListener("input", (e) => { ow.ff = +e.target.value; ow.lim = 40; $("ow-ffv").textContent = ow.ff + "%"; if (ow.st === "ready") owRender(); });
     $("ow-sector").addEventListener("change", (e) => { ow.sector = e.target.value; ow.lim = 40; if (ow.st === "ready") owRender(); });
     $("ow-sort").addEventListener("change", (e) => { ow.sort = e.target.value; ow.lim = 40; if (ow.st === "ready") owRender(); });
