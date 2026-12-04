@@ -3753,9 +3753,20 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   const owClone = (o) => JSON.parse(JSON.stringify(o));
   const owSrcLabel = (x) => (x.id === "server" ? "Server · pemegang ≥5% harian" : "Impor · pemegang ≥" + x.ambang + "%");
   function owPrevFor(ambang, periode) { return ow.lib.filter((x) => x.id !== "server" && +x.ambang === +ambang && String(x.periode) < String(periode)).sort((a, b) => (a.periode < b.periode ? 1 : -1))[0]; }
+  // Hitung ulang perubahan terhadap periode sebelumnya yang sudah diimpor (urutan impor tidak berpengaruh).
+  function owDiffPrev(doc, pv) {
+    const pm = new Map(); pv.emiten.forEach((e) => e.pemegang.forEach((h) => pm.set(e.ticker + "|" + h.nama, h)));
+    const pe = new Map(pv.emiten.map((e) => [e.ticker, e]));
+    doc.emiten.forEach((e) => {
+      e.pemegang.forEach((h) => { const o = pm.get(e.ticker + "|" + h.nama); h.delta_lembar = o ? h.lembar - o.lembar : 0; h.delta_persen = o ? Math.round((h.persen - o.persen) * 100) / 100 : 0; h.baru = !o; });
+      const cur = new Set(e.pemegang.map((h) => h.nama)), pr = pe.get(e.ticker);
+      e.keluar = pr ? pr.pemegang.filter((h) => !cur.has(h.nama)).map((h) => ({ nama: h.nama, tipe: h.tipe, lokal_asing: h.lokal_asing, negara: h.negara, persen_lalu: h.persen })) : [];
+    });
+    doc.periode_lalu = pv.periode;
+  }
   function owActivate(id, quiet) {
     const x = ow.lib.find((v) => v.id === id) || ow.lib.find((v) => v.id === "server"); if (!x) return;
-    const doc = owClone(x.doc); if (x.id !== "server") { doc.impor = true; doc.file = x.file; doc.diimpor = x.at; }
+    const doc = owClone(x.doc); if (x.id !== "server") { doc.impor = true; doc.file = x.file; doc.diimpor = x.at; if (doc.ctl && +doc.ambang === 1) { const pv = owPrevFor(1, x.periode); if (pv) owDiffPrev(doc, pv.doc); } }
     owApplyGrup(doc); ow.D = owPrep(doc); ow.src = x.id; ow.st = "ready"; ow.sel = null; ow.focus = null; ow.open.clear(); ow.cmp = []; ow.cmpOpen = false; ow.gKey = ""; ow.lim = 40;
     try { localStorage.setItem("destranomic.ownSrc", x.id); } catch (e) {}
     owFillSectors(); owRender(); owSrcMenu(); if (!quiet) toast("Sumber: " + owSrcLabel(x) + " · " + owDate(x.periode));
