@@ -3604,13 +3604,11 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
         '</td><td class="num" data-l="Asing">' + owP(e.m.asing) + "<small>" + owD(e.m.asing - e.m.asingPrev, " pp") + '</small></td><td class="num" data-l="HHI">' + owN(e.m.hhi, 0) + "</td>" + (mc ? '<td class="num" data-l="Market cap">' + owRp(e.m.mcap) + "</td>" : "") + "</tr>").join("") + "</tbody></table></div></section>" + owMore(ow.lim * 2, L.length);
   }
   function owSources(D) {
-    const idx = "https://www.idx.co.id/id/perusahaan-tercatat/data-kepemilikan-saham/", a = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + esc(t) + " ↗</a>";
-    const imp = ow.D && ow.D.impor, li = [];
-    li.push("<li><b>Data kepemilikan yang tampil</b>: " + (imp ? esc(ow.D.sumberDoc || "Impor manual") + " · file " + esc(ow.D.file || "–") + " · diimpor " + esc(owDate(ow.D.diimpor)) : "KSEI via IDX, Pemegang Saham di Atas 5% (harian), diperbarui otomatis tiap tanggal 2") + " · periode " + esc(owDate(D.periode)) + (D.periodeLalu ? " (dibanding " + esc(owDate(D.periodeLalu)) + ")" : "") + ". " + a(idx, "IDX: Data Kepemilikan Saham") +
-      (imp ? ' <button class="ow-srcbtn" type="button" data-ow-server>Pakai data server</button>' : "") + " Ganti sumber lewat pilihan di pojok kanan atas." + "</li>");
-    li.push("<li><b>Pemegang ≥1% (bulanan)</b>: file IDX “Pemegang Saham di Atas 1%”, termasuk status pengendali/afiliasi dan klasifikasi investor KSEI. Unduh dari " + a(idx, "IDX") + " lalu muat lewat tombol Impor.</li>");
+    const idx = "https://www.idx.co.id/id/perusahaan-tercatat/data-kepemilikan-saham/", a = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + esc(t) + " ↗</a>", li = [];
+    if (D) li.push("<li><b>Data kepemilikan yang tampil</b>: " + esc(D.sumberDoc || "Impor manual") + " · file " + esc(D.file || "–") + " · diimpor " + esc(owDate(D.diimpor)) + " · periode " + esc(owDate(D.periode)) + (D.periodeLalu ? " (dibanding " + esc(owDate(D.periodeLalu)) + ")" : "") + ". Ganti sumber lewat pilihan di pojok kanan atas.</li>");
+    li.push("<li><b>Sumber file</b>: KSEI via IDX, “Pemegang Saham di Atas 1%” (bulanan, memuat status pengendali/afiliasi dan klasifikasi investor) dan “Pemegang Saham di Atas 5%” (harian). Unduh dari " + a(idx, "IDX: Data Kepemilikan Saham") + " lalu muat lewat tombol Impor.</li>");
     li.push("<li><b>Grup konglomerasi</b>: " + esc((ow.GR && ow.GR.sumber) || "–") + ". Peta afiliasi untuk riset awal, bukan bukti kepemilikan langsung.</li>");
-    li.push("<li><b>Tipe investor</b>: " + (D.ctl ? "klasifikasi KSEI di file (Individual, Pemerintah/BUMN, Private Equity/Venture/Hedge Fund, Sovereign Wealth, lainnya Institusi)." : "ditebak otomatis dari nama karena file ≥5% tidak memuat klasifikasi, jadi bisa keliru.") + "</li>");
+    if (D) li.push("<li><b>Tipe investor</b>: " + (D.ctl ? "klasifikasi KSEI di file (Individual, Pemerintah/BUMN, Private Equity/Venture/Hedge Fund, Sovereign Wealth, lainnya Institusi)." : "ditebak otomatis dari nama karena file ≥5% tidak memuat klasifikasi, jadi bisa keliru.") + "</li>");
     li.push("<li><b>Belum tersedia</b>: harga, market cap, sektor, dan rantai UBO (tidak ada di sumber KSEI/IDX ini).</li>");
     return '<span class="ow-srch">Sumber data</span><ul class="ow-src">' + li.join("") + "</ul>";
   }
@@ -3724,6 +3722,11 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     owQSync();
     document.querySelectorAll("[data-ow-tab]").forEach((b) => { const on = b.dataset.owTab === ow.tab; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on) $("ow-left").setAttribute("aria-labelledby", b.id || ""); });
     if (ow.st === "loading") return owSkeleton();
+    if (ow.st === "empty") {
+      $("ow-kpi").innerHTML = ""; $("ow-feed").innerHTML = ""; $("ow-graph").innerHTML = '<div class="ow-gempty">Graf belum tersedia.</div>'; $("ow-note").innerHTML = owSources(null);
+      $("ow-left").innerHTML = '<div class="ow-state glass"><h3>Belum ada data kepemilikan</h3><p>Impor file Excel dari IDX (Pemegang Saham di Atas 1% atau 5%) untuk mulai. File yang diimpor tersimpan di browser ini, dan Anda bisa memilih sumbernya lewat pilihan di pojok kanan atas.</p><button class="btn" type="button" data-ow-srcimp2>Impor file</button></div>';
+      $("ow-period").querySelector(".t").textContent = "Belum ada data"; return;
+    }
     if (ow.st === "error") {
       $("ow-kpi").innerHTML = ""; $("ow-feed").innerHTML = ""; $("ow-graph").innerHTML = '<div class="ow-gempty">Graf belum tersedia.</div>';
       $("ow-left").innerHTML = '<div class="ow-state glass" role="alert"><h3>Data kepemilikan gagal dimuat</h3><p>Periksa koneksi lalu coba lagi.</p><button class="btn" type="button" data-ow-retry>Coba lagi</button></div>';
@@ -3761,7 +3764,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     const m = $("ow-srcm"); if (!m) return;
     const L = ow.lib.slice().sort((a, b) => (a.id === "server" ? -1 : b.id === "server" ? 1 : a.periode < b.periode ? 1 : -1));
     m.innerHTML = '<p class="ow-srct">Sumber data</p>' + L.map((x) => '<div class="ow-so' + (x.id === ow.src ? " on" : "") + '" role="option" aria-selected="' + (x.id === ow.src) + '"><button type="button" class="ow-sob" data-ow-src="' + esc(x.id) + '"><span class="ck" aria-hidden="true">' + (x.id === ow.src ? "✓" : "") + '</span><span class="tx"><b>' + esc(owSrcLabel(x)) + "</b><small>" + esc(owDate(x.periode)) + " · " + owN(x.n) + " emiten" + (x.file ? " · " + esc(x.file) : x.id === "server" ? " · otomatis" : "") + "</small></span></button>" +
-      (x.id === "server" ? "" : '<button type="button" class="ow-sod" data-ow-srcdel="' + esc(x.id) + '" aria-label="Hapus sumber ini" title="Hapus sumber ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>') + "</div>").join("") +
+      ('<button type="button" class="ow-sod" data-ow-srcdel="' + esc(x.id) + '" aria-label="Hapus sumber ini" title="Hapus sumber ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>') + "</div>").join("") +
       '<button type="button" class="ow-soi" data-ow-srcimp><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Impor file Excel/CSV/JSON…</button>';
   }
   async function owAddSource(doc, file) {
@@ -3773,16 +3776,17 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   async function owLoad() {
     ow.st = "loading"; owRender();
     try {
-      let [doc, gr] = await Promise.all([getJSON("data/ownership.json"), getJSON("data/grup.json").catch(() => null)]);
+      let gr = await getJSON("data/grup.json").catch(() => null);
       try { const lg = JSON.parse(localStorage.getItem("destranomic.ownGrup") || "null"); if (lg && Array.isArray(lg.grup)) gr = lg; } catch (er) {}
       if (gr && Array.isArray(gr.grup)) ow.GR = gr;
       const mem = ow.lib.filter((v) => v.id !== "server");
-      ow.lib = [{ id: "server", ambang: +doc.ambang || 1, periode: String(doc.periode || ""), n: (doc.emiten || []).length, file: "", at: "", doc }];
-      const saved = await owIDB.all(); (saved || []).forEach((x) => ow.lib.push(x)); mem.forEach((x) => { if (!ow.lib.some((v) => v.id === x.id)) ow.lib.push(x); });
+      ow.lib = mem;
+      const saved = await owIDB.all(); (saved || []).forEach((x) => { if (x.id !== "server" && !ow.lib.some((v) => v.id === x.id)) ow.lib.push(x); }); mem.forEach((x) => { if (!ow.lib.some((v) => v.id === x.id)) ow.lib.push(x); });
       try { const old = JSON.parse(localStorage.getItem("destranomic.ownDoc") || "null"); if (old && old.emiten) { localStorage.removeItem("destranomic.ownDoc"); await owAddSourceSilent(old); } } catch (er) {}
-      let want = "server"; try { want = localStorage.getItem("destranomic.ownSrc") || "server"; } catch (er) {}
-      if (!ow.lib.some((v) => v.id === want)) want = "server";
-      owActivate(want, true);
+      let want = ""; try { want = localStorage.getItem("destranomic.ownSrc") || ""; } catch (er) {}
+      const imp = ow.lib.filter((v) => v.id !== "server").sort((a, b) => (a.periode < b.periode ? 1 : -1));
+      if (!ow.lib.some((v) => v.id === want)) want = imp[0] ? imp[0].id : ow.lib[0] ? ow.lib[0].id : "";
+      if (want) owActivate(want, true); else { ow.D = null; ow.st = "empty"; owSrcMenu(); owRender(); }
     }
     catch (e) { ow.st = "error"; owRender(); }
   }
@@ -4032,7 +4036,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     sb.addEventListener("click", (e) => { e.stopPropagation(); const o = sm.hidden; if (o) owSrcMenu(); sm.hidden = !o; sb.setAttribute("aria-expanded", String(o)); });
     sm.addEventListener("click", async (e) => {
       const d = e.target.closest("[data-ow-srcdel]"), p = e.target.closest("[data-ow-src]");
-      if (d) { const id = d.dataset.owSrcdel; await owIDB.del(id); ow.lib = ow.lib.filter((v) => v.id !== id); if (ow.src === id) owActivate("server", true); else owSrcMenu(); toast("Sumber dihapus"); return; }
+      if (d) { const id = d.dataset.owSrcdel; await owIDB.del(id); ow.lib = ow.lib.filter((v) => v.id !== id); if (ow.src === id) { const nx = ow.lib.slice().sort((a, b) => (a.id === "server" ? 1 : b.id === "server" ? -1 : a.periode < b.periode ? 1 : -1))[0]; if (nx) owActivate(nx.id, true); else { ow.D = null; ow.st = "empty"; owSrcMenu(); owRender(); } } else owSrcMenu(); toast("Sumber dihapus"); return; }
       if (p) { sclose(); owActivate(p.dataset.owSrc); return; }
       if (e.target.closest("[data-ow-srcimp]")) { sclose(); $("ow-file").click(); }
     });
@@ -4072,7 +4076,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       if (e.target.closest("[data-ow-cmpx]")) { ow.cmpOpen = false; owRender(); return; }
       if (e.target.closest("[data-ow-reset]")) { ow.q = ""; $("ow-q").value = ""; ow.ff = 100; $("ow-ff").value = 100; $("ow-ffv").textContent = "100%"; ow.sector = ""; $("ow-sector").value = ""; owRender(); return; }
       if (e.target.closest("[data-ow-retry]")) { owLoad(); return; }
-      if (e.target.closest("[data-ow-server]")) { owActivate("server"); return; }
+      if (e.target.closest("[data-ow-srcimp2]")) { $("ow-file").click(); return; }
       if (e.target.closest("[data-ow-more]")) { ow.lim += 40; owRender(); return; }
       const z = e.target.closest("[data-ow-zoom]");
       if (z && ow.G) { const m = z.dataset.owZoom; if (m === "fit") { ow.zoom = 1; ow.pan = [0, 0]; } else ow.zoom = Math.max(0.5, Math.min(3, ow.zoom * (m === "in" ? 1.25 : 0.8))); const s = document.querySelector(".ow-svg"); if (s) s.setAttribute("viewBox", owVB()); }
