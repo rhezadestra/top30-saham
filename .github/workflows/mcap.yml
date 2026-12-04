@@ -1,0 +1,27 @@
+name: Market cap emiten grup
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 10 * * 1-5"   # sore setelah penutupan bursa (17.30 WIB)
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_mcap.py"
+      - ".github/workflows/mcap.yml"
+      - "data/grup.json"
+permissions:
+  contents: write
+concurrency:
+  group: mcap
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_mcap.py
+      - run: |
+          git config user.name "top30-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mcap.json
+          git diff --cached --quiet || { git commit -q -m "Market cap emiten grup"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done; }
