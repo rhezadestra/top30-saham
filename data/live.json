@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-04T14:59:00+07:00",
+ "updated": "2026-12-04T15:02:00+07:00",
  "window": {
-  "start": "2026-12-03T14:59:00+07:00",
-  "end": "2026-12-04T14:59:00+07:00",
+  "start": "2026-12-03T15:02:00+07:00",
+  "end": "2026-12-04T15:02:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 178
+   "items": 177
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 82
+   "items": 83
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 93
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -753,6 +756,30 @@
      "time": "2026-12-03T17:57:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMlN0NkJwMkdWejY2MS1JLVNjVzlYMENVU3Q1X2hRX3F1QTZtaDVhTUcwcTBhZkgzX1VpSHpQek8zd2lMVkJQQzNjeUhMZjVlYW5iM1dSX0dOemswRnhmZDdBaGo1TXdUSnlKQzRmMGIwRkVITU9SUWM4dnZrM3pmalJJdW14UzJ1UGNpSWpGaGFYd21BcmdtTlM1OXBRNFQ5NXNOU09GaE4xX0FtS3c?oc=5",
      "title": "OJK Cetak Rekor, Jatuhkan Denda Rp 2,58 Triliun di Pasar Modal Sepanjang 2026"
+    }
+   ]
+  },
+  {
+   "id": "6d32378d1cbb",
+   "title": "DKFT Cetak Laba Bersih Rp548,37 Miliar Kuartal III/2026",
+   "category": "Kinerja",
+   "tickers": [
+    "DKFT"
+   ],
+   "summary": "Central Omega (DKFT) Raup Laba Rp506 Miliar hingga Kuartal III, Tumbuh 14,50 Persen (Foto: dok DKFT)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-04T13:21:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVdhUXJFanhRQmI5WGI4d2E0c0FuYU5TbjlKWDhjeXRfajcxYjZGcV92ekJwOUx4NGRJcmtMS2ZpZFdza0JyWm1jUVNuSXNZMmpQUjlReEFpY1JFWWtyRjB2VS1Va19ZZGlXUzc5YU1lQUtfU0R6UzRuSVM1eUk2UHg3aVdXWGxXZUgtcngtSHE0VVZQUXVIRmR2Q0Nmc3FyUGZhWmRwRl8?oc=5",
+     "title": "DKFT Cetak Laba Bersih Rp548,37 Miliar Kuartal III/2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-04T14:57:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/central-omega-dkft-raup-laba-rp506-miliar-hingga-kuartal-iii-tumbuh-1450-persen",
+     "title": "Central Omega (DKFT) Raup Laba Rp506 Miliar hingga Kuartal III, Tumbuh 14,50 Persen"
     }
    ]
   },
@@ -2285,6 +2312,24 @@
    ]
   },
   {
+   "id": "218dd8d9a499",
+   "title": "Chanatta Triumnack Jadi Direktur, RLCO Perkuat Langkah di ASEAN",
+   "category": "Kinerja",
+   "tickers": [
+    "RLCO"
+   ],
+   "summary": "PT Abadi Lestari Indonesia Tbk (RLCO) menunjuk Chanatta Triumnack sebagai Direktur baru dan fokus pengembangan produk wellness.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-04T14:58:41+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261204144616-17-791196/chanatta-triumnack-jadi-direktur-rlco-perkuat-langkah-di-asean",
+     "title": "Chanatta Triumnack Jadi Direktur, RLCO Perkuat Langkah di ASEAN"
+    }
+   ]
+  },
+  {
    "id": "24a8ec9fae11",
    "title": "Tarik Tunai Dibatasi Rp2 Juta per Nasabah, MNC Bank (BABP) Buka Suara",
    "category": "Kinerja",
@@ -2365,24 +2410,6 @@
      "time": "2026-12-04T13:43:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOG1NWXVRRFpiVkdpTU5BN2t4NEVjS1VNZUZKMmlwM0xGelpwa2xIWkduOW9VYU1Vc3FkZkZyVWJHQTI0S2V2VnB2WEpvbTNwdjQxZld2Tm5hb25QaVlNYXRzYnpVcUFtSjFkWjY5TXlrai15Z0xEd2ljVWFvYXNPZ0pVaEhPcXZLQThlaXZCUU4yOWZHRDJkVEV5cm9MRmlGSnV3Tw?oc=5",
      "title": "Memahami EPS: Cara Mengukur Laba Perusahaan untuk Setiap Lembar Saham"
-    }
-   ]
-  },
-  {
-   "id": "6d32378d1cbb",
-   "title": "DKFT Cetak Laba Bersih Rp548,37 Miliar Kuartal III/2026",
-   "category": "Kinerja",
-   "tickers": [
-    "DKFT"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-04T13:21:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVdhUXJFanhRQmI5WGI4d2E0c0FuYU5TbjlKWDhjeXRfajcxYjZGcV92ekJwOUx4NGRJcmtMS2ZpZFdza0JyWm1jUVNuSXNZMmpQUjlReEFpY1JFWWtyRjB2VS1Va19ZZGlXUzc5YU1lQUtfU0R6UzRuSVM1eUk2UHg3aVdXWGxXZUgtcngtSHE0VVZQUXVIRmR2Q0Nmc3FyUGZhWmRwRl8?oc=5",
-     "title": "DKFT Cetak Laba Bersih Rp548,37 Miliar Kuartal III/2026"
     }
    ]
   },
