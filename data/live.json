@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-04T13:10:34+07:00",
+ "updated": "2026-12-04T13:14:18+07:00",
  "window": {
-  "start": "2026-12-03T13:10:34+07:00",
-  "end": "2026-12-04T13:10:34+07:00",
+  "start": "2026-12-03T13:14:18+07:00",
+  "end": "2026-12-04T13:14:18+07:00",
   "hours": 24
  },
  "target": 30,
@@ -36,24 +36,40 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": "google",
-   "items": 188
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 79
+   "items": 80
   },
   "IDX Channel": {
    "via": "rss",
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 97
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Investor.id": {
-   "via": "google",
-   "items": 165
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -903,28 +919,6 @@
      "time": "2026-12-04T11:24:00+07:00",
      "url": "https://www.idxchannel.com/market-news/esa-medika-emmi-kantongi-proyek-pengadaan-alat-kesehatan-senilai-rp81013-miliar",
      "title": "Esa Medika (EMMI) Kantongi Proyek Pengadaan Alat Kesehatan Senilai Rp810,13 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "1e355512d527",
-   "title": "Prabowo Klaim Harga Pupuk Turun 20% dan Pendapatan Petani Naik",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Presiden Prabowo Subianto mengklaim penyederhanaan regulasi distribusi pupuk bersubsidi berhasil menurunkan harga pupuk sebesar 20%.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-03T13:11:27+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129643/prabowo-klaim-harga-pupuk-turun-20-dan-pendapatan-petani-naik",
-     "title": "Prabowo Klaim Harga Pupuk Turun 20% dan Pendapatan Petani Naik"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T20:37:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPVnc0WEhJQ2d2Y0toZDJUQlBnYkxDMGY2a1RROGJhck02YXY1TW9zWE5VY2xWZ2pic240ZUtveWdOenFHdXlGc3A3UThKYkd4dTU2ems5S01NRzRVaDI2TFNzOWZaZTZUemJPVnFFeHV1NlkyYlhEOGVtS0RiR25rdWtLQ1VGTDBPWXRrTFM5bjZIcUowOWNGUUFmV1BITWRlZlJ5MWRpVUJGUm93LTh3Q1dBejZIYTlxSmhtRUpDNFhDQnBxNVRkZnJZYw?oc=5",
-     "title": "Prabowo Sebut 5.000 Kampung Nelayan Rampung 2029, Klaim Pendapatan Naik hingga 70%"
     }
    ]
   },
@@ -2732,6 +2726,22 @@
    ]
   },
   {
+   "id": "16b3f8bbbad6",
+   "title": "Prabowo Sebut 5.000 Kampung Nelayan Rampung 2029, Klaim Pendapatan Naik hingga 70%",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-03T20:37:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPVnc0WEhJQ2d2Y0toZDJUQlBnYkxDMGY2a1RROGJhck02YXY1TW9zWE5VY2xWZ2pic240ZUtveWdOenFHdXlGc3A3UThKYkd4dTU2ems5S01NRzRVaDI2TFNzOWZaZTZUemJPVnFFeHV1NlkyYlhEOGVtS0RiR25rdWtLQ1VGTDBPWXRrTFM5bjZIcUowOWNGUUFmV1BITWRlZlJ5MWRpVUJGUm93LTh3Q1dBejZIYTlxSmhtRUpDNFhDQnBxNVRkZnJZYw?oc=5",
+     "title": "Prabowo Sebut 5.000 Kampung Nelayan Rampung 2029, Klaim Pendapatan Naik hingga 70%"
+    }
+   ]
+  },
+  {
    "id": "93cd68d7af59",
    "title": "Asosiasi Sebut Peternak Ayam Merugi karena Oversupply dan Harga Pakan Tinggi",
    "category": "Kinerja",
@@ -3023,24 +3033,6 @@
      "time": "2026-12-03T13:22:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNEh2ZXJaNzJOVzdNaUJLdzhQMzd5RTRlc3Q0S1AwR3FpV3Mzc3YxOUxhUEs1elN1dFVOZ1d4MU5VREF6TnhjbGJKX3JiRk5KaGh2ajBwTk84Z2Y5ZUk0OENqTUZCYkxlYUt5eTBFcDA0VDBvQThlNGhKT3BHSms2ekllak5oRTQwV0RXM2xOMzlfRnI2NXdhSDZFMFRrd1d4MG1hTEpycE5NanNJbGZLbEd4RXJSUFM1SlHSAbMBQVVfeXFMUDJJTncxRDVYWS01ZWlEekdGcmowVW16V1QxYXFBeU5MamNPc2tfdy0yZmtmTmNEQVNIaTlPNjFSTjZmQjRFTVlaRDRGQ2d2WXFjYTEtcEVXUkNSWW1PcUdXYzQza1o2SHdUVm5jdWVLeDA2SEN0OFhiRThOdHRjdEhKRGhFSlVfWVgxNGhVLXNjUUZabkJaeE1tQjBlelVjbmhXSzJ3X0IzaW5HZ1RNeGVld2M?oc=5",
      "title": "Pertumbuhan Laba Bank Besar Melambat, Tekanan Berisiko Lanjut hingga Semester I-2027"
-    }
-   ]
-  },
-  {
-   "id": "cc9da5ed9284",
-   "title": "BBRI Imbau Masyarakat Waspadai Modus Penipuan Mengatasnamakan Pejabat BRI",
-   "category": "Kinerja",
-   "tickers": [
-    "BBRI"
-   ],
-   "summary": "BBRI Imbau Masyarakat Waspadai Modus Penipuan Mengatasnamakan Pejabat BRI (FOTO:Dok BRI)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T13:12:00+07:00",
-     "url": "https://www.idxchannel.com/banking/bbri-imbau-masyarakat-waspadai-modus-penipuan-mengatasnamakan-pejabat-bri",
-     "title": "BBRI Imbau Masyarakat Waspadai Modus Penipuan Mengatasnamakan Pejabat BRI"
     }
    ]
   },
