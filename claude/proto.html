@@ -1799,7 +1799,8 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
         const srv = (list.servers || []).find((s) => s.server === CC_SERVER);
         if (srv && srv.tools.length && !srv.tools.some((t) => t.name === "fire_trigger")) return;
       } catch (e) { /* daftar tidak tersedia: tetap tampilkan, panggilan pertama yang menentukan */ }
-      lockButton();
+      mcCanFire = true; lockButton();
+      if (MACRO && mcRegion) renderMacro();
     }).catch(() => {});
   }
   $("sort").addEventListener("click", (e) => {
@@ -2137,6 +2138,56 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     macroState = "loading"; renderMacro();
     try { MACRO = await getJSON("data/macro.json"); try { mcApplyLive(await getJSON("data/macro_live.json")); } catch (e2) {} mcStripSample(); macroState = "ready"; } catch (e) { MACRO = null; macroState = "error"; }
     renderMacro();
+  }
+  // ===== Tombol Update (Macroeconomy): memicu tugas terjadwal lalu memuat ulang data bila file berganti =====
+  const MC_TRIG = { id: "trig_014a49tk4CrqMqzBeUyQkawA", global: "trig_014a49tk4CrqMqzBeUyQkawA", commodities: "trig_01SddtKdSbwnRnoFccxWH9VJ" };
+  const MC_FILE = { id: "data/macro_live.json", global: "data/macro_live.json", commodities: "data/komoditas.json" };
+  const MC_COOL = 10 * 60 * 1000;
+  let mcCanFire = false, mcUpd = { msg: "", kind: "", reg: null }, mcWatch = null, mcLockT = null;
+  const mcFireAt = (r) => { try { return Number(localStorage.getItem("destranomic.mcFire." + MC_TRIG[r])) || 0; } catch (e) { return 0; } };
+  const mcBusy = (r) => Date.now() - mcFireAt(r) < MC_COOL;
+  function mcUpdBtn(r) { return mcCanFire ? '<button class="btn" type="button" data-mc-upd="' + r + '" title="Fetch the latest data from Trading Economics"' + (mcBusy(r) ? " disabled>Updating…" : ">Update") + "</button>" : ""; }
+  function mcUpdStatusHTML(r) { const on = mcUpd.msg && mcUpd.reg === r; return '<p class="upd-status' + (mcUpd.kind ? " " + mcUpd.kind : "") + '" id="mc-upd-status" role="status" style="flex-basis:100%;margin:0"' + (on ? ">" + esc(mcUpd.msg) : " hidden>") + "</p>"; }
+  function mcUpdSync() {
+    const st = $("mc-upd-status"), on = mcUpd.msg && mcUpd.reg === mcRegion;
+    if (st) { st.hidden = !on; st.textContent = on ? mcUpd.msg : ""; st.className = "upd-status" + (mcUpd.kind ? " " + mcUpd.kind : ""); }
+    document.querySelectorAll("[data-mc-upd]").forEach((b) => { const busy = mcBusy(b.dataset.mcUpd); b.disabled = busy; b.textContent = busy ? "Updating…" : "Update"; });
+    clearTimeout(mcLockT);
+    if (mcRegion && mcBusy(mcRegion)) mcLockT = setTimeout(mcUpdSync, 15000);
+  }
+  async function mcReload(r) {
+    if (r === "commodities") { KomData.invalidate(); if (mcRegion === "commodities" && !mcDetail) kmMount(); return; }
+    MACRO = await getJSON("data/macro.json");
+    try { mcApplyLive(await getJSON("data/macro_live.json")); } catch (e) {}
+    mcStripSample(); renderMacro();
+  }
+  const mcText = async (r) => { try { return await (await fetch(MC_FILE[r] + "?t=" + Date.now(), { cache: "no-store" })).text(); } catch (e) { return ""; } };
+  function mcUpdWatch(r, base) {
+    clearInterval(mcWatch);
+    const until = Date.now() + 15 * 60 * 1000;
+    mcWatch = setInterval(async () => {
+      const t = await mcText(r);
+      if (t && t !== base) {
+        clearInterval(mcWatch);
+        try { await mcReload(r); mcUpd = { msg: "Data updated. The latest figures are now shown.", kind: "ok", reg: r }; } catch (e) { mcUpd = { msg: "New data is ready. Reload the page to see it.", kind: "", reg: r }; }
+        mcUpdSync(); return;
+      }
+      if (Date.now() > until) { clearInterval(mcWatch); mcUpd = { msg: "The update was sent, but no new data has arrived yet. Reopen this page in a few minutes.", kind: "", reg: r }; mcUpdSync(); }
+    }, 20000);
+  }
+  async function mcUpdateNow(r) {
+    if (!mcpApi || !MC_TRIG[r] || mcBusy(r)) return;
+    const base = await mcText(r);
+    mcUpd = { msg: "Sending update request…", kind: "", reg: r }; mcUpdSync();
+    try {
+      await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: MC_TRIG[r] }, { cache: false });
+      try { localStorage.setItem("destranomic.mcFire." + MC_TRIG[r], String(Date.now())); } catch (e) {}
+      mcUpd = { msg: "Fetching the latest data from Trading Economics. This page refreshes by itself, usually within 3–10 minutes.", kind: "", reg: r };
+      mcUpdSync(); mcUpdWatch(r, base);
+    } catch (err) {
+      const msg = { approval_required: "Allow this page to use Claude Code Remote so the button can trigger the update.", not_in_manifest: "Claude Code Remote access is off for this page. Turn it on in the page's Permissions menu.", server_not_connected: "Claude Code Remote is not connected. Add it in Settings → Connectors.", needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors.", blocked_by_policy: "Your organization does not allow this page to trigger tasks.", tool_error: "The update task can't run right now. Try again in a few minutes." }[err && err.code] || "The update could not be sent. Try again shortly.";
+      mcUpd = { msg, kind: "err", reg: r }; mcUpdSync();
+    }
   }
   // Lapisan data harian (data/macro_live.json, diisi tugas terjadwal): menimpa kartu KPI, seri grafik, kalender, dan kesimpulan dengan data nyata bersumber.
   // Gabungan riwayat (per hari/bulan/kuartal) untuk titik baru dari tugas harian.
@@ -2501,14 +2552,14 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
       card("id", "Indonesia", "01") + card("global", "Global", "02") + card("commodities", "Commodities", "03") + "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
   }
   function mcSeg(r) { return '<div class="mc-seg" role="group" aria-label="Region" data-acc="' + r + '">' + ["id", "global", "commodities"].map((x) => '<button type="button" data-pick="' + x + '" aria-pressed="' + (r === x) + '">' + MC_NAME[x] + "</button>").join("") + "</div>"; }
-  function mcSegTop(r) { return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) + "</div>"; }
+  function mcSegTop(r) { return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) + (r === "commodities" ? '<span class="mc-upd">' + mcUpdBtn(r) + "</span>" : "") + mcUpdStatusHTML(r) + "</div>"; }
   function mcDashHTML(r) {
     if (r === "commodities") return mcSegTop(r) + '<div class="km" data-acc="km" id="km-root"></div>';
     const d = macroData(r); if (!d) return '<p class="mc-state">No data available yet.</p>';
     const secs = [["kpi", "Key indicators"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
     const today = new Date().toISOString().slice(0, 10);
     return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) +
-      '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span><button class="btn ghost" type="button" data-mc-csv>Download CSV</button></div>' +
+      '<span class="mc-upd">Last updated: ' + esc(fmtDateId(MACRO.updated)) + '</span>' + mcUpdBtn(r) + '<button class="btn ghost" type="button" data-mc-csv>Download CSV</button>' + mcUpdStatusHTML(r) + '</div>' +
       '<div data-acc="' + r + '"><p class="eyebrow">' + (r === "id" ? "Indonesia" : "Global") + "</p><h1>" + esc(d.title) + "</h1>" +
       '<nav class="mc-anchors" aria-label="Page sections">' + secs.map(([id, t]) => '<button type="button" data-mc-go="mc-' + id + '">' + t + "</button>").join("") + "</nav>" +
       '<section class="mc-sec" id="mc-kpi"><h2>Key indicators</h2>' + (d.kpis.length ? '<div class="gd" id="gd-root"></div>' : '<p class="mc-empty">No data available yet.</p>') + "</section>" +
@@ -2813,6 +2864,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
     if (p) { mcDetail = null; mcRegion = p.dataset.pick; try { localStorage.setItem("destranomic.macro", mcRegion); } catch (er) {} renderMacro(); if (p.classList.contains("mc-opt")) window.scrollTo(0, 0); return; }
     if (e.target.closest("[data-mc-back]")) { mcRegion = null; mcDetail = null; try { localStorage.removeItem("destranomic.macro"); } catch (er) {} renderMacro(); window.scrollTo(0, 0); return; }
     if (e.target.closest("[data-mc-retry]")) { loadMacro(); return; }
+    const mcu = e.target.closest("[data-mc-upd]"); if (mcu) { mcUpdateNow(mcu.dataset.mcUpd); return; }
     const go = e.target.closest("[data-mc-go]"); if (go) { const t = $(go.dataset.mcGo); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const csv = e.target.closest("[data-mc-csv]");
     if (csv) {
