@@ -1,6 +1,6 @@
 {
  "sumber": "Peta_Konglomerasi_BEI_dan_Afiliasi_Hashim.xlsx (riset pengguna)",
- "catatan": "Peta afiliasi grup untuk riset awal, bukan bukti kepemilikan/pengendalian langsung. Jhonlin Group (Haji Isam) dilengkapi per Des 2026 dari pemberitaan (Katadata, Viva): JARR, TEBE, PGUN (via putri), PACK (20,03% langsung), BYAN (30,25% via PT Jhonlin Baratama; dipisahkan dari kepemilikan resmi). FAST dan RANS belum dimasukkan karena kaitannya belum terverifikasi. Pembaruan 4 Des 2026 dari pemberitaan Bisnis, Kontan, Katadata dan Stockbit: Harita (+TIRT), Tancorp (+RISE, CAKK, ZONE, PEVE, BLES), Saratoga (+MPMX, AGII, ADRO, ADMR), Mayapada (+MPRO). CT Corp, Indika, dan Hashim/Arsari belum ada tambahan yang terverifikasi. Djarum (+RANC; +HEAL: saham minoritas 3,63% via PT Dwimuria Investama Andalan, 25 Jun 2025, Kontan).",
+ "catatan": "Peta afiliasi grup untuk riset awal, bukan bukti kepemilikan/pengendalian langsung. Jhonlin Group (Haji Isam) dilengkapi per Des 2026 dari pemberitaan (Katadata, Viva): JARR, TEBE, PGUN (via putri), PACK (20,03% langsung), BYAN (30,25% via PT Jhonlin Baratama; dipisahkan dari kepemilikan resmi). FAST dan RANS belum dimasukkan karena kaitannya belum terverifikasi. Pembaruan 4 Des 2026 dari pemberitaan Bisnis, Kontan, Katadata dan Stockbit: Harita (+TIRT), Tancorp (+RISE, CAKK, ZONE, PEVE, BLES), Saratoga (+MPMX, AGII, ADRO, ADMR), Mayapada (+MPRO). CT Corp, Indika, dan Hashim/Arsari belum ada tambahan yang terverifikasi. Djarum (+RANC; +HEAL: saham minoritas 3,63% via PT Dwimuria Investama Andalan, 25 Jun 2025, Kontan). Persentase grup dihitung di halaman dari data KSEI ≥1% yang diimpor: jumlah pemegang berstatus pengendali/afiliasi, atau entitas tertentu (field \"entitas\") untuk saham minoritas/lintas grup (HEAL: Dwimuria; ADRO, ADMR di Saratoga: Saratoga; BYAN: Jhonlin; PACK: Haji Isam pribadi).",
  "grup": [
   {
    "grup": "Djarum Group",
@@ -32,7 +32,10 @@
     },
     {
      "ticker": "HEAL",
-     "nama": "Medikaloka Hermina"
+     "nama": "Medikaloka Hermina",
+     "entitas": [
+      "DWIMURIA"
+     ]
     }
    ]
   },
@@ -370,11 +373,17 @@
     },
     {
      "ticker": "ADRO",
-     "nama": "Alamtri Resources Indonesia"
+     "nama": "Alamtri Resources Indonesia",
+     "entitas": [
+      "SARATOGA"
+     ]
     },
     {
      "ticker": "ADMR",
-     "nama": "Adaro Minerals Indonesia"
+     "nama": "Adaro Minerals Indonesia",
+     "entitas": [
+      "SARATOGA"
+     ]
     }
    ]
   },
@@ -510,11 +519,17 @@
     },
     {
      "ticker": "PACK",
-     "nama": "Abadi Nusantara Hijau Investama"
+     "nama": "Abadi Nusantara Hijau Investama",
+     "entitas": [
+      "SYAMSUDDIN"
+     ]
     },
     {
      "ticker": "BYAN",
-     "nama": "Bayan Resources"
+     "nama": "Bayan Resources",
+     "entitas": [
+      "JHONLIN"
+     ]
     }
    ]
   },

@@ -1359,7 +1359,12 @@ button.ow-pill svg { width: 14px; height: 14px; opacity: .7; }
 @media (max-width: 720px) { .ow-bio { grid-template-columns: 1fr; } .ow-bio-ph { min-height: 240px; } .ow-bio-ph::after { background: linear-gradient(180deg, transparent 50%, var(--ph-bg) 100%); } .ow-bio-tx { padding: 20px; } }
 .ow-gem { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .ow-gem li { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; color: var(--navy); }
-.ow-gem li > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-gem li > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-gem li > span:nth-child(2) { flex: 1; }
+.ow-gp { flex: none; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.ow-gp b { display: block; font-weight: 600; }
+.ow-gp small { display: block; font-size: 11px; opacity: .8; }
+.ow-gp.na { opacity: .55; }
 .ow-tk.off { opacity: .55; cursor: default; }
 .ow-sg .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .ow-sg b { font-weight: 600; font-size: 14px; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3666,13 +3671,23 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     if (!gs.length) return owEmpty("Tidak ada grup konglomerasi yang cocok dengan pencarian.");
     const n = gs.reduce((s, g) => s + g.emiten.length, 0), has = (t) => ow.D && ow.D.byTk.has(t);
     const ini = (t) => String(t || "").replace(/\(.*?\)/g, "").split(/[\s\/&,]+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
-    return '<p class="ow-sec-t">' + gs.length + " grup · " + n + " emiten. Foto tokoh diunggah sendiri dan tersimpan di browser ini.</p>" + gs.map((g) => {
+    const gp = (e) => {
+      const E = ow.D && ow.D.byTk.get(e.ticker); if (!E) return null;
+      const en = (e.entitas || []).map((x) => String(x).toUpperCase());
+      const H = E.pemegang.filter((h) => en.length ? en.some((x) => String(h.nama).toUpperCase().includes(x)) : h.pengendali || h.afiliasi);
+      if (!H.length) return { p: null };
+      return { p: H.reduce((s, h) => s + h.persen, 0), dp: H.reduce((s, h) => s + (h.delta_persen || 0), 0), t: H.map((h) => h.nama + " " + owP(h.persen)).join(" · ") };
+    };
+    const pct = (e) => { const r = gp(e); if (!r) return ""; if (r.p == null) return '<span class="ow-gp na" title="Tidak ada pemegang pengendali/afiliasi grup ≥1% di data aktif">–</span>';
+      return '<span class="ow-gp" title="' + esc(r.t) + '"><b>' + owP(r.p) + "</b>" + (Math.abs(r.dp) >= 0.01 ? "<small>" + owD(r.dp, " pp") + "</small>" : "") + "</span>"; };
+    const per = ow.D && ow.D.periode ? " Persentase grup dari data KSEI ≥1% periode " + owDate(ow.D.periode) + " (pemegang berstatus pengendali/afiliasi, atau entitas grup bila ditandai); arahkan kursor ke angka untuk rincian pemegang." : " Impor data KSEI ≥1% untuk menampilkan persentase kepemilikan grup.";
+    return '<p class="ow-sec-t">' + gs.length + " grup · " + n + " emiten. Foto tokoh diunggah sendiri dan tersimpan di browser ini." + esc(per) + "</p>" + gs.map((g) => {
       const f = ow.foto.get(g.grup);
       return '<article class="ow-bio"><div class="ow-bio-ph' + (f ? " has" : "") + '">' + (f ? '<img src="' + f + '" alt="' + esc(g.tokoh) + '">' : '<span class="mono" aria-hidden="true">' + esc(ini(g.tokoh)) + "</span>") +
         '<span class="cap">' + esc(g.tokoh) + '</span><label class="ow-bio-up" title="' + (f ? "Ganti foto" : "Unggah foto tokoh") + '"><input type="file" accept="image/*" data-ow-foto="' + esc(g.grup) + '" hidden>' + (f ? "Ganti foto" : "+ Foto tokoh") + "</label>" +
         (f ? '<button type="button" class="ow-bio-x" data-ow-fotodel="' + esc(g.grup) + '" aria-label="Hapus foto">×</button>' : "") + "</div>" +
         '<div class="ow-bio-tx"><div class="hd"><div><p class="ow-bio-k">Konglomerasi</p><h3>' + esc(g.grup) + '</h3><p class="ow-bio-p">' + esc(g.tokoh) + '</p></div><div class="ow-bio-n"><b>' + g.emiten.length + "</b><small>emiten</small></div></div>" +
-        '<hr><p class="ow-bio-k">Emiten</p><ul class="ow-gem">' + g.emiten.map((e) => "<li>" + (has(e.ticker) ? '<button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + "</button>" : '<span class="ow-tk sm off" title="Tidak ada pemegang di data aktif">' + esc(e.ticker) + "</span>") + "<span>" + esc(e.nama) + "</span></li>").join("") + "</ul></div></article>";
+        '<hr><p class="ow-bio-k">Emiten</p><ul class="ow-gem">' + g.emiten.map((e) => "<li>" + (has(e.ticker) ? '<button class="ow-tk sm" type="button" data-ow-go="e" data-id="' + esc(e.ticker) + '">' + esc(e.ticker) + "</button>" : '<span class="ow-tk sm off" title="Tidak ada pemegang di data aktif">' + esc(e.ticker) + "</span>") + "<span>" + esc(e.nama) + "</span>" + pct(e) + "</li>").join("") + "</ul></div></article>";
     }).join("") + '<p class="ow-note">Sumber: ' + esc(GR.sumber || "") + ". " + esc(GR.catatan || "") + "</p>";
   }
 
