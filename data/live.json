@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-04T12:00:52+07:00",
+ "updated": "2026-12-04T12:06:53+07:00",
  "window": {
-  "start": "2026-12-03T12:00:52+07:00",
-  "end": "2026-12-04T12:00:52+07:00",
+  "start": "2026-12-03T12:06:53+07:00",
+  "end": "2026-12-04T12:06:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 197
+   "items": 148,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 75
+   "items": 76
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,18 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 49,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 100
   },
   "Investor.id": {
    "via": "google",
-   "items": 7,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 166
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -656,37 +652,6 @@
    ]
   },
   {
-   "id": "d36878d9009f",
-   "title": "Bank SMBC (BTPN) Bakal Delisting, BTN (BBTN) Finalisasi Pengalihan Kredit Rp7,46 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BTPN",
-    "BBTN"
-   ],
-   "summary": "BBTN Rampungkan Pengalihan Aset Pinjaman Senilai Rp7,46 Triliun (Foto: dok BBTN)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T12:05:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaW1IVmJEZ2N6cGlRTG1MRUtvQm9lVm0xcnRNUEROSzhUZW51eXdBNnRacDd5U2F4UzkwRXFPelN6YjNpT2VIVzVIOXJOUElhdFhBOHYxcXhtTmg2c1FKYjA4ZlBvay1vbDJuM1RLVVRsUTZVeEZjQVlxeElpaUc2RmI1LUZDZkxaMG9NQjNjeXdGTXgwNWtwU0VsaUkwVWc4MUhxWElWeTNPZ2ktNEN3dFFIY0duZ2JKeDA4T1pidEV2WGxiNXdueEdLaE5TbnNRTHc?oc=5",
-     "title": "Bank SMBC (BTPN) Bakal Delisting, BTN (BBTN) Finalisasi Pengalihan Kredit Rp7,46 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T12:51:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bbtn-rampungkan-pengalihan-aset-pinjaman-senilai-rp746-triliun",
-     "title": "BBTN Rampungkan Pengalihan Aset Pinjaman Senilai Rp7,46 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-03T12:51:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZzVkWmhfTWJRVmx0SS1ZMWEyN0VMX1pCM1NaN3F4c24xUEpDanpDU1RjNFRKYUY2eHJlbm12ek5BR1daU3NxdEo5c05BZjJrdWhoOFlENlN3VVlGVTU1dVFTdDFNTTR5WV9mTFpySmJFaUh0ZEN6UDIwbjBRdVJGQkR5U3RkMzBBSXp5THI4eTZMaWVRazZwUGZGRzNyRWtZeEJvMnB30gGoAUFVX3lxTFBqOXUwOHdCR1hZdHBfSURmQ0FhT0tCNlBxTEt4LVpyd2pFZWVQWEc2aVVhN21JM0VUQ2dtcGJaaU95eXFRSjZnVWp4RktfQnpwM3FMS2RNV1ZmVzFwWVFPXzdpa19vdE95OVBhQUpmYjRCcmNZWW5YaEZ3RFpoNS1EdmtuOC1XeWhkcDFHZFNmTEpCSlF3cG5LQ3RGT29Pcm9nM2NOU25DRQ?oc=5",
-     "title": "BBTN Rampungkan Pengalihan Aset Pinjaman Senilai Rp7,46 Triliun"
-    }
-   ]
-  },
-  {
    "id": "93144ece1f9b",
    "title": "Saham AUTO, DGIK, dan NSSS Resmi Masuk Daftar HSC",
    "category": "Regulasi",
@@ -1236,6 +1201,30 @@
      "time": "2026-12-03T17:00:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNNGxuRDdZeDhMQ2xCLXp3WTJHVmgwS08wd3Vhc29nTFlldHd5TTlSTkVhWk16YkpFNVZDSHBzNFlMLVRHTTBTREhNOHcyVHFOYjdjRG5rMmpMczNfNzVLd042UkIxcVltbk1WcFBTVWRnVU9ONUlXcWhlT3dYU1dtRGpmMkRjQzZCeVZBbWR4eGsxT3ZqZk1uUFBtaUxMc0VwOEMxcGpiYw?oc=5",
      "title": "Dividend Yield Hampir 10%, MTEL Menyiapkan Buyback Saham Rp 500 Miliar"
+    }
+   ]
+  },
+  {
+   "id": "c9f00e9525d4",
+   "title": "BBTN Rampungkan Pengalihan Aset Pinjaman Senilai Rp7,46 Triliun",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBTN"
+   ],
+   "summary": "BBTN Rampungkan Pengalihan Aset Pinjaman Senilai Rp7,46 Triliun (Foto: dok BBTN)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T12:51:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bbtn-rampungkan-pengalihan-aset-pinjaman-senilai-rp746-triliun",
+     "title": "BBTN Rampungkan Pengalihan Aset Pinjaman Senilai Rp7,46 Triliun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-03T12:51:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZzVkWmhfTWJRVmx0SS1ZMWEyN0VMX1pCM1NaN3F4c24xUEpDanpDU1RjNFRKYUY2eHJlbm12ek5BR1daU3NxdEo5c05BZjJrdWhoOFlENlN3VVlGVTU1dVFTdDFNTTR5WV9mTFpySmJFaUh0ZEN6UDIwbjBRdVJGQkR5U3RkMzBBSXp5THI4eTZMaWVRazZwUGZGRzNyRWtZeEJvMnB30gGoAUFVX3lxTFBqOXUwOHdCR1hZdHBfSURmQ0FhT0tCNlBxTEt4LVpyd2pFZWVQWEc2aVVhN21JM0VUQ2dtcGJaaU95eXFRSjZnVWp4RktfQnpwM3FMS2RNV1ZmVzFwWVFPXzdpa19vdE95OVBhQUpmYjRCcmNZWW5YaEZ3RFpoNS1EdmtuOC1XeWhkcDFHZFNmTEpCSlF3cG5LQ3RGT29Pcm9nM2NOU25DRQ?oc=5",
+     "title": "BBTN Rampungkan Pengalihan Aset Pinjaman Senilai Rp7,46 Triliun"
     }
    ]
   },
