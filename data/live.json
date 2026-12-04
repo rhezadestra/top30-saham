@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-04T15:14:01+07:00",
+ "updated": "2026-12-04T15:17:00+07:00",
  "window": {
-  "start": "2026-12-03T15:14:01+07:00",
-  "end": "2026-12-04T15:14:01+07:00",
+  "start": "2026-12-03T15:17:00+07:00",
+  "end": "2026-12-04T15:17:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 172
+   "items": 124,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 91
+   "items": 90
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 166
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2013,6 +2016,22 @@
    ]
   },
   {
+   "id": "11ec97ac2e79",
+   "title": "OJK Siapkan Aplikasi Anti Scam dan Otomatisasi Penelusuran Aliran Dana",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-04T15:01:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMXRsS0FNUnVtc2FBbk50UGczLWYtaVk3dnRDWEFaMEJSWE1zVWJTWUtZbXdzSC1uZlE3Uk45SElBS3VCQXIyYjN3eEUyQWdqY3c3djFfaDA1ZmVpQ0prb0JybzFWZUdfLTR3R1ZkUVlvRC1YdWlNNWJSMDdOTnlnMHJVclJiTDN0V2ZTdXZNSHlIejY1aUlZRWx2UGt6VEZWclRIZTFzY1bSAaIBQVVfeXFMTWhUUTJlUWYydnc2ZFhlUGYzMWw5MmdMXzVJRWd4WVRTTVhNRGVBVXNiRVZmWmRqSmllTml4UWJEbTZVNTJ4RE1VVTJWZzBWWURLTjlVSWwyODhFRkhYQ3N6OUxWNkp5UG9DT1l5SjhBU0NXMzR5QzhHR3hPSGRSd19qRUxqazFXQ0NlT3pjdmVqMmFubmszWWhqSDN3RzIta2hn?oc=5",
+     "title": "OJK Siapkan Aplikasi Anti Scam dan Otomatisasi Penelusuran Aliran Dana"
+    }
+   ]
+  },
+  {
    "id": "d04b4519e9d1",
    "title": "CPOPC Bentuk Satgas Hadapi Aturan Antideforestasi Uni Eropa",
    "category": "Regulasi",
@@ -3013,24 +3032,6 @@
    ]
   },
   {
-   "id": "cfccee0b7194",
-   "title": "Aksi Awal Desember Edwin Soeryadjaya Borong 1,38 Juta Saham Saratoga (SRTG)",
-   "category": "Kinerja",
-   "tickers": [
-    "SRTG"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T15:16:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOR0RCa3Yyazdpc2ptTmNwVGR1VW9zZmg2ZlpFSURBa1oyb0ZGU094YTlDNEh5ODVKc3VQbEdvNlpSZXBvZjZFSDFfYjlCcFFTTjJINmFWdFBRZmFWLTRiSi00NThHMnVrbGF6TUpQVzVGMGpXcEFYQkRjT3ZIQlNkTk9QRnlsVFMtNmwwU01vZkFMTzA3eDNtZktzSmtoSm5OTE16UFhJTVNsWWwxajVlbW5WX0w3YkdmczliUFpLSHBnUQ?oc=5",
-     "title": "Aksi Awal Desember Edwin Soeryadjaya Borong 1,38 Juta Saham Saratoga (SRTG)"
-    }
-   ]
-  },
-  {
    "id": "db023bd5470b",
    "title": "Luhut Usul Pakai AI untuk Bongkar Praktik Goreng Saham di Pasar Modal",
    "category": "Makro",
@@ -3991,22 +3992,6 @@
      "time": "2026-12-03T15:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129655/rlco-siapkan-skenario-kurangi-ketergantungan-ekspor-sarang-walet",
      "title": "RLCO Siapkan Skenario Kurangi Ketergantungan Ekspor Sarang Walet"
-    }
-   ]
-  },
-  {
-   "id": "52cef9525c8d",
-   "title": "BPK: Kerugian Negara dari BUMN Capai Rp39,26 Triliun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-03T15:14:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOOUU0akprYVIwU1IxN3VaTVp0WkttWGhDRXVHMU5tLXFXLUh4cHUyN2tiVXNnM2F5M0NVTWVOSFVEZGJndVRudlowOFBnMExqWDkweE5LVTdEOGJQZ21lenI3cGJlOGVIU21DR2FKQnZWLVNXR0JnNzl3ODQ5V0Zma0VMclp4OHJrR1c1YzJSWjlGS0VvSnVxN2RCbFdxN2I2ME9Z?oc=5",
-     "title": "BPK: Kerugian Negara dari BUMN Capai Rp39,26 Triliun"
     }
    ]
   }
