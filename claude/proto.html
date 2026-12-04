@@ -1651,6 +1651,20 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
 /* Scrollbar tipis */
 * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--navy) 20%, transparent) transparent; }
 @media (prefers-reduced-motion: reduce) { .tk-card:hover, .gd-card:hover, .mc-opt:hover, .topic:hover, .lf:hover, .tr:hover, .later a:hover, .km-card:hover, .idea:hover, .btn:hover, .tb:hover { transform: none; } }
+
+/* Pemilih bahasa */
+.lang { position: relative; }
+.lang-btn { all: unset; box-sizing: border-box; cursor: pointer; height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 12px; border: 1px solid var(--g-line); background: var(--g-glass); color: var(--navy); font: 700 12px var(--font-ui); letter-spacing: .5px; transition: background .18s, color .18s, transform .18s; }
+.lang-btn:hover { background: var(--g-glass-h); color: var(--accent-blue); transform: translateY(-1px); }
+.lang-btn:focus-visible, .lang-menu button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.lang-btn svg { width: 18px; height: 18px; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 160px; padding: 6px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-hover); animation: owSug .16s ease-out; }
+.lang-menu button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--navy); transition: background .12s; }
+.lang-menu button:hover { background: color-mix(in srgb, var(--accent-blue) 12%, transparent); }
+.lang-menu button i { font: 700 10px var(--font-ui); font-style: normal; letter-spacing: .6px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--g-line); color: var(--text); }
+.lang-menu button.on { background: var(--g-grad); color: var(--surface); }
+.lang-menu button.on i { color: var(--surface); border-color: transparent; }
+@media (max-width: 480px) { .lang-btn { padding: 0 9px; height: 40px; } .bar-right { gap: 6px; } }
 </style>
 
 <header class="bar">
@@ -1664,6 +1678,8 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       <b>Destranomic</b>
     </div>
     <div class="bar-right"><span class="live-pill" id="live-pill"><span class="dot" aria-hidden="true"></span>Live</span>
+    <div class="lang"><button class="lang-btn" id="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><b id="lang-cur">ID</b></button>
+      <div class="lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden data-no-i18n><button type="button" role="menuitemradio" data-lang="id" aria-checked="false"><span>Indonesia</span><i aria-hidden="true">ID</i></button><button type="button" role="menuitemradio" data-lang="en" aria-checked="false"><span>English</span><i aria-hidden="true">EN</i></button></div></div>
     <div class="vsw" id="vsw" role="group" aria-label="Preview mode">
       <button type="button" data-v="pc" aria-pressed="true" title="Desktop view" aria-label="Desktop view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
       <button type="button" data-v="hp" aria-pressed="false" title="Mobile view" aria-label="Mobile view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button>
@@ -4558,5 +4574,206 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("nav-open")) close(0); });
   paint();
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("nav-anim")));
+})();
+</script>
+<script>
+/* ===== Bahasa / Language (EN · ID): penerjemah UI untuk seluruh app ===== */
+(() => {
+  "use strict";
+  const KEY = "destranomic.lang";
+  // [English, Indonesia]. Konten data (judul berita, ringkasan AI, nama emiten/investor) tidak diterjemahkan.
+  const P = [
+    // Navigasi & umum
+    ["News", "Berita"], ["Research", "Riset"], ["Macroeconomy", "Makroekonomi"], ["Macro", "Makro"], ["Psychology", "Psikologi"], ["Ownership", "Kepemilikan"],
+    ["Menu", "Menu"], ["Desktop view", "Tampilan desktop"], ["Mobile view", "Tampilan HP"], ["Preview mode", "Mode pratinjau"], ["Pin toolbar", "Sematkan bilah menu"], ["Show toolbar", "Tampilkan bilah menu"],
+    ["Switch to dark mode", "Ganti ke mode gelap"], ["Switch to light mode", "Ganti ke mode terang"], ["Language", "Bahasa"], ["Live", "Langsung"], ["Delayed", "Tertunda"], ["Sample data", "Data contoh"], ["Loading…", "Memuat…"], ["Loading data…", "Memuat data…"],
+    ["Update", "Perbarui"], ["Reload", "Muat ulang"], ["Cancel", "Batal"], ["Previous", "Sebelumnya"], ["Next", "Berikutnya"], ["Open", "Buka"], ["Latest", "Terbaru"], ["Popular", "Populer"], ["All", "Semua"], ["Data", "Data"], ["Date", "Tanggal"], ["Unit", "Satuan"], ["Rule", "Aturan"], ["Source: Trading Economics", "Sumber: Trading Economics"], ["Data source:", "Sumber data:"], ["Sources", "Sumber"], ["Publisher", "Penerbit"], ["Method.", "Metode."], ["Conclusion", "Kesimpulan"], ["Insight", "Wawasan"],
+    ["Fetch the latest data and refresh this card so the status returns to Live", "Ambil data terbaru dan segarkan kartu ini agar statusnya kembali Langsung"],
+    // Berita
+    ["Stock News ·", "Berita Saham ·"], ["Last 12 Hours", "12 Jam Terakhir"], ["Last 3 Hours", "3 Jam Terakhir"], ["Last 6 Hours", "6 Jam Terakhir"], ["Last 24 Hours", "24 Jam Terakhir"],
+    ["Auto-updates every ~3 minutes. This page checks for new data itself.", "Pembaruan otomatis tiap ~3 menit. Halaman ini mengecek data baru sendiri."],
+    ["of 30 topics", "dari 30 topik"], ["Search ticker or keyword, e.g. AADI", "Cari kode saham atau kata kunci, mis. AADI"], ["Corporate Action", "Aksi Korporasi"], ["Regulation", "Regulasi"], ["Earnings", "Kinerja"], ["Macro", "Makro"],
+    ["Saved ideas", "Ide tersimpan"], ["Save idea", "Simpan ide"], ["Saved, Older Than 24 Hours", "Tersimpan, Lebih dari 24 Jam"], ["AI Summary", "Ringkasan AI"], ["Covered by 1 media", "Diberitakan 1 media"], ["Stock suggestions", "Saran saham"], ["Category", "Kategori"],
+    ["Jumlah artikel per media", "Number of articles per outlet"], ["Satu topik", "One topic"], ["Ringkasan AI", "AI Summary"], ["Cuplikan", "Excerpt"],
+    ["Belum ada ide tersimpan. Ketuk Simpan ide pada topik yang ingin Anda riset.", "No saved ideas yet. Tap Save idea on a topic you want to research."],
+    ["Ide yang Anda simpan tetap ada di sini walau topiknya sudah keluar dari daftar.", "Ideas you save stay here even after the topic leaves the list."],
+    ["Tidak ada topik yang cocok. Hapus pencarian atau pilih filter lain.", "No matching topics. Clear the search or pick another filter."],
+    ["Berita belum bisa dimuat. Periksa koneksi, lalu coba lagi.", "News could not be loaded. Check your connection and try again."],
+    ["Ringkasan AI menyusul pada pembaruan berikutnya.", "AI summary will follow in the next update."],
+    ["Sebelum ringkasan AI tersedia, tampil cuplikan pembuka dari RSS media jika ada.", "Until the AI summary is ready, an opening excerpt from the outlet's RSS is shown if available."],
+    ["Berita diambil otomatis dari RSS kira-kira tiap 3 menit. Aplikasi mengecek data baru tiap menit selama terbuka.", "News is fetched automatically from RSS about every 3 minutes. The app checks for new data every minute while open."],
+    ["Bahan riset, bukan rekomendasi beli atau jual.", "Research material, not a buy or sell recommendation."], ["Bukan rekomendasi investasi.", "Not investment advice."],
+    ["Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.", "Ranked by number of outlets covering it, then number of articles, then category (corporate action, regulation, earnings, macro), then newest article. Up to 30 topics."],
+    ["Pilih 3, 6, 12 (bawaan), atau 24 jam terakhir. Topik dihitung hanya dari artikel di rentang itu, jadi berita lama tersisih otomatis. Tidak ada edisi final.", "Choose the last 3, 6, 12 (default) or 24 hours. Topics are counted only from articles in that window, so old news drops out automatically. There is no final edition."],
+    ["Poin-poin ditulis Claude dari artikel sumber, tiap jam pukul 05.00–22.00 WIB. Topik baru tampil dulu dengan judul, lalu ringkasannya menyusul. AI bisa keliru; cek angka penting di artikel aslinya.", "Points are written by Claude from the source articles, hourly between 05:00 and 22:00 WIB. New topics appear first with a title and the summary follows. AI can be wrong; check key figures in the original article."],
+    ["“Baru” berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.", "“New” means the topic did not exist about an hour earlier. Up/down arrows only show in the 24-hour window."],
+    ["How It Works", "Cara Kerja"], ["Arrows and New", "Panah dan Baru"], ["Pasang aplikasi", "Install the app"], ["Di iPhone: ketuk Bagikan, lalu Tambahkan ke Layar Utama.", "On iPhone: tap Share, then Add to Home Screen."],
+    // Research
+    ["Stock Research", "Riset Saham"], ["Create Research", "Buat Riset"], ["Search ticker or company, e.g. KRAS or Krakatau", "Cari kode atau perusahaan, mis. KRAS atau Krakatau"], ["Search IDX stocks by ticker or company", "Cari saham IDX berdasarkan kode atau perusahaan"],
+    ["Trending Stocks", "Saham Trending"], ["Most Mentioned Stocks", "Saham Paling Disebut"], ["My Research List", "Daftar Riset Saya"], ["Research History", "Riwayat Riset"], ["Research History pages", "Halaman Riwayat Riset"], ["Watchlist", "Daftar Pantau"], ["Markets", "Pasar"],
+    ["Open", "Buka"], ["Open details", "Buka detail"], ["High", "Tertinggi"], ["Low", "Terendah"], ["Prev Close", "Penutupan Sebelumnya"], ["vs previous close", "vs penutupan sebelumnya"], ["Change from previous period", "Perubahan dari periode sebelumnya"],
+    ["Slow Growers", "Pertumbuhan Lambat"], ["Stalwarts", "Stalwart"], ["Fast Growers", "Pertumbuhan Cepat"], ["Cyclicals", "Siklikal"], ["Turnarounds", "Pemulihan"], ["Asset Plays", "Aset Terpendam"],
+    ["Large, mature, grows slowly; often pays steady dividends.", "Besar, matang, tumbuh lambat; sering membayar dividen stabil."], ["Big, solid companies growing about 10–12% a year.", "Perusahaan besar dan solid yang tumbuh sekitar 10–12% per tahun."], ["Small, aggressive companies growing 20–25% a year.", "Perusahaan kecil dan agresif yang tumbuh 20–25% per tahun."],
+    ["Profits rise and fall with the economy or commodity prices.", "Laba naik turun mengikuti ekonomi atau harga komoditas."], ["Troubled companies that may recover.", "Perusahaan bermasalah yang bisa pulih."], ["Hold valuable assets the market overlooks.", "Memiliki aset berharga yang terabaikan pasar."],
+    ["Which Peter Lynch category fits this stock?", "Kategori Peter Lynch mana yang cocok untuk saham ini?"], ["Save to folder", "Simpan ke folder"], ["Remove from folder", "Hapus dari folder"], ["Price alerts (coming soon)", "Peringatan harga (segera hadir)"],
+    ["Download Report", "Unduh Laporan"], ["Choose a file format.", "Pilih format file."], [".docx · editable", ".docx · dapat diedit"], [".pdf · ready to read and print", ".pdf · siap dibaca dan dicetak"], ["Word", "Word"],
+    ["← Back to Research", "← Kembali ke Riset"], ["Indeks Harga Saham Gabungan", "Composite Stock Price Index"], ["Stock", "Saham"], ["Index", "Indeks"],
+    // Psychology
+    ["IDX Fear & Greed Index", "Indeks Fear & Greed IDX"], ["Fear & Greed", "Fear & Greed"], ["Group weights", "Bobot kelompok"], ["Sub-indices", "Sub-indeks"], ["Key indicators", "Indikator utama"], ["Excluded indicators.", "Indikator yang dikecualikan."], ["Old data", "Data lama"], ["Takut", "Fear"], ["Ketakutan Ekstrem", "Extreme Fear"], ["Netral", "Neutral"], ["Normal", "Normal"],
+    ["Institusi Asing", "Foreign Institutions"], ["Institusi Domestik", "Domestic Institutions"], ["Ritel & Kripto", "Retail & Crypto"], ["Real data · free sources", "Data nyata · sumber gratis"], ["Crypto Fear & Greed Index", "Crypto Fear & Greed Index"],
+    ["S&P 500 volatility index, a global fear gauge: under 15 calm, 15–20 normal, 20–30 elevated, above 30 high fear. Daily closes (Cboe) + latest delayed quote (Yahoo Finance), 3 months · as of 4 Dec, 04:15 WIB", "Indeks volatilitas S&P 500, ukuran ketakutan global: di bawah 15 tenang, 15–20 normal, 20–30 meningkat, di atas 30 sangat takut. Penutupan harian (Cboe) + kuotasi tertunda terbaru (Yahoo Finance), 3 bulan · per 4 Des, 04.15 WIB"],
+    ["Skor tiap indikator 0–100 mengikuti aturan tertulis. Arus asing di saham hanya memakai net foreign ±1 bulan terakhir. Sub-indeks = rata-rata indikator yang tersedia dalam kelompok. Komposit = 0,45 × Asing + 0,30 × Domestik + 0,25 × Ritel & Kripto. Hanya data nyata dari sumber gratis; data terbaru yang tidak tersedia memakai nilai valid terakhir dengan tanggal aslinya. Diperbarui setiap Senin dan Kamis setelah pukul 17.00 WIB.", "Each indicator is scored 0–100 by a written rule. Foreign equity flow uses only net foreign over the last ~1 month. Sub-index = average of the available indicators in the group. Composite = 0.45 × Foreign + 0.30 × Domestic + 0.25 × Retail & Crypto. Real data from free sources only; when the latest data is unavailable, the last valid value is used with its original date. Updated every Monday and Thursday after 17:00 WIB."],
+    // Macro
+    ["Track", "Pantau"], ["macroeconomic", "makroekonomi"], ["indicators", "indikator"], ["Indonesia", "Indonesia"], ["Global", "Global"], ["Commodities", "Komoditas"], ["Open dashboard →", "Buka dasbor →"], ["Region", "Wilayah"], ["Currency", "Mata uang"], ["Time range", "Rentang waktu"], ["Chart period", "Periode grafik"], ["Page sections", "Bagian halaman"], ["Price list", "Daftar harga"],
+    ["Indonesia Macroeconomy", "Makroekonomi Indonesia"], ["Global Macroeconomy", "Makroekonomi Global"], ["Commodities market", "Pasar komoditas"], ["Commodity categories", "Kategori komoditas"], ["Commodity detail", "Detail komoditas"], ["← Choose region", "← Pilih wilayah"], ["Release calendar", "Kalender rilis"], ["Data release calendar", "Kalender rilis data"],
+    ["Illustration of a globe", "Ilustrasi bola dunia"], ["Illustration of commodities", "Ilustrasi komoditas"], ["Illustration of the Indonesian archipelago", "Ilustrasi kepulauan Indonesia"],
+    ["All figures come from Trading Economics (tradingeconomics.com) and are refreshed daily. Chart history grows with each update.", "Semua angka berasal dari Trading Economics (tradingeconomics.com) dan diperbarui harian. Riwayat grafik bertambah di setiap pembaruan."],
+    ["Release dates are estimates; check the publisher's official calendar.", "Tanggal rilis adalah perkiraan; cek kalender resmi penerbit."],
+    ["Price source: Trading Economics. IDR view uses the USD/IDR rate 18,409 (Trading Economics, 3 Dec 2026). MYR prices are not converted.", "Sumber harga: Trading Economics. Tampilan IDR memakai kurs USD/IDR 18.409 (Trading Economics, 3 Des 2026). Harga MYR tidak dikonversi."],
+    ["Energy", "Energi"], ["Precious metals", "Logam mulia"], ["Industrial metals", "Logam industri"], ["Agriculture", "Pertanian"], ["Coal", "Batu bara"], ["Gold", "Emas"], ["Natural gas", "Gas alam"], ["Brent crude oil", "Minyak mentah Brent"], ["WTI crude oil", "Minyak mentah WTI"], ["Nickel", "Nikel"], ["LME nickel", "Nikel LME"], ["Newcastle coal", "Batu bara Newcastle"], ["CPO", "CPO"], ["Palm oil", "Minyak sawit"],
+    ["Growth", "Pertumbuhan"], ["Inflation", "Inflasi"], ["Monetary", "Moneter"], ["Fiscal", "Fiskal"], ["Trade", "Perdagangan"], ["Labor", "Tenaga kerja"],
+    ["GDP (yoy)", "PDB (yoy)"], ["CPI inflation (yoy)", "Inflasi IHK (yoy)"], ["Core inflation (yoy)", "Inflasi inti (yoy)"], ["BI-Rate", "BI-Rate"], ["FX reserves", "Cadangan devisa"], ["Trade balance", "Neraca perdagangan"], ["State budget deficit", "Defisit anggaran negara"], ["Unemployment rate", "Tingkat pengangguran"], ["Consumer Confidence Index", "Indeks Keyakinan Konsumen"], ["Manufacturing PMI", "PMI Manufaktur"], ["China PMI", "PMI China"], ["USD/IDR exchange rate", "Kurs USD/IDR"], ["US CPI (yoy)", "IHK AS (yoy)"], ["Fed Funds Rate (upper)", "Suku bunga Fed Funds (batas atas)"], ["US Dollar Index (DXY)", "Indeks Dolar AS (DXY)"], ["10-year government bond yield", "Imbal hasil obligasi pemerintah 10 tahun"], ["10-year UST yield", "Imbal hasil UST 10 tahun"], ["% of GDP", "% dari PDB"],
+    ["Bank Indonesia", "Bank Indonesia"], ["Federal Reserve", "Federal Reserve"], ["European Central Bank", "Bank Sentral Eropa"], ["NBS China", "NBS China"], ["Trading Economics", "Trading Economics"],
+    ["__OW__", ""],
+    // Ownership (urutan di bawah ini: Indonesia, English)
+    ["Struktur Kepemilikan Saham RI", "Indonesian Equity Ownership Structure"], ["Ringkasan Saham", "Stock Summary"], ["Per Investor", "By Investor"], ["Grup Konglomerasi", "Conglomerate Groups"], ["Struktur UBO", "UBO Structure"], ["Perubahan Data", "Data Changes"], ["Metrik", "Metrics"],
+    ["Cari emiten, investor, atau grup…", "Search issuer, investor or group…"], ["Cari emiten, investor, atau grup", "Search issuer, investor or group"], ["Hapus pencarian", "Clear search"], ["Saran pencarian", "Search suggestions"], ["No results found", "No results found"], ["Tidak ada hasil", "No results"],
+    ["Impor", "Import"], ["Filter", "Filter"], ["Filter & urutan", "Filter & sort"], ["Tutup filter", "Close filter"], ["Free float ≤", "Free float ≤"], ["Semua sektor", "All sectors"], ["Sektor", "Sector"], ["Urutkan", "Sort"],
+    ["Urutkan: Market cap", "Sort: Market cap"], ["Urutkan: % Terkonsentrasi", "Sort: % Concentrated"], ["Urutkan: Free float terendah", "Sort: Lowest free float"], ["Urutkan: Kepemilikan asing", "Sort: Foreign ownership"], ["Urutkan: Perubahan terbesar", "Sort: Largest change"], ["Urutkan: Kode A–Z", "Sort: Ticker A–Z"],
+    ["Bandingkan", "Compare"], ["Atur ulang filter", "Reset filters"], ["Coba lagi", "Try again"], ["Memuat data…", "Loading data…"], ["Memuat…", "Loading…"], ["Data contoh · bukan data riil", "Sample data · not real data"],
+    ["Tampilan kepemilikan", "Ownership view"], ["Jaringan dan perubahan", "Network and changes"], ["Jaringan kepemilikan", "Ownership network"], ["Graf jaringan kepemilikan", "Ownership network graph"], ["Zoom graf", "Graph zoom"], ["Perbesar", "Zoom in"], ["Perkecil", "Zoom out"], ["Paskan ke layar", "Fit to screen"], ["Keterangan warna", "Colour legend"], ["Navigasi utama", "Main navigation"],
+    ["Perubahan terbaru", "Latest changes"], ["vs periode lalu", "vs previous period"], ["Pemegang saham", "Shareholders"], ["Pemegang ≥5%", "Holders ≥5%"], ["Pemegang <5%", "Holders <5%"], ["Publik", "Public"], ["Publik / free float", "Public / free float"], ["Free float", "Free float"], ["Terkonsentrasi", "Concentrated"], ["terkonsentrasi", "concentrated"], ["% Terkonsentrasi", "% Concentrated"],
+    ["Saham beredar (est.)", "Shares outstanding (est.)"], ["dihitung dari pemegang terbesar", "estimated from the largest holder"], ["Asing", "Foreign"], ["Lokal", "Local"], ["Emiten", "Issuer"], ["emiten", "issuers"], ["Investor", "Investor"], ["Institusi", "Institution"], ["Pemerintah", "Government"], ["Individual", "Individual"], ["Sovereign Wealth", "Sovereign Wealth"], ["Private Equity", "Private Equity"],
+    ["Tipe", "Type"], ["Lembar", "Shares"], ["Δ Lembar", "Δ Shares"], ["% Kepemilikan", "% Ownership"], ["% Sebelum", "% Before"], ["% Sesudah", "% After"], ["Terbesar", "Largest"], ["Pengendali", "Controller"], ["Baru", "New"], ["Keluar", "Exited"], ["Dibuang", "Removed"], ["Naik", "Up"], ["Turun", "Down"], ["Tokoh", "Figure"], ["Konglomerasi", "Conglomerate"], ["Sumber", "Source"], ["Ringkasan", "Summary"],
+    ["Fokus emiten", "Focused issuer"], ["Rantai UBO belum tersedia", "UBO chain not available"], ["Rantai kepemilikan hingga UBO", "Ownership chain to UBO"], ["Rantai UBO belum tersedia untuk emiten ini.", "UBO chain is not available for this issuer."],
+    ["Belum ada perubahan pada emiten yang tampil.", "No changes for the issuers shown."], ["Tidak ada emiten yang cocok dengan pencarian atau filter.", "No issuers match the search or filters."], ["Tidak ada perubahan kepemilikan pada periode ini.", "No ownership changes in this period."],
+    ["Data kepemilikan gagal dimuat", "Ownership data failed to load"], ["Periksa koneksi lalu coba lagi.", "Check your connection and try again."], ["Data grup konglomerasi belum tersedia", "Conglomerate group data is not available"], ["File data/grup.json belum dimuat.", "The data/grup.json file has not been loaded."],
+    ["Laporan KSEI hanya memuat pemegang saham langsung ≥5%, belum sampai pemilik manfaat akhir (UBO). Lihat pemegang langsung di tab Ringkasan Saham.", "The KSEI report lists only direct shareholders ≥5%, not ultimate beneficial owners (UBO). See direct holders in the Stock Summary tab."],
+    ["Sumber: KSEI melalui pengumuman IDX, pemegang saham ≥5% per SID (data scripless C-BEST). Tipe investor diklasifikasikan otomatis dari nama, jadi bisa keliru. Free float = 100% dikurangi total pemegang ≥5%. Harga, market cap, sektor, grup dan UBO tidak tersedia di sumber ini.", "Source: KSEI via IDX announcements, shareholders ≥5% per SID (scripless C-BEST data). Investor types are classified automatically from names, so they may be wrong. Free float = 100% minus total holders ≥5%. Price, market cap, sector, group and UBO are not available in this source."],
+    ["HHI = jumlah kuadrat % kepemilikan pemegang ≥5% (0–10.000). Makin tinggi, makin terkonsentrasi.", "HHI = sum of squared % ownership of holders ≥5% (0–10,000). Higher means more concentrated."],
+    ["Centang “Bandingkan” pada 2–3 emiten", "Tick “Compare” on 2–3 issuers"], ["File tidak bisa dibaca. Gunakan Excel KSEI, peta grup, atau CSV/JSON sesuai skema.", "The file could not be read. Use the KSEI Excel, the group map, or CSV/JSON that follows the schema."],
+    ["Impor Excel (xlsx KSEI ≥5%/≥1% atau peta grup konglomerasi), CSV, atau JSON. Tersimpan di browser ini.", "Import Excel (KSEI xlsx ≥5%/≥1% or conglomerate group map), CSV or JSON. Stored in this browser."],
+    ["Peta afiliasi grup untuk riset awal, bukan bukti kepemilikan/pengendalian langsung.", "Group affiliation map for initial research, not proof of direct ownership/control."],
+    ["Tidak ada pemegang ≥5% di data KSEI", "No holder ≥5% in the KSEI data"], ["Klik untuk fokus ke emiten ini", "Click to focus on this issuer"], ["Tampilkan lebih banyak", "Show more"],
+    ["Tidak ada emiten, investor, atau grup yang cocok dengan", "No issuer, investor or group matches"],
+  ];
+  const IDFIRST = new Set(["Jumlah artikel per media", "Satu topik", "Ringkasan AI", "Cuplikan", "Indeks Harga Saham Gabungan", "Takut", "Ketakutan Ekstrem", "Netral", "Institusi Asing", "Institusi Domestik", "Ritel & Kripto", "Pasang aplikasi"]);
+  const IDLONG = /^(Belum ada ide|Ide yang Anda|Tidak ada topik|Berita belum|Ringkasan AI menyusul|Sebelum ringkasan|Berita diambil|Bahan riset|Bukan rekomendasi|Jumlah media|Pilih 3|Poin-poin|\u201cBaru|Di iPhone|Skor tiap)/;
+  let owSec = false;
+  const TO = { en: new Map(), id: new Map() };
+  for (let [e, i] of P) {
+    if (e === "__OW__") { owSec = true; continue; }
+    if (owSec || IDFIRST.has(e) || IDLONG.test(e)) { const t = e; e = i; i = t; } TO.en.set(e, e); TO.en.set(i, e); TO.id.set(e, i); TO.id.set(i, i); }
+  // Pola bernomor. Tiap aturan: [regex sumber, hasil EN, hasil ID] — $1.. dipertahankan.
+  const R = [
+    [/^(\d+) (?:min|mnt) (?:ago|lalu)$/, "$1 min ago", "$1 mnt lalu"], [/^(\d+)h (?:ago|lalu)$/, "$1h ago", "$1j lalu"], [/^(\d+)d (?:ago|lalu)$/, "$1d ago", "$1h lalu"],
+    [/^(\d+) (?:articles|artikel) · (\d+) of (\d+) (?:media|media)$/, "$1 articles · $2 of $3 media", "$1 artikel · $2 dari $3 media"],
+    [/^Updated ([\d.:]+) WIB · (\d+) (?:min|mnt) (?:ago|lalu)$/, "Updated $1 WIB · $2 min ago", "Diperbarui $1 WIB · $2 mnt lalu"], [/^(?:Updated|Diperbarui) ([\d.:]+) WIB$/, "Updated $1 WIB", "Diperbarui $1 WIB"],
+    [/^(?:Updated|Diperbarui) (.+) · (\d+) (?:min|mnt) (?:ago|lalu)$/, "Updated $1 · $2 min ago", "Diperbarui $1 · $2 mnt lalu"], [/^(?:Last updated|Terakhir diperbarui): (.+)$/, "Last updated: $1", "Terakhir diperbarui: $1"],
+    [/^(\d+) (?:reports?|laporan)$/, "$1 reports", "$1 laporan"], [/^(?:Covered by|Diberitakan) (\d+) (?:media|media)$/, "Covered by $1 media", "Diberitakan $1 media"], [/^(\d+) (?:emiten|issuers)\.$/, "$1 issuers.", "$1 emiten."], [/^(\d+) (?:emiten|issuers)$/, "$1 issuers", "$1 emiten"],
+    [/^(\d+) (?:grup|groups) · (\d+) (?:emiten|issuers)\.$/, "$1 groups · $2 issuers.", "$1 grup · $2 emiten."],
+    [/^(\d+) (?:perubahan|changes) · (.+)$/, "$1 changes · $2", "$1 perubahan · $2"], [/^(\d+) (?:perubahan|changes) kepemilikan ≥(\d+)%, (.+)\.$/, "$1 ownership changes ≥$2%, $3.", "$1 perubahan kepemilikan ≥$2%, $3."],
+    [/^· (\d+) (?:pemegang|holders) ≥(\d+)%$/, "· $1 holders ≥$2%", "· $1 pemegang ≥$2%"], [/^● (\d+) (?:pemegang|holders)$/, "● $1 holders", "● $1 pemegang"],
+    [/^Tampilkan lebih banyak \(([\d.,]+) lagi\)$/, "Show more ($1 more)", "Tampilkan lebih banyak ($1 lagi)"], [/^Show more \(([\d.,]+) more\)$/, "Show more ($1 more)", "Tampilkan lebih banyak ($1 lagi)"],
+    [/^([\d.,]+) investor (?:dengan kepemilikan|holding) ≥(\d+)% (?:di emiten yang tampil|in the issuers shown)\. (?:Klik nama untuk memfokuskan graf|Click a name to focus the graph)\.$/, "$1 investors holding ≥$2% in the issuers shown. Click a name to focus the graph.", "$1 investor dengan kepemilikan ≥$2% di emiten yang tampil. Klik nama untuk memfokuskan graf."],
+    [/^(?:Data KSEI per|KSEI data as of) (.+)$/, "KSEI data as of $1", "Data KSEI per $1"], [/^(?:Pemegang saham ≥|Shareholders ≥)(\d+)% (.+)$/, "Shareholders ≥$1% $2", "Pemegang saham ≥$1% $2"],
+    [/^· (.+) · (?:perubahan vs|change vs) (.+)$/, "· $1 · change vs $2", "· $1 · perubahan vs $2"],
+    [/^(?:Tidak ada emiten, investor, atau grup yang cocok dengan|No issuer, investor or group matches) “(.*)”\.$/, "No issuer, investor or group matches “$1”.", "Tidak ada emiten, investor, atau grup yang cocok dengan “$1”."],
+    [/^(?:Fokus emiten|Focused issuer)$/, "Focused issuer", "Fokus emiten"], [/^· (\d+) (?:pemegang|holders) ≥(\d+)%$/, "· $1 holders ≥$2%", "· $1 pemegang ≥$2%"],
+    [/^(\d+) indicators · weight (\d+)%$/, "$1 indicators · weight $2%", "$1 indikator · bobot $2%"], [/^weight (\d+)%$/, "weight $1%", "bobot $1%"],
+    [/^(?:Covered by|Diberitakan) (\d+) (?:of|dari) (\d+) media: (.+)$/, "Covered by $1 of $2 media: $3", "Diberitakan $1 dari $2 media: $3"],
+    [/^(?:Bandingkan|Compare) ([A-Z0-9]{3,6})$/, "Compare $1", "Bandingkan $1"], [/^(?:Score|Skor) (\d+) (?:of|dari) 100$/, "Score $1 of 100", "Skor $1 dari 100"], [/^(?:Page|Halaman) (\d+)$/, "Page $1", "Halaman $1"], [/^(?:Peringkat|Rank) (\d+)$/, "Rank $1", "Peringkat $1"],
+    [/^(?:Pertama muncul pukul|First seen at) (.+)$/, "First seen at $1", "Pertama muncul pukul $1"], [/^(\d+) (?:of|dari) (\d+) (?:slots filled|slot terisi)$/, "$1 of $2 slots filled", "$1 dari $2 slot terisi"],
+    [/^([\d.,]+%) (?:saham dipegang pemegang|of shares held by holders) ≥(\d+)%$/, "$1 of shares held by holders ≥$2%", "$1 saham dipegang pemegang ≥$2%"],
+    [/^(.+?), (?:Klik untuk fokus ke emiten ini|Click to focus on this issuer)$/, "$1, Click to focus on this issuer", "$1, Klik untuk fokus ke emiten ini"],
+    [/^(?:Asing|Foreign) \(≥(\d+)%\)$/, "Foreign (≥$1%)", "Asing (≥$1%)"], [/^(Institusi Asing|Foreign Institutions|Institusi Domestik|Domestic Institutions|Ritel & Kripto|Retail & Crypto) (\d+)$/, "$1 $2", "$1 $2"],
+    [/^Trading Economics: (.+)$/, "Trading Economics: $1", "Trading Economics: $1"],
+    [/^Read on (.+) ↗$/, "Read on $1 ↗", "Baca di $1 ↗"], [/^Baca di (.+) ↗$/, "Read on $1 ↗", "Baca di $1 ↗"],
+  ];
+  const MON = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], id: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"] };
+  const ALT = { Sept: "Sep", Agt: "Agu", Aug: "Agu", May: "Mei", Oct: "Okt", Dec: "Des" };
+  const monthFix = (s, lang) => {
+    if (!/\d/.test(s)) return s;
+    if (lang === "id") return s.replace(/(\d\s*)(Sept|Aug|May|Oct|Dec)\b|\b(Sept|Aug|May|Oct|Dec)(\s+\d)/g, (m, a, b, c, d) => (a ? a + ALT[b] : ALT[c] + d));
+    return s.replace(/(\d\s*)(Agu|Mei|Okt|Des)\b|\b(Agu|Mei|Okt|Des)(\s+\d)/g, (m, a, b, c, d) => { const k = { Agu: "Aug", Mei: "May", Okt: "Oct", Des: "Dec" }; return a ? a + k[b] : k[c] + d; });
+  };
+  const cache = new Map();
+  function tr(text, lang) {
+    const trimmed = text.replace(/\s+/g, " ").trim(); if (!trimmed) return text;
+    const ck = lang + "\u0001" + trimmed; let out = cache.get(ck);
+    if (out === undefined) {
+      out = TO[lang].get(trimmed);
+      if (out === undefined) {
+        for (const [re, en, id] of R) { const m = re.exec(trimmed); if (m) { out = trimmed.replace(re, lang === "en" ? en : id); break; } }
+      }
+      if (out === undefined) { const m = /^(.+?) (?:latest|terbaru) (-?[\d.,]+)$/.exec(trimmed); if (m) { const l = tr(m[1], lang); out = l + (lang === "en" ? " latest " : " terbaru ") + m[2]; } }
+      if (out === undefined && trimmed.includes(" · ")) { const ps = trimmed.split(" · "), ts = ps.map((x) => tr(x, lang)); if (ts.some((x, i) => x !== ps[i])) out = ts.join(" · "); }
+      if (out === undefined) out = trimmed;
+      out = monthFix(out, lang);
+      if (cache.size > 6000) cache.clear(); cache.set(ck, out);
+    }
+    if (out === trimmed) return text;
+    const lead = /^\s*/.exec(text)[0], trail = /\s*$/.exec(text)[0];
+    return lead + out + trail;
+  }
+  let lang = "id";
+  try { const s = localStorage.getItem(KEY); lang = s === "en" || s === "id" ? s : (navigator.language || "").toLowerCase().startsWith("id") ? "id" : "en"; } catch (e) { lang = "id"; }
+  const SKIP = "SCRIPT,STYLE,TEXTAREA,CODE,[data-no-i18n]";
+  const txt = new WeakMap(), ATTR = ["placeholder", "title", "aria-label", "alt"], at = new WeakMap();
+  let busy = false;
+  function doText(n) {
+    const p = n.parentElement; if (!p || p.closest(SKIP)) return;
+    const v = n.nodeValue, st = txt.get(n); let o = v;
+    if (st && v === st.t) o = st.o;
+    const t = tr(o, lang); txt.set(n, { o, t });
+    if (t !== v) n.nodeValue = t;
+  }
+  function doAttrs(el) {
+    if (el.closest && el.closest(SKIP)) return;
+    for (const a of ATTR) {
+      const v = el.getAttribute(a); if (v == null) continue;
+      const k = at.get(el) || {}, s = k[a]; let o = v; if (s && v === s.t) o = s.o;
+      const t = tr(o, lang); k[a] = { o, t }; at.set(el, k); if (t !== v) el.setAttribute(a, t);
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (root.matches && root.matches(SKIP)) return;
+    doAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: (n) => (n.nodeType === 1 && n.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    let n; while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else doAttrs(n); }
+  }
+  let q = new Set(), raf = 0;
+  const flush = () => { raf = 0; busy = true; const items = [...q]; q = new Set(); try { items.forEach((n) => { if (n.isConnected) walk(n); }); } finally { busy = false; } };
+  const mo = new MutationObserver((ms) => {
+    if (busy) return;
+    for (const m of ms) {
+      if (m.type === "childList") m.addedNodes.forEach((n) => q.add(n));
+      else if (m.type === "characterData") q.add(m.target);
+      else if (m.type === "attributes") q.add(m.target);
+    }
+    if (q.size && !raf) raf = requestAnimationFrame(flush);
+  });
+  function apply() {
+    document.documentElement.lang = lang;
+    busy = true; try { walk(document.body); } finally { busy = false; }
+    const lbl = document.getElementById("lang-cur"); if (lbl) lbl.textContent = lang.toUpperCase();
+    document.querySelectorAll("[data-lang]").forEach((b) => { const on = b.dataset.lang === lang; b.setAttribute("aria-checked", String(on)); b.classList.toggle("on", on); });
+  }
+  function setLang(l) { if (l !== "en" && l !== "id") return; lang = l; try { localStorage.setItem(KEY, l); } catch (e) {} cache.clear(); apply(); }
+  window.destraLang = { get: () => lang, set: setLang, tr: (s) => tr(s, lang) };
+  function init() {
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+    apply();
+    const btn = document.getElementById("lang-btn"), menu = document.getElementById("lang-menu"); if (!btn || !menu) return;
+    const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) (menu.querySelector(".on") || menu.firstElementChild).focus(); });
+    menu.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (!b) return; setLang(b.dataset.lang); close(); btn.focus(); });
+    document.addEventListener("click", (e) => { if (!menu.hidden && !e.target.closest(".lang")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
+    menu.addEventListener("keydown", (e) => { if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return; e.preventDefault(); const b = [...menu.querySelectorAll("button")], i = b.indexOf(document.activeElement); b[(i + (e.key === "ArrowDown" ? 1 : -1) + b.length) % b.length].focus(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
