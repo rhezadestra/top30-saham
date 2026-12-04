@@ -1714,7 +1714,7 @@ button.ow-tk { cursor: pointer; }
       <div class="ow-hr">
         <span class="ow-pill glass" id="ow-period"><i aria-hidden="true"></i>Memuat data…</span>
         <span class="ow-sample" id="ow-sample" hidden>Data contoh · bukan data riil</span>
-        <label class="ow-imp glass" title="Impor data kepemilikan ≥1% per periode (CSV atau JSON). Hanya tersimpan di browser ini."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Impor CSV/JSON<input type="file" id="ow-file" accept=".csv,.json,text/csv,application/json" class="sr-only"></label>
+        <label class="ow-imp glass" title="Impor Excel (xlsx KSEI ≥5%/≥1% atau peta grup konglomerasi), CSV, atau JSON. Tersimpan di browser ini."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Impor<input type="file" id="ow-file" accept=".xlsx,.csv,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="sr-only"></label>
       </div>
     </header>
     <div class="ow-tabs glass" role="tablist" aria-label="Tampilan kepemilikan" id="ow-tabs">
@@ -3588,10 +3588,11 @@ button.ow-tk { cursor: pointer; }
   async function owLoad() {
     ow.st = "loading"; owRender();
     try {
-      const [doc, gr] = await Promise.all([getJSON("data/ownership.json"), getJSON("data/grup.json").catch(() => null)]);
-      if (gr && Array.isArray(gr.grup)) { ow.GR = gr; const m = new Map(); gr.grup.forEach((g) => g.emiten.forEach((e) => { if (!m.has(e.ticker)) m.set(e.ticker, g.grup); }));
-        (doc.emiten || []).forEach((e) => { if (!e.grup && m.has(String(e.ticker).toUpperCase())) e.grup = m.get(String(e.ticker).toUpperCase()); }); }
-      ow.D = owPrep(doc); ow.st = "ready"; owFillSectors();
+      let [doc, gr] = await Promise.all([getJSON("data/ownership.json"), getJSON("data/grup.json").catch(() => null)]);
+      try { const lg = JSON.parse(localStorage.getItem("destranomic.ownGrup") || "null"); if (lg && Array.isArray(lg.grup)) gr = lg; } catch (er) {}
+      try { const ld = JSON.parse(localStorage.getItem("destranomic.ownDoc") || "null"); if (ld && ld.emiten && String(ld.periode || "") >= String(doc.periode || "")) doc = ld; } catch (er) {}
+      if (gr && Array.isArray(gr.grup)) ow.GR = gr;
+      owApplyGrup(doc); ow.D = owPrep(doc); ow.st = "ready"; owFillSectors();
     }
     catch (e) { ow.st = "error"; }
     owRender();
@@ -3644,6 +3645,78 @@ button.ow-tk { cursor: pointer; }
       if (o.nama) e.pemegang.push({ nama: o.nama, tipe: o.tipe, lokal_asing: o.lokal_asing, negara: o.negara, lembar: num(o.lembar), persen: num(o.persen), delta_lembar: num(o.delta_lembar), delta_persen: num(o.delta_persen) });
     });
     const em = [...by.values()]; return { sample: false, periode: em[0] && em[0].periode, emiten: em };
+  }
+  // ---------- Impor Excel (xlsx) tanpa pustaka ----------
+  async function owXlsx(ab) {
+    const buf = new Uint8Array(ab), dv = new DataView(ab);
+    let eo = buf.length - 22; while (eo > 0 && dv.getUint32(eo, true) !== 0x06054b50) eo--; if (eo <= 0) throw new Error("bukan xlsx");
+    const n = dv.getUint16(eo + 10, true); let p = dv.getUint32(eo + 16, true); const ent = {};
+    for (let i = 0; i < n; i++) { const nl = dv.getUint16(p + 28, true); ent[new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nl))] = { m: dv.getUint16(p + 10, true), cs: dv.getUint32(p + 20, true), lo: dv.getUint32(p + 42, true) }; p += 46 + nl + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true); }
+    const rd = async (k) => { const e = ent[k]; if (!e) return null; const o = e.lo + 30 + dv.getUint16(e.lo + 26, true) + dv.getUint16(e.lo + 28, true), raw = buf.subarray(o, o + e.cs);
+      return e.m === 0 ? new TextDecoder().decode(raw) : await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text(); };
+    const X = (t) => new DOMParser().parseFromString(t, "application/xml"), tags = (d, t) => [...d.getElementsByTagNameNS("*", t)];
+    const sst = await rd("xl/sharedStrings.xml"), ss = sst ? tags(X(sst), "si").map((si) => tags(si, "t").map((t) => t.textContent).join("")) : [];
+    const wb = X(await rd("xl/workbook.xml")), rel = X((await rd("xl/_rels/workbook.xml.rels")) || "<r/>"), rm = {};
+    tags(rel, "Relationship").forEach((r) => { rm[r.getAttribute("Id")] = r.getAttribute("Target").replace(/^\/?(xl\/)?/, "xl/"); });
+    const col = (r) => { let c = 0; for (const ch of r.replace(/\d+/g, "")) c = c * 26 + ch.charCodeAt(0) - 64; return c - 1; };
+    const out = [];
+    for (const s of tags(wb, "sheet")) {
+      const tx = await rd(rm[s.getAttribute("r:id") || s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id")] || ""); if (!tx) continue;
+      const rows = tags(X(tx), "row").map((row) => { const a = []; tags(row, "c").forEach((c) => { const t = c.getAttribute("t"), v = tags(c, "v")[0];
+        a[col(c.getAttribute("r"))] = t === "s" ? ss[+v.textContent] : t === "b" ? (v && v.textContent === "1" ? "TRUE" : "FALSE") : t === "inlineStr" ? tags(c, "t").map((x) => x.textContent).join("") : v ? v.textContent : null; }); return a; });
+      out.push({ name: s.getAttribute("name"), rows });
+    }
+    return out;
+  }
+  const owNorm = (v) => String(v == null ? "" : v).trim().toLowerCase();
+  function owXGrup(sh) {
+    const M = new Map();
+    for (const s of sh) {
+      const hi = s.rows.findIndex((r) => r && /grup|konglomerasi/.test(owNorm(r[0])) && r.some((v) => /kode/.test(owNorm(v)))); if (hi < 0) continue;
+      const h = s.rows[hi].map(owNorm), ix = (re) => h.findIndex((v) => re.test(v));
+      const iG = 0, iT = ix(/tokoh|keluarga/), iK = ix(/kode/), iN = ix(/nama emiten|^nama|emiten/);
+      for (const r of s.rows.slice(hi + 1)) {
+        if (!r || !r[iG] || !r[iK]) continue;
+        const g = String(r[iG]).trim(), t = iT >= 0 ? String(r[iT] || "").trim() : "", key = g + "|" + t;
+        if (!M.has(key)) M.set(key, { grup: g, tokoh: t, emiten: [] });
+        String(r[iK]).split(/[,;\s]+/).filter(Boolean).forEach((k) => { k = k.toUpperCase(); const G = M.get(key); if (!G.emiten.some((e) => e.ticker === k)) G.emiten.push({ ticker: k, nama: iN >= 0 && !/,/.test(String(r[iK])) ? String(r[iN] || "").trim() : "" }); });
+      }
+      if (M.size) break;
+    }
+    return M.size ? { sumber: "Impor Excel", catatan: "Peta afiliasi grup untuk riset awal, bukan bukti kepemilikan/pengendalian langsung.", grup: [...M.values()] } : null;
+  }
+  const OW_RX = { swf: /GOVERNMENT OF |NORGES BANK|INVESTMENT AUTHORITY|TEMASEK|\bGIC\b|CHINA INVESTMENT CORP|PUBLIC INVESTMENT FUND|LEMBAGA PENGELOLA INVESTASI|KHAZANAH|MUBADALA|SOVEREIGN|KUWAIT INVESTMENT/,
+    gov: /NEGARA REPUBLIK INDONESIA|PEMERINTAH|REPUBLIK INDONESIA|PERSERO|PERUSAHAAN UMUM|PERUM |DANANTARA|BADAN PENGELOLA INVESTASI|PEMDA|PROVINSI|KABUPATEN|KEMENTERIAN|BPJS/,
+    pe: /PRIVATE EQUITY|EQUITY PARTNERS|CAPITAL PARTNERS|VENTURES?\b|\bKKR\b|CARLYLE|WARBURG|\bTPG\b|NORTHSTAR|BLACKSTONE|BAIN CAPITAL|HILLHOUSE|SEQUOIA|SARATOGA/ };
+  function owXKsei(sh) {
+    for (const s of sh) {
+      const R = s.rows, hi = R.findIndex((r) => r && r[0] === "No" && r[1] === "Kode Efek"); if (hi < 0) continue;
+      const M = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      const tgl = (v) => { const m = String(v || "").toUpperCase().match(/(\d{1,2})-([A-Z]{3})-(\d{4})/); return m ? m[3] + "-" + String(M.indexOf(m[2]) + 1).padStart(2, "0") + "-" + m[1].padStart(2, "0") : ""; };
+      const num = (v) => { if (v == null) return null; const t = String(v).replace(/,/g, "").trim(); return t === "" || t === "-" || isNaN(+t) ? null : +t; };
+      const per = tgl(R[hi][14]), lalu = tgl(R[hi][11]), by = new Map();
+      for (const r of R.slice(hi + 2)) {
+        if (!r || !r[1] || r[0] == null || r[0] === "" || !r[4]) continue;
+        const lb = num(r[15]), pc = num(r[16]); if (lb == null || pc == null) continue;
+        const tk = String(r[1]).trim().toUpperCase(), nama = String(r[4]).replace(/\s+/g, " ").trim().replace(/\s*-\s*NOSID\d+$|\s+ID\d{9,}$/, ""), u = nama.toUpperCase();
+        const lb0 = num(r[12]), pc0 = num(r[13]), tp = OW_RX.swf.test(u) ? "Sovereign Wealth" : OW_RX.gov.test(u) ? "Pemerintah" : r[8] ? "Individual" : OW_RX.pe.test(u) ? "Private Equity" : "Institusi";
+        if (!by.has(tk)) by.set(tk, { ticker: tk, nama_emiten: String(r[2] || tk).trim(), sektor: "", papan: "", grup: "", harga: 0, market_cap: 0, periode: per, pemegang: [], ubo_chain: [] });
+        by.get(tk).pemegang.push({ nama, tipe: tp, lokal_asing: r[10] === "A" ? "Asing" : "Lokal", negara: String(r[9] || "").trim(), lembar: Math.round(lb), persen: Math.round(pc * 100) / 100,
+          delta_lembar: lb0 == null ? Math.round(lb) : Math.round(lb - lb0), delta_persen: pc0 == null ? Math.round(pc * 100) / 100 : Math.round((pc - pc0) * 100) / 100, baru: pc0 == null });
+      }
+      const em = [...by.values()]; em.forEach((e) => { e.pemegang.sort((a, b) => b.persen - a.persen); const t = e.pemegang[0]; e.lembar_beredar = t && t.persen ? Math.round(t.lembar / (t.persen / 100)) : 0; });
+      return em.length ? { sample: false, ambang: 5, ctl: false, sumber: "Impor Excel KSEI", periode: per, periode_lalu: lalu, emiten: em } : null;
+    }
+    return null;
+  }
+  function owApplyGrup(doc) {
+    if (!ow.GR || !doc || !doc.emiten) return; const m = new Map(); ow.GR.grup.forEach((g) => g.emiten.forEach((e) => { if (!m.has(e.ticker)) m.set(e.ticker, g.grup); }));
+    doc.emiten.forEach((e) => { const k = String(e.ticker).toUpperCase(); if (m.has(k)) e.grup = m.get(k); });
+  }
+  function owSetGrup(gr, save) {
+    ow.GR = gr; if (save) { try { localStorage.setItem("destranomic.ownGrup", JSON.stringify(gr)); } catch (er) {} }
+    if (ow.D) { const m = new Map(); gr.grup.forEach((g) => g.emiten.forEach((e) => { if (!m.has(e.ticker)) m.set(e.ticker, g.grup); })); ow.D.em.forEach((e) => { e.grup = m.get(e.ticker) || ""; }); ow.D.hasGrup = ow.D.em.some((e) => e.grup); }
+    OWS.idx = null; ow.tab = "grup"; owRender();
   }
   // ---------- Autocomplete pencarian ----------
   const OWS = { idx: null, items: [], act: -1, key: "" };
@@ -3743,11 +3816,20 @@ button.ow-tk { cursor: pointer; }
     $("ow-file").addEventListener("change", async (e) => {
       const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
       try {
-        const txt = await f.text(), doc = /\.json$/i.test(f.name) || /^\s*[[{]/.test(txt) ? JSON.parse(txt) : owCSV(txt), D = owPrep(doc);
+        let doc;
+        if (/\.xlsx$/i.test(f.name)) {
+          const sh = await owXlsx(await f.arrayBuffer()), gr = owXGrup(sh);
+          if (gr) { owSetGrup(gr, true); toast(gr.grup.length + " grup konglomerasi diimpor"); return; }
+          doc = owXKsei(sh);
+          if (!doc) { const r = sh[0] ? sh[0].rows : []; doc = owCSV(r.map((x) => [...x].map((v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\n")); }
+        } else { const txt = await f.text(); doc = /\.json$/i.test(f.name) || /^\s*[[{]/.test(txt) ? JSON.parse(txt) : owCSV(txt); }
+        if (doc && Array.isArray(doc.grup) && !doc.emiten) { owSetGrup(doc, true); toast(doc.grup.length + " grup konglomerasi diimpor"); return; }
+        owApplyGrup(doc); const D = owPrep(doc);
         if (!D.em.length) throw new Error("kosong");
         ow.D = D; ow.st = "ready"; ow.sel = null; ow.focus = null; ow.open.clear(); ow.cmp = []; ow.cmpOpen = false; ow.gKey = ""; owFillSectors(); owRender();
-        toast(D.em.length + " emiten diimpor (hanya di browser ini)");
-      } catch (er) { toast("File tidak bisa dibaca. Gunakan CSV/JSON sesuai skema."); }
+        try { localStorage.setItem("destranomic.ownDoc", JSON.stringify(doc)); } catch (er) {}
+        toast(D.em.length + " emiten diimpor (tersimpan di browser ini)");
+      } catch (er) { toast("File tidak bisa dibaca. Gunakan Excel KSEI, peta grup, atau CSV/JSON sesuai skema."); }
     });
     document.addEventListener("keydown", (e) => {
       const vis = !$("view-ownership").hidden;
