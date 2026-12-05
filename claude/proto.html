@@ -4823,9 +4823,6 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
     // Label, mchip dan bubble di denah
     if (!MO.built) return;
     let s = "";
-    MO_ROOMS.forEach((r) => { const [x, y] = moP(r.lb[0], r.lb[1], 0);
-      s += '<g class="mpill lbl ' + (r.v ? "room" : "") + '" transform="translate(' + moF(x) + " " + moF(y) + ')"' + (r.v ? ' data-go="' + r.v + '" tabindex="0" role="link" aria-label="' + esc(moT("Buka halaman ", "Open page ") + r.n[li]) + '"' : "") +
-        '><rect class="ac-' + r.ac + '" y="-11.5" height="23" rx="11.5" width="0"/><text y="4.3" text-anchor="middle">' + esc(r.n[li]) + "</text></g>"; });
     A.forEach((a) => { const m = MO_AG[a.k], [x, y] = moP(m.at[0], m.at[1], 0);
       s += '<g class="lbl" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/><circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
         '<g class="bub" transform="translate(0 -104)"><path d="M-4.5 9 L0 14.5 L4.5 9 Z"/><rect y="-10" height="20" rx="10" width="0"/><text y="3.6" text-anchor="middle">' + esc(moCut(a.task, 28)) + "</text></g></g>";
