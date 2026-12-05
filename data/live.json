@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-05T10:13:38+07:00",
+ "updated": "2026-12-05T10:16:38+07:00",
  "window": {
-  "start": "2026-12-04T10:13:38+07:00",
-  "end": "2026-12-05T10:13:38+07:00",
+  "start": "2026-12-04T10:16:38+07:00",
+  "end": "2026-12-05T10:16:38+07:00",
   "hours": 24
  },
  "target": 30,
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 79
+   "items": 42,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 95
+   "items": 96
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -388,36 +391,6 @@
    ]
   },
   {
-   "id": "7d40eade3eb6",
-   "title": "Dua Pengurus Undur Diri, Paperocks Indonesia (PPRI) Mau Gelar RUPSLB",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PPRI"
-   ],
-   "summary": "Dirut dan Komisaris Kompak Mundur, Paperock (PPRI) Siap Gelar RUPSLB (foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-04T10:15:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMjNTSTFfelBHeEF0eUtMbGZtQm9LZ2xabW5KQUVuZmVEVWMzTmhBZlRjbl9rSEs4RlBVcG1IaVQ3ajNjX0NYa0FHV3Y4akxQVGh1bE9FenJfSkRjRzljaWFJcFZlMHhiT2daSzVZWFRNelQxbUozdjhKbVEwa0tsb1haWXB1NW8zZ0RVVzNLY2NLd0IyT1JtcXBPb1l0YTlzR0pIYm5VUElySmtxZjJXMDdZalk2c0tG?oc=5",
-     "title": "Dua Pengurus Undur Diri, Paperocks Indonesia (PPRI) Mau Gelar RUPSLB"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-04T14:44:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dirut-dan-komisaris-kompak-mundur-paperock-ppri-siap-gelar-rupslb",
-     "title": "Dirut dan Komisaris Kompak Mundur, Paperock (PPRI) Siap Gelar RUPSLB"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-04T14:44:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS25PSWRreGx1NjhYbVF1TEVFaEVkM2lWd0g2LXh3NHdJekRZQTFjN2NnSEJMVnV0Rkt5VWk4XzA0TVhHOWR1dzBXWGVFVE5kN0NRZWdIVXNVbmtGQ1FIZDNaaDdha1pfbWFZOURpS20zaEJOczFpai1FOVcwblY2RC0xVGFaZ0VKWFNXaXA3OEw2VDNBZmpxNnlUVkF2Ri1zUFVfUXc3Z9IBrAFBVV95cUxOdUVqWXlRSVpLSWNfdXEwNGp0a0hNOWpkU2ttU1V1SGNxRlVxQWJfbWYwSTFmSmNhdEFXR2pkUzlzQmpBZTl5am5xcG5wd1Nld3ljYjZ2LWdtZ2NxOVVIQXlqQjFnMnFOSk5xMGR0ZzB0cUdlYmtteTlMNnpnOGlvRGM0SUJVRTVuWnVCcENZUkU5d2FoWkRsaEFNdEV6Sk93SUx4a3cyRmFDWGRi?oc=5",
-     "title": "Dirut dan Komisaris Kompak Mundur, Paperock (PPRI) Siap Gelar RUPSLB"
-    }
-   ]
-  },
-  {
    "id": "6d32378d1cbb",
    "title": "DKFT Cetak Laba Bersih Rp548,37 Miliar Kuartal III/2026",
    "category": "Kinerja",
@@ -654,6 +627,30 @@
      "time": "2026-12-04T15:45:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLWp0RF9pSzZKQTZ3OG1XblI0Ry1URUZuVHdvZzBNcXVvTlQ0SGQxeXEtb2Z0anJrXzcyZzNSMl91NjJfVjNzMmJfemVkeWgzX2JlaUdocjFwXzdjeFR2RDREUVI4bzFMOFlrdHRvUTZWQ09wWFNEWjlXSUFUWHJHRnJBeWl5RXI3NDYxRnk2RHY5SDFMZVdxNHp4MkhoZkZYQTA0bjg2eG9Hb0ctQlE3MG1kZHlSTmMyeFHSAbwBQVVfeXFMTXBYNVBmTW5ISjVWX2hjd0Q4dTZjemNtcHhZOWZDOGhCVFRFVjVzbEpPVVZkTERJVjhsQTdmVURSUFdWV1RGVUxJNG1KYVZKczhyLTBnZUJaZFJ3UUNuckJ4S0JKNzF6Y2VobUlacDg4LUNyMmE4eURMUExYWjIzNWxaS2pMU0E4SU1GUkpkY2d2cy1laTdzTFp3V2ltWWZCcEdtWlFVNDZwVzg1MU83WGRTWG9ManFEYlRCWGo?oc=5",
      "title": "Modernland (MDLN) Tuntaskan Kewajiban Obligasi Dolar AS, Siap Lanjutkan Ekspansi"
+    }
+   ]
+  },
+  {
+   "id": "5f055fd5a5fd",
+   "title": "Dirut dan Komisaris Kompak Mundur, Paperock (PPRI) Siap Gelar RUPSLB",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PPRI"
+   ],
+   "summary": "Dirut dan Komisaris Kompak Mundur, Paperock (PPRI) Siap Gelar RUPSLB (foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-04T14:44:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dirut-dan-komisaris-kompak-mundur-paperock-ppri-siap-gelar-rupslb",
+     "title": "Dirut dan Komisaris Kompak Mundur, Paperock (PPRI) Siap Gelar RUPSLB"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-04T14:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS25PSWRreGx1NjhYbVF1TEVFaEVkM2lWd0g2LXh3NHdJekRZQTFjN2NnSEJMVnV0Rkt5VWk4XzA0TVhHOWR1dzBXWGVFVE5kN0NRZWdIVXNVbmtGQ1FIZDNaaDdha1pfbWFZOURpS20zaEJOczFpai1FOVcwblY2RC0xVGFaZ0VKWFNXaXA3OEw2VDNBZmpxNnlUVkF2Ri1zUFVfUXc3Z9IBrAFBVV95cUxOdUVqWXlRSVpLSWNfdXEwNGp0a0hNOWpkU2ttU1V1SGNxRlVxQWJfbWYwSTFmSmNhdEFXR2pkUzlzQmpBZTl5am5xcG5wd1Nld3ljYjZ2LWdtZ2NxOVVIQXlqQjFnMnFOSk5xMGR0ZzB0cUdlYmtteTlMNnpnOGlvRGM0SUJVRTVuWnVCcENZUkU5d2FoWkRsaEFNdEV6Sk93SUx4a3cyRmFDWGRi?oc=5",
+     "title": "Dirut dan Komisaris Kompak Mundur, Paperock (PPRI) Siap Gelar RUPSLB"
     }
    ]
   },
