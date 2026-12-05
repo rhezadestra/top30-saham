@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-05T14:58:50+07:00",
+ "updated": "2026-12-05T15:01:50+07:00",
  "window": {
-  "start": "2026-12-04T14:58:50+07:00",
-  "end": "2026-12-05T14:58:50+07:00",
+  "start": "2026-12-04T15:01:50+07:00",
+  "end": "2026-12-05T15:01:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 121
+   "items": 119
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 43
+   "items": 44
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 110
+   "items": 107,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -869,6 +872,22 @@
    ]
   },
   {
+   "id": "ee9ee8bdd30a",
+   "title": "Cek Aturan Terbaru Saldo Minimum Bank Mandiri, BRI, BNI per Desember",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Artikel ini membahas ketentuan saldo minimum di bank, termasuk Himbara. Saldo bervariasi dari Rp5.000 hingga Rp1 juta, tergantung jenis rekening.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-05T15:00:00+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261205134920-17-791339/cek-aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-per-desember",
+     "title": "Cek Aturan Terbaru Saldo Minimum Bank Mandiri, BRI, BNI per Desember"
+    }
+   ]
+  },
+  {
    "id": "de78b30c3d44",
    "title": "BEI Bakal Gencarkan Pemanfaatan AI buat Pengawasan",
    "category": "Regulasi",
@@ -1073,22 +1092,6 @@
      "time": "2026-12-04T15:08:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNaG1rQ0FtZ2J4N2R2ZnRNbzNLVmNuNFY1N0FqY2xISHpvdFBpTl9rN0p5ZVkyazdzOGJxTFNxN2pWSUpyX2FkdnlJZTlJSjhNMjZ6bEJhQ2NaNEZabDFCblJuT2MweDBoMEpTOVdrZXJDakN6Y0VKTGdObTFOZnhpMGRCMm1jWVotTjQ0WEUycDQ2eERlRGFqSWlEUWc?oc=5",
      "title": "Investor asal AS Kerek Kans RI Bertahan di Emerging Market MSCI"
-    }
-   ]
-  },
-  {
-   "id": "11ec97ac2e79",
-   "title": "OJK Siapkan Aplikasi Anti Scam dan Otomatisasi Penelusuran Aliran Dana",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-04T15:01:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMXRsS0FNUnVtc2FBbk50UGczLWYtaVk3dnRDWEFaMEJSWE1zVWJTWUtZbXdzSC1uZlE3Uk45SElBS3VCQXIyYjN3eEUyQWdqY3c3djFfaDA1ZmVpQ0prb0JybzFWZUdfLTR3R1ZkUVlvRC1YdWlNNWJSMDdOTnlnMHJVclJiTDN0V2ZTdXZNSHlIejY1aUlZRWx2UGt6VEZWclRIZTFzY1bSAaIBQVVfeXFMTWhUUTJlUWYydnc2ZFhlUGYzMWw5MmdMXzVJRWd4WVRTTVhNRGVBVXNiRVZmWmRqSmllTml4UWJEbTZVNTJ4RE1VVTJWZzBWWURLTjlVSWwyODhFRkhYQ3N6OUxWNkp5UG9DT1l5SjhBU0NXMzR5QzhHR3hPSGRSd19qRUxqazFXQ0NlT3pjdmVqMmFubmszWWhqSDN3RzIta2hn?oc=5",
-     "title": "OJK Siapkan Aplikasi Anti Scam dan Otomatisasi Penelusuran Aliran Dana"
     }
    ]
   },
@@ -1439,6 +1442,22 @@
      "time": "2026-12-04T15:05:00+07:00",
      "url": "https://www.idxchannel.com/technology/andalkan-pasar-luar-jawa-mitsubishi-optimistis-penjualan-2027-pulih",
      "title": "Andalkan Pasar Luar Jawa, Mitsubishi Optimistis Penjualan 2027 Pulih"
+    }
+   ]
+  },
+  {
+   "id": "3af706a2ff32",
+   "title": "Ekspor Timah Tertahan Larangan Transit, Komoditas Lainnya Aman?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekspor berbagai komoditas strategis dipastikan belum mengalami kendala di lapangan, seperti yang terjadi pada timah di Bangka Belitung.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-05T15:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129808/ekspor-timah-tertahan-larangan-transit-komoditas-lainnya-aman",
+     "title": "Ekspor Timah Tertahan Larangan Transit, Komoditas Lainnya Aman?"
     }
    ]
   },
