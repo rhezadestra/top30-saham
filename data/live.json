@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-05T15:01:50+07:00",
+ "updated": "2026-12-05T15:04:49+07:00",
  "window": {
-  "start": "2026-12-04T15:01:50+07:00",
-  "end": "2026-12-05T15:01:50+07:00",
+  "start": "2026-12-04T15:04:49+07:00",
+  "end": "2026-12-05T15:04:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 119
+   "items": 120
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 44
+   "items": 45
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 30,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -53,136 +56,173 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 107,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 113
   },
   "Bloomberg Technoz": {
    "via": "rss",
    "items": 100
   }
  },
- "prevAt": "2026-12-05T14:04:10+07:00",
+ "prevAt": "2026-12-05T15:04:49+07:00",
  "prevRanks": {
-  "aaddadde0c38": 1,
+  "2d712bdc44ea": 1,
   "564aca6bcec0": 2,
-  "cb6fed8cec8b": 3,
-  "66cbf0bf215d": 4,
-  "b4b3d6cd746d": 5,
-  "50b74f76bc16": 6,
+  "66cbf0bf215d": 3,
+  "b4b3d6cd746d": 4,
+  "50b74f76bc16": 5,
+  "72edf17c6ea4": 6,
   "668f219b4281": 7,
-  "d3e4fc420e3b": 8,
-  "92d173a15d63": 9,
-  "b1185a7fc387": 10,
-  "da2f189781dd": 11,
+  "ee6c32bb12c7": 8,
+  "d3e4fc420e3b": 9,
+  "92d173a15d63": 10,
+  "b1185a7fc387": 11,
   "8ab13870ba1e": 12,
   "c24063731878": 13,
-  "5f055fd5a5fd": 14,
-  "d04b4519e9d1": 15,
-  "5678a2d2a868": 16,
-  "0e7248fe32cf": 17,
-  "acb649af199e": 18,
-  "76088c1ac70f": 19,
-  "743d625e5fdc": 20,
-  "fb9bf530d55b": 21,
-  "ae49e92b0107": 22,
-  "3b7c56a5030c": 23,
-  "7352a16a37dd": 24,
-  "9a8dc16e8eb8": 25,
-  "5896feb26413": 26,
-  "7228bda59961": 27,
-  "ba5c1fd8a6cc": 28,
-  "b7598e74ca82": 29,
-  "1dc42ff0effe": 30,
-  "dd5d0091cd26": 31,
-  "18432c4da4f0": 32,
-  "1559e2efc1f5": 33,
-  "b35d550d2f9e": 34,
-  "72edf17c6ea4": 35,
-  "0fccfac6891b": 36,
-  "93200434cb65": 37,
-  "15cbd7850945": 38,
-  "d805ea1bc527": 39,
-  "4602b9330462": 40,
-  "1f33c5cfded4": 41,
-  "6108c862bf6b": 42,
-  "89699248ce81": 43,
-  "c763ec6ecd80": 44,
-  "38c0de9f1d16": 45,
-  "043c43e6449c": 46,
-  "bd33084545fb": 47,
-  "135f0490f306": 48,
-  "3b37d361f773": 49,
-  "11ec97ac2e79": 50,
-  "6ddd3d32b86f": 51,
-  "b3f07b66b98d": 52,
-  "f586705a8c12": 53,
-  "13b534422596": 54,
-  "fe5bb24c847d": 55,
-  "4a2222f3f9b4": 56,
-  "bd9b5d446c9d": 57,
-  "f6b095491d61": 58,
-  "48d89639a96b": 59,
-  "26adcea9e0dc": 60,
-  "d3cd339bc43e": 61,
-  "519639b776a1": 62,
-  "fd548cb07cd3": 63,
-  "ecedab693f40": 64,
-  "e2afaaffd205": 65,
-  "713061812808": 66,
-  "1e4edc6ebbbb": 67,
-  "218dd8d9a499": 68,
-  "24a8ec9fae11": 69,
-  "6a2e85927080": 70,
-  "24ada3feaedf": 71,
-  "4c9cd00d6c11": 72,
-  "9b2ca1db6d4a": 73,
-  "27b82c5cdb35": 74,
-  "f3ff9b07dbac": 75,
-  "bce55a66ab23": 76,
-  "bf67b8e8ffbc": 77,
-  "1dec53322358": 78,
-  "615453088010": 79,
-  "6af8883a3300": 80,
-  "b635dae6fd9d": 81,
-  "4b4a1d01c006": 82,
-  "4e13b40a3281": 83,
-  "f5d2ac5b1e75": 84,
-  "4c54ba1ad293": 85,
-  "08cda48d84ac": 86,
-  "d2c578b91547": 87,
-  "c4ae3f31ad6d": 88,
-  "a1a26914695f": 89,
-  "8c22d149ded9": 90,
-  "b69962003293": 91,
-  "8da7de8288d1": 92,
-  "45c1b53648ff": 93,
-  "b25b6dd89e04": 94,
-  "c3f6c18148d2": 95,
-  "64e0411e1c9c": 96,
-  "b6545ae4dc3d": 97,
-  "785abfb6de5e": 98,
-  "165f83811eda": 99,
-  "5c43f983ae49": 100,
-  "da0a1fcab313": 101,
-  "bd48972a699e": 102,
-  "ec3d74b9c288": 103,
-  "e0c2c25175f2": 104,
-  "03edcc33e80d": 105,
-  "b4007e364d58": 106,
-  "ea809f66aa6d": 107,
-  "eb4d2afee714": 108,
-  "a2082b48960d": 109,
-  "972ae3744967": 110,
-  "6164004833af": 111,
-  "016d327a985c": 112,
-  "db023bd5470b": 113,
-  "0f310097d36b": 114,
-  "c0bc444f9ba1": 115,
-  "45cbecd4ca56": 116
+  "5678a2d2a868": 14,
+  "0e7248fe32cf": 15,
+  "76088c1ac70f": 16,
+  "743d625e5fdc": 17,
+  "fb9bf530d55b": 18,
+  "9a8dc16e8eb8": 19,
+  "5896feb26413": 20,
+  "7228bda59961": 21,
+  "ba5c1fd8a6cc": 22,
+  "930329fb93ac": 23,
+  "b7598e74ca82": 24,
+  "1dc42ff0effe": 25,
+  "dd5d0091cd26": 26,
+  "18432c4da4f0": 27,
+  "1559e2efc1f5": 28,
+  "b35d550d2f9e": 29,
+  "0fccfac6891b": 30,
+  "93200434cb65": 31,
+  "ee9ee8bdd30a": 32,
+  "de78b30c3d44": 33,
+  "15cbd7850945": 34,
+  "d805ea1bc527": 35,
+  "4602b9330462": 36,
+  "1f33c5cfded4": 37,
+  "6108c862bf6b": 38,
+  "89699248ce81": 39,
+  "c763ec6ecd80": 40,
+  "38c0de9f1d16": 41,
+  "043c43e6449c": 42,
+  "bd33084545fb": 43,
+  "135f0490f306": 44,
+  "3b37d361f773": 45,
+  "ea968d94cff0": 46,
+  "0d92f1f5c2e8": 47,
+  "6ddd3d32b86f": 48,
+  "b3f07b66b98d": 49,
+  "f586705a8c12": 50,
+  "13b534422596": 51,
+  "fe5bb24c847d": 52,
+  "4a2222f3f9b4": 53,
+  "bd9b5d446c9d": 54,
+  "7a8f6205f22d": 55,
+  "f6b095491d61": 56,
+  "48d89639a96b": 57,
+  "26adcea9e0dc": 58,
+  "d3cd339bc43e": 59,
+  "519639b776a1": 60,
+  "fd548cb07cd3": 61,
+  "ecedab693f40": 62,
+  "e2afaaffd205": 63,
+  "713061812808": 64,
+  "1e4edc6ebbbb": 65,
+  "3af706a2ff32": 66,
+  "711c9c9118b3": 67,
+  "9b2ca1db6d4a": 68,
+  "27b82c5cdb35": 69,
+  "f3ff9b07dbac": 70,
+  "bce55a66ab23": 71,
+  "bf67b8e8ffbc": 72,
+  "1dec53322358": 73,
+  "615453088010": 74,
+  "6af8883a3300": 75,
+  "b635dae6fd9d": 76,
+  "4b4a1d01c006": 77,
+  "4e13b40a3281": 78,
+  "f5d2ac5b1e75": 79,
+  "4c54ba1ad293": 80,
+  "08cda48d84ac": 81,
+  "d2c578b91547": 82,
+  "c4ae3f31ad6d": 83,
+  "a1a26914695f": 84,
+  "8c22d149ded9": 85,
+  "b69962003293": 86,
+  "8da7de8288d1": 87,
+  "45c1b53648ff": 88,
+  "b25b6dd89e04": 89,
+  "c3f6c18148d2": 90,
+  "64e0411e1c9c": 91,
+  "b6545ae4dc3d": 92,
+  "785abfb6de5e": 93,
+  "165f83811eda": 94,
+  "5c43f983ae49": 95,
+  "da0a1fcab313": 96,
+  "bd48972a699e": 97,
+  "ec3d74b9c288": 98,
+  "e0c2c25175f2": 99,
+  "03edcc33e80d": 100,
+  "b4007e364d58": 101,
+  "ea809f66aa6d": 102,
+  "eb4d2afee714": 103,
+  "a2082b48960d": 104,
+  "972ae3744967": 105,
+  "6164004833af": 106,
+  "016d327a985c": 107,
+  "db023bd5470b": 108
  },
  "topics": [
+  {
+   "id": "564aca6bcec0",
+   "title": "Diskon Tarif Tol 30% Berlaku di 27 Ruas saat Nataru, Cek Bocoran Jadwalnya!",
+   "category": "Makro",
+   "tickers": [
+    "JSRM"
+   ],
+   "summary": "Cek Jadwal Berlakunya Diskon Tarif Tol 30 Persen di 27 Ruas Selama Nataru. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-04T18:11:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPT0hBRkhPNEpwZXpzcldNcDNTMUZhSFdjdFdadm9aRUdnb1pIUzBOVWJhNEpiUEdRUExZSDRUYmV0SlFZRVljVXVjZHRzZTNVYkhFSS02cjFGR3FGWTQyLWFienVmOWQtWXJzSUFBMVNiSDNHZV9OSXI5cUVqWHFwM0N6MjQ2ZWdFZkxIakhYeFU5UFdvbFpHYVdBUFpQNE9JWG1QTGZSYlhyaWJTaWFMeVdkdU0xd1NYUVB5bU1xalF3QQ?oc=5",
+     "title": "Diskon Tarif Tol 30% Berlaku di 27 Ruas saat Nataru, Cek Bocoran Jadwalnya!"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T07:03:00+07:00",
+     "url": "https://www.idxchannel.com/economics/cek-jadwal-berlakunya-diskon-tarif-tol-30-persen-di-27-ruas-selama-nataru",
+     "title": "Cek Jadwal Berlakunya Diskon Tarif Tol 30 Persen di 27 Ruas Selama Nataru"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T07:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOQkhJbzN0ejNJRFFFRDBDRF9wQWJlcXpHODMzaGhWTWwybHF6V1k1REZPUWdXVzVlTWhpb1NpYkwzNE9xbXltcjhEUzhvcUhzNnBmNGJMeFdvY0VIVVpuRUlsQkpFaElQc2dLcURvYnNSaHpfRTBGNzFFRVUySkZFVUkxQVBrT19NUWc5LXByTVlna3ZyeGgyWEZVTDUwbC1wWDBVZURuZDZkeUxldXAw0gG0AUFVX3lxTE9TQS1IZlN1YTdQNXFMYnhKXzktMmI3SjUtaXlqdUhZRVJDUG5lYzdCQ3drcW03dlFwd1IzMS1PamlzV3pJd0tLeHlJNDRqMVRVVnpCLWVqNkZ0RVFhMFlQbXZHb0tyaDZSNHJudXg1MWUzZkhmbHp3SURkSUhXdm9iaVU2bENWSXlNT0dudkJJQm9fYVF2dlFTTW5pTk9kMG1mLUFaai13c1c5SHBacFhvcUVvRA?oc=5",
+     "title": "Cek Jadwal Berlakunya Diskon Tarif Tol 30 Persen di 27 Ruas Selama Nataru"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-05T09:59:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTW5xM2s5akVCLUNQT093SktOMW9YbDRVOVpxT0RsSUszMUgtNl9JSHlWdk9TSmVNdXM5UFpNaUNFZ2JzaEhWM0o1dk45WkV2WEVaOEZxY3lab3FQbW1rdmc3bkxFYzRBb2dNY1VERXdHUGlQa0hCN01MYnR4bC03cTk0cTM1VWpEYU1hTk1KZGt3bUt1a2lPSE5VT2MxTWc?oc=5",
+     "title": "Resmi! Diskon Tarif Tol 30% Saat Nataru 2026/2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T12:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/jasa-marga-jsrm-diskon-tarif-tol-30-persen-di-sembilan-ruas-selama-nataru",
+     "title": "Jasa Marga (JSRM) Diskon Tarif Tol 30 Persen di Sembilan Ruas selama Nataru"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T12:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY3hFVzhuVHpUY1BxRU9KbTVDdmo4T1JwXzAwa0psdHVBRTNXNW1Wdi1TSnN2bFo4eF92Smtkb1JYSmxtX0xzSy1LQTR5UFZTZXJ6aXR3SWdnWDlKUU94OHhxYUI1eHdXWDhWS1lFUW9lWTZpcm1FWUVUMVo3eDBmMmRmZFBjRDJRRlVHcWUtb2xLdlpNQ0llQlNWamFKa0NrYjlTRktrS2FmNllYRjFn0gG0AUFVX3lxTE81MklySTY0N3FKZmF5eU0zS1VnWTdlcGlIX2xOMGxvSWF1c29HTXhHbjVqdHhNZkZuQzJOeWhjNFNyTkNybU00VENNT1hBTURvNTFRN0hRR2Q1YlRpbGVIY2JnXzJPTzFDVU15bjluMk1iZUR0MF9jX2JVVk1iU1N2UDZ6TWE5VTNvZ3JoYVp0eDltVV9lSnUxMWpVNmNDcHZGWml5TEg3Z1hIcDBQTGw3VDgzcQ?oc=5",
+     "title": "Jasa Marga (JSRM) Diskon Tarif Tol 30 Persen di Sembilan Ruas selama Nataru"
+    }
+   ]
+  },
   {
    "id": "2d712bdc44ea",
    "title": "Chandra Asri (TPIA) Siapkan Investasi US$ 1,6 Miliar, Ini Sektor yang Dibidik",
@@ -216,42 +256,6 @@
      "time": "2026-12-05T11:01:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbFg4NzJibjhhQlY0ZThnRko3UXJ4QV9mZVdFTFR5ZUVCN0FWOWxyeVJkYkdiRUJhcEFncXhjZlBlTWQxN19kZDJVMGZKRjFKenZhd2JXaHliWVhHNlcxRTVJQjE2eE54clQ4ZS03LW12Zk1McTJQWkVPNV9zRXdLYjlDOXU2QmlSR2xrcmxKUQ?oc=5",
      "title": "TPIA Alokasikan Anggaran Capex US$ 600 Juta Pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "564aca6bcec0",
-   "title": "Diskon Tarif Tol 30% Berlaku di 27 Ruas saat Nataru, Cek Bocoran Jadwalnya!",
-   "category": "Makro",
-   "tickers": [
-    "JSRM"
-   ],
-   "summary": "Cek Jadwal Berlakunya Diskon Tarif Tol 30 Persen di 27 Ruas Selama Nataru. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-04T18:11:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPT0hBRkhPNEpwZXpzcldNcDNTMUZhSFdjdFdadm9aRUdnb1pIUzBOVWJhNEpiUEdRUExZSDRUYmV0SlFZRVljVXVjZHRzZTNVYkhFSS02cjFGR3FGWTQyLWFienVmOWQtWXJzSUFBMVNiSDNHZV9OSXI5cUVqWHFwM0N6MjQ2ZWdFZkxIakhYeFU5UFdvbFpHYVdBUFpQNE9JWG1QTGZSYlhyaWJTaWFMeVdkdU0xd1NYUVB5bU1xalF3QQ?oc=5",
-     "title": "Diskon Tarif Tol 30% Berlaku di 27 Ruas saat Nataru, Cek Bocoran Jadwalnya!"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T07:03:00+07:00",
-     "url": "https://www.idxchannel.com/economics/cek-jadwal-berlakunya-diskon-tarif-tol-30-persen-di-27-ruas-selama-nataru",
-     "title": "Cek Jadwal Berlakunya Diskon Tarif Tol 30 Persen di 27 Ruas Selama Nataru"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-05T09:59:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTW5xM2s5akVCLUNQT093SktOMW9YbDRVOVpxT0RsSUszMUgtNl9JSHlWdk9TSmVNdXM5UFpNaUNFZ2JzaEhWM0o1dk45WkV2WEVaOEZxY3lab3FQbW1rdmc3bkxFYzRBb2dNY1VERXdHUGlQa0hCN01MYnR4bC03cTk0cTM1VWpEYU1hTk1KZGt3bUt1a2lPSE5VT2MxTWc?oc=5",
-     "title": "Resmi! Diskon Tarif Tol 30% Saat Nataru 2026/2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T12:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/jasa-marga-jsrm-diskon-tarif-tol-30-persen-di-sembilan-ruas-selama-nataru",
-     "title": "Jasa Marga (JSRM) Diskon Tarif Tol 30 Persen di Sembilan Ruas selama Nataru"
     }
    ]
   },
@@ -491,6 +495,36 @@
    ]
   },
   {
+   "id": "0e7248fe32cf",
+   "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama",
+   "category": "Kinerja",
+   "tickers": [
+    "INTP"
+   ],
+   "summary": "PT Indocement Tunggal Prakarsa Tbk (INTP) menunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama menggantikan Christian Kartawijaya. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T05:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/indocement-intp-tunjuk-jose-maria-magrina-vadillo-sebagai-direktur-utama",
+     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T05:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWEYyNWJfNU9KU0FFcnc4SVU1R0h2eWE4NTlaeExJcm82SEtGU1kzeUVQUm53M0pmYTY5SE5NSkotVk9abGxlUVNwUnZjdW04Zk01NzRVRF9oaS1yTjlJRllGYmFlbWphQktPQWM2SGt5QmlwR1BBcVVXZ3c1ZmNHLTk5WE02SmxwMm1ZRUJ0VzFkR0NRS2RFdjJ5UTcyVEZkNTlnVzFCU3paNm5TQk1fcNIBtgFBVV95cUxNZ0tudVBFNjB2Y3JTeTcxallwSzVxRWhDS0wzQktFREM2VU9ZcE1qdGlfNXR1UUVOSXVFcTRUMjNBaENUektmRi1zWWdVc0k3cFN1aG5SV1hKSVFkLXVCaXg3eUJ5WE5PZHVpTmVleE4xdXRPTjNyWEh0c3g3RlM2eDkza3lQMGZQdHhXM1d6azc3eXlIU29fQ1o3SGljUzlYeDYzd2dlNFZlZlJPOUw0S0F5NElvdw?oc=5",
+     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T05:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWEYyNWJfNU9KU0FFcnc4SVU1R0h2eWE4NTlaeExJcm82SEtGU1kzeUVQUm53M0pmYTY5SE5NSkotVk9abGxlUVNwUnZjdW04Zk01NzRVRF9oaS1yTjlJRllGYmFlbWphQktPQWM2SGt5QmlwR1BBcVVXZ3c1ZmNHLTk5WE02SmxwMm1ZRUJ0VzFkR0NRS2RFdjJ5UTcyVEZkNTlnVzFCU3paNm5TQk1fcA?oc=5",
+     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
+    }
+   ]
+  },
+  {
    "id": "8ab13870ba1e",
    "title": "CPOPC Satukan Negara Produsen Sawit Hadapi Dinamika Pasar 2027",
    "category": "Makro",
@@ -519,6 +553,30 @@
    ]
   },
   {
+   "id": "18432c4da4f0",
+   "title": "Waskita Karya (WSKT) Garap Proyek Pengendali Banjir Rp361 Miliar di Sumut",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "PT Waskita Karya (Persero) Tbk (WSKT) menggarap proyek pengendalian banjir sungai senilai Rp361,2 miliar di Sumatera Utara (Sumut). (FotoL: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T06:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/waskita-karya-wskt-garap-proyek-pengendali-banjir-rp361-miliar-di-sumut",
+     "title": "Waskita Karya (WSKT) Garap Proyek Pengendali Banjir Rp361 Miliar di Sumut"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T06:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOT0FOY3BrQkRrdXVXZXUxNjB2ekFYVW1xTmw4eEpPblN5ZjUxU0hzWm4xczVOclhPdFpkV2t3U1NmOGdyajVuSlJ5Ti1YZTZCZzBQcTdmcjRBVVItZjJUR2NNQXB3T1V4aWx0NVNocU9LRGFjNUEybF9Dc0lEVEtMaW1tdmV3ZXM4Y0VmVHA0X3Q5bEc2NjBzS21PR0MweS1qTmZLTTZHc2RNNHZBMDlv0gG0AUFVX3lxTFBCU2hfamM2SWNlZEdKYlJKZ09fOVNiR1plTjRGeW5vbUxFbHR4dWZsOEEtYkcyQ3lKaWIyN3BONXppcjVTdzBTWU8tLUZucVRwZFV2X3FScXJnZ0NiTmhvV05PRGpxU0k2dVhobHdkV2NPZmF1Z2hwRTVucC1nV1lna29iX09PaEZ6ZEt4ZS10UHpEQmJjRFExblBmMzFZR255WTZtTTQyRC1MUXU4MUlpWmJreQ?oc=5",
+     "title": "Waskita Karya (WSKT) Garap Proyek Pengendali Banjir Rp361 Miliar di Sumut"
+    }
+   ]
+  },
+  {
    "id": "c24063731878",
    "title": "Modernland (MDLN) Tuntaskan Kewajiban Obligasi Dolar AS, Siap Lanjutkan Ekspansi",
    "category": "Aksi korporasi",
@@ -539,6 +597,28 @@
      "time": "2026-12-04T15:45:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLWp0RF9pSzZKQTZ3OG1XblI0Ry1URUZuVHdvZzBNcXVvTlQ0SGQxeXEtb2Z0anJrXzcyZzNSMl91NjJfVjNzMmJfemVkeWgzX2JlaUdocjFwXzdjeFR2RDREUVI4bzFMOFlrdHRvUTZWQ09wWFNEWjlXSUFUWHJHRnJBeWl5RXI3NDYxRnk2RHY5SDFMZVdxNHp4MkhoZkZYQTA0bjg2eG9Hb0ctQlE3MG1kZHlSTmMyeFHSAbwBQVVfeXFMTXBYNVBmTW5ISjVWX2hjd0Q4dTZjemNtcHhZOWZDOGhCVFRFVjVzbEpPVVZkTERJVjhsQTdmVURSUFdWV1RGVUxJNG1KYVZKczhyLTBnZUJaZFJ3UUNuckJ4S0JKNzF6Y2VobUlacDg4LUNyMmE4eURMUExYWjIzNWxaS2pMU0E4SU1GUkpkY2d2cy1laTdzTFp3V2ltWWZCcEdtWlFVNDZwVzg1MU83WGRTWG9ManFEYlRCWGo?oc=5",
      "title": "Modernland (MDLN) Tuntaskan Kewajiban Obligasi Dolar AS, Siap Lanjutkan Ekspansi"
+    }
+   ]
+  },
+  {
+   "id": "15cbd7850945",
+   "title": "Tak Hanya MSCI, Moody’s dan Fitch Jadi Ujian Berikutnya bagi Pasar Indonesia pada 2027",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Tak Hanya MSCI, Moody’s dan Fitch Jadi Ujian Berikutnya bagi Pasar Indonesia pada 2027. (Foto: iStock)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T09:07:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tak-hanya-msci-moodys-dan-fitch-jadi-ujian-berikutnya-bagi-pasar-indonesia-pada-2027",
+     "title": "Tak Hanya MSCI, Moody’s dan Fitch Jadi Ujian Berikutnya bagi Pasar Indonesia pada 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T09:07:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdWZXYkl1NmhvaDFISkF5ODBMVUdKdnZvTHM3QzFfMmJ4VXBfNXZITFNEeVJER3B5aVlyZDBKZVFlLXRoZzlXTFN2X05JQk1WSjdZTEowekZhR1BNcjJ5b0NBVTJwMVpmZF9mb3Z5MXl1RXBFcVRWVk41QmlEQjVzYUNyWDgyZ09WeWpzcFZ0SG9iUEhJUHlTaUtzcDlNWmtUajJqMGV4TkNqc2dwdDJnOTZpdG9vYkxiajVzdXN5d0LSAcYBQVVfeXFMUGNDNllYWkVWc0lRMHVpMnhNRml6OXIxeExBZmN2Z3E4WFFVR1poYWpaV05PeEh6Z3hQRDUwbkY4RlVoMHMtbW5NQjdiVUJvUzV4SlB2bGdYTHU2NmF4TDlXTWR5MG56cWZid0hDUWF4M1A5TWZ6b1lvamMxRUxXeWpsYTd3MVEycFJjZkVEVUpCRVlrYVN2aVEzd3FYdnFtYk5VbFBrOXhXYllycUF4bFpYdGJxal9IR3BoX1FPcXBMWDluQzdB?oc=5",
+     "title": "Tak Hanya MSCI, Moody’s dan Fitch Jadi Ujian Berikutnya bagi Pasar Indonesia pada 2027"
     }
    ]
   },
@@ -565,26 +645,24 @@
    ]
   },
   {
-   "id": "0e7248fe32cf",
-   "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama",
-   "category": "Kinerja",
-   "tickers": [
-    "INTP"
-   ],
-   "summary": "PT Indocement Tunggal Prakarsa Tbk (INTP) menunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama menggantikan Christian Kartawijaya. (Foto: Ist)",
+   "id": "9b2ca1db6d4a",
+   "title": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani. (Foto: Magnific)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-05T05:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/indocement-intp-tunjuk-jose-maria-magrina-vadillo-sebagai-direktur-utama",
-     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
+     "time": "2026-12-05T13:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-sepekan-tekanan-minyak-nabati-dan-energi-membebani",
+     "title": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-05T05:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWEYyNWJfNU9KU0FFcnc4SVU1R0h2eWE4NTlaeExJcm82SEtGU1kzeUVQUm53M0pmYTY5SE5NSkotVk9abGxlUVNwUnZjdW04Zk01NzRVRF9oaS1yTjlJRllGYmFlbWphQktPQWM2SGt5QmlwR1BBcVVXZ3c1ZmNHLTk5WE02SmxwMm1ZRUJ0VzFkR0NRS2RFdjJ5UTcyVEZkNTlnVzFCU3paNm5TQk1fcNIBtgFBVV95cUxNZ0tudVBFNjB2Y3JTeTcxallwSzVxRWhDS0wzQktFREM2VU9ZcE1qdGlfNXR1UUVOSXVFcTRUMjNBaENUektmRi1zWWdVc0k3cFN1aG5SV1hKSVFkLXVCaXg3eUJ5WE5PZHVpTmVleE4xdXRPTjNyWEh0c3g3RlM2eDkza3lQMGZQdHhXM1d6azc3eXlIU29fQ1o3SGljUzlYeDYzd2dlNFZlZlJPOUw0S0F5NElvdw?oc=5",
-     "title": "Indocement (INTP) Tunjuk Jose Maria Magrina Vadillo sebagai Direktur Utama"
+     "time": "2026-12-05T13:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxON2c5bXp3SEM5Vmt6Q2VQdzBLbWpHbGtBQ19GblhBNkd0T2lBR19rV3VYSlhpY2FpRnAtVUhhcHh1Q2J2RHNxeFhKZTQtWlNBZkZCcmxaNkZYUVY2UlhpdFhTUXczVTQ1NXV6OVRFLWhpMDk3dzVYTUtzSVpzbjFlUHZXUzV5SHREOFF0eFFEVmpPdWJPLTRHc19jcFR5cjJBRGNxZ2JFaUxneHfSAbABQVVfeXFMT19xMXA1RmE4VjhEeHVWbmlvM2gydGhoOG9Ec2xLRTYydHFJa1NOMlBFU3BsZ0luNHBKU3dGdkxJYkYyQjFIaFVuS3BCOTE3REZ3SW96RjFkMjQwNF9yVkduc3R0NnpvXzBONGptMDRUUUxxbkdkbUdzc1lpcEd2RUJyWDh4WG8xT09Hb1RJQVRRY2dzRzMxcmpVM2FfZjVNZmRWVk1ER3Q3Q2UxMEdVdS0?oc=5",
+     "title": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani"
     }
    ]
   },
@@ -607,6 +685,50 @@
      "time": "2026-12-05T09:27:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOLUJEQ1RFM2R5dUlydlB5YW5VUTVYbEpzcmRRaWZ6NDR5WkltclJZRXVwOEJscVlxSmoyMXlRX3hNWXhsbHlZU2g5dVlsempwLTFKOXVFTHp3Mmk0UmhneGllOGU3TWdmMFFkUHc2b3pXSGhnVnZtM1lzNFcycW5KR2NCalJCYUVtRWQwWkw4ZnlqdHNBNTZYeDQ0dDIzNkM4VXlPazg2WF92OXQtYVpmRmtVMEkyQQ?oc=5",
      "title": "Intip Strategi CIO Makmur Stefanus Dennis saat Berinvestasi di Saham Internasional"
+    }
+   ]
+  },
+  {
+   "id": "615453088010",
+   "title": "SKK Migas Dorong Integrasi Hulu-Hilir, Harga Gas LNG Turun Jadi USD9,15 per MMBTU",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "SKK Migas Dorong Integrasi Hulu-Hilir, Harga Gas LNG Turun Jadi USD9,15 per MMBTU. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T09:23:00+07:00",
+     "url": "https://www.idxchannel.com/economics/skk-migas-dorong-integrasi-hulu-hilir-harga-gas-lng-turun-jadi-usd915-per-mmbtu",
+     "title": "SKK Migas Dorong Integrasi Hulu-Hilir, Harga Gas LNG Turun Jadi USD9,15 per MMBTU"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T09:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWUZ1ZUdrMFVpOUdNMTZYZzBIZ2FVXzJXcjh1WThxcEdDeWVzYUU3YklvVTBfQ3RDcnJRX0w2UC1YNnI5VkZySzQ3ZUlBZnk1M292STVweFM2LVZTVmpiOTE3M1VSek41ampqVE10a3Fybld0VUZHeGJEcmdHY0ZQc1lmMnEwNkJTNllqcWVoS2t3Y3RSN3FlWmhUay1ZUVFOdTZ4Vm5UX0xSRjZNekRqNGhpRzVqS2_SAbwBQVVfeXFMUHB6LUxQcWdjdElleTBnUldBY0d3Y0tNMElLQjBsMXJJby1NdENfaDhTY0ZXSXpYZnd3YjhycVlLODVxck9YdUpndG5Zc0NuSmlsaTVwQTMtWnNDR0FiOGk5TnJFSE9fLVVxMjRHVDFKUVdkcFZTUHVxaXViM3FQUE1Oc3cyVGtKYXptSzFlWURLVVlfVW9KZmc0alhiajFjOUp5VERtdjlhNV9nUHN6SHNzMnNWV3E3SVBKZUs?oc=5",
+     "title": "SKK Migas Dorong Integrasi Hulu-Hilir, Harga Gas LNG Turun Jadi USD9,15 per MMBTU"
+    }
+   ]
+  },
+  {
+   "id": "f5d2ac5b1e75",
+   "title": "RI Jadi Eksportir Pulp Terbesar Keempat Dunia, Ekspor Capai USD8,2 Miliar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "RI Jadi Eksportir Pulp Terbesar Keempat Dunia, Ekspor Capai USD8,2 Miliar. (Foto: ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T08:10:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ri-jadi-eksportir-pulp-terbesar-keempat-dunia-ekspor-capai-usd82-miliar",
+     "title": "RI Jadi Eksportir Pulp Terbesar Keempat Dunia, Ekspor Capai USD8,2 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T08:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQzdKSG83eHlIYUFLSmwyZjR4bUhsTHZ3aUN3NFVPV3pJUURBTDBrdkdHZDNSRU5EcWRtaHB0MURiRm9RdDd4aWltSm5MdHNrN2k4c1dSbldvaDR5ZWVSS3YwUzE1a2tuUnhoOUdMLVFTYkNXWHJGeFNYMFVxV3RYWHRfc3dfM2o3Ykp4amw5bTgwbVNreEx4SmhDY24ycFVNdVFZUUNpbC1MMkxk0gGyAUFVX3lxTFBqU3Rzb2V4ZzE5eGxzTzNhRzRpSTZWMHY1MjZxakdVcFNyM29IQnZmMkxzeVBSY0NndUtyeWpMSXlEQVVxYmM4aC1WUHpmSW1FVzRoRkpuVUpCVjAzdi01bzJxSHRhZTYzR0F4ZEFfcFZnZFo1X0hUUE05SVRBa0EtcFd6VjN6V3UyenE0RFhUOE9BM0JUNVNuQ25CRnlvMlJBQWZ4LVY2M3pxekhtTWluMHc?oc=5",
+     "title": "RI Jadi Eksportir Pulp Terbesar Keempat Dunia, Ekspor Capai USD8,2 Miliar"
     }
    ]
   },
@@ -790,24 +912,6 @@
    ]
   },
   {
-   "id": "18432c4da4f0",
-   "title": "Waskita Karya (WSKT) Garap Proyek Pengendali Banjir Rp361 Miliar di Sumut",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "PT Waskita Karya (Persero) Tbk (WSKT) menggarap proyek pengendalian banjir sungai senilai Rp361,2 miliar di Sumatera Utara (Sumut). (FotoL: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T06:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/waskita-karya-wskt-garap-proyek-pengendali-banjir-rp361-miliar-di-sumut",
-     "title": "Waskita Karya (WSKT) Garap Proyek Pengendali Banjir Rp361 Miliar di Sumut"
-    }
-   ]
-  },
-  {
    "id": "1559e2efc1f5",
    "title": "OJK Soroti Risiko Utang Masyarakat Berlebihan Imbas Ekspansi Masif Kredit Digital",
    "category": "Aksi korporasi",
@@ -900,22 +1004,6 @@
      "time": "2026-12-05T14:33:06+07:00",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQ2RzR3kzaHF0cjk5eFNMSmt2UGdxNWpiTGN1ZnQ0OUIxaDV2SG03OEZ5Nm1Za2cyNHU4U3lzd0JJbmdrazNwVUVndkJCXzVZOTFueWxoY3RpS0dEOG9qdUpVOGN6MGpuWmJIZ0M2anNvSjlCRFFucUxVamgxS0hOUkE1V2NWQ0FZY19pbA?oc=5",
      "title": "BEI Bakal Gencarkan Pemanfaatan AI buat Pengawasan"
-    }
-   ]
-  },
-  {
-   "id": "15cbd7850945",
-   "title": "Tak Hanya MSCI, Moody’s dan Fitch Jadi Ujian Berikutnya bagi Pasar Indonesia pada 2027",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Tak Hanya MSCI, Moody’s dan Fitch Jadi Ujian Berikutnya bagi Pasar Indonesia pada 2027. (Foto: iStock)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T09:07:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tak-hanya-msci-moodys-dan-fitch-jadi-ujian-berikutnya-bagi-pasar-indonesia-pada-2027",
-     "title": "Tak Hanya MSCI, Moody’s dan Fitch Jadi Ujian Berikutnya bagi Pasar Indonesia pada 2027"
     }
    ]
   },
@@ -1126,6 +1214,25 @@
      "time": "2026-12-05T14:09:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQLTNSa1p4dm5hekxkU3R1ZVIxUndPRWJJYzFPLUdTTmVnLUxnX0V6RUJvZ25tX0Q5azQ4ZzhvaWZIalJUZmJZNFBXdGhMTW1QVkpnRW5uTFJSUWM0YkNqb212WHR3b1RjVzhYWlV0bG5ybjhZc0Zxb0JLbFZxc0d1UlVleHNjd3hZUFE4bVd3X01faTNxSEllWmRwOEN3RGlp?oc=5",
      "title": "LSI: Amran Raih Kepuasan Kinerja 89%, Unggul dalam Sejumlah Survei"
+    }
+   ]
+  },
+  {
+   "id": "4ee5f5f6d725",
+   "title": "Asing Paling Banyak Jual Saham BRPT, BRMS hingga AADI dalam Sepekan",
+   "category": "Kinerja",
+   "tickers": [
+    "BRPT",
+    "AADI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T12:42:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaXVwb29kNWtHNkhYUkgxMmtXME5iSWM0UVNXN0hBNmtkeHR2ZU1FNVJFZVdraDRmUi1tT2F2MVZpMGY0eWxvTnZrTEl5SXZ5ZkNSYUFMSUNHLTNfZDc2dWEtMWJodTRoN0dsSDVrNENhNmhWS0IzaW9uSHV3cld4QktlOWczcTZjRTdYYjBvTmU2TU1CQ3JuTXplbXFZNlhZVEVKWlhRNDPSAa4BQVVfeXFMT05qdGJVOFY4UWE2Y3J3Y0ltbERabXVKUnRCX1dpWUxGMDRTamVBS3VydUdkMXZpYVRuSHZaTllNLXdUdWJwYnpiYVlFQUY3ZTdnYzJsQW1DeWFrajVWZnNFc3dEZkhhYzFnaW5HQzdtUDhYUkpNZVJhNFBUdVJOX3hEZG51U0FMUFc2X0FnOXVLVUREMFlQZmhGSkpPU2RXVVQ4MjFFRmdxTXk5Wlpn?oc=5",
+     "title": "Asing Paling Banyak Jual Saham BRPT, BRMS hingga AADI dalam Sepekan"
     }
    ]
   },
@@ -1478,22 +1585,6 @@
    ]
   },
   {
-   "id": "9b2ca1db6d4a",
-   "title": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T13:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-sepekan-tekanan-minyak-nabati-dan-energi-membebani",
-     "title": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani"
-    }
-   ]
-  },
-  {
    "id": "27b82c5cdb35",
    "title": "Arah Saham Mendadak Berubah, Ada Apa?",
    "category": "Makro",
@@ -1574,22 +1665,6 @@
    ]
   },
   {
-   "id": "615453088010",
-   "title": "SKK Migas Dorong Integrasi Hulu-Hilir, Harga Gas LNG Turun Jadi USD9,15 per MMBTU",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "SKK Migas Dorong Integrasi Hulu-Hilir, Harga Gas LNG Turun Jadi USD9,15 per MMBTU. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T09:23:00+07:00",
-     "url": "https://www.idxchannel.com/economics/skk-migas-dorong-integrasi-hulu-hilir-harga-gas-lng-turun-jadi-usd915-per-mmbtu",
-     "title": "SKK Migas Dorong Integrasi Hulu-Hilir, Harga Gas LNG Turun Jadi USD9,15 per MMBTU"
-    }
-   ]
-  },
-  {
    "id": "6af8883a3300",
    "title": "Sektor Teknologi Memburuk, Pasar Saham AS Ikut Meriang",
    "category": "Makro",
@@ -1650,22 +1725,6 @@
      "time": "2026-12-05T08:57:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcGhpMXNzQVJxYmJLSEtISjdvcnVUMTdhVWdMMDNjbXJXUklKdjR4WXVJYm4tSXdVWkNwV2dqNUxDYl80emtkZEkycUI0UHNhbzYxMUExSUlBcWJ0SHk4R3hlWG5fMVZ3WUZma1Y3a0JWT0E4ZU5RTHpTWmpTZW8tNXdLcDdCWEY3S1VGTmc0a1Z4QXZ0cy1hLVluVHNLb2xsSTZkY1FB?oc=5",
      "title": "Pelindo Pikat Investor Global di New Asia Forum 2026"
-    }
-   ]
-  },
-  {
-   "id": "f5d2ac5b1e75",
-   "title": "RI Jadi Eksportir Pulp Terbesar Keempat Dunia, Ekspor Capai USD8,2 Miliar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "RI Jadi Eksportir Pulp Terbesar Keempat Dunia, Ekspor Capai USD8,2 Miliar. (Foto: ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T08:10:00+07:00",
-     "url": "https://www.idxchannel.com/economics/ri-jadi-eksportir-pulp-terbesar-keempat-dunia-ekspor-capai-usd82-miliar",
-     "title": "RI Jadi Eksportir Pulp Terbesar Keempat Dunia, Ekspor Capai USD8,2 Miliar"
     }
    ]
   },
