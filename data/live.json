@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-05T22:33:55+07:00",
+ "updated": "2026-12-05T22:45:55+07:00",
  "window": {
-  "start": "2026-12-04T22:33:55+07:00",
-  "end": "2026-12-05T22:33:55+07:00",
+  "start": "2026-12-04T22:45:55+07:00",
+  "end": "2026-12-05T22:45:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 30
+   "items": 29
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +53,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 98
+   "items": 34,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
