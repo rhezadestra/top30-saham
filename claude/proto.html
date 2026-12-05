@@ -1765,6 +1765,179 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
 .lang-menu button.on { background: var(--g-grad); color: var(--surface); }
 .lang-menu button.on i { color: var(--surface); border-color: transparent; }
 @media (max-width: 480px) { .lang-btn { padding: 0 9px; height: 40px; } .bar-right { gap: 6px; } }
+
+/* =====================================================================
+   MARKET OFFICE (beranda). Tahap 1: layout dan denah statis.
+   Palet kantor dari spesifikasi pengguna, dipakai hanya di dalam panggung kantor;
+   sidebar dan judul tetap memakai token app (ikut mode terang/gelap).
+   ===================================================================== */
+:root { --mo-on: #50DC96; --mo-idle: #6B7894; --mo-wait: #E6C86E; }
+.mo-stage { --mo-bg: #111726; --mo-side: #161D2E; --mo-panel: #1B2438; --mo-line: #2C384F; --mo-text: #E8EEF8; --mo-muted: #7888A5;
+  --mo-blue: #8CB4E6; --mo-mint: #A0D6BE; --mo-lav: #AAA0E6; --mo-cyan: #96C8D7; --mo-peach: #EBA06E;
+  --mo-grad: linear-gradient(90deg, #8CB4E6, #AAD8BE); --mo-floor: #283246; --mo-wall: #3A4866; --mo-red: #e0484d;
+  --mo-lobby: color-mix(in srgb, var(--mo-text) 78%, var(--mo-blue));
+  position: relative; border-radius: 20px; overflow: hidden; color: var(--mo-text); color-scheme: dark;
+  background: radial-gradient(900px 520px at 50% 42%, color-mix(in srgb, var(--mo-blue) 9%, transparent), transparent 70%), var(--mo-bg);
+  border: 1px solid color-mix(in srgb, var(--mo-line) 80%, transparent); box-shadow: var(--shadow); }
+.mo-head { padding-block: 28px 18px; display: grid; gap: 6px; }
+.mo-head h1 { margin: 0; font-family: var(--font-ui); font-weight: 700; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy); }
+.mo-sub { margin: 0; color: var(--muted); font-size: 14px; }
+.mo-wrap { padding-bottom: 28px; }
+.mo-cv { position: relative; }
+.mo-view { position: relative; width: 100%; aspect-ratio: 1104 / 680; }
+.mo-svg { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mo-svg.grab { cursor: grab; } .mo-svg.drag { cursor: grabbing; }
+.mo-foot { margin: 12px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+
+/* Bahan isometrik: --c = warna dasar; muka atas, kiri-depan, kanan-depan diberi bayangan berbeda */
+.mo-svg .q-t { fill: var(--c); } .mo-svg .q-l { fill: color-mix(in srgb, var(--c) 80%, black); } .mo-svg .q-r { fill: color-mix(in srgb, var(--c) 64%, black); }
+.mo-svg .m-slab { --c: color-mix(in srgb, var(--mo-line) 80%, var(--mo-bg)); }
+.mo-svg .m-wall { --c: var(--mo-wall); } .mo-svg .m-wall.q-l { fill: color-mix(in srgb, var(--mo-wall) 86%, var(--mo-bg)); } .mo-svg .m-wall.q-r { fill: color-mix(in srgb, var(--mo-wall) 72%, var(--mo-bg)); }
+.mo-svg .w-blue { --c: color-mix(in srgb, var(--mo-wall) 86%, var(--mo-blue)); } .mo-svg .w-mint { --c: color-mix(in srgb, var(--mo-wall) 86%, var(--mo-mint)); }
+.mo-svg .w-cyan { --c: color-mix(in srgb, var(--mo-wall) 86%, var(--mo-cyan)); } .mo-svg .w-lav { --c: color-mix(in srgb, var(--mo-wall) 78%, var(--mo-lav)); }
+.mo-svg .w-lobby { --c: var(--mo-wall); }
+.mo-svg .cap-blue { --c: var(--mo-blue); } .mo-svg .cap-mint { --c: var(--mo-mint); } .mo-svg .cap-cyan { --c: var(--mo-cyan); } .mo-svg .cap-lav { --c: var(--mo-lav); } .mo-svg .cap-lobby { --c: var(--mo-lobby); }
+.mo-svg .m-part { --c: color-mix(in srgb, var(--mo-wall) 92%, var(--mo-text)); }
+.mo-svg .m-desk { --c: color-mix(in srgb, var(--mo-wall) 72%, var(--mo-muted)); }
+.mo-svg .m-dark { --c: color-mix(in srgb, var(--mo-bg) 80%, var(--mo-wall)); }
+.mo-svg .m-chair { --c: color-mix(in srgb, var(--mo-floor) 62%, var(--mo-blue)); }
+.mo-svg .m-shelf { --c: color-mix(in srgb, var(--mo-wall) 70%, var(--mo-bg)); }
+.mo-svg .m-wood { --c: color-mix(in srgb, var(--mo-peach) 78%, var(--mo-floor)); }
+.mo-svg .m-lav { --c: color-mix(in srgb, var(--mo-lav) 72%, var(--mo-floor)); }
+.mo-svg .m-mint { --c: color-mix(in srgb, var(--mo-mint) 58%, var(--mo-floor)); }
+.mo-svg .m-white { --c: color-mix(in srgb, var(--mo-text) 82%, var(--mo-wall)); }
+.mo-svg .m-counter { --c: color-mix(in srgb, var(--mo-wall) 60%, var(--mo-muted)); }
+.mo-svg .m-table { --c: color-mix(in srgb, var(--mo-muted) 58%, var(--mo-wall)); }
+.mo-svg .m-pot { --c: color-mix(in srgb, var(--mo-peach) 62%, var(--mo-bg)); }
+.mo-svg .m-holo { --c: color-mix(in srgb, var(--mo-blue) 46%, var(--mo-wall)); }
+.mo-svg .f-blue { fill: color-mix(in srgb, var(--mo-floor) 86%, var(--mo-blue)); } .mo-svg .f-mint { fill: color-mix(in srgb, var(--mo-floor) 86%, var(--mo-mint)); }
+.mo-svg .f-cyan { fill: color-mix(in srgb, var(--mo-floor) 86%, var(--mo-cyan)); } .mo-svg .f-lav { fill: color-mix(in srgb, var(--mo-floor) 80%, var(--mo-lav)); }
+.mo-svg .f-lobby { fill: color-mix(in srgb, var(--mo-floor) 90%, var(--mo-text)); } .mo-svg .f-lounge { fill: color-mix(in srgb, var(--mo-floor) 78%, var(--mo-mint)); }
+.mo-svg .rug-blue { fill: color-mix(in srgb, var(--mo-blue) 42%, var(--mo-floor)); } .mo-svg .rug-lav { fill: color-mix(in srgb, var(--mo-lav) 40%, var(--mo-floor)); }
+.mo-svg .rug-mint { fill: color-mix(in srgb, var(--mo-mint) 34%, var(--mo-floor)); } .mo-svg .rug-red { fill: color-mix(in srgb, var(--mo-red) 52%, var(--mo-floor)); }
+.mo-svg .rug-lobby { fill: color-mix(in srgb, var(--mo-blue) 22%, var(--mo-floor)); }
+.mo-svg .grid { fill: none; stroke: var(--mo-text); stroke-opacity: .05; stroke-width: 1; }
+.mo-svg .c-blue { fill: var(--mo-blue); } .mo-svg .c-mint { fill: var(--mo-mint); } .mo-svg .c-lav { fill: var(--mo-lav); } .mo-svg .c-cyan { fill: var(--mo-cyan); }
+.mo-svg .c-peach { fill: var(--mo-peach); } .mo-svg .c-red { fill: var(--mo-red); } .mo-svg .c-text { fill: var(--mo-text); } .mo-svg .c-bg { fill: var(--mo-bg); } .mo-svg .c-wait { fill: var(--mo-wait); }
+.mo-svg .c-muted { fill: var(--mo-muted); } .mo-svg .c-panel { fill: var(--mo-panel); }
+.mo-svg .scr { fill: color-mix(in srgb, var(--mo-blue) 30%, var(--mo-bg)); } .mo-svg .scr.mint { fill: color-mix(in srgb, var(--mo-mint) 34%, var(--mo-bg)); }
+.mo-svg .scr.cyan { fill: color-mix(in srgb, var(--mo-cyan) 30%, var(--mo-bg)); } .mo-svg .scr.lav { fill: color-mix(in srgb, var(--mo-lav) 30%, var(--mo-bg)); }
+.mo-svg .scr.warm { fill: color-mix(in srgb, var(--mo-peach) 26%, var(--mo-bg)); }
+.mo-svg .tv { fill: color-mix(in srgb, var(--mo-blue) 62%, var(--mo-wall)); } .mo-svg .tv.mint { fill: color-mix(in srgb, var(--mo-mint) 62%, var(--mo-wall)); }
+.mo-svg .win { fill: color-mix(in srgb, var(--mo-blue) 38%, var(--mo-wall)); stroke: var(--mo-text); stroke-opacity: .55; stroke-width: 2; }
+.mo-svg .board { fill: color-mix(in srgb, var(--mo-text) 86%, var(--mo-wall)); }
+.mo-svg .ln { fill: none; stroke: var(--mo-text); stroke-opacity: .8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.mo-svg .ln.thin { stroke-width: 1.3; } .mo-svg .ln.mint { stroke: var(--mo-mint); stroke-opacity: 1; } .mo-svg .ln.peach { stroke: var(--mo-peach); stroke-opacity: 1; }
+.mo-svg .ln.blue { stroke: var(--mo-blue); stroke-opacity: 1; } .mo-svg .ln.dark { stroke: var(--mo-bg); stroke-opacity: .7; } .mo-svg .ln.cyan { stroke: var(--mo-cyan); stroke-opacity: 1; }
+.mo-svg .ln.lav { stroke: var(--mo-lav); stroke-opacity: 1; } .mo-svg .ln.red { stroke: var(--mo-red); stroke-opacity: 1; } .mo-svg .ln.wait { stroke: var(--mo-wait); stroke-opacity: 1; }
+.mo-svg .leaf { fill: color-mix(in srgb, var(--mo-mint) 62%, var(--mo-floor)); } .mo-svg .leaf.hi { fill: color-mix(in srgb, var(--mo-mint) 86%, var(--mo-floor)); }
+.mo-svg .shade { fill: color-mix(in srgb, var(--mo-peach) 70%, var(--mo-text)); } .mo-svg .pole { stroke: color-mix(in srgb, var(--mo-muted) 70%, var(--mo-bg)); stroke-width: 2.4; }
+.mo-svg .holo { fill: var(--mo-cyan); fill-opacity: .16; stroke: var(--mo-cyan); stroke-opacity: .7; stroke-width: 1.2; }
+.mo-svg .holo-c { fill: none; stroke: var(--mo-cyan); stroke-opacity: .8; stroke-width: 1.3; }
+.mo-svg .sh { fill: black; fill-opacity: .32; }
+.mo-svg .cyl-s { fill: color-mix(in srgb, var(--mo-wall) 74%, var(--mo-bg)); } .mo-svg .cyl-t { fill: color-mix(in srgb, var(--mo-blue) 36%, var(--mo-wall)); }
+.mo-svg .brim { fill: color-mix(in srgb, var(--mo-red) 72%, black); }
+.mo-svg .glow { filter: url(#mo-glow); }
+/* Karakter */
+.mo-svg .k-sa { fill: color-mix(in srgb, var(--mo-peach) 42%, var(--mo-text)); } .mo-svg .k-sb { fill: color-mix(in srgb, var(--mo-peach) 82%, var(--mo-bg)); }
+.mo-svg .k-sc { fill: color-mix(in srgb, var(--mo-peach) 48%, var(--mo-bg)); }
+.mo-svg .k-hd { fill: color-mix(in srgb, var(--mo-bg) 82%, var(--mo-peach)); } .mo-svg .k-hb { fill: color-mix(in srgb, var(--mo-peach) 46%, var(--mo-bg)); }
+.mo-svg .k-hy { fill: color-mix(in srgb, var(--mo-wait) 82%, var(--mo-peach)); }
+.mo-svg .eye { fill: var(--mo-bg); } .mo-svg .mouth { fill: none; stroke: var(--mo-bg); stroke-width: 1.3; stroke-linecap: round; }
+.mo-svg .pants { fill: color-mix(in srgb, var(--mo-blue) 34%, var(--mo-bg)); } .mo-svg .pants-d { fill: color-mix(in srgb, var(--mo-bg) 86%, var(--mo-blue)); }
+.mo-svg .shoe { fill: color-mix(in srgb, var(--mo-bg) 90%, var(--mo-text)); }
+.mo-svg .sh-white { fill: var(--mo-text); } .mo-svg .sh-orange { fill: var(--mo-peach); } .mo-svg .sh-lav { fill: color-mix(in srgb, var(--mo-lav) 88%, var(--mo-text)); }
+.mo-svg .suit { fill: color-mix(in srgb, var(--mo-blue) 30%, var(--mo-bg)); } .mo-svg .blazer { fill: var(--mo-wait); } .mo-svg .blazer-d { fill: color-mix(in srgb, var(--mo-wait) 78%, var(--mo-peach)); }
+.mo-svg .press { fill: var(--mo-red); font: 800 5.6px var(--font-ui); letter-spacing: .02em; }
+.mo-svg .agent { cursor: pointer; }
+.mo-svg .agent:focus-visible { outline: none; }
+.mo-svg .agent:focus-visible .sh { fill: var(--mo-blue); fill-opacity: .6; }
+/* Label, chip, bubble (lapisan atas) */
+.mo-svg .mpill rect { fill: color-mix(in srgb, var(--mo-bg) 88%, transparent); stroke-width: 1.6; }
+.mo-svg .mpill text { fill: var(--mo-text); font: 800 12px var(--font-ui); letter-spacing: .06em; }
+.mo-svg .room { cursor: pointer; } .mo-svg .room:hover rect, .mo-svg .room:focus-visible rect { fill: var(--mo-panel); }
+.mo-svg .room:focus-visible { outline: none; } .mo-svg .room:focus-visible rect { stroke-width: 2.6; }
+.mo-svg .ac-blue { stroke: var(--mo-blue); } .mo-svg .ac-mint { stroke: var(--mo-mint); } .mo-svg .ac-cyan { stroke: var(--mo-cyan); } .mo-svg .ac-lav { stroke: var(--mo-lav); } .mo-svg .ac-lobby { stroke: var(--mo-lobby); }
+.mo-svg .mchip rect { fill: color-mix(in srgb, var(--mo-bg) 90%, transparent); stroke: var(--mo-blue); stroke-opacity: .55; stroke-width: 1.2; }
+.mo-svg .mchip text { fill: var(--mo-text); font: 800 9.5px var(--font-ui); letter-spacing: .06em; }
+.mo-svg .bub rect, .mo-svg .bub path { fill: var(--mo-mint); }
+.mo-svg .bub text { fill: var(--mo-bg); font: 700 10px var(--font-ui); }
+.mo-svg .st { fill: var(--mo-idle); } .mo-svg .st.st-on { fill: var(--mo-on); } .mo-svg .st.st-wait { fill: var(--mo-wait); }
+.mo-svg.nolabel .lbl { display: none; }
+
+/* Kartu di atas panggung */
+.mo-card { background: color-mix(in srgb, var(--mo-panel) 92%, transparent); border: 1px solid var(--mo-line); border-radius: 16px; padding: 16px 18px; color: var(--mo-text);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0, 0, 0, .28); }
+.mo-k { margin: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mo-muted); }
+button.mo-card { font: inherit; text-align: left; cursor: pointer; width: 100%; transition: border-color .18s, transform .18s; }
+button.mo-card:hover { border-color: color-mix(in srgb, var(--mo-blue) 50%, var(--mo-line)); transform: translateY(-1px); }
+button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset: 2px; }
+.mo-fg-row { display: flex; align-items: center; gap: 16px; }
+.mo-fg-row svg { width: 132px; height: 78px; flex: none; }
+.mo-fg-n { display: block; font: 800 40px/1 var(--font-kpi); color: var(--mo-peach); }
+.mo-fg-z { display: block; margin-top: 4px; font-weight: 700; font-size: 15px; }
+.mo-fg-d { display: block; margin-top: 4px; font-size: 12px; color: var(--mo-muted); }
+.mo-feed ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mo-feed li button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 6px; border-radius: 8px; cursor: pointer; font-size: 13px; line-height: 1.35; }
+.mo-feed li button:hover { background: color-mix(in srgb, var(--mo-text) 7%, transparent); }
+.mo-feed li button:focus-visible { outline: 2px solid var(--mo-blue); }
+.mo-feed .d { width: 8px; height: 8px; border-radius: 50%; }
+.mo-feed .mo-tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mo-feed time { font-size: 11.5px; color: var(--mo-muted); font-variant-numeric: tabular-nums; }
+.mo-feed .mo-empty { font-size: 13px; color: var(--mo-muted); margin: 0; }
+.mo-dot-blue { background: var(--mo-blue); } .mo-dot-mint { background: var(--mo-mint); } .mo-dot-lav { background: var(--mo-lav); } .mo-dot-cyan { background: var(--mo-cyan); } .mo-dot-peach { background: var(--mo-peach); }
+.mo-ctl { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; z-index: 2; }
+.mo-ctl button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--mo-line); background: color-mix(in srgb, var(--mo-panel) 92%, transparent); color: var(--mo-text); cursor: pointer; }
+.mo-ctl button:hover { border-color: color-mix(in srgb, var(--mo-blue) 55%, var(--mo-line)); }
+.mo-ctl button[aria-pressed="false"] { color: var(--mo-muted); }
+.mo-ctl button:focus-visible { outline: 2px solid var(--mo-blue); outline-offset: 2px; }
+.mo-ctl svg { width: 18px; height: 18px; }
+.mo-side { display: grid; gap: 12px; padding: 12px; }
+@media (min-width: 600px) and (max-width: 1023px) { .mo-side { grid-template-columns: 1fr 1fr; align-items: start; } }
+@media (min-width: 1024px) {
+  .mo-stage { height: clamp(600px, calc(100vh - 200px), 980px); }
+  .mo-cv, .mo-view { position: absolute; inset: 0; aspect-ratio: auto; }
+  .mo-side { display: contents; }
+  .mo-stage .mo-fg { position: absolute; top: 16px; right: 16px; width: 300px; z-index: 2; }
+  .mo-stage .mo-feed { position: absolute; right: 16px; bottom: 16px; width: 340px; z-index: 2; }
+}
+@media (max-width: 767px) {
+  .mo-view { aspect-ratio: auto; height: 580px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .mo-svg { width: 940px; height: 579px; max-width: none; touch-action: pan-x pan-y; }
+  .mo-ctl { left: 10px; bottom: 10px; }
+  .mo-head { padding-block: 18px 12px; }
+}
+
+/* Sidebar: peran · tugas + titik status, dan kartu Status Agen */
+.tb-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.tb-sub, .tb-dot, .mo-ag { display: none; }
+@media (min-width: 1024px) {
+  .tabbar-in { grid-template-columns: minmax(0, 1fr); }
+  .tb { min-width: 0; }
+  .tb-tx { flex: 1; align-items: flex-start; text-align: left; }
+  .tb-tx > .tb-sub { align-self: stretch; }
+  .tb-sub { display: block; margin-top: 3px; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-sub:empty { display: none; }
+  .tb-dot { display: block; flex: none; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--mo-idle); }
+  .tb-dot:not([class*=" "]) { opacity: 0; }
+  .tb-dot.is-on { background: var(--mo-on); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mo-on) 22%, transparent); opacity: 1; }
+  .tb-dot.is-idle { opacity: 1; } .tb-dot.is-wait { background: var(--mo-wait); opacity: 1; }
+  .side-brand { cursor: pointer; border-radius: 10px; }
+  .side-brand:hover b { color: var(--accent-blue); }
+  .side-brand:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  .mo-ag { display: block; margin-top: auto; padding: 14px 14px 12px; border-radius: 16px; background: var(--g-glass); border: 1px solid var(--g-line); }
+  .mo-ag .mo-k { color: var(--muted); margin-bottom: 8px; }
+  .mo-ag-n { display: flex; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; }
+  .mo-ag-n span { display: inline-flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .mo-ag-n b { font: 800 28px/1 var(--font-kpi); color: var(--navy); }
+  .mo-bar { height: 5px; margin: 12px 0 10px; border-radius: 5px; background: color-mix(in srgb, var(--muted) 22%, transparent); overflow: hidden; }
+  .mo-bar i { display: block; height: 100%; border-radius: 5px; background: var(--g-grad-soft); }
+  .mo-ag p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text); }
+  .mo-ag p + p { margin-top: 2px; color: var(--muted); font-size: 11.5px; }
+}
+.mo-ag[hidden] { display: none !important; }
+.brand[role="link"] { cursor: pointer; }
+@media (min-width: 1024px) { #view-office .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); } }
 </style>
 
 <header class="bar">
@@ -1773,7 +1946,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
       <svg class="i-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 4.5v15M15.5 9.5 13 12l2.5 2.5"/></svg>
       <svg class="i-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <div class="brand">
+    <div class="brand" role="link" tabindex="0" aria-label="Market Office" data-go-home>
       <img src="data:image/png;base64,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" width="28" height="28" alt="" aria-hidden="true" style="border-radius:7px;flex:none;display:block">
       <b>Destranomic</b>
     </div>
@@ -1791,7 +1964,29 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   </div>
 </header>
 
-<main id="view-news">
+<main id="view-office" data-no-i18n>
+  <section class="gutter mo-head"><h1>Market Office</h1><p class="mo-sub" id="mo-sub"></p></section>
+  <div class="gutter mo-wrap">
+    <div class="mo-stage" id="mo-stage">
+      <div class="mo-cv">
+        <div class="mo-view" id="mo-view"><svg class="mo-svg" id="mo-svg" viewBox="0 10 1104 680" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mo-svg-t"><title id="mo-svg-t">Market Office</title></svg></div>
+        <div class="mo-ctl" id="mo-ctl" role="group">
+          <button type="button" id="mo-zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" id="mo-zo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" id="mo-zr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+          <button type="button" id="mo-lb" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/></svg></button>
+        </div>
+      </div>
+      <div class="mo-side">
+        <button class="mo-card mo-fg" id="mo-fg" type="button"></button>
+        <section class="mo-card mo-feed" id="mo-feed" aria-live="polite"></section>
+      </div>
+    </div>
+    <p class="mo-foot" id="mo-foot"></p>
+  </div>
+</main>
+
+<main id="view-news" hidden>
   <section class="gutter edition" aria-labelledby="ed-date">
     <p class="eyebrow" id="ed-eyebrow">Live</p>
     <h1 id="ed-date">Loading News…</h1>
@@ -2019,17 +2214,17 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
 </div>
 
 <nav class="tabbar" aria-label="Navigasi utama" id="app-nav">
-  <button class="nav-pin" id="nav-pin" type="button" aria-pressed="false" aria-label="Pin toolbar" title="Pin toolbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 15v5"/></svg></button><div class="brand side-brand" aria-hidden="true">
+  <button class="nav-pin" id="nav-pin" type="button" aria-pressed="false" aria-label="Pin toolbar" title="Pin toolbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 15v5"/></svg></button><div class="brand side-brand" role="link" tabindex="0" aria-label="Market Office" data-go-home>
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAai0lEQVR42u2ceZhV1ZXo19r7zPeee29VURNQFBRFUcyIKDI4RtTEoZ2S6PfQxKT7pc1rTdLpTrfGqe3EqIkmMcEhRiUhDhGnqCROOKCCiBhkEpFBAcFiKOoO555p773eH6eqGFWK6b3v69rfLf6ouod79++sveZ18OSLzoPe9dmL9SLoBdQLqBdQL6BeQL2AegH1AupdvYB6AfUC6gXUC6gXUC+g/1FL6+kFuYx7zqlfqqmqlFIhECJjDBGZbdlSSikFY8gYY8iQMQRCxhjjpmHqmgEICEBESgmlFAEgAAABYvIXACAihoiMSSl9v1ws5Dd/umnN6lWrVq/e0LaFzJSTq2acqzgCIkA83ICwpxnF71126VEjhodBSIhABJ2bhpSTAkA/8Lp2C5DsnyEC44wbhmkYplIqCMpCxkopRSp5ZwJGkVKKuraMnHMiQgCucSAqdOxYuWLJ22+9/u7SpT6znOoGxrkSEcDhZcQHjRzWowsu/PLpABALIZUCRAICIiJiTDN0gwCkFLucYERAxpCAFEnOOWMsiqNYxFJKAkJgiECqc3VeRYAApBQyzhgLgiAMQ8O0Gge3HDvxxLEjR4mOto+WL4xjYbqVBABKHT5R6vERE1IiACIqpfKFDiIAZESk6yXOdaVkFIdKKSJCROpayfkp+X5ltmJAvwbbdIQUUorkbQCKiAAAiAAZIhAQItu+rc0rFRoaB7tu1vOKpWKeMdYwuPXyf/uvE997+9E/3rPig7dSA0YwO6NEeJhEqceAEEAppevGxvXrfn7998HJQm0LKUmU7DHZZyJXnfLAGAvCSEo5YeyYc0+bGonQNCxLs4hI0w3f95SSjDFA0DQ9jiMlFYAiJNO0lr/3zl9m/bF1xNgpXzqzMlcZBL5fLiPCsNHjr/7ZmGdnzXhy1kzK9TdrBykRA9Ahx9TjI/alSRNN02Sc5zvaX5r9WIyaSFUJIbpOCSlFikh1E0JW9Ly66up/uuhrF5xxRtZ1ozhGxLSbYYwvWTS/7HuVfWqAKIqizZs3uG425dhSKREL0zRbho+urev3xMP3PzlrZsjt+r79q3M5oZTve5yx408+s7ll+OK5swtbN5mV9QQMQB1aRj0GdOrkiaZhcM7zHTveePlvzHSYW80SS7TbAs45KeUHwUnHHXfFNy5pHtjoeeVYCNfNKqLX58y+d/rNMx55sHXU0UObh8QiLhXyP73qu/Pnv1ECq09lZVVFLhaxX/b69hvwpTPOXbdq2WMz737vo0+kbo1uHVZV0UfjRtkrVlTXjJ908ofvzf909VKrsp6YdmgZ9RjQ1OMn24bJuV7I73jtxWdAt8Cthq7jtFM7MxbFMWPssgsvuOjsM5Fhuexblu2kUosXvn73L298+rnZ2yHFKvtPPPqYAfW1fhhEUfTKc3/55NNNSzfnF7y3JAijoU1Nbtr1fV/TtK+cfVFhx9ZFrz69fH3b0nXrBzc01PSp7MjvCHwvm8tNPPH0te+/t2HFO3ZlHTH9EDLqOaDJk0zT4Fwr5Dtee/FpMGzcCxDnvOz7Odf9wbcumzR+XNHzpJDZbK6jY/sD0295aOZ92yGVahhu2KkwKB89YkRjv35hHIs4fvWFpyVhqmZAEMV/X7Fi+YerWwYN6ltbqxRwzkaNm/D+snc71q/cHuGct952LLOlaaBUFEehaZkTTpi6evnije+/a1bWH0JGPfakO606KQK1b+ScF0ulwY0Df3HNdeNHj8kXigwxV1G14M1Xrv3BZa/Mf8tqPtauaVAiVFIAgVQycZyQISKSUlIpzlnWddd8/PENv75j1bqPHdvcvOWTSIT/eMVVtmUaOzYwhnfOnPnHx580DV3T9DAMdU2/8uqfDRjQ6K9dxEgCsv83oQYmyoYxRA6AQPugM3zIkOu/d2VNVSWi3ti/qbKyZua9v7ztJz/KaxWZIccQoop3OnhSSQJgjAMA4k5/WkqZsm0/CG6849fLV61MOY7vlRsbB5/11W+Wtm7k3nY3k336pTn3PvKopmmapodBkE67/+c/fuJaZrxhGR6iI9ZzzIjQ6eCoPb4D56zkeSNaWq66/HLOcPOnn5TK+W3bt9x83ZWzHplhNx+jVw+QcbBHiECKSEkAsK0UMka7nFaplGUYZd+/9+FHwyDSdc0rl06aelbfAYOCtnUk4mwmM2fe/AdmPW7oOufcL3sDGpsuu+KquLANtn8MTAOgIw+oy9XdHQ9jzCv7zQMbf/Sd7xi65vvltOtu37716u9Nm/vGKxUjTyQzTfE+3Dki0nXDTWcdO417OcRSKce2V3300QtvvJlynCiKKiurjzt+alhoRz8vCbPp1AtvvPn4355PpRyuab5XmnzCqVPP+Xpxw0rmdxw8ox4DYsg7X4ztGlGEYVjbp88Pv/1tU+dFr2g7zqebN9109XfXbtiQG3G8RA5K7BEQJB60adq5TFUch4ViO0IS3+3m7ymlLNN89a0F+WLJ0A0p4rHjJ5mWpUrbAEgqclOpJ55/Yf67iyuzlbpuRmH09Uv/eUDTkGDj+6jEQWYsenyxrhuGbmpcT7RGojiElKZp/uDb3+pTVVEqe46T2ra17dbrrty0ZVt6yARJACT3aVMQQCpV9r0gDDjXkLG9bzgRGbretm3byjVrLMsMw6Bv/wFV1XWilEclO7+Vps147PENmzfpOg/CwM3kLpj2HVkuQMcmYPxghOhA6CIiY6xbghAgjKJvfe2rw5qbvbKfTrmB7992479tamtLDRkvAYE+z+IKERMpzjljHBE/ay9CyrUbNnLOpVLpdKaquk6EZZBxEgkaut6ez8988klSBED5jvZxx04ZefTE8uY1LPYB+ZEDJKWIRRTHkVKyWzGfdvyUKePHtW1tQwBC/M2t165b+2G6+RgJ/LNkpytsQyGFH/pB4MdxiJ3pgX2rvnyxpGsGQ6YbRtrNKimQZLeqSjvOwiVLFyx+z7FtIQXj7MvnXsxIqY5NgOyAhehAJIiIFCilJEP0w7BpwIBp550XxcLQzVxF1YP33bFw3iuZIeOlZn4OnV1VDHZLZqcE0d4XEREisy0nEd7dD2OnZ8AZe3rOy2XfN3QjKJdHjBk/bMwxwZb1ByNEPQakSBF1ZYEAkODic85KOzZDlnYzz89+/JlHH8gNGiXtHCjxxb4sghRJ0qML0GfearRNg3ONMY7IfN9Dxru2jQkg0zTXbdjw9uIlKdsWUjLOp5zyFSUiKm0FZHvHQ4cFkMY1hixJYnied/zkKUeNGF4oFpHh+o9W/+l3t1sVdVTRD6TYT0+fAIgIiBgAfrb7yzjrX1cbRoGm6+3bt7Rv/VQzbOLartsmIs74qwsWhFGsa1oU+qPHHVvbb0Dcvhn3sqGHTQcpmUTqUspcRdU/XDhNxDEAcK499MBvOzp26H1bdiaG9kcklezKSzNkuPd9RgAhRGU209rc1NGxw7bsrVs+3dq2SUtlu2L3nYBM01izfsMHa9elHEcImclVDR9zTFjswMgDxo9MqJE4zVrgl0+Yemb/xqZy2Utnsm+98fLbr7/k9m9Remp/VM8ugAiAWBKJIRLsCZdx7gfBxKOOqqmqLJQKURytWPpuuVTkbtXen4KIcRwvXLKEM84ZQ4SjjpnMGJLXfmCxKzsgG8+lELmKqlNOOyeOIsMwfc976s/3cytF2foe0UluOwERKURgjAHtZsWSnHTfutqzTjk5DCNN0wqFjjde/qvhZMip2PuzEpO/YvXqQqmo67qIo+aW4ZXVtaLY3m3yDruZl0qGUdCnurZPdX3o+5Ztvzn3hTUrl9o1A4kboFSPtb5SRAqR4e72mDMWxbGmad+56Ou5bCaKYzeTXfDmy+tWLTeTzyK1r8BF37K9feOnW0zDCMMgncn2bxwclQsowiOS7qDuF5GSyFkQhq++8DQ3bXD7AMke6cKketEZXCDvUtKEiJwxz/ctw/j+t745omWIVy7blr19a9uTD91ruFWQrfssK4mIYRh+tPGTlONqTLMsq7GpRUUhROUjkbTXNINzrpQEBKWUZTkfvL9szcqlVkWd0sz9Mu17ShAlFyBDznlSiAyiOIqiES1DLrvw/Mb+/Yqep2maphv3T791S9un6aETFbLPOcuMsbUb1vuBRwAa1wcOHgqIEHpg5w47IM64rulSSlJSEem6uWzx22EQmG4flcjOviWI9v4FAiSZk+RwIbIoior5DgzD/g2Np02ZdOKECQiQLxR03TAt5/7pN7/95svukGOV4XzOnSAiznnb1q1+ECCSH5Qrq2oM01ThEZEgqYSQAoCQc0vTYxGtXL6YGBfcUkIAEYDcw+R9tgeEQkrZVYJWSg4c3DKweeixJ585dPDgTCrt+X4UR6m0K+L4nttvePnFv7otE5Sd/UI55YzliyU/CB3LIkWZbM6ynDjy2REApEgpJTnXdN2IosArFeMwqKyuNzJZ6vJW94imugtke/yGMQRyDF0DIESmpLzs8n+3LVuKqOyXOwpF27bTbvbDlUsfmH7zitVr3dZJSre+kA4RMcb8MPCDIO04RMp2UqZlh553JAABgabpRBSEvhAxZ/zK/7yJgAAS7cGEjDvDEOhsSOiuJUJXQqz7/UCgG3o5CDhjgCBlXCpFyLhlO7qmb2vbNGvmY88//4xvZN3WiUqp/dRxiCiEDKMQEaRUuq7rhkmFwpE4YgmFKA6FiJNqup1KJYGUxnUhY6X0rj1QV4a5O87abQ+GZkillBKKVHLnAYAxXvKKa1atX/T2/PkL3txWjp364Y5hKxH1qHCqlJJSMcZAKkTGOCdSRwIQkRJxqJTUNd0wbSJJUgACIiMizg0iRd1UkjOX2Kld4qzE341ETKSACJEBAhIgoGXZqz5Y/tOrLo+NTHrIeLeKk4hVHAJiT+0jYuKLqJ1yfAQAxXEspEDEUrGwZO5LqOlouZ33H6GrlkBdHLrMWtKjkLwDUQjRt7a2oW+/KBZJVR4AOWdE5Pv+qDHj/+U/fvK722+ELWuotpmox80biSHjnCupAEEIKWKBBxSL9VxJK0lEmqZv377lzp9fS04O+49MvGfsPgPd+9nXmUjE56rv/vNAzlSouvUSEXBNE2FQLOannHQGQ37nz69RSun1Q5WMexQMKaV0TbMMU5FCxuI4jKOQce1IAIIuKUHkqXSG7DQ6zv6HFwyx7AfjR48e3TrUDwLGmFKKMaZxTqT+/s6CUWOPRWSF/I5JJ5zKNe23N18VE+l9h6pd2472IwBO2bZjW4qUppvlcinwy8xwjlSPIgGpGECB6m7q2N8llUKGZ5wwBQEQmVJq6eKFSTOZaduzn3hw5r2/SjmOpmmFwo7jJp/8/R/fisW2+JOV+3//EUAqWZHLOratFGlc62hvDwOfGfaRS7kCckRGPbeAnu9PGDt6VOvQsu9blr165bJFb81NpzNJM1XazT756B/++MhDjpPSNb1Y6Jgw+ZR/ve525m2LNr6/v4wQpZT9amtNwyQAjWttmzeKOELTOUK1eQVEgLTP1PEX+SZZN33BGWcoIl03Uil39lMPyzjWdUPKJG0Gbtp95qU5Mx5/wnEc07SK+R3jj538w+tv14Md0Ybl+89oUEMD45wjI6INH60GRDBTRyiaB0VSCqVkDyuO6Af++aef3jSgUUnK5irfeeu1hfNeNVMZINA0DQAYMqWUm049O+eV+x99zDItzlnHju2jxx37r9ffZkSFaP2yL2QklUrZduvgZoZc1w2l1MdrV2mmTbp9ZACRVIp6mABnjJXK5aNHjpw6ZdKO/I6kdPWn3/+aGbZ0a6LI1zS9uqrOMC1SSkmVcdOzX37lnoceNgxTM4xCvmPkmPE/vOF2U3jh+iWfw4ghRlHU0Le+tk8lY1pD30EiiDd+vEZPV5BmHKn2F6Dkbu//4YpFXJHNfuOC84hACumk0k8/NnPtqmV2/1bJNClijWtqJ3dSSmXc9PNz59790MOGrpuGWcjvGD5q3L/f+CtHBeHH7zHO950kQJRSjh3Wauq6xnXDMN+aP6fQ0a65VQfWEHPAdeueXSiE/MYF59VV9/HKnpNKLVm88JlZM9L1TSrVR8URY5xx3lFo36VjBJVSbjo95815dz/0COfcNM1SsTBs5Ngf/fcdKYiDjxJGe1YEpZSZdHr86FF+GERx2J7fNm/ui1w3wcn2NNV5MICSvme1f/kjVvLK55x6yoQxo/PFoq7rxUL+gem3KKaz6iYgSQC2nRIiJiU540kZqDueyqTTr8ybf9eDD2mabhhmId8xpHXkj35yh8tlsG4x42xXRoyxIAzHDh/WUF8XhBEgfbhq+QdL37VyNUqzgdQR0kFJhLMfCR/gnBc9b+K4seeedmrBKwGQYVp/uu83H69dZTWOUkwHpRjjmqYjMoKkcXy3RQC5TOb1he/cOfNBhmiZllcsDh02+sc/uztnoL/2Xc52MlJKmYYx9fgpRMgQbSc1b+4LhXy7VlF/5AqHSTTFGPIvCm04Y1653NI06LKvni+kEEKk3Mxzz8x67fmn3IGjlJlJGmIIIGWnHTtl6EYURaViR8krFT0veZU8r1Aq6Zo25815v57xBz8IGMN8R3tTc+s1N99TaRvltYs4QwDGGSv7/oSxY1qbmnzfz2UrO9rbX3vhGStTRU4FHGjhsOcpV840zk3d5Pzz2koYY34Q1tdUf3faxYau+4HvutnF7yz48/13OHWDKNsXVJxU8qQUQRjYlgMMhwwdEZ9xXsXAEUYqYxm6ZVq2ZRmGbhpGynGSTkbONUTVsWNbff+G//zpb2+59ortaxY5zUfHQuUymQu+/GUppWGYFZXVD9x7+yfr12SHjFdMAxUfWF3sQPJBnDHG+OdYsUQXVGQzV3xjWi6T8cplJ5XeuOHj3//qRrAyrHYIdeW9EDGORfuOLZaVVkqefvZXz7pgGgMipWCXIQaRDC0AxiIGAMMwTdOOwnBAY9NVP51+y7VXbluzSFQ3X3r+pS2DBncU8hXZ7OZN65997A92roZSVQdQSjgIHaSos9T3uXSyrnvFNy+pq64ueWXTtAv5/F23XlsoB8aAUbQzO0OdGSal8sUOKSVnWuB5nuf7YZQvlQpeySuXy0EQRSKWUiip6RrnnHNmmSbnvFjI9+3XcPVN03O2Ob6h6pTJkz7dssnzCorRn/90T9umjUZ9Mx1cA5V2AME8QVLRUPvUO+UgrMxlr/zmJQ319SXPM00zjqO7fn7tho3rUy0TFe7ZMaSACEFKUSh12HbKSbtSRAjAEcIokHEcCxHFURzHsYijKA6jKIqiMI5HtA5L2XYh31FTW3/VTdNTjkNKJpru7XmvPvvYH9x+zWo/m0wO6TALktq3FeOce+VyfU3NFZdOq6utLpU8wzSJ4O7bbli5Yqk79DipGbt9XerM3UgRCxHbjvPanNnvzHsVc/Uh6FEUhAkYIWIhhRRSKiFlIsFhFI0dMeJ7l11q23apVKypq0dAKaRhmKVi4YE7byFuYvUgooNtJ+85INbZZbBHhoExViiVWpuaLp92cS6TKXmeaVoEdPdt1y9etCDTepzU7X3eTKWUkCKZIFq1Ysmrz/8lO2yySlciye6OBkREQETG9STKQNt2lq/68NZ7fv8vl0zLZd04ioCIc81yUr/7zU3r161xWycqph2k+BwIINOwdN3gXOv+YMaYUrLgeSccM/6S88/Vdd0rl23bEXF81y+u//uiBZnWiVK3Qe7b0HbPURGR5TjpTNZxbGWatJusdZeOiCCZ42MAkC8U/cCvyGUIQErpZnKPPfj7uS88k2k+WpnuAVuug5MgRM4555rGNURknAdBqDG85Lx/OPOUk/0gDPzAdTP5QsedN/94xcoVbuskmZSk96JDOwF1tXQQSCmUUuqzzQBjTCpV8ryjRgz/3xd/LeumgzAipXIVVX975tE/z/itO3CUytSAjA/JrEbPJw6FEEIAMkVKiNjP51vHNvyvs89sbR5c8jwpVW1d34/WfvjL//7hxrZtmWGTJPDPkXNEVKqLD1FX5+xnoiEir1y2Leuis79y5sknIYDvB4iQzVU+/+ysGdNvdhqGQWX/Q0XnwMo+nUdCijhb2efCs78+9SvnGZwVikXGWZ/qmnfmv3bXL64rkpFuPU4phUrt1mRK+04x7awTwT56ohJdXvZ9xtj4USPPO/20wQMaPN+XUmiabqdSTzx83yMz7rT7D8fK/iQP5aTvAQCSABBHYUVVnxtu/V11bV3ZKwWRMC1LSvngfXc8/sgDvHqQUTMwinab3Ma90/5d2SXc2ZqFnROLsPMNURwLIWzLGjdixKlTJo1uHUoERc8DolQ6E/jle277r5df+lu6aRykqw4tnQPzg5AxjGNhWY7tsFKxiAxN0yp73oP3/+bdRQvqx5yETlZGAYBBu0hclybe+S8AAimNc0WUTN9zTdM0nbPuZlfinPerqx3V0nL0qJEDG/oxZH4QKCl1w3RS6Q+W/X3Gnbeu3rjJHTZZaSaI6JCPP/d4bv72a65xU7YQolsaGDJN0+M4jqNQM6wgCkAKlYxcIOOMh1EolQAC1TUE3W2PlFKc86zrcq4xxjyvWMp3ANcJGZFK5lyqKipSth0LEYShlNIwDDuVLuzY/tyTD/119lNxutqpa5JSgpKHYzj8ABqodF03pFSdfWCaRkRhFGpcq6yqEXHEGUgliSjp2dA1w7JMKYVUO+kgIsOu+iKRUgREUsp02s1kK6izpapTzOI4zheLiGialmlZhY72F//yyHN/fWpjezHVMNo2HZnMhB+e0fkej2QqpY4eMdIwTNMw0mkXAZQSnDHGEAE455qmK5KcMc54Z8enFF2j4t3t9Lt1CvPkcRaIAJAEMYq6h6hJ0zTTtDRN29a26aXZT8yccc9rCxeFqdpU3SACICkO6wMqeixBz86ZU/b98aNHJUziKMTOIUQEQF3XEVFKgYica0RK41oSgndVpLt/ELHTUwYEnjzuA5Fzhrv8j6TI80ob1q9bvnTxkmVLt5V8s7I+3TiApJBRkEz3Afz/9OwO6H08Tu/qBdQLqBdQL6BeQL2AegH1AupdvYB6AfUC6gXUC6gXUC+gXkD/c9f/BaB6k9EU/XPjAAAAAElFTkSuQmCC" width="28" height="28" alt="" aria-hidden="true" style="border-radius:7px;flex:none;display:block">
       <b>Destranomic</b>
     </div><p class="side-lbl">Menu</p><div class="tabbar-in">
-  <button class="tb" type="button" data-view="news" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/></svg>News</button>
+  <button class="tb" type="button" data-view="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/></svg>News</button>
   <button class="tb" type="button" data-view="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12l2-2.5 2 1.5 2-3"/></svg>Research</button>
   <button class="tb" type="button" data-view="macro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.2 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.2-3.8-8.5S9.5 5.9 12 3.5z"/></svg><span class="tb-l">Macroeconomy</span><span class="tb-s" aria-hidden="true">Macro</span></button>
 
   <button class="tb" type="button" data-view="psych"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20v-2.2a6.5 6.5 0 1 1 4.6-1.9"/><path d="M9.5 20h5M12 6.5v1.8M9.2 9.3l1.4 1.1M14.8 9.3l-1.4 1.1"/></svg>Psychology</button>
   <button class="tb" type="button" data-view="ownership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6 6"/></svg>Ownership</button>
-</div></nav>
+</div><div class="mo-ag" id="mo-ag" data-no-i18n hidden aria-live="polite"></div></nav>
 <button class="nav-hot" id="nav-hot" type="button" aria-label="Show toolbar" tabindex="-1"></button>
 
 <script>
@@ -4318,8 +4513,372 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   }
   function showOwnership() { owBind(); if (ow.st === "idle" || ow.st === "error") owLoad(); else owRender(); }
 
+  // ===== MARKET OFFICE (beranda): kantor isometrik 18×14 — tahap 1: layout dan denah statis =====
+  // Status agen dihitung dari kesegaran data nyata tiap halaman, bukan data contoh:
+  // hijau = ada output baru dalam siklusnya, abu = belum ada output baru, kuning = menunggu tindakan pengguna.
+  const MO = { D: {}, ag: [], built: false, labels: true, vb0: [0, 10, 1104, 680], vb: null, drag: null };
+  const moLang = () => { if (window.destraLang) return window.destraLang.get(); try { const s = localStorage.getItem("destranomic.lang"); if (s === "en" || s === "id") return s; } catch (e) {} return (navigator.language || "").toLowerCase().startsWith("id") ? "id" : "en"; };
+  const moT = (id, en) => (moLang() === "en" ? en : id);
+  const MO_OX = 488, MO_OY = 132;
+  const moP = (x, y, z) => [MO_OX + (x - y) * 32, MO_OY + (x + y) * 16 - (z || 0) * 34];
+  const moF = (n) => n.toFixed(1);
+  const moPt = (x, y, z) => { const p = moP(x, y, z); return moF(p[0]) + "," + moF(p[1]); };
+  const moPoly = (pts, cls) => '<polygon class="' + cls + '" points="' + pts.map((p) => moPt(p[0], p[1], p[2])).join(" ") + '"/>';
+  // Bidang tegak: y tetap (muka kiri-depan) atau x tetap (muka kanan-depan); u = arah datar, v = tinggi.
+  const moQ = (isX, p, u0, u1, v0, v1, cls) => moPoly(isX ? [[p, u0, v0], [p, u1, v0], [p, u1, v1], [p, u0, v1]] : [[u0, p, v0], [u1, p, v0], [u1, p, v1], [u0, p, v1]], cls);
+  const moL = (isX, p, pts, cls) => '<polyline class="' + cls + '" points="' + pts.map((q) => (isX ? moPt(p, q[0], q[1]) : moPt(q[0], p, q[1]))).join(" ") + '"/>';
+  const moBoxSvg = (x, y, z, w, d, h, m) => {
+    const t = m.t || m, l = m.l || m, r = m.r || m, x1 = x + w, y1 = y + d, z1 = z + h;
+    return moPoly([[x, y1, z], [x1, y1, z], [x1, y1, z1], [x, y1, z1]], l + " q-l") + moPoly([[x1, y, z], [x1, y1, z], [x1, y1, z1], [x1, y, z1]], r + " q-r") + moPoly([[x, y, z1], [x1, y, z1], [x1, y1, z1], [x, y1, z1]], t + " q-t");
+  };
+  const MO_ROOMS = [
+    { k: "news", v: "news", x0: 0, y0: 0, x1: 6, y1: 6, ac: "blue", fl: "f-blue", n: ["BERITA", "NEWS"], lb: [3.1, 5.3] },
+    { k: "research", v: "research", x0: 6, y0: 0, x1: 12, y1: 6, ac: "mint", fl: "f-mint", n: ["RISET", "RESEARCH"], lb: [11.0, 5.3] },
+    { k: "ownership", v: "ownership", x0: 12, y0: 0, x1: 18, y1: 6, ac: "cyan", fl: "f-cyan", n: ["KEPEMILIKAN", "OWNERSHIP"], lb: [15.3, 5.3] },
+    { k: "lobby", v: null, x0: 0, y0: 6, x1: 18, y1: 8, ac: "lobby", fl: "f-lobby", n: ["LOBI KOMANDO", "COMMAND LOBBY"], lb: [12.0, 7.95] },
+    { k: "psych", v: "psych", x0: 0, y0: 8, x1: 6, y1: 14, ac: "lav", fl: "f-lav", n: ["PSIKOLOGI", "PSYCHOLOGY"], lb: [2.9, 8.75] },
+    { k: "macro", v: "macro", x0: 6, y0: 8, x1: 12, y1: 14, ac: "blue", fl: "f-blue", n: ["MAKROEKONOMI", "MACROECONOMY"], lb: [9.0, 8.75] },
+    { k: "lounge", v: null, x0: 12, y0: 8, x1: 18, y1: 14, ac: "mint", fl: "f-lounge", n: ["LOUNGE", "LOUNGE"], lb: [13.7, 8.75] },
+  ];
+  const MO_AG = {
+    news: { at: [3.4, 3.7], v: "news", n: ["BERITA", "NEWS"], role: ["Jurnalis", "Journalist"] },
+    research: { at: [10.85, 2.95], v: "research", n: ["RISET", "RESEARCH"], role: ["Analis riset", "Research analyst"] },
+    macro: { at: [8.6, 11.2], v: "macro", n: ["MAKRO", "MACRO"], role: ["Ekonom makro", "Macro economist"] },
+    psych: { at: [2.3, 11.5], v: "psych", n: ["PSIKOLOGI", "PSYCHOLOGY"], role: ["Psikolog pasar", "Market psychologist"] },
+    ownership: { at: [17.3, 4.55], v: "ownership", n: ["KEPEMILIKAN", "OWNERSHIP"], role: ["Pelacak saham", "Stake tracker"] },
+    orch: { at: [10.55, 7.3], v: null, n: ["ORCHESTRATOR", "ORCHESTRATOR"], role: ["Orkestrator", "Orchestrator"] },
+  };
+
+  // Karakter chibi (titik asal = telapak kaki). Bagian terpisah supaya nanti bisa dianimasikan.
+  function moChar(k) {
+    const C = { news: ["k-sa", "k-hb", "sh-white", "pants"], research: ["k-sc", "k-hd", "sh-white", "pants-d"], macro: ["k-sb", "k-hd", "sh-orange", "pants"],
+      psych: ["k-sa", "k-hb", "sh-lav", "pants-d"], ownership: ["k-sb", "k-hd", "suit", "pants-d"], orch: ["k-sa", "k-hy", "blazer", "pants-d"] }[k];
+    const [sk, hr, sh, pa] = C;
+    let s = '<ellipse class="sh" cx="0" cy="0" rx="13" ry="5"/>' +
+      '<g class="legs"><rect class="' + pa + '" x="-6.6" y="-18" width="5.6" height="16" rx="2.2"/><rect class="' + pa + '" x="1" y="-18" width="5.6" height="16" rx="2.2"/>' +
+      '<rect class="shoe" x="-7.8" y="-3.8" width="7" height="4" rx="2"/><rect class="shoe" x="0.8" y="-3.8" width="7" height="4" rx="2"/></g>' +
+      '<g class="arms"><rect class="' + sh + '" x="-14.6" y="-35" width="5.8" height="15.5" rx="2.9"/><rect class="' + sh + '" x="8.8" y="-35" width="5.8" height="15.5" rx="2.9"/>' +
+      '<circle class="' + sk + '" cx="-11.7" cy="-19" r="2.8"/><circle class="' + sk + '" cx="11.7" cy="-19" r="2.8"/></g>' +
+      '<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/>';
+    if (k === "research") s += '<rect class="sh-white" x="-10.4" y="-22" width="20.8" height="9" rx="3"/><polygon class="c-cyan" points="-3.8,-37.4 0,-29.5 3.8,-37.4"/><path class="ln dark thin" d="M-3.8 -37.4 L0 -29.5 L3.8 -37.4 M0 -29.5 V-13.5"/>';
+    if (k === "ownership") s += '<polygon class="sh-white" points="-4.4,-37.4 0,-27.5 4.4,-37.4"/><polygon class="c-red" points="-1.5,-36 1.5,-36 2.1,-26.5 0,-23.6 -2.1,-26.5"/>';
+    if (k === "orch") s += '<polygon class="sh-white" points="-4.4,-37.4 0,-28.5 4.4,-37.4"/><path class="ln wait" d="M-4.4 -37.4 L-1.5 -24 M4.4 -37.4 L1.5 -24" style="stroke:var(--mo-bg);stroke-opacity:.25"/>';
+    if (k === "news") s += '<text class="press" x="0" y="-24.5" text-anchor="middle">PRESS</text>';
+    s += "</g>";
+    s += '<g class="head"><rect class="' + sk + '" x="-2.7" y="-40.5" width="5.4" height="5" rx="1.5"/>' +
+      '<circle class="' + sk + '" cx="-12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="0" cy="-51" r="12.6"/>';
+    if (k === "psych") s += '<path class="' + hr + '" d="M-13.6 -43 C-15 -58 -8 -65 0 -65 C8 -65 15 -58 13.6 -43 L10.4 -43 C10.6 -51 6.5 -55.5 0 -56 C-6.5 -55.5 -10.6 -51 -10.4 -43 Z"/>';
+    else if (k !== "news") s += '<path class="' + hr + '" d="M-12.8 -51 C-13.2 -60.5 -6.5 -65 0 -65 C6.5 -65 13.2 -60.5 12.8 -51 C10 -55.5 5.5 -57 0 -56.6 C-5 -57 -9.8 -55.5 -12.8 -51 Z"/>';
+    if (k === "macro") s += '<circle class="' + hr + '" cx="0" cy="-66.5" r="4.6"/>';
+    if (k === "orch") s += '<path class="' + hr + '" d="M-12.8 -51 C-11 -60 -2 -60 6 -56.5 C9 -58.5 12.5 -55.5 12.8 -51 C12.8 -61 6.5 -65 0 -65 C-6.5 -65 -13.2 -60.5 -12.8 -51 Z"/>';
+    s += '<circle class="eye" cx="-4.5" cy="-50" r="1.7"/><circle class="eye" cx="4.5" cy="-50" r="1.7"/><path class="mouth" d="M-2.8 -44.6 q2.8 2.3 5.6 0"/>';
+    if (k === "news") s += '<path class="c-red" d="M-13.2 -52.5 C-13.2 -62 -6.6 -66.5 0 -66.5 C6.6 -66.5 13.2 -62 13.2 -52.5 Z"/><path class="brim" d="M-2 -53.6 L15.5 -53.6 Q18.5 -53.2 17.5 -51.6 L-2 -51.6 Z"/>';
+    if (k === "psych") s += '<g class="ln dark thin" style="fill:none"><circle cx="-4.6" cy="-50" r="3.7"/><circle cx="4.6" cy="-50" r="3.7"/><path d="M-0.9 -50 H0.9"/></g>';
+    if (k === "macro") s += '<path class="ln dark" style="stroke-width:2.4" d="M-12.6 -52 C-12.6 -67.5 12.6 -67.5 12.6 -52"/><rect class="c-bg" x="-15.8" y="-56" width="5.2" height="9.5" rx="2.2"/><rect class="c-bg" x="10.6" y="-56" width="5.2" height="9.5" rx="2.2"/><path class="ln dark thin" d="M-13.2 -47 Q-12.5 -42 -5 -42.2"/><circle class="c-bg" cx="-4.6" cy="-42.2" r="1.7"/>';
+    s += "</g>";
+    if (k === "news") s += '<g class="prop"><rect class="c-text" x="12.6" y="-29" width="8.4" height="10.5" rx="1.2"/><path class="ln dark thin" d="M14.3 -26 H19.3 M14.3 -23.4 H19.3 M14.3 -20.8 H17.6"/></g>';
+    if (k === "research") s += '<g class="prop"><path class="ln dark" style="stroke-width:2.6" d="M12.6 -19.5 L15.6 -24.5"/><circle cx="18" cy="-28.6" r="4.8" style="fill:var(--mo-cyan);fill-opacity:.35;stroke:var(--mo-muted);stroke-width:1.8"/></g>';
+    if (k === "psych") s += '<g class="prop"><rect class="c-peach" x="-21.6" y="-31" width="9.8" height="13" rx="1.2"/><rect class="c-text" x="-20.4" y="-29.2" width="7.4" height="10" rx=".6"/><path class="ln dark thin" d="M-19.2 -26.6 H-14.4 M-19.2 -24 H-14.4 M-19.2 -21.4 H-16"/></g>';
+    if (k === "orch") s += '<g class="prop"><rect class="c-bg" x="-21.8" y="-31" width="9.6" height="13" rx="1.6"/><rect class="c-cyan" x="-20.7" y="-29.8" width="7.4" height="10.4" rx=".8" style="fill-opacity:.85"/></g>';
+    if (k === "ownership") s += '<g class="prop"><path class="ln" style="stroke:var(--mo-text);stroke-width:2" d="M14.2 -21 L17.8 -27.5"/></g>';
+    return s;
+  }
+
+  // Urutan gambar: kotak A digambar sebelum B bila A seluruhnya di belakang B (x, y) atau di bawahnya (z).
+  function moOrder(O) {
+    const n = O.length, e = 1e-6;
+    O.forEach((o) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; const [x0, y0, z0, x1, y1, z1] = o.b;
+      for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) { const p = moP(x, y, z); a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }
+      o.sx = [a, b, c, d]; o.key = x0 + x1 + y0 + y1 + (z0 + z1) * 0.01; o.out = []; o.inn = 0; o.done = false; });
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const A = O[i], B = O[j];
+      if (A.sx[1] <= B.sx[0] + 0.5 || B.sx[1] <= A.sx[0] + 0.5 || A.sx[3] <= B.sx[2] + 0.5 || B.sx[3] <= A.sx[2] + 0.5) continue;
+      const a = A.b, b = B.b;
+      let ab = a[3] <= b[0] + e || a[4] <= b[1] + e || a[5] <= b[2] + e, ba = b[3] <= a[0] + e || b[4] <= a[1] + e || b[5] <= a[2] + e;
+      if (ab === ba) { ab = A.key <= B.key; }
+      if (ab) { A.out.push(B); B.inn++; } else { B.out.push(A); A.inn++; }
+    }
+    const res = [], ready = O.filter((o) => !o.inn);
+    while (res.length < n) {
+      if (!ready.length) { const r = O.filter((o) => !o.done).sort((p, q) => p.key - q.key)[0]; r.inn = 0; ready.push(r); }
+      ready.sort((p, q) => p.key - q.key); const o = ready.shift(); if (o.done) continue;
+      o.done = true; res.push(o); o.out.forEach((q) => { if (!q.done && --q.inn === 0) ready.push(q); });
+    }
+    return res;
+  }
+
+  function moScene() {
+    const O = [];
+    const obj = (b, s) => O.push({ b, s });
+    const box = (x, y, z, w, d, h, m, ex) => obj([x, y, z, x + w, y + d, z + h], moBoxSvg(x, y, z, w, d, h, m) + (ex || ""));
+    const desk = (x, y, w, d) => { box(x + 0.06, y + 0.08, 0, 0.1, d - 0.16, 0.5, "m-dark"); box(x + w - 0.16, y + 0.08, 0, 0.1, d - 0.16, 0.5, "m-dark"); box(x, y, 0.5, w, d, 0.08, "m-desk"); };
+    const MZ0 = 0.66, MZ1 = 1.12;
+    // isi layar: fungsi (isX, p, u0, u1, v0, v1)
+    const dText = (X, p, u0, u1, v0, v1) => { let s = ""; for (let k = 0; k < 3; k++) { const v = v1 - 0.09 - k * 0.1; s += moL(X, p, [[u0 + 0.07, v], [u1 - 0.07 - (k % 2) * (u1 - u0) * 0.3, v]], "ln thin"); } return s; };
+    const dBars = (X, p, u0, u1, v0, v1) => [0.35, 0.6, 0.45, 0.8].map((h, i) => { const w = (u1 - u0) / 6, u = u0 + w * (0.7 + i * 1.2); return moQ(X, p, u, u + w * 0.8, v0 + 0.04, v0 + 0.04 + (v1 - v0 - 0.1) * h, i % 2 ? "c-blue" : "c-mint"); }).join("");
+    const dLine = (cls) => (X, p, u0, u1, v0, v1) => { const f = [0.25, 0.5, 0.38, 0.62, 0.55, 0.82]; return moL(X, p, f.map((y, i) => [u0 + 0.06 + (u1 - u0 - 0.12) * i / (f.length - 1), v0 + 0.05 + (v1 - v0 - 0.12) * y]), "ln thin " + cls); };
+    const dGauge = (X, p, u0, u1, v0, v1) => { const cu = (u0 + u1) / 2, cv = v0 + 0.06, r = Math.min((u1 - u0) / 2 - 0.06, v1 - v0 - 0.12); let s = "";
+      [["red", 180, 120], ["wait", 120, 60], ["mint", 60, 0]].forEach(([c, a0, a1]) => { const pts = []; for (let a = a0; a >= a1 - 0.1; a -= 10) pts.push([cu + r * Math.cos(a * Math.PI / 180), cv + r * Math.sin(a * Math.PI / 180)]); s += moL(X, p, pts, "ln " + c); });
+      return s + moL(X, p, [[cu, cv], [cu - r * 0.55, cv + r * 0.45]], "ln thin"); };
+    const monY = (x, y, w, sc, draw) => { box(x + w / 2 - 0.05, y + 0.01, 0.58, 0.1, 0.05, MZ0 - 0.58, "m-dark");
+      const p = y + 0.073, u0 = x + 0.05, u1 = x + w - 0.05, v0 = MZ0 + 0.05, v1 = MZ1 - 0.05;
+      box(x, y, MZ0, w, 0.07, MZ1 - MZ0, "m-dark", moQ(false, p, u0, u1, v0, v1, "scr " + sc) + (draw ? draw(false, p, u0, u1, v0, v1) : "")); };
+    const monX = (x, y, d, sc, draw) => { box(x + 0.01, y + d / 2 - 0.05, 0.58, 0.05, 0.1, MZ0 - 0.58, "m-dark");
+      const p = x + 0.073, u0 = y + 0.05, u1 = y + d - 0.05, v0 = MZ0 + 0.05, v1 = MZ1 - 0.05;
+      box(x, y, MZ0, 0.07, d, MZ1 - MZ0, "m-dark", moQ(true, p, u0, u1, v0, v1, "scr " + sc) + (draw ? draw(true, p, u0, u1, v0, v1) : "")); };
+    const chair = (x, y, back, m) => { m = m || "m-chair"; box(x + 0.2, y + 0.2, 0, 0.1, 0.1, 0.3, "m-dark"); box(x, y, 0.3, 0.5, 0.5, 0.1, m);
+      const B = { y1: [x, y + 0.42, 0.5, 0.08], y0: [x, y, 0.5, 0.08], x1: [x + 0.42, y, 0.08, 0.5], x0: [x, y, 0.08, 0.5] }[back]; if (B) box(B[0], B[1], 0.4, B[2], B[3], 0.48, m); };
+    const plant = (x, y, k) => { k = k || 1; const [px, py] = moP(x, y, 0.36 * k);
+      const lv = [[0, -13, 12], [-9.5, -7, 9.5], [9.5, -8, 9.5], [-5, -21, 9.5], [6, -23, 8.5], [0, -31, 7.5]].map(([dx, dy, r], i) => '<circle class="leaf' + (i % 2 ? " hi" : "") + '" cx="' + moF(px + dx * k) + '" cy="' + moF(py + dy * k) + '" r="' + moF(r * k) + '"/>').join("");
+      obj([x - 0.2 * k, y - 0.2 * k, 0, x + 0.2 * k, y + 0.2 * k, 1.3 * k], moBoxSvg(x - 0.17 * k, y - 0.17 * k, 0, 0.34 * k, 0.34 * k, 0.36 * k, "m-pot") + lv); };
+    const lamp = (x, y) => { const [bx, by] = moP(x, y, 0), [tx, ty] = moP(x, y, 1.55);
+      obj([x - 0.15, y - 0.15, 0, x + 0.15, y + 0.15, 1.85], '<ellipse class="sh" cx="' + moF(bx) + '" cy="' + moF(by) + '" rx="9" ry="4"/><line class="pole" x1="' + moF(bx) + '" y1="' + moF(by) + '" x2="' + moF(tx) + '" y2="' + moF(ty) + '"/>' +
+        '<path class="shade glow" d="M' + moF(tx - 8) + " " + moF(ty) + " L" + moF(tx + 8) + " " + moF(ty) + " L" + moF(tx + 5) + " " + moF(ty - 13) + " L" + moF(tx - 5) + " " + moF(ty - 13) + ' Z"/>'); };
+    const books = (X, p, a, b, rows) => { const C = ["c-blue", "c-mint", "c-lav", "c-peach", "c-cyan", "c-red", "c-text"]; let s = "", n = 0;
+      rows.forEach(([v0, v1]) => { let u = a + 0.06; for (;;) { const w = 0.07 + ((n * 7) % 5) * 0.017, h = (v1 - v0) * (0.7 + ((n * 3) % 4) * 0.08); if (u + w > b - 0.05) break; s += moQ(X, p, u, u + w, v0, v0 + h, C[n % C.length]); u += w + 0.014; n++; } });
+      return s; };
+    // ---------- dinding pemisah rendah (dipecah per petak agar urutan gambar tepat) ----------
+    const part = (X, at, from, to, doors, acOf) => { const cut = [from]; doors.forEach((d) => cut.push(d[0], d[1])); cut.push(to);
+      for (let i = 0; i < cut.length; i += 2) { let a = cut[i]; const b = cut[i + 1];
+        while (a < b - 1e-6) { const c = Math.min(b, Math.floor(a + 1 + 1e-6)), m = { t: "cap-" + acOf(a), l: "m-part", r: "m-part" };
+          if (X) box(at - 0.07, a, 0, 0.14, c - a, 1, m); else box(a, at - 0.07, 0, c - a, 0.14, 1, m); a = c; } } };
+    const acB = (x) => (x < 6 ? "blue" : x < 12 ? "mint" : "cyan"), acF = (x) => (x < 6 ? "lav" : x < 12 ? "blue" : "mint");
+    part(false, 6, 0, 18, [[2.4, 3.8], [10.3, 11.7], [14.6, 16.0]], acB);
+    part(false, 8, 0, 18, [[2.2, 3.6], [8.3, 9.7], [13.0, 14.4]], acF);
+    [6, 12].forEach((x) => { part(true, x, 0, 5.93, [], () => "lobby"); part(true, x, 8.07, 14, [], () => "lobby"); });
+
+    // ---------- NEWS ----------
+    desk(0.8, 1.25, 1.5, 0.75); monY(1.15, 1.32, 0.8, "", dText); chair(1.3, 2.15, "y1");
+    desk(2.9, 1.25, 1.5, 0.75); monY(3.25, 1.32, 0.8, "mint", dText); chair(3.4, 2.15, "y1");
+    desk(4.45, 2.85, 0.75, 1.5); monX(4.52, 3.2, 0.8, "", dText); chair(5.3, 3.35, "x1");
+    plant(5.55, 0.45); lamp(0.45, 5.5);
+    // ---------- RESEARCH ----------
+    box(6.45, 0.02, 0, 2.2, 0.42, 1.95, "m-shelf", books(false, 0.443, 6.45, 8.65, [[0.12, 0.52], [0.64, 1.02], [1.14, 1.52], [1.62, 1.88]]) + [0.6, 1.1, 1.6].map((z) => moL(false, 0.444, [[6.45, z], [8.65, z]], "ln dark")).join(""));
+    box(6.09, 2.05, 0, 0.4, 1.8, 1.05, "m-shelf", books(true, 6.493, 2.05, 3.85, [[0.1, 0.48], [0.58, 0.96]]) + moL(true, 6.494, [[2.05, 0.53], [3.85, 0.53]], "ln dark"));
+    desk(8.7, 1.45, 1.6, 0.75); monY(9.1, 1.52, 0.8, "mint", dBars); chair(9.25, 2.35, "y1");
+    desk(8.7, 3.55, 1.6, 0.75); monY(9.1, 3.62, 0.8, "", dLine("mint")); chair(9.25, 4.45, "y1");
+    plant(11.55, 0.45); lamp(11.6, 5.5);
+    // ---------- OWNERSHIP ----------
+    box(13.4, 2.8, 0, 0.3, 0.4, 0.5, "m-dark"); box(16.2, 2.8, 0, 0.3, 0.4, 0.5, "m-dark"); box(12.9, 2.35, 0.5, 4.0, 1.3, 0.08, "m-table");
+    monY(14.55, 2.5, 0.75, "cyan", dBars);
+    [13.3, 14.65, 16.0].forEach((x) => { chair(x, 1.6, "y0"); chair(x, 3.85, "y1"); });
+    plant(12.45, 0.45); lamp(17.55, 0.5);
+    // ---------- LOBBY: meja bundar hologram ----------
+    { const [px, py] = moP(9, 7, 0), [tx, ty] = moP(9, 7, 0.6), rx = 40, ry = 20, top = ty - 6;
+      let s = '<ellipse class="sh" cx="' + moF(px) + '" cy="' + moF(py) + '" rx="30" ry="14"/>' +
+        '<rect class="cyl-s" x="' + moF(px - 11) + '" y="' + moF(ty) + '" width="22" height="' + moF(py - ty) + '"/><ellipse class="cyl-s" cx="' + moF(px) + '" cy="' + moF(py) + '" rx="11" ry="5"/>' +
+        '<path class="cyl-s" d="M' + moF(px - rx) + " " + moF(top) + " L" + moF(px - rx) + " " + moF(ty) + " A" + rx + " " + ry + " 0 0 0 " + moF(px + rx) + " " + moF(ty) + " L" + moF(px + rx) + " " + moF(top) + " A" + rx + " " + ry + " 0 0 1 " + moF(px - rx) + " " + moF(top) + ' Z"/>' +
+        '<ellipse class="cyl-t" cx="' + moF(px) + '" cy="' + moF(top) + '" rx="' + rx + '" ry="' + ry + '"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top) + '" rx="' + (rx - 9) + '" ry="' + (ry - 4.5) + '"/>' +
+        '<path class="holo" d="M' + moF(px - 10) + " " + moF(top - 2) + " L" + moF(px + 10) + " " + moF(top - 2) + " L" + moF(px + 30) + " " + moF(top - 70) + " L" + moF(px - 30) + " " + moF(top - 70) + ' Z"/>' +
+        '<ellipse class="holo" cx="' + moF(px) + '" cy="' + moF(top - 70) + '" rx="30" ry="9"/>' +
+        '<g class="glow"><circle class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" r="14"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="6" ry="14"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="14" ry="5"/></g>' +
+        [[-18, -20], [16, -28], [-8, -58], [20, -52], [-22, -44], [4, -64]].map(([dx, dy]) => '<circle class="c-cyan" cx="' + moF(px + dx) + '" cy="' + moF(top + dy) + '" r="1.4"/>').join("");
+      obj([8.1, 6.1, 0, 9.9, 7.9, 2.6], s); }
+    plant(17.5, 6.45, 0.9);
+    // ---------- PSYCHOLOGY ----------
+    box(0.12, 9.4, 0, 0.28, 2.8, 0.95, "m-lav"); box(0.4, 9.4, 0, 0.62, 0.22, 0.62, "m-lav"); box(0.4, 11.98, 0, 0.62, 0.22, 0.62, "m-lav"); box(0.4, 9.62, 0, 0.62, 2.36, 0.42, "m-lav");
+    box(3.0, 9.7, 0, 0.85, 0.2, 0.95, "m-wood"); box(3.0, 9.9, 0, 0.85, 0.65, 0.42, "m-wood");
+    desk(3.7, 12.35, 1.7, 0.75); monY(4.15, 12.42, 0.8, "lav", dGauge); chair(4.3, 13.2, "y1");
+    plant(5.55, 8.45); lamp(0.45, 13.45);
+    // ---------- MACROECONOMY ----------
+    desk(7.1, 9.1, 2.5, 0.8); monY(7.35, 9.17, 0.95, "", dLine("mint")); monY(8.42, 9.17, 0.95, "warm", dLine("peach")); chair(8.15, 10.0, "y1");
+    { const [gx, gy] = moP(10.9, 9.35, 0), [hx, hy] = moP(10.9, 9.35, 1.05);
+      obj([10.6, 9.05, 0, 11.2, 9.65, 1.75], '<ellipse class="sh" cx="' + moF(gx) + '" cy="' + moF(gy) + '" rx="13" ry="5.5"/><ellipse class="cyl-s" cx="' + moF(gx) + '" cy="' + moF(gy - 2) + '" rx="10" ry="4.5"/>' +
+        '<line class="pole" x1="' + moF(gx) + '" y1="' + moF(gy - 2) + '" x2="' + moF(hx) + '" y2="' + moF(hy) + '"/><circle class="c-blue" cx="' + moF(hx) + '" cy="' + moF(hy - 14) + '" r="15"/>' +
+        '<path class="c-mint" d="M' + moF(hx - 9) + " " + moF(hy - 22) + " q6 -4 10 1 q3 5 -3 7 q-5 2 -7 -8 Z M" + moF(hx + 3) + " " + moF(hy - 9) + ' q6 -3 8 2 q-2 6 -8 3 Z"/>' +
+        '<ellipse class="holo-c" style="stroke:var(--mo-text);stroke-opacity:.35" cx="' + moF(hx) + '" cy="' + moF(hy - 14) + '" rx="6.5" ry="15"/><path class="pole" style="fill:none" d="M' + moF(hx - 18) + " " + moF(hy - 6) + " A18 18 0 0 0 " + moF(hx + 13) + " " + moF(hy - 28) + '"/>'); }
+    box(11.25, 11.3, 0, 0.6, 1.6, 0.95, "m-shelf", [0.32, 0.64].map((z) => moL(true, 11.853, [[11.3, z], [12.9, z]], "ln dark")).join("") + [0.16, 0.48, 0.8].map((z) => moL(true, 11.854, [[11.95, z], [12.25, z]], "ln thin")).join(""));
+    plant(6.45, 13.5); lamp(11.55, 13.55);
+    // ---------- LOUNGE ----------
+    box(14.6, 8.2, 0, 2.5, 0.7, 0.85, "m-counter", [15.2, 15.8, 16.4].map((u) => moL(false, 8.903, [[u, 0.08], [u, 0.78]], "ln dark thin")).join(""));
+    box(14.55, 8.15, 0.85, 2.6, 0.8, 0.06, "m-white");
+    box(14.85, 8.3, 0.91, 0.42, 0.38, 0.45, "m-dark", moQ(false, 8.683, 14.92, 15.2, 1.16, 1.3, "c-peach glow"));
+    box(15.6, 8.4, 0.91, 0.12, 0.12, 0.14, "m-white"); box(15.85, 8.42, 0.91, 0.12, 0.12, 0.14, "m-white");
+    box(17.2, 8.2, 0, 0.72, 0.72, 1.95, "m-white", moL(false, 8.923, [[17.2, 1.32], [17.92, 1.32]], "ln dark") + moL(false, 8.924, [[17.82, 1.45], [17.82, 1.8]], "ln dark") + moL(false, 8.924, [[17.82, 0.6], [17.82, 1.1]], "ln dark"));
+    box(12.12, 10.0, 0, 0.28, 2.6, 0.95, "m-mint"); box(12.4, 10.0, 0, 0.62, 0.22, 0.62, "m-mint"); box(12.4, 12.38, 0, 0.62, 0.22, 0.62, "m-mint"); box(12.4, 10.22, 0, 0.62, 2.16, 0.42, "m-mint");
+    { const cup = (x, y) => { const [cx, cy] = moP(x, y, 0.36); return '<rect class="c-text" x="' + moF(cx - 3.2) + '" y="' + moF(cy - 7) + '" width="6.4" height="7" rx="1.2"/><ellipse class="c-peach" cx="' + moF(cx) + '" cy="' + moF(cy - 7) + '" rx="3.2" ry="1.4"/>'; };
+      box(14.1, 10.9, 0, 1.3, 0.95, 0.36, "m-wood", cup(14.5, 11.2) + cup(15.0, 11.55)); }
+    box(16.1, 13.0, 0, 0.85, 0.2, 0.95, "m-wood"); box(16.1, 12.35, 0, 0.85, 0.65, 0.42, "m-wood");
+    plant(17.55, 13.5); plant(12.45, 13.5, 0.9); lamp(17.6, 10.4);
+
+    // ---------- agen ----------
+    Object.keys(MO_AG).forEach((k) => { const a = MO_AG[k], [x, y] = a.at, [px, py] = moP(x, y, 0);
+      obj([x - 0.25, y - 0.25, 0, x + 0.25, y + 0.25, 1.95], '<g class="agent" data-ag="' + k + '"' + (a.v ? ' data-go="' + a.v + '" tabindex="0" role="link"' : "") + ' transform="translate(' + moF(px) + " " + moF(py) + ')"><title></title>' + moChar(k) + "</g>"); });
+
+    // ---------- susun: alas, lantai, karpet, dinding, objek berurutan ----------
+    let s = '<defs><filter id="mo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="mo-sc">';
+    s += moBoxSvg(-0.22, -0.22, -0.42, 18.22, 14.22, 0.42, "m-slab");
+    MO_ROOMS.forEach((r) => { s += moPoly([[r.x0, r.y0], [r.x1, r.y0], [r.x1, r.y1], [r.x0, r.y1]], r.fl); });
+    let g = ""; for (let i = 1; i < 18; i++) g += "M" + moPt(i, 0) + "L" + moPt(i, 14); for (let j = 1; j < 14; j++) g += "M" + moPt(0, j) + "L" + moPt(18, j);
+    s += '<path class="grid" d="' + g + '"/>';
+    const rug = (x0, y0, x1, y1, c) => moPoly([[x0, y0, 0.005], [x1, y0, 0.005], [x1, y1, 0.005], [x0, y1, 0.005]], c);
+    s += rug(1.0, 2.8, 4.25, 5.2, "rug-blue") + rug(0.3, 6.35, 17.7, 7.65, "rug-lobby") + rug(1.3, 9.3, 4.9, 12.2, "rug-lav") + rug(7.0, 10.25, 10.8, 12.9, "rug-blue") + rug(13.5, 10.35, 16.3, 12.85, "rug-mint") + rug(13.2, 1.3, 17.6, 4.9, "rug-red");
+    const WH = 2.6;
+    [[-0.22, 6, "blue"], [6, 12, "mint"], [12, 18, "cyan"]].forEach(([a, b, c]) => { s += moBoxSvg(a, -0.22, 0, b - a, 0.22, WH, { t: "cap-" + c, l: "w-" + c, r: "w-" + c }); });
+    // dinding belakang: 3 TV berita, papan tulis grafik batang, layar pie kepemilikan
+    [[0.8, 2.25, "tv"], [2.45, 3.9, "tv mint"], [4.1, 5.55, "tv"]].forEach(([a, b, c]) => {
+      s += moQ(false, 0.004, a - 0.07, b + 0.07, 0.98, 2.07, "c-bg") + moQ(false, 0.008, a, b, 1.05, 2.0, c + " glow");
+      for (let k = 0; k < 3; k++) { const v = 1.78 - k * 0.22; s += moL(false, 0.01, [[a + 0.14, v], [b - 0.14 - (k % 2) * 0.4, v]], "ln" + (k ? " thin" : "")); } });
+    s += moQ(false, 0.004, 8.9, 11.5, 0.9, 2.2, "c-muted") + moQ(false, 0.008, 8.97, 11.43, 0.96, 2.14, "board");
+    [0.3, 0.52, 0.42, 0.72, 0.9].forEach((h, i) => { const u = 9.25 + i * 0.42; s += moQ(false, 0.01, u, u + 0.26, 1.08, 1.08 + h, i % 2 ? "c-blue" : "c-mint"); });
+    s += moL(false, 0.012, [[9.2, 1.06], [11.25, 1.06]], "ln dark thin") + moL(false, 0.012, [[9.3, 1.5], [9.8, 1.62], [10.3, 1.55], [10.8, 1.86], [11.2, 2.0]], "ln peach thin");
+    s += moQ(false, 0.004, 12.75, 14.95, 0.85, 2.15, "c-bg") + moQ(false, 0.008, 12.82, 14.88, 0.92, 2.08, "scr cyan glow");
+    [[0, 0.42, "c-cyan"], [0.42, 0.66, "c-blue"], [0.66, 0.85, "c-mint"], [0.85, 1, "c-peach"]].forEach(([a, b, c]) => {
+      const pts = [[13.55, 0.012, 1.5]]; for (let t = a; t <= b + 1e-9; t += 0.02) { const an = Math.PI / 2 - t * 2 * Math.PI; pts.push([13.55 + 0.48 * Math.cos(an), 0.012, 1.5 + 0.48 * Math.sin(an)]); } s += moPoly(pts, c); });
+    [["c-cyan", 1.82], ["c-blue", 1.6], ["c-mint", 1.38], ["c-peach", 1.16]].forEach(([c, v]) => { s += moQ(false, 0.012, 14.2, 14.32, v - 0.06, v + 0.06, c) + moL(false, 0.012, [[14.42, v], [14.75, v]], "ln thin"); });
+    s += moQ(false, 0.004, 15.3, 17.5, 0.95, 2.05, "c-bg") + moQ(false, 0.008, 15.37, 17.43, 1.02, 1.98, "scr glow") + moL(false, 0.012, [[15.5, 1.2], [15.9, 1.45], [16.3, 1.35], [16.7, 1.7], [17.25, 1.8]], "ln cyan");
+    [[0, 6, "blue"], [6, 8, "lobby"], [8, 14, "lav"]].forEach(([a, b, c]) => { s += moBoxSvg(-0.22, a, 0, 0.22, b - a, WH, { t: "cap-" + c, l: "w-" + c, r: "w-" + c }); });
+    // dinding kiri: jendela, pintu masuk lobi
+    [[1.0, 2.4], [3.4, 4.8], [9.0, 10.4], [11.6, 13.0]].forEach(([a, b]) => { s += moQ(true, 0.004, a, b, 0.95, 2.15, "win") + moL(true, 0.008, [[(a + b) / 2, 0.95], [(a + b) / 2, 2.15]], "ln thin") + moL(true, 0.008, [[a, 1.55], [b, 1.55]], "ln thin"); });
+    s += moQ(true, 0.004, 6.35, 7.65, 0, 1.95, "c-bg") + moQ(true, 0.008, 6.45, 6.97, 0.06, 1.86, "win") + moQ(true, 0.008, 7.03, 7.55, 0.06, 1.86, "win");
+    s += moOrder(O).map((o) => o.s).join("") + '</g><g id="mo-ov"></g>';
+    return s;
+  }
+
+  // ---------- data: waktu, status agen, umpan aktivitas ----------
+  const moMs = (s) => (!s ? NaN : Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T00:00:00+07:00" : s));
+  const MO_MON = { id: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+  const moJkt = (ms) => new Date(ms + 7 * 3600e3);
+  const moHM = (ms) => { const d = moJkt(ms); return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); };
+  const moDay = (ms) => { const d = moJkt(ms); return d.getUTCDate() + " " + MO_MON[moLang()][d.getUTCMonth()]; };
+  const moMonY = (s) => { const d = moJkt(moMs(String(s).slice(0, 10))); return isNaN(d) ? String(s) : MO_MON[moLang()][d.getUTCMonth()] + " " + d.getUTCFullYear(); };
+  const moSameDay = (ms) => moJkt(ms).toISOString().slice(0, 10) === moJkt(Date.now()).toISOString().slice(0, 10);
+  const moWhen = (ms, dateOnly) => (!Number.isFinite(ms) ? "" : dateOnly ? moDay(ms) : moSameDay(ms) ? moHM(ms) : moDay(ms));
+  const moCut = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
+  const MO_ZN = { id: ["Ketakutan Ekstrem", "Takut", "Netral", "Serakah", "Serakah Ekstrem"], en: ["Extreme Fear", "Fear", "Neutral", "Greed", "Extreme Greed"] };
+  function moAgents() {
+    const D = MO.D, now = Date.now(), H = 3600e3, R = [];
+    const lv = D.live, tn = moMs(lv && lv.updated), nt = lv && Array.isArray(lv.topics) ? lv.topics.length : 0;
+    R.push({ k: "news", t: tn, st: lv && now - tn < 30 * 60e3 ? "on" : "idle", task: lv ? moT("Pantau " + nt + " topik 24 jam", "Tracking " + nt + " topics, 24h") : moT("Data berita belum termuat", "News data not loaded") });
+    const it = ((D.riset && D.riset.items) || []).slice().sort((a, b) => moMs(b.at) - moMs(a.at)), ls = it[0];
+    let pend = {}; try { pend = JSON.parse(localStorage.getItem("top30.risetPending") || "{}") || {}; } catch (e) {}
+    const pk = Object.keys(pend)[0], tr = ls ? moMs(ls.at) : NaN;
+    R.push({ k: "research", t: tr, st: pk || now - tr < 72 * H ? "on" : "idle", task: pk ? moT("Menyusun riset " + pk, "Writing " + pk + " research") : ls ? moT("Riset " + ls.kode + " · " + moDay(tr), ls.kode + " research · " + moDay(tr)) : moT("Belum ada riset", "No research yet") });
+    const mc = D.macro, tm = moMs(mc && mc.updated), today = moJkt(now).toISOString().slice(0, 10);
+    const nx = mc && mc.id && (mc.id.calendar || []).filter((c) => c && c.date >= today).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+    const ev = nx ? String(nx.event || nx.name || "").replace(/\s*\(.*?\)/g, "").replace(/^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\s+/i, "").trim() : "";
+    R.push({ k: "macro", t: tm, dateOnly: true, st: mc && now - tm < 48 * H ? "on" : "idle", task: nx ? moDay(moMs(nx.date)) + " · " + ev : moT("Pantau indikator harian", "Tracking daily indicators") });
+    const fg = D.fng, tf = moMs(fg && fg.generated_at), sc = fg && fg.composite ? Math.round(fg.composite.score) : null;
+    R.push({ k: "psych", t: tf, st: fg && now - tf < 5 * 24 * H ? "on" : "idle", task: sc != null ? "Fear & Greed: " + sc : moT("Data sentimen belum ada", "No sentiment data yet") });
+    const ow = D.own;
+    R.push({ k: "ownership", t: ow ? moMs(ow.at) : NaN, st: !ow ? "wait" : now - moMs(String(ow.periode).slice(0, 10)) < 62 * 24 * H ? "on" : "idle", task: ow ? "KSEI ≥" + (ow.ambang || 1) + "% · " + moMonY(ow.periode) : moT("Menunggu impor KSEI", "Awaiting KSEI import") });
+    const act = R.filter((a) => a.st === "on").length, wt = R.find((a) => a.st === "wait"), ts = R.map((a) => a.t).filter(Number.isFinite);
+    R.push({ k: "orch", t: ts.length ? Math.max(...ts) : NaN, st: act ? "on" : "idle", task: wt ? moT("Menunggu impor KSEI", "Waiting for KSEI import") : moT(act + " dari 5 agen aktif", act + " of 5 agents active") });
+    return R;
+  }
+  function moFeedItems() {
+    const D = MO.D, E = [];
+    if (D.live) { const n = Array.isArray(D.live.topics) ? D.live.topics.length : 0; E.push({ t: moMs(D.live.updated), v: "news", c: "blue", tx: moT("Berita: " + n + " topik diperbarui", "News: " + n + " topics refreshed") }); }
+    ((D.riset && D.riset.items) || []).slice().sort((a, b) => moMs(b.at) - moMs(a.at)).slice(0, 2).forEach((x) => E.push({ t: moMs(x.at), v: "research", c: "mint", tx: moT("Riset: laporan " + x.kode + " selesai", "Research: " + x.kode + " report done") }));
+    if (D.fng && D.fng.composite) { const sc = Math.round(D.fng.composite.score), zi = Math.min(4, Math.max(0, Math.floor(sc / 20))); E.push({ t: moMs(D.fng.generated_at), v: "psych", c: "lav", tx: moT("Psikologi: Fear & Greed " + sc + " (" + MO_ZN.id[zi] + ")", "Psychology: Fear & Greed " + sc + " (" + MO_ZN.en[zi] + ")") }); }
+    if (D.kom && D.kom.asOf) E.push({ t: moMs(D.kom.asOf), v: "macro", c: "peach", tx: moT("Makro: harga komoditas diperbarui", "Macro: commodity prices refreshed") });
+    if (D.macro && D.macro.updated) E.push({ t: moMs(D.macro.updated), d: true, v: "macro", c: "blue", tx: moT("Makro: indikator harian diperbarui", "Macro: daily indicators refreshed") });
+    if (D.own) E.push({ t: moMs(D.own.at), v: "ownership", c: "cyan", tx: moT("Kepemilikan: data KSEI " + moMonY(D.own.periode) + " diimpor", "Ownership: KSEI " + moMonY(D.own.periode) + " data imported") });
+    return E.filter((e) => Number.isFinite(e.t)).sort((a, b) => b.t - a.t).slice(0, 5);
+  }
+  async function moLoad() {
+    const g = (u) => getJSON(u).catch(() => null);
+    const [live, riset, macro, fng, kom] = await Promise.all([g("data/live.json"), g("data/riset/index.json"), g("data/macro_live.json"), g("data/fng.json"), g("data/komoditas.json")]);
+    let own = null;
+    try { const all = await owIDB.all(); own = (all || []).filter((x) => x && x.periode && x.id !== "server" && !String(x.id).startsWith("foto|")).sort((a, b) => (a.periode < b.periode ? 1 : -1))[0] || null; } catch (e) {}
+    MO.D = { live, riset, macro, fng, kom, own }; moRender();
+  }
+
+  // ---------- tampilan ----------
+  function moGauge(score) {
+    const cx = 66, cy = 70, r = 52, P = (v, rr) => [cx + rr * Math.cos(Math.PI + v / 100 * Math.PI), cy + rr * Math.sin(Math.PI + v / 100 * Math.PI)];
+    let s = '<svg viewBox="0 0 132 78" aria-hidden="true">';
+    for (let i = 0; i < 5; i++) { const a = P(i * 20 + (i ? 1.3 : 0), r), b = P(i * 20 + 20 - (i < 4 ? 1.3 : 0), r); s += '<path d="M' + moF(a[0]) + " " + moF(a[1]) + " A" + r + " " + r + " 0 0 1 " + moF(b[0]) + " " + moF(b[1]) + '" fill="none" stroke="' + FG_COLORS[i] + '" stroke-width="12"/>'; }
+    if (score != null) { const n = P(Math.max(0, Math.min(100, score)), r - 17); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + moF(n[0]) + '" y2="' + moF(n[1]) + '" style="stroke:var(--mo-text)" stroke-width="3.4" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="5.5" style="fill:var(--mo-text)"/>'; }
+    return s + "</svg>";
+  }
+  function moRender() {
+    if (!$("view-office")) return;
+    const A = moAgents(), lang = moLang(), li = lang === "en" ? 1 : 0, SN = { on: moT("bekerja", "working"), idle: "idle", wait: moT("menunggu", "waiting") };
+    MO.ag = A;
+    $("mo-sub").textContent = moT("Kantor virtual multi-agen · status dari data terbaru tiap halaman", "Multi-agent virtual office · status from each page's latest data");
+    $("mo-foot").textContent = moT("Ilustrasi status agen. Bukan nasihat investasi.", "Illustration of agent status. Not investment advice.");
+    $("mo-svg-t").textContent = moT("Denah Market Office: tujuh ruangan dan enam agen", "Market Office floor plan: seven rooms and six agents");
+    [["mo-zi", "Perbesar", "Zoom in"], ["mo-zo", "Perkecil", "Zoom out"], ["mo-zr", "Atur ulang tampilan", "Reset view"], ["mo-lb", "Tampilkan label", "Show labels"]].forEach(([id, a, b]) => { const e = $(id); e.setAttribute("aria-label", moT(a, b)); e.title = moT(a, b); });
+    $("mo-ctl").setAttribute("aria-label", moT("Kontrol denah", "Floor plan controls"));
+    // Fear & Greed
+    const fg = MO.D.fng, sc = fg && fg.composite ? Math.round(fg.composite.score) : null, zi = sc == null ? 0 : Math.min(4, Math.max(0, Math.floor(sc / 20)));
+    const pv = fg && fg.composite && Number.isFinite(+fg.composite.prev) ? Math.round(+fg.composite.prev) : null;
+    $("mo-fg").innerHTML = '<p class="mo-k">Fear &amp; Greed</p><div class="mo-fg-row">' + moGauge(sc) + "<div>" +
+      (sc == null ? '<span class="mo-fg-z">' + moT("Data belum tersedia", "No data yet") + "</span>" :
+        '<b class="mo-fg-n" style="color:' + FG_COLORS[zi] + '">' + sc + '</b><span class="mo-fg-z">' + esc(MO_ZN[lang][zi]) + '</span><span class="mo-fg-d">' +
+        esc(pv != null && pv !== sc ? moT((pv > sc ? "turun dari " : "naik dari ") + pv, (pv > sc ? "down from " : "up from ") + pv) : moT("data per ", "data as of ") + moDay(moMs(fg.as_of))) + "</span>") + "</div></div>";
+    $("mo-fg").setAttribute("aria-label", moT("Buka halaman Psikologi", "Open the Psychology page"));
+    // Live feed
+    const F = moFeedItems();
+    $("mo-feed").innerHTML = '<p class="mo-k">Live feed</p>' + (F.length ? "<ul>" + F.map((e) => '<li><button type="button" data-go="' + e.v + '"><span class="d mo-dot-' + e.c + '" aria-hidden="true"></span><span class="mo-tx">' + esc(e.tx) + "</span><time>" + esc(moWhen(e.t, e.d)) + "</time></button></li>").join("") + "</ul>" : '<p class="mo-empty">' + moT("Belum ada aktivitas yang termuat.", "No activity loaded yet.") + "</p>");
+    // Sidebar
+    document.querySelectorAll(".tabbar .tb").forEach((b) => { const a = A.find((x) => x.k === b.dataset.view), sub = b.querySelector(".tb-sub"), dot = b.querySelector(".tb-dot"); if (!a || !sub) return;
+      sub.textContent = MO_AG[a.k].role[li] + " · " + a.task; dot.className = "tb-dot is-" + a.st; dot.title = SN[a.st]; });
+    const act = A.filter((a) => a.st === "on").length, orch = A.find((a) => a.k === "orch");
+    $("mo-ag").hidden = false;
+    $("mo-ag").innerHTML = '<p class="mo-k">' + moT("Status agen", "Agent status") + '</p><div class="mo-ag-n"><span><b>' + act + "</b>" + moT("aktif", "active") + "</span><span><b>" + (A.length - act) + "</b>idle</span></div>" +
+      '<div class="mo-bar" role="img" aria-label="' + act + "/" + A.length + '"><i style="width:' + Math.round(act / A.length * 100) + '%"></i></div><p>Orchestrator: ' + esc(orch.task) + "</p>" +
+      (Number.isFinite(orch.t) ? "<p>" + moT("Update terakhir ", "Last update ") + (moSameDay(orch.t) ? moHM(orch.t) : moDay(orch.t) + ", " + moHM(orch.t)) + " WIB</p>" : "");
+    // Label, mchip dan bubble di denah
+    if (!MO.built) return;
+    let s = "";
+    MO_ROOMS.forEach((r) => { const [x, y] = moP(r.lb[0], r.lb[1], 0);
+      s += '<g class="mpill lbl ' + (r.v ? "room" : "") + '" transform="translate(' + moF(x) + " " + moF(y) + ')"' + (r.v ? ' data-go="' + r.v + '" tabindex="0" role="link" aria-label="' + esc(moT("Buka halaman ", "Open page ") + r.n[li]) + '"' : "") +
+        '><rect class="ac-' + r.ac + '" y="-11.5" height="23" rx="11.5" width="0"/><text y="4.3" text-anchor="middle">' + esc(r.n[li]) + "</text></g>"; });
+    A.forEach((a) => { const m = MO_AG[a.k], [x, y] = moP(m.at[0], m.at[1], 0);
+      s += '<g class="lbl" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/><circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
+        '<g class="bub" transform="translate(0 -104)"><path d="M-4.5 9 L0 14.5 L4.5 9 Z"/><rect y="-10" height="20" rx="10" width="0"/><text y="3.6" text-anchor="middle">' + esc(moCut(a.task, 28)) + "</text></g></g>";
+      const g = document.querySelector('#mo-svg [data-ag="' + a.k + '"]'); if (g) { const t = m.role[li] + " · " + a.task + " · " + SN[a.st]; g.querySelector("title").textContent = t; if (m.v) g.setAttribute("aria-label", t); } });
+    $("mo-ov").innerHTML = s; moFit();
+  }
+  function moFit() {
+    const svg = $("mo-svg"); if (!svg || !MO.built || !svg.getBoundingClientRect().width) return;
+    svg.querySelectorAll("#mo-ov .mpill").forEach((g) => { const w = g.querySelector("text").getComputedTextLength() + 28, r = g.querySelector("rect"); r.setAttribute("x", moF(-w / 2)); r.setAttribute("width", moF(w)); });
+    svg.querySelectorAll("#mo-ov .mchip").forEach((g) => { const t = g.querySelector("text"), w = t.getComputedTextLength() + 30, r = g.querySelector("rect");
+      r.setAttribute("x", moF(-w / 2)); r.setAttribute("width", moF(w)); g.querySelector("circle").setAttribute("cx", moF(-w / 2 + 11)); t.setAttribute("x", moF(-w / 2 + 19)); });
+    svg.querySelectorAll("#mo-ov .bub").forEach((g) => { const w = g.querySelector("text").getComputedTextLength() + 22, r = g.querySelector("rect"); r.setAttribute("x", moF(-w / 2)); r.setAttribute("width", moF(w)); });
+  }
+  // ---------- zoom dan geser ----------
+  const moBaseVB = () => (matchMedia("(min-width: 1024px)").matches ? [0, 10, 1224, 680] : [0, 10, 1104, 680]);
+  const moSetVB = (v) => { MO.vb = v; $("mo-svg").setAttribute("viewBox", v.map(moF).join(" ")); };
+  function moClampVB(v) { const [X, Y, W, H] = MO.vb0; v[0] = Math.min(Math.max(v[0], X), X + W - v[2]); v[1] = Math.min(Math.max(v[1], Y), Y + H - v[3]); return v; }
+  function moZoom(f) { const [x, y, w, h] = MO.vb, W = MO.vb0[2], nw = Math.min(W, Math.max(W / 3, w / f)), k = nw / w, cx = x + w / 2, cy = y + h / 2; moSetVB(moClampVB([cx - (cx - x) * k, cy - (cy - y) * k, nw, h * k])); $("mo-svg").classList.toggle("grab", nw < W - 1); }
+  function moBuild() {
+    if (MO.built) return; const svg = $("mo-svg");
+    svg.insertAdjacentHTML("beforeend", moScene()); MO.built = true; MO.vb0 = moBaseVB(); moSetVB(MO.vb0.slice());
+    svg.addEventListener("click", (e) => { if (MO.moved) return; const g = e.target.closest("[data-go]"); if (g) setView(g.dataset.go); });
+    svg.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); setView(g.dataset.go); } });
+    svg.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || MO.vb[2] >= MO.vb0[2] - 1) return; MO.drag = { x: e.clientX, y: e.clientY, v: MO.vb.slice() }; MO.moved = false; svg.setPointerCapture(e.pointerId); svg.classList.add("drag"); });
+    svg.addEventListener("pointermove", (e) => { const d = MO.drag; if (!d) return; const r = svg.getBoundingClientRect(), k = Math.max(d.v[2] / r.width, d.v[3] / r.height), dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) MO.moved = true; moSetVB(moClampVB([d.v[0] - dx * k, d.v[1] - dy * k, d.v[2], d.v[3]])); });
+    const end = () => { if (!MO.drag) return; MO.drag = null; svg.classList.remove("drag"); setTimeout(() => { MO.moved = false; }, 0); };
+    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+    $("mo-zi").addEventListener("click", () => moZoom(1.3)); $("mo-zo").addEventListener("click", () => moZoom(1 / 1.3));
+    $("mo-zr").addEventListener("click", () => { moSetVB(MO.vb0.slice()); svg.classList.remove("grab"); });
+    $("mo-lb").addEventListener("click", () => { MO.labels = !MO.labels; svg.classList.toggle("nolabel", !MO.labels); $("mo-lb").setAttribute("aria-pressed", String(MO.labels)); });
+    $("mo-fg").addEventListener("click", () => setView("psych"));
+    $("mo-feed").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) setView(b.dataset.go); });
+    matchMedia("(min-width: 1024px)").addEventListener("change", () => { MO.vb0 = moBaseVB(); moSetVB(MO.vb0.slice()); });
+  }
+  function moShow() {
+    moBuild(); moRender();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moFit);
+    const v = $("mo-view"); if (v && v.scrollWidth > v.clientWidth) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2;
+  }
+  function moSideInit() {
+    document.querySelectorAll(".tabbar .tb").forEach((b) => { if (b.querySelector(".tb-tx")) return;
+      const tx = document.createElement("span"); tx.className = "tb-tx";
+      [...b.childNodes].filter((n) => !(n.nodeType === 1 && n.tagName.toLowerCase() === "svg")).forEach((n) => tx.appendChild(n));
+      const sub = document.createElement("span"); sub.className = "tb-sub"; sub.setAttribute("data-no-i18n", ""); tx.appendChild(sub); b.appendChild(tx);
+      const dot = document.createElement("i"); dot.className = "tb-dot"; dot.setAttribute("aria-hidden", "true"); b.appendChild(dot); });
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-go-home]")) setView("office"); });
+    document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-go-home]")) { e.preventDefault(); setView("office"); } });
+    new MutationObserver(() => moRender()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+
   function setView(v) {
-    $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-report").hidden = v !== "report";
+    $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
     document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" ? "research" : v) ? "page" : "false"));
     if (v === "research") renderResearch();
@@ -4327,6 +4886,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
     if (v === "psych") showFng();
     if (v === "macro") showMacro();
     if (v === "ownership") showOwnership();
+    if (v === "office") moShow();
     window.scrollTo(0, 0);
   }
   document.querySelector(".tabbar").addEventListener("click", (e) => { const b = e.target.closest(".tb"); if (b) setView(b.dataset.view); });
@@ -4754,6 +5314,8 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
   setInterval(tickProgress, 3000);
   setInterval(() => { if (document.visibilityState === "visible") loadRiset(); }, 30000);
   loadRiset();
+  moSideInit(); moShow(); moLoad();
+  setInterval(() => { if (document.visibilityState === "visible") moLoad(); }, 3 * 60 * 1000);
   // ===== Autocomplete saham BEI =====
   let EMITEN = null, emitenLoading = null, acItems = [], acIdx = -1, acTimer = null;
   const acInput = $("rs-q"), acList = $("ac-list");
