@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-05T09:27:59+07:00",
+ "updated": "2026-12-05T09:30:59+07:00",
  "window": {
-  "start": "2026-12-04T09:27:59+07:00",
-  "end": "2026-12-05T09:27:59+07:00",
+  "start": "2026-12-04T09:30:59+07:00",
+  "end": "2026-12-05T09:30:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 117
+   "items": 119
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 79
+   "items": 78
   },
   "Investor.id": {
    "via": "google",
-   "items": 97
+   "items": 46,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -589,42 +592,6 @@
    ]
   },
   {
-   "id": "076afd4dbf80",
-   "title": "RKAB 2027 Dipangkas: Pasar Nikel Lebih Terdampak dari Batu Bara",
-   "category": "Kinerja",
-   "tickers": [
-    "RKAB"
-   ],
-   "summary": "Pengetatan kuota produksi dalam RKAB 2027 secara struktural dinilai akan lebih memengaruhi pasar nikel dibandingkan dengan batu bara.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-04T09:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129707/rkab-2027-dipangkas-pasar-nikel-lebih-terdampak-dari-batu-bara",
-     "title": "RKAB 2027 Dipangkas: Pasar Nikel Lebih Terdampak dari Batu Bara"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-04T10:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129713/rkab-nikel-2027-pengajuan-capai-750-juta-ton-kuota-250-juta-ton",
-     "title": "RKAB Nikel 2027: Pengajuan Capai 750 Juta Ton, Kuota 250 Juta Ton"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-04T10:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129716/pengetatan-kuota-rkab-2027-ancam-margin-smelter-nikel-ri",
-     "title": "Pengetatan Kuota RKAB 2027 Ancam Margin Smelter Nikel RI"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-04T12:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129720/rkab-2027-ditekan-nikel-berpeluang-pulih-ke-us-18-000-us-19-000",
-     "title": "RKAB 2027 Ditekan, Nikel Berpeluang Pulih ke US$18.000—US$19.000"
-    }
-   ]
-  },
-  {
    "id": "da2f189781dd",
    "title": "Harta Djaya (MEJA) Bidik Produksi Batubara 2 Juta Ton pada 2027",
    "category": "Kinerja",
@@ -651,6 +618,36 @@
      "time": "2026-12-05T07:41:56+07:00",
      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5XRlFMZDRIUjF6NmZVOG5OX1NVZkYyWFA0eDdnX05PRTc3ck82V3VtU21JaXBYdXdJNTRBMkdwdDBtN2dUVnM4QUpyOGY0Y0JMN3c5SmtydENvbi1pektFVnBFTTNxT0RodEJDaW5qZmxHSkZJUmRV?oc=5",
      "title": "MEJA Siap Masuk ke Bisnis Batubara"
+    }
+   ]
+  },
+  {
+   "id": "198809f38d26",
+   "title": "RKAB Nikel 2027: Pengajuan Capai 750 Juta Ton, Kuota 250 Juta Ton",
+   "category": "Kinerja",
+   "tickers": [
+    "RKAB"
+   ],
+   "summary": "Terdapat ketimpangan mencolok antara ambisi produksi para penambang nikel dengan batasan kuota yang akan disetujui pemerintah pada 2027.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-04T10:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129713/rkab-nikel-2027-pengajuan-capai-750-juta-ton-kuota-250-juta-ton",
+     "title": "RKAB Nikel 2027: Pengajuan Capai 750 Juta Ton, Kuota 250 Juta Ton"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-04T10:50:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129716/pengetatan-kuota-rkab-2027-ancam-margin-smelter-nikel-ri",
+     "title": "Pengetatan Kuota RKAB 2027 Ancam Margin Smelter Nikel RI"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-04T12:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129720/rkab-2027-ditekan-nikel-berpeluang-pulih-ke-us-18-000-us-19-000",
+     "title": "RKAB 2027 Ditekan, Nikel Berpeluang Pulih ke US$18.000—US$19.000"
     }
    ]
   },
@@ -1927,6 +1924,22 @@
      "time": "2026-12-04T09:43:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE41bWlzNFJMZ2l4SG9DcURVd04yZFRkYzdwZEtUWWRCVkZnM0E2dnVGaWR1VDVOQjA5X0tLX2ozd3MyOUdXY2ZteWFWRmY5VFc3Nkp6MHoyc2xJWmVMVTNXdEZmNDFqSUVMUURob3Jn?oc=5",
      "title": "Masa Genting Saham Adaro (AADI)"
+    }
+   ]
+  },
+  {
+   "id": "76088c1ac70f",
+   "title": "Intip Strategi CIO Makmur Stefanus Dennis saat Berinvestasi di Saham Internasional",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-05T09:27:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObVJSSG9VSWhwcjlpNFdvZDFvY3pSY2R0T0cwRnZwLWczWEk3LWNaNzVEX3hzbTJia09iRldnNXZZVlF6ZmNIMkYweHd2b2hkZzQ4c2xFN0FyNmt3V1FmWEhlbGxYdGpDNlhfeHJHTkZmTHJkQVowamRwUzFoTk5KbjFzcmV3d2FiZ09TQ25tcEE2QVc3TFo3T1dOZE53bjFlaGdtcGxteHZVM1FnNVNrOVlUc1ZjcmM?oc=5",
+     "title": "Intip Strategi CIO Makmur Stefanus Dennis saat Berinvestasi di Saham Internasional"
     }
    ]
   },
