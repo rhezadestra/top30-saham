@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-06T16:58:59+07:00",
+ "updated": "2026-12-06T17:02:00+07:00",
  "window": {
-  "start": "2026-12-05T16:58:59+07:00",
-  "end": "2026-12-06T16:58:59+07:00",
+  "start": "2026-12-05T17:02:00+07:00",
+  "end": "2026-12-06T17:02:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 73
+   "items": 55,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,15 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 56
+   "items": 19,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 61
+   "items": 62
   }
  },
  "prevAt": "2026-12-06T16:13:59+07:00",
@@ -232,6 +239,30 @@
      "time": "2026-12-06T07:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQY2ZubHJVV0JmOHp6Mm9RUnJYY3hMUVNmVGtiTzUyUGFEMzBEUERFWDNkNVotczJfVXgtY1BLV0FDdS01Qk44MTNXTEhkMHpxXzUzRUkyRkVMODlqRDBUTzBJUWRhbXoxX1VEZGVXX25SaUpkTUpIemFCdjVDSll3dFUzZS04RTJmUThyV3A3NzVEazd2UFNmMEZNMXNHQ2ZPNF9PbtIBqgFBVV95cUxOdUtmZFRpUE9la3llVUp3T0luRzRqcFZIWkZvNlh0RnpqU3lXWGxYYkR1d29xaDhrWTZsSWJRTkV4M2pPLTR2U1c4MjBXT2NZVm9Sa0xtNDMtUFNYVmZvcTB0V3IwS1U4Qk55b2pkLVo3c21USHRZekplenVSbjZrX2JEZF9xS3dPUlZrZW1DaWliS3pYQUpzci1vM0oyRDF2NHg1cUZBdXJVUQ?oc=5",
      "title": "Champion (IGAR) Delisting dari BEI, Tawarkan Harga Buyback Premium"
+    }
+   ]
+  },
+  {
+   "id": "74f55668d86e",
+   "title": "Bank BSI (BRIS) Targetkan Buka Cabang di Jeddah pada Mei 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "BRIS"
+   ],
+   "summary": "PT Bank Syariah Indonesia Tbk (BRIS) atau BSI menargetkan pembukaan kantor cabang penuh di Jeddah, Arab Saudi, pada Mei 2027. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-05T17:40:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUFc0eEhEQmo3UE5yTkEtazdhZTVTYzI5REdVOFZmNjZHdEtfU1RXWlZXa25Tc181Y2lmRmswdVo3dTlwLVhrMVdzY2VXblZMeUVYeGhSWWVlbjE3OXJrTkFPZWFscWpEc2lra0NoRXlLZDNYVTIzTGJPVHl2QkRiaWh2QjBCWVhPRUE4V0JXbkRuenBmbDZNM3lGWmFUMXFESXNqV0ZQYkpacGF1QVA5RENGUQ?oc=5",
+     "title": "Bank BSI (BRIS) Targetkan Buka Cabang di Jeddah pada Mei 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-06T17:00:00+07:00",
+     "url": "https://www.idxchannel.com/syariah/bsi-bris-targetkan-buka-kantor-cabang-penuh-di-jeddah-pada-mei-2027",
+     "title": "BSI (BRIS) Targetkan Buka Kantor Cabang Penuh di Jeddah pada Mei 2027"
     }
    ]
   },
@@ -920,24 +951,6 @@
      "time": "2026-12-05T18:49:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNY1ZaWVotZ3RTRG9PTmtuUl84a2tKeF9Za0JNTmIzSVpubzRhclNjUWpqNkdfUFZFcGZ6Njdicm83NjlKR2FuNDB1Yl9MWHhsVlg1eTFaVXd1XzNob1pLZ3d5cEszQnNSSm5Pel82aXUtcGFpS0gzZjJrZm1ob2xHc1ZrNjVxVFVwOUpBcGplMnpxT2RkZlE?oc=5",
      "title": "Berbalik Untung, Intan Baru Prana (IBFN) Bidik Peluang Besar"
-    }
-   ]
-  },
-  {
-   "id": "74f55668d86e",
-   "title": "Bank BSI (BRIS) Targetkan Buka Cabang di Jeddah pada Mei 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "BRIS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-05T17:40:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUFc0eEhEQmo3UE5yTkEtazdhZTVTYzI5REdVOFZmNjZHdEtfU1RXWlZXa25Tc181Y2lmRmswdVo3dTlwLVhrMVdzY2VXblZMeUVYeGhSWWVlbjE3OXJrTkFPZWFscWpEc2lra0NoRXlLZDNYVTIzTGJPVHl2QkRiaWh2QjBCWVhPRUE4V0JXbkRuenBmbDZNM3lGWmFUMXFESXNqV0ZQYkpacGF1QVA5RENGUQ?oc=5",
-     "title": "Bank BSI (BRIS) Targetkan Buka Cabang di Jeddah pada Mei 2027"
     }
    ]
   },
