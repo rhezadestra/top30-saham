@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-06T12:22:31+07:00",
+ "updated": "2026-12-06T12:25:31+07:00",
  "window": {
-  "start": "2026-12-05T12:22:31+07:00",
-  "end": "2026-12-06T12:22:31+07:00",
+  "start": "2026-12-05T12:25:31+07:00",
+  "end": "2026-12-06T12:25:31+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,23 +37,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 58
+   "items": 59
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 12
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 16,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 34
+   "items": 35
   },
   "Investor.id": {
    "via": "google",
-   "items": 71
+   "items": 69
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -131,6 +134,40 @@
  },
  "topics": [
   {
+   "id": "caece0ac8c16",
+   "title": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak. (Foto: Inews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T19:18:00+07:00",
+     "url": "https://www.idxchannel.com/economics/harga-tahu-dan-tempe-terancam-naik-imbas-biaya-produksi-membengkak",
+     "title": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-05T19:18:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMnk4ejRsdW1tRjJlSHBlbDVQUVQwTTRjdkxLdklOMXNSWWJCckdkUmNxZzNFOUpzYlVZbF9YX1pwV0ZBVEpqQ2kwT1Z3MW5PZ3M5ekR3S1RpZTJhM0p6NGtHbFJ2aE1VNkN5RHVvYUplS2tYMGxZczZjYjYxVHh4eFFWZ0JESjU4bHZxWDBPTnlsajVfbjVqdVlnVFhnWkNtM0lTWTBB0gGrAUFVX3lxTE92YmpQT05yMVpnelRsQlZGek5NS0sxcVFkMkhGSjhnVnJKQncwWTdoNU53YnFOcEw4QU1QUnAwTzhvVzZUN1luak1nTl9aZUFfaWxBcHdtNVpYamdRNmdjY0ZMVTNBeDloVC04bEFuYVdtVU1MVmNTRGo3UHRFRlBZdkJFR2dCRE1MZjlBd20yMEtHbGZmOW1ZbUpTaEpsaElqVWRDdmc5VnBGMA?oc=5",
+     "title": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-06T10:12:55+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129839/kedelai-mahal-produsen-tahu-tempe-akan-stop-produksi",
+     "title": "Kedelai Mahal, Produsen Tahu-Tempe Akan Stop Produksi"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-06T11:28:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZDV0cmpwNVlzLWNFRUg2aGtaWXBwYUN3eGludUZkLTV5ZFBRd2dicXFwTVYzV3VPX3d4aTlESF9XRkRZVkQ2cUVUWmZIaGtGemNYZm9yRDZWZ1FhUzdlNF9rUVRJNnU3al9PVWNXQjU3eW9tY09vNE1yb2Q1UnBFMnBnTW1JRkRWeTdUbVl0ZGJ1UjhfNFU1Qm9heVpVcXpWa2w3MC1aZm0xUdIBowFBVV95cUxNVkprTWdrejRjcHcwTExPdXoxR3dvaG91V2lMWXVTOE9sVC1CVFFnUTlma0dfZElYLXZMNlJkNExJR0EzanA4a2RmUHRzRVFFQWJkMGxqaHF0ZWVidjJqZTVDcHNVUlc4ZDA1OHBiNUstbk9pc29jU1BqSktDbFRXc3BsM3gxZXNnNm1QZWFRSzhwSGNscHJzcGxWWmNzdmpkMUVz?oc=5",
+     "title": "Biaya Produksi Membengkak, Harga Tahu dan Tempe Berpotensi Naik Nasional"
+    }
+   ]
+  },
+  {
    "id": "71e5faf04894",
    "title": "Dividend Yield Tembus 11%, Ini Jadwal Pembagian Dividen Clipan Finance (CFIN)",
    "category": "Aksi korporasi",
@@ -167,34 +204,6 @@
    ]
   },
   {
-   "id": "caece0ac8c16",
-   "title": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak. (Foto: Inews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T19:18:00+07:00",
-     "url": "https://www.idxchannel.com/economics/harga-tahu-dan-tempe-terancam-naik-imbas-biaya-produksi-membengkak",
-     "title": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-05T19:18:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMnk4ejRsdW1tRjJlSHBlbDVQUVQwTTRjdkxLdklOMXNSWWJCckdkUmNxZzNFOUpzYlVZbF9YX1pwV0ZBVEpqQ2kwT1Z3MW5PZ3M5ekR3S1RpZTJhM0p6NGtHbFJ2aE1VNkN5RHVvYUplS2tYMGxZczZjYjYxVHh4eFFWZ0JESjU4bHZxWDBPTnlsajVfbjVqdVlnVFhnWkNtM0lTWTBB0gGrAUFVX3lxTE92YmpQT05yMVpnelRsQlZGek5NS0sxcVFkMkhGSjhnVnJKQncwWTdoNU53YnFOcEw4QU1QUnAwTzhvVzZUN1luak1nTl9aZUFfaWxBcHdtNVpYamdRNmdjY0ZMVTNBeDloVC04bEFuYVdtVU1MVmNTRGo3UHRFRlBZdkJFR2dCRE1MZjlBd20yMEtHbGZmOW1ZbUpTaEpsaElqVWRDdmc5VnBGMA?oc=5",
-     "title": "Harga Tahu dan Tempe Terancam Naik Imbas Biaya Produksi Membengkak"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-06T10:12:55+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129839/kedelai-mahal-produsen-tahu-tempe-akan-stop-produksi",
-     "title": "Kedelai Mahal, Produsen Tahu-Tempe Akan Stop Produksi"
-    }
-   ]
-  },
-  {
    "id": "f42711205d05",
    "title": "Mau Go Private dan Delisting , IGAR Buyback Saham Rp 186,7 Miliar",
    "category": "Aksi korporasi",
@@ -214,6 +223,12 @@
      "media": "IDX Channel",
      "time": "2026-12-06T07:00:00+07:00",
      "url": "https://www.idxchannel.com/market-news/champion-igar-delisting-dari-bei-tawarkan-harga-buyback-premium",
+     "title": "Champion (IGAR) Delisting dari BEI, Tawarkan Harga Buyback Premium"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-06T07:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQY2ZubHJVV0JmOHp6Mm9RUnJYY3hMUVNmVGtiTzUyUGFEMzBEUERFWDNkNVotczJfVXgtY1BLV0FDdS01Qk44MTNXTEhkMHpxXzUzRUkyRkVMODlqRDBUTzBJUWRhbXoxX1VEZGVXX25SaUpkTUpIemFCdjVDSll3dFUzZS04RTJmUThyV3A3NzVEazd2UFNmMEZNMXNHQ2ZPNF9PbtIBqgFBVV95cUxOdUtmZFRpUE9la3llVUp3T0luRzRqcFZIWkZvNlh0RnpqU3lXWGxYYkR1d29xaDhrWTZsSWJRTkV4M2pPLTR2U1c4MjBXT2NZVm9Sa0xtNDMtUFNYVmZvcTB0V3IwS1U4Qk55b2pkLVo3c21USHRZekplenVSbjZrX2JEZF9xS3dPUlZrZW1DaWliS3pYQUpzci1vM0oyRDF2NHg1cUZBdXJVUQ?oc=5",
      "title": "Champion (IGAR) Delisting dari BEI, Tawarkan Harga Buyback Premium"
     }
    ]
@@ -261,6 +276,28 @@
      "time": "2026-12-05T16:45:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNzJ5c1VXUWRHX2t3TG5QZ3A0eFNldzRtOEE5ZGktSnlvd3VqSzZUYXBuSTZkSlBKTHhqRENyd1REV2FDaFh0Ny1zQVI2X2ZQcE5Jc0c1YTB6bHNubjQ4V0NUZmk1bDdSZEc3NjVXQmFFdldyVGJDQjV6MzZNMEJDNkoyYUtoRUpuQzBNY0VuTUZjUkdUck1vNGk3dnk5VDhHQnhFMTZDaU_SAa4BQVVfeXFMTzZhYzRvRVoxUHYwdTcwOTI2Tm93ekhYYzBIVy01ek9DSlZoXzVGaVFrci0zaFlMS0k1aWF4NzBPYXpMcGJDRXRaVzJhamJUb2diei1BR1lUd1FrVnBmTkVIX2QxLXdQRUZscy1WWnNnUlNheEtSMVM4RkNKTE1nbV9DRlJPNTl2M0laMGRMY19hVFlVT2l1dm1SdWEwcHNWNnBlOGs3MUJDalJhTVVn?oc=5",
      "title": "Airlangga Ungkap Indikator Daya Beli dan Penjualan Ritel Masih Solid"
+    }
+   ]
+  },
+  {
+   "id": "7cf750b78524",
+   "title": "Ekspor Manufaktur Capai USD206 Miliar, Topang Surplus Dagang RI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Industri pengolahan menjadi penopang utama ekspor nasional sepanjang Januari-Oktober 2026 dengan nilai ekspor USD206 miliar. (Foto: Dok. Kemenperin)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-06T07:20:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ekspor-manufaktur-capai-usd206-miliar-topang-surplus-dagang-ri",
+     "title": "Ekspor Manufaktur Capai USD206 Miliar, Topang Surplus Dagang RI"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-06T07:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeFhWVi1weTlEYmtmb2N5VFFtUmFCZVZWUzQweTMwU0V6ZUJtTFFvU09KNGoyY2dRS2ZqOHozY0ZlM2FhODhFSEZUQUtUU195bWRncHpueHVXZ3cxcUJral9YT1ZtVVdaVC1wZjFCUWc4QWpORko3Z083alExRkRkWHhELXZNd1NFWHRObFpaakp3NlhOZWNkbGdHTGowSl9M0gGmAUFVX3lxTE15Z0FfQnhjZWN0WUlyOHFkLW82QlpRSnhfLXlRc1J6VGQ1Z19pMzN4b09Sc3RIay1rUWNfMFdxZXExb0FuVXQtWFVVbU5GaUdCVkowOVRndWRfWlJDVy03M2w3Q19YdjNXeER6V2dHRUtXNE42WmlPOWNIOVNsZ05ybmVtQTdiRm9LZFhTS1FZajlVVmFxNlhNTVo2dm5mMFE4a2Fpb3c?oc=5",
+     "title": "Ekspor Manufaktur Capai USD206 Miliar, Topang Surplus Dagang RI"
     }
    ]
   },
@@ -327,6 +364,22 @@
      "time": "2026-12-05T13:25:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxON2c5bXp3SEM5Vmt6Q2VQdzBLbWpHbGtBQ19GblhBNkd0T2lBR19rV3VYSlhpY2FpRnAtVUhhcHh1Q2J2RHNxeFhKZTQtWlNBZkZCcmxaNkZYUVY2UlhpdFhTUXczVTQ1NXV6OVRFLWhpMDk3dzVYTUtzSVpzbjFlUHZXUzV5SHREOFF0eFFEVmpPdWJPLTRHc19jcFR5cjJBRGNxZ2JFaUxneHfSAbABQVVfeXFMT19xMXA1RmE4VjhEeHVWbmlvM2gydGhoOG9Ec2xLRTYydHFJa1NOMlBFU3BsZ0luNHBKU3dGdkxJYkYyQjFIaFVuS3BCOTE3REZ3SW96RjFkMjQwNF9yVkduc3R0NnpvXzBONGptMDRUUUxxbkdkbUdzc1lpcEd2RUJyWDh4WG8xT09Hb1RJQVRRY2dzRzMxcmpVM2FfZjVNZmRWVk1ER3Q3Q2UxMEdVdS0?oc=5",
      "title": "Harga CPO Melemah Sepekan, Tekanan Minyak Nabati dan Energi Membebani"
+    }
+   ]
+  },
+  {
+   "id": "38b3cc6232e0",
+   "title": "BEI Catat 7 Emiten IPO per Desember 2026, Himpun dana Rp2,16 triliun",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-06T12:20:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcmFjSUhJRUJZdDVYYUdpMmhLTF9wX0FVR3ZEckc3a2xkZUo1c0lGa0ZfQ2dWbDJCNHlVMGhycWlDbC1mclRQeDBITkNkRWxlT0pYaVJmSjh0c3QxNGRQeXEybW5jZEV1dVFPTEloNkdVY284bTNrSFlNY2hSMlFyb0NwSnhwSzdyRjlKODl4TlMtQTdUQjdNOFlnQVo0NUd0b21OZk1VdGg1YUdaaXVEbGFTSHJMUkE?oc=5",
+     "title": "BEI Catat 7 Emiten IPO per Desember 2026, Himpun dana Rp2,16 triliun"
     }
    ]
   },
@@ -597,22 +650,6 @@
      "time": "2026-12-05T12:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMG1oWVcxVXp5ZGZZeHliVzZIclFxeFFNWVBsN1FqdnJUaFNhaEJzbDBKanN5eGVlV25rOTRvQXJLRWExanEtcFFvSzVkTVh1Wi1CRzEyVG56c1BUYVZyU2JvMURKT2lXNjIyZjBudUcxSE9Ydk1NWDJpaklwVkhsZDVXdUJ2Y01jbDgyMXR4OEFuUTlWemliUnVqb2sxUGV1cV9JTXJoRTRRZ19weGhvMGZ4NF94YmFyRjdnYlJn?oc=5",
      "title": "Emiten Haji Isam (PACK) Ungkap Alasan RUPSLB Mundur ke 11 Desember 2026"
-    }
-   ]
-  },
-  {
-   "id": "7228bda59961",
-   "title": "Grup Djarum Akuisisi Supermarket Harga Premium, Kini Putar Otak Genjot Omzet",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-05T12:23:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONnlkdlUtWGhVZmZuUEFhNm5NVnJfbUE2VUdfNmdDLTd4X0FrTkRobHdFUEEyUlFLRDNGeTdQSC1OT2N5STVnUzY1c2V0UnpxLUQ3bmE4V21YN012M0t4N0ZKNFpBMFF3YzBSN3RQaHpkQjZzRHFxR3kwOHFLZXo4QlRvMjZ5eTI1Q2dSb0pXR3lWemtQbzlTSFVYd2ZrNFhHdWVxQlZZZjlnY0lzVUE?oc=5",
-     "title": "Grup Djarum Akuisisi Supermarket Harga Premium, Kini Putar Otak Genjot Omzet"
     }
    ]
   },
@@ -1052,22 +1089,6 @@
      "time": "2026-12-06T08:19:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMFhRWkUzdzdkYXNRUkZ2Y2t6NFdFNkdRY1I1aFQwOUcwVzhRZnV3WFpqZHNhTVN3R1A4VmwzODJmVEtYODF6bUlsTHJiejJIS2J4WVhqdE1lTEdLWE9tb19qOFR2d3plQUZ2aGJpdGVLbzlrc244MW5pX1lyRlFkcEJQdlV2a0pwdWpXa19OQ3RlUHRxQVlF?oc=5",
      "title": "Peran Bank Jakarta Mendukung Pertumbuhan Ekonomi Ibu Kota"
-    }
-   ]
-  },
-  {
-   "id": "7cf750b78524",
-   "title": "Ekspor Manufaktur Capai USD206 Miliar, Topang Surplus Dagang RI",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Industri pengolahan menjadi penopang utama ekspor nasional sepanjang Januari-Oktober 2026 dengan nilai ekspor USD206 miliar. (Foto: Dok. Kemenperin)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-06T07:20:00+07:00",
-     "url": "https://www.idxchannel.com/economics/ekspor-manufaktur-capai-usd206-miliar-topang-surplus-dagang-ri",
-     "title": "Ekspor Manufaktur Capai USD206 Miliar, Topang Surplus Dagang RI"
     }
    ]
   },
