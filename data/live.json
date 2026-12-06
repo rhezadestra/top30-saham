@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T05:38:02+07:00",
+ "updated": "2026-12-07T05:41:03+07:00",
  "window": {
-  "start": "2026-12-06T05:38:02+07:00",
-  "end": "2026-12-07T05:38:02+07:00",
+  "start": "2026-12-06T05:41:03+07:00",
+  "end": "2026-12-07T05:41:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,19 +37,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 91
+   "items": 46,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 14
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 13,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 52
+   "items": 53
   },
   "Investor.id": {
    "via": "google",
@@ -634,24 +641,6 @@
    ]
   },
   {
-   "id": "5bd88833c24f",
-   "title": "Clipan Finance (CFIN) Bagikan Dividen Rp 151,41 Miliar Bulan Ini, Cek Jadwalnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "CFIN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-06T05:40:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPV1BoTU1aU184T09CNGRQeFNXcXBUcTBjSGU2Y2NjTkdCRzlnVHNGWjltRTVHak94TTlnMTFVdXlvRmFIWnJpVm1sS0oyUG9XZ3ZuQTlPZjU1OXh1NHFHazNpR1BwUmYwOURfUk1vVFVfOTI5ZXRZMkVBQkxWbDlCWDl3aFRySkY2bDFaczBRS0tlbUhDRFRTQ09aeTJEWDN2d0lGOXNRNzdiVUNHOE0tT9IBqAFBVV95cUxQZmpXU3VXcHMxUmhVZmY0SlhKb2Nfdk90RTU4WjJxTHhrTnFWNFZJUWdGTVI0MnBMWElOeHJyYVhrQ2IxczNMWEpMbzZ1a0toamtJSDd2Rm1rVDJrMlNVeDhTUWlSdU5FWVBUVzJLMm84dnJqRnpDdFRWRUZ5WjhENEF1b082RXhyZDRCRDM2VkQ0OU9Ia3VUS1lVQl9VZE9OM25hdVFuUE8?oc=5",
-     "title": "Clipan Finance (CFIN) Bagikan Dividen Rp 151,41 Miliar Bulan Ini, Cek Jadwalnya"
-    }
-   ]
-  },
-  {
    "id": "28e1e3e08aed",
    "title": "Bank-Bank RI Ini Terdepak dari BEI, Terbaru Akan Menyusul SMBC",
    "category": "Regulasi",
@@ -1208,22 +1197,6 @@
      "time": "2026-12-06T06:35:00+07:00",
      "url": "https://www.idxchannel.com/banking/cegah-umkm-terjerat-pinjol-pemerintah-siapkan-tambahan-pembiayaan-rp500-triliun",
      "title": "Cegah UMKM Terjerat Pinjol, Pemerintah Siapkan Tambahan Pembiayaan Rp500 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "8146f9ea8c8a",
-   "title": "Profit Taking Saham AI Picu Rotasi Dana Asing",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-06T05:38:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9Oa245THpJUWtNRk80b0R1UXh0NlpXdkF0c0VsQm84UnIxN2RTM3FraWRNUlk3YS02endNd0Zub0JOUWtYOGZnNFFtRXh3UnVBejlWSFUzRHVDN1FHMTlB?oc=5",
-     "title": "Profit Taking Saham AI Picu Rotasi Dana Asing"
     }
    ]
   }
