@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T01:04:17+07:00",
+ "updated": "2026-12-08T01:16:17+07:00",
  "window": {
-  "start": "2026-12-07T01:04:17+07:00",
-  "end": "2026-12-08T01:04:17+07:00",
+  "start": "2026-12-07T01:16:17+07:00",
+  "end": "2026-12-08T01:16:17+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 209
+   "items": 170,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 83,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
