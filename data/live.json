@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T22:26:13+07:00",
+ "updated": "2026-12-07T22:32:13+07:00",
  "window": {
-  "start": "2026-12-06T22:26:13+07:00",
-  "end": "2026-12-07T22:26:13+07:00",
+  "start": "2026-12-06T22:32:13+07:00",
+  "end": "2026-12-07T22:32:13+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,21 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 203
+   "items": 167,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 69
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 53,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -2626,6 +2632,22 @@
      "time": "2026-12-07T22:20:00+07:00",
      "url": "https://www.idxchannel.com/banking/suahasil-rasio-premi-asuransi-ri-baru-15-persen-pdb-tertinggal-dari-negara-tetangga",
      "title": "Suahasil: Rasio Premi Asuransi RI Baru 1,5 Persen PDB, Tertinggal dari Negara Tetangga"
+    }
+   ]
+  },
+  {
+   "id": "152f3268ae29",
+   "title": "Isu Pengembangan AI Tekan Wall Street di Awal Pekan, Pasar Waspadai Keputusan The Fed",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T21:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRC04My1jVXY0cm45cHQ2aGNveEhQU3kzWG5lUV9pNFR0UjlIVzBGOWhKbGtDY2JVV3VFemtEYXlTY3FPbW1tZ3Nmcjc1SmxnRHNWV1VCSUFQbjkwMFNDZV91M2FCWUVDSlI1VENULXBmS2VRZmVOdng3aDBzSzltbmhmN3FMLXgzdmE3Y3Z3cHFmbjc5RDc0bnVleVVQN29QNlpvVy1NbFZCWnRJM01oRy1RaDNMX0JobGNUVVRZb3fSAcYBQVVfeXFMTWx5YTlfclc1Mm53bDZjYlRMOHRlWTdnbldLbW9CLWdRNms0N19pS1dmR1pac2FfZUMtNEdQY3h1LUwxaGNnNTRBcDJSZWR1dnNkTjZjaVEtNm4yVi1VSnRMc2lUX1RRWF9tRlB4bGlVSlFIUGpKdTMySGluOUdtQjdnSFVUWGFZWVlNLUFGekV4U3RScklIdnlSMjhzdVdGTmFoc0dsUGhMTElqNDQ2d0tsTWdOWHJlNzNwa3FERUxUOGFlamhn?oc=5",
+     "title": "Isu Pengembangan AI Tekan Wall Street di Awal Pekan, Pasar Waspadai Keputusan The Fed"
     }
    ]
   },
