@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T15:33:01+07:00",
+ "updated": "2026-12-07T15:39:01+07:00",
  "window": {
-  "start": "2026-12-06T15:33:01+07:00",
-  "end": "2026-12-07T15:33:01+07:00",
+  "start": "2026-12-06T15:39:01+07:00",
+  "end": "2026-12-07T15:39:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 155
+   "items": 119,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,15 +52,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 85
+   "items": 86
   },
   "Investor.id": {
    "via": "google",
-   "items": 149
+   "items": 153
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 86
+   "items": 87
   }
  },
  "prevAt": "2026-12-07T14:50:21+07:00",
@@ -545,6 +548,12 @@
      "time": "2026-12-07T14:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQY2VmX2N2N2hTMkc5VGl1S1RJS1NEcjhNRXdPTmhBUExhZDJ5MWUxQkdPODdsLVFwVGh0anIzbDdjY1paX3VIYS1kUnl5X1pVcFc5QzRvR0gyX2NqSzRYd1pjUEZIODNQekcteW9WTnVkbHM5Nm9VeE9kTXMzYWRDRDlFaGlOOGJGNDU3dmxSZGZqa0ZJdG5TRkxEdFVLZG1qX2ZvZWN2WmY5ZFBIVmxuOE5xLU40VUxvWldqNjZPajdGQQ?oc=5",
      "title": "PLTU Captive Tak Dapat DMO Batu Bara, Margin Smelter Nikel Bisa Terdampak"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-07T15:33:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSDJ3SjFNbGtQSF9PQnVxcUVFSV9ndjlzSkV2NW1KRV9SWVJoMkpDVlI0QXpOWEtFbG5oVlZkeExORkF0Nno3c0Z5eW5pVnQ5MXM2aE50QU9QbGtwLTBLVGVjMGFPTkVFMFRQMU04M0pQSS1SZXE3WG1VSTdqODVza1RyZUZiZHJMVTNaVDFaVi11a3c5UkNwTDcxbGpWamJlaWRfWGdHZThMWHo4?oc=5",
+     "title": "PLTU Captive Tak Dapat DMO Batu Bara, Begini Respons APNI"
     }
    ]
   },
@@ -1029,6 +1038,22 @@
    ]
   },
   {
+   "id": "d4075f578e07",
+   "title": "Dimintai Keterangan OJK , RUPSLB PACK Kembali Ditunda Hingga 11 Desember",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T15:33:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRG53ZkJUdXhlN0lGXzV3QnktUVloTHo2dXNza1EzZXBSTGdIUjlRVktJWENJM2NqZGtUcU9kZWJwdE5WVVR2YzhiaXlQbmtsSWdWOURhdWladFpvOUtSSUZBQmEwQndBalczUDZUd0ptS21kcm9CM1BNd3pFTTJlYzhiTkptNGdFT2tKaTc3VU9VTzFuSmgzMGttUk91RXYxbTM4a3MtNA?oc=5",
+     "title": "Dimintai Keterangan OJK , RUPSLB PACK Kembali Ditunda Hingga 11 Desember"
+    }
+   ]
+  },
+  {
    "id": "0bd8e905c4b3",
    "title": "Menuju 69 Tahun, Pertamina Perkuat Ketahanan Energi Lewat Ekspansi Hulu Migas Global",
    "category": "Aksi korporasi",
@@ -1401,6 +1426,24 @@
      "time": "2026-12-06T16:17:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNeDVCaV91dm10UzB5eFl0UGtBeTB2RUM5M1U4S2ZfZFpWWThzQUk3X1JNSzhkWHZSb2lBQUxDU0gwbDZPS2pyVDRPajV0OGpfUnYwTGVpcW0zbzY2MkZVMXpoTWJUUzhXMlV1a1hocWN2Uk5YMDZ2Y2phbi1EVU5GUFJyT0E0WVlIMV9RSEd4VUxxSkNH?oc=5",
      "title": "Komisi XI Desak OJK Evaluasi Total Industri Pindar"
+    }
+   ]
+  },
+  {
+   "id": "a5fc5456db5b",
+   "title": "PGN (PGAS) Incar Sumber Cuan Baru",
+   "category": "Kinerja",
+   "tickers": [
+    "PGAS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T15:36:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hSi15MTNoUlI4NThZS1pVUVJ5aWhRYXZuWWVDWDB3R1ZXaVdvSTVfWGt1LW96WDNpcjBxM0ZvRE1Mc2V1OTkzRVhsNWZtbmk2aDVjYlI2aTV3VUlRVlVyYmVqV1BSWnI5WUgxUXBUUGZ6M2s?oc=5",
+     "title": "PGN (PGAS) Incar Sumber Cuan Baru"
     }
    ]
   },
