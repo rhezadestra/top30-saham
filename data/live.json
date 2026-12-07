@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T13:28:40+07:00",
+ "updated": "2026-12-07T13:31:40+07:00",
  "window": {
-  "start": "2026-12-06T13:28:40+07:00",
-  "end": "2026-12-07T13:28:40+07:00",
+  "start": "2026-12-06T13:31:40+07:00",
+  "end": "2026-12-07T13:31:40+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 146
+   "items": 55,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 76
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -57,7 +64,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 72
+   "items": 73
   }
  },
  "prevAt": "2026-12-07T12:43:04+07:00",
@@ -923,6 +930,24 @@
    ]
   },
   {
+   "id": "9be4dfefb547",
+   "title": "BRPT & BRMS Lanjut Melemah Usai Keluar dari MSCI Global Standard",
+   "category": "Regulasi",
+   "tickers": [
+    "BRPT"
+   ],
+   "summary": "Saham PT Barito Pacific Tbk (BRPT) dan PT Bumi Resources Minerals Tbk (BRMS) lanjut melemah pada perdagangan sesi I, Senin (7/12/2026).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-07T13:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129912/brpt-brms-lanjut-melemah-usai-keluar-dari-msci-global-standard",
+     "title": "BRPT & BRMS Lanjut Melemah Usai Keluar dari MSCI Global Standard"
+    }
+   ]
+  },
+  {
    "id": "0273f1fb0f68",
    "title": "Banjir Pasokan Saham Mengintai, Free Float 15% Uji Daya Tahan Pasar",
    "category": "Regulasi",
@@ -1503,22 +1528,6 @@
      "time": "2026-12-06T14:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129846/cia-iran-akan-kehilangan-semua-pendapatan-minyak-akhir-tahun-ini",
      "title": "CIA: Iran Akan Kehilangan Semua Pendapatan Minyak Akhir Tahun Ini"
-    }
-   ]
-  },
-  {
-   "id": "40bee6f6e48e",
-   "title": "DJPPR Catat Penjualan ST017 Tembus Rp26 Triliun",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-06T13:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOR2pEZXozbUJ4cFVLQ3FBTUlYaXUzVFNIbXpib2tiTjF2NWFib3V3QktPTGc5dzhscERJRlJNV1pRQWh6NFpWMm1SOHVmRzQ2T0F1eVJLTnp3OHE5N1ZzVzFmams1VVlvQS1YR0thclBvbWhuQWJ0N2xOMzRCOHM4Yldjc1BoUjdTdVN3d3JxTzZuS25IYWNqYm9sZ1o4aFE?oc=5",
-     "title": "DJPPR Catat Penjualan ST017 Tembus Rp26 Triliun"
     }
    ]
   },
