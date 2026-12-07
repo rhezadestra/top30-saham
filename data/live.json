@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T13:04:05+07:00",
+ "updated": "2026-12-07T13:07:04+07:00",
  "window": {
-  "start": "2026-12-06T13:04:05+07:00",
-  "end": "2026-12-07T13:04:05+07:00",
+  "start": "2026-12-06T13:07:04+07:00",
+  "end": "2026-12-07T13:07:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 144
+   "items": 146
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 38
+   "items": 39
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 74
+   "items": 75
   },
   "Investor.id": {
    "via": "google",
-   "items": 119
+   "items": 80,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1445,21 +1448,18 @@
    ]
   },
   {
-   "id": "62e3f688a378",
-   "title": "BBCA dan BBRI Cs di Atas Angin",
-   "category": "Kinerja",
-   "tickers": [
-    "BBCA",
-    "BBRI"
-   ],
+   "id": "9411dd12c351",
+   "title": "BI Proyeksi Ekonomi RI Tumbuh hingga 6% 2027, Kredit Bank Sampai 13%",
+   "category": "Makro",
+   "tickers": [],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-06T13:04:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oWWFkYWhXMzBUUy0zd0xFM3U4UWVndFljdTllOWhieXgyX2c1M3NQMjBlbXpRVzVUZTVzSFIwVWUweG5TWHZubGxLRlREdjhUYnRfNG9tbXdGMHVjQS1fdHRndzlVd1pGQ1plbmNWNHlxUQ?oc=5",
-     "title": "BBCA dan BBRI Cs di Atas Angin"
+     "media": "Bisnis",
+     "time": "2026-12-07T13:04:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNEFOSlVBQzVFdFdqUERMZHJleDE0REpVRjZoenIzVlJfZHBha2lzbFFLTmtUaFUyUTI2el9wVi1iN1d4TlZsdk1WWjJTMk1PU1BURGhEelFfNXVfZ0I1VzlHc1pHekV4SzU4YTJaTWV0ZXI2M25hM24tSDJtaXFQRjFuQjkzRXZVTVIyN2hYZ3ZrYmRmQmpnOGlMRlhBaFRqVEZrYjlhQ0I4WlhNdlFBLTFjWlh3TmM?oc=5",
+     "title": "BI Proyeksi Ekonomi RI Tumbuh hingga 6% 2027, Kredit Bank Sampai 13%"
     }
    ]
   },
