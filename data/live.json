@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T14:08:20+07:00",
+ "updated": "2026-12-07T14:11:21+07:00",
  "window": {
-  "start": "2026-12-06T14:08:20+07:00",
-  "end": "2026-12-07T14:08:20+07:00",
+  "start": "2026-12-06T14:11:21+07:00",
+  "end": "2026-12-07T14:11:21+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,22 +37,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 148
+   "items": 115,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 47
+   "items": 48
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 39,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
-   "items": 79
+   "items": 18,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -60,7 +64,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 77
+   "items": 78
   }
  },
  "prevAt": "2026-12-07T13:46:40+07:00",
@@ -229,6 +233,42 @@
    ]
   },
   {
+   "id": "4329d7753f97",
+   "title": "Archi Indonesia (ARCI) Umumkan Dividen Interim, Segini per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ARCI"
+   ],
+   "summary": "PT Archi Indonesia Tbk (ARCI) siap membagikan dividen interim pada akhir tahun sebesar Rp151,4 miliar. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T11:48:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPY0R1TllVZ0dOQ0FfVVl5UG9ITlZZUHBEbjJ2VEVqQkRmaFpzVmFENlltcEZncXAyaC13bTJLenFqOUtvVlJBaEUxbGZrYVFzSmdkX2tUQzVJNTI3U1RyVG5lX1dyRkJRSE5Mcl90dTBwNmNrVjFCTGE3TXBLQms2MVRoRTVVWC1PY29scGhLV05PeUZoUTBsM1NrYw?oc=5",
+     "title": "Archi Indonesia (ARCI) Umumkan Dividen Interim, Segini per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T12:43:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/archi-arci-umumkan-dividen-interim-rp1514-miliar-dicairkan-22-desember-2026",
+     "title": "Archi (ARCI) Umumkan Dividen Interim Rp151,4 Miliar, Dicairkan 22 Desember 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T12:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPV2toaW5fRUpUQTNqVlAxSEZXUl81NFF4c2pvMlUxRW9jcEJMV2thaVNFZWhESEJ4d2NNdjdhWTNSN1BHS0lUUjJxYnFodUNCTDE3UHZKRUpxYWk5V1M3WDE5YnpQb3pxejl4WmdsLXpFdE56QTZ3cl9yMnE1R20wMFZNS1FtczI2a0tvVnVHZ3VVMktzbm5PUDZ0MHIyM0twemd2eXVXWjUxMWFpdHJTazFxSTfSAboBQVVfeXFMTVRoS2RkaTYtdmExeXpVZzZSTjB3dUI0ZHFDVmJzSDExS2lPWWZpVHU5STBRSGVaa01wRG80RHFLcVRlQV9mY1VLZS1RQ3ZaalNGZ1hMVnpmNUdXWFBLTkRJZU42YXFDdklQRy1nSmdGRmFMaEtnQkdYZkdmUDdzSE54MXBKOXJuMzBuTFBOZkZCbm9NX2ZldkZaU3dDQVhtaWpocDRZaTl1eFgycUNfOERJSGtWTFVsZDJn?oc=5",
+     "title": "Archi (ARCI) Umumkan Dividen Interim Rp151,4 Miliar, Dicairkan 22 Desember 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T14:03:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbFJZR1NrLTdReU93TjFacjhFa1g1REZvSmgyZTJid3FGM2wzV0ZCN0VVYXFEYWtNQ2tPcXFjbHM5NzhKT3h4c2w0Y0ZTZ00zNVJNTk1pZkwxMVdDU1FXWXRBZTJIb3BhZkV6YnY4eTNVVWFpLWpxWHZrUnc4ZDNLLVVJa0NVUW1mTWlBLTk4VXNnalFta1h4Qkx1YUs0OHJnY3k2Ym1kTXFHTFFtYzBz0gGnAUFVX3lxTE9KNG5jcDM0bjhqQ0JMNDNXZDNwM1RLRnJjYkR6M0VsQ2E0T2J4bmJPNFdud0lTVU1UaXV4QU84bGtOMXFkcWFhTlFESHhHcDJQQ0FiYWlXNmFSSks3Sk1oZVFQR2czMEpvbjJ3YnBBT0c0alk2emlZcTVpX2dGNXlxdHpuTnhBTkcxZ2xiZEF2OXhoYWh5ZlNZcTlic1BMSUVXQ21QNGYw?oc=5",
+     "title": "Archi Indonesia (ARCI) Tebar Dividen Interim Rp 151,41 Miliar, Simak Jadwalnya"
+    }
+   ]
+  },
+  {
    "id": "cb1e589eda20",
    "title": "FTSE Umumkan Evaluasi Desember, MEDC dan BRPT Keluar dari Indeks",
    "category": "Kinerja",
@@ -263,6 +303,36 @@
      "time": "2026-12-07T13:35:56+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY1RTV2taXzB6cUZSMzYwbUt1TnItUmxwa2ZiaUJINVdCTG5HUktWVjMwbVZUZ1FsWDZTQllwRFduN0tJdnR1LVp1a0UtTXdxMGs2dm1wQm9tNUFDNFN5eXdVUFlxV2RYWFFCaE5nbUFVRE9kbGlqOUlXalAxRFI1UGFwZEVQbzRhRDhIQkd3Mnd6VFpvUTd5NnYwOVlRLUhFOGJMNzE1bk9IMS1EY0pzbUVBc0lxd9IBrgFBVV95cUxPemlGSkVvWFVVbW4xbEZwWGltaENac2VJMTAwSWIzamhnRnQyNmFZMnpTWENoaUU5Rk9TNE85d2kzUUxEUEQ3V2h0UnAxT1hzY2V5Qk1PSFdKY3Fob1hrTkk3V2dYdEZBQnNVUnUxUlZkVkpUUkV2N09tLWZEcGttUFg3eVExTFVxemZaYjNoZ0V6R09XTHdCcXJialNxNGZxc1RlNlVKdnZDbE52UUE?oc=5",
      "title": "FTSE Russell Keluarkan Saham MEDC dan BRPT, Analis Ingatkan Potensi Tekanan Jual"
+    }
+   ]
+  },
+  {
+   "id": "725b92f784ad",
+   "title": "Wulandari Bangun (BSBK) Bagi Dividen Interim Rp 50,18 Miliar dari Buku Tahun 2026",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BSBK"
+   ],
+   "summary": "Wulandari Bangun (BSBK) Bagikan Dividen Interim Kedua Rp2 per Saham Akhir Desember (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-06T14:50:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTlZvemJCU2p5azk1RVY1T0w1SS1QQlFkeVQ3MmRhdFpDN3ZmRldabTJ5aEpJVUZiSHFDN2J0Vmo1QTNybU93bC11bHZFVUhkVjgzY2Q4cndBVEx6c2MySnAzV3h0T19CMDhKeEs3Z0paM0xIOXN1TngwVnpub19sbWt2V1FsWU83RUcyOWhBMDlwdkwzOEtWLVhIaGNmbHFieVRmVEZJRXdXZlo0VnZDN0pfOU7SAawBQVVfeXFMTlpYR05ib3cwUGNiam5wM1N0eTdHSDJaUmd6XzVjNmFTUlJtUTZlLTZMS3ZCMWNVQUhWWldFc2JKNFhwN0cxN1c3STJPRklUdTlTemFvRHNRX240SG9jUFNtcUhlYUdmM1RPQmQ5ekktTXlMa2pmT1ZPa1pzbFJEVkFEcHVzWXJ3S2NQa1ZpYV9jMXpvd0dFVV9uTlIxSWNhVnpLX0twU052OV81ag?oc=5",
+     "title": "Wulandari Bangun (BSBK) Bagi Dividen Interim Rp 50,18 Miliar dari Buku Tahun 2026"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T08:55:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zNFg4ZUQ0RUxOeUE3Y3FfcGNNclBqVUtFa0RYWEpROXpEazFkejJpaHQxc2ZEWmxBLUYtX2dabU9rSTBURkkxT1JXRGdFZ2FZU1hlMHFrV0NXZ0VIc0Y3WTVNLVhGZHR0SHI0aUI2ZnkzQjViSHc?oc=5",
+     "title": "BSBK Tebar Dividen Rp 50,18 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T14:08:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/wulandari-bangun-bsbk-bagikan-dividen-interim-kedua-rp2-per-saham-akhir-desember",
+     "title": "Wulandari Bangun (BSBK) Bagikan Dividen Interim Kedua Rp2 per Saham Akhir Desember"
     }
    ]
   },
@@ -325,36 +395,6 @@
    ]
   },
   {
-   "id": "4329d7753f97",
-   "title": "Archi Indonesia (ARCI) Umumkan Dividen Interim, Segini per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ARCI"
-   ],
-   "summary": "PT Archi Indonesia Tbk (ARCI) siap membagikan dividen interim pada akhir tahun sebesar Rp151,4 miliar. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T11:48:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPY0R1TllVZ0dOQ0FfVVl5UG9ITlZZUHBEbjJ2VEVqQkRmaFpzVmFENlltcEZncXAyaC13bTJLenFqOUtvVlJBaEUxbGZrYVFzSmdkX2tUQzVJNTI3U1RyVG5lX1dyRkJRSE5Mcl90dTBwNmNrVjFCTGE3TXBLQms2MVRoRTVVWC1PY29scGhLV05PeUZoUTBsM1NrYw?oc=5",
-     "title": "Archi Indonesia (ARCI) Umumkan Dividen Interim, Segini per Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T12:43:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/archi-arci-umumkan-dividen-interim-rp1514-miliar-dicairkan-22-desember-2026",
-     "title": "Archi (ARCI) Umumkan Dividen Interim Rp151,4 Miliar, Dicairkan 22 Desember 2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T12:43:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPV2toaW5fRUpUQTNqVlAxSEZXUl81NFF4c2pvMlUxRW9jcEJMV2thaVNFZWhESEJ4d2NNdjdhWTNSN1BHS0lUUjJxYnFodUNCTDE3UHZKRUpxYWk5V1M3WDE5YnpQb3pxejl4WmdsLXpFdE56QTZ3cl9yMnE1R20wMFZNS1FtczI2a0tvVnVHZ3VVMktzbm5PUDZ0MHIyM0twemd2eXVXWjUxMWFpdHJTazFxSTfSAboBQVVfeXFMTVRoS2RkaTYtdmExeXpVZzZSTjB3dUI0ZHFDVmJzSDExS2lPWWZpVHU5STBRSGVaa01wRG80RHFLcVRlQV9mY1VLZS1RQ3ZaalNGZ1hMVnpmNUdXWFBLTkRJZU42YXFDdklQRy1nSmdGRmFMaEtnQkdYZkdmUDdzSE54MXBKOXJuMzBuTFBOZkZCbm9NX2ZldkZaU3dDQVhtaWpocDRZaTl1eFgycUNfOERJSGtWTFVsZDJn?oc=5",
-     "title": "Archi (ARCI) Umumkan Dividen Interim Rp151,4 Miliar, Dicairkan 22 Desember 2026"
-    }
-   ]
-  },
-  {
    "id": "889696c3d277",
    "title": "Tekanan Jual Berlanjut, Saham AADI Jatuh 10 Persen sejak Cum Date Dividen",
    "category": "Aksi korporasi",
@@ -401,30 +441,6 @@
      "time": "2026-12-07T09:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcXRZTUtXczRRSk5QSERoY2l2a3NFR3BYdHNOeVlEOGVEMFFVa3ZKTWNBaXpzOE1oQjF4QjJ6NG9jZFBFU3JIUEljdXdiX2FqekZxUzdYVDlFSmRtbkt3R3V1dWZ0MG1IcnlTZDZiWmFkZE1xTlhVTzkxOHRrX19ibmRKZTlyVVgwNGNCLVJLcUFrVjEwaVN3M3U3VUNJbDNCNFltZWJQbVpvUU1Uc1N1R3E4bjVYeHo0TkE?oc=5",
      "title": "7 Emiten Jadwalkan Cum Dividen Pekan Ini, Ada ADRO, BNGA, hingga UNVR"
-    }
-   ]
-  },
-  {
-   "id": "725b92f784ad",
-   "title": "Wulandari Bangun (BSBK) Bagi Dividen Interim Rp 50,18 Miliar dari Buku Tahun 2026",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BSBK"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-06T14:50:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTlZvemJCU2p5azk1RVY1T0w1SS1QQlFkeVQ3MmRhdFpDN3ZmRldabTJ5aEpJVUZiSHFDN2J0Vmo1QTNybU93bC11bHZFVUhkVjgzY2Q4cndBVEx6c2MySnAzV3h0T19CMDhKeEs3Z0paM0xIOXN1TngwVnpub19sbWt2V1FsWU83RUcyOWhBMDlwdkwzOEtWLVhIaGNmbHFieVRmVEZJRXdXZlo0VnZDN0pfOU7SAawBQVVfeXFMTlpYR05ib3cwUGNiam5wM1N0eTdHSDJaUmd6XzVjNmFTUlJtUTZlLTZMS3ZCMWNVQUhWWldFc2JKNFhwN0cxN1c3STJPRklUdTlTemFvRHNRX240SG9jUFNtcUhlYUdmM1RPQmQ5ekktTXlMa2pmT1ZPa1pzbFJEVkFEcHVzWXJ3S2NQa1ZpYV9jMXpvd0dFVV9uTlIxSWNhVnpLX0twU052OV81ag?oc=5",
-     "title": "Wulandari Bangun (BSBK) Bagi Dividen Interim Rp 50,18 Miliar dari Buku Tahun 2026"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T08:55:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zNFg4ZUQ0RUxOeUE3Y3FfcGNNclBqVUtFa0RYWEpROXpEazFkejJpaHQxc2ZEWmxBLUYtX2dabU9rSTBURkkxT1JXRGdFZ2FZU1hlMHFrV0NXZ0VIc0Y3WTVNLVhGZHR0SHI0aUI2ZnkzQjViSHc?oc=5",
-     "title": "BSBK Tebar Dividen Rp 50,18 Miliar"
     }
    ]
   },
@@ -1722,6 +1738,22 @@
      "time": "2026-12-06T14:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129846/cia-iran-akan-kehilangan-semua-pendapatan-minyak-akhir-tahun-ini",
      "title": "CIA: Iran Akan Kehilangan Semua Pendapatan Minyak Akhir Tahun Ini"
+    }
+   ]
+  },
+  {
+   "id": "547290de4a12",
+   "title": "Bos BI Bawa Bukti Banyak Asing Pede Mau Tanam Duit di RI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Gubernur Bank Indonesia (BI) Destry Damayanti ungkap minat investor asing yang masih besar untuk berinvestasi di Indonesia.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-07T14:08:00+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261207134336-17-791684/bos-bi-bawa-bukti-banyak-asing-pede-mau-tanam-duit-di-ri",
+     "title": "Bos BI Bawa Bukti Banyak Asing Pede Mau Tanam Duit di RI"
     }
    ]
   },
