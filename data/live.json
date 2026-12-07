@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T20:42:53+07:00",
+ "updated": "2026-12-07T20:45:53+07:00",
  "window": {
-  "start": "2026-12-06T20:42:53+07:00",
-  "end": "2026-12-07T20:42:53+07:00",
+  "start": "2026-12-06T20:45:53+07:00",
+  "end": "2026-12-07T20:45:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 201
+   "items": 148,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 170
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1952,22 +1955,6 @@
      "time": "2026-12-07T10:43:18+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261207103318-17-791599/didenda-ojk-gegara-transaksi-afiliasi-ini-profil-good-dan-mark",
      "title": "Didenda OJK Gegara Transaksi Afiliasi, Ini Profil GOOD dan MARK"
-    }
-   ]
-  },
-  {
-   "id": "28e1e3e08aed",
-   "title": "Bank-Bank RI Ini Terdepak dari BEI, Terbaru Akan Menyusul SMBC",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "PT Bank SMBC Indonesia berencana delisting dari BEI dan go private setelah evaluasi kondisi saham. Ini menambah daftar bank yang meninggalkan pasar modal.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-06T20:45:23+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261206164523-17-791496/bank-bank-ri-ini-terdepak-dari-bei-terbaru-akan-menyusul-smbc",
-     "title": "Bank-Bank RI Ini Terdepak dari BEI, Terbaru Akan Menyusul SMBC"
     }
    ]
   },
