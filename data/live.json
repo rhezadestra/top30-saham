@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T13:46:40+07:00",
+ "updated": "2026-12-07T13:49:40+07:00",
  "window": {
-  "start": "2026-12-06T13:46:40+07:00",
-  "end": "2026-12-07T13:46:40+07:00",
+  "start": "2026-12-06T13:49:40+07:00",
+  "end": "2026-12-07T13:49:40+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 147
+   "items": 148
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,15 +49,19 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 76
+   "items": 17,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 127
+   "items": 129
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 75
+   "items": 76
   }
  },
  "prevAt": "2026-12-07T13:46:40+07:00",
@@ -220,36 +224,6 @@
    ]
   },
   {
-   "id": "c422f0121f59",
-   "title": "Surge (WIFI) Bidik 5.500 Site Internet Rakyat (IRA) pada 2026",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WIFI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T04:59:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTUYtZ1VnZFVhLVZzTzN3UlVYRnUyVERZMnpWSFUwemtNZXdFMjBtRDRrRjdOY1B4T1Y1R2RxZERYM0lIRGZ2U2pHN2gtbEhUU0dnQ1RQeGNnMmFvbnJVdUZaSnJqT2ZaaFV1SHRBaGtfU2lEbWduZ0tmSzdwNW5lcy1KZm5XVHg2VUZZakthSm9oSXRCZWZSeE44cUZNOFJqRi1CcE5ETWJyLWQ3?oc=5",
-     "title": "Surge (WIFI) Bidik 5.500 Site Internet Rakyat (IRA) pada 2026"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T06:00:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV3FQMmQwaU1yQk1BRUVXX2J1S3hfS1QzQjEtZ2NmSkc3RkFaMERvVmdyU3JLdHAtNjdLTENrLTBjZmZsdzlHc0NQMi10NWFsWEE1NXlfUldMb19ZRWFwbFN6UzRfT29GSDRnYmxfQ1Q2X252ZFhLeTk3RF9WZ1R3NFNUSEpEdkpNVUpnUDE3SWh5STNMUTRLZDNzWQ?oc=5",
-     "title": "Solusi Sinergi Digital (WIFI) Ungkap Fakta Baru Internet Rakyat"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T08:34:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY2dFT04tWkM3MTlCc0JCRjhmd2lmei1SMTFtZllzYVpGV2d6M3dzbnZqRXRIRXpJckdEbEd5b0JCR1lYQ055SjhqanRTRnBiWHVwNGRoVnlFWjA0TkRYbWlCQjhGenlUQjJmS0ZFcnRRTHZJb0VtcVJMU3dDdlRsYnJQUWNIQmpncVdubjFTUk1SR29HWDhBR2RDN255SHdaQkZKWlc1TmVTbUxhSEw40gGnAUFVX3lxTFBOeTJicUVRdVhpWFlJLVNrRldQNXpJeHhDUkkxVVJBSktVXzF5bWZNQlFkQ3RNT2dnbnh6aFVRRUVhRTNoYUpiQm5DVXhWanFvQ2JscGVfUElCOUpCNWhQZ1pWamZ3VXdsdktQZ3E4SVNzZENpZUs2b3RpLUIyU0N4eXoyS1pCYXV5NDdPUi1pTXZIbGwxcm5IeW8tOHNPVFlkZS0yX0NF?oc=5",
-     "title": "Surge (WIFI) Pacu Ekspansi Internet Rakyat, Bidik 5.500 Site hingga Akhir 2026"
-    }
-   ]
-  },
-  {
    "id": "cb1e589eda20",
    "title": "FTSE Umumkan Evaluasi Desember, MEDC dan BRPT Keluar dari Indeks",
    "category": "Kinerja",
@@ -278,6 +252,42 @@
      "time": "2026-12-07T08:44:24+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129878/ftse-russell-depak-medc-brpt-pada-putaran-review-desember-2026",
      "title": "FTSE Russell Depak MEDC & BRPT Pada Putaran Review Desember 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T13:35:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY1RTV2taXzB6cUZSMzYwbUt1TnItUmxwa2ZiaUJINVdCTG5HUktWVjMwbVZUZ1FsWDZTQllwRFduN0tJdnR1LVp1a0UtTXdxMGs2dm1wQm9tNUFDNFN5eXdVUFlxV2RYWFFCaE5nbUFVRE9kbGlqOUlXalAxRFI1UGFwZEVQbzRhRDhIQkd3Mnd6VFpvUTd5NnYwOVlRLUhFOGJMNzE1bk9IMS1EY0pzbUVBc0lxd9IBrgFBVV95cUxPemlGSkVvWFVVbW4xbEZwWGltaENac2VJMTAwSWIzamhnRnQyNmFZMnpTWENoaUU5Rk9TNE85d2kzUUxEUEQ3V2h0UnAxT1hzY2V5Qk1PSFdKY3Fob1hrTkk3V2dYdEZBQnNVUnUxUlZkVkpUUkV2N09tLWZEcGttUFg3eVExTFVxemZaYjNoZ0V6R09XTHdCcXJialNxNGZxc1RlNlVKdnZDbE52UUE?oc=5",
+     "title": "FTSE Russell Keluarkan Saham MEDC dan BRPT, Analis Ingatkan Potensi Tekanan Jual"
+    }
+   ]
+  },
+  {
+   "id": "c422f0121f59",
+   "title": "Surge (WIFI) Bidik 5.500 Site Internet Rakyat (IRA) pada 2026",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "WIFI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-07T04:59:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTUYtZ1VnZFVhLVZzTzN3UlVYRnUyVERZMnpWSFUwemtNZXdFMjBtRDRrRjdOY1B4T1Y1R2RxZERYM0lIRGZ2U2pHN2gtbEhUU0dnQ1RQeGNnMmFvbnJVdUZaSnJqT2ZaaFV1SHRBaGtfU2lEbWduZ0tmSzdwNW5lcy1KZm5XVHg2VUZZakthSm9oSXRCZWZSeE44cUZNOFJqRi1CcE5ETWJyLWQ3?oc=5",
+     "title": "Surge (WIFI) Bidik 5.500 Site Internet Rakyat (IRA) pada 2026"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T06:00:02+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV3FQMmQwaU1yQk1BRUVXX2J1S3hfS1QzQjEtZ2NmSkc3RkFaMERvVmdyU3JLdHAtNjdLTENrLTBjZmZsdzlHc0NQMi10NWFsWEE1NXlfUldMb19ZRWFwbFN6UzRfT29GSDRnYmxfQ1Q2X252ZFhLeTk3RF9WZ1R3NFNUSEpEdkpNVUpnUDE3SWh5STNMUTRLZDNzWQ?oc=5",
+     "title": "Solusi Sinergi Digital (WIFI) Ungkap Fakta Baru Internet Rakyat"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T08:34:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY2dFT04tWkM3MTlCc0JCRjhmd2lmei1SMTFtZllzYVpGV2d6M3dzbnZqRXRIRXpJckdEbEd5b0JCR1lYQ055SjhqanRTRnBiWHVwNGRoVnlFWjA0TkRYbWlCQjhGenlUQjJmS0ZFcnRRTHZJb0VtcVJMU3dDdlRsYnJQUWNIQmpncVdubjFTUk1SR29HWDhBR2RDN255SHdaQkZKWlc1TmVTbUxhSEw40gGnAUFVX3lxTFBOeTJicUVRdVhpWFlJLVNrRldQNXpJeHhDUkkxVVJBSktVXzF5bWZNQlFkQ3RNT2dnbnh6aFVRRUVhRTNoYUpiQm5DVXhWanFvQ2JscGVfUElCOUpCNWhQZ1pWamZ3VXdsdktQZ3E4SVNzZENpZUs2b3RpLUIyU0N4eXoyS1pCYXV5NDdPUi1pTXZIbGwxcm5IeW8tOHNPVFlkZS0yX0NF?oc=5",
+     "title": "Surge (WIFI) Pacu Ekspansi Internet Rakyat, Bidik 5.500 Site hingga Akhir 2026"
     }
    ]
   },
