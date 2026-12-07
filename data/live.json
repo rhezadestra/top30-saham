@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T04:58:34+07:00",
+ "updated": "2026-12-08T05:01:35+07:00",
  "window": {
-  "start": "2026-12-07T04:58:34+07:00",
-  "end": "2026-12-08T04:58:34+07:00",
+  "start": "2026-12-07T05:01:35+07:00",
+  "end": "2026-12-08T05:01:35+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 211
+   "items": 116,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +57,15 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 99
+   "items": 97
   }
  },
  "prevAt": "2026-12-08T04:36:23+07:00",
@@ -495,36 +503,6 @@
    ]
   },
   {
-   "id": "c422f0121f59",
-   "title": "Surge (WIFI) Bidik 5.500 Site Internet Rakyat (IRA) pada 2026",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WIFI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T04:59:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTUYtZ1VnZFVhLVZzTzN3UlVYRnUyVERZMnpWSFUwemtNZXdFMjBtRDRrRjdOY1B4T1Y1R2RxZERYM0lIRGZ2U2pHN2gtbEhUU0dnQ1RQeGNnMmFvbnJVdUZaSnJqT2ZaaFV1SHRBaGtfU2lEbWduZ0tmSzdwNW5lcy1KZm5XVHg2VUZZakthSm9oSXRCZWZSeE44cUZNOFJqRi1CcE5ETWJyLWQ3?oc=5",
-     "title": "Surge (WIFI) Bidik 5.500 Site Internet Rakyat (IRA) pada 2026"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T06:00:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV3FQMmQwaU1yQk1BRUVXX2J1S3hfS1QzQjEtZ2NmSkc3RkFaMERvVmdyU3JLdHAtNjdLTENrLTBjZmZsdzlHc0NQMi10NWFsWEE1NXlfUldMb19ZRWFwbFN6UzRfT29GSDRnYmxfQ1Q2X252ZFhLeTk3RF9WZ1R3NFNUSEpEdkpNVUpnUDE3SWh5STNMUTRLZDNzWQ?oc=5",
-     "title": "Solusi Sinergi Digital (WIFI) Ungkap Fakta Baru Internet Rakyat"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T08:34:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY2dFT04tWkM3MTlCc0JCRjhmd2lmei1SMTFtZllzYVpGV2d6M3dzbnZqRXRIRXpJckdEbEd5b0JCR1lYQ055SjhqanRTRnBiWHVwNGRoVnlFWjA0TkRYbWlCQjhGenlUQjJmS0ZFcnRRTHZJb0VtcVJMU3dDdlRsYnJQUWNIQmpncVdubjFTUk1SR29HWDhBR2RDN255SHdaQkZKWlc1TmVTbUxhSEw40gGnAUFVX3lxTFBOeTJicUVRdVhpWFlJLVNrRldQNXpJeHhDUkkxVVJBSktVXzF5bWZNQlFkQ3RNT2dnbnh6aFVRRUVhRTNoYUpiQm5DVXhWanFvQ2JscGVfUElCOUpCNWhQZ1pWamZ3VXdsdktQZ3E4SVNzZENpZUs2b3RpLUIyU0N4eXoyS1pCYXV5NDdPUi1pTXZIbGwxcm5IeW8tOHNPVFlkZS0yX0NF?oc=5",
-     "title": "Surge (WIFI) Pacu Ekspansi Internet Rakyat, Bidik 5.500 Site hingga Akhir 2026"
-    }
-   ]
-  },
-  {
    "id": "babb86149c3f",
    "title": "SEMA Bidik Pendapatan Rp1,5 Triliun pada 2027, Data Center Jadi Andalan",
    "category": "Kinerja",
@@ -718,6 +696,30 @@
    ]
   },
   {
+   "id": "b557da0c3ad5",
+   "title": "Pengumuman Penting Adaro (AADI)",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "AADI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T05:52:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Bd0hqVkJhWEU2NlI4UEROaWtSRUhzRFc4Rm9kcmRKVV9VMmJLblhGaU05UnR2NzFXXzEwMy14SDgtVFlZbnVzTEthbWZoX0VtZ1R0dTgxazhCNVRucC1MMDFkVkYtNmRaRWxQUk8yaW0?oc=5",
+     "title": "Pengumuman Penting Adaro (AADI)"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T04:57:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWlRfaU1hWTFGemt6a2ZlZWlKWWJDSW1RY1AxXy1pVTN2OWVGQU5lVEJVbGIzRG9fUUlsOXRsaDFzckZjWEhJWUxCNDJfTTJTR242aDNPVlFMTjFsTVR2ZjJrMFotR0E5eUhtSlVkYnowMldFMUw3Wm9Fd2c5Ymd4UlBWbnZjUXFmbTVKNHF2cVp1REVaQmVWQ2hHeVJDZ2xTMHRyMVJvRXA4V1NNMWEyX3VJTldmdw?oc=5",
+     "title": "Adaro (AADI) Tetapkan Dividen Rp1.182 per Saham, Total Rp9,2 Triliun"
+    }
+   ]
+  },
+  {
    "id": "23e623eb0afe",
    "title": "Anak Usaha Emiten Sandiaga Uno (MUTU) Gabung Aliansi Sertifikasi Global, Dorong Ekspansi ke China",
    "category": "Aksi korporasi",
@@ -788,6 +790,30 @@
      "time": "2026-12-07T09:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcXRZTUtXczRRSk5QSERoY2l2a3NFR3BYdHNOeVlEOGVEMFFVa3ZKTWNBaXpzOE1oQjF4QjJ6NG9jZFBFU3JIUEljdXdiX2FqekZxUzdYVDlFSmRtbkt3R3V1dWZ0MG1IcnlTZDZiWmFkZE1xTlhVTzkxOHRrX19ibmRKZTlyVVgwNGNCLVJLcUFrVjEwaVN3M3U3VUNJbDNCNFltZWJQbVpvUU1Uc1N1R3E4bjVYeHo0TkE?oc=5",
      "title": "7 Emiten Jadwalkan Cum Dividen Pekan Ini, Ada ADRO, BNGA, hingga UNVR"
+    }
+   ]
+  },
+  {
+   "id": "52428eee1a99",
+   "title": "Solusi Sinergi Digital (WIFI) Ungkap Fakta Baru Internet Rakyat",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "WIFI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T06:00:02+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV3FQMmQwaU1yQk1BRUVXX2J1S3hfS1QzQjEtZ2NmSkc3RkFaMERvVmdyU3JLdHAtNjdLTENrLTBjZmZsdzlHc0NQMi10NWFsWEE1NXlfUldMb19ZRWFwbFN6UzRfT29GSDRnYmxfQ1Q2X252ZFhLeTk3RF9WZ1R3NFNUSEpEdkpNVUpnUDE3SWh5STNMUTRLZDNzWQ?oc=5",
+     "title": "Solusi Sinergi Digital (WIFI) Ungkap Fakta Baru Internet Rakyat"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T08:34:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY2dFT04tWkM3MTlCc0JCRjhmd2lmei1SMTFtZllzYVpGV2d6M3dzbnZqRXRIRXpJckdEbEd5b0JCR1lYQ055SjhqanRTRnBiWHVwNGRoVnlFWjA0TkRYbWlCQjhGenlUQjJmS0ZFcnRRTHZJb0VtcVJMU3dDdlRsYnJQUWNIQmpncVdubjFTUk1SR29HWDhBR2RDN255SHdaQkZKWlc1TmVTbUxhSEw40gGnAUFVX3lxTFBOeTJicUVRdVhpWFlJLVNrRldQNXpJeHhDUkkxVVJBSktVXzF5bWZNQlFkQ3RNT2dnbnh6aFVRRUVhRTNoYUpiQm5DVXhWanFvQ2JscGVfUElCOUpCNWhQZ1pWamZ3VXdsdktQZ3E4SVNzZENpZUs2b3RpLUIyU0N4eXoyS1pCYXV5NDdPUi1pTXZIbGwxcm5IeW8tOHNPVFlkZS0yX0NF?oc=5",
+     "title": "Surge (WIFI) Pacu Ekspansi Internet Rakyat, Bidik 5.500 Site hingga Akhir 2026"
     }
    ]
   },
@@ -1809,22 +1835,6 @@
    ]
   },
   {
-   "id": "f399d3c9f02c",
-   "title": "BERITA POPULER: Saham Pemberi Dividen Royal hingga 7 Saham Komoditas Banjir Dana",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T05:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObkp3SVJ6OUtiRW9fMDNPWDNqNmVoZW1ualY3Um40QXF3MDJINE9jOTQ3bWVjM1VzMFcwV1dIMXc4cTdYRWUzNHBCdGtReElZaW1uXzJybzdnM09ZRTBSYUZQd2MzZklwc1gtSGw2bHliR2FZbVNucEU1QzB5TnNUa1pSb2pWSklzbDJIODBweHNoSEEyMlBkS2M2ZjhCRG5IVFo1b3Ixa0tPME92V1hQRjYydw?oc=5",
-     "title": "BERITA POPULER: Saham Pemberi Dividen Royal hingga 7 Saham Komoditas Banjir Dana"
-    }
-   ]
-  },
-  {
    "id": "70e97daf5745",
    "title": "Ini Respons OJK Soal Pembentukan Asuransi Jiwa Syariah Indonesia di bawah IFG",
    "category": "Regulasi",
@@ -2625,24 +2635,6 @@
      "time": "2026-12-07T06:36:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9TMGpBeFNOV3VhMzNsaFdSU2N2SEFyMDZzaWlLVmpKNzdnRkx5VGVsMEVsVWN1bEVucUdtbldFc3JfYTEzZUVhTkh5eVBHcHhLWUNjX3NiQ283TlNDZGJLc3JmN28?oc=5",
      "title": "Babak Penentuan ADRO"
-    }
-   ]
-  },
-  {
-   "id": "b557da0c3ad5",
-   "title": "Pengumuman Penting Adaro (AADI)",
-   "category": "Kinerja",
-   "tickers": [
-    "AADI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T05:52:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Bd0hqVkJhWEU2NlI4UEROaWtSRUhzRFc4Rm9kcmRKVV9VMmJLblhGaU05UnR2NzFXXzEwMy14SDgtVFlZbnVzTEthbWZoX0VtZ1R0dTgxazhCNVRucC1MMDFkVkYtNmRaRWxQUk8yaW0?oc=5",
-     "title": "Pengumuman Penting Adaro (AADI)"
     }
    ]
   },
@@ -3755,22 +3747,6 @@
      "time": "2026-12-07T05:50:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWFZVNTlTREEzaUFOZENXQVhnQ2xmbHBTNnJqaU5yX0JwSXZCd2FzdTRjNi1Zc19hNFBpczFhSGtqUFpReGRFczRRdHpnWFpfNmRLQ1JKclV6Tk55ZUZ4VTNINUdUWkRBcl9aemxZeGJnU1c0ZlM0SldMam5fd0k2aUNBMkZRZmV6bllOVnNWbzRTaGYtd0V2RmdlT1lLZTJzV2NLYllPNUTSAaABQVVfeXFMUGpKLXlJMHpPVVZCejU4OXJSTTNWYnVTUHh6VVVZaFRoQnQxVlpoaHozYzl0bVV1VlNUNEZsajM0LVFkS19CTHJReFNKTDVISl9KbnN3Sk1aRVNWemVJekF4d3kySlVVVXY5d1BaWTIyUzhyTmJuZ0xnb3BiWjNHb3VrUUQyVFlncjlRT2paYXJ6X0hFZEpTb2ljaUVjUkE4OA?oc=5",
      "title": "10 Saham LQ45 PER Terendah Tertinggi (4 Desember 2026), Cek Portofoliomu"
-    }
-   ]
-  },
-  {
-   "id": "fe582bd22142",
-   "title": "Kalender Ekonomi: Devisa RI, Suku Bunga AS & Pemilihan Wapres",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kalender ekonomi pekan ini berisi agenda sejumlah penting.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-07T05:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129851/kalender-ekonomi-devisa-ri-suku-bunga-as-pemilihan-wapres",
-     "title": "Kalender Ekonomi: Devisa RI, Suku Bunga AS & Pemilihan Wapres"
     }
    ]
   }
