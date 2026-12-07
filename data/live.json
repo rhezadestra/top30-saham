@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-07T20:09:11+07:00",
+ "updated": "2026-12-07T20:15:10+07:00",
  "window": {
-  "start": "2026-12-06T20:09:11+07:00",
-  "end": "2026-12-07T20:09:11+07:00",
+  "start": "2026-12-06T20:15:10+07:00",
+  "end": "2026-12-07T20:15:10+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,21 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 195
+   "items": 142,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 72
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 51,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -53,7 +59,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -470,6 +476,76 @@
    ]
   },
   {
+   "id": "babb86149c3f",
+   "title": "SEMA Bidik Pendapatan Rp1,5 Triliun pada 2027, Data Center Jadi Andalan",
+   "category": "Kinerja",
+   "tickers": [
+    "SEMA"
+   ],
+   "summary": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027 (foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-07T11:40:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcEhBNWlFWVdRdnYxeUY1UU10eXNkR1I4cUZyR0hBSDhfeFdwYk1pdU5ZQWxvUnQwNUtkTWE1R2xsT1UzVjRvTm5COEdxYk5DSDJCVzJDWE5XS3Y1alpOUkhtbS1TN1NsTHFVUUp1dEpHRW14UUxvbXpVT2pST2o3Y2dObGF1ZllXd2VOdzVtdE9PTzBtSHBoRHZhY2hGR2VHU01oVnhxQU9jRWVHMzBkMFJLTUNPemJHQ0ZhWGtn?oc=5",
+     "title": "SEMA Bidik Pendapatan Rp1,5 Triliun pada 2027, Data Center Jadi Andalan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T19:46:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027",
+     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T19:46:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027-2028",
+     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T19:46:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONFFoZm1XVVdwN3BaanFyaG9YMkluRXFITHZkbTdULS1YWE84YlNBa2hxN2xMNGU2QVBNUjRya3V5NnJyLWhwNnBVOUdGdGlnRDBuM3hMd1RRNkFBdDJTX1p0Q29admU4RlhRb3lUWE91VmRpeV85bHl3NUp6TDJ6T2tNeS1JZUVxMkdGMm1MSVNHQUltdW1BQ25CVjhSbERaaVJkbUN3RUFoZGFmYm1tZDJUd3ViTXVMbDVlY0tXQQ?oc=5",
+     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
+    }
+   ]
+  },
+  {
+   "id": "1a9c24e37a8a",
+   "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa saham Amerika Serikat (AS) resmi memulai perdagangan selama 23 jam per hari pada Senin (7/12/2026) waktu Asia. (Foto: AP)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T09:51:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/era-baru-wall-street-bursa-saham-as-resmi-buka-23-jam-sehari",
+     "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T09:51:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaTFFbGFlZ1N6NHp3MllOVm9nM3NwWXl6NVgzRFE3aFZDZzBBcGg0YklSREdEVDdYb3VVbUZiSzhiWF92TVdnZ3NXV2ZlaXhNZnRXUDBLQ0JyWndvUDhNUjk0RHBuSGhaZGw2T1U1WHRfUXpfQ2loQTcwcTJ6NmFGYkxta2pIbVBJQTY4bTkwWUNXSGNVclgzZTlEcktWa1B30gGmAUFVX3lxTE50OW5fNDA3RDlNQmhiZlRiZ0xFZm9yRmNTQVBJaE82VDMzdl9Ua2ZzUENVQnZ2V21kX2V4UWVEWFZINHNfRGo0NW1ZamRHWlA1eWYwQlFsVjktQk1meXFKX19vMlQ1dFhFYS1UbDl4dmQyZktvakhKai1uaDd2RldZYkdjamtpZi1MLWxFWGpwX1hrWEZzS3hqVWxBcGF2a0ZIX2o3LXc?oc=5",
+     "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T09:51:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdkNLVUMxRU4xUk91cGxnM3p2Wm1mZlNPbGJqb2RMSWlROF9uOHU3T3M5MGlMcWVtYi0wN2lIRDl4Z0FoU0NFTEY5ajl3TGk2cEFNNVcxRncwbTkwZ2MxZm5PRDZLLWJJTW1iY0ZwZmxMR0VzN3pORTY0ZE51cHFpeHZzNEVGb1RBNVVpbXd4Sjk4TnVnY1lhNjdVZlZxUS0zZno40gGmAUFVX3lxTE50OW5fNDA3RDlNQmhiZlRiZ0xFZm9yRmNTQVBJaE82VDMzdl9Ua2ZzUENVQnZ2V21kX2V4UWVEWFZINHNfRGo0NW1ZamRHWlA1eWYwQlFsVjktQk1meXFKX19vMlQ1dFhFYS1UbDl4dmQyZktvakhKai1uaDd2RldZYkdjamtpZi1MLWxFWGpwX1hrWEZzS3hqVWxBcGF2a0ZIX2o3LXc?oc=5",
+     "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-07T14:16:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQS0VZajNIaGYxNVBTb0FaZkpYcnFGcjZLcVpaUlRpVWFLbVFDTi1YQzNILUgyT2JHUVFmQ2JiYnFSbjRibVVNUEVFMzdzclVjOWVyaHZwb0loMWt3ZGFtWjNvbjFPYmtINTNucU9pRGtvdDNKVlBVNnBmSVRWRHFTczRKOWoxazFoMjJUTHpnS3JWd21iZ25fWTdQRjlrdml3b05HZXViUmRVWUxiSU5VVzNUTW5yMnpxaEtnSHVvT3ZjNU1rY2QzbmJ2cDVrZw?oc=5",
+     "title": "Wall Street Perluas Jam Perdagangan, Bursa Nasdaq Cs Buka Transaksi 23 Jam Sehari"
+    }
+   ]
+  },
+  {
    "id": "027b421deb94",
    "title": "Bank BCA (BBCA) Naikkan Biaya Admin Pembayaran Listrik Mulai Pekan Depan",
    "category": "Aksi korporasi",
@@ -497,6 +573,64 @@
      "time": "2026-12-07T18:32:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQkduM1FZRFhXQ0lxTDVTTmRhVktiTHJ0RjQ3UnNDWGQ4UWRSbzVVanRMTEttNTJYMkg1QkRDZlhIZ0Z0Vk1fR1dzX2pmSzdTVy14M245cWw3cXQyRXNzR211dk1yWFYzazhHSndOMlhHalFPQm9pWFZDdk1aa2l4LWhHZ3BwdHRJdTJzUW1sSE9mcUJBa3ltcnBsR3hyRnZiakJZNjhCY9IBoAFBVV95cUxPcENQV0MyZjdqbGxDZTQyN0JUV1p6aENrQ2llbDhLOHVYUkZVVmdySkV1WElHLWFqRGgwT3dxa2Z5SFYzcVJpMkMyV0JCdlBuYzNHaHppTWhzUXp4bGl2clVWbWk3aWFFcTJCcjZKWUdfR3ptX3Q2WWNfbTkwNXBVMDJFdUlqVzJiT3ctYVpQWG9jcGlDdUVMTXMxaVJ4ekVn?oc=5",
      "title": "Direksi Borong Saham Bank Mandiri (BMRI), Segini Dana yang Digelontorkan"
+    }
+   ]
+  },
+  {
+   "id": "692719143ae4",
+   "title": "Operasional Tambang DOID di Bayan Pulih, Produksi Batubara Melonjak 34%",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen (Foto: dok BUMA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T18:04:01+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLUp2V3FXTFQyUHpjZHJFOVRkcnJ0ZjZVN1RRWFdVR1J2UXZmT3VhTnZhMEY1S25ZSllYUEcwMzhWbjhlakJPZ0ZwcWlSUWtYcXYyeWRJbEliVmZlYXVlbnFWRXlqVmw2bDY5R3E0ZmhsZkpSUVFqYlpFVmZ0WWR0QjFTYmtzOVdNU0FaRFZTMDZUcnRUYzhQTFJJYlBjSXhjS0xVQU0wWlLSAaABQVVfeXFMUDNtR01XZzh0WFBoNEl0ZUoyc2paSGFoVzJJdWVIdjZ2aHM2eE52X19BLURTeFl2dFR4MGdjT2ROajRWU25IUDNSUG1DOTVtUnc2a09tZlFTM0VvNU85YWNveWtGZnZ4T3JlaFVqMXNpWFg3bmV5aXMzZXFNYXBManoyUkhBNS1YN3FnMDBGaWF2dkJ5eDZ4SG9FVTJDcEI4bw?oc=5",
+     "title": "Operasional Tambang DOID di Bayan Pulih, Produksi Batubara Melonjak 34%"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T18:31:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/sempat-terhenti-produksi-anak-usaha-doid-di-tambang-bayan-pulih-76-persen",
+     "title": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T18:31:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMFJtT2hKa0hwMWVjSVZ6dU53UFN6RGtzaG8tVzFDYWVvLXg2S2pJaXA5Ni14cmItbC1TNnJUaVhFY2dkMnVPTEdYeThWNVp5U2dFNnBuM1lIVThHSktXemphWENGek9ZQmZYZE41QlZVOXZoTmJVMXNTNjN5Y205allrLWJjczNfbVhEN1oxVDU0UFl5MWo4RUVQQ2Z4NUg2TzRQWjRMNWRRbF9hSnZ5d1lR0gG3AUFVX3lxTFBoclRsQ3RnS1pQU1UxNlRUU0FNMUY3M0otelBWbll4emVzUEhWMGFVYVNXSHE5MVFwWmNLQ3l1dF9Hdm5wTFBmVmRHV1JjNW9YaENPM2NzVDB6NHlxVDFDS2VWbWhtVHhEZGZncGZQN0dqRFNnNmdoejcwWWV1TS1EUmFqNDFTV0RHZGxEUm5uZkFMVTFPUlI4M0hIa1lLY2VxN29qNGdiS3FkT01NcTZDU25NYnViaw?oc=5",
+     "title": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen"
+    }
+   ]
+  },
+  {
+   "id": "730b86570ac7",
+   "title": "Superkrane Mitra Utama (SKRN) Tebar Dividen Interim Rp 42,7 Miliar, Simak Jadwalnya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SKRN"
+   ],
+   "summary": "Catat Jadwal Dividen Interim Superkrane (SKRN) Rp42,70 Miliar (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T16:04:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOV1JFeWxqcnFEcHE0S04wdW9GMkJhR0hjRDlUTnN1SU50NkxQUW9RX2ZvcU5paW1jQ1dWcTctSHZ2VzNxNTFGcnAyMzVKWWFjempsN194QmsyR1FicEY1NkwxTkR3cW9WTUEzYnhFWVQxZVBQYWNsUk0yVTlKZ19XWDNRVzgzbDcyUUd5dWNRUWpNQTBDaFRndmpvQ2Vhdi1ZMHJ6QzU5M1JCWE1mbXEtUFVKV0tTZ9IBrgFBVV95cUxNOXdTZ3gtVkZPN1FfS2tXTUtQUmhOM2xEOWg2RkQzcV9ONGRjbkxfcllzVzZRdUVDdHJMLWlFUkt5R0Q5MVBxcFlBQmdtX29kaU1ZYzBpeGo3bTZpVUJ3TkFKaHJxRjZLUmluSVRlaHpMZFBENVNvVmlLMUxWY29BdUFZUDd2eFEyU1NzVThWdWl1bDVjNlowS3VrYnoxNFNkWlVCZTdFLTUybWs3elE?oc=5",
+     "title": "Superkrane Mitra Utama (SKRN) Tebar Dividen Interim Rp 42,7 Miliar, Simak Jadwalnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T16:16:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/catat-jadwal-dividen-interim-superkrane-skrn-rp4270-miliar",
+     "title": "Catat Jadwal Dividen Interim Superkrane (SKRN) Rp42,70 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T16:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNQmduaDVhSDVrYkdVZWtrSzFoSUkxQ0s5SG1nWEQ3MllyczZFSW9JemtiR3plYzVOeDR5V1hQU1lTMjVqY011SlJjaUk5WWFoejJhQ2E4SU5NUHVJVm5rYXNaY0h1a2JKUUtHSks0eVdOUXlfVjBlU0pGbTAxRDFIWFBlUGZJOEhRNlhKekdrb1pROFVGN0tWbkpyYkxtQdIBowFBVV95cUxORG13MTgtczJIWUJ4NlBvMjJHMHcyNEVaaTljLUpzejZtQ2FVTUpPaEdyQmc3NlVBaWplMHR2WVNldTAwaEdwWDI5Ty12OERXckJOTGw5eENOTDUweUJJZmZjOTZuWW5PWlhxN2wwWmlmMnRtZjY5Sl9nb2NRYk1YSGFxeWl6ZWhER3ZaYWdWQWl0THpCdTY1bjltZUVQdTY2dW9N?oc=5",
+     "title": "Catat Jadwal Dividen Interim Superkrane (SKRN) Rp42,70 Miliar"
     }
    ]
   },
@@ -559,110 +693,6 @@
    ]
   },
   {
-   "id": "babb86149c3f",
-   "title": "SEMA Bidik Pendapatan Rp1,5 Triliun pada 2027, Data Center Jadi Andalan",
-   "category": "Kinerja",
-   "tickers": [
-    "SEMA"
-   ],
-   "summary": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027 (foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T11:40:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcEhBNWlFWVdRdnYxeUY1UU10eXNkR1I4cUZyR0hBSDhfeFdwYk1pdU5ZQWxvUnQwNUtkTWE1R2xsT1UzVjRvTm5COEdxYk5DSDJCVzJDWE5XS3Y1alpOUkhtbS1TN1NsTHFVUUp1dEpHRW14UUxvbXpVT2pST2o3Y2dObGF1ZllXd2VOdzVtdE9PTzBtSHBoRHZhY2hGR2VHU01oVnhxQU9jRWVHMzBkMFJLTUNPemJHQ0ZhWGtn?oc=5",
-     "title": "SEMA Bidik Pendapatan Rp1,5 Triliun pada 2027, Data Center Jadi Andalan"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T19:46:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027",
-     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T19:46:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027-2028",
-     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
-    }
-   ]
-  },
-  {
-   "id": "1a9c24e37a8a",
-   "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa saham Amerika Serikat (AS) resmi memulai perdagangan selama 23 jam per hari pada Senin (7/12/2026) waktu Asia. (Foto: AP)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T09:51:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/era-baru-wall-street-bursa-saham-as-resmi-buka-23-jam-sehari",
-     "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T09:51:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaTFFbGFlZ1N6NHp3MllOVm9nM3NwWXl6NVgzRFE3aFZDZzBBcGg0YklSREdEVDdYb3VVbUZiSzhiWF92TVdnZ3NXV2ZlaXhNZnRXUDBLQ0JyWndvUDhNUjk0RHBuSGhaZGw2T1U1WHRfUXpfQ2loQTcwcTJ6NmFGYkxta2pIbVBJQTY4bTkwWUNXSGNVclgzZTlEcktWa1B30gGmAUFVX3lxTE50OW5fNDA3RDlNQmhiZlRiZ0xFZm9yRmNTQVBJaE82VDMzdl9Ua2ZzUENVQnZ2V21kX2V4UWVEWFZINHNfRGo0NW1ZamRHWlA1eWYwQlFsVjktQk1meXFKX19vMlQ1dFhFYS1UbDl4dmQyZktvakhKai1uaDd2RldZYkdjamtpZi1MLWxFWGpwX1hrWEZzS3hqVWxBcGF2a0ZIX2o3LXc?oc=5",
-     "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T14:16:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQS0VZajNIaGYxNVBTb0FaZkpYcnFGcjZLcVpaUlRpVWFLbVFDTi1YQzNILUgyT2JHUVFmQ2JiYnFSbjRibVVNUEVFMzdzclVjOWVyaHZwb0loMWt3ZGFtWjNvbjFPYmtINTNucU9pRGtvdDNKVlBVNnBmSVRWRHFTczRKOWoxazFoMjJUTHpnS3JWd21iZ25fWTdQRjlrdml3b05HZXViUmRVWUxiSU5VVzNUTW5yMnpxaEtnSHVvT3ZjNU1rY2QzbmJ2cDVrZw?oc=5",
-     "title": "Wall Street Perluas Jam Perdagangan, Bursa Nasdaq Cs Buka Transaksi 23 Jam Sehari"
-    }
-   ]
-  },
-  {
-   "id": "692719143ae4",
-   "title": "Operasional Tambang DOID di Bayan Pulih, Produksi Batubara Melonjak 34%",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen (Foto: dok BUMA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T18:04:01+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLUp2V3FXTFQyUHpjZHJFOVRkcnJ0ZjZVN1RRWFdVR1J2UXZmT3VhTnZhMEY1S25ZSllYUEcwMzhWbjhlakJPZ0ZwcWlSUWtYcXYyeWRJbEliVmZlYXVlbnFWRXlqVmw2bDY5R3E0ZmhsZkpSUVFqYlpFVmZ0WWR0QjFTYmtzOVdNU0FaRFZTMDZUcnRUYzhQTFJJYlBjSXhjS0xVQU0wWlLSAaABQVVfeXFMUDNtR01XZzh0WFBoNEl0ZUoyc2paSGFoVzJJdWVIdjZ2aHM2eE52X19BLURTeFl2dFR4MGdjT2ROajRWU25IUDNSUG1DOTVtUnc2a09tZlFTM0VvNU85YWNveWtGZnZ4T3JlaFVqMXNpWFg3bmV5aXMzZXFNYXBManoyUkhBNS1YN3FnMDBGaWF2dkJ5eDZ4SG9FVTJDcEI4bw?oc=5",
-     "title": "Operasional Tambang DOID di Bayan Pulih, Produksi Batubara Melonjak 34%"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T18:31:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/sempat-terhenti-produksi-anak-usaha-doid-di-tambang-bayan-pulih-76-persen",
-     "title": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen"
-    }
-   ]
-  },
-  {
-   "id": "730b86570ac7",
-   "title": "Superkrane Mitra Utama (SKRN) Tebar Dividen Interim Rp 42,7 Miliar, Simak Jadwalnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SKRN"
-   ],
-   "summary": "Catat Jadwal Dividen Interim Superkrane (SKRN) Rp42,70 Miliar (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T16:04:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOV1JFeWxqcnFEcHE0S04wdW9GMkJhR0hjRDlUTnN1SU50NkxQUW9RX2ZvcU5paW1jQ1dWcTctSHZ2VzNxNTFGcnAyMzVKWWFjempsN194QmsyR1FicEY1NkwxTkR3cW9WTUEzYnhFWVQxZVBQYWNsUk0yVTlKZ19XWDNRVzgzbDcyUUd5dWNRUWpNQTBDaFRndmpvQ2Vhdi1ZMHJ6QzU5M1JCWE1mbXEtUFVKV0tTZ9IBrgFBVV95cUxNOXdTZ3gtVkZPN1FfS2tXTUtQUmhOM2xEOWg2RkQzcV9ONGRjbkxfcllzVzZRdUVDdHJMLWlFUkt5R0Q5MVBxcFlBQmdtX29kaU1ZYzBpeGo3bTZpVUJ3TkFKaHJxRjZLUmluSVRlaHpMZFBENVNvVmlLMUxWY29BdUFZUDd2eFEyU1NzVThWdWl1bDVjNlowS3VrYnoxNFNkWlVCZTdFLTUybWs3elE?oc=5",
-     "title": "Superkrane Mitra Utama (SKRN) Tebar Dividen Interim Rp 42,7 Miliar, Simak Jadwalnya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T16:16:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/catat-jadwal-dividen-interim-superkrane-skrn-rp4270-miliar",
-     "title": "Catat Jadwal Dividen Interim Superkrane (SKRN) Rp42,70 Miliar"
-    }
-   ]
-  },
-  {
    "id": "889696c3d277",
    "title": "Tekanan Jual Berlanjut, Saham AADI Jatuh 10 Persen sejak Cum Date Dividen",
    "category": "Aksi korporasi",
@@ -713,6 +743,34 @@
    ]
   },
   {
+   "id": "ea1e606a3c16",
+   "title": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027. (Foto: Dof Kemenkeu)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T15:06:00+07:00",
+     "url": "https://www.idxchannel.com/economics/global-sukuk-oversubscribed-293-kali-pemerintah-optimistis-kejar-target-ekonomi-6-persen-di-2027",
+     "title": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T15:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxObHZ0dlBUa3hKOUxzVVc1YTN2Wmh4REpDTVRMZkxIWDFtaUVMT1VIQ251aGtocGgwdUt2OEVSVXdkQnZGN044dklHb0c3OEhNNndfU1FzVzlfQkhCNHp1anhaX0V2ekZ2dUhNejVaOEpnTWZtMDQ4WFYxSmpLQlhUMVJJQ2tjRWY3N2YxRU45OTh2cmNhV0ZVdWhScXQ3VXhEN09neG5GdEVGdDE5bU9rekdyVUh1a0R3RlBxLVBOcS1vaDJQRnJFaDZtaFlHQdIB0wFBVV95cUxONkhBV1JtY1JlakNMQ2x3S29DdzIwLVlTWFlmWjVzWDhUMGtQd0ZmY2JyaHhzSGhmbVN1TlRtQXBqTXI3bGRUcFE2M0oxTHZ2Y19KNFdnUnhrZ0JmS2VsUUUyUjI4bVZ0LXduaWpCb1djMUJWRVpLaFFWM0hOUWdOUV9aMkVsTXhDOWo5ME9TMHo4TWNaOXQxN1p0Rl9JOVB2X2VTRC1Wa3AyeUpXeDJvWmRRbVdjQlU5djhWUGJyVjd0VFdVRU15Ui04VldYTTJBaWJJ?oc=5",
+     "title": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T15:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxObHZ0dlBUa3hKOUxzVVc1YTN2Wmh4REpDTVRMZkxIWDFtaUVMT1VIQ251aGtocGgwdUt2OEVSVXdkQnZGN044dklHb0c3OEhNNndfU1FzVzlfQkhCNHp1anhaX0V2ekZ2dUhNejVaOEpnTWZtMDQ4WFYxSmpLQlhUMVJJQ2tjRWY3N2YxRU45OTh2cmNhV0ZVdWhScXQ3VXhEN09neG5GdEVGdDE5bU9rekdyVUh1a0R3RlBxLVBOcS1vaDJQRnJFaDZtaFlHQQ?oc=5",
+     "title": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027"
+    }
+   ]
+  },
+  {
    "id": "30f589b88f7e",
    "title": "PLTU Captive Dikecualikan dari DMO, Ini Usulan Skema Pasokan Batu Bara untuk Smelter",
    "category": "Kinerja",
@@ -741,6 +799,30 @@
    ]
   },
   {
+   "id": "689f1dd3dc28",
+   "title": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PSKT"
+   ],
+   "summary": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027 (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T20:06:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/red-planet-pskt-gelar-buyback-rp5-miliar-hingga-januari-2027",
+     "title": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T20:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNLWg3aXRkemdoRUpXdXloOWJRRWhsYTFpbDFRU0dnNEc4Q0RvUWt6UkpMVjhvWDk1LUVlS1cyZ0d0cUdEaG1vQklzRlVoUjd2T0VXM1REblF6WEUyNmlKa3U5MGc0Z0s0a1F2VXB4b1h4Y2JXUks1RjN2Nm5xVnhvMGliMkFwNlFqUTBaUS1YTEVFRGhJWno3U0FFbUFMQ3BG0gGmAUFVX3lxTFBLaDJOWGY1MEZydWRyZXBiU1ZuUE1qNlVQZk80Ump4am82TlRyTG8yLWNLcGQ4MWM4a2VGUHBiMWh2TUtqUWxaNHN4c1VQbTRwVk1MeEw1cjh4OUVFRk5UQ2djU0ZQT1VPb0RZdjZvS1QxcUJMUkw4OFJTNUoyQzEyb2wycExWMC1rSEpndUk3S2Z4NXNaZ1Q0VEFhd25iQnA2aWdsUVE?oc=5",
+     "title": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027"
+    }
+   ]
+  },
+  {
    "id": "82f63fee378a",
    "title": "Private Placement 10,79 Miliar Saham Baru, Intip Profil MBMA dan Kinerja Terkini",
    "category": "Aksi korporasi",
@@ -761,28 +843,6 @@
      "time": "2026-12-07T15:30:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdFdjN0E5LVE4Q29vRkZwbk5ZeHVvYVQxTWF1bjI4bE1DLWJ5cG5JSEhpMEp6Z3NsZmZoSjVYYS1fTTVId3ZQT05GUV9VdFBvN2JCMmtaWldIMnZmSlROcVJmMzVyZzJ3QldTQjE1aE9SMGpTaE03LXA2X0pydkhKc1dJZDRPRmhSckduai1oQ0dYY3E1VU5fNnR1S2ZTeWZQci1CSWpEV2NJVjVJRFp5UNIBqAFBVV95cUxQbFVnYlYwWjI4UFgyN1h1d3k4amJoWFJQVUQtMjdpa2M4azZ1YjByb29PZ01wWEtOQmd5UFZPdnF1djJpdXVIb2xrQ2xSWnQ1VllPb1JpS0xBb2VHcm5nWnZMYVI1MTVkTEd1TkM4dWRnVEEwSy1aRF81S0l2SDYtV3JYOUVUR1lIczFhamhUZjNvRDU5bFZvaElUaXhDTHF1cFlvSVByLTI?oc=5",
      "title": "Merdeka Battery (MBMA) Siap Private Placement 10,79 Miliar Saham, Ini Dampaknya"
-    }
-   ]
-  },
-  {
-   "id": "ea1e606a3c16",
-   "title": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027. (Foto: Dof Kemenkeu)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T15:06:00+07:00",
-     "url": "https://www.idxchannel.com/economics/global-sukuk-oversubscribed-293-kali-pemerintah-optimistis-kejar-target-ekonomi-6-persen-di-2027",
-     "title": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T15:06:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxObHZ0dlBUa3hKOUxzVVc1YTN2Wmh4REpDTVRMZkxIWDFtaUVMT1VIQ251aGtocGgwdUt2OEVSVXdkQnZGN044dklHb0c3OEhNNndfU1FzVzlfQkhCNHp1anhaX0V2ekZ2dUhNejVaOEpnTWZtMDQ4WFYxSmpLQlhUMVJJQ2tjRWY3N2YxRU45OTh2cmNhV0ZVdWhScXQ3VXhEN09neG5GdEVGdDE5bU9rekdyVUh1a0R3RlBxLVBOcS1vaDJQRnJFaDZtaFlHQdIB0wFBVV95cUxONkhBV1JtY1JlakNMQ2x3S29DdzIwLVlTWFlmWjVzWDhUMGtQd0ZmY2JyaHhzSGhmbVN1TlRtQXBqTXI3bGRUcFE2M0oxTHZ2Y19KNFdnUnhrZ0JmS2VsUUUyUjI4bVZ0LXduaWpCb1djMUJWRVpLaFFWM0hOUWdOUV9aMkVsTXhDOWo5ME9TMHo4TWNaOXQxN1p0Rl9JOVB2X2VTRC1Wa3AyeUpXeDJvWmRRbVdjQlU5djhWUGJyVjd0VFdVRU15Ui04VldYTTJBaWJJ?oc=5",
-     "title": "Global Sukuk Oversubscribed 2,93 Kali, Pemerintah Optimistis Kejar Target Ekonomi 6 Persen di 2027"
     }
    ]
   },
@@ -1328,24 +1388,6 @@
      "time": "2026-12-07T04:49:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE52cmh2bUtfanZrRmxoM2NIU2pNWkNnX09NMmVpb19OdDlDcmRCM2o0ZGpSenVVcDZVX1NwaTI2eUFWOG9ld1h6aUE2d19ndmF0RTJ0bklIRzFUUmVDMGJPeEx3?oc=5",
      "title": "Mengatur Integrasi Tarif Tol Jabodetabek"
-    }
-   ]
-  },
-  {
-   "id": "689f1dd3dc28",
-   "title": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PSKT"
-   ],
-   "summary": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027 (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T20:06:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/red-planet-pskt-gelar-buyback-rp5-miliar-hingga-januari-2027",
-     "title": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027"
     }
    ]
   },
@@ -2462,6 +2504,22 @@
      "time": "2026-12-07T04:45:56+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQUFPQzBaV3huVUcxZEFuNXRBSGFEeUFmZlI1TmszRlptU20wQ3l0NlpKZ3RpZUN4cWtvc3FQRDZtX2RJeWJFTTVBQWpXQnd6cVkzZm8zVTRDMG1nVE5kLXVJcHlpNDMzUktZcmN0Rm93TXVoaVpVVzZQTTJEUDFpODlBTVROaG1zek1xdDBkTGh0YjNQaWprb1hCbENkcVVVUmtLai1kRFlfdw?oc=5",
      "title": "Strategi Blibli (BELI) Pacu Penjualan Gadget Akhir Tahun"
+    }
+   ]
+  },
+  {
+   "id": "aea9b180032a",
+   "title": "Batu Bara dan CPO Berpotensi Topang Ekonomi RI, Apa Dampaknya bagi Investor?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T20:09:54+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNT1o4MFhVWkN3b0wycEVNUG52d3lUN290c014OThqV2s5S2Z1aVU0VGpnTzFtV0lmUG1jSU54bHpTbGNkNHZrRVNLNW5BVkRGOElrVjQ0bnhBM2VwVFV5ZnJVRElxMDBVamJQWUhUYzZuVzdDNjNZUzNFNEo4STJCTHZHWFhjSEU0eXZxMjFicTNraDUyNzFKblNiM2NrMEVTWTFKN1lTWnhHRjFy?oc=5",
+     "title": "Batu Bara dan CPO Berpotensi Topang Ekonomi RI, Apa Dampaknya bagi Investor?"
     }
    ]
   },
