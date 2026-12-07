@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T06:14:15+07:00",
+ "updated": "2026-12-08T06:17:15+07:00",
  "window": {
-  "start": "2026-12-07T06:14:15+07:00",
-  "end": "2026-12-08T06:14:15+07:00",
+  "start": "2026-12-07T06:17:15+07:00",
+  "end": "2026-12-08T06:17:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 212
+   "items": 211
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,15 +49,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 116
+   "items": 88,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 99
+   "items": 100
   }
  },
  "prevAt": "2026-12-08T05:38:16+07:00",
@@ -1534,28 +1537,6 @@
    ]
   },
   {
-   "id": "18c033fb089f",
-   "title": "Menguji Agenda Konsolidasi dan Streamlining BUMN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T06:14:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMWFkbkxUNlh1V2drTUlKbC1xYklDT3pES1plNE80NGhXTlJhY0k3dzVmeTdHdjA5eDJabWRaZGlON1huWUtPTzFpWnBsdTJQbVExWGpQd1k4RmdHRXRjUkxOUm5NaGZUVExZX1R3UFBNd0dTYmpXZTVhMjhYTXNLdTEyNHBQd0ZIQngzSkFpaTY0ZU1uWXZJTlVld3REbEpnLVJmOQ?oc=5",
-     "title": "Menguji Agenda Konsolidasi dan Streamlining BUMN"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T06:14:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOOFFITkVuYmlsUkRrWW9oeGtlVUhLbG1DUFdMUGN4VF9LdGdpUDI5UHFNc1pIbVNyQlNXTzlxR0d0d0tTUE11Z1hkYmZpMndHMVFqRlh5bVlneHZnWEFTbTdyck5EWGJGSW9UYl84NjNMMllaUExHeDVSdmxxNDNicHFNbkhyRVBySkE?oc=5",
-     "title": "Menguji Agenda Konsolidasi dan Streamlining BUMN"
-    }
-   ]
-  },
-  {
    "id": "61b18136ff04",
    "title": "Obligasi AS Pertahankan Kenaikan Usai Data Tenaga Kerja",
    "category": "Aksi korporasi",
@@ -2722,6 +2703,22 @@
      "time": "2026-12-07T06:36:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9TMGpBeFNOV3VhMzNsaFdSU2N2SEFyMDZzaWlLVmpKNzdnRkx5VGVsMEVsVWN1bEVucUdtbldFc3JfYTEzZUVhTkh5eVBHcHhLWUNjX3NiQ283TlNDZGJLc3JmN28?oc=5",
      "title": "Babak Penentuan ADRO"
+    }
+   ]
+  },
+  {
+   "id": "414ac2f3279a",
+   "title": "Survei The Fed New York: Ekspektasi Inflasi Konsumen Menurun",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekspektasi Inflasi Konsumen Menurun, Menurut Survei Federal Reserve New York",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-08T06:15:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/129960/survei-the-fed-new-york-ekspektasi-inflasi-konsumen-menurun",
+     "title": "Survei The Fed New York: Ekspektasi Inflasi Konsumen Menurun"
     }
    ]
   },
