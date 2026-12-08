@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T01:59:01+07:00",
+ "updated": "2026-12-09T02:08:01+07:00",
  "window": {
-  "start": "2026-12-08T01:59:01+07:00",
-  "end": "2026-12-09T01:59:01+07:00",
+  "start": "2026-12-08T02:08:01+07:00",
+  "end": "2026-12-09T02:08:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 243
+   "items": 181,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 80
+   "items": 77
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +52,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 140
+   "items": 64,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -512,6 +518,40 @@
    ]
   },
   {
+   "id": "2c65302b3f10",
+   "title": "Tambah Lagi, OJK Minta Bank Blokir 40.579 Rekening Judi Online per Oktober 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Otoritas Jasa Keuangan (OJK) meminta perbankan melakukan pemeriksaan lebih mendalam (Enhanced Due Diligence/EDD) atau melakukan pemblokiran terhadap",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T13:50:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdF9PSl84ZGRpcElHc2xXMHlWVjAzdWc5aUxFX19fNXZ6OW9oOUNWSjV3M0hhUXRGa1FzbHB6XzMxajV0VXVmSTN3MXd3YkpsNTVUUXBQMjAxRS1CYkVQUnJWVWZ5NUxaV1J0Wi1RNjhXWVdRT2FoZGhZWDRrSnpBZkd2Y2duenZTNUtDbDM5czhYQkxBZEQ2YWllVVhVZVlCRGtPcExURXYwNFhsa1RQeDJn0gGrAUFVX3lxTE9FcGs2THczRFpwaU5nbjMtWnJmTW4zcGRuMUZwRmFzQ1BNV0pyeTdXWTNvSFJKV0F1Z3BuR0FoamZLVG54QVhYNXU3cFlCSEs0dUhjeFZvcEszUjB1SUtnZWpXWWVuVFVKdXZNekwtTnVzUWgxX2p3c0hfNVJMazVHRUFrN1FCT3l5c3NuLXQtSWc3Y2FBZEc5T2ctUFRRUGZKYVVMOFg1Z2lEYw?oc=5",
+     "title": "Tambah Lagi, OJK Minta Bank Blokir 40.579 Rekening Judi Online per Oktober 2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T14:41:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSTB3T21mNGNQMkFtSk1iTDB4R0pfam53N2YzamhGVDJVR0t4SFkxQ0VCSkcwLUtTaWZPaG50R3pDNnhPZmRMU3k3ZzBxbTRZaU1JMm1uajlsNG5GM0xLa2YxWEN3V19uN2dLWnhTVW1QYnN0Nmk4WGNJMFM2VUJ6WGZwdlQ1eTFSVUFiNEs3TVFmUTVNTG12ZktqXzYyc1JvOWZtMVFfRTJ6NERjdTBPTTRiM255QQ?oc=5",
+     "title": "OJK Minta Bank Periksa 40.579 Rekening Terindikasi Judi Online"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-08T20:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130082/ojk-minta-perbankan-periksa-40-ribu-rekening-terindikasi-judol",
+     "title": "OJK Minta Perbankan Periksa 40 Ribu Rekening Terindikasi Judol"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T02:05:00+07:00",
+     "url": "https://www.idxchannel.com/banking/ojk-blokir-40579-rekening-terindikasi-judi-online",
+     "title": "OJK Blokir 40.579 Rekening Terindikasi Judi Online"
+    }
+   ]
+  },
+  {
    "id": "3c01e64373a8",
    "title": "OJK: Kredit dan DPK Tumbuh Melambat pada Oktober 2026",
    "category": "Regulasi",
@@ -688,34 +728,6 @@
      "time": "2026-12-08T12:34:56+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQazR2MFhVVnFSQ0hMalNwbDl1bUM0RmJMRnJpQ29Sd2pYMFEtVGZ5T3VNNG9WWV9aVkFFc0M1a1dCZmFjUGEya0RodVNGX2tvcFF6T3Jmc0hpWW9JTl8yd1BIOGhrOTV0My1qWlVrUWhvYTBocjNTZTJNT1M0QWQyazNnWGJ2Wms0LURUelFGOV8tS2h4Si00Z01XY0hWZ9IBlgFBVV95cUxQWUEzbVRQc0hQMnRNWDJtbG5jZzN6bHdrajlnbWZLaTF6M1FYTnhDdHEtSUdfWFNzdl9PQVNKMnRIMm50U3FYRHRIUi1XdWhONkVCVkRxT2FGZ25WR0htb0xoUHJldHcxS1hoMTRjSk84TlUxNS1LX0EzVDVmWDhRN1ZRUEs5dTc3UVE1TEdJa3NNeU1NWHc?oc=5",
      "title": "Andalan Artha Primanusa (ANDA) Patok Harga IPO Rp 189 per Saham"
-    }
-   ]
-  },
-  {
-   "id": "2c65302b3f10",
-   "title": "Tambah Lagi, OJK Minta Bank Blokir 40.579 Rekening Judi Online per Oktober 2026",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Otoritas Jasa Keuangan (OJK) meminta perbankan melakukan pemeriksaan lebih mendalam (Enhanced Due Diligence/EDD) atau melakukan pemblokiran terhadap",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T13:50:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdF9PSl84ZGRpcElHc2xXMHlWVjAzdWc5aUxFX19fNXZ6OW9oOUNWSjV3M0hhUXRGa1FzbHB6XzMxajV0VXVmSTN3MXd3YkpsNTVUUXBQMjAxRS1CYkVQUnJWVWZ5NUxaV1J0Wi1RNjhXWVdRT2FoZGhZWDRrSnpBZkd2Y2duenZTNUtDbDM5czhYQkxBZEQ2YWllVVhVZVlCRGtPcExURXYwNFhsa1RQeDJn0gGrAUFVX3lxTE9FcGs2THczRFpwaU5nbjMtWnJmTW4zcGRuMUZwRmFzQ1BNV0pyeTdXWTNvSFJKV0F1Z3BuR0FoamZLVG54QVhYNXU3cFlCSEs0dUhjeFZvcEszUjB1SUtnZWpXWWVuVFVKdXZNekwtTnVzUWgxX2p3c0hfNVJMazVHRUFrN1FCT3l5c3NuLXQtSWc3Y2FBZEc5T2ctUFRRUGZKYVVMOFg1Z2lEYw?oc=5",
-     "title": "Tambah Lagi, OJK Minta Bank Blokir 40.579 Rekening Judi Online per Oktober 2026"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T14:41:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSTB3T21mNGNQMkFtSk1iTDB4R0pfam53N2YzamhGVDJVR0t4SFkxQ0VCSkcwLUtTaWZPaG50R3pDNnhPZmRMU3k3ZzBxbTRZaU1JMm1uajlsNG5GM0xLa2YxWEN3V19uN2dLWnhTVW1QYnN0Nmk4WGNJMFM2VUJ6WGZwdlQ1eTFSVUFiNEs3TVFmUTVNTG12ZktqXzYyc1JvOWZtMVFfRTJ6NERjdTBPTTRiM255QQ?oc=5",
-     "title": "OJK Minta Bank Periksa 40.579 Rekening Terindikasi Judi Online"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T20:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130082/ojk-minta-perbankan-periksa-40-ribu-rekening-terindikasi-judol",
-     "title": "OJK Minta Perbankan Periksa 40 Ribu Rekening Terindikasi Judol"
     }
    ]
   },
