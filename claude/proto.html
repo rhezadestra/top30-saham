@@ -4680,7 +4680,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     macro: { at: [8.6, 11.2], v: "macro", n: ["MAKRO", "MACRO"], role: ["Ekonom makro", "Macro economist"] },
     psych: { at: [2.3, 11.5], v: "psych", n: ["PSIKOLOGI", "PSYCHOLOGY"], role: ["Psikolog pasar", "Market psychologist"] },
     ownership: { at: [17.3, 4.55], v: "ownership", n: ["KEPEMILIKAN", "OWNERSHIP"], role: ["Pelacak saham", "Stake tracker"] },
-    orch: { at: [10.55, 7.3], v: null, n: ["ORCHESTRATOR", "ORCHESTRATOR"], role: ["Orkestrator", "Orchestrator"] },
+    orch: { at: [10.55, 7.3], v: null, n: ["CEO", "CEO"], role: ["CEO", "CEO"] },
   };
 
   // Karakter chibi (titik asal = telapak kaki). Bagian terpisah supaya nanti bisa dianimasikan.
@@ -5278,17 +5278,20 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       else if (act === "point") { ar = -125 + osc(0.7, 8); al = 8; }
       else if (act === "talk") { al = 24; ar = 20 + osc(0.6, 14); hd = osc(0.35, 4); }
       else if (act === "coffee") { const c = (T % 6) / 6, sip = c > 0.7 ? Math.sin((c - 0.7) / 0.3 * Math.PI) : 0; ar = 30 + 105 * sip; hd = -4 * sip; }
+      else if (act === "brew") { const c = (T % 4) / 4; al = 40 + osc(1.6, 6); ar = c < 0.5 ? 55 + osc(2.5, 8) : 70; hd = 9; }
+      else if (act === "care") { al = 60 + osc(0.9, 14); ar = 48 - osc(0.9, 10); hd = 14 + osc(0.3, 4); }
+      else if (act === "feed") { al = 30; ar = 62 + osc(0.4, 6); hd = 12 + osc(0.25, 3); }
       else if (sit) { al = 10; ar = -10; hd = osc(0.08, 3); }
       else if (act === "idle") { hd = osc(0.09, 5); al = 4; ar = -4; }
       al *= W; ar *= W; hd *= W;
-      const fig = e.querySelector(".ch-fig"); fig.setAttribute("transform", "translate(0 " + moF((sit ? 9 : 0) - Math.abs(sn) * 1.6 * A) + ") scale(" + s.flip + " 1)");
+      const kneel = act === "care" || act === "feed", fig = e.querySelector(".ch-fig"); fig.setAttribute("transform", "translate(0 " + moF((sit ? 9 : kneel ? 7 : 0) - Math.abs(sn) * 1.6 * A) + ") scale(" + s.flip + " 1)");
       const rot = (sel, deg, cx, cy) => { const nd = e.querySelector(sel); if (nd) nd.setAttribute("transform", Math.abs(deg) > 0.01 ? "rotate(" + moF(deg) + " " + cx + " " + cy + ")" : ""); };
-      const legs = e.querySelector(".legs"); legs.setAttribute("transform", sit ? "translate(0 -9.35) scale(1 .45)" : "");
+      const legs = e.querySelector(".legs"); legs.setAttribute("transform", sit || kneel ? "translate(0 -9.35) scale(1 .45)" : "");
       rot(".leg-l", sn * 20 * A, -3.8, -17); rot(".leg-r", -sn * 20 * A, 3.8, -17);
       rot(".arm-l", -sn * 24 * A + al, -11.7, -33); rot(".arm-r", sn * 24 * A + ar, 11.7, -33); rot(".head", hd, 0, -40);
       const cup = e.querySelector(".cup"); if (cup) cup.setAttribute("transform", ar ? "rotate(" + moF(-ar) + " 11.7 -21)" : "");
       const sh = e.querySelector(".sh"); if (sh) { sh.setAttribute("rx", moF(13 - Math.abs(sn) * 1.5 * A)); sh.setAttribute("cy", moF(s.z * 34)); sh.style.opacity = s.z > 0.05 ? "0" : ""; }
-      e.classList.toggle("away", s.away); e.classList.toggle("walking", A > 0.05); e.classList.toggle("coffee", act === "coffee");
+      e.classList.toggle("away", s.away); e.classList.toggle("walking", A > 0.05); e.classList.toggle("coffee", act === "coffee" || act === "brew" || act === "feed");
     },
     // Label: ikut karakter; label di belakang didorong ke atas bila bertumpuk dengan label agen di depannya.
     labels(snap) {
@@ -5361,13 +5364,18 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       for (let i = 0; i < 25; i++) { const x = p[0] + (Math.random() - 0.5) * 3, y = p[1] + (Math.random() - 0.5) * 3;
         if (x < 13.4 || x > 17.4 || y < 9.7 || y > 13.4 || g[this.idx(x, y)]) continue; if (this.go(k, { p: [x, y], act: "rest" })) return; }
     },
-    // Ibu: duduk di sofa, sesekali berdiri mendekati bayi lalu kembali duduk.
+    // Ibu: duduk di sofa, membuat minum di pantry, menyuapi/menyusui botol, dan bermain dengan bayi.
     mom(k) {
       const s = this.st[k], seat = MO_LOUNGE.find((w) => w.act === "sit" && w.ap && (!this.used.has(w) || w === s.spot) && w.p[0] < 13);
-      if (s.act === "sit" || !seat) { const b = this.pos.baby, g = this.blockFor(k);
+      const near = (act) => { const b = this.pos.baby, g = this.blockFor(k);
         for (const a of [200, 160, 240, 120, 290, 60]) { const r = a * Math.PI / 180, q = [b[0] + Math.cos(r) * 0.85, b[1] + Math.sin(r) * 0.85]; if (q[0] < 12.6 || q[1] < 9.4 || q[0] > 17.6 || q[1] > 13.6 || g[this.idx(...q)]) continue;
-          if (this.go(k, { p: q, f: b, act: "watch" })) return; } return; }
-      this.go(k, seat);
+          if (this.go(k, { p: q, f: b, act })) return true; } return false; };
+      if (s.act === "brew") { if (near("feed")) return; }
+      else if (s.act === "sit" || !seat) { const r = Math.random();
+        if (r < 0.4) { const c = MO_LOUNGE.filter((w) => w.act === "coffee" && w.f && !this.used.has(w)); if (c.length) { const w = c[Math.floor(Math.random() * c.length)]; if (this.go(k, { p: w.p, f: w.f, act: "brew" })) return; } }
+        if (near(r < 0.75 ? "care" : "watch")) return; }
+      else if (s.act !== "watch" && Math.random() < 0.35 && near("care")) return;
+      if (seat) this.go(k, seat);
     },
     visitSpot(k, who) {
       const [x, y] = this.pos[who], g = this.blockFor(k);
@@ -5526,7 +5534,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (!$("mo-ag-a")) box.innerHTML = '<p class="mo-k" id="mo-ag-k"></p><div class="mo-ag-n"><span><b id="mo-ag-a">0</b><span id="mo-ag-al"></span></span><span><b id="mo-ag-i">0</b>idle</span></div><div class="mo-bar" id="mo-ag-bar" role="img"><i style="width:0%"></i></div><p id="mo-ag-o"></p><p id="mo-ag-t"></p>';
     const act = A.filter((a) => a.st === "on").length, idle = A.length - act, orch = A.find((a) => a.k === "orch");
     $("mo-ag-k").textContent = moT("Status agen", "Agent status"); $("mo-ag-al").textContent = moT("aktif", "active"); $("mo-ag-bar").setAttribute("aria-label", act + "/" + A.length);
-    $("mo-ag-o").textContent = "Orchestrator: " + orch.task; const t = $("mo-ag-t"); t.hidden = !Number.isFinite(orch.t);
+    $("mo-ag-o").textContent = "CEO: " + orch.task; const t = $("mo-ag-t"); t.hidden = !Number.isFinite(orch.t);
     if (Number.isFinite(orch.t)) t.textContent = moT("Update terakhir ", "Last update ") + (moSameDay(orch.t) ? moHM(orch.t) : moDay(orch.t) + ", " + moHM(orch.t)) + " WIB";
     if (!MO.introDone) return;
     [["mo-ag-a", act], ["mo-ag-i", idle]].forEach(([id, v]) => { const el = $(id), p = el.dataset.v == null ? 0 : +el.dataset.v; if (p !== v || el.dataset.v == null) { el.dataset.v = v; Tweens.num(el, p, v, MOTION.T.slow); } });
