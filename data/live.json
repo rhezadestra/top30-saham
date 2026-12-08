@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T18:29:33+07:00",
+ "updated": "2026-12-08T18:32:33+07:00",
  "window": {
-  "start": "2026-12-07T18:29:33+07:00",
-  "end": "2026-12-08T18:29:33+07:00",
+  "start": "2026-12-07T18:32:33+07:00",
+  "end": "2026-12-08T18:32:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 235
+   "items": 160,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 125
+   "items": 126
   },
   "Investor.id": {
    "via": "google",
@@ -731,34 +734,6 @@
      "time": "2026-12-08T18:10:41+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVXRfbW9maDJBZWpuSjRCczBGMnhHQy1pTEtiWXdIeUhMQVVZb2ZfdkE1UjBtOVJaaDBFOXlGcXhtM0V4amt0VTVuWUdxUmxySXo1enlyN091SWpQVXlOa2t2OWZ6Z0pQQmdoU01YMGVyS0ExZmNsU2xxQzBMeWtsM1dLTWdxTE9KbEVibm80NGtJRkdFVVlxOC1oSkhSUQ?oc=5",
      "title": "OJK Targetkan 9 Kasus Pelanggaran Pasar Modal Tuntas Akhir 2026"
-    }
-   ]
-  },
-  {
-   "id": "2af91c43c074",
-   "title": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen (Foto: dok BUMA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T18:31:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/sempat-terhenti-produksi-anak-usaha-doid-di-tambang-bayan-pulih-76-persen",
-     "title": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T18:31:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMFJtT2hKa0hwMWVjSVZ6dU53UFN6RGtzaG8tVzFDYWVvLXg2S2pJaXA5Ni14cmItbC1TNnJUaVhFY2dkMnVPTEdYeThWNVp5U2dFNnBuM1lIVThHSktXemphWENGek9ZQmZYZE41QlZVOXZoTmJVMXNTNjN5Y205allrLWJjczNfbVhEN1oxVDU0UFl5MWo4RUVQQ2Z4NUg2TzRQWjRMNWRRbF9hSnZ5d1lR0gG3AUFVX3lxTFBoclRsQ3RnS1pQU1UxNlRUU0FNMUY3M0otelBWbll4emVzUEhWMGFVYVNXSHE5MVFwWmNLQ3l1dF9Hdm5wTFBmVmRHV1JjNW9YaENPM2NzVDB6NHlxVDFDS2VWbWhtVHhEZGZncGZQN0dqRFNnNmdoejcwWWV1TS1EUmFqNDFTV0RHZGxEUm5uZkFMVTFPUlI4M0hIa1lLY2VxN29qNGdiS3FkT01NcTZDU25NYnViaw?oc=5",
-     "title": "Sempat Terhenti, Produksi Anak Usaha DOID di Tambang Bayan Pulih 76 Persen"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T15:42:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNXzFrYW5lZW13WC10SDdRNWVPalA5YXRoUEpHUmthT3VFWkJMN3RibVhaSWNjb3hjb3BNREtPX1dsZkpkNTJwRXV0azJLUElyaEJ4VDVKYjdCUWFJQUtMZ09RMDRxWE1qUDdJdTh1N0lTS0JPbzZDX1BLU1FxeUJmM0lDUlFuTWN6cnpvYzIzTXlUdTYwSU81ZDBrTU5jYzJfRHFVNl9xbldqN0JIUXFHd2toNFk?oc=5",
-     "title": "Anak Usaha DOID, BUMA Pulihkan Produksi Tambang Batu Bara Bayan"
     }
    ]
   },
@@ -2172,6 +2147,22 @@
    ]
   },
   {
+   "id": "37b8fb355678",
+   "title": "Anak Usaha DOID, BUMA Pulihkan Produksi Tambang Batu Bara Bayan",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T15:42:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNXzFrYW5lZW13WC10SDdRNWVPalA5YXRoUEpHUmthT3VFWkJMN3RibVhaSWNjb3hjb3BNREtPX1dsZkpkNTJwRXV0azJLUElyaEJ4VDVKYjdCUWFJQUtMZ09RMDRxWE1qUDdJdTh1N0lTS0JPbzZDX1BLU1FxeUJmM0lDUlFuTWN6cnpvYzIzTXlUdTYwSU81ZDBrTU5jYzJfRHFVNl9xbldqN0JIUXFHd2toNFk?oc=5",
+     "title": "Anak Usaha DOID, BUMA Pulihkan Produksi Tambang Batu Bara Bayan"
+    }
+   ]
+  },
+  {
    "id": "6a97f65c3716",
    "title": "Emiten Hermanto Tanoko Terus Terang soal Ekspansi",
    "category": "Aksi korporasi",
@@ -3440,6 +3431,38 @@
    ]
   },
   {
+   "id": "c54fa63423c4",
+   "title": "Danantara Mau Dirikan Asuransi Jiwa Syariah Indonesia, Modal Rp500 M",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Danantara Indonesia mendirikan Asuransi Jiwa Syariah Indonesia (AJSI) untuk memperkuat industri asuransi syariah BUMN.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T18:30:49+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208154109-17-792104/danantara-mau-dirikan-asuransi-jiwa-syariah-indonesia-modal-rp500-m",
+     "title": "Danantara Mau Dirikan Asuransi Jiwa Syariah Indonesia, Modal Rp500 M"
+    }
+   ]
+  },
+  {
+   "id": "4e53f7904db8",
+   "title": "Mendag Bidik Ekspor RI Tumbuh 7% pada 2027, Andalkan Pasar Baru",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T18:30:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeHlfQWQwa0Nzd0pGUnEwS2Q0c1BfVHNIN3BJYmdQYU85S05vaHhmSm0waEFLRmhuZWJpZGRZS0t4b05yemItOFZ1U1RWaHZiR1Z6QWI1RDJSNkl6WVdOMm9kaGZIbHlRR1AzYkcwTEdqZ2RqUzR3dndCQjQ3Wm1qclNLREgyLVlianNBUDhuS29YTHlVbG9FMVhvNTBackRKdEZNSXNBclZ5SWpaMjBfVEdscw?oc=5",
+     "title": "Mendag Bidik Ekspor RI Tumbuh 7% pada 2027, Andalkan Pasar Baru"
+    }
+   ]
+  },
+  {
    "id": "277421632472",
    "title": "Bos Danantara Pastikan Pandu Sjahrir Tak Terlibat Saham Gorengan",
    "category": "Makro",
@@ -4252,41 +4275,6 @@
      "time": "2026-12-08T08:11:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE41Q1pydjAtZ3k0TkFwOHgtd29ZTUhNcWk3bTFMRllxOUJ4SzNiMkhseDNWM2lFNEdtS25XTmFpSXczMEtBOE4tSE1DZWJYdWhnNnB2V295LWNCQWhfUy0zOG45RUM?oc=5",
      "title": "spread suku bunga"
-    }
-   ]
-  },
-  {
-   "id": "5ab2e113fa47",
-   "title": "Pasar Saham Mewaspadai Arah Suku Bunga Fed",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T08:01:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHlXRDdBRmNMNzFKd2l4TGJmdGV5dFRSOVFtaXNlTjhRaGdsOHliblVQOVM4T2RSSXZEblhmY0pQVmt2VW1URkZQaUFoRGt0UkJzaFJhMkM1X3oyM1RSYlpYaEZwWlIzT2U0azhuNktUbVgxcHVwSnhVcklfMVB0eGhn?oc=5",
-     "title": "Pasar Saham Mewaspadai Arah Suku Bunga Fed"
-    }
-   ]
-  },
-  {
-   "id": "e96f6cc068d8",
-   "title": "Tarif Ekspor Listrik ke Singapura Mau Dikerek, Simak Efeknya ke MEDC, TOBA, dan ADRO",
-   "category": "Makro",
-   "tickers": [
-    "MEDC",
-    "ADRO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T08:00:31+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMDlGak9uTGFPZjYyZnZfaWhUbUdnLXIyQkpPakFIVjJkUzVhOE5odl82Vm5uLXJ6LVQ3Sy02SkNnZWxLOTNoSGswZUZ3SS1za25KOWt3UE9fb3hUNExVUklWLWE3Q3FUWmZKdElGUzVyMWVNaTRoT0hjX1RnVFRzQnIwb2x5emQzcXp5QUxBLTk2clEtbHN1RjBkd2s2aWRTcHQ5MHNTT0RnOU5jSDFJa2NoOGxvUQ?oc=5",
-     "title": "Tarif Ekspor Listrik ke Singapura Mau Dikerek, Simak Efeknya ke MEDC, TOBA, dan ADRO"
     }
    ]
   }
