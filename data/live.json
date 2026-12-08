@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T17:58:50+07:00",
+ "updated": "2026-12-08T18:01:49+07:00",
  "window": {
-  "start": "2026-12-07T17:58:50+07:00",
-  "end": "2026-12-08T17:58:50+07:00",
+  "start": "2026-12-07T18:01:49+07:00",
+  "end": "2026-12-08T18:01:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 240
+   "items": 187,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 122
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 106,
+   "items": 167,
    "errors": [
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
@@ -2581,22 +2587,6 @@
    ]
   },
   {
-   "id": "9ef18cf9a973",
-   "title": "Bos BEI: 77% Perusahaan di Bursa Cetak Untung",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Direktur Utama PT Bursa Efek Indonesia (BEI) Jeffrey Hendrik membeberkan 77% perusahaan terdaftar di bursa mencatat untung",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-07T18:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129946/bos-bei-77-perusahaan-di-bursa-cetak-untung",
-     "title": "Bos BEI: 77% Perusahaan di Bursa Cetak Untung"
-    }
-   ]
-  },
-  {
    "id": "aee39333b590",
    "title": "Polisi Tangkap Komplotan Ganjal ATM di Rest Area, Kerugian Capai Rp214 Juta",
    "category": "Kinerja",
@@ -3115,6 +3105,22 @@
    ]
   },
   {
+   "id": "6a0ddf8ad4a8",
+   "title": "BI Buka-bukaan, Ada Modal Asing US$14,13 Miliar Masuk RI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank Indonesia melaporkan aliran modal asing masuk ke RI mencapai US$14,13 miliar. Gubernur BI Destry Damayanti sebut ini sinyal perbaikan pasar keuangan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T17:59:49+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208175732-17-792171/bi-buka-bukaan-ada-modal-asing-us-1413-miliar-masuk-ri",
+     "title": "BI Buka-bukaan, Ada Modal Asing US$14,13 Miliar Masuk RI"
+    }
+   ]
+  },
+  {
    "id": "14d372451610",
    "title": "Mendag Buka Suara soal Penerapan ISRM Ekspor Impor Mulai Januari 2027",
    "category": "Makro",
@@ -3143,6 +3149,22 @@
      "time": "2026-12-08T17:54:27+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261208134722-18-792028/bri-gelar-wealth-dialogues-2026-bahas-strategi-kekayaan-masa-depan",
      "title": "BRI Gelar Wealth Dialogues 2026, Bahas Strategi Kekayaan Masa Depan"
+    }
+   ]
+  },
+  {
+   "id": "033deb24f9d2",
+   "title": "Bursa AS Buka 23 Jam, Persaingan Merebut Likuiditas Investor Global Makin Ketat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T17:48:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNW1ISUVTd0pHRGlWLUw4VE9tekc5U3BPTnRVN0o0eUNXM29iZWFPVnZKcXUxTnYxclNiZFVKYmtrbTZFQmxqUDBMdFgzNldNNXZFdjhjajNBOEhzNkNybVZOYzhKU2JtR243SXhrc0dOendxMlhoQnVJa3dzcXZCOU4tbkVJX2ozX1JDY2dMVl9iSzVBYTl5UE03V2piZ2VIdEZxZGlEMnhPTWZ1ajYzc2dLLU_SAawBQVVfeXFMT1VtUmw1Nzh4UHlTRjBaYWQ1dDVlN1I3Y2lDU28tN19Zc2VRMVFPVGVIUmhiQ1JwalRvSGVFem1GLW4yY1FLN0VURGtLZXNDeWFvcE0tSTcydkhfTUdYMi1NTUZmMmZsRUJfVG9nemZwOEZEYlF6WWp6Z3FWNE1oamxQMFptLWlOT1hhOUNsZUgwMF9sZlpSU0w3bGdHbFVsR0JLbXVteTVWTmxWag?oc=5",
+     "title": "Bursa AS Buka 23 Jam, Persaingan Merebut Likuiditas Investor Global Makin Ketat"
     }
    ]
   },
@@ -4092,22 +4114,6 @@
      "time": "2026-12-08T07:00:00+07:00",
      "url": "https://www.idxchannel.com/economics/ikn-kedatangan-investasi-swasta-rp310-miliar-di-sektor-perhotelan-hingga-kesehatan",
      "title": "IKN Kedatangan Investasi Swasta Rp310 Miliar di Sektor Perhotelan hingga Kesehatan"
-    }
-   ]
-  },
-  {
-   "id": "414ac2f3279a",
-   "title": "Survei The Fed New York: Ekspektasi Inflasi Konsumen Menurun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Ekspektasi Inflasi Konsumen Menurun, Menurut Survei Federal Reserve New York",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T06:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129960/survei-the-fed-new-york-ekspektasi-inflasi-konsumen-menurun",
-     "title": "Survei The Fed New York: Ekspektasi Inflasi Konsumen Menurun"
     }
    ]
   }
