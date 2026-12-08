@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T13:59:04+07:00",
+ "updated": "2026-12-08T14:02:04+07:00",
  "window": {
-  "start": "2026-12-07T13:59:04+07:00",
-  "end": "2026-12-08T13:59:04+07:00",
+  "start": "2026-12-07T14:02:04+07:00",
+  "end": "2026-12-08T14:02:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 234
+   "items": 117,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 95
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 50,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -53,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1195,28 +1202,6 @@
    ]
   },
   {
-   "id": "c1a53533532d",
-   "title": "BEI Catat 7 Perusahaan Antre IPO, Target 1.100 Emiten pada 2030",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "BEI Catat 7 Perusahaan Antre IPO, Target 1.100 Emiten pada 2030. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T14:01:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-catat-7-perusahaan-antre-ipo-target-1100-emiten-pada-2030",
-     "title": "BEI Catat 7 Perusahaan Antre IPO, Target 1.100 Emiten pada 2030"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T14:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNGV3ZHJ6WnVzRHlMRUJqa3VyQUlFVHZPdDlDWkFsX2VNVFdYYlJKZkJ5UXRFcWhLU0FiUjZoVUZXLW9oUkdkRTVGX1BnS3pZNkxOZlpfV09ZWTNPSDJnclNLSTFKbWQ0dTI1RFcwcElHcy1xaWtTTGtOQ0tyLXJzTkQxVnB4TDViNjh2WmxCR3JYaDI4MGR3Y3pmY1MwY3NWR2fSAacBQVVfeXFMTWNHbHFFZk41aXk3TG5lMjE2U3p4VWdZS183VlNDQXFoR1hUUmdIZk1VOW1zX1N3MS1UVXphSnJ4T1A3YmMyTnN3TFBMMXh0Y01VaHZFVWRsc0c0ZmdoWi1ncEJJRnFuOElkbnAyZGt1RWI5WmxPeWFSSVVrN0V1bEJib2dXRGIyU2tHZE1Zc0U2d00wMEF0czdmLURDQnZiM0R2TXROa2M?oc=5",
-     "title": "BEI Catat 7 Perusahaan Antre IPO, Target 1.100 Emiten pada 2030"
-    }
-   ]
-  },
-  {
    "id": "2fcf55a63710",
    "title": "OJK Pantau MNC Bank Usai Batasi Tarik Tunai Nasabah",
    "category": "Regulasi",
@@ -2143,6 +2128,22 @@
    ]
   },
   {
+   "id": "b24e76a19269",
+   "title": "OJK Pastikan Sektor Jasa Keuangan Stabil di Tengah Gejolak Global",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T13:47:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcmRsdzU2ZV9xWGtZWGJCQzNFRzVjR3BSNkdFZzBKbUJKMXhYUmdmZmZhcDl3TUVhckUyT3hLM0p5WF8wdExtYXFnUHRxSmc2V3A5eTdPTlczbEFOOHQzdEtrcFkwS2VTc2Y5WkFtZnZHZXRPcG9JVFQ2YkE5c1Z4SHR2eF9nN2pPd3QwQUxRNXpMZEhydVpYX3dKeEo0dEltdUFvY9IBqgFBVV95cUxNTk8wWXQzNl9zamtnUWtmVjBsZ3JSYWRlcHN2YnhvYy15UTFSQWJfMTljOHhTVTV5WFFYdnNBQWF5REpvSFIxRklXSVhJRmJ3eTlraHRLVDNyYVIzeDhwak9McGJ3Tm1RcjFONnlKQU5vQWhFTzVxbFBIUGRYNjY2SVQ3TzkxRTFuWllGN0x0RUxQUHVrSVhCODItMHF2RWRxZWlLWENQblpyZw?oc=5",
+     "title": "OJK Pastikan Sektor Jasa Keuangan Stabil di Tengah Gejolak Global"
+    }
+   ]
+  },
+  {
    "id": "eebf0713c929",
    "title": "OJK: Kredit Paylater Bank Tembus Rp32,13 Triliun pada Oktober 2026",
    "category": "Regulasi",
@@ -3017,24 +3018,6 @@
      "time": "2026-12-07T14:03:57+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSW0zWEFlOWRSU3NlcXd6aUhCOTkyLWFOeE5HU095OUpMNElfMW13ajYyT1JYUl9lLTY1S0c4V0FvZWNzM21YMkUxU1hVUVBUU0twLWJwOFFWTkZYTGpIVXBGQXltSFNvSWpyOW5tRVE5cWxUUzlScGhnNzFMUWRncWY3QUYyZ2JJZDNQWEw0ZXdFVlN4S2Z0azRJY2JGUjg5akFSMnhCS21iZ3NfbFZqLUtHcVk?oc=5",
      "title": "Metrodata (MTDL) Pacu Penjualan HP Mid-Range Jelang Libur Nataru"
-    }
-   ]
-  },
-  {
-   "id": "98baae0c3cc7",
-   "title": "Peruntungan Emiten Emas AMMN & BRMS Cs",
-   "category": "Kinerja",
-   "tickers": [
-    "AMMN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T14:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9rdXQwUnlxUGJoUXVfTW9nZFVMa3RZckc4dmgwbkxmSkwwOHJnZ2FQbWdxekt3OHRCZVRrWTdfejNsbzIyeXdzU2J3Z3IxN09ybDV4eVZ2bmJvYXBLeVVYWkdqN1FfT3NsUlZobV9zS1dadEF0YlhBNmdB?oc=5",
-     "title": "Peruntungan Emiten Emas AMMN & BRMS Cs"
     }
    ]
   },
@@ -4128,6 +4111,22 @@
      "time": "2026-12-07T15:37:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNckliSFJYNW5EWEp5dUFuOFNFcl8xV0c3dUJqRmZjeDYzSnNEZWdSVzVwaFdDdklDVVhwSWJmRDZSd1N1ZEZYaXo3b2FRdE1MakhBeThCTC1keWYyMHFSZjQ3VmNtVWFwamwxUGZ4bmJRb2hHVTkxNUpHdHNZWFZxb2NuRkp1bEs4LUd1dE1ObFZBaG9YTjhZRTg0WFJWN1l6a3FlQXpQMWpOZVNqTWhjMkg2WXhyTVNP0gGyAUFVX3lxTFBPQUZVNFA4TjBfclU2Z1l2b1h0Rmh3a1VXMjV3OTkyQ3Vjd2VyQUwzRzdVa29aTEZNUXk0TXJibGhqNnRXZkFpbERvU0ozY0hGYVA0dUJ4aEdVUlpyN0kwS1F0bVJ2RHJ6M2tGSG1ZamVMWTlFNjVxd1p1dGJxWTlaakdqbGJmUzhCRHdkOGJhSG8yVFZTazVMUkxzMDdWelBWSUIwTXJzb2VHRHZuamtDVGc?oc=5",
      "title": "Danantara Gandeng Sovereign Wealth Fund Azerbaijan, Bidik Peluang Investasi Bersama"
+    }
+   ]
+  },
+  {
+   "id": "155cee774126",
+   "title": "Danantara Ungkap Syarat Ekonomi RI Tumbuh 6%, Investasi Harus Ngebut",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "BPI Danantara menekankan pentingnya investasi untuk mencapai pertumbuhan ekonomi Indonesia 6%-7%.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-07T15:23:14+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261207113147-17-791623/danantara-ungkap-syarat-ekonomi-ri-tumbuh-6-investasi-harus-ngebut",
+     "title": "Danantara Ungkap Syarat Ekonomi RI Tumbuh 6%, Investasi Harus Ngebut"
     }
    ]
   }
