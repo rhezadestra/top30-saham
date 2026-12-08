@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T14:35:03+07:00",
+ "updated": "2026-12-08T14:38:03+07:00",
  "window": {
-  "start": "2026-12-07T14:35:03+07:00",
-  "end": "2026-12-08T14:35:03+07:00",
+  "start": "2026-12-07T14:38:03+07:00",
+  "end": "2026-12-08T14:38:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 236
+   "items": 186,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 96
+   "items": 97
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 114
+   "items": 113
   },
   "Investor.id": {
    "via": "google",
@@ -552,6 +555,34 @@
    ]
   },
   {
+   "id": "3c01e64373a8",
+   "title": "OJK: Kredit dan DPK Tumbuh Melambat pada Oktober 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK: Kredit Perbankan Tumbuh 13,21 Persen pada Oktober 2026, Tembus Rp9.306,5 Triliun. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T13:36:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd1NzaE5ocHhkVE5reEkxUm5ZSDJzQUEzcTFYeFJiQVRPd1hWN3RMeUxHbTdxaERYLXl1V2NwOU9qejZmaWFxNlRobHoxbFdaVE8wNjFpU3BlLWZGU2lUaXItSVNNZGVPWnNIcnJOMFhTS3dnRkk0UC1QU2NsempkaWxZV2dJZ0NPN3dOZW9scHrSAYoBQVVfeXFMTnI5YkQ2MUJKMTE3cUxTam45dkwwUTVmOFhPOHR3TUFkRWVWeTRGcHh2OHVqOFFLOUJZdHQ0UzNfZmNvY090TUs0clZuS3EzajRCT3c0d1R4YjFXclFWRm1DN3VVcFNxMnRMT21GR0thckEzeXZBNHNzellHNVcwSFdVVV9WZjBkck9B?oc=5",
+     "title": "OJK: Kredit dan DPK Tumbuh Melambat pada Oktober 2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T13:45:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVWEzN2lzRHVyUnkzZ05RVW5CRktHdEZ2UnpQLWpXbHhzcnlfODZaYU1DTHRQVjM1UW9TU2FWeklqMFNNSU1HNG9JbF9QeFFkQnFUZ0kzRWdkcElhYjRIVjBRTmxYbDdKOXJnWmpycDNNVWswQmw2bTRHS3lOWnBWalU0VTUxd3BmTlpianJ5TUZZdF9SR2RlbFVKWTJVVHZMajdxcEZtbHlTeUhMYk1xUXI2Wnl2SjZV?oc=5",
+     "title": "OJK Sebut Kredit Perbankan Melambat Jadi 13,21% pada Oktober 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T14:32:00+07:00",
+     "url": "https://www.idxchannel.com/banking/ojk-kredit-perbankan-tumbuh-1321-persen-pada-oktober-2026-tembus-rp93065-triliun",
+     "title": "OJK: Kredit Perbankan Tumbuh 13,21 Persen pada Oktober 2026, Tembus Rp9.306,5 Triliun"
+    }
+   ]
+  },
+  {
    "id": "89f7a9390a48",
    "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542",
    "category": "Aksi korporasi",
@@ -784,28 +815,6 @@
      "time": "2026-12-08T13:56:42+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261208135357-17-792027/ojk-denda-rp261-t-ke-1070-pihak-di-pasar-modal-hingga-november-2026",
      "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026"
-    }
-   ]
-  },
-  {
-   "id": "3c01e64373a8",
-   "title": "OJK: Kredit dan DPK Tumbuh Melambat pada Oktober 2026",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T13:36:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd1NzaE5ocHhkVE5reEkxUm5ZSDJzQUEzcTFYeFJiQVRPd1hWN3RMeUxHbTdxaERYLXl1V2NwOU9qejZmaWFxNlRobHoxbFdaVE8wNjFpU3BlLWZGU2lUaXItSVNNZGVPWnNIcnJOMFhTS3dnRkk0UC1QU2NsempkaWxZV2dJZ0NPN3dOZW9scHrSAYoBQVVfeXFMTnI5YkQ2MUJKMTE3cUxTam45dkwwUTVmOFhPOHR3TUFkRWVWeTRGcHh2OHVqOFFLOUJZdHQ0UzNfZmNvY090TUs0clZuS3EzajRCT3c0d1R4YjFXclFWRm1DN3VVcFNxMnRMT21GR0thckEzeXZBNHNzellHNVcwSFdVVV9WZjBkck9B?oc=5",
-     "title": "OJK: Kredit dan DPK Tumbuh Melambat pada Oktober 2026"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T13:45:27+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVWEzN2lzRHVyUnkzZ05RVW5CRktHdEZ2UnpQLWpXbHhzcnlfODZaYU1DTHRQVjM1UW9TU2FWeklqMFNNSU1HNG9JbF9QeFFkQnFUZ0kzRWdkcElhYjRIVjBRTmxYbDdKOXJnWmpycDNNVWswQmw2bTRHS3lOWnBWalU0VTUxd3BmTlpianJ5TUZZdF9SR2RlbFVKWTJVVHZMajdxcEZtbHlTeUhMYk1xUXI2Wnl2SjZV?oc=5",
-     "title": "OJK Sebut Kredit Perbankan Melambat Jadi 13,21% pada Oktober 2026"
     }
    ]
   },
@@ -1191,28 +1200,6 @@
      "time": "2026-12-07T20:06:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNLWg3aXRkemdoRUpXdXloOWJRRWhsYTFpbDFRU0dnNEc4Q0RvUWt6UkpMVjhvWDk1LUVlS1cyZ0d0cUdEaG1vQklzRlVoUjd2T0VXM1REblF6WEUyNmlKa3U5MGc0Z0s0a1F2VXB4b1h4Y2JXUks1RjN2Nm5xVnhvMGliMkFwNlFqUTBaUS1YTEVFRGhJWno3U0FFbUFMQ3BG0gGmAUFVX3lxTFBLaDJOWGY1MEZydWRyZXBiU1ZuUE1qNlVQZk80Ump4am82TlRyTG8yLWNLcGQ4MWM4a2VGUHBiMWh2TUtqUWxaNHN4c1VQbTRwVk1MeEw1cjh4OUVFRk5UQ2djU0ZQT1VPb0RZdjZvS1QxcUJMUkw4OFJTNUoyQzEyb2wycExWMC1rSEpndUk3S2Z4NXNaZ1Q0VEFhd25iQnA2aWdsUVE?oc=5",
      "title": "Red Planet (PSKT) Gelar Buyback Rp5 Miliar hingga Januari 2027"
-    }
-   ]
-  },
-  {
-   "id": "a1a84f91dbf5",
-   "title": "Perkuat Struktur Pendanaan, Paramount Enterprise Terbitkan Obligasi Rp1 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Perkuat Struktur Pendanaan, Paramount Enterprise Terbitkan Obligasi Rp1 Triliun (FOTO:Dok Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T14:36:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-struktur-pendanaan-paramount-enterprise-terbitkan-obligasi-rp1-triliun",
-     "title": "Perkuat Struktur Pendanaan, Paramount Enterprise Terbitkan Obligasi Rp1 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T14:36:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQnZ1OWk1MWxkTkk1SmdHN1ZOTmNBLTlhQUZlMloyYzBwMDl2QUc3dF9TNkxqaDRFazFhUWYwRXl1MkdHek5wRzUyNWhhVEUwanFKMHVtS1ZaVmpoYzlSSk5ZNHhIR0FHRU9qdmREQlh3aDRQX0tTU1M3Vnc5LTNLUFVoZUdCOXdLekVjVkVvYVRnYkRTRU1iWVRaQm85Z29kQkNGNjhwS2dNNDljZFdLZGdsQ3JtYnM40gG-AUFVX3lxTE1LOWNqV09uN1RpUkd0NXdaMEVpTXQxaXNicDdrUEFYUXVSaDROZV9PbVJZcHUxMk1FXzh2cTdrejAyMlNDQlZNcUhBalBneURWYkZ0MGdCMkE3eVBOMDdxUGtueVBlVTRXRkFYb0k4SE5IRHcydHpGV3FKV092c1paMUx2dVZzWjg4dWlmUDh2NnFaLWUtdnVlNGJkTUJZemxpNUpXUmFrYmlBRGs0b3VCc0paWUpxQmNYMUxrNWc?oc=5",
-     "title": "Perkuat Struktur Pendanaan, Paramount Enterprise Terbitkan Obligasi Rp1 Triliun"
     }
    ]
   },
@@ -1712,6 +1699,22 @@
    ]
   },
   {
+   "id": "bd257ac4e4a3",
+   "title": "OJK Tunda hingga Tolak 32 Pendaftaran Penawaran Umum, Potensi Emisi Rp 40,75 Triliun",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T14:25:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYk1iNGg1M1Zodlh2VF9rbWQ4R2dZUzBaS3pZMWlRYXFqMlVHTG1MMk9ZR1RCdGxnV3JtSDVmUUpkZnlHZUEyX01leE9FTTRIbnFMcEVUemlrYjZialBXaXRqMDJUeVNVRm56Sy0tZXNqQTl5RGtZOGlKVklfUGJCZlFDZEFEQVhaVnlNRENNbHl0emlZUlpNVkhNYjYxTTZFWXVFVHY0STMtUmIwWGdLdnF6M1p1dTFZSlHSAbIBQVVfeXFMTTd6OUtZdVpkWjZjeHc2MjkzUmw2bGJGUEp1NWZrRGhwQUZnMkhiOFdiTkpDQTBrNnVVcUlWOUFRNnR1WmJCeGQ5ZHlpTmozZmZvQUVTSHVQQ1oxWk02UUhNVjREN0JfLWlDcm9lSVBvWTYzVktpZ2VIU2U2RjNxTjFSN015MndpM3d5TEdxWVZQLXpPRVpoRlhZbzJoaUR3WXNISkJEdDQxcnZNdGF0djBydw?oc=5",
+     "title": "OJK Tunda hingga Tolak 32 Pendaftaran Penawaran Umum, Potensi Emisi Rp 40,75 Triliun"
+    }
+   ]
+  },
+  {
    "id": "8c85fbc04bea",
    "title": "Pasar Saham Syariah Tertekan, Tapi Sukuk dan Reksa Dana Tumbuh",
    "category": "Aksi korporasi",
@@ -2117,6 +2120,22 @@
      "time": "2026-12-07T15:33:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRG53ZkJUdXhlN0lGXzV3QnktUVloTHo2dXNza1EzZXBSTGdIUjlRVktJWENJM2NqZGtUcU9kZWJwdE5WVVR2YzhiaXlQbmtsSWdWOURhdWladFpvOUtSSUZBQmEwQndBalczUDZUd0ptS21kcm9CM1BNd3pFTTJlYzhiTkptNGdFT2tKaTc3VU9VTzFuSmgzMGttUk91RXYxbTM4a3MtNA?oc=5",
      "title": "Dimintai Keterangan OJK , RUPSLB PACK Kembali Ditunda Hingga 11 Desember"
+    }
+   ]
+  },
+  {
+   "id": "781309ff0276",
+   "title": "Aset Asuransi Nonkomersial Tumbuh 1,11%, OJK Catat Tembus Rp 223,58 Triliun",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T14:24:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVldfcWJHaXF0ZDEwU2FZckgzYkwzY2RsMm5BcFNZODR2N3R6b0l5YlRXQ28yYm54RUJmbEZuYlE1c2ZicnVBa2ZZYUhzTENHUy1YVHY4QTBPSUg4ZTZnUElPam56RG5wUXBtWVNkbHpSX3hsR0tBcEdOMWVZRlFxU0g5c25keXB3ZDhsS0RpX0Y0MTBvVFpwX0FrOEhCT0N1QlVxZjB0WGxYZ9IBowFBVV95cUxNVGJkWjhpRkRTaGhiV3d5X3M2Zk9Ka255ajYyRWx5dXdYbmoyc0lSaUg5NlJVT2d4MDNpTmZtLTRYY3p1aUVQZVF4VmRhLVRKajNVLUtTcklhLUdMU2VJRGlPRm0tRDF3SE11Yk53bHhhVUdoREh1V2ZSVUFDckZRM1hRSVVnX1ZDa1NxWXRQYnFNTmJWUFFSRGExWjRpREVqMjlr?oc=5",
+     "title": "Aset Asuransi Nonkomersial Tumbuh 1,11%, OJK Catat Tembus Rp 223,58 Triliun"
     }
    ]
   },
@@ -3043,6 +3062,22 @@
      "time": "2026-12-07T15:04:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSDJNT2cxNHNUNWllYnoxZFIyY0F6VFFpYXpmRkZZRUNMbV9DXzJadnphT1MwWGoxV0JVRGFqSm9aOFYybWN0a2lyN3dSS1c1SjZSS3Z5QlJvY1FwV3c0ay02a0Rnb3BCaWI0X0FtTWYwOGx4akhSRDNIclBWNEQ5RTR2T3Fyb2ZmdFo1NkgxYkJvdE50MjVLZVgxb0czd0NpSGhyb0pqR3NDNFNsNWc?oc=5",
      "title": "Kedelai Mahal, Perajin Tempe dan Tahu Jakarta Mogok Produksi 14-16 Desember"
+    }
+   ]
+  },
+  {
+   "id": "09aaa34219aa",
+   "title": "Danantara Luncurkan Bait Jemaah di Makkah, Siap Bangun 13 Menara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Danantara Indonesia luncurkan Bait Jemaah di Makkah untuk tingkatkan layanan haji dan umrah.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T14:33:31+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208142130-17-792043/danantara-luncurkan-bait-jemaah-di-makkah-siap-bangun-13-menara",
+     "title": "Danantara Luncurkan Bait Jemaah di Makkah, Siap Bangun 13 Menara"
     }
    ]
   },
@@ -4072,38 +4107,6 @@
      "time": "2026-12-07T17:11:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdmkwQ1VodFo4YVFENUlNVTN4bUZKcDdyMklEX2E5b1lmVUtRSVhVTFNIM001TFYyNmotZVdxX2g2UTdua09ONlNjbm9sdEpDRE4zeDhOc1V2WjdfaU1zOFlYVVlsZE9yZmpHbjlPNnB6Q05XbFc2MFAxU0s2SnA0VGRMaWJTUE01T3QwQWx1akRrV1I2RnlubkY1emR5Wkph0gGaAUFVX3lxTE9yZXBoM1ZPOUxJYmVVUUh0RkxScTViZTVFTkIxUFNGSTlVTGNzWmtHcUkxdlFmMWI4QnhxYUJ6NHJ2aHUxNTVtMXFTclBNQ1ozTFdkUEIwZmpHMmp5YnhXZmFxbWxrelhZbGQ0ZVlvX2RjU3VEalB2WmZ5aGs5M3hvSkRlV25UTDg2SnZNYlNVU0w1d0RvNWhXaFE?oc=5",
      "title": "Ekonom Indef Proyeksi Defisit APBN 2026 Membengkak hingga 2,8% PDB"
-    }
-   ]
-  },
-  {
-   "id": "54ef0c90be2e",
-   "title": "Bank Jakarta Perkuat Sinergi, Bidik Pertumbuhan Bisnis Berkelanjutan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T16:58:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPLTFlVGVIczZKUzNJTUNlTHI5dkVWN0ZoMVZRVjV0THF1M3kxdkRkeWdRYThNd3RyNGFVdFBWc3d5WFRDY0VmcHZrQ2YtMWFjaE5TandtNEtmdGo0eklEenJKTUI2dW9Bdlk0VmxvZU16alExZHB1OXR6cjVWXzhEWlZDX3FqeEFGYU43YkRGTnNqUVIzNWdaTTFERjRjdW16NG5fX9IBngFBVV95cUxPYnFOZzBPZWc0MmpGanZmV2l5VWx0Z0VjNGhoUHpOOGluSVNtbUxnNVNLUnFsdndGcHRQT3FNdk5YbW1WSEF3Q2hWcTMweTVtS1VXSGNYUkZkak94TmducWtWdDFSdWhXOWtwTjd1WlFUZVlYY19LdVI1TnFfUWFaTU5YanpVLTRZV2t3cXZiTFpIeHpjQWdfZUR4bWowdw?oc=5",
-     "title": "Bank Jakarta Perkuat Sinergi, Bidik Pertumbuhan Bisnis Berkelanjutan"
-    }
-   ]
-  },
-  {
-   "id": "b9173dc4d1b4",
-   "title": "Reksa Dana Saham Ciptadana AM Tetap Cuan Saat Pasar Lesu di 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T16:30:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ0ZCT3AzUWpUcXFzM3F5aXlLVTRURm9UbWIxYnBxVjFhRUJ6OXJQT3hMS0hmWHZtLVRqdzZOaHo3V1lQMlZOZjRfeVlOTGhyS1pjS05aRWNDV2VkSTJXOWlpTmdqWUNyRUtnWmRhVXpZM3l3S0VXWEhyWWFvWjBlTUlZeTFjT3JoZENPbWhtM1J5WUZYWmkwbUkyMXVXNHRfbUJHTS1MWnJJY0J0NVVVVlhfMGdodw?oc=5",
-     "title": "Reksa Dana Saham Ciptadana AM Tetap Cuan Saat Pasar Lesu di 2026"
     }
    ]
   }
