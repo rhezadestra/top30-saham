@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T16:58:09+07:00",
+ "updated": "2026-12-08T17:01:09+07:00",
  "window": {
-  "start": "2026-12-07T16:58:09+07:00",
-  "end": "2026-12-08T16:58:09+07:00",
+  "start": "2026-12-07T17:01:09+07:00",
+  "end": "2026-12-08T17:01:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 239
+   "items": 130,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 77,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -308,6 +315,42 @@
    ]
   },
   {
+   "id": "8dcb237effc7",
+   "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026",
+   "category": "Regulasi",
+   "tickers": [
+    "RLCO"
+   ],
+   "summary": "OJK menjatuhkan sanksi denda Rp2,61 triliun kepada 1.070 pihak hingga November 2026.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T13:53:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFdBT2pLOWRuZ29sT01KWjV2WngxYTI2SWFVWjlySEJRMjJMX0Rfb2ZRTVRGOUpNZU9HMG1LTHJGNU4yT2VKRDdUWEFzZldvYjhwVDNKUVRPLVlKeE8xcmZlcHFZWGJtNU5YaTB0UTRFZjJZdWxUOHMwQjEtdlI3Qmg4U3NlQzhZS0tyNGJrVFpHeG1SclJ6dm1mU3lkNllzRGIw0gGbAUFVX3lxTE91bVV3SENPdU0td2tGbGJRTjFyejNyX2NwMS1kbklhZmNfS2plalRDMEtxbkNGTkJNN29YWHZPOTVMUklxRW5QeHE4enlpTGFLYjc4ZHFma21nZTVIcWNMLVM1N0ZuYi0xV2d4XzRhWWhKbldYZUhCNmpCQTlJSFdhYkNudzI4VGlBS2tobko3UVhIZlNqTnNRdmI4?oc=5",
+     "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T13:56:42+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208135357-17-792027/ojk-denda-rp261-t-ke-1070-pihak-di-pasar-modal-hingga-november-2026",
+     "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T15:44:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVlN5bVhfRjhWTUxGZ1psWWdLNlR1NTI4VGlhVS0yTkNmV2hMQTdsTlZCMGt2MWg0Xzl0Tnp4SGUta01ZNUdZNHp3TVduakVtQm4waGRtYnBCSzRfWFR2dzJzQ25JWS1ZUXdKZlN1YkFicmExNXNKY2VuaDBiUGFscGExNVBxZUk5ZXVMc3Vka0dnUjFHOEpadFBTdEdydnFZX0k5cWlkTVUteFRVRkh5Yw?oc=5",
+     "title": "OJK Jatuhkan Denda Rp2,61 Triliun ke 1.070 Pihak Sepanjang 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T16:59:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-jatuhkan-denda-rp325-juta-ke-abadi-lestari-rlco-ini-penyebabnya",
+     "title": "OJK Jatuhkan Denda Rp325 Juta ke Abadi Lestari (RLCO), Ini Penyebabnya"
+    }
+   ]
+  },
+  {
    "id": "89f7a9390a48",
    "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542",
    "category": "Aksi korporasi",
@@ -534,34 +577,6 @@
      "time": "2026-12-08T12:34:56+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQazR2MFhVVnFSQ0hMalNwbDl1bUM0RmJMRnJpQ29Sd2pYMFEtVGZ5T3VNNG9WWV9aVkFFc0M1a1dCZmFjUGEya0RodVNGX2tvcFF6T3Jmc0hpWW9JTl8yd1BIOGhrOTV0My1qWlVrUWhvYTBocjNTZTJNT1M0QWQyazNnWGJ2Wms0LURUelFGOV8tS2h4Si00Z01XY0hWZ9IBlgFBVV95cUxQWUEzbVRQc0hQMnRNWDJtbG5jZzN6bHdrajlnbWZLaTF6M1FYTnhDdHEtSUdfWFNzdl9PQVNKMnRIMm50U3FYRHRIUi1XdWhONkVCVkRxT2FGZ25WR0htb0xoUHJldHcxS1hoMTRjSk84TlUxNS1LX0EzVDVmWDhRN1ZRUEs5dTc3UVE1TEdJa3NNeU1NWHc?oc=5",
      "title": "Andalan Artha Primanusa (ANDA) Patok Harga IPO Rp 189 per Saham"
-    }
-   ]
-  },
-  {
-   "id": "8dcb237effc7",
-   "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK menjatuhkan sanksi denda Rp2,61 triliun kepada 1.070 pihak hingga November 2026.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T13:53:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFdBT2pLOWRuZ29sT01KWjV2WngxYTI2SWFVWjlySEJRMjJMX0Rfb2ZRTVRGOUpNZU9HMG1LTHJGNU4yT2VKRDdUWEFzZldvYjhwVDNKUVRPLVlKeE8xcmZlcHFZWGJtNU5YaTB0UTRFZjJZdWxUOHMwQjEtdlI3Qmg4U3NlQzhZS0tyNGJrVFpHeG1SclJ6dm1mU3lkNllzRGIw0gGbAUFVX3lxTE91bVV3SENPdU0td2tGbGJRTjFyejNyX2NwMS1kbklhZmNfS2plalRDMEtxbkNGTkJNN29YWHZPOTVMUklxRW5QeHE4enlpTGFLYjc4ZHFma21nZTVIcWNMLVM1N0ZuYi0xV2d4XzRhWWhKbldYZUhCNmpCQTlJSFdhYkNudzI4VGlBS2tobko3UVhIZlNqTnNRdmI4?oc=5",
-     "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-08T13:56:42+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208135357-17-792027/ojk-denda-rp261-t-ke-1070-pihak-di-pasar-modal-hingga-november-2026",
-     "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T15:44:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVlN5bVhfRjhWTUxGZ1psWWdLNlR1NTI4VGlhVS0yTkNmV2hMQTdsTlZCMGt2MWg0Xzl0Tnp4SGUta01ZNUdZNHp3TVduakVtQm4waGRtYnBCSzRfWFR2dzJzQ25JWS1ZUXdKZlN1YkFicmExNXNKY2VuaDBiUGFscGExNVBxZUk5ZXVMc3Vka0dnUjFHOEpadFBTdEdydnFZX0k5cWlkTVUteFRVRkh5Yw?oc=5",
-     "title": "OJK Jatuhkan Denda Rp2,61 Triliun ke 1.070 Pihak Sepanjang 2026"
     }
    ]
   },
