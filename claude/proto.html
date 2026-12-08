@@ -1971,7 +1971,8 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 .mo-svg .agent.blink .eyes { transform: scaleY(.12); }
 /* Jalan: napas berhenti; tampak belakang saat menjauh dari penonton */
 .mo-svg .agent.walking .ch-up { animation: none; }
-.mo-svg .agent .hback { display: none; }
+.mo-svg .agent .hback, .mo-svg .agent .cup { display: none; }
+.mo-svg .agent.coffee .cup { display: inline; }
 .mo-svg .agent.away .hback { display: inline; }
 .mo-svg .agent.away .eyes, .mo-svg .agent.away .mouth, .mo-svg .agent.away .brim, .mo-svg .agent.away .glasses, .mo-svg .agent.away .bfront, .mo-svg .agent.away .prop { display: none; }
 .mo-svg .mo-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: mo-sway var(--p, 5s) ease-in-out var(--ph, 0s) infinite; }
@@ -4710,11 +4711,13 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (k === "macro") s += '<path class="ln dark" style="stroke-width:2.4" d="M-12.6 -52 C-12.6 -67.5 12.6 -67.5 12.6 -52"/><rect class="c-bg" x="-15.8" y="-56" width="5.2" height="9.5" rx="2.2"/><rect class="c-bg" x="10.6" y="-56" width="5.2" height="9.5" rx="2.2"/><path class="ln dark thin" d="M-13.2 -47 Q-12.5 -42 -5 -42.2"/><circle class="c-bg" cx="-4.6" cy="-42.2" r="1.7"/>';
     s += '<g class="hback"><circle class="' + (k === "news" ? "c-red" : hr) + '" cx="0" cy="-51.5" r="12.9"/>' + (k === "macro" ? '<path class="ln dark" style="stroke-width:2.4;fill:none" d="M-12.6 -52 C-12.6 -67.5 12.6 -67.5 12.6 -52"/>' : "") + "</g>";
     s += "</g>";
-    if (k === "news") s += '<g class="prop"><rect class="c-text" x="12.6" y="-29" width="8.4" height="10.5" rx="1.2"/><path class="ln dark thin" d="M14.3 -26 H19.3 M14.3 -23.4 H19.3 M14.3 -20.8 H17.6"/></g>';
-    if (k === "research") s += '<g class="prop"><path class="ln dark" style="stroke-width:2.6" d="M12.6 -19.5 L15.6 -24.5"/><circle cx="18" cy="-28.6" r="4.8" style="fill:var(--mo-cyan);fill-opacity:.35;stroke:var(--mo-muted);stroke-width:1.8"/></g>';
-    if (k === "psych") s += '<g class="prop"><rect class="c-peach" x="-21.6" y="-31" width="9.8" height="13" rx="1.2"/><rect class="c-text" x="-20.4" y="-29.2" width="7.4" height="10" rx=".6"/><path class="ln dark thin" d="M-19.2 -26.6 H-14.4 M-19.2 -24 H-14.4 M-19.2 -21.4 H-16"/></g>';
-    if (k === "orch") s += '<g class="prop"><rect class="c-bg" x="-21.8" y="-31" width="9.6" height="13" rx="1.6"/><rect class="c-cyan" x="-20.7" y="-29.8" width="7.4" height="10.4" rx=".8" style="fill-opacity:.85"/></g>';
-    if (k === "ownership") s += '<g class="prop"><path class="ln" style="stroke:var(--mo-text);stroke-width:2" d="M14.2 -21 L17.8 -27.5"/></g>';
+    let pL = "", pR = '<g class="cup"><rect class="c-text" x="9" y="-24.5" width="5.6" height="6.4" rx="1.2"/><ellipse class="c-peach" cx="11.8" cy="-24.5" rx="2.8" ry="1"/></g>';
+    if (k === "news") pR += '<g class="prop"><rect class="c-text" x="12.6" y="-29" width="8.4" height="10.5" rx="1.2"/><path class="ln dark thin" d="M14.3 -26 H19.3 M14.3 -23.4 H19.3 M14.3 -20.8 H17.6"/></g>';
+    if (k === "research") pR += '<g class="prop"><path class="ln dark" style="stroke-width:2.6" d="M12.6 -19.5 L15.6 -24.5"/><circle cx="18" cy="-28.6" r="4.8" style="fill:var(--mo-cyan);fill-opacity:.35;stroke:var(--mo-muted);stroke-width:1.8"/></g>';
+    if (k === "psych") pL += '<g class="prop"><rect class="c-peach" x="-21.6" y="-31" width="9.8" height="13" rx="1.2"/><rect class="c-text" x="-20.4" y="-29.2" width="7.4" height="10" rx=".6"/><path class="ln dark thin" d="M-19.2 -26.6 H-14.4 M-19.2 -24 H-14.4 M-19.2 -21.4 H-16"/></g>';
+    if (k === "orch") pL += '<g class="prop"><rect class="c-bg" x="-21.8" y="-31" width="9.6" height="13" rx="1.6"/><rect class="c-cyan" x="-20.7" y="-29.8" width="7.4" height="10.4" rx=".8" style="fill-opacity:.85"/></g>';
+    if (k === "ownership") pR += '<g class="prop"><path class="ln" style="stroke:var(--mo-text);stroke-width:2" d="M14.2 -21 L17.8 -27.5"/></g>';
+    s = s.replace('</g><g class="arm-r">', pL + '</g><g class="arm-r">').replace('cx="11.7" cy="-19" r="2.8"/></g></g>', 'cx="11.7" cy="-19" r="2.8"/>' + pR + "</g></g>");
     return s + "</g></g>";
   }
 
@@ -4728,6 +4731,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const A = O[i], B = O[j];
       if (A.sx[1] <= B.sx[0] + 0.5 || B.sx[1] <= A.sx[0] + 0.5 || A.sx[3] <= B.sx[2] + 0.5 || B.sx[3] <= A.sx[2] + 0.5) continue;
       const a = A.b, b = B.b;
+      // terpisah di x ke satu arah dan di y ke arah sebaliknya → proyeksinya tidak mungkin bertumpuk: tidak perlu aturan urutan
+      if ((a[3] <= b[0] + e && b[4] <= a[1] + e) || (b[3] <= a[0] + e && a[4] <= b[1] + e)) continue;
       let ab = a[3] <= b[0] + e || a[4] <= b[1] + e || a[5] <= b[2] + e, ba = b[3] <= a[0] + e || b[4] <= a[1] + e || b[5] <= a[2] + e;
       if (ab === ba) { ab = A.key <= B.key; }
       if (ab) { A.out.push(B); B.inn++; } else { B.out.push(A); A.inn++; }
@@ -4780,7 +4785,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
           if (X) box(at - 0.07, a, 0, 0.14, c - a, 1, m); else box(a, at - 0.07, 0, c - a, 0.14, 1, m); a = c; } } };
     const acB = (x) => (x < 6 ? "blue" : x < 12 ? "mint" : "cyan"), acF = (x) => (x < 6 ? "lav" : x < 12 ? "blue" : "mint");
     part(false, 6, 0, 18, [[2.4, 3.8], [10.3, 11.7], [14.6, 16.0]], acB);
-    part(false, 8, 0, 18, [[2.2, 3.6], [8.3, 9.7], [13.0, 14.4]], acF);
+    part(false, 8, 0, 18, [[2.2, 3.6], [7.6, 10.4], [13.0, 14.4]], acF); // pintu Makro lebar: jalur memutari meja hologram
     [6, 12].forEach((x) => { part(true, x, 0, 5.93, [], () => "lobby"); part(true, x, 8.07, 14, [], () => "lobby"); });
 
     // ---------- NEWS ----------
@@ -5111,12 +5116,26 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     },
   };
 
-  // ===================== Karakter bergerak: grid lantai, A*, urutan gambar dinamis, animasi jalan =====================
-  // Koordinat lantai (x 0–18, y 0–14). Grid 0,1 unit; sel terblokir = furnitur/dinding diperbesar radius badan.
+  // ===================== Karakter bergerak: grid lantai, A*, urutan gambar topologis, perilaku per status =====================
+  // Titik kerja per agen (p = posisi kaki, f = titik yang dihadap, act = gerakan kerja) dan titik santai di lounge (z = tinggi dudukan).
+  const MO_WORK = {
+    news: [{ p: [3.4, 3.7], act: "read" }, { p: [2.6, 0.75], f: [2.6, 0], act: "watch" }, { p: [4.85, 1.05], f: [4.85, 0], act: "watch" }],
+    research: [{ p: [10.85, 2.95], act: "inspect" }, { p: [7.55, 0.8], f: [7.55, 0], act: "shelf" }, { p: [6.85, 2.95], f: [6, 2.95], act: "shelf" }],
+    macro: [{ p: [8.4, 10.7], f: [8.4, 9.4], act: "type" }, { p: [7.6, 10.3], f: [7.6, 9.4], act: "type" }, { p: [10.9, 10.15], f: [10.9, 9.35], act: "watch" }],
+    psych: [{ p: [2.3, 11.5], act: "write" }, { p: [4.6, 11.85], f: [5.1, 12.4], act: "write" }, { p: [1.7, 10.4], act: "write" }],
+    ownership: [{ p: [17.3, 4.55], f: [15, 2.9], act: "point" }, { p: [14.2, 1.0], f: [14.2, 0], act: "point" }, { p: [16.4, 1.0], f: [16.4, 0], act: "point" }],
+  };
+  const MO_LOUNGE = [
+    { p: [12.72, 10.8], ap: [13.4, 10.8], z: 0.42, f: [14, 10.8], act: "sit" }, { p: [12.72, 11.8], ap: [13.4, 11.8], z: 0.42, f: [14, 11.8], act: "sit" },
+    { p: [15.15, 9.3], f: [15.15, 8.5], act: "coffee" }, { p: [16.15, 9.3], f: [16.15, 8.5], act: "coffee" },
+    { p: [16.52, 12.62], ap: [16.52, 11.95], z: 0.42, f: [16.52, 11.5], act: "sit" }, { p: [15.75, 12.35], act: "coffee" },
+  ];
   const AgentMotion = {
-    G: 10, W: 180, H: 140, R: 0.16, grid: null, pos: {}, st: {}, t: 0, on: false,
+    G: 10, W: 180, H: 140, R: 0.16, grid: null, pos: {}, st: {}, t: 0, on: false, used: new Set(), lbOff: {},
     init() {
-      const S = MO.S, nodes = $("mo-sc").querySelectorAll(":scope > g.o"); S.forEach((o, i) => { o.el = nodes[i]; }); this.grid = new Uint8Array(this.W * this.H);
+      const S = MO.S, nodes = $("mo-sc").querySelectorAll(":scope > g.o");
+      S.forEach((o, i) => { o.el = nodes[i]; o.i = i; }); S.forEach((o) => { o.oi = (o.out || []).map((q) => q.i).filter((j) => j > o.i); }); // hanya sisi yang sesuai urutan final (siklus sudah diputus)
+      this.grid = new Uint8Array(this.W * this.H);
       const obs = S.filter((o) => o.b[2] < 0.6), R = this.R;
       for (let j = 0; j < this.H; j++) for (let i = 0; i < this.W; i++) {
         const x = (i + 0.5) / this.G, y = (j + 0.5) / this.G;
@@ -5126,21 +5145,29 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
           else b = x > o.b[0] - R && x < o.b[3] + R && y > o.b[1] - R && y < o.b[4] + R; }
         this.grid[j * this.W + i] = b ? 1 : 0;
       }
-      Object.keys(MO_AG).forEach((k) => { this.pos[k] = MO_AG[k].at.slice(); this.st[k] = { path: [], amp: 0, ph: 0, flip: 1, away: false, wait: 1500 + Math.random() * 2500 }; this.paint(k); });
-      this.place(true);
+      Object.keys(MO_AG).forEach((k, n) => { this.pos[k] = MO_AG[k].at.slice();
+        this.st[k] = { path: [], amp: 0, ph: 0, flip: 1, away: false, z: 0, wait: 1200 + n * 700 + Math.random() * 1500, mode: null, act: null, spot: null, seed: Math.random() * 1e4 }; });
+      const home = (k) => (MO_WORK[k] || []).find((w) => Math.hypot(w.p[0] - MO_AG[k].at[0], w.p[1] - MO_AG[k].at[1]) < 0.05);
+      Object.keys(MO_AG).forEach((k) => { const h = home(k); if (h) { this.st[k].spot = h; this.used.add(h); this.st[k].act = h.act; this.face(k, h.f); } this.paint(k); });
+      this.place(true); this.labels(true);
       moRM.addEventListener("change", () => this.start()); this.start();
     },
     start() {
-      if (moReduced()) { this.on = false; Object.keys(this.st).forEach((k) => { this.st[k].path = []; this.st[k].amp = 0; this.paint(k); }); return; }
+      if (moReduced()) { this.on = false; Object.keys(this.st).forEach((k) => { this.st[k].path = []; this.st[k].amp = 0; this.paint(k); }); this.place(false); this.labels(true); return; }
       if (!this.on) { this.on = true; AnimationClock.add(this.frame); }
     },
     el(k) { return document.querySelector('#mo-svg .agent[data-ag="' + k + '"]'); },
+    // Status dari data: aktif → kerja di ruangannya; idle → lounge; menunggu → tetap di titik utama ruangannya.
+    setStatus(A) {
+      A.forEach((a) => { const s = this.st[a.k]; if (!s) return; const m = a.st === "on" ? "work" : a.st === "idle" ? "lounge" : "wait";
+        if (s.mode === m) return; const first = s.mode == null; s.mode = m; if (!first) { s.wait = 0; s.leave = true; } });
+    },
     // ---- pathfinding ----
     idx(x, y) { return Math.min(this.H - 1, Math.max(0, Math.floor(y * this.G))) * this.W + Math.min(this.W - 1, Math.max(0, Math.floor(x * this.G))); },
-    // Grid sementara: agen lain (yang diam maupun tujuan jalannya) ikut jadi penghalang supaya tidak saling menimpa.
-    blockFor(k) {
-      const g = this.grid.slice(), r = 0.42;
-      Object.keys(this.pos).forEach((o) => { if (o === k) return; const s = this.st[o], pts = [this.pos[o]]; if (s.path.length) pts.push(s.path[s.path.length - 1]);
+    // Agen lain yang sedang diam (dan tujuan agen yang sedang berjalan) ikut jadi penghalang; agen yang sedang lewat dihindari di jalan.
+    blockFor(k, bare, extra) {
+      const g = this.grid.slice(), r = 0.42; if (bare) return g;
+      Object.keys(this.pos).forEach((o) => { if (o === k) return; const s = this.st[o], pts = s.path.length ? [s.path[s.path.length - 1]] : [this.pos[o]]; if (extra && extra.includes(o)) pts.push(this.pos[o]);
         pts.forEach(([cx, cy]) => { for (let j = Math.floor((cy - r) * this.G); j <= Math.ceil((cy + r) * this.G); j++) for (let i = Math.floor((cx - r) * this.G); i <= Math.ceil((cx + r) * this.G); i++) {
           if (i < 0 || j < 0 || i >= this.W || j >= this.H) continue; if (Math.hypot((i + 0.5) / this.G - cx, (j + 0.5) / this.G - cy) < r) g[j * this.W + i] = 1; } }); });
       return g;
@@ -5161,50 +5188,94 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       if (from[e] < 0 && e !== s) return null; const out = []; for (let n = e; n >= 0; n = from[n]) out.push(n); return out.reverse();
     },
     los(g, a, b) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(d / 0.04); for (let i = 1; i < n; i++) { const t = i / n; if (g[this.idx(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)]) return false; } return true; },
-    route(k, to) {
-      const g = this.blockFor(k), s0 = this.idx(...this.pos[k]); g[s0] = 0; const s = s0, e = this.near(g, this.idx(to[0], to[1])); if (e < 0) return null;
-      const P = this.astar(g, s, e); if (!P) return null;
-      const pts = P.map((n) => [(n % this.W + 0.5) / this.G, (((n / this.W) | 0) + 0.5) / this.G]); pts[0] = this.pos[k].slice();
-      if (e === this.idx(to[0], to[1])) pts[pts.length - 1] = to.slice();
+    route(k, from, to, bare, extra) {
+      const g = this.blockFor(k, bare, extra), s0 = this.idx(from[0], from[1]); g[s0] = 0; const e = this.near(g, this.idx(to[0], to[1])); if (e < 0) return null;
+      const P = this.astar(g, s0, e); if (!P) return bare || extra ? null : this.route(k, from, to, true);
+      const pts = P.map((n) => [(n % this.W + 0.5) / this.G, (((n / this.W) | 0) + 0.5) / this.G]); pts[0] = from.slice(0, 2);
+      if (e === this.idx(to[0], to[1])) pts[pts.length - 1] = to.slice(0, 2);
       const out = [pts[0]]; let i = 0; while (i < pts.length - 1) { let j = pts.length - 1; while (j > i + 1 && !this.los(g, pts[i], pts[j])) j--; out.push(pts[j]); i = j; }
-      return out.slice(1);
+      return out.slice(1).map((p) => [p[0], p[1], 0]);
     },
-    walkTo(k, to) { if (moReduced()) return false; const p = this.route(k, to); if (!p || !p.length) return false; this.st[k].path = p; return true; },
-    face(k, pt) { const s = this.st[k], [x, y] = this.pos[k], dx = 32 * ((pt[0] - x) - (pt[1] - y)), dy = 16 * ((pt[0] - x) + (pt[1] - y)); if (Math.abs(dx) > 1) s.flip = dx < 0 ? -1 : 1; s.away = dy < -Math.abs(dx) * 0.3; this.paint(k); },
-    // ---- urutan gambar: sisipkan agen setelah objek statis terakhir yang berada di belakangnya ----
-    depth(k) {
-      const [x, y] = this.pos[k], h = 0.14, A = [x - h, y - h, 0, x + h, y + h, 1.95]; let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
-      for (const X of [A[0], A[3]]) for (const Y of [A[1], A[4]]) for (const Z of [0, 1.95]) { const p = moP(X, Y, Z); a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }
-      let back = -1; const key = A[0] + A[3] + A[1] + A[4] + 0.0195;
-      MO.S.forEach((o, i) => { const s = o.sx; if (s[1] <= a + 0.5 || b <= s[0] + 0.5 || s[3] <= c + 0.5 || d <= s[2] + 0.5) return; const B = o.b;
-        let sb = B[3] <= A[0] + 1e-6 || B[4] <= A[1] + 1e-6, ab = A[3] <= B[0] + 1e-6 || A[4] <= B[1] + 1e-6; if (sb === ab) sb = o.key <= key; if (sb) back = i; });
-      return back + 1;
+    // Jalan ke titik: keluar dari kursi dulu bila sedang duduk; titik dudukan dicapai lewat titik dekatnya (ap) lalu naik ke dudukan.
+    go(k, spot, onArrive) {
+      if (moReduced()) return false; const s = this.st[k], pre = [];
+      if (s.z > 0 && s.spot && s.spot.ap) pre.push([s.spot.ap[0], s.spot.ap[1], 0]);
+      const from = pre.length ? pre[0] : this.pos[k], tgt = spot.ap || spot.p, p = this.route(k, from, tgt); if (!p) return false;
+      if (spot.ap) p.push([spot.p[0], spot.p[1], spot.z || 0]);
+      if (s.spot && s.spot !== spot) this.used.delete(s.spot); this.used.add(spot);
+      s.path = pre.concat(p); s.spot = spot; s.act = null; s.onArrive = onArrive || null; return true;
     },
+    face(k, pt) { const s = this.st[k]; if (!pt) { s.flip = 1; s.away = false; return; } const [x, y] = this.pos[k], dx = 32 * ((pt[0] - x) - (pt[1] - y)), dy = 16 * ((pt[0] - x) + (pt[1] - y));
+      if (Math.abs(dx) > 1) s.flip = dx < 0 ? -1 : 1; s.away = dy < -Math.abs(dx) * 0.3; },
+    // ---- urutan gambar: urut topologis objek statis + agen, mempertahankan urutan statis semula bila tidak ada konflik ----
+    box(k) { const [x, y] = this.pos[k], z = this.st[k].z, h = 0.14; return [x - h, y - h, z, x + h, y + h, z + 1.95]; },
+    sbox(A) { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const X of [A[0], A[3]]) for (const Y of [A[1], A[4]]) for (const Z of [A[2], A[5]]) { const p = moP(X, Y, Z); a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); } return [a, b, c, d]; },
+    rel(A, B, ka, kb) { const e = 1e-6; if ((A[3] <= B[0] + e && B[4] <= A[1] + e) || (B[3] <= A[0] + e && A[4] <= B[1] + e)) return null; let ab = A[3] <= B[0] + e || A[4] <= B[1] + e || A[5] <= B[2] + e, ba = B[3] <= A[0] + e || B[4] <= A[1] + e || B[5] <= A[2] + e; if (ab === ba) ab = ka <= kb; return ab; },
     place(force) {
-      const ks = Object.keys(this.pos), D = {}; let ch = force;
-      ks.forEach((k) => { D[k] = this.depth(k); });
-      // antar-agen: yang lebih dekat ke penonton (x + y lebih besar) tidak boleh tergambar lebih dulu
-      const sum = (k) => this.pos[k][0] + this.pos[k][1];
-      for (let it = 0; it < 3; it++) ks.forEach((a) => ks.forEach((b) => { if (a === b || sum(a) <= sum(b)) return; const pa = this.pos[a], pb = this.pos[b];
-        if (Math.abs((pa[0] - pa[1]) - (pb[0] - pb[1])) < 1.4 && Math.abs(sum(a) - sum(b)) < 4.5 && D[a] < D[b]) D[a] = D[b]; }));
-      ks.forEach((k) => { if (D[k] !== this.st[k].d) ch = true; }); if (!ch) return;
-      const sc = $("mo-sc"), act = document.activeElement;
-      ks.sort((p, q) => D[p] - D[q] || (this.pos[p][0] + this.pos[p][1]) - (this.pos[q][0] + this.pos[q][1])).forEach((k) => {
-        this.st[k].d = D[k]; const ref = MO.S[D[k]] ? MO.S[D[k]].el : null, e = this.el(k);
-        if (e && (e.nextSibling !== ref || force)) sc.insertBefore(e, ref); });
-      // pastikan agen dengan sisipan yang sama tetap berurutan depan–belakang
-      if (act && act.closest && act.closest(".agent") && document.activeElement !== act) act.focus({ preventScroll: true });
+      const S = MO.S, n = S.length, ks = Object.keys(this.pos), m = ks.length, N = n + m, out = S.map((o) => o.oi.slice()), inn = new Int32Array(N), pr = new Float64Array(N);
+      S.forEach((o, i) => { pr[i] = i; }); for (let i = 0; i < n; i++) out[i].forEach((j) => inn[j]++);
+      for (let a = 0; a < m; a++) out.push([]);
+      const AB = ks.map((k) => this.box(k)), AS = AB.map((b) => this.sbox(b)), AK = AB.map((b) => b[0] + b[3] + b[1] + b[4] + (b[2] + b[5]) * 0.01), ov = (p, q) => !(p[1] <= q[0] + 0.5 || q[1] <= p[0] + 0.5 || p[3] <= q[2] + 0.5 || q[3] <= p[2] + 0.5);
+      ks.forEach((k, a) => { let last = -1; const ai = n + a;
+        S.forEach((o, i) => { if (!ov(o.sx, AS[a])) return; const r = this.rel(o.b, AB[a], o.key, AK[a]); if (r === null) return; if (r) { out[i].push(ai); inn[ai]++; last = i; } else { out[ai].push(i); inn[i]++; } });
+        pr[ai] = last + 0.5 + AK[a] * 1e-4;
+        ks.forEach((q, b) => { if (b <= a || !ov(AS[a], AS[b]) || this.rel(AB[a], AB[b], 0, 0) === null) return; const bi = n + b; if (AK[a] <= AK[b]) { out[ai].push(bi); inn[bi]++; } else { out[bi].push(ai); inn[ai]++; } }); });
+      const done = new Uint8Array(N), seq = [], ready = []; for (let i = 0; i < N; i++) if (!inn[i]) ready.push(i);
+      while (seq.length < N) {
+        let bi = -1; for (let r = 0; r < ready.length; r++) if (bi < 0 || pr[ready[r]] < pr[ready[bi]]) bi = r;
+        let v; if (bi < 0) { v = -1; for (let i = n; i < N; i++) if (!done[i] && (v < 0 || pr[i] < pr[v])) v = i; if (v < 0) for (let i = 0; i < n; i++) if (!done[i] && (v < 0 || pr[i] < pr[v])) v = i; } else v = ready.splice(bi, 1)[0];
+        if (done[v]) continue; done[v] = 1; seq.push(v); out[v].forEach((w) => { if (!done[w] && --inn[w] === 0) ready.push(w); });
+      }
+      const key = seq.join(","); if (!force && key === this.seqKey) return; this.seqKey = key;
+      const nodes = seq.map((i) => (i < n ? S[i].el : this.el(ks[i - n]))), sc = $("mo-sc"), act = document.activeElement;
+      const cur = [...sc.children].filter((c) => c.classList.contains("o") || c.classList.contains("agent")), pos = new Map(cur.map((c, i) => [c, i]));
+      // pindahkan sesedikit mungkin node: pertahankan subbarisan naik terpanjang (LIS)
+      const P = nodes.map((nd) => pos.get(nd)), tails = [], prev = new Int32Array(P.length).fill(-1), tix = [];
+      P.forEach((v, i) => { let lo = 0, hi = tails.length; while (lo < hi) { const md = (lo + hi) >> 1; if (P[tails[md]] < v) lo = md + 1; else hi = md; } if (lo) prev[i] = tails[lo - 1]; tails[lo] = i; tix[lo] = i; });
+      const keep = new Set(); for (let i = tails.length ? tails[tails.length - 1] : -1; i >= 0; i = prev[i]) keep.add(nodes[i]);
+      let next = cur.length ? cur[cur.length - 1].nextSibling : null;
+      for (let i = nodes.length - 1; i >= 0; i--) { const nd = nodes[i]; if (!keep.has(nd)) sc.insertBefore(nd, next); next = nd; }
+      if (act && act !== document.activeElement && act.closest && act.closest(".agent")) act.focus({ preventScroll: true });
     },
-    // ---- tampilan: posisi, ayunan kaki/tangan, pantulan, arah hadap, label ----
+    // ---- tampilan: posisi, gerak jalan / kerja / duduk, arah hadap ----
     paint(k) {
-      const e = this.el(k); if (!e) return; const s = this.st[k], [x, y] = this.pos[k], [px, py] = moP(x, y, 0), A = s.amp, sn = Math.sin(s.ph);
+      const e = this.el(k); if (!e) return; const s = this.st[k], [x, y] = this.pos[k], [px, py] = moP(x, y, s.z), A = s.amp, sn = Math.sin(s.ph), T = (this.t + s.seed) / 1000, W = 1 - A;
       e.setAttribute("transform", "translate(" + moF(px) + " " + moF(py) + ")");
-      const fig = e.querySelector(".ch-fig"); fig.setAttribute("transform", "translate(0 " + moF(-Math.abs(sn) * 1.6 * A) + ") scale(" + s.flip + " 1)");
-      const rot = (sel, deg, cx, cy) => { const n = e.querySelector(sel); if (n) n.setAttribute("transform", A > 0.001 ? "rotate(" + moF(deg) + " " + cx + " " + cy + ")" : ""); };
-      rot(".leg-l", sn * 20 * A, -3.8, -17); rot(".leg-r", -sn * 20 * A, 3.8, -17); rot(".arm-l", -sn * 24 * A, -11.7, -33); rot(".arm-r", sn * 24 * A, 11.7, -33);
-      const sh = e.querySelector(".sh"); if (sh) sh.setAttribute("rx", moF(13 - Math.abs(sn) * 1.5 * A));
-      e.classList.toggle("away", s.away); e.classList.toggle("walking", A > 0.05);
-      const lb = document.querySelector('#mo-ov .lbl[data-lb="' + k + '"]'); if (lb) lb.setAttribute("transform", "translate(" + moF(px) + " " + moF(py) + ")");
+      const sit = s.act === "sit" && !s.path.length, act = s.path.length ? null : s.act;
+      let al = 0, ar = 0, hd = 0;
+      const osc = (f, a) => Math.sin(T * 2 * Math.PI * f) * a;
+      if (act === "write") { al = 28; ar = 38 + osc(2.2, 6); hd = 6; }
+      else if (act === "read") { ar = 42 + osc(0.25, 4); hd = 5 + osc(0.2, 3); }
+      else if (act === "watch") { hd = osc(0.12, 5); al = 6; ar = -6; }
+      else if (act === "type") { al = -18 + osc(2.4, 5); ar = 18 - osc(2.4, 5); hd = 3; }
+      else if (act === "inspect") { ar = 34 + osc(0.5, 9); hd = 8 + osc(0.3, 3); }
+      else if (act === "shelf") { const r = (Math.sin(T * 2 * Math.PI * 0.2) + 1) / 2; ar = -150 * r + osc(1.1, 4) * r; hd = -6 * r; }
+      else if (act === "point") { ar = -125 + osc(0.7, 8); al = 8; }
+      else if (act === "talk") { al = 24; ar = 20 + osc(0.6, 14); hd = osc(0.35, 4); }
+      else if (act === "coffee") { const c = (T % 6) / 6, sip = c > 0.7 ? Math.sin((c - 0.7) / 0.3 * Math.PI) : 0; ar = 30 + 105 * sip; hd = -4 * sip; }
+      else if (sit) { al = 10; ar = -10; }
+      al *= W; ar *= W; hd *= W;
+      const fig = e.querySelector(".ch-fig"); fig.setAttribute("transform", "translate(0 " + moF((sit ? 9 : 0) - Math.abs(sn) * 1.6 * A) + ") scale(" + s.flip + " 1)");
+      const rot = (sel, deg, cx, cy) => { const nd = e.querySelector(sel); if (nd) nd.setAttribute("transform", Math.abs(deg) > 0.01 ? "rotate(" + moF(deg) + " " + cx + " " + cy + ")" : ""); };
+      const legs = e.querySelector(".legs"); legs.setAttribute("transform", sit ? "translate(0 -9.35) scale(1 .45)" : "");
+      rot(".leg-l", sn * 20 * A, -3.8, -17); rot(".leg-r", -sn * 20 * A, 3.8, -17);
+      rot(".arm-l", -sn * 24 * A + al, -11.7, -33); rot(".arm-r", sn * 24 * A + ar, 11.7, -33); rot(".head", hd, 0, -40);
+      const cup = e.querySelector(".cup"); if (cup) cup.setAttribute("transform", ar ? "rotate(" + moF(-ar) + " 11.7 -21)" : "");
+      const sh = e.querySelector(".sh"); if (sh) { sh.setAttribute("rx", moF(13 - Math.abs(sn) * 1.5 * A)); sh.setAttribute("cy", moF(s.z * 34)); sh.style.opacity = s.z > 0.05 ? "0" : ""; }
+      e.classList.toggle("away", s.away); e.classList.toggle("walking", A > 0.05); e.classList.toggle("coffee", act === "coffee");
+    },
+    // Label: ikut karakter; label di belakang didorong ke atas bila bertumpuk dengan label agen di depannya.
+    labels(snap) {
+      const ks = Object.keys(this.pos), L = [];
+      ks.forEach((k) => { const g = document.querySelector('#mo-ov .lbl[data-lb="' + k + '"]'); if (!g) return; const [x, y] = this.pos[k], [px, py] = moP(x, y, this.st[k].z);
+        let w = 0; g.querySelectorAll("rect").forEach((r) => { w = Math.max(w, +r.getAttribute("width") || 0); }); L.push({ k, g, px, py, w: w || 120, t: 0 }); });
+      L.sort((a, b) => b.py - a.py);
+      const placed = [], H = 50;
+      L.forEach((l) => { let off = 0; for (let it = 0; it < 6; it++) { let hit = false;
+          placed.forEach((q) => { if (Math.abs(q.px - l.px) < (q.w + l.w) / 2 + 4 && Math.abs((q.py + q.off) - (l.py + off)) < H) { off = Math.min(off, q.py + q.off - H - l.py); hit = true; } }); if (!hit) break; }
+        l.off = off; placed.push(l);
+        const cur = this.lbOff[l.k] == null || snap ? off : this.lbOff[l.k] + (off - this.lbOff[l.k]) * 0.18; this.lbOff[l.k] = cur;
+        l.g.setAttribute("transform", "translate(" + moF(l.px) + " " + moF(l.py + cur) + ")"); });
     },
     frame: (dt) => {
       const M = AgentMotion; if (!M.on || moReduced()) { M.on = false; return false; }
@@ -5212,28 +5283,47 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       Object.keys(M.st).forEach((k) => {
         const s = M.st[k], p = M.pos[k];
         if (s.path.length) {
+          // jangan menembus agen lain: berhenti sebentar bila ada agen di depan, lalu cari rute baru
+          const q0 = s.path[0], bl = Object.keys(M.pos).find((o) => o !== k && Math.hypot(M.pos[o][0] - p[0], M.pos[o][1] - p[1]) < 0.45 && Math.hypot(M.pos[o][0] - q0[0], M.pos[o][1] - q0[1]) < Math.hypot(p[0] - q0[0], p[1] - q0[1]));
+          // penghindaran: tunggu sebentar (yang satu mengalah lebih lama), lalu cari rute memutari agen yang menghalangi; setelah 3 dtk lewati saja
+          if (bl && !(s.z > 0 || q0[2] > 0) && (s.blk || 0) < 3000) { s.blk = (s.blk || 0) + dt; const lim = s.seed > M.st[bl].seed ? 350 : 900;
+            if (s.blk > lim && !s.tried) { s.tried = true; const last = s.path[s.path.length - 1], near = Object.keys(M.pos).filter((o) => o !== k && Math.hypot(M.pos[o][0] - p[0], M.pos[o][1] - p[1]) < 1.6), r = M.route(k, p, last, false, near);
+              if (r) { if (last[2] > 0) { r.pop(); r.push(last); } s.path = r; s.blk = 0; } }
+            if (s.amp > 0) s.amp = Math.max(0, s.amp - ramp); M.paint(k); return; }
+          if (!bl) { s.blk = 0; s.tried = false; }
           let left = sp * dt; while (left > 0 && s.path.length) { const q = s.path[0], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
             const sx = 32 * (dx - dy), sy = 16 * (dx + dy); if (Math.abs(sx) > 0.5) s.flip = sx < 0 ? -1 : 1; s.away = sy < -Math.abs(sx) * 0.3;
-            if (d <= left) { p[0] = q[0]; p[1] = q[1]; left -= d; s.path.shift(); } else { p[0] += dx / d * left; p[1] += dy / d * left; left = 0; } }
+            const z0 = s.z; if (d <= left) { p[0] = q[0]; p[1] = q[1]; s.z = q[2]; left -= d; s.path.shift(); } else { const f = left / d; p[0] += dx * f; p[1] += dy * f; s.z = z0 + (q[2] - z0) * f; left = 0; } }
           s.ph += sp * dt / MOTION.T.stride * Math.PI; s.amp = Math.min(1, s.amp + ramp); moved = true;
-          if (!s.path.length) { s.wait = M.t + 3000 + Math.random() * 7000; if (s.onArrive) { const f = s.onArrive; s.onArrive = null; f(); } }
-          M.paint(k);
-        } else if (s.amp > 0) { s.amp = Math.max(0, s.amp - ramp); if (!s.amp) s.ph = 0; M.paint(k); }
-        if (!s.path.length && M.t >= s.wait && M.brain[k]) M.brain[k](k);
+          if (!s.path.length) { const sp2 = s.spot; s.act = sp2 ? sp2.act : null; M.face(k, sp2 && sp2.f); s.wait = M.t + 3000 + Math.random() * 7000;
+            if (s.mode === "lounge") s.wait += 8000 + Math.random() * 10000; if (s.onArrive) { const f = s.onArrive; s.onArrive = null; f(); } }
+        } else if (s.amp > 0) { s.amp = Math.max(0, s.amp - ramp); if (!s.amp) s.ph = 0; }
+        M.paint(k);
+        if (!s.path.length && M.t >= s.wait && s.mode) M.think(k);
       });
       if (moved) M.place(false);
+      M.labels(false);
     },
-    // ---- perilaku (tahap 2: hanya Orchestrator berkeliling mengunjungi agen lain) ----
-    brain: {
-      orch(k) {
-        const M = AgentMotion, s = M.st[k], others = Object.keys(MO_AG).filter((o) => o !== k);
-        s.seq = s.seq && s.seq.length ? s.seq : others.sort(() => Math.random() - 0.5).concat(["home"]);
-        const who = s.seq.shift(), tgt = who === "home" ? MO_AG[k].at : M.visitSpot(k, who);
-        if (!tgt || !M.walkTo(k, tgt)) { s.wait = M.t + 3000; return; }
-        s.onArrive = () => { if (who !== "home") M.face(k, M.pos[who]); else { s.away = false; s.flip = 1; M.paint(k); } };
-      },
+    // ---- perilaku ----
+    think(k) {
+      const s = this.st[k], free = (L) => L.filter((w) => !this.used.has(w) || w === s.spot), pick = (L) => L[Math.floor(Math.random() * L.length)];
+      s.wait = this.t + 3000 + Math.random() * 4000;
+      if (s.mode === "lounge") { const inL = MO_LOUNGE.includes(s.spot); if (inL && !s.leave && Math.random() < 0.6) return;
+        const c = free(MO_LOUNGE).filter((w) => w !== s.spot || !inL); if (c.length) this.go(k, pick(c)); s.leave = false; return; }
+      if (k === "orch" && s.mode === "work") return this.visit(k);
+      const W = MO_WORK[k] || [];
+      if (s.mode === "wait") { const h = W[0]; if (h && s.spot !== h) this.go(k, h); s.leave = false; return; }
+      const c = free(W).filter((w) => w !== s.spot); if (!c.length) return;
+      if (s.leave || !W.includes(s.spot) || Math.random() < 0.7) this.go(k, pick(c)); s.leave = false;
     },
-    // Titik kunjungan: 0,9 unit di samping agen yang dikunjungi (tidak menutupi), harus bisa dicapai.
+    // Orchestrator: mengunjungi agen lain bergiliran, berdiri di sampingnya sambil berbicara, lalu kembali ke lobi.
+    visit(k) {
+      const s = this.st[k], others = Object.keys(MO_AG).filter((o) => o !== k && this.st[o].mode !== "lounge");
+      if (!s.seq || !s.seq.length) s.seq = others.sort(() => Math.random() - 0.5).concat(["home"]);
+      const who = s.seq.shift(), at = who === "home" ? MO_AG[k].at : this.visitSpot(k, who); s.leave = false;
+      if (!at) return; const spot = { p: at, f: who === "home" ? null : this.pos[who], act: who === "home" ? "watch" : "talk" };
+      this.go(k, spot);
+    },
     visitSpot(k, who) {
       const [x, y] = this.pos[who], g = this.blockFor(k);
       for (const a of [0, 90, 45, -45, 135, 180, -90, 225]) { const r = a * Math.PI / 180, p = [x + Math.cos(r) * 0.9, y + Math.sin(r) * 0.9];
@@ -5437,16 +5527,16 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     $("mo-svg").setAttribute("aria-label", moT("Denah Market Office: tujuh ruangan dan enam agen", "Market Office floor plan: seven rooms and six agents"));
     [["mo-zi", "Perbesar", "Zoom in"], ["mo-zo", "Perkecil", "Zoom out"], ["mo-zr", "Atur ulang tampilan", "Reset view"], ["mo-lb", "Tampilkan label", "Show labels"]].forEach(([id, a, b]) => { const e = $(id); e.setAttribute("aria-label", moT(a, b)); e.title = moT(a, b); });
     $("mo-ctl").setAttribute("aria-label", moT("Kontrol denah", "Floor plan controls"));
-    moFgSync(); moFeedPaint(); moAgPaint(A);
+    moFgSync(); moFeedPaint(); moAgPaint(A); if (AgentMotion.grid) AgentMotion.setStatus(A);
     document.querySelectorAll(".tabbar .tb").forEach((b) => { const a = A.find((x) => x.k === b.dataset.view), sub = b.querySelector(".tb-sub"), dot = b.querySelector(".tb-dot"); if (!a || !sub) return;
       sub.textContent = MO_AG[a.k].role[li] + " · " + a.task; dot.className = "tb-dot is-" + a.st; dot.title = SN[a.st]; });
     if (!MO.built) return;
     let s = "";
-    A.forEach((a, i) => { const m = MO_AG[a.k], at = AgentMotion.pos[a.k] || m.at, [x, y] = moP(at[0], at[1], 0);
+    A.forEach((a, i) => { const m = MO_AG[a.k], at = AgentMotion.pos[a.k] || m.at, [x, y] = moP(at[0], at[1], AgentMotion.st[a.k] ? AgentMotion.st[a.k].z : 0);
       s += '<g class="lbl" data-lb="' + a.k + '" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="lbl-in" style="--i:' + i + '"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/>' + (a.st === "on" ? '<circle class="st-ring" r="3.6"/>' : "") + '<circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
         '<g class="bub" transform="translate(0 -104)"><path d="M-4.5 9 L0 14.5 L4.5 9 Z"/><rect y="-10" height="20" rx="10" width="0"/><text y="3.6" text-anchor="middle">' + esc(moCut(a.task, 28)) + "</text></g></g></g>";
       const g = document.querySelector('#mo-svg [data-ag="' + a.k + '"]'); if (g) { g.setAttribute("aria-label", m.role[li] + " · " + a.task + " · " + SN[a.st]); const tt = g.querySelector("title"); if (tt) tt.remove(); } });
-    $("mo-ov").innerHTML = s; moTickerSet(); moBoardSync(); moBadgeSync(); moFit();
+    $("mo-ov").innerHTML = s; moTickerSet(); moBoardSync(); moBadgeSync(); moFit(); if (AgentMotion.grid) AgentMotion.labels(true);
   }
   function moFit() {
     const svg = $("mo-svg"); if (!svg || !MO.built || !svg.getBoundingClientRect().width) return;
