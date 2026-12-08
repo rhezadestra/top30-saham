@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T07:24:32+07:00",
+ "updated": "2026-12-08T07:30:32+07:00",
  "window": {
-  "start": "2026-12-07T07:24:32+07:00",
-  "end": "2026-12-08T07:24:32+07:00",
+  "start": "2026-12-07T07:30:32+07:00",
+  "end": "2026-12-08T07:30:32+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,23 +37,29 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 221
+   "items": 223
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 68
+   "items": 69
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 56,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 119
+   "items": 118
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 109,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -398,6 +404,48 @@
    ]
   },
   {
+   "id": "2ebd97e9ee07",
+   "title": "Bank Nobu Siapkan Buyback Saham Rp 50 Miliar hingga Maret 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "NOBU"
+   ],
+   "summary": "Bank Nobu (NOBU) Siapkan Buyback Rp50 Miliar, Ini Jadwalnya (Foto: dok Bank Nobu)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T17:40:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1JVQXlvZFVCTG05RmVIUm9HWGRBUUpmQmNRS201YXdCbklocTNLUVFsUy1IMHZMRHk5YXotMnpRd052N0JiU2ZGM1NRM1dtWUZaSWxNOTRCaElUeTJPR0ZXTjctSnU2TmNHZlIwSl96YUFJSTJUcnQ0M3NONzIwOXBEUmNJOFptd0lWekdIa1VIVXFkdGlxaldVUF80QdIBlwFBVV95cUxPLW1TTGtwczVOcG1KdHFpa3YwcHVzNVlGU1JMM1ZyVWR3R1hpcnZVVTJYWGpJWThneU15OFpCQ2x5N1VZOGh1MHVrNTFoU09iUkc0cXowUXJQU21IVEdncHg5emNfRzN6Q045VXRNMkhiSVlCejc1dU1vY191cHNWdzlDVnZ5Uk9EWHFzei1pdi1maHdRLWhF?oc=5",
+     "title": "Bank Nobu Siapkan Buyback Saham Rp 50 Miliar hingga Maret 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-07T17:40:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaG1lbFFYdk4zVDIyeWk2MHFpelFLb2MzTkU2czMycF85cmxESWdpODBlbGlVWXFfSjRsWjdtUDRZbVJFaGpZLTBlNnNWVnM4YmlZNTMxWjJwY2luWkQ3cUhNcVkyZ01HN0QySlVJQUM5cmZOdFhCbFROQmRWWHBiRnI3S0JSdE5jWTBlMC02WDhLczRjcXpINTM5eGlZWTdyM0hSaDRhWUkzbDktaldSZDBQQndZZ1d10gGXAUFVX3lxTE8tbVNMa3BzNU5wbUp0cWlrdjBwdXM1WUZTUkwzVnJVZHdHWGlydlVVMlhYaklZOGd5TXk4WkJDbHk3VVk4aHUwdWs1MWhTT2JSRzRxejBRclBTbUhUR2dweDl6Y19HM3pDTjlVdE0ySGJJWUJ6NzV1TW9jX3Vwc1Z3OUNWdnlST0RYcXN6LWl2LWZod1EtaEU?oc=5",
+     "title": "Bank Nobu Siapkan Buyback Saham Rp 50 Miliar hingga Maret 2027"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T05:04:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPLVBhbHMyUmw0NzcteDNzWDJrUENQTG1XVnFFQmItdFZWTnhLQU43STR0M19DNTFKYkNqdE5meXo5LTRWSXFGNm11NFBHbHdkWGI1dHpDSVQybGQ0VDNhYmR0TkJ2WU9lRndhNC0xQUxvZlQ5ckNjSHUwNXlKQzljOXgySjNwRzNsbkxOZ0tzSTlaQXBaVjg2Q01VazM0SjJUa3dQMA?oc=5",
+     "title": "Bank Nobu (NOBU) Rancang Buyback Saham Rp50 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T06:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bank-nobu-nobu-siapkan-buyback-rp50-miliar-ini-jadwalnya",
+     "title": "Bank Nobu (NOBU) Siapkan Buyback Rp50 Miliar, Ini Jadwalnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T06:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRDFIWm5JZHRvWUtXZzd2bDh5LUI5WUJSb1hJd3owVlh1bFYxWmZ2QXp3V1ZFLTg5c25NZlRlMTdZZXh4Q2tYTHI4OGctUnh6T3BPQ3VPWmNaVm5SeXFzS2N2Qi1iWnI5MTY4bnhOUTc1UEgyc0JqLTBBaFY3WjF0UnVnS3A0ODdHdDR0Zl9qbnFBWWMyYlVaZ2MzMNIBoAFBVV95cUxNUEVtUEVRWFhZek5ITHp6NldCWmVKUHhQRkNuWFhzNzNnZzZGUGFPMkx0WUhBSGFLdjBBNnJtZTZSTjRrd2lYdTByNlljRW0wTm5HdFhoWkx4RkFfQ1V5djRnUUtKR1Zhd0owVnVBZ2ZINTdDbTZtUGZwdHFRb1Z2c1BQa0RlZXcweXVJeGstcGZEdUR0TDZBVmdPNGtBX0F2?oc=5",
+     "title": "Bank Nobu (NOBU) Siapkan Buyback Rp50 Miliar, Ini Jadwalnya"
+    }
+   ]
+  },
+  {
    "id": "d88a243afba1",
    "title": "Perdana Terbitkan Obligasi, Paramount Enterprise Bidik Rp1 Triliun",
    "category": "Aksi korporasi",
@@ -438,38 +486,38 @@
    ]
   },
   {
-   "id": "2ebd97e9ee07",
-   "title": "Bank Nobu Siapkan Buyback Saham Rp 50 Miliar hingga Maret 2027",
+   "id": "23e623eb0afe",
+   "title": "Anak Usaha Emiten Sandiaga Uno (MUTU) Gabung Aliansi Sertifikasi Global, Dorong Ekspansi ke China",
    "category": "Aksi korporasi",
    "tickers": [
-    "NOBU"
+    "MUTU"
    ],
-   "summary": "Bank Nobu (NOBU) Siapkan Buyback Rp50 Miliar, Ini Jadwalnya (Foto: dok Bank Nobu)",
+   "summary": "MUTU memperkuat ekspansi dengan menjadi pendiri Quality Standards and Certification Overseas Chinese Talent Cooperation Alliance. (Foto: Ist)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-07T17:40:11+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1JVQXlvZFVCTG05RmVIUm9HWGRBUUpmQmNRS201YXdCbklocTNLUVFsUy1IMHZMRHk5YXotMnpRd052N0JiU2ZGM1NRM1dtWUZaSWxNOTRCaElUeTJPR0ZXTjctSnU2TmNHZlIwSl96YUFJSTJUcnQ0M3NONzIwOXBEUmNJOFptd0lWekdIa1VIVXFkdGlxaldVUF80QdIBlwFBVV95cUxPLW1TTGtwczVOcG1KdHFpa3YwcHVzNVlGU1JMM1ZyVWR3R1hpcnZVVTJYWGpJWThneU15OFpCQ2x5N1VZOGh1MHVrNTFoU09iUkc0cXowUXJQU21IVEdncHg5emNfRzN6Q045VXRNMkhiSVlCejc1dU1vY191cHNWdzlDVnZ5Uk9EWHFzei1pdi1maHdRLWhF?oc=5",
-     "title": "Bank Nobu Siapkan Buyback Saham Rp 50 Miliar hingga Maret 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T17:40:11+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaG1lbFFYdk4zVDIyeWk2MHFpelFLb2MzTkU2czMycF85cmxESWdpODBlbGlVWXFfSjRsWjdtUDRZbVJFaGpZLTBlNnNWVnM4YmlZNTMxWjJwY2luWkQ3cUhNcVkyZ01HN0QySlVJQUM5cmZOdFhCbFROQmRWWHBiRnI3S0JSdE5jWTBlMC02WDhLczRjcXpINTM5eGlZWTdyM0hSaDRhWUkzbDktaldSZDBQQndZZ1d10gGXAUFVX3lxTE8tbVNMa3BzNU5wbUp0cWlrdjBwdXM1WUZTUkwzVnJVZHdHWGlydlVVMlhYaklZOGd5TXk4WkJDbHk3VVk4aHUwdWs1MWhTT2JSRzRxejBRclBTbUhUR2dweDl6Y19HM3pDTjlVdE0ySGJJWUJ6NzV1TW9jX3Vwc1Z3OUNWdnlST0RYcXN6LWl2LWZod1EtaEU?oc=5",
-     "title": "Bank Nobu Siapkan Buyback Saham Rp 50 Miliar hingga Maret 2027"
-    },
-    {
      "media": "Bisnis",
-     "time": "2026-12-08T05:04:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPLVBhbHMyUmw0NzcteDNzWDJrUENQTG1XVnFFQmItdFZWTnhLQU43STR0M19DNTFKYkNqdE5meXo5LTRWSXFGNm11NFBHbHdkWGI1dHpDSVQybGQ0VDNhYmR0TkJ2WU9lRndhNC0xQUxvZlQ5ckNjSHUwNXlKQzljOXgySjNwRzNsbkxOZ0tzSTlaQXBaVjg2Q01VazM0SjJUa3dQMA?oc=5",
-     "title": "Bank Nobu (NOBU) Rancang Buyback Saham Rp50 Miliar"
+     "time": "2026-12-07T16:07:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPN3RWVmd6dlVEYnJlUndBN3B1eFV2ZGozM1I0dGtBZ25femhPNmVCUFF4blhidlR6ZkpRVU9fTlhiV1VQQ04tbjVSY3Q4ZEdVdTdNX3ZyWWJCWS0yakduWkxpRHV5UWlJWUlrdzJmZV9CSm1Sd3JGUGNqc09vSlE4NTYtVTh6SkJXNnlGX1U4OS00a0dEa1kwSjdEVkRUTkNndXBGNjUzeW9aMV9ubEV3SnhSNVp2cFBTX21semNIYjVBR0hfMXAxSzZKWEw3RVRRVVpwUFFtU09FWi1JYXUw?oc=5",
+     "title": "Anak Usaha Emiten Sandiaga Uno (MUTU) Gabung Aliansi Sertifikasi Global, Dorong Ekspansi ke China"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T16:22:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUDd4R0hiNllzVzl4NVRGTHpHMHpfMmJJbWpKVzl5V2pBRm8xSmhKLV9KV0FFbkFRNXdqMXJkVkVIRFpMQy1ZNjMySVk1NmdLMl8tMUdXaThUM0tMV1R6ZVE1eE1nNnhzcjhZRy1CM0Vxd0hqX2FUQVpiQmxhOTViSElOM0l0NW0wcnc?oc=5",
+     "title": "MUTU Ambil Peran di Aliansi Standardisasi Global"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-08T06:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bank-nobu-nobu-siapkan-buyback-rp50-miliar-ini-jadwalnya",
-     "title": "Bank Nobu (NOBU) Siapkan Buyback Rp50 Miliar, Ini Jadwalnya"
+     "time": "2026-12-08T05:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mutu-perkuat-ekspansi-global-lewat-aliansi-standardisasi-china",
+     "title": "MUTU Perkuat Ekspansi Global Lewat Aliansi Standardisasi China"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T05:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPT0NTNFVLb1R3eWFLaXB3aVFkSWNVUGpfLVNZZUFtNXd0VTRxbS1BN0RDc2lUM0hsWFVLZmxNZXRiRFVJMGR1SURhMF9OVHB6WFU0ZlU4UWhhQUg5TDNkNzItdDFkdHJURGNYX0VwWE9kQWZBWGhOa3RrQzh5azEtU1FZUWdORURZZXJTNVctYkYteUxEM2JjYktmc1NZdk1NTklZ0gGoAUFVX3lxTE5RRV8zZU5DOEZsWTAyTG9DLWdZRzFmQVVnUHo3NWlpb1lrdFhmZDhaQVdxQkFraGctZ2JodURwdnhybVR4VERlbkdOdVQta1BNN2k2SU55TFNHRVhTSjdHQVFqekJVYU93ZmRzWGZlSDhVOUV2RFYxNFJ1T05WUWNrV2J6TjJTNEpXVWZ2VXp2Q2U3VjFpOWk5STVoakdvQVhkcUJrWmtlYQ?oc=5",
+     "title": "MUTU Perkuat Ekspansi Global Lewat Aliansi Standardisasi China"
     }
    ]
   },
@@ -548,36 +596,6 @@
    ]
   },
   {
-   "id": "23e623eb0afe",
-   "title": "Anak Usaha Emiten Sandiaga Uno (MUTU) Gabung Aliansi Sertifikasi Global, Dorong Ekspansi ke China",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MUTU"
-   ],
-   "summary": "MUTU memperkuat ekspansi dengan menjadi pendiri Quality Standards and Certification Overseas Chinese Talent Cooperation Alliance. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T16:07:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPN3RWVmd6dlVEYnJlUndBN3B1eFV2ZGozM1I0dGtBZ25femhPNmVCUFF4blhidlR6ZkpRVU9fTlhiV1VQQ04tbjVSY3Q4ZEdVdTdNX3ZyWWJCWS0yakduWkxpRHV5UWlJWUlrdzJmZV9CSm1Sd3JGUGNqc09vSlE4NTYtVTh6SkJXNnlGX1U4OS00a0dEa1kwSjdEVkRUTkNndXBGNjUzeW9aMV9ubEV3SnhSNVp2cFBTX21semNIYjVBR0hfMXAxSzZKWEw3RVRRVVpwUFFtU09FWi1JYXUw?oc=5",
-     "title": "Anak Usaha Emiten Sandiaga Uno (MUTU) Gabung Aliansi Sertifikasi Global, Dorong Ekspansi ke China"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T16:22:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUDd4R0hiNllzVzl4NVRGTHpHMHpfMmJJbWpKVzl5V2pBRm8xSmhKLV9KV0FFbkFRNXdqMXJkVkVIRFpMQy1ZNjMySVk1NmdLMl8tMUdXaThUM0tMV1R6ZVE1eE1nNnhzcjhZRy1CM0Vxd0hqX2FUQVpiQmxhOTViSElOM0l0NW0wcnc?oc=5",
-     "title": "MUTU Ambil Peran di Aliansi Standardisasi Global"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T05:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mutu-perkuat-ekspansi-global-lewat-aliansi-standardisasi-china",
-     "title": "MUTU Perkuat Ekspansi Global Lewat Aliansi Standardisasi China"
-    }
-   ]
-  },
-  {
    "id": "889696c3d277",
    "title": "Tekanan Jual Berlanjut, Saham AADI Jatuh 10 Persen sejak Cum Date Dividen",
    "category": "Aksi korporasi",
@@ -650,6 +668,42 @@
    ]
   },
   {
+   "id": "89f7a9390a48",
+   "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ERAA"
+   ],
+   "summary": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542 (Foto: dok Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T04:06:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/erajaya-eraa-rampungkan-buyback-674-juta-saham-harga-rata-rata-rp542",
+     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T04:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOEIzX3pvdzhIYlV0OWt6VHI5ZEFmTU8wWXpEcFRqOFdwZ2RuZVNRMUt0VElxcUxiSlN5X2dIYkwzWS1oVVRWd1BKWFVTY0ZKcXcxOXNYUk5uRm1lOUUtemFzM0FZTG5tNEtoQkNCZkpKaU1BLU9nOTBuSTNGb0ctWVNjTFlyelU5Umo1bEZzQkxqSk9HMEw2bUp5bXd2LUM4akpLN1RSUUpDck3SAbABQVVfeXFMT0FjV2poSFpOWFBSeFFvNEZ2U3YtQ01HZDZ4b3Jzd1owdloxQkQ5aDJTVy1tMlp2UkxUcnFwcktTdVRtY0MtWUZ2Xy1DdVdWMnlIaW5kZF8xRjJ5a2R2eEpLQ0lnZE04cGVvWkhzVWhMOTkyc1c1c01RTV9YdUFTS0xoS21CZHByeWp4UEZ0QUZZd3ZId0JLNWh0czVfV0RMU25UVG1SZEFzM1YtdXU1SG0?oc=5",
+     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T04:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaFZBVmFzTGdXWlhwZGJOdXZwVU5pdW1LZXYyT25nYnpMWkYzWDFtWkE2dDk2M0hLSkcxbThyWlViZ0hCc3VBMHpDMTNxU0xqSXFURGlpWmxTNGZjcE53YWJhcmJraEpGeFNWY1VSVkJKVlVSU3AxSTZlcUUzdUFhTU53b0locXlkcWFwZjkzVEpkd0p6Q0J6blFyaXRDNEdOUGhSd0hXdDhLWWNNNGfSAbABQVVfeXFMT0FjV2poSFpOWFBSeFFvNEZ2U3YtQ01HZDZ4b3Jzd1owdloxQkQ5aDJTVy1tMlp2UkxUcnFwcktTdVRtY0MtWUZ2Xy1DdVdWMnlIaW5kZF8xRjJ5a2R2eEpLQ0lnZE04cGVvWkhzVWhMOTkyc1c1c01RTV9YdUFTS0xoS21CZHByeWp4UEZ0QUZZd3ZId0JLNWh0czVfV0RMU25UVG1SZEFzM1YtdXU1SG0?oc=5",
+     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T05:33:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUEYxdXNjUE5Gd0NGX0dEN1B4eEtBa1NQRFB3Y2VqMkcwMjV0Y3JJNlhONVJ6UUVMdVV0aE5aNnk5T1RSUzRfUjBGejJwWVhTdmVWUTlvRjAtX3BuS0FHVmZaMFdNcTN4S3R3dXpZeGYxZWNITFNsUkNsaUswdUI3aW1oNkhiTjRRNW9jQ2t5ZGhtMGdGQ1BsMnRFUlM1WElOMElsS3h2VndrcjJ5SzVyQWV1LTZEckRw0gGwAUFVX3lxTE9uc2wwdG9DTkpCOGFWSEtQYVdIWVJTLWdDQnl0LThvVDN4RzlMRnRGbWxNdFRDdVJ6MVR1cG9XMTVPdHBDNUNFdXozNXdENkJqTEdDQXFHVHFRYnhjS0dXTXp4Z2h1eUFESk1xV2Z3TmswbWp1VElYVlZ6bFFhQlBSNXBJaEI2VmFxWWcwZUgtRldILVZXa3QxbHpaNjBjc3hWMmlVMEc3cG1nTWRWVFBG?oc=5",
+     "title": "ERAA Tuntaskan Buyback 674 Juta Saham Senilai Rp 366,10 Miliar, Harga Saham Mendaki"
+    }
+   ]
+  },
+  {
    "id": "1a9c24e37a8a",
    "title": "Era Baru Wall Street, Bursa Saham AS Resmi Buka 23 Jam Sehari",
    "category": "Makro",
@@ -680,36 +734,6 @@
      "time": "2026-12-07T14:16:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQS0VZajNIaGYxNVBTb0FaZkpYcnFGcjZLcVpaUlRpVWFLbVFDTi1YQzNILUgyT2JHUVFmQ2JiYnFSbjRibVVNUEVFMzdzclVjOWVyaHZwb0loMWt3ZGFtWjNvbjFPYmtINTNucU9pRGtvdDNKVlBVNnBmSVRWRHFTczRKOWoxazFoMjJUTHpnS3JWd21iZ25fWTdQRjlrdml3b05HZXViUmRVWUxiSU5VVzNUTW5yMnpxaEtnSHVvT3ZjNU1rY2QzbmJ2cDVrZw?oc=5",
      "title": "Wall Street Perluas Jam Perdagangan, Bursa Nasdaq Cs Buka Transaksi 23 Jam Sehari"
-    }
-   ]
-  },
-  {
-   "id": "89f7a9390a48",
-   "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ERAA"
-   ],
-   "summary": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542 (Foto: dok Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T04:06:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/erajaya-eraa-rampungkan-buyback-674-juta-saham-harga-rata-rata-rp542",
-     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T04:06:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOEIzX3pvdzhIYlV0OWt6VHI5ZEFmTU8wWXpEcFRqOFdwZ2RuZVNRMUt0VElxcUxiSlN5X2dIYkwzWS1oVVRWd1BKWFVTY0ZKcXcxOXNYUk5uRm1lOUUtemFzM0FZTG5tNEtoQkNCZkpKaU1BLU9nOTBuSTNGb0ctWVNjTFlyelU5Umo1bEZzQkxqSk9HMEw2bUp5bXd2LUM4akpLN1RSUUpDck3SAbABQVVfeXFMT0FjV2poSFpOWFBSeFFvNEZ2U3YtQ01HZDZ4b3Jzd1owdloxQkQ5aDJTVy1tMlp2UkxUcnFwcktTdVRtY0MtWUZ2Xy1DdVdWMnlIaW5kZF8xRjJ5a2R2eEpLQ0lnZE04cGVvWkhzVWhMOTkyc1c1c01RTV9YdUFTS0xoS21CZHByeWp4UEZ0QUZZd3ZId0JLNWh0czVfV0RMU25UVG1SZEFzM1YtdXU1SG0?oc=5",
-     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T05:33:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUEYxdXNjUE5Gd0NGX0dEN1B4eEtBa1NQRFB3Y2VqMkcwMjV0Y3JJNlhONVJ6UUVMdVV0aE5aNnk5T1RSUzRfUjBGejJwWVhTdmVWUTlvRjAtX3BuS0FHVmZaMFdNcTN4S3R3dXpZeGYxZWNITFNsUkNsaUswdUI3aW1oNkhiTjRRNW9jQ2t5ZGhtMGdGQ1BsMnRFUlM1WElOMElsS3h2VndrcjJ5SzVyQWV1LTZEckRw0gGwAUFVX3lxTE9uc2wwdG9DTkpCOGFWSEtQYVdIWVJTLWdDQnl0LThvVDN4RzlMRnRGbWxNdFRDdVJ6MVR1cG9XMTVPdHBDNUNFdXozNXdENkJqTEdDQXFHVHFRYnhjS0dXTXp4Z2h1eUFESk1xV2Z3TmswbWp1VElYVlZ6bFFhQlBSNXBJaEI2VmFxWWcwZUgtRldILVZXa3QxbHpaNjBjc3hWMmlVMEc3cG1nTWRWVFBG?oc=5",
-     "title": "ERAA Tuntaskan Buyback 674 Juta Saham Senilai Rp 366,10 Miliar, Harga Saham Mendaki"
     }
    ]
   },
@@ -1365,6 +1389,30 @@
      "time": "2026-12-07T10:20:00+07:00",
      "url": "https://www.idxchannel.com/technology/lg-energy-solution-stop-produksi-imbas-serangan-siber-kerugian-diprediksi-rp600-miliar-per-hari",
      "title": "LG Energy Solution Stop Produksi Imbas Serangan Siber, Kerugian Diprediksi Rp600 Miliar per Hari"
+    }
+   ]
+  },
+  {
+   "id": "5ed8c531b819",
+   "title": "ASDP Masih Menanti Keputusan Danantara soal Holding Pelayaran Arnantara",
+   "category": "Makro",
+   "tickers": [
+    "ASDP"
+   ],
+   "summary": "PT ASDP Indonesia Ferry (Persero) menyatakan siap mengikuti keputusan Danantara terkait rencana pembentukan holding BUMN Arnantara. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T06:10:00+07:00",
+     "url": "https://www.idxchannel.com/economics/asdp-masih-menanti-keputusan-danantara-soal-holding-pelayaran-arnantara",
+     "title": "ASDP Masih Menanti Keputusan Danantara soal Holding Pelayaran Arnantara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T06:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTkxoX0VsQW1wSVRhaXBiQ0JreDVZYXRBeDNIclFpOUR5QklKUG1sZXJpUlc4RTdEX0pXcE01MTdLX0paekZLUFNPV0xGN0RIZEhjdDRKVnF1dGhnLVlYQnBTRElRZXBYNGFSdTRoOExRVlBQRE5talhxR3lYRmxURTItRHdQbzNMUW1tOVBYVVNFaDM2S2R3UV90NHQ5Zl82Q204SzVTdHFjTHpv0gGyAUFVX3lxTE9scms1QzVKaEM2c0FyUXc3ajVBNkZjejA0LXpsS3RLMHpRYm5BZmxhTTk0SUJ1cDRsM0dsS2JTbngwTy05bEVtbS1XbU9kZGhOREw0M1dpdHNSektmZG9iVURSNU5RdU4tZDFNX1dyV1FvTUVRV3VqNEgxNWpWcmJCaURMY0RPdXN1U21mT1haZmpGQ3dYY0pBYTBBcWMwZGRzTFpsX1FhSXdMcTBlbTBsSUE?oc=5",
+     "title": "ASDP Masih Menanti Keputusan Danantara soal Holding Pelayaran Arnantara"
     }
    ]
   },
@@ -2221,6 +2269,25 @@
    ]
   },
   {
+   "id": "e0960e8159c5",
+   "title": "FTSE Tetapkan Belasan Saham RI Tak Penuhi Syarat Masuk Indeks, Ada CLEO hingga MAPI",
+   "category": "Kinerja",
+   "tickers": [
+    "FTSE",
+    "MAPI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T06:35:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOODZQdmk2dzVGbEx4cjJ4dnhlbThUNUc4RGVQWE5jVUdPM1Z1UTAxOHppdjI1U3BlNjAyQVZjNXJLZFZ0aXJ2LTM4Sm1pR0lBU3hhMzZyZHdwc3Fmd0l2TEtZLTM2YlphMEUyMzBFdmJPR00zazJJb054cy1PaUJlWGxMaU1BdEJGc2NWb1VpMVZkc1lGQVBobnR3bDhUSmpCeFVGWDA3OXJzaEloNWlFWXMxb01pZndMZEpOX1ZB0gHDAUFVX3lxTE1CZDNORkdGaTdXazUyT1prSllBMVNtLVd6TTRZanZyMElfbWNrTVdwS21fZ1dYcmQtSzBpbVprUHYzc3BTamdDZ2VtcE1EMzk4RUpxVS1TOWQtUE9MRnU3OUtDUk5FMFRJekc3TlJSZVpIdzRDeDBGa0MzY0p1ekhNX01jcmQwMnpvc3Q3QWY3OGlwMnZUbjNENmFXcUFWU09JMTI5cHlHdHE2NTNpZHpSeW1BaXN2TG1fNkllVXdtenFIOA?oc=5",
+     "title": "FTSE Tetapkan Belasan Saham RI Tak Penuhi Syarat Masuk Indeks, Ada CLEO hingga MAPI"
+    }
+   ]
+  },
+  {
    "id": "30675b967bb3",
    "title": "Giliran Alamtri Resources Indonesia (ADRO)",
    "category": "Kinerja",
@@ -2804,24 +2871,6 @@
      "time": "2026-12-08T06:10:31+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQanlaRTFDVXZyUUhVM0dwWl9lTXRMQjNWZDNDWlYxajh0WGJ4WGlTSm5Ld3h1TGd2elFMR29JV3B0aXAxNTN4VldSU3VDM2pKeGpBcTlNbmFxdEdxQ1ZVWEZCRFBTQk9QMGZUVVYxTnpOYTZodk5TWG83SlhGTVo3dmtQTjBnY1IycExvSERhblZwVG85QTczWmFTd1R1TmFURWJBSUJmWGNhdlJOd1p0UGxn0gGqAUFVX3lxTFBWRE9WVmRBUVhrdXc5N0tfUU4xZVlhM2JRaVM2SWRCNWRSNWJMM3J6Smw3R21LOUVRTlM3V19KeXZJQWhFMGxkb0FOZ0VlR3oyeHJBRkdVUGs2b3l3dGUteEo2RGZtVHpiODRzOHJWNnA0c3BwaTVsbjVha2REcTlkdVByN2ZXcndUVEVYMEZTdkJhNGJsZV8zeHBVSUxUVWg4WFRJUmxwQk93?oc=5",
      "title": "10 Saham LQ45 dengan PER Terendah & Tertinggi (7 Desember 2026), Cek Portofoliomu"
-    }
-   ]
-  },
-  {
-   "id": "5ed8c531b819",
-   "title": "ASDP Masih Menanti Keputusan Danantara soal Holding Pelayaran Arnantara",
-   "category": "Makro",
-   "tickers": [
-    "ASDP"
-   ],
-   "summary": "PT ASDP Indonesia Ferry (Persero) menyatakan siap mengikuti keputusan Danantara terkait rencana pembentukan holding BUMN Arnantara. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T06:10:00+07:00",
-     "url": "https://www.idxchannel.com/economics/asdp-masih-menanti-keputusan-danantara-soal-holding-pelayaran-arnantara",
-     "title": "ASDP Masih Menanti Keputusan Danantara soal Holding Pelayaran Arnantara"
     }
    ]
   },
@@ -3897,22 +3946,6 @@
      "time": "2026-12-07T07:31:00+07:00",
      "url": "https://www.idxchannel.com/news/tiket-kai-periode-nataru-terjual-118-juta-rute-jakarta-yogyakarta-tetap-paling-diminati",
      "title": "Tiket KAI Periode Nataru Terjual 1,18 Juta, Rute Jakarta-Yogyakarta Tetap Paling Diminati"
-    }
-   ]
-  },
-  {
-   "id": "41fa7a0313b9",
-   "title": "Australia Bersiap Hentikan Sementara Siklus Kenaikan Suku Bunga",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Australia Bersiap Menghentikan Sementara Siklus Kenaikan Suku Bunga Paling Agresif di Dunia",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-07T07:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129871/australia-bersiap-hentikan-sementara-siklus-kenaikan-suku-bunga",
-     "title": "Australia Bersiap Hentikan Sementara Siklus Kenaikan Suku Bunga"
     }
    ]
   }
