@@ -1942,7 +1942,7 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 :root { --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-camera: 700ms;
   --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-inout: cubic-bezier(.65, 0, .35, 1);
   --dur-gauge: 800ms; --dur-draw: 900ms; --dur-fly: 900ms; --dur-intro: 1500ms; --dur-xfade: 400ms; --dur-flash: 400ms; --dur-pulse: 500ms; --dur-meet: 3600ms;
-  --stagger: 80ms; --loop-breath: 3.6s; --dur-blink: 140ms; --breath-dy: -1.5px; --event-gap: 500ms; --loop-ring: 1.6s; --loop-blink: 1.2s; --loop-outline: 2.4s; --loop-holo: 6s; --loop-dash: 8s; --loop-pie: 90s; }
+  --stagger: 80ms; --loop-breath: 3.6s; --walk-speed: 1.05; --walk-stride: .42; --dur-blink: 140ms; --breath-dy: -1.5px; --event-gap: 500ms; --loop-ring: 1.6s; --loop-blink: 1.2s; --loop-outline: 2.4s; --loop-holo: 6s; --loop-dash: 8s; --loop-pie: 90s; }
 /* Ambient (loop) */
 @keyframes mo-breath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--breath-dy)); } }
 @keyframes mo-scr { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
@@ -1969,6 +1969,11 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 .mo-svg .ch-up { animation: mo-breath var(--p, var(--loop-breath)) ease-in-out var(--ph, 0s) infinite; }
 .mo-svg .eyes { transform-box: fill-box; transform-origin: center; transition: transform calc(var(--dur-blink) / 2) var(--ease-inout); }
 .mo-svg .agent.blink .eyes { transform: scaleY(.12); }
+/* Jalan: napas berhenti; tampak belakang saat menjauh dari penonton */
+.mo-svg .agent.walking .ch-up { animation: none; }
+.mo-svg .agent .hback { display: none; }
+.mo-svg .agent.away .hback { display: inline; }
+.mo-svg .agent.away .eyes, .mo-svg .agent.away .mouth, .mo-svg .agent.away .brim, .mo-svg .agent.away .glasses, .mo-svg .agent.away .bfront, .mo-svg .agent.away .prop { display: none; }
 .mo-svg .mo-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: mo-sway var(--p, 5s) ease-in-out var(--ph, 0s) infinite; }
 .mo-svg .mo-flick { animation: mo-flick var(--p, 6s) ease-in-out var(--ph, 0s) infinite; }
 .mo-svg .mo-pool { opacity: .7; transition: opacity var(--dur-slow) var(--ease-inout); }
@@ -4691,6 +4696,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (k === "orch") s += '<polygon class="sh-white" points="-4.4,-37.4 0,-28.5 4.4,-37.4"/><path class="ln wait" d="M-4.4 -37.4 L-1.5 -24 M4.4 -37.4 L1.5 -24" style="stroke:var(--mo-bg);stroke-opacity:.25"/>';
     if (k === "news") s += '<text class="press" x="0" y="-24.5" text-anchor="middle">PRESS</text>';
     s += "</g>";
+    s = s.replace('<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/>', '<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/><g class="bfront">') ;
+    s = s.slice(0, -4) + "</g></g>";
     s += '<g class="head"><rect class="' + sk + '" x="-2.7" y="-40.5" width="5.4" height="5" rx="1.5"/>' +
       '<circle class="' + sk + '" cx="-12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="0" cy="-51" r="12.6"/>';
     if (k === "psych") s += '<path class="' + hr + '" d="M-13.6 -43 C-15 -58 -8 -65 0 -65 C8 -65 15 -58 13.6 -43 L10.4 -43 C10.6 -51 6.5 -55.5 0 -56 C-6.5 -55.5 -10.6 -51 -10.4 -43 Z"/>';
@@ -4699,8 +4706,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (k === "orch") s += '<path class="' + hr + '" d="M-12.8 -51 C-11 -60 -2 -60 6 -56.5 C9 -58.5 12.5 -55.5 12.8 -51 C12.8 -61 6.5 -65 0 -65 C-6.5 -65 -13.2 -60.5 -12.8 -51 Z"/>';
     s += '<g class="eyes"><circle class="eye" cx="-4.5" cy="-50" r="1.7"/><circle class="eye" cx="4.5" cy="-50" r="1.7"/></g><path class="mouth" d="M-2.8 -44.6 q2.8 2.3 5.6 0"/>';
     if (k === "news") s += '<path class="c-red" d="M-13.2 -52.5 C-13.2 -62 -6.6 -66.5 0 -66.5 C6.6 -66.5 13.2 -62 13.2 -52.5 Z"/><path class="brim" d="M-2 -53.6 L15.5 -53.6 Q18.5 -53.2 17.5 -51.6 L-2 -51.6 Z"/>';
-    if (k === "psych") s += '<g class="ln dark thin" style="fill:none"><circle cx="-4.6" cy="-50" r="3.7"/><circle cx="4.6" cy="-50" r="3.7"/><path d="M-0.9 -50 H0.9"/></g>';
+    if (k === "psych") s += '<g class="ln dark thin glasses" style="fill:none"><circle cx="-4.6" cy="-50" r="3.7"/><circle cx="4.6" cy="-50" r="3.7"/><path d="M-0.9 -50 H0.9"/></g>';
     if (k === "macro") s += '<path class="ln dark" style="stroke-width:2.4" d="M-12.6 -52 C-12.6 -67.5 12.6 -67.5 12.6 -52"/><rect class="c-bg" x="-15.8" y="-56" width="5.2" height="9.5" rx="2.2"/><rect class="c-bg" x="10.6" y="-56" width="5.2" height="9.5" rx="2.2"/><path class="ln dark thin" d="M-13.2 -47 Q-12.5 -42 -5 -42.2"/><circle class="c-bg" cx="-4.6" cy="-42.2" r="1.7"/>';
+    s += '<g class="hback"><circle class="' + (k === "news" ? "c-red" : hr) + '" cx="0" cy="-51.5" r="12.9"/>' + (k === "macro" ? '<path class="ln dark" style="stroke-width:2.4;fill:none" d="M-12.6 -52 C-12.6 -67.5 12.6 -67.5 12.6 -52"/>' : "") + "</g>";
     s += "</g>";
     if (k === "news") s += '<g class="prop"><rect class="c-text" x="12.6" y="-29" width="8.4" height="10.5" rx="1.2"/><path class="ln dark thin" d="M14.3 -26 H19.3 M14.3 -23.4 H19.3 M14.3 -20.8 H17.6"/></g>';
     if (k === "research") s += '<g class="prop"><path class="ln dark" style="stroke-width:2.6" d="M12.6 -19.5 L15.6 -24.5"/><circle cx="18" cy="-28.6" r="4.8" style="fill:var(--mo-cyan);fill-opacity:.35;stroke:var(--mo-muted);stroke-width:1.8"/></g>';
@@ -4801,7 +4809,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         '<ellipse class="holo" cx="' + moF(px) + '" cy="' + moF(top - 70) + '" rx="30" ry="9"/>' +
         '<g class="glow"><circle class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" r="14"/><ellipse class="holo-c mo-ring" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="6" ry="14"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="14" ry="5"/></g>' +
         [[-18, -20], [16, -28], [-8, -58], [20, -52], [-22, -44], [4, -64]].map(([dx, dy]) => '<circle class="c-cyan" cx="' + moF(px + dx) + '" cy="' + moF(top + dy) + '" r="1.4"/>').join("");
-      obj([8.1, 6.1, 0, 9.9, 7.9, 2.6], '<g id="mo-holo">' + s + "</g>"); }
+      obj([8.1, 6.1, 0, 9.9, 7.9, 2.6], '<g id="mo-holo">' + s + "</g>"); O[O.length - 1].circ = [9, 7, 0.88]; }
     plant(17.5, 6.45, 0.9);
     // ---------- PSYCHOLOGY ----------
     box(0.12, 9.4, 0, 0.28, 2.8, 0.95, "m-lav"); box(0.4, 9.4, 0, 0.62, 0.22, 0.62, "m-lav"); box(0.4, 11.98, 0, 0.62, 0.22, 0.62, "m-lav"); box(0.4, 9.62, 0, 0.62, 2.36, 0.42, "m-lav");
@@ -4830,8 +4838,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     plant(17.55, 13.5); plant(12.45, 13.5, 0.9); lamp(17.6, 10.4);
 
     // ---------- agen ----------
+    let AGS = "";
     Object.keys(MO_AG).forEach((k) => { const a = MO_AG[k], [x, y] = a.at, [px, py] = moP(x, y, 0);
-      obj([x - 0.25, y - 0.25, 0, x + 0.25, y + 0.25, 1.95], '<g class="agent" data-ag="' + k + '"' + (a.v ? ' data-go="' + a.v + '" tabindex="0" role="link"' : "") + ' transform="translate(' + moF(px) + " " + moF(py) + ')"><title></title>' + moChar(k) + "</g>"); });
+      AGS += ('<g class="agent" data-ag="' + k + '"' + (a.v ? ' data-go="' + a.v + '" tabindex="0" role="link"' : "") + ' transform="translate(' + moF(px) + " " + moF(py) + ')">' + moChar(k) + "</g>"); });
 
     // ---------- susun: alas, lantai, karpet, dinding, objek berurutan ----------
     let s = '<defs><filter id="mo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
@@ -4870,7 +4879,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     [[1.0, 2.4], [3.4, 4.8], [9.0, 10.4], [11.6, 13.0]].forEach(([a, b]) => { s += moQ(true, 0.004, a, b, 0.95, 2.15, "win") + moL(true, 0.008, [[(a + b) / 2, 0.95], [(a + b) / 2, 2.15]], "ln thin") + moL(true, 0.008, [[a, 1.55], [b, 1.55]], "ln thin"); });
     s += moQ(true, 0.004, 6.35, 7.65, 0, 1.95, "c-bg") + moQ(true, 0.008, 6.45, 6.97, 0.06, 1.86, "win") + moQ(true, 0.008, 7.03, 7.55, 0.06, 1.86, "win");
     const [bx, by] = moP(15.3, 6, 1.35);
-    s += moOrder(O).map((o) => o.s).join("") + '</g><g id="mo-fx"><path id="mo-dim" fill-rule="evenodd" d="M0 0"/><polygon id="mo-out" points="0,0"/><g id="mo-lines"></g>' +
+    MO.S = moOrder(O); s += MO.S.map((o) => '<g class="o">' + o.s + "</g>").join("") + AGS + '</g><g id="mo-fx"><path id="mo-dim" fill-rule="evenodd" d="M0 0"/><polygon id="mo-out" points="0,0"/><g id="mo-lines"></g>' +
       '<g id="mo-badge" class="mo-badge" data-go="ownership" transform="translate(' + moF(bx) + " " + moF(by) + ')" style="display:none"><g class="mo-bdg-in"><circle r="9.5"/><text y="4.4" text-anchor="middle">!</text></g></g>' +
       '<g id="mo-env" opacity="0"><rect class="c-text" x="-9" y="-6.5" width="18" height="13" rx="2.2"/><path class="mo-env-v" d="M-8.4 -5.6 L0 1 L8.4 -5.6"/></g></g><g id="mo-ov"></g>';
     return s;
@@ -4951,9 +4960,10 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     function load() {
       const cs = getComputedStyle(document.documentElement);
       const ms = (n, d) => { const v = cs.getPropertyValue(n).trim(); return !v ? d : /ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000; };
+      const num = (n, d) => { const v = parseFloat(cs.getPropertyValue(n)); return Number.isFinite(v) ? v : d; };
       const cb = (n, d) => { const m = cs.getPropertyValue(n).match(/cubic-bezier\(([^)]+)\)/), a = m ? m[1].split(",").map(Number) : d; return bez(a[0], a[1], a[2], a[3]); };
       T = { fast: ms("--dur-fast", 150), base: ms("--dur-base", 300), slow: ms("--dur-slow", 600), camera: ms("--dur-camera", 700), gauge: ms("--dur-gauge", 800), draw: ms("--dur-draw", 900), fly: ms("--dur-fly", 900),
-        intro: ms("--dur-intro", 1500), blink: ms("--dur-blink", 140), xfade: ms("--dur-xfade", 400), flash: ms("--dur-flash", 400), pulse: ms("--dur-pulse", 500), stagger: ms("--stagger", 80), gap: ms("--event-gap", 500), meet: ms("--dur-meet", 3600) };
+        intro: ms("--dur-intro", 1500), blink: ms("--dur-blink", 140), walkSpeed: num("--walk-speed", 1.05), stride: num("--walk-stride", 0.42), xfade: ms("--dur-xfade", 400), flash: ms("--dur-flash", 400), pulse: ms("--dur-pulse", 500), stagger: ms("--stagger", 80), gap: ms("--event-gap", 500), meet: ms("--dur-meet", 3600) };
       E = { out: cb("--ease-out", [0.22, 1, 0.36, 1]), inout: cb("--ease-inout", [0.65, 0, 0.35, 1]) };
     }
     return { get T() { if (!T) load(); return T; }, get E() { if (!E) load(); return E; } };
@@ -5098,6 +5108,137 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       c.fillStyle = A.col.holo; const m = HologramEffect.meetOn ? 1 : 0.7;
       A.holo.forEach((p) => { const k = p.t / p.life; c.globalAlpha = m * Math.sin(k * Math.PI) * 0.8; c.beginPath(); c.arc(p.x, p.y, 1.3, 0, 6.283); c.fill(); });
       c.globalAlpha = 1;
+    },
+  };
+
+  // ===================== Karakter bergerak: grid lantai, A*, urutan gambar dinamis, animasi jalan =====================
+  // Koordinat lantai (x 0–18, y 0–14). Grid 0,1 unit; sel terblokir = furnitur/dinding diperbesar radius badan.
+  const AgentMotion = {
+    G: 10, W: 180, H: 140, R: 0.16, grid: null, pos: {}, st: {}, t: 0, on: false,
+    init() {
+      const S = MO.S, nodes = $("mo-sc").querySelectorAll(":scope > g.o"); S.forEach((o, i) => { o.el = nodes[i]; }); this.grid = new Uint8Array(this.W * this.H);
+      const obs = S.filter((o) => o.b[2] < 0.6), R = this.R;
+      for (let j = 0; j < this.H; j++) for (let i = 0; i < this.W; i++) {
+        const x = (i + 0.5) / this.G, y = (j + 0.5) / this.G;
+        let b = x < 0.25 || y < 0.25 || x > 17.75 || y > 13.75;
+        for (let n = 0; !b && n < obs.length; n++) { const o = obs[n];
+          if (o.circ) b = Math.hypot(x - o.circ[0], y - o.circ[1]) < o.circ[2] + R;
+          else b = x > o.b[0] - R && x < o.b[3] + R && y > o.b[1] - R && y < o.b[4] + R; }
+        this.grid[j * this.W + i] = b ? 1 : 0;
+      }
+      Object.keys(MO_AG).forEach((k) => { this.pos[k] = MO_AG[k].at.slice(); this.st[k] = { path: [], amp: 0, ph: 0, flip: 1, away: false, wait: 1500 + Math.random() * 2500 }; this.paint(k); });
+      this.place(true);
+      moRM.addEventListener("change", () => this.start()); this.start();
+    },
+    start() {
+      if (moReduced()) { this.on = false; Object.keys(this.st).forEach((k) => { this.st[k].path = []; this.st[k].amp = 0; this.paint(k); }); return; }
+      if (!this.on) { this.on = true; AnimationClock.add(this.frame); }
+    },
+    el(k) { return document.querySelector('#mo-svg .agent[data-ag="' + k + '"]'); },
+    // ---- pathfinding ----
+    idx(x, y) { return Math.min(this.H - 1, Math.max(0, Math.floor(y * this.G))) * this.W + Math.min(this.W - 1, Math.max(0, Math.floor(x * this.G))); },
+    // Grid sementara: agen lain (yang diam maupun tujuan jalannya) ikut jadi penghalang supaya tidak saling menimpa.
+    blockFor(k) {
+      const g = this.grid.slice(), r = 0.42;
+      Object.keys(this.pos).forEach((o) => { if (o === k) return; const s = this.st[o], pts = [this.pos[o]]; if (s.path.length) pts.push(s.path[s.path.length - 1]);
+        pts.forEach(([cx, cy]) => { for (let j = Math.floor((cy - r) * this.G); j <= Math.ceil((cy + r) * this.G); j++) for (let i = Math.floor((cx - r) * this.G); i <= Math.ceil((cx + r) * this.G); i++) {
+          if (i < 0 || j < 0 || i >= this.W || j >= this.H) continue; if (Math.hypot((i + 0.5) / this.G - cx, (j + 0.5) / this.G - cy) < r) g[j * this.W + i] = 1; } }); });
+      return g;
+    },
+    near(g, n) { if (!g[n]) return n; const W = this.W, seen = new Uint8Array(g.length), q = [n]; seen[n] = 1;
+      for (let h = 0; h < q.length && h < 4000; h++) { const c = q[h]; if (!g[c]) return c; const i = c % W, j = (c / W) | 0;
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= W || jj >= this.H) return; const m = jj * W + ii; if (!seen[m]) { seen[m] = 1; q.push(m); } }); }
+      return -1; },
+    astar(g, s, e) {
+      const W = this.W, N = g.length, gs = new Float32Array(N).fill(Infinity), from = new Int32Array(N).fill(-1), closed = new Uint8Array(N), heap = [], ei = e % W, ej = (e / W) | 0;
+      const hf = (n) => { const dx = Math.abs(n % W - ei), dy = Math.abs(((n / W) | 0) - ej); return dx + dy + (Math.SQRT2 - 2) * Math.min(dx, dy); };
+      const push = (n, f) => { heap.push([f, n]); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+      const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top[1]; };
+      gs[s] = 0; push(s, hf(s));
+      while (heap.length) { const c = pop(); if (c === e) break; if (closed[c]) continue; closed[c] = 1; const i = c % W, j = (c / W) | 0;
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= W || jj >= this.H) continue; const n = jj * W + ii; if (g[n] || closed[n]) continue;
+          if (a && b && (g[j * W + ii] || g[jj * W + i])) continue; const ng = gs[c] + (a && b ? Math.SQRT2 : 1); if (ng < gs[n]) { gs[n] = ng; from[n] = c; push(n, ng + hf(n)); } } }
+      if (from[e] < 0 && e !== s) return null; const out = []; for (let n = e; n >= 0; n = from[n]) out.push(n); return out.reverse();
+    },
+    los(g, a, b) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(d / 0.04); for (let i = 1; i < n; i++) { const t = i / n; if (g[this.idx(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)]) return false; } return true; },
+    route(k, to) {
+      const g = this.blockFor(k), s0 = this.idx(...this.pos[k]); g[s0] = 0; const s = s0, e = this.near(g, this.idx(to[0], to[1])); if (e < 0) return null;
+      const P = this.astar(g, s, e); if (!P) return null;
+      const pts = P.map((n) => [(n % this.W + 0.5) / this.G, (((n / this.W) | 0) + 0.5) / this.G]); pts[0] = this.pos[k].slice();
+      if (e === this.idx(to[0], to[1])) pts[pts.length - 1] = to.slice();
+      const out = [pts[0]]; let i = 0; while (i < pts.length - 1) { let j = pts.length - 1; while (j > i + 1 && !this.los(g, pts[i], pts[j])) j--; out.push(pts[j]); i = j; }
+      return out.slice(1);
+    },
+    walkTo(k, to) { if (moReduced()) return false; const p = this.route(k, to); if (!p || !p.length) return false; this.st[k].path = p; return true; },
+    face(k, pt) { const s = this.st[k], [x, y] = this.pos[k], dx = 32 * ((pt[0] - x) - (pt[1] - y)), dy = 16 * ((pt[0] - x) + (pt[1] - y)); if (Math.abs(dx) > 1) s.flip = dx < 0 ? -1 : 1; s.away = dy < -Math.abs(dx) * 0.3; this.paint(k); },
+    // ---- urutan gambar: sisipkan agen setelah objek statis terakhir yang berada di belakangnya ----
+    depth(k) {
+      const [x, y] = this.pos[k], h = 0.14, A = [x - h, y - h, 0, x + h, y + h, 1.95]; let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+      for (const X of [A[0], A[3]]) for (const Y of [A[1], A[4]]) for (const Z of [0, 1.95]) { const p = moP(X, Y, Z); a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }
+      let back = -1; const key = A[0] + A[3] + A[1] + A[4] + 0.0195;
+      MO.S.forEach((o, i) => { const s = o.sx; if (s[1] <= a + 0.5 || b <= s[0] + 0.5 || s[3] <= c + 0.5 || d <= s[2] + 0.5) return; const B = o.b;
+        let sb = B[3] <= A[0] + 1e-6 || B[4] <= A[1] + 1e-6, ab = A[3] <= B[0] + 1e-6 || A[4] <= B[1] + 1e-6; if (sb === ab) sb = o.key <= key; if (sb) back = i; });
+      return back + 1;
+    },
+    place(force) {
+      const ks = Object.keys(this.pos), D = {}; let ch = force;
+      ks.forEach((k) => { D[k] = this.depth(k); });
+      // antar-agen: yang lebih dekat ke penonton (x + y lebih besar) tidak boleh tergambar lebih dulu
+      const sum = (k) => this.pos[k][0] + this.pos[k][1];
+      for (let it = 0; it < 3; it++) ks.forEach((a) => ks.forEach((b) => { if (a === b || sum(a) <= sum(b)) return; const pa = this.pos[a], pb = this.pos[b];
+        if (Math.abs((pa[0] - pa[1]) - (pb[0] - pb[1])) < 1.4 && Math.abs(sum(a) - sum(b)) < 4.5 && D[a] < D[b]) D[a] = D[b]; }));
+      ks.forEach((k) => { if (D[k] !== this.st[k].d) ch = true; }); if (!ch) return;
+      const sc = $("mo-sc"), act = document.activeElement;
+      ks.sort((p, q) => D[p] - D[q] || (this.pos[p][0] + this.pos[p][1]) - (this.pos[q][0] + this.pos[q][1])).forEach((k) => {
+        this.st[k].d = D[k]; const ref = MO.S[D[k]] ? MO.S[D[k]].el : null, e = this.el(k);
+        if (e && (e.nextSibling !== ref || force)) sc.insertBefore(e, ref); });
+      // pastikan agen dengan sisipan yang sama tetap berurutan depan–belakang
+      if (act && act.closest && act.closest(".agent") && document.activeElement !== act) act.focus({ preventScroll: true });
+    },
+    // ---- tampilan: posisi, ayunan kaki/tangan, pantulan, arah hadap, label ----
+    paint(k) {
+      const e = this.el(k); if (!e) return; const s = this.st[k], [x, y] = this.pos[k], [px, py] = moP(x, y, 0), A = s.amp, sn = Math.sin(s.ph);
+      e.setAttribute("transform", "translate(" + moF(px) + " " + moF(py) + ")");
+      const fig = e.querySelector(".ch-fig"); fig.setAttribute("transform", "translate(0 " + moF(-Math.abs(sn) * 1.6 * A) + ") scale(" + s.flip + " 1)");
+      const rot = (sel, deg, cx, cy) => { const n = e.querySelector(sel); if (n) n.setAttribute("transform", A > 0.001 ? "rotate(" + moF(deg) + " " + cx + " " + cy + ")" : ""); };
+      rot(".leg-l", sn * 20 * A, -3.8, -17); rot(".leg-r", -sn * 20 * A, 3.8, -17); rot(".arm-l", -sn * 24 * A, -11.7, -33); rot(".arm-r", sn * 24 * A, 11.7, -33);
+      const sh = e.querySelector(".sh"); if (sh) sh.setAttribute("rx", moF(13 - Math.abs(sn) * 1.5 * A));
+      e.classList.toggle("away", s.away); e.classList.toggle("walking", A > 0.05);
+      const lb = document.querySelector('#mo-ov .lbl[data-lb="' + k + '"]'); if (lb) lb.setAttribute("transform", "translate(" + moF(px) + " " + moF(py) + ")");
+    },
+    frame: (dt) => {
+      const M = AgentMotion; if (!M.on || moReduced()) { M.on = false; return false; }
+      M.t += dt; let moved = false; const sp = MOTION.T.walkSpeed / 1000, ramp = dt / MOTION.T.fast;
+      Object.keys(M.st).forEach((k) => {
+        const s = M.st[k], p = M.pos[k];
+        if (s.path.length) {
+          let left = sp * dt; while (left > 0 && s.path.length) { const q = s.path[0], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
+            const sx = 32 * (dx - dy), sy = 16 * (dx + dy); if (Math.abs(sx) > 0.5) s.flip = sx < 0 ? -1 : 1; s.away = sy < -Math.abs(sx) * 0.3;
+            if (d <= left) { p[0] = q[0]; p[1] = q[1]; left -= d; s.path.shift(); } else { p[0] += dx / d * left; p[1] += dy / d * left; left = 0; } }
+          s.ph += sp * dt / MOTION.T.stride * Math.PI; s.amp = Math.min(1, s.amp + ramp); moved = true;
+          if (!s.path.length) { s.wait = M.t + 3000 + Math.random() * 7000; if (s.onArrive) { const f = s.onArrive; s.onArrive = null; f(); } }
+          M.paint(k);
+        } else if (s.amp > 0) { s.amp = Math.max(0, s.amp - ramp); if (!s.amp) s.ph = 0; M.paint(k); }
+        if (!s.path.length && M.t >= s.wait && M.brain[k]) M.brain[k](k);
+      });
+      if (moved) M.place(false);
+    },
+    // ---- perilaku (tahap 2: hanya Orchestrator berkeliling mengunjungi agen lain) ----
+    brain: {
+      orch(k) {
+        const M = AgentMotion, s = M.st[k], others = Object.keys(MO_AG).filter((o) => o !== k);
+        s.seq = s.seq && s.seq.length ? s.seq : others.sort(() => Math.random() - 0.5).concat(["home"]);
+        const who = s.seq.shift(), tgt = who === "home" ? MO_AG[k].at : M.visitSpot(k, who);
+        if (!tgt || !M.walkTo(k, tgt)) { s.wait = M.t + 3000; return; }
+        s.onArrive = () => { if (who !== "home") M.face(k, M.pos[who]); else { s.away = false; s.flip = 1; M.paint(k); } };
+      },
+    },
+    // Titik kunjungan: 0,9 unit di samping agen yang dikunjungi (tidak menutupi), harus bisa dicapai.
+    visitSpot(k, who) {
+      const [x, y] = this.pos[who], g = this.blockFor(k);
+      for (const a of [0, 90, 45, -45, 135, 180, -90, 225]) { const r = a * Math.PI / 180, p = [x + Math.cos(r) * 0.9, y + Math.sin(r) * 0.9];
+        if (p[0] < 0.3 || p[1] < 0.3 || p[0] > 17.7 || p[1] > 13.7 || g[this.idx(...p)]) continue; return p; }
+      return null;
     },
   };
 
@@ -5301,8 +5442,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       sub.textContent = MO_AG[a.k].role[li] + " · " + a.task; dot.className = "tb-dot is-" + a.st; dot.title = SN[a.st]; });
     if (!MO.built) return;
     let s = "";
-    A.forEach((a, i) => { const m = MO_AG[a.k], [x, y] = moP(m.at[0], m.at[1], 0);
-      s += '<g class="lbl" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="lbl-in" style="--i:' + i + '"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/>' + (a.st === "on" ? '<circle class="st-ring" r="3.6"/>' : "") + '<circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
+    A.forEach((a, i) => { const m = MO_AG[a.k], at = AgentMotion.pos[a.k] || m.at, [x, y] = moP(at[0], at[1], 0);
+      s += '<g class="lbl" data-lb="' + a.k + '" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="lbl-in" style="--i:' + i + '"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/>' + (a.st === "on" ? '<circle class="st-ring" r="3.6"/>' : "") + '<circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
         '<g class="bub" transform="translate(0 -104)"><path d="M-4.5 9 L0 14.5 L4.5 9 Z"/><rect y="-10" height="20" rx="10" width="0"/><text y="3.6" text-anchor="middle">' + esc(moCut(a.task, 28)) + "</text></g></g></g>";
       const g = document.querySelector('#mo-svg [data-ag="' + a.k + '"]'); if (g) { g.setAttribute("aria-label", m.role[li] + " · " + a.task + " · " + SN[a.st]); const tt = g.querySelector("title"); if (tt) tt.remove(); } });
     $("mo-ov").innerHTML = s; moTickerSet(); moBoardSync(); moBadgeSync(); moFit();
@@ -5380,7 +5521,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     $("mo-fg").addEventListener("click", () => moNav("psych"));
     $("mo-feed").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) moNav(b.dataset.go); });
     matchMedia("(min-width: 1024px)").addEventListener("change", () => { MO.vb0 = moBaseVB(); const c = CameraController.full(); CameraController.set(c.cx, c.cy, 1); AmbientEffects.seed(); });
-    AmbientEffects.init();
+    AmbientEffects.init(); AgentMotion.init();
   }
   function moShow() {
     moBuild(); moRender(); AnimationClock.sync();
