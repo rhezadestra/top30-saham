@@ -4680,7 +4680,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     macro: { at: [8.6, 11.2], v: "macro", n: ["MAKRO", "MACRO"], role: ["Ekonom makro", "Macro economist"] },
     psych: { at: [2.3, 11.5], v: "psych", n: ["PSIKOLOGI", "PSYCHOLOGY"], role: ["Psikolog pasar", "Market psychologist"] },
     ownership: { at: [17.3, 4.55], v: "ownership", n: ["KEPEMILIKAN", "OWNERSHIP"], role: ["Pelacak saham", "Stake tracker"] },
-    orch: { at: [10.55, 7.3], v: null, n: ["CEO", "CEO"], role: ["CEO", "CEO"] },
+    orch: { at: [10.55, 7.3], v: null, n: ["CEO DADDY", "CEO DADDY"], role: ["CEO Daddy", "CEO Daddy"] },
   };
 
   // Karakter chibi (titik asal = telapak kaki). Bagian terpisah supaya nanti bisa dianimasikan.
@@ -5534,7 +5534,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (!$("mo-ag-a")) box.innerHTML = '<p class="mo-k" id="mo-ag-k"></p><div class="mo-ag-n"><span><b id="mo-ag-a">0</b><span id="mo-ag-al"></span></span><span><b id="mo-ag-i">0</b>idle</span></div><div class="mo-bar" id="mo-ag-bar" role="img"><i style="width:0%"></i></div><p id="mo-ag-o"></p><p id="mo-ag-t"></p>';
     const act = A.filter((a) => a.st === "on").length, idle = A.length - act, orch = A.find((a) => a.k === "orch");
     $("mo-ag-k").textContent = moT("Status agen", "Agent status"); $("mo-ag-al").textContent = moT("aktif", "active"); $("mo-ag-bar").setAttribute("aria-label", act + "/" + A.length);
-    $("mo-ag-o").textContent = "CEO: " + orch.task; const t = $("mo-ag-t"); t.hidden = !Number.isFinite(orch.t);
+    $("mo-ag-o").textContent = "CEO Daddy: " + orch.task; const t = $("mo-ag-t"); t.hidden = !Number.isFinite(orch.t);
     if (Number.isFinite(orch.t)) t.textContent = moT("Update terakhir ", "Last update ") + (moSameDay(orch.t) ? moHM(orch.t) : moDay(orch.t) + ", " + moHM(orch.t)) + " WIB";
     if (!MO.introDone) return;
     [["mo-ag-a", act], ["mo-ag-i", idle]].forEach(([id, v]) => { const el = $(id), p = el.dataset.v == null ? 0 : +el.dataset.v; if (p !== v || el.dataset.v == null) { el.dataset.v = v; Tweens.num(el, p, v, MOTION.T.slow); } });
@@ -5591,6 +5591,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       s += '<g class="lbl" data-lb="' + a.k + '" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="lbl-in" style="--i:' + i + '"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/>' + (a.st === "on" ? '<circle class="st-ring" r="3.6"/>' : "") + '<circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
         '<g class="bub" transform="translate(0 -104)"><path d="M-4.5 9 L0 14.5 L4.5 9 Z"/><rect y="-10" height="20" rx="10" width="0"/><text y="3.6" text-anchor="middle">' + esc(moCut(a.task, 28)) + "</text></g></g></g>";
       const g = document.querySelector('#mo-svg [data-ag="' + a.k + '"]'); if (g) { g.setAttribute("aria-label", m.role[li] + " · " + a.task + " · " + SN[a.st]); const tt = g.querySelector("title"); if (tt) tt.remove(); } });
+    Object.keys(MO_NPC).forEach((k) => { const at = AgentMotion.pos[k] || MO_NPC[k].at, [x, y] = moP(at[0], at[1], AgentMotion.st[k] ? AgentMotion.st[k].z : 0);
+      s += '<g class="lbl" data-lb="' + k + '" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="lbl-in" style="--i:' + (A.length + (k === "baby" ? 1 : 0)) + '"><g class="mchip" transform="translate(0 ' + (k === "baby" ? -50 : -80) + ')"><rect y="-8.5" height="17" rx="8.5" width="0"/><circle r="3.6" style="fill:var(--mo-pink)"/><text y="3.4">' + (k === "baby" ? "QUEEN" : "MOMMY") + "</text></g></g></g>"; });
     $("mo-ov").innerHTML = s; moTickerSet(); moBoardSync(); moBadgeSync(); moFit(); if (AgentMotion.grid) AgentMotion.labels(true);
   }
   function moFit() {
