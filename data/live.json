@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T11:33:11+07:00",
+ "updated": "2026-12-08T11:42:11+07:00",
  "window": {
-  "start": "2026-12-07T11:33:11+07:00",
-  "end": "2026-12-08T11:33:11+07:00",
+  "start": "2026-12-07T11:42:11+07:00",
+  "end": "2026-12-08T11:42:11+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 221
+   "items": 182,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 116
+   "items": 115
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 174
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -610,48 +613,6 @@
    ]
   },
   {
-   "id": "babb86149c3f",
-   "title": "SEMA Bidik Pendapatan Rp1,5 Triliun pada 2027, Data Center Jadi Andalan",
-   "category": "Kinerja",
-   "tickers": [
-    "SEMA"
-   ],
-   "summary": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027 (foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T11:40:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcEhBNWlFWVdRdnYxeUY1UU10eXNkR1I4cUZyR0hBSDhfeFdwYk1pdU5ZQWxvUnQwNUtkTWE1R2xsT1UzVjRvTm5COEdxYk5DSDJCVzJDWE5XS3Y1alpOUkhtbS1TN1NsTHFVUUp1dEpHRW14UUxvbXpVT2pST2o3Y2dObGF1ZllXd2VOdzVtdE9PTzBtSHBoRHZhY2hGR2VHU01oVnhxQU9jRWVHMzBkMFJLTUNPemJHQ0ZhWGtn?oc=5",
-     "title": "SEMA Bidik Pendapatan Rp1,5 Triliun pada 2027, Data Center Jadi Andalan"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T19:46:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027",
-     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T19:46:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027-2028",
-     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T19:46:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONFFoZm1XVVdwN3BaanFyaG9YMkluRXFITHZkbTdULS1YWE84YlNBa2hxN2xMNGU2QVBNUjRya3V5NnJyLWhwNnBVOUdGdGlnRDBuM3hMd1RRNkFBdDJTX1p0Q29admU4RlhRb3lUWE91VmRpeV85bHl3NUp6TDJ6T2tNeS1JZUVxMkdGMm1MSVNHQUltdW1BQ25CVjhSbERaaVJkbUN3RUFoZGFmYm1tZDJUd3ViTXVMbDVlY0tXQQ?oc=5",
-     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T19:46:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONFFoZm1XVVdwN3BaanFyaG9YMkluRXFITHZkbTdULS1YWE84YlNBa2hxN2xMNGU2QVBNUjRya3V5NnJyLWhwNnBVOUdGdGlnRDBuM3hMd1RRNkFBdDJTX1p0Q29admU4RlhRb3lUWE91VmRpeV85bHl3NUp6TDJ6T2tNeS1JZUVxMkdGMm1MSVNHQUltdW1BQ25CVjhSbERaaVJkbUN3RUFoZGFmYm1tZDJUd3ViTXVMbDVlY0tXQdIBxAFBVV95cUxObDRydGpOLWZqUUZYMVlLZGtHWXZzRnp6NFpwQTd4UnVBUi1VMmdYWERvMllUSVM3dkMzVkxKTHRCUm9zYnpWdGExaFFiOXZnR2Nxbk9uZWtZcTZ5RnJJbkVCbGpIQ0FPVmpjZ3k2aHFqbXJqVVdtS2xIcjNjT0REbWQ4MEprSzdxeDlEWHNPQlJQUjg1TzIxZXNMYk9MQy1ySUVDdmJDQlJnRGlrdzV5ZEFlM2FSMXZZc1paYVU3YlVpZW5G?oc=5",
-     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
-    }
-   ]
-  },
-  {
    "id": "89f7a9390a48",
    "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542",
    "category": "Aksi korporasi",
@@ -895,6 +856,40 @@
      "time": "2026-12-08T11:15:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONDhHWTZTU3prelJuRk5QaTdvN0NIM2YzdnFOc0xhU213YXllWEpDa2MxVVNJdVhGVmF0c0dGNnR2akNJbjhDbzVGQXB3b0ZXWkhEVUkyazUwQlJLS2hzMXc1X3UxcTdFazNYd1ZoNEFHU0ExeHlRbzlNOGRsZFBZZDBxLVpwWWdhX0JFOUQ1c1huSmdjbS1XWFlEY0ZYWVHSAZgBQVVfeXFMUHNWSl9TZUJSWHJQTi1Ydi1vNEVEUVJ5QWUzMmlLYndEMW4tSUJhYjJHY2czNVgxY21ZWmJXLVMyb0JJSVNvQ0I3UnlVenU1Sy1HRjU1NFdOQVNGaVBEcTdGdS1EdEU3Z0FCZXN4MkpsQXA5Nmk2bHljcFpVSGdrSU1HeU8ydVEyUmc1V042eHlPZlRBUUNiRXY?oc=5",
      "title": "Menkeu: Laporan Keuangan Danantara dan Pemerintah Akan Disatukan"
+    }
+   ]
+  },
+  {
+   "id": "fd0e1999ef6e",
+   "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027 (foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T19:46:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027",
+     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T19:46:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dibayangi-dampak-pembatasan-ekspor-nvidia-sema-bidik-penjualan-rp15-triliun-di-2027-2028",
+     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T19:46:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONFFoZm1XVVdwN3BaanFyaG9YMkluRXFITHZkbTdULS1YWE84YlNBa2hxN2xMNGU2QVBNUjRya3V5NnJyLWhwNnBVOUdGdGlnRDBuM3hMd1RRNkFBdDJTX1p0Q29admU4RlhRb3lUWE91VmRpeV85bHl3NUp6TDJ6T2tNeS1JZUVxMkdGMm1MSVNHQUltdW1BQ25CVjhSbERaaVJkbUN3RUFoZGFmYm1tZDJUd3ViTXVMbDVlY0tXQQ?oc=5",
+     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-07T19:46:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONFFoZm1XVVdwN3BaanFyaG9YMkluRXFITHZkbTdULS1YWE84YlNBa2hxN2xMNGU2QVBNUjRya3V5NnJyLWhwNnBVOUdGdGlnRDBuM3hMd1RRNkFBdDJTX1p0Q29admU4RlhRb3lUWE91VmRpeV85bHl3NUp6TDJ6T2tNeS1JZUVxMkdGMm1MSVNHQUltdW1BQ25CVjhSbERaaVJkbUN3RUFoZGFmYm1tZDJUd3ViTXVMbDVlY0tXQdIBxAFBVV95cUxObDRydGpOLWZqUUZYMVlLZGtHWXZzRnp6NFpwQTd4UnVBUi1VMmdYWERvMllUSVM3dkMzVkxKTHRCUm9zYnpWdGExaFFiOXZnR2Nxbk9uZWtZcTZ5RnJJbkVCbGpIQ0FPVmpjZ3k2aHFqbXJqVVdtS2xIcjNjT0REbWQ4MEprSzdxeDlEWHNPQlJQUjg1TzIxZXNMYk9MQy1ySUVDdmJDQlJnRGlrdzV5ZEFlM2FSMXZZc1paYVU3YlVpZW5G?oc=5",
+     "title": "Dibayangi Dampak Pembatasan Ekspor NVIDIA, SEMA Bidik Penjualan Rp1,5 Triliun di 2027"
     }
    ]
   },
@@ -4015,38 +4010,6 @@
      "time": "2026-12-07T11:52:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOREZaaExZTS1weUNBdy11dER3OThJOGx6emlNRlJXeXlGSGIyUE5fejVwM3UyRDVHclIzOFRzLWcwdjQtUkxHeTdJRHJ5dlZtT3p3djF1SUZ4bVZ4WVlBTi1JR0dmTXcwNGtYMUJ1ampwVXU4ZWxQLXJmUEpQbnpkamptNjNoM3BpRGNqTkIxdE1qQjR3alJBT3pOaTdBUkJiNjNGU0hWd2NFc1lFdkw3aTVnbzIyLXNv0gGyAUFVX3lxTFB2aVo2Vm14Vlpyb0FTUmNwYUVvLXNmbS1EVHl1Y0xBVzBuRVlNY0ZpTUJvZzdXWENRekRKRHNRblBWeG1MTnI0ZUFuc1NJNnYxQUMtbWRHTHEzZ084aVBMMF9JZFJKblQxVkdaYnJ0bXlHT0NYbHQ0VlhWZFh4ZTlKTHlMaS1aSGFrczI5MFZfb1hQZ0ozeTh3cnBkeGdzeFNJNXZZV1pzWDVodHRtT3pwOHc?oc=5",
      "title": "Nilai Letter of Credit Bank Besar Melonjak, Tembus Rp 87,15 Triliun per Oktober 2026"
-    }
-   ]
-  },
-  {
-   "id": "0fd583f7f3f0",
-   "title": "3.000 Ton Timah yang Sempat Tertahan Sudah Diekspor via Singapura",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Sekitar 3.000 metrik ton timah yang sempat tertahan di gudang Pelabuhan Pangkalbalam, Bangka, Kepulauan Bangka Belitung kini sudah kembali normal.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-07T11:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129896/3-000-ton-timah-yang-sempat-tertahan-sudah-diekspor-via-singapura",
-     "title": "3.000 Ton Timah yang Sempat Tertahan Sudah Diekspor via Singapura"
-    }
-   ]
-  },
-  {
-   "id": "6958169b61bc",
-   "title": "Yield SBN Dekati 8%, Investor Asing Serbu RI-Bawa Duit Rp167 Triliun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Aliran modal asing masih terus masuk ke Indonesia, meskipun dari pasar saham mengalami tekanan keluar.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-07T11:39:37+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261207113808-17-791624/yield-sbn-dekati-8-investor-asing-serbu-ri-bawa-duit-rp167-triliun",
-     "title": "Yield SBN Dekati 8%, Investor Asing Serbu RI-Bawa Duit Rp167 Triliun"
     }
    ]
   }
