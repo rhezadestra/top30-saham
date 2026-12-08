@@ -1773,7 +1773,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
    ===================================================================== */
 :root { --mo-on: #50DC96; --mo-idle: #6B7894; --mo-wait: #E6C86E; }
 .mo-stage { --mo-bg: #111726; --mo-side: #161D2E; --mo-panel: #1B2438; --mo-line: #2C384F; --mo-text: #E8EEF8; --mo-muted: #7888A5;
-  --mo-blue: #8CB4E6; --mo-mint: #A0D6BE; --mo-lav: #AAA0E6; --mo-cyan: #96C8D7; --mo-peach: #EBA06E;
+  --mo-blue: #8CB4E6; --mo-mint: #A0D6BE; --mo-lav: #AAA0E6; --mo-cyan: #96C8D7; --mo-peach: #EBA06E; --mo-pink: #EBA0BE;
   --mo-grad: linear-gradient(90deg, #8CB4E6, #AAD8BE); --mo-floor: #283246; --mo-wall: #3A4866; --mo-red: #e0484d;
   --mo-lobby: color-mix(in srgb, var(--mo-text) 78%, var(--mo-blue));
   position: relative; border-radius: 20px; overflow: hidden; color: var(--mo-text); color-scheme: dark;
@@ -1818,7 +1818,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
 .mo-svg .rug-lobby { fill: color-mix(in srgb, var(--mo-blue) 22%, var(--mo-floor)); }
 .mo-svg .grid { fill: none; stroke: var(--mo-text); stroke-opacity: .05; stroke-width: 1; }
 .mo-svg .c-blue { fill: var(--mo-blue); } .mo-svg .c-mint { fill: var(--mo-mint); } .mo-svg .c-lav { fill: var(--mo-lav); } .mo-svg .c-cyan { fill: var(--mo-cyan); }
-.mo-svg .c-peach { fill: var(--mo-peach); } .mo-svg .c-red { fill: var(--mo-red); } .mo-svg .c-text { fill: var(--mo-text); } .mo-svg .c-bg { fill: var(--mo-bg); } .mo-svg .c-wait { fill: var(--mo-wait); }
+.mo-svg .c-peach { fill: var(--mo-peach); } .mo-svg .c-pink { fill: var(--mo-pink); } .mo-svg .c-red { fill: var(--mo-red); } .mo-svg .c-text { fill: var(--mo-text); } .mo-svg .c-bg { fill: var(--mo-bg); } .mo-svg .c-wait { fill: var(--mo-wait); }
 .mo-svg .c-muted { fill: var(--mo-muted); } .mo-svg .c-panel { fill: var(--mo-panel); }
 .mo-svg .scr { fill: color-mix(in srgb, var(--mo-blue) 30%, var(--mo-bg)); } .mo-svg .scr.mint { fill: color-mix(in srgb, var(--mo-mint) 34%, var(--mo-bg)); }
 .mo-svg .scr.cyan { fill: color-mix(in srgb, var(--mo-cyan) 30%, var(--mo-bg)); } .mo-svg .scr.lav { fill: color-mix(in srgb, var(--mo-lav) 30%, var(--mo-bg)); }
@@ -4686,7 +4686,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   // Karakter chibi (titik asal = telapak kaki). Bagian terpisah supaya nanti bisa dianimasikan.
   function moChar(k) {
     const C = { news: ["k-sa", "k-hb", "sh-white", "pants"], research: ["k-sc", "k-hd", "sh-white", "pants-d"], macro: ["k-sb", "k-hd", "sh-orange", "pants"],
-      psych: ["k-sa", "k-hb", "sh-lav", "pants-d"], ownership: ["k-sb", "k-hd", "suit", "pants-d"], orch: ["k-sa", "k-hy", "blazer", "pants-d"], mom: ["k-sa", "k-hb", "c-mint", "k-sa"] }[k];
+      psych: ["k-sa", "k-hb", "sh-lav", "pants-d"], ownership: ["k-sb", "k-hd", "suit", "pants-d"], orch: ["k-sa", "k-hy", "blazer", "pants-d"], mom: ["k-sa", "k-hb", "c-pink", "k-sa"] }[k];
     const [sk, hr, sh, pa] = C;
     let s = '<ellipse class="sh" cx="0" cy="0" rx="13" ry="5"/>' +
       '<g class="ch-fig"><g class="legs"><g class="leg-l"><rect class="' + pa + '" x="-6.6" y="-18" width="5.6" height="16" rx="2.2"/><rect class="shoe" x="-7.8" y="-3.8" width="7" height="4" rx="2"/></g>' +
@@ -4701,7 +4701,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     s += "</g>";
     s = s.replace('<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/>', '<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/><g class="bfront">') ;
     s = s.slice(0, -4) + "</g></g>";
-    if (k === "mom") s = s.replace('</g></g><g class="ch-up">', '</g><path class="c-mint" d="M-9.6 -21 H9.6 L12.6 -8.5 Q0 -6.2 -12.6 -8.5 Z"/></g><g class="ch-up">');
+    if (k === "mom") s = s.replace('</g></g><g class="ch-up">', '</g><path class="c-pink" d="M-9.6 -21 H9.6 L12.6 -8.5 Q0 -6.2 -12.6 -8.5 Z"/></g><g class="ch-up">');
     s += '<g class="head">' + (k === "mom" ? '<path class="' + hr + '" d="M-13.8 -52 C-15 -67 15 -67 13.8 -52 L15.2 -34 Q0 -29.5 -15.2 -34 Z"/>' : "") + '<rect class="' + sk + '" x="-2.7" y="-40.5" width="5.4" height="5" rx="1.5"/>' +
       '<circle class="' + sk + '" cx="-12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="0" cy="-51" r="12.6"/>';
     if (k === "psych") s += '<path class="' + hr + '" d="M-13.6 -43 C-15 -58 -8 -65 0 -65 C8 -65 15 -58 13.6 -43 L10.4 -43 C10.6 -51 6.5 -55.5 0 -56 C-6.5 -55.5 -10.6 -51 -10.4 -43 Z"/>';
