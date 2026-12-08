@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T15:45:31+07:00",
+ "updated": "2026-12-08T15:48:30+07:00",
  "window": {
-  "start": "2026-12-07T15:45:31+07:00",
-  "end": "2026-12-08T15:45:31+07:00",
+  "start": "2026-12-07T15:48:30+07:00",
+  "end": "2026-12-08T15:48:30+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,19 +37,25 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 241
+   "items": 240
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 100
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 54,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 123
+   "items": 94,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -265,8 +271,8 @@
  },
  "topics": [
   {
-   "id": "452814eb5851",
-   "title": "BEI Periksa Transaksi Saham BSML, 21 Investor Kuasai 85% Perdagangan",
+   "id": "027c48ed6606",
+   "title": "BEI Periksa Transaksi Saham Bintang Samudera Mandiri (BSML), Ini Indikasinya",
    "category": "Regulasi",
    "tickers": [
     "BSML"
@@ -274,12 +280,6 @@
    "summary": "Bursa Efek Indonesia (BEI) melakukan investigasi terhadap transaksi saham PT Bintang Samudera Mandiri Lines Tbk (BSML)",
    "summaryFrom": "CNBC Indonesia",
    "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T15:47:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZlhCel9TSi1lcTJsQXNLS1JWd0dDNm5icFJ3WlZFbC1VazZfbG45QXNxejJXUHhPc210WWQxVGV0dUhEOVNSdThjSGd2QWpVZnh3cHZGNzBTM0M5MDJGcXAxN3lEWW1nclA5V0dsUE9nZlFoNzU2Sk82MC0xSDE0ckw2RTFZZE5QXzdIRHo2dF9hRUtlR2pOdVFjZGxEeTA5enc?oc=5",
-     "title": "BEI Periksa Transaksi Saham BSML, 21 Investor Kuasai 85% Perdagangan"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-07T15:54:40+07:00",
@@ -364,6 +364,60 @@
      "time": "2026-12-08T11:45:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPUXZmOEhKSmExMXJ2OFE2WHZDWEl3MnVkUExneVlvTnJtRWFfS3I2V2Z1TjBxd2lpUE5icC1Qd3F4eTZvdDBVZXg1UkViVm5hMTJ3RWVWQjlhOE9tNlotc24yTFNVMlZBTjdDOXlHZkZnQllDcjdWWm13ZEZPVkFEN2dtd0FISTdSNjhuRlVvUjg2YzZMUXphTV9oeGpiSmxubncw0gGbAUFVX3lxTE1jclB6QmU4a1VlVDJZTl9yMjJiNk5LSFh0U3N0WG1lRFZmQ09YVzhpWVNkX3Z0Vzdwc0JwYXVSQUJUWHktZmsxTk54MlVyR0ZCcGVDRlN1MFVZU1k0RmhxMDM3UWE4YThOVUFEeWV6UkdkLUlzNnhNZWVoSXBpQXpYdWdGc0NGdUZ6aUJWME00TG4xbEtTR3E5STNR?oc=5",
      "title": "Darma Henwa (DEWA) Raih Kontrak Rp 4,19 Triliun dari Bukit Asam (PTBA)"
+    }
+   ]
+  },
+  {
+   "id": "89f7a9390a48",
+   "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ERAA"
+   ],
+   "summary": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542 (Foto: dok Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T04:06:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/erajaya-eraa-rampungkan-buyback-674-juta-saham-harga-rata-rata-rp542",
+     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T04:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOEIzX3pvdzhIYlV0OWt6VHI5ZEFmTU8wWXpEcFRqOFdwZ2RuZVNRMUt0VElxcUxiSlN5X2dIYkwzWS1oVVRWd1BKWFVTY0ZKcXcxOXNYUk5uRm1lOUUtemFzM0FZTG5tNEtoQkNCZkpKaU1BLU9nOTBuSTNGb0ctWVNjTFlyelU5Umo1bEZzQkxqSk9HMEw2bUp5bXd2LUM4akpLN1RSUUpDck3SAbABQVVfeXFMT0FjV2poSFpOWFBSeFFvNEZ2U3YtQ01HZDZ4b3Jzd1owdloxQkQ5aDJTVy1tMlp2UkxUcnFwcktTdVRtY0MtWUZ2Xy1DdVdWMnlIaW5kZF8xRjJ5a2R2eEpLQ0lnZE04cGVvWkhzVWhMOTkyc1c1c01RTV9YdUFTS0xoS21CZHByeWp4UEZ0QUZZd3ZId0JLNWh0czVfV0RMU25UVG1SZEFzM1YtdXU1SG0?oc=5",
+     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T04:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaFZBVmFzTGdXWlhwZGJOdXZwVU5pdW1LZXYyT25nYnpMWkYzWDFtWkE2dDk2M0hLSkcxbThyWlViZ0hCc3VBMHpDMTNxU0xqSXFURGlpWmxTNGZjcE53YWJhcmJraEpGeFNWY1VSVkJKVlVSU3AxSTZlcUUzdUFhTU53b0locXlkcWFwZjkzVEpkd0p6Q0J6blFyaXRDNEdOUGhSd0hXdDhLWWNNNGfSAbABQVVfeXFMT0FjV2poSFpOWFBSeFFvNEZ2U3YtQ01HZDZ4b3Jzd1owdloxQkQ5aDJTVy1tMlp2UkxUcnFwcktTdVRtY0MtWUZ2Xy1DdVdWMnlIaW5kZF8xRjJ5a2R2eEpLQ0lnZE04cGVvWkhzVWhMOTkyc1c1c01RTV9YdUFTS0xoS21CZHByeWp4UEZ0QUZZd3ZId0JLNWh0czVfV0RMU25UVG1SZEFzM1YtdXU1SG0?oc=5",
+     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T05:33:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUEYxdXNjUE5Gd0NGX0dEN1B4eEtBa1NQRFB3Y2VqMkcwMjV0Y3JJNlhONVJ6UUVMdVV0aE5aNnk5T1RSUzRfUjBGejJwWVhTdmVWUTlvRjAtX3BuS0FHVmZaMFdNcTN4S3R3dXpZeGYxZWNITFNsUkNsaUswdUI3aW1oNkhiTjRRNW9jQ2t5ZGhtMGdGQ1BsMnRFUlM1WElOMElsS3h2VndrcjJ5SzVyQWV1LTZEckRw0gGwAUFVX3lxTE9uc2wwdG9DTkpCOGFWSEtQYVdIWVJTLWdDQnl0LThvVDN4RzlMRnRGbWxNdFRDdVJ6MVR1cG9XMTVPdHBDNUNFdXozNXdENkJqTEdDQXFHVHFRYnhjS0dXTXp4Z2h1eUFESk1xV2Z3TmswbWp1VElYVlZ6bFFhQlBSNXBJaEI2VmFxWWcwZUgtRldILVZXa3QxbHpaNjBjc3hWMmlVMEc3cG1nTWRWVFBG?oc=5",
+     "title": "ERAA Tuntaskan Buyback 674 Juta Saham Senilai Rp 366,10 Miliar, Harga Saham Mendaki"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T14:41:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/erajaya-eraa-kembali-buyback-rp150-miliar-hingga-maret-2027",
+     "title": "Erajaya (ERAA) Kembali Buyback Rp150 Miliar hingga Maret 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T14:41:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWHhnaE1VMk5LMmRNZmJNV1VwTWVYb3p4aXlHWEhieXQ5T0dxZ1l5bHpwMlcwdXNNNk5Sd0tsTjRMVElzc2FPQmIxY0hBa2VFR2k4czhybjRBMHp4S0gwa2tBNVN6RXRJSnFFamh3Qmo2RGZQSl9rb1YtdThrWFRaRjFyek1QRE05OEN2TVlxWlNlam9WVEJnVVJYckNrTG_SAaQBQVVfeXFMTUVuT3RLdzFuU1Y4Q0wyWE1QUHFqWG03V19Na3AtU1VzdmRGYXMwZS1Ram5leERMMTloUEljd2hxSGpfX0l3dE5oLUIwbTY1Z2RqT0FHQUdQZXdob01XLXZERm9VTnp2R1Z3RkVldFRIQVYweHNXMG9fOTQ5REI5b19iMm15R0c1WTVBLV9vbFk2V1ZSb1p5QlNwUVdGMWJUS2pYaGw?oc=5",
+     "title": "Erajaya (ERAA) Kembali Buyback Rp150 Miliar hingga Maret 2027"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T15:46:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4ydENQMGI5RnRmQUotT0o3T01qTlNCX0ozeXNCZkxlc1A4NFhHM3dxSExfMmt5Z2xKTTlZeTl1QnE5aUxqTHFOaklxbGY3azZTZTZEZmpCcjBxMTNQVHJKT2RzUXVmUkFzT3FOZG9JNTN0bWJjS3Q3OXR0OGE1RnM?oc=5",
+     "title": "Erajaya (ERAA) Buyback Saham Rp 150 Miliar"
     }
    ]
   },
@@ -586,6 +640,34 @@
    ]
   },
   {
+   "id": "8dcb237effc7",
+   "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK menjatuhkan sanksi denda Rp2,61 triliun kepada 1.070 pihak hingga November 2026.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T13:53:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFdBT2pLOWRuZ29sT01KWjV2WngxYTI2SWFVWjlySEJRMjJMX0Rfb2ZRTVRGOUpNZU9HMG1LTHJGNU4yT2VKRDdUWEFzZldvYjhwVDNKUVRPLVlKeE8xcmZlcHFZWGJtNU5YaTB0UTRFZjJZdWxUOHMwQjEtdlI3Qmg4U3NlQzhZS0tyNGJrVFpHeG1SclJ6dm1mU3lkNllzRGIw0gGbAUFVX3lxTE91bVV3SENPdU0td2tGbGJRTjFyejNyX2NwMS1kbklhZmNfS2plalRDMEtxbkNGTkJNN29YWHZPOTVMUklxRW5QeHE4enlpTGFLYjc4ZHFma21nZTVIcWNMLVM1N0ZuYi0xV2d4XzRhWWhKbldYZUhCNmpCQTlJSFdhYkNudzI4VGlBS2tobko3UVhIZlNqTnNRdmI4?oc=5",
+     "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T13:56:42+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208135357-17-792027/ojk-denda-rp261-t-ke-1070-pihak-di-pasar-modal-hingga-november-2026",
+     "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T15:44:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVlN5bVhfRjhWTUxGZ1psWWdLNlR1NTI4VGlhVS0yTkNmV2hMQTdsTlZCMGt2MWg0Xzl0Tnp4SGUta01ZNUdZNHp3TVduakVtQm4waGRtYnBCSzRfWFR2dzJzQ25JWS1ZUXdKZlN1YkFicmExNXNKY2VuaDBiUGFscGExNVBxZUk5ZXVMc3Vka0dnUjFHOEpadFBTdEdydnFZX0k5cWlkTVUteFRVRkh5Yw?oc=5",
+     "title": "OJK Jatuhkan Denda Rp2,61 Triliun ke 1.070 Pihak Sepanjang 2026"
+    }
+   ]
+  },
+  {
    "id": "3c01e64373a8",
    "title": "OJK: Kredit dan DPK Tumbuh Melambat pada Oktober 2026",
    "category": "Regulasi",
@@ -610,48 +692,6 @@
      "time": "2026-12-08T14:32:00+07:00",
      "url": "https://www.idxchannel.com/banking/ojk-kredit-perbankan-tumbuh-1321-persen-pada-oktober-2026-tembus-rp93065-triliun",
      "title": "OJK: Kredit Perbankan Tumbuh 13,21 Persen pada Oktober 2026, Tembus Rp9.306,5 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "89f7a9390a48",
-   "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ERAA"
-   ],
-   "summary": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542 (Foto: dok Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T04:06:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/erajaya-eraa-rampungkan-buyback-674-juta-saham-harga-rata-rata-rp542",
-     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T04:06:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOEIzX3pvdzhIYlV0OWt6VHI5ZEFmTU8wWXpEcFRqOFdwZ2RuZVNRMUt0VElxcUxiSlN5X2dIYkwzWS1oVVRWd1BKWFVTY0ZKcXcxOXNYUk5uRm1lOUUtemFzM0FZTG5tNEtoQkNCZkpKaU1BLU9nOTBuSTNGb0ctWVNjTFlyelU5Umo1bEZzQkxqSk9HMEw2bUp5bXd2LUM4akpLN1RSUUpDck3SAbABQVVfeXFMT0FjV2poSFpOWFBSeFFvNEZ2U3YtQ01HZDZ4b3Jzd1owdloxQkQ5aDJTVy1tMlp2UkxUcnFwcktTdVRtY0MtWUZ2Xy1DdVdWMnlIaW5kZF8xRjJ5a2R2eEpLQ0lnZE04cGVvWkhzVWhMOTkyc1c1c01RTV9YdUFTS0xoS21CZHByeWp4UEZ0QUZZd3ZId0JLNWh0czVfV0RMU25UVG1SZEFzM1YtdXU1SG0?oc=5",
-     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T04:06:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaFZBVmFzTGdXWlhwZGJOdXZwVU5pdW1LZXYyT25nYnpMWkYzWDFtWkE2dDk2M0hLSkcxbThyWlViZ0hCc3VBMHpDMTNxU0xqSXFURGlpWmxTNGZjcE53YWJhcmJraEpGeFNWY1VSVkJKVlVSU3AxSTZlcUUzdUFhTU53b0locXlkcWFwZjkzVEpkd0p6Q0J6blFyaXRDNEdOUGhSd0hXdDhLWWNNNGfSAbABQVVfeXFMT0FjV2poSFpOWFBSeFFvNEZ2U3YtQ01HZDZ4b3Jzd1owdloxQkQ5aDJTVy1tMlp2UkxUcnFwcktTdVRtY0MtWUZ2Xy1DdVdWMnlIaW5kZF8xRjJ5a2R2eEpLQ0lnZE04cGVvWkhzVWhMOTkyc1c1c01RTV9YdUFTS0xoS21CZHByeWp4UEZ0QUZZd3ZId0JLNWh0czVfV0RMU25UVG1SZEFzM1YtdXU1SG0?oc=5",
-     "title": "Erajaya (ERAA) Rampungkan Buyback 674 Juta Saham, Harga Rata-Rata Rp542"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T05:33:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUEYxdXNjUE5Gd0NGX0dEN1B4eEtBa1NQRFB3Y2VqMkcwMjV0Y3JJNlhONVJ6UUVMdVV0aE5aNnk5T1RSUzRfUjBGejJwWVhTdmVWUTlvRjAtX3BuS0FHVmZaMFdNcTN4S3R3dXpZeGYxZWNITFNsUkNsaUswdUI3aW1oNkhiTjRRNW9jQ2t5ZGhtMGdGQ1BsMnRFUlM1WElOMElsS3h2VndrcjJ5SzVyQWV1LTZEckRw0gGwAUFVX3lxTE9uc2wwdG9DTkpCOGFWSEtQYVdIWVJTLWdDQnl0LThvVDN4RzlMRnRGbWxNdFRDdVJ6MVR1cG9XMTVPdHBDNUNFdXozNXdENkJqTEdDQXFHVHFRYnhjS0dXTXp4Z2h1eUFESk1xV2Z3TmswbWp1VElYVlZ6bFFhQlBSNXBJaEI2VmFxWWcwZUgtRldILVZXa3QxbHpaNjBjc3hWMmlVMEc3cG1nTWRWVFBG?oc=5",
-     "title": "ERAA Tuntaskan Buyback 674 Juta Saham Senilai Rp 366,10 Miliar, Harga Saham Mendaki"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T14:41:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/erajaya-eraa-kembali-buyback-rp150-miliar-hingga-maret-2027",
-     "title": "Erajaya (ERAA) Kembali Buyback Rp150 Miliar hingga Maret 2027"
     }
    ]
   },
@@ -904,28 +944,6 @@
    ]
   },
   {
-   "id": "8dcb237effc7",
-   "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK menjatuhkan sanksi denda Rp2,61 triliun kepada 1.070 pihak hingga November 2026.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T13:53:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFdBT2pLOWRuZ29sT01KWjV2WngxYTI2SWFVWjlySEJRMjJMX0Rfb2ZRTVRGOUpNZU9HMG1LTHJGNU4yT2VKRDdUWEFzZldvYjhwVDNKUVRPLVlKeE8xcmZlcHFZWGJtNU5YaTB0UTRFZjJZdWxUOHMwQjEtdlI3Qmg4U3NlQzhZS0tyNGJrVFpHeG1SclJ6dm1mU3lkNllzRGIw0gGbAUFVX3lxTE91bVV3SENPdU0td2tGbGJRTjFyejNyX2NwMS1kbklhZmNfS2plalRDMEtxbkNGTkJNN29YWHZPOTVMUklxRW5QeHE4enlpTGFLYjc4ZHFma21nZTVIcWNMLVM1N0ZuYi0xV2d4XzRhWWhKbldYZUhCNmpCQTlJSFdhYkNudzI4VGlBS2tobko3UVhIZlNqTnNRdmI4?oc=5",
-     "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-08T13:56:42+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208135357-17-792027/ojk-denda-rp261-t-ke-1070-pihak-di-pasar-modal-hingga-november-2026",
-     "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026"
-    }
-   ]
-  },
-  {
    "id": "5cdb42457927",
    "title": "Ancol (PJAA) Bidik Pendapatan Nataru 2026 Tumbuh 9%",
    "category": "Kinerja",
@@ -1166,6 +1184,52 @@
      "time": "2026-12-07T17:04:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYTZNRFpkV2FsSDlLZmNTaHdlZG9VOXZWVEtza0ZnWVl1Tkp1T0VmdDhsUGs1S2RMVmVBdWJXbnpXelFUYjA3RXVpb0l3ekpSaEZMQ1I3aGNWdkRKU1o3aXg3UXpBdnl6bFpERFo4UTFBTmt0TVN4NG1KTWVOVm93ODBwRDI1RFBQT1p1UUN4SlVVQS1LcUMyTkNKTlR3SkJWdU1oSGxzZk1nYnF1TTZzQ1ZZQlFVQmpUWGdFbEh1My1qZ19Td0o4cHl0Y3PSAasBQVVfeXFMUEtmMV84VnpWdmFYdDc4NTJCM3dEajVsREhFQ1pDYnpwTGVucUNnbjF2cnRGd0tvZ0Y0bzRnN2ZjQWhJOW1OQ1kxOGROdzlfanRoSE5PRUxSUTM0bXE5M2VPOERhUDc1aWIzNUJyWklyTHc0Rm1KZUREbWk4TGJGRlBzaWNFQzd4VXpsUDFOOHppYXcxNGh3SmVEVWNMRU9ncUNrNjNpVW5waWtj?oc=5",
      "title": "Isu Penyadapan dan Tensi Elite Politik Berpotensi Ganggu Kepercayaan Investor"
+    }
+   ]
+  },
+  {
+   "id": "9fc34ad13e02",
+   "title": "INKP Siapkan Dana Rp585,42 Miliar untuk Lunasi Obligasi dan Sukuk Jatuh Tempo",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "INKP"
+   ],
+   "summary": "INKP Siapkan Dana Rp585,42 Miliar untuk Lunasi Obligasi dan Sukuk Jatuh Tempo. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T15:40:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/inkp-siapkan-dana-rp58542-miliar-untuk-lunasi-obligasi-dan-sukuk-jatuh-tempo",
+     "title": "INKP Siapkan Dana Rp585,42 Miliar untuk Lunasi Obligasi dan Sukuk Jatuh Tempo"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T15:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb1FXSkVySVlfWDFUa3FzYmlPZkNWTmRFSkttVHlLSlFoVnQtMDZFNlp4Vlk3SW9OdEFick9sVThaQkF1dkdDWkVJQ0R6aWFLQ01GQW81Q0hRVkNOY1lsVkpObnc0RE92WUlFckU4RkdRR3dkV0ZjbWFsZjFPWllKa3FGVDdjUENTenpVdlI3Q29kWF9OaE1KZU5qeHZQSzlNTmI0S3o2Q3otbTBjY0RheWl4d0FVUdIBuwFBVV95cUxQSmJrSnJER01GanFnWXpqeDdDY09Ha3NpYVE4b05KVzd3ZzdGZVhYUlB4ckVDaS02c1JOOGRGRXkxc1ZZTGtCS21kVWhXSjVneF81amhTaG9fc2hYVTJCb3FBU3RlWV9sX3BVeXdKVkNYWWRrZmVFU200YU5kM3lNM0h1X1BxSGEtOHRpeGVTU2dYSmdzbXZMNGUzRlBnTUlLYUxZVmZrQlVma3c2SzRZNmJpNURTRzJYaE9R?oc=5",
+     "title": "INKP Siapkan Dana Rp585,42 Miliar untuk Lunasi Obligasi dan Sukuk Jatuh Tempo"
+    }
+   ]
+  },
+  {
+   "id": "0eb686cae459",
+   "title": "BEI Soroti Batalnya Akuisisi PPGL, Ini Alasan Investor Urung Masuk",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "BEI Soroti Batalnya Akuisisi PPGL, Ini Alasan Investor Urung Masuk (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T14:37:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bei-soroti-batalnya-akuisisi-ppgl-ini-alasan-investor-urung-masuk",
+     "title": "BEI Soroti Batalnya Akuisisi PPGL, Ini Alasan Investor Urung Masuk"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T14:37:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPT3M2UjFoREdTVHNnbjlPU1ZUWW9NODZCNGtyZVl5aWs3dFpUMDhVSVplR0lZazN1X19VTThsZnZjNU5pVEdHRXd6Nzd0UGJOMlYtMm0tUzdBQ3ZKU1pUZEdTZ3gzdFIxNVlZUFBzOHJ3Mi1kU1QwSlNNYmpJdXNicEdJaHhPNDQ3aHdYRldUaG8ybTNhOERvZzN2ME00emNOS3g3Q3VWb9IBrAFBVV95cUxQSlR2M2UzRGpfeDk0X3d3N1g3UVZKYVlQbUE3bi16M0dsWXZSQVhteEtSQXlpNXJGS21XclJ2MXRGSndkM2dBSnRqYlhkcU0yaHh4dENhMll2Nm13V2stakVIMGRkWl9vRERXYVJMNC1IOUJWQjF1SGdSZktPYVZnOHByX1RMQjNRVTQ2M2Z4aVlnZE9ROXUwelNpVVJ5bUpzYVZPMnRtR1pnSnhp?oc=5",
+     "title": "BEI Soroti Batalnya Akuisisi PPGL, Ini Alasan Investor Urung Masuk"
     }
    ]
   },
@@ -1512,6 +1576,28 @@
    ]
   },
   {
+   "id": "cf2acc04c38a",
+   "title": "Kontribusi Kredivo ke PDB RI Capai Rp33 Triliun pada 2025, Naik 10 Kali Lipat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kontribusi Kredivo ke PDB RI Capai Rp33 Triliun pada 2025, Naik 10 Kali Lipat. (Foto: Doc IDXC)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T14:23:00+07:00",
+     "url": "https://www.idxchannel.com/economics/kontribusi-kredivo-ke-pdb-ri-capai-rp33-triliun-pada-2025-naik-10-kali-lipat",
+     "title": "Kontribusi Kredivo ke PDB RI Capai Rp33 Triliun pada 2025, Naik 10 Kali Lipat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T14:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSnVranpJUU9pdmZvMEVCV1N6YUlHSzh3OEJ6QVNGdHJlZ1o2cEJIcnBlNzRkQW12a21iUlhSUUdzT1J6MXpIWWt0bl8wSkhuYUMzTVBweVVuRGJOV3Uyb1ZuclQ5dVA1ZVROOWtldmx5aGVnV0tiTW1IZV8xZ3gwdjZZLWcxOFowSEtIUDBRMXZRQ2Rqakc5N2pibHJMb19LNENaRzR3QXFvZTh1Tl9DLWtvZ9IBuAFBVV95cUxQTU8takE1VW1sa2c2NmJzRWJSeUFHNWUyY3dmTUZNdGhLdzA3bFdKa3d6dVVUZ0VHMGoxU3ZJU0lxdUVRZU03OVNoS09MNlpRTEtCSVd5cVdjdkxXZmJLaGN6RDFrb3dZWUJKQzVreHpFbmdUSldTVzktLUI3azBDaXQzZnFpYmhjRDZnc0gzRmdXbWVWYkxXeWZmZlpnN1dnVFNma09SZ2dQczdzN2NvcGFSbmpHWXRW?oc=5",
+     "title": "Kontribusi Kredivo ke PDB RI Capai Rp33 Triliun pada 2025, Naik 10 Kali Lipat"
+    }
+   ]
+  },
+  {
    "id": "be731c23495d",
    "title": "Tekanan Mereda, Aksi Jual di Bursa RI per November 2026 Susut Rp14,12",
    "category": "Makro",
@@ -1712,24 +1798,6 @@
    ]
   },
   {
-   "id": "9fc34ad13e02",
-   "title": "INKP Siapkan Dana Rp585,42 Miliar untuk Lunasi Obligasi dan Sukuk Jatuh Tempo",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "INKP"
-   ],
-   "summary": "INKP Siapkan Dana Rp585,42 Miliar untuk Lunasi Obligasi dan Sukuk Jatuh Tempo. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T15:40:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/inkp-siapkan-dana-rp58542-miliar-untuk-lunasi-obligasi-dan-sukuk-jatuh-tempo",
-     "title": "INKP Siapkan Dana Rp585,42 Miliar untuk Lunasi Obligasi dan Sukuk Jatuh Tempo"
-    }
-   ]
-  },
-  {
    "id": "6a97f65c3716",
    "title": "Emiten Hermanto Tanoko Terus Terang soal Ekspansi",
    "category": "Aksi korporasi",
@@ -1742,22 +1810,6 @@
      "time": "2026-12-08T15:38:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQQktZRmJ5TzJPQkc2Y1JaVHBzNC1aeG9YUlZxdF84R0hhMnlIMEQxZ2F1Z3pFSGhMVjFka2pQTGhuOHBfY0tDU3BtS2ZQNkxMaDlTMVNEb3hMYmhUUHJkR19ManRScmlPZ0NzNWRJbnRrSEMzS3k5THFDcURWbWJBYjZUYkdHMjVFMnQ4?oc=5",
      "title": "Emiten Hermanto Tanoko Terus Terang soal Ekspansi"
-    }
-   ]
-  },
-  {
-   "id": "0eb686cae459",
-   "title": "BEI Soroti Batalnya Akuisisi PPGL, Ini Alasan Investor Urung Masuk",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "BEI Soroti Batalnya Akuisisi PPGL, Ini Alasan Investor Urung Masuk (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T14:37:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-soroti-batalnya-akuisisi-ppgl-ini-alasan-investor-urung-masuk",
-     "title": "BEI Soroti Batalnya Akuisisi PPGL, Ini Alasan Investor Urung Masuk"
     }
    ]
   },
@@ -3192,6 +3244,22 @@
    ]
   },
   {
+   "id": "079af765f97e",
+   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T15:47:31+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MUkEteG13dkRPNFlYY0lmMnhXVU9kWjQxRnp0dzU3TklnMkFtTzNGSFpMOWlqRWRNc1B3d1IxVW9DTGVLX0ptdV82WW5CNE1kTjlzTzd3?oc=5",
+     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    }
+   ]
+  },
+  {
    "id": "784e6d2cf33b",
    "title": "Cara Hitung Nilai Wajar Saham dengan DDM, Saham Murah atau Mahal?",
    "category": "Makro",
@@ -3380,22 +3448,6 @@
      "time": "2026-12-08T14:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwemlJaENDbUsxTkhsekhnOUo1MU15YkFXbFhXQXBHMmdtOE8xbjVaVVp1QURuZm9DSzFYcXdVSDRndlV2eEkyUTN2eXNhcHZYN0tYdkUzR2ZEaHhkSjN0NjVRbWlIN01DTjZqMzg3eXE4YkJ0eWhVWUtYeVB4UQ?oc=5",
      "title": "Meneropong Prospek Emiten Telco di 2027"
-    }
-   ]
-  },
-  {
-   "id": "cf2acc04c38a",
-   "title": "Kontribusi Kredivo ke PDB RI Capai Rp33 Triliun pada 2025, Naik 10 Kali Lipat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kontribusi Kredivo ke PDB RI Capai Rp33 Triliun pada 2025, Naik 10 Kali Lipat. (Foto: Doc IDXC)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T14:23:00+07:00",
-     "url": "https://www.idxchannel.com/economics/kontribusi-kredivo-ke-pdb-ri-capai-rp33-triliun-pada-2025-naik-10-kali-lipat",
-     "title": "Kontribusi Kredivo ke PDB RI Capai Rp33 Triliun pada 2025, Naik 10 Kali Lipat"
     }
    ]
   },
@@ -4105,22 +4157,6 @@
      "time": "2026-12-07T20:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/129954/dpr-soroti-permintaan-pmn-desak-bumn-optimalkan-danantara",
      "title": "DPR Soroti Permintaan PMN, Desak BUMN Optimalkan Danantara"
-    }
-   ]
-  },
-  {
-   "id": "bd6add41b799",
-   "title": "Menkeu Suahasil Minta Restu DPR Suntik PMN Rp11,47 Triliun ke 4 BUMN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T19:37:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNV21WQ3lLRzMyeVR1MjVsNUhSV1BkNE1paE1BLTk4ZDBzbHpvcE5wVkt2SnpXRjNKWEJqSW5NTHdrcGNjSGw5YmRuVUl3eTlpbDY0MmdmLUV0WlNzZWNfS2NWYUVqRHJVVGoxdC0wMlJOV0RkcE5IQzhyeDJZTTdNRFd0QU5mSEVHWlAwRGVVNXJieTROcHNOdHdNbkdHcDB3b3hBY05QVnExLUttNWlLRWd0V0Mxc01KaFE?oc=5",
-     "title": "Menkeu Suahasil Minta Restu DPR Suntik PMN Rp11,47 Triliun ke 4 BUMN"
     }
    ]
   }
