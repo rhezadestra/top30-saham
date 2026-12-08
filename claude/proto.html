@@ -1849,7 +1849,7 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
 .mo-svg .sh-white { fill: var(--mo-text); } .mo-svg .sh-orange { fill: var(--mo-peach); } .mo-svg .sh-lav { fill: color-mix(in srgb, var(--mo-lav) 88%, var(--mo-text)); }
 .mo-svg .suit { fill: color-mix(in srgb, var(--mo-blue) 30%, var(--mo-bg)); } .mo-svg .blazer { fill: var(--mo-wait); } .mo-svg .blazer-d { fill: color-mix(in srgb, var(--mo-wait) 78%, var(--mo-peach)); }
 .mo-svg .press { fill: var(--mo-red); font: 800 5.6px var(--font-ui); letter-spacing: .02em; }
-.mo-svg .agent { cursor: pointer; }
+.mo-svg .agent { cursor: pointer; } .mo-svg .agent.npc { cursor: default; }
 .mo-svg .agent:focus-visible { outline: none; }
 .mo-svg .agent:focus-visible .sh { fill: var(--mo-blue); fill-opacity: .6; }
 /* Label, chip, bubble (lapisan atas) */
@@ -4672,6 +4672,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     { k: "macro", v: "macro", x0: 6, y0: 8, x1: 12, y1: 14, ac: "blue", fl: "f-blue", n: ["MAKROEKONOMI", "MACROECONOMY"], lb: [9.0, 8.75] },
     { k: "lounge", v: null, x0: 12, y0: 8, x1: 18, y1: 14, ac: "mint", fl: "f-lounge", n: ["LOUNGE", "LOUNGE"], lb: [13.7, 8.75] },
   ];
+  // Pengunjung di lounge/ruang tunggu: ibu dan bayi (bukan agen, tanpa status).
+  const MO_NPC = { mom: { at: [12.72, 11.8], z: 0.42 }, baby: { at: [14.7, 12.45] } };
   const MO_AG = {
     news: { at: [3.4, 3.7], v: "news", n: ["BERITA", "NEWS"], role: ["Jurnalis", "Journalist"] },
     research: { at: [10.85, 2.95], v: "research", n: ["RISET", "RESEARCH"], role: ["Analis riset", "Research analyst"] },
@@ -4684,7 +4686,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   // Karakter chibi (titik asal = telapak kaki). Bagian terpisah supaya nanti bisa dianimasikan.
   function moChar(k) {
     const C = { news: ["k-sa", "k-hb", "sh-white", "pants"], research: ["k-sc", "k-hd", "sh-white", "pants-d"], macro: ["k-sb", "k-hd", "sh-orange", "pants"],
-      psych: ["k-sa", "k-hb", "sh-lav", "pants-d"], ownership: ["k-sb", "k-hd", "suit", "pants-d"], orch: ["k-sa", "k-hy", "blazer", "pants-d"] }[k];
+      psych: ["k-sa", "k-hb", "sh-lav", "pants-d"], ownership: ["k-sb", "k-hd", "suit", "pants-d"], orch: ["k-sa", "k-hy", "blazer", "pants-d"], mom: ["k-sb", "k-hb", "c-mint", "k-sb"] }[k];
     const [sk, hr, sh, pa] = C;
     let s = '<ellipse class="sh" cx="0" cy="0" rx="13" ry="5"/>' +
       '<g class="ch-fig"><g class="legs"><g class="leg-l"><rect class="' + pa + '" x="-6.6" y="-18" width="5.6" height="16" rx="2.2"/><rect class="shoe" x="-7.8" y="-3.8" width="7" height="4" rx="2"/></g>' +
@@ -4699,7 +4701,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     s += "</g>";
     s = s.replace('<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/>', '<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/><g class="bfront">') ;
     s = s.slice(0, -4) + "</g></g>";
-    s += '<g class="head"><rect class="' + sk + '" x="-2.7" y="-40.5" width="5.4" height="5" rx="1.5"/>' +
+    if (k === "mom") s = s.replace('</g></g><g class="ch-up">', '</g><path class="c-mint" d="M-9.6 -21 H9.6 L12.6 -8.5 Q0 -6.2 -12.6 -8.5 Z"/></g><g class="ch-up">');
+    s += '<g class="head">' + (k === "mom" ? '<path class="' + hr + '" d="M-13.8 -52 C-15 -67 15 -67 13.8 -52 L15.2 -34 Q0 -29.5 -15.2 -34 Z"/>' : "") + '<rect class="' + sk + '" x="-2.7" y="-40.5" width="5.4" height="5" rx="1.5"/>' +
       '<circle class="' + sk + '" cx="-12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="12.3" cy="-50" r="2.7"/><circle class="' + sk + '" cx="0" cy="-51" r="12.6"/>';
     if (k === "psych") s += '<path class="' + hr + '" d="M-13.6 -43 C-15 -58 -8 -65 0 -65 C8 -65 15 -58 13.6 -43 L10.4 -43 C10.6 -51 6.5 -55.5 0 -56 C-6.5 -55.5 -10.6 -51 -10.4 -43 Z"/>';
     else if (k !== "news") s += '<path class="' + hr + '" d="M-12.8 -51 C-13.2 -60.5 -6.5 -65 0 -65 C6.5 -65 13.2 -60.5 12.8 -51 C10 -55.5 5.5 -57 0 -56.6 C-5 -57 -9.8 -55.5 -12.8 -51 Z"/>';
@@ -4721,6 +4724,14 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     return s + "</g></g>";
   }
 
+  function moBaby() {
+    return '<ellipse class="sh" cx="0" cy="0" rx="9" ry="3.4"/><g class="ch-fig">' +
+      '<g class="bl2"><rect class="c-lav" x="-7" y="-8" width="3.6" height="8" rx="1.8"/></g><g class="ba2"><rect class="k-sb" x="3.4" y="-8.5" width="3" height="8.5" rx="1.5"/></g>' +
+      '<g class="ch-up"><ellipse class="c-lav" cx="-1" cy="-9.5" rx="8.2" ry="5.2"/><g class="head"><circle class="k-sb" cx="8" cy="-15" r="6.2"/>' +
+      '<path class="k-hb" d="M3.2 -18.5 Q8 -23.5 12.6 -18.6 Q9 -20 6.4 -19 Q5 -18 3.2 -18.5 Z"/><circle class="k-sb" cx="5.4" cy="-14.6" r="1.6"/>' +
+      '<g class="eyes"><circle class="eye" cx="10.6" cy="-15.6" r="1"/></g><path class="mouth" style="stroke-width:.9" d="M10.4 -12.4 q1.2 .8 2.2 0"/></g></g>' +
+      '<g class="bl1"><rect class="c-lav" x="-5.6" y="-8" width="3.6" height="8" rx="1.8"/></g><g class="ba1"><rect class="k-sb" x="4.6" y="-8.5" width="3" height="8.5" rx="1.5"/></g></g>';
+  }
   // Urutan gambar: kotak A digambar sebelum B bila A seluruhnya di belakang B (x, y) atau di bawahnya (z).
   function moOrder(O) {
     const n = O.length, e = 1e-6;
@@ -4846,6 +4857,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     let AGS = "";
     Object.keys(MO_AG).forEach((k) => { const a = MO_AG[k], [x, y] = a.at, [px, py] = moP(x, y, 0);
       AGS += ('<g class="agent" data-ag="' + k + '"' + (a.v ? ' data-go="' + a.v + '" tabindex="0" role="link"' : "") + ' transform="translate(' + moF(px) + " " + moF(py) + ')">' + moChar(k) + "</g>"); });
+    // pengunjung ruang tunggu (dekoratif, tidak bisa diklik)
+    Object.keys(MO_NPC).forEach((k) => { const [px, py] = moP(MO_NPC[k].at[0], MO_NPC[k].at[1], MO_NPC[k].z || 0);
+      AGS += '<g class="agent npc" data-ag="' + k + '" aria-hidden="true" transform="translate(' + moF(px) + " " + moF(py) + ')">' + (k === "baby" ? moBaby() : moChar(k)) + "</g>"; });
 
     // ---------- susun: alas, lantai, karpet, dinding, objek berurutan ----------
     let s = '<defs><filter id="mo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
@@ -5145,10 +5159,13 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
           else b = x > o.b[0] - R && x < o.b[3] + R && y > o.b[1] - R && y < o.b[4] + R; }
         this.grid[j * this.W + i] = b ? 1 : 0;
       }
-      Object.keys(MO_AG).forEach((k, n) => { this.pos[k] = MO_AG[k].at.slice();
-        this.st[k] = { path: [], amp: 0, ph: 0, flip: 1, away: false, z: 0, wait: 1200 + n * 700 + Math.random() * 1500, mode: null, act: null, spot: null, seed: Math.random() * 1e4 }; });
+      Object.keys(MO_AG).concat(Object.keys(MO_NPC)).forEach((k, n) => { const npc = MO_NPC[k]; this.pos[k] = (npc || MO_AG[k]).at.slice();
+        this.st[k] = { path: [], amp: 0, ph: 0, flip: 1, away: false, z: (npc && npc.z) || 0, wait: 1200 + n * 700 + Math.random() * 1500, mode: npc ? "npc" : null, act: null, spot: null, seed: Math.random() * 1e4,
+          spd: k === "baby" ? 0.3 : k === "mom" ? 0.85 : 1, str: k === "baby" ? 0.3 : 1, ht: k === "baby" ? 0.75 : 1.95 }; });
+      const ms = MO_LOUNGE[1]; this.st.mom.spot = ms; this.used.add(ms); this.st.mom.act = "sit"; this.face("mom", ms.f); this.st.baby.act = "rest";
       const home = (k) => (MO_WORK[k] || []).find((w) => Math.hypot(w.p[0] - MO_AG[k].at[0], w.p[1] - MO_AG[k].at[1]) < 0.05);
-      Object.keys(MO_AG).forEach((k) => { const h = home(k); if (h) { this.st[k].spot = h; this.used.add(h); this.st[k].act = h.act; this.face(k, h.f); } this.paint(k); });
+      Object.keys(MO_AG).forEach((k) => { const h = home(k); if (h) { this.st[k].spot = h; this.used.add(h); this.st[k].act = h.act; this.face(k, h.f); } });
+      Object.keys(this.pos).forEach((k) => this.paint(k));
       this.place(true); this.labels(true);
       moRM.addEventListener("change", () => this.start()); this.start();
     },
@@ -5159,7 +5176,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     el(k) { return document.querySelector('#mo-svg .agent[data-ag="' + k + '"]'); },
     // Status dari data: aktif → kerja di ruangannya; idle → lounge; menunggu → tetap di titik utama ruangannya.
     setStatus(A) {
-      A.forEach((a) => { const s = this.st[a.k]; if (!s) return; const m = a.st === "on" ? "work" : a.st === "idle" ? "lounge" : "wait";
+      A.forEach((a) => { const s = this.st[a.k]; if (!s) return; const m = a.st === "on" ? "work" : a.st === "idle" ? (a.k === "orch" ? "lounge" : "rest") : "wait";
         if (s.mode === m) return; const first = s.mode == null; s.mode = m; if (!first) { s.wait = 0; s.leave = true; } });
     },
     // ---- pathfinding ----
@@ -5208,7 +5225,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     face(k, pt) { const s = this.st[k]; if (!pt) { s.flip = 1; s.away = false; return; } const [x, y] = this.pos[k], dx = 32 * ((pt[0] - x) - (pt[1] - y)), dy = 16 * ((pt[0] - x) + (pt[1] - y));
       if (Math.abs(dx) > 1) s.flip = dx < 0 ? -1 : 1; s.away = dy < -Math.abs(dx) * 0.3; },
     // ---- urutan gambar: urut topologis objek statis + agen, mempertahankan urutan statis semula bila tidak ada konflik ----
-    box(k) { const [x, y] = this.pos[k], z = this.st[k].z, h = 0.14; return [x - h, y - h, z, x + h, y + h, z + 1.95]; },
+    box(k) { const [x, y] = this.pos[k], s = this.st[k], h = 0.14; return [x - h, y - h, s.z, x + h, y + h, s.z + s.ht]; },
     sbox(A) { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const X of [A[0], A[3]]) for (const Y of [A[1], A[4]]) for (const Z of [A[2], A[5]]) { const p = moP(X, Y, Z); a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); } return [a, b, c, d]; },
     rel(A, B, ka, kb) { const e = 1e-6; if ((A[3] <= B[0] + e && B[4] <= A[1] + e) || (B[3] <= A[0] + e && A[4] <= B[1] + e)) return null; let ab = A[3] <= B[0] + e || A[4] <= B[1] + e || A[5] <= B[2] + e, ba = B[3] <= A[0] + e || B[4] <= A[1] + e || B[5] <= A[2] + e; if (ab === ba) ab = ka <= kb; return ab; },
     place(force) {
@@ -5238,8 +5255,16 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       if (act && act !== document.activeElement && act.closest && act.closest(".agent")) act.focus({ preventScroll: true });
     },
     // ---- tampilan: posisi, gerak jalan / kerja / duduk, arah hadap ----
+    paintBaby(k, e) {
+      const s = this.st[k], [x, y] = this.pos[k], [px, py] = moP(x, y, s.z), A = s.amp, sn = Math.sin(s.ph), T = (this.t + s.seed) / 1000;
+      e.setAttribute("transform", "translate(" + moF(px) + " " + moF(py) + ")");
+      e.querySelector(".ch-fig").setAttribute("transform", "translate(0 " + moF(-Math.abs(sn) * 1 * A) + ") scale(" + s.flip + " 1)");
+      const rot = (sel, deg, cx, cy) => { const nd = e.querySelector(sel); if (nd) nd.setAttribute("transform", Math.abs(deg) > 0.01 ? "rotate(" + moF(deg) + " " + cx + " " + cy + ")" : ""); };
+      rot(".ba1", sn * 26 * A, 6, -8); rot(".ba2", -sn * 26 * A, 5, -8); rot(".bl1", -sn * 22 * A, -4, -8); rot(".bl2", sn * 22 * A, -5, -8);
+      rot(".head", (1 - A) * Math.sin(T * 2 * Math.PI * 0.3) * 6, 6, -11);
+    },
     paint(k) {
-      const e = this.el(k); if (!e) return; const s = this.st[k], [x, y] = this.pos[k], [px, py] = moP(x, y, s.z), A = s.amp, sn = Math.sin(s.ph), T = (this.t + s.seed) / 1000, W = 1 - A;
+      const e = this.el(k); if (!e) return; if (k === "baby") return this.paintBaby(k, e); const s = this.st[k], [x, y] = this.pos[k], [px, py] = moP(x, y, s.z), A = s.amp, sn = Math.sin(s.ph), T = (this.t + s.seed) / 1000, W = 1 - A;
       e.setAttribute("transform", "translate(" + moF(px) + " " + moF(py) + ")");
       const sit = s.act === "sit" && !s.path.length, act = s.path.length ? null : s.act;
       let al = 0, ar = 0, hd = 0;
@@ -5253,7 +5278,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       else if (act === "point") { ar = -125 + osc(0.7, 8); al = 8; }
       else if (act === "talk") { al = 24; ar = 20 + osc(0.6, 14); hd = osc(0.35, 4); }
       else if (act === "coffee") { const c = (T % 6) / 6, sip = c > 0.7 ? Math.sin((c - 0.7) / 0.3 * Math.PI) : 0; ar = 30 + 105 * sip; hd = -4 * sip; }
-      else if (sit) { al = 10; ar = -10; }
+      else if (sit) { al = 10; ar = -10; hd = osc(0.08, 3); }
+      else if (act === "idle") { hd = osc(0.09, 5); al = 4; ar = -4; }
       al *= W; ar *= W; hd *= W;
       const fig = e.querySelector(".ch-fig"); fig.setAttribute("transform", "translate(0 " + moF((sit ? 9 : 0) - Math.abs(sn) * 1.6 * A) + ") scale(" + s.flip + " 1)");
       const rot = (sel, deg, cx, cy) => { const nd = e.querySelector(sel); if (nd) nd.setAttribute("transform", Math.abs(deg) > 0.01 ? "rotate(" + moF(deg) + " " + cx + " " + cy + ")" : ""); };
@@ -5291,12 +5317,12 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
               if (r) { if (last[2] > 0) { r.pop(); r.push(last); } s.path = r; s.blk = 0; } }
             if (s.amp > 0) s.amp = Math.max(0, s.amp - ramp); M.paint(k); return; }
           if (!bl) { s.blk = 0; s.tried = false; }
-          let left = sp * dt; while (left > 0 && s.path.length) { const q = s.path[0], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
+          let left = sp * s.spd * dt; while (left > 0 && s.path.length) { const q = s.path[0], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
             const sx = 32 * (dx - dy), sy = 16 * (dx + dy); if (Math.abs(sx) > 0.5) s.flip = sx < 0 ? -1 : 1; s.away = sy < -Math.abs(sx) * 0.3;
             const z0 = s.z; if (d <= left) { p[0] = q[0]; p[1] = q[1]; s.z = q[2]; left -= d; s.path.shift(); } else { const f = left / d; p[0] += dx * f; p[1] += dy * f; s.z = z0 + (q[2] - z0) * f; left = 0; } }
-          s.ph += sp * dt / MOTION.T.stride * Math.PI; s.amp = Math.min(1, s.amp + ramp); moved = true;
+          s.ph += sp * s.spd * dt / (MOTION.T.stride * s.str) * Math.PI; s.amp = Math.min(1, s.amp + ramp); moved = true;
           if (!s.path.length) { const sp2 = s.spot; s.act = sp2 ? sp2.act : null; M.face(k, sp2 && sp2.f); s.wait = M.t + 3000 + Math.random() * 7000;
-            if (s.mode === "lounge") s.wait += 8000 + Math.random() * 10000; if (s.onArrive) { const f = s.onArrive; s.onArrive = null; f(); } }
+            if (s.mode === "lounge" || k === "mom") s.wait += 8000 + Math.random() * 10000; if (k === "baby") s.wait = M.t + 1500 + Math.random() * 4500; if (s.onArrive) { const f = s.onArrive; s.onArrive = null; f(); } }
         } else if (s.amp > 0) { s.amp = Math.max(0, s.amp - ramp); if (!s.amp) s.ph = 0; }
         M.paint(k);
         if (!s.path.length && M.t >= s.wait && s.mode) M.think(k);
@@ -5308,6 +5334,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     think(k) {
       const s = this.st[k], free = (L) => L.filter((w) => !this.used.has(w) || w === s.spot), pick = (L) => L[Math.floor(Math.random() * L.length)];
       s.wait = this.t + 3000 + Math.random() * 4000;
+      if (k === "baby") return this.crawl(k);
+      if (k === "mom") return this.mom(k);
+      // istirahat (idle): tetap di ruangannya, sesekali pindah titik tanpa gerakan kerja
+      if (s.mode === "rest") { const W = MO_WORK[k] || []; if (!s.leave && Math.random() < 0.6) { s.act = "idle"; return; } const w = pick(W.filter((x) => x !== s.spot)) || W[0];
+        if (w) this.go(k, { p: w.p, f: w.f, act: "idle" }); s.leave = false; return; }
       if (s.mode === "lounge") { const inL = MO_LOUNGE.includes(s.spot); if (inL && !s.leave && Math.random() < 0.6) return;
         const c = free(MO_LOUNGE).filter((w) => w !== s.spot || !inL); if (c.length) this.go(k, pick(c)); s.leave = false; return; }
       if (k === "orch" && s.mode === "work") return this.visit(k);
@@ -5323,6 +5354,20 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const who = s.seq.shift(), at = who === "home" ? MO_AG[k].at : this.visitSpot(k, who); s.leave = false;
       if (!at) return; const spot = { p: at, f: who === "home" ? null : this.pos[who], act: who === "home" ? "watch" : "talk" };
       this.go(k, spot);
+    },
+    // Bayi merangkak pendek-pendek di karpet lounge, menjauhi orang lain.
+    crawl(k) {
+      const p = this.pos[k], g = this.blockFor(k);
+      for (let i = 0; i < 25; i++) { const x = p[0] + (Math.random() - 0.5) * 3, y = p[1] + (Math.random() - 0.5) * 3;
+        if (x < 13.4 || x > 17.4 || y < 9.7 || y > 13.4 || g[this.idx(x, y)]) continue; if (this.go(k, { p: [x, y], act: "rest" })) return; }
+    },
+    // Ibu: duduk di sofa, sesekali berdiri mendekati bayi lalu kembali duduk.
+    mom(k) {
+      const s = this.st[k], seat = MO_LOUNGE.find((w) => w.act === "sit" && w.ap && (!this.used.has(w) || w === s.spot) && w.p[0] < 13);
+      if (s.act === "sit" || !seat) { const b = this.pos.baby, g = this.blockFor(k);
+        for (const a of [200, 160, 240, 120, 290, 60]) { const r = a * Math.PI / 180, q = [b[0] + Math.cos(r) * 0.85, b[1] + Math.sin(r) * 0.85]; if (q[0] < 12.6 || q[1] < 9.4 || q[0] > 17.6 || q[1] > 13.6 || g[this.idx(...q)]) continue;
+          if (this.go(k, { p: q, f: b, act: "watch" })) return; } return; }
+      this.go(k, seat);
     },
     visitSpot(k, who) {
       const [x, y] = this.pos[who], g = this.blockFor(k);
@@ -5601,7 +5646,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     // tooltip agen (fade 150 ms)
     const tip = $("mo-tip"), cv = svg.closest(".mo-cv");
     svg.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse" || MO.drag) return; const g = e.target.closest(".agent"); if (!g) { tip.classList.remove("on"); return; }
-      const a = MO.ag.find((x) => x.k === g.dataset.ag), m = MO_AG[g.dataset.ag]; if (!a || !m) return; const li = moLang() === "en" ? 1 : 0, r = cv.getBoundingClientRect();
+      const a = MO.ag.find((x) => x.k === g.dataset.ag), m = MO_AG[g.dataset.ag]; if (!a || !m) { tip.classList.remove("on"); return; } const li = moLang() === "en" ? 1 : 0, r = cv.getBoundingClientRect();
       tip.innerHTML = "<b>" + esc(m.role[li]) + '</b><span><i class="st-' + a.st + '"></i>' + esc(a.task) + "</span>";
       tip.style.left = moF(Math.min(e.clientX - r.left + 14, r.width - 240)) + "px"; tip.style.top = moF(e.clientY - r.top + 16) + "px"; tip.classList.add("on"); });
     svg.addEventListener("pointerleave", () => tip.classList.remove("on"));
