@@ -1938,6 +1938,118 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 .mo-ag[hidden] { display: none !important; }
 .brand[role="link"] { cursor: pointer; }
 @media (min-width: 1024px) { #view-office .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); } }
+/* ===== motionTokens: satu sumber kebenaran durasi & easing (dibaca juga oleh JS lewat getComputedStyle) ===== */
+:root { --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-camera: 700ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --dur-gauge: 800ms; --dur-draw: 900ms; --dur-fly: 900ms; --dur-intro: 1500ms; --dur-xfade: 400ms; --dur-flash: 400ms; --dur-pulse: 500ms; --dur-meet: 3600ms;
+  --stagger: 80ms; --event-gap: 500ms; --loop-ring: 1.6s; --loop-blink: 1.2s; --loop-outline: 2.4s; --loop-holo: 6s; --loop-dash: 8s; --loop-pie: 90s; }
+/* Ambient (loop) */
+@keyframes mo-scr { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+@keyframes mo-sway { 0%, 100% { transform: rotate(calc(var(--a, 1.5deg) * -1)); } 50% { transform: rotate(var(--a, 1.5deg)); } }
+@keyframes mo-flick { 0%, 100% { opacity: 1; } 38% { opacity: .86; } 42% { opacity: .97; } 71% { opacity: .9; } 74% { opacity: 1; } }
+@keyframes mo-tick { to { transform: translateX(calc(var(--tw, 10) * -1px)); } }
+@keyframes mo-spin { to { transform: rotate(360deg); } }
+@keyframes mo-ring { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes mo-dash { to { stroke-dashoffset: -110; } }
+@keyframes mo-ring-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes mo-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes mo-outline { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes mo-flash { 0%, 100% { opacity: 0; } 50% { opacity: .72; } }
+@keyframes mo-pop { 0% { transform: scale(0); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes mo-grow { from { transform: scaleY(0); } }
+@keyframes mo-lbl { from { opacity: 0; transform: translateY(6px); } }
+@keyframes mo-feed-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes mo-feed-out { to { opacity: 0; } }
+@keyframes mo-shim { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes mo-vout { to { opacity: 0; } }
+@keyframes mo-vin { from { opacity: 0; } }
+.mo-svg .scr.mo-amb { animation: mo-scr var(--p, 4s) ease-in-out var(--ph, 0s) infinite; }
+.mo-svg .mo-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: mo-sway var(--p, 5s) ease-in-out var(--ph, 0s) infinite; }
+.mo-svg .mo-flick { animation: mo-flick var(--p, 6s) ease-in-out var(--ph, 0s) infinite; }
+.mo-svg .mo-pool { opacity: .7; transition: opacity var(--dur-slow) var(--ease-inout); }
+.mo-svg .mo-tick { animation: mo-tick var(--td, 60s) linear calc(var(--td, 60s) * var(--ph, 0)) infinite; }
+.mo-svg .mo-tkb { fill: var(--mo-bg); fill-opacity: .72; }
+.mo-svg .mo-tkt { fill: var(--mo-text); font: 700 .13px var(--font-ui); letter-spacing: .004px; }
+.mo-svg .mo-pie { transform-box: fill-box; transform-origin: center; animation: mo-spin var(--loop-pie) linear infinite; }
+.mo-svg .mo-ring { transform-box: fill-box; transform-origin: center; animation: mo-ring var(--loop-holo) ease-in-out infinite; }
+.mo-svg .mo-dash { stroke-dasharray: 6 5; animation: mo-dash var(--loop-dash) linear infinite; }
+.mo-svg #mo-holo .holo, .mo-svg #mo-holo .holo-c { transition: fill-opacity var(--dur-slow) var(--ease-inout), stroke-opacity var(--dur-slow) var(--ease-inout), stroke-width var(--dur-slow) var(--ease-inout); }
+.mo-svg #mo-holo.meet .holo { fill-opacity: .32; stroke-opacity: 1; }
+.mo-svg #mo-holo.meet .holo-c, .mo-svg #mo-holo.pulse .holo-c { stroke-opacity: 1; stroke-width: 2; }
+.mo-svg #mo-holo.pulse .holo { fill-opacity: .3; }
+.mo-svg.mo-paused .mo-amb, .mo-svg.mo-paused .mo-sway, .mo-svg.mo-paused .mo-flick, .mo-svg.mo-paused .mo-tick, .mo-svg.mo-paused .mo-pie, .mo-svg.mo-paused .mo-ring, .mo-svg.mo-paused .mo-dash,
+.mo-svg.mo-lite .mo-amb, .mo-svg.mo-lite .mo-sway, .mo-svg.mo-lite .mo-flick, .mo-svg.mo-lite .mo-tick, .mo-svg.mo-lite .mo-pie, .mo-svg.mo-lite .mo-ring, .mo-svg.mo-lite .mo-dash { animation-play-state: paused; }
+/* Siang-malam (jam WIB) */
+.mo-svg .win { transition: fill var(--dur-slow) var(--ease-inout); }
+.mo-svg.tod-night .win { fill: color-mix(in srgb, var(--mo-bg) 78%, var(--mo-blue)); }
+.mo-svg.tod-dusk .win { fill: color-mix(in srgb, var(--mo-peach) 46%, var(--mo-wall)); }
+.mo-svg.tod-dawn .win { fill: color-mix(in srgb, var(--mo-lav) 34%, var(--mo-wall)); }
+.mo-svg.tod-night .mo-pool { opacity: 1; } .mo-svg.tod-day .mo-pool { opacity: .5; }
+/* Event */
+.mo-svg .mo-flash { opacity: 0; pointer-events: none; } .mo-svg .mo-flash.red { fill: var(--mo-red); } .mo-svg .mo-flash.cyan { fill: var(--mo-cyan); }
+.mo-svg .mo-flash.go { animation: mo-flash var(--dur-flash) ease-in-out 3; } .mo-svg .mo-flash.go2 { animation: mo-flash var(--dur-pulse) ease-in-out 3; }
+.mo-svg .mo-bb { transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out); }
+.mo-svg .mo-bb.shift { transform: translateX(-.42px); } .mo-svg .mo-bb.gone { opacity: 0; }
+.mo-svg .mo-bb.grow { transform-box: fill-box; transform-origin: 50% 100%; animation: mo-grow var(--dur-slow) var(--ease-out) both; }
+.mo-svg .mo-env-v { fill: none; stroke: var(--mo-bg); stroke-width: 1.4; stroke-linejoin: round; }
+.mo-svg #mo-env { pointer-events: none; }
+.mo-svg .mo-badge { cursor: pointer; } .mo-svg .mo-badge circle { fill: var(--mo-red); stroke: var(--mo-bg); stroke-width: 2; }
+.mo-svg .mo-badge text { fill: var(--mo-text); font: 800 13px var(--font-ui); }
+.mo-svg .mo-badge .mo-bdg-in { transform-box: fill-box; transform-origin: center; } .mo-svg .mo-badge.pop .mo-bdg-in { animation: mo-pop var(--dur-base) var(--ease-out) both; }
+.mo-svg .mo-badge:focus-visible { outline: none; } .mo-svg .mo-badge:focus-visible circle { stroke: var(--mo-text); }
+.mo-svg .mo-mline { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: var(--k, 0); filter: url(#mo-glow); }
+.mo-svg #mo-lines { pointer-events: none; transition: opacity var(--dur-slow) var(--ease-inout); } .mo-svg #mo-lines.off { opacity: 0; }
+.mo-svg .rug-lobby, .mo-svg .f-lobby { transition: fill var(--dur-slow) var(--ease-inout); }
+.mo-svg.mo-meet .rug-lobby { fill: color-mix(in srgb, var(--mo-cyan) 34%, var(--mo-floor)); } .mo-svg.mo-meet .f-lobby { fill: color-mix(in srgb, var(--mo-floor) 76%, var(--mo-text)); }
+/* Kamera: fokus ruangan */
+.mo-svg #mo-fx { pointer-events: none; } .mo-svg #mo-fx .mo-badge { pointer-events: auto; }
+.mo-svg #mo-dim { fill: var(--mo-bg); opacity: 0; transition: opacity var(--dur-camera) var(--ease-inout); }
+.mo-svg #mo-out { fill: none; stroke-width: 3; stroke-linejoin: round; opacity: 0; filter: url(#mo-glow); transition: opacity var(--dur-base) var(--ease-out); }
+.mo-svg #mo-fx.mo-focus #mo-dim { opacity: .45; }
+.mo-svg #mo-fx.mo-focus #mo-out { opacity: 1; animation: mo-outline var(--loop-outline) ease-in-out infinite; }
+/* Intro: label muncul berurutan */
+.mo-svg.mo-intro #mo-ov { opacity: 0; }
+.mo-svg.mo-lbl-in .lbl-in { animation: mo-lbl var(--dur-base) var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+/* Titik status: hijau berdenyut, kuning berkedip, abu statis */
+.mo-svg .st-ring { fill: none; stroke: var(--mo-on); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: mo-ring-pulse var(--loop-ring) var(--ease-out) infinite; }
+.mo-svg .st.st-wait { animation: mo-blink var(--loop-blink) ease-in-out infinite; }
+@media (min-width: 1024px) {
+  .tb-dot { position: relative; }
+  .tb-dot.is-on::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--mo-on); will-change: transform, opacity; animation: mo-ring-pulse var(--loop-ring) var(--ease-out) infinite; }
+  html.mo-q1 .tb-dot.is-on::after { animation: none; opacity: 0; } html.mo-q1 .tb-dot.is-wait { animation: none; }
+  .tb-dot.is-on { box-shadow: none; }
+  .tb-dot.is-wait { will-change: opacity; animation: mo-blink var(--loop-blink) ease-in-out infinite; }
+  .tb { transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .tb:not([aria-current="page"]):hover { transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-blue) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--accent-blue) 28%, transparent); }
+  .tb[aria-current="page"]:hover { transform: translateY(-1px); }
+  .tb:active { transform: translateY(0); }
+}
+/* Tooltip agen */
+.mo-tip { position: absolute; z-index: 3; max-width: 240px; padding: 8px 10px; border-radius: 10px; pointer-events: none; opacity: 0; transform: translateY(2px);
+  background: color-mix(in srgb, var(--mo-panel) 96%, transparent); border: 1px solid var(--mo-line); color: var(--mo-text); font-size: 12px; line-height: 1.4; box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.mo-tip.on { opacity: 1; transform: none; }
+.mo-tip b { display: block; font-weight: 700; } .mo-tip span { display: flex; gap: 6px; align-items: center; color: var(--mo-muted); }
+.mo-tip i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--mo-idle); } .mo-tip i.st-on { background: var(--mo-on); } .mo-tip i.st-wait { background: var(--mo-wait); }
+/* Partikel (canvas) */
+.mo-pt { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; transform: translateZ(0); }
+/* Live Feed */
+.mo-feed ul { position: relative; }
+.mo-feed li { transition: transform var(--dur-base) var(--ease-out); }
+.mo-feed li.in { animation: mo-feed-in var(--dur-base) var(--ease-out) both; }
+.mo-feed li.out { position: absolute; left: 0; right: 0; animation: mo-feed-out var(--dur-base) var(--ease-out) forwards; pointer-events: none; }
+.mo-dot-red { background: var(--mo-red); }
+/* Progress bar + shimmer */
+.mo-bar i { position: relative; overflow: hidden; transition: width var(--dur-slow) var(--ease-out); }
+.mo-bar i.shim::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, white 60%, transparent), transparent); animation: mo-shim var(--dur-slow) var(--ease-out) both; }
+/* Cross-fade antar halaman */
+main.mo-leave { animation: mo-vout calc(var(--dur-xfade) / 2) var(--ease-inout) forwards; }
+main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) both; }
+@media (prefers-reduced-motion: reduce) {
+  .mo-svg *, .mo-feed li, .mo-bar i, .mo-bar i::after, .tb-dot, .tb-dot::after, .mo-tip, main.mo-leave, main.mo-enter { animation: none !important; transition: none !important; }
+  .mo-svg .st-ring, .mo-pt { display: none; }
+  .mo-svg #mo-fx.mo-focus #mo-out { opacity: 1; }
+}
 </style>
 
 <header class="bar">
@@ -1969,7 +2081,7 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
   <div class="gutter mo-wrap">
     <div class="mo-stage" id="mo-stage">
       <div class="mo-cv">
-        <div class="mo-view" id="mo-view"><svg class="mo-svg" id="mo-svg" viewBox="0 10 1104 680" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mo-svg-t"><title id="mo-svg-t">Market Office</title></svg></div>
+        <div class="mo-view" id="mo-view"><svg class="mo-svg" id="mo-svg" viewBox="0 10 1104 680" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mo-svg-t"><title id="mo-svg-t">Market Office</title></svg><canvas class="mo-pt" id="mo-pt" aria-hidden="true"></canvas></div><div class="mo-tip" id="mo-tip" role="presentation"></div>
         <div class="mo-ctl" id="mo-ctl" role="group">
           <button type="button" id="mo-zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           <button type="button" id="mo-zo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
@@ -4516,7 +4628,7 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
   // ===== MARKET OFFICE (beranda): kantor isometrik 18×14 — tahap 1: layout dan denah statis =====
   // Status agen dihitung dari kesegaran data nyata tiap halaman, bukan data contoh:
   // hijau = ada output baru dalam siklusnya, abu = belum ada output baru, kuning = menunggu tindakan pengguna.
-  const MO = { D: {}, ag: [], built: false, labels: true, vb0: [0, 10, 1104, 680], vb: null, drag: null };
+  const MO = { D: {}, ag: [], built: false, labels: true, vb0: [0, 10, 1104, 680], vb: null, drag: null, gate: new Set(), fgShown: null, fgHold: null };
   const moLang = () => { if (window.destraLang) return window.destraLang.get(); try { const s = localStorage.getItem("destranomic.lang"); if (s === "en" || s === "id") return s; } catch (e) {} return (navigator.language || "").toLowerCase().startsWith("id") ? "id" : "en"; };
   const moT = (id, en) => (moLang() === "en" ? en : id);
   const MO_OX = 488, MO_OY = 132;
@@ -4531,6 +4643,15 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
     const t = m.t || m, l = m.l || m, r = m.r || m, x1 = x + w, y1 = y + d, z1 = z + h;
     return moPoly([[x, y1, z], [x1, y1, z], [x1, y1, z1], [x, y1, z1]], l + " q-l") + moPoly([[x1, y, z], [x1, y1, z], [x1, y1, z1], [x1, y, z1]], r + " q-r") + moPoly([[x, y, z1], [x1, y, z1], [x1, y1, z1], [x, y1, z1]], t + " q-t");
   };
+  // Bidang dinding y = p dalam koordinat lokal (u = x, w = -z): dipakai untuk isi layar yang beranimasi (ticker, pie, papan).
+  const moN = (n) => String(+n.toFixed(3));
+  const moWallG = (p, inner, at) => '<g transform="matrix(32 16 0 34 ' + moF(MO_OX - 32 * p) + " " + moF(MO_OY + 16 * p) + ')"' + (at || "") + ">" + inner + "</g>";
+  const moHash = (t) => { let h = 7; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  // Papan tulis Riset: satu batang per laporan terbaru (maks 5), tinggi dekoratif dari id laporan.
+  function moBoardSvg(ids, growLast) {
+    const L = ids ? ids.map((id) => { const h = moHash(id); return [0.3 + (h % 7) / 10, h % 2 ? "c-blue" : "c-mint"]; }) : [[0.3, "c-mint"], [0.52, "c-blue"], [0.42, "c-mint"], [0.72, "c-blue"], [0.9, "c-mint"]];
+    return L.map(([h, c], i) => '<rect class="mo-bb ' + c + (growLast && i === L.length - 1 ? " grow" : "") + '" x="' + moN(9.25 + i * 0.42) + '" y="' + moN(-1.08 - h) + '" width=".26" height="' + moN(h) + '"/>').join("");
+  }
   const MO_ROOMS = [
     { k: "news", v: "news", x0: 0, y0: 0, x1: 6, y1: 6, ac: "blue", fl: "f-blue", n: ["BERITA", "NEWS"], lb: [3.1, 5.3] },
     { k: "research", v: "research", x0: 6, y0: 0, x1: 12, y1: 6, ac: "mint", fl: "f-mint", n: ["RISET", "RESEARCH"], lb: [11.0, 5.3] },
@@ -4619,7 +4740,8 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
     const dLine = (cls) => (X, p, u0, u1, v0, v1) => { const f = [0.25, 0.5, 0.38, 0.62, 0.55, 0.82]; return moL(X, p, f.map((y, i) => [u0 + 0.06 + (u1 - u0 - 0.12) * i / (f.length - 1), v0 + 0.05 + (v1 - v0 - 0.12) * y]), "ln thin " + cls); };
     const dGauge = (X, p, u0, u1, v0, v1) => { const cu = (u0 + u1) / 2, cv = v0 + 0.06, r = Math.min((u1 - u0) / 2 - 0.06, v1 - v0 - 0.12); let s = "";
       [["red", 180, 120], ["wait", 120, 60], ["mint", 60, 0]].forEach(([c, a0, a1]) => { const pts = []; for (let a = a0; a >= a1 - 0.1; a -= 10) pts.push([cu + r * Math.cos(a * Math.PI / 180), cv + r * Math.sin(a * Math.PI / 180)]); s += moL(X, p, pts, "ln " + c); });
-      return s + moL(X, p, [[cu, cv], [cu - r * 0.55, cv + r * 0.45]], "ln thin"); };
+      MO.psyG = { cu, cv, L: r * 0.72 };
+      return s + moWallG(p, '<line id="mo-psy-n" class="ln thin" vector-effect="non-scaling-stroke" x1="' + moN(cu) + '" y1="' + moN(-cv) + '" x2="' + moN(cu - r * 0.72) + '" y2="' + moN(-cv) + '"/>'); };
     const monY = (x, y, w, sc, draw) => { box(x + w / 2 - 0.05, y + 0.01, 0.58, 0.1, 0.05, MZ0 - 0.58, "m-dark");
       const p = y + 0.073, u0 = x + 0.05, u1 = x + w - 0.05, v0 = MZ0 + 0.05, v1 = MZ1 - 0.05;
       box(x, y, MZ0, w, 0.07, MZ1 - MZ0, "m-dark", moQ(false, p, u0, u1, v0, v1, "scr " + sc) + (draw ? draw(false, p, u0, u1, v0, v1) : "")); };
@@ -4630,10 +4752,11 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
       const B = { y1: [x, y + 0.42, 0.5, 0.08], y0: [x, y, 0.5, 0.08], x1: [x + 0.42, y, 0.08, 0.5], x0: [x, y, 0.08, 0.5] }[back]; if (B) box(B[0], B[1], 0.4, B[2], B[3], 0.48, m); };
     const plant = (x, y, k) => { k = k || 1; const [px, py] = moP(x, y, 0.36 * k);
       const lv = [[0, -13, 12], [-9.5, -7, 9.5], [9.5, -8, 9.5], [-5, -21, 9.5], [6, -23, 8.5], [0, -31, 7.5]].map(([dx, dy, r], i) => '<circle class="leaf' + (i % 2 ? " hi" : "") + '" cx="' + moF(px + dx * k) + '" cy="' + moF(py + dy * k) + '" r="' + moF(r * k) + '"/>').join("");
-      obj([x - 0.2 * k, y - 0.2 * k, 0, x + 0.2 * k, y + 0.2 * k, 1.3 * k], moBoxSvg(x - 0.17 * k, y - 0.17 * k, 0, 0.34 * k, 0.34 * k, 0.36 * k, "m-pot") + lv); };
-    const lamp = (x, y) => { const [bx, by] = moP(x, y, 0), [tx, ty] = moP(x, y, 1.55);
+      obj([x - 0.2 * k, y - 0.2 * k, 0, x + 0.2 * k, y + 0.2 * k, 1.3 * k], moBoxSvg(x - 0.17 * k, y - 0.17 * k, 0, 0.34 * k, 0.34 * k, 0.36 * k, "m-pot") + '<g class="mo-sway">' + lv + "</g>"); };
+    const pools = [];
+    const lamp = (x, y) => { const [bx, by] = moP(x, y, 0), [tx, ty] = moP(x, y, 1.55); pools.push([x, y]);
       obj([x - 0.15, y - 0.15, 0, x + 0.15, y + 0.15, 1.85], '<ellipse class="sh" cx="' + moF(bx) + '" cy="' + moF(by) + '" rx="9" ry="4"/><line class="pole" x1="' + moF(bx) + '" y1="' + moF(by) + '" x2="' + moF(tx) + '" y2="' + moF(ty) + '"/>' +
-        '<path class="shade glow" d="M' + moF(tx - 8) + " " + moF(ty) + " L" + moF(tx + 8) + " " + moF(ty) + " L" + moF(tx + 5) + " " + moF(ty - 13) + " L" + moF(tx - 5) + " " + moF(ty - 13) + ' Z"/>'); };
+        '<path class="shade glow mo-flick" d="M' + moF(tx - 8) + " " + moF(ty) + " L" + moF(tx + 8) + " " + moF(ty) + " L" + moF(tx + 5) + " " + moF(ty - 13) + " L" + moF(tx - 5) + " " + moF(ty - 13) + ' Z"/>'); };
     const books = (X, p, a, b, rows) => { const C = ["c-blue", "c-mint", "c-lav", "c-peach", "c-cyan", "c-red", "c-text"]; let s = "", n = 0;
       rows.forEach(([v0, v1]) => { let u = a + 0.06; for (;;) { const w = 0.07 + ((n * 7) % 5) * 0.017, h = (v1 - v0) * (0.7 + ((n * 3) % 4) * 0.08); if (u + w > b - 0.05) break; s += moQ(X, p, u, u + w, v0, v0 + h, C[n % C.length]); u += w + 0.014; n++; } });
       return s; };
@@ -4668,12 +4791,12 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
       let s = '<ellipse class="sh" cx="' + moF(px) + '" cy="' + moF(py) + '" rx="30" ry="14"/>' +
         '<rect class="cyl-s" x="' + moF(px - 11) + '" y="' + moF(ty) + '" width="22" height="' + moF(py - ty) + '"/><ellipse class="cyl-s" cx="' + moF(px) + '" cy="' + moF(py) + '" rx="11" ry="5"/>' +
         '<path class="cyl-s" d="M' + moF(px - rx) + " " + moF(top) + " L" + moF(px - rx) + " " + moF(ty) + " A" + rx + " " + ry + " 0 0 0 " + moF(px + rx) + " " + moF(ty) + " L" + moF(px + rx) + " " + moF(top) + " A" + rx + " " + ry + " 0 0 1 " + moF(px - rx) + " " + moF(top) + ' Z"/>' +
-        '<ellipse class="cyl-t" cx="' + moF(px) + '" cy="' + moF(top) + '" rx="' + rx + '" ry="' + ry + '"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top) + '" rx="' + (rx - 9) + '" ry="' + (ry - 4.5) + '"/>' +
+        '<ellipse class="cyl-t" cx="' + moF(px) + '" cy="' + moF(top) + '" rx="' + rx + '" ry="' + ry + '"/><ellipse class="holo-c mo-dash" cx="' + moF(px) + '" cy="' + moF(top) + '" rx="' + (rx - 9) + '" ry="' + (ry - 4.5) + '"/>' +
         '<path class="holo" d="M' + moF(px - 10) + " " + moF(top - 2) + " L" + moF(px + 10) + " " + moF(top - 2) + " L" + moF(px + 30) + " " + moF(top - 70) + " L" + moF(px - 30) + " " + moF(top - 70) + ' Z"/>' +
         '<ellipse class="holo" cx="' + moF(px) + '" cy="' + moF(top - 70) + '" rx="30" ry="9"/>' +
-        '<g class="glow"><circle class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" r="14"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="6" ry="14"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="14" ry="5"/></g>' +
+        '<g class="glow"><circle class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" r="14"/><ellipse class="holo-c mo-ring" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="6" ry="14"/><ellipse class="holo-c" cx="' + moF(px) + '" cy="' + moF(top - 40) + '" rx="14" ry="5"/></g>' +
         [[-18, -20], [16, -28], [-8, -58], [20, -52], [-22, -44], [4, -64]].map(([dx, dy]) => '<circle class="c-cyan" cx="' + moF(px + dx) + '" cy="' + moF(top + dy) + '" r="1.4"/>').join("");
-      obj([8.1, 6.1, 0, 9.9, 7.9, 2.6], s); }
+      obj([8.1, 6.1, 0, 9.9, 7.9, 2.6], '<g id="mo-holo">' + s + "</g>"); }
     plant(17.5, 6.45, 0.9);
     // ---------- PSYCHOLOGY ----------
     box(0.12, 9.4, 0, 0.28, 2.8, 0.95, "m-lav"); box(0.4, 9.4, 0, 0.62, 0.22, 0.62, "m-lav"); box(0.4, 11.98, 0, 0.62, 0.22, 0.62, "m-lav"); box(0.4, 9.62, 0, 0.62, 2.36, 0.42, "m-lav");
@@ -4681,7 +4804,7 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
     desk(3.7, 12.35, 1.7, 0.75); monY(4.15, 12.42, 0.8, "lav", dGauge); chair(4.3, 13.2, "y1");
     plant(5.55, 8.45); lamp(0.45, 13.45);
     // ---------- MACROECONOMY ----------
-    desk(7.1, 9.1, 2.5, 0.8); monY(7.35, 9.17, 0.95, "", dLine("mint")); monY(8.42, 9.17, 0.95, "warm", dLine("peach")); chair(8.15, 10.0, "y1");
+    desk(7.1, 9.1, 2.5, 0.8); monY(7.35, 9.17, 0.95, "", dLine("mint mo-mac")); monY(8.42, 9.17, 0.95, "warm", dLine("peach mo-mac")); chair(8.15, 10.0, "y1");
     { const [gx, gy] = moP(10.9, 9.35, 0), [hx, hy] = moP(10.9, 9.35, 1.05);
       obj([10.6, 9.05, 0, 11.2, 9.65, 1.75], '<ellipse class="sh" cx="' + moF(gx) + '" cy="' + moF(gy) + '" rx="13" ry="5.5"/><ellipse class="cyl-s" cx="' + moF(gx) + '" cy="' + moF(gy - 2) + '" rx="10" ry="4.5"/>' +
         '<line class="pole" x1="' + moF(gx) + '" y1="' + moF(gy - 2) + '" x2="' + moF(hx) + '" y2="' + moF(hy) + '"/><circle class="c-blue" cx="' + moF(hx) + '" cy="' + moF(hy - 14) + '" r="15"/>' +
@@ -4706,32 +4829,45 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
       obj([x - 0.25, y - 0.25, 0, x + 0.25, y + 0.25, 1.95], '<g class="agent" data-ag="' + k + '"' + (a.v ? ' data-go="' + a.v + '" tabindex="0" role="link"' : "") + ' transform="translate(' + moF(px) + " " + moF(py) + ')"><title></title>' + moChar(k) + "</g>"); });
 
     // ---------- susun: alas, lantai, karpet, dinding, objek berurutan ----------
-    let s = '<defs><filter id="mo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="mo-sc">';
+    let s = '<defs><filter id="mo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<radialGradient id="mo-gpool"><stop offset="0" style="stop-color:var(--mo-peach);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--mo-peach);stop-opacity:0"/></radialGradient></defs><g id="mo-sc">';
     s += moBoxSvg(-0.22, -0.22, -0.42, 18.22, 14.22, 0.42, "m-slab");
     MO_ROOMS.forEach((r) => { s += moPoly([[r.x0, r.y0], [r.x1, r.y0], [r.x1, r.y1], [r.x0, r.y1]], r.fl); });
     let g = ""; for (let i = 1; i < 18; i++) g += "M" + moPt(i, 0) + "L" + moPt(i, 14); for (let j = 1; j < 14; j++) g += "M" + moPt(0, j) + "L" + moPt(18, j);
     s += '<path class="grid" d="' + g + '"/>';
     const rug = (x0, y0, x1, y1, c) => moPoly([[x0, y0, 0.005], [x1, y0, 0.005], [x1, y1, 0.005], [x0, y1, 0.005]], c);
     s += rug(1.0, 2.8, 4.25, 5.2, "rug-blue") + rug(0.3, 6.35, 17.7, 7.65, "rug-lobby") + rug(1.3, 9.3, 4.9, 12.2, "rug-lav") + rug(7.0, 10.25, 10.8, 12.9, "rug-blue") + rug(13.5, 10.35, 16.3, 12.85, "rug-mint") + rug(13.2, 1.3, 17.6, 4.9, "rug-red");
+    s += pools.map(([x, y]) => { const [px, py] = moP(x, y, 0); return '<ellipse class="mo-pool mo-flick" cx="' + moF(px) + '" cy="' + moF(py) + '" rx="60" ry="30" fill="url(#mo-gpool)"/>'; }).join("");
     const WH = 2.6;
     [[-0.22, 6, "blue"], [6, 12, "mint"], [12, 18, "cyan"]].forEach(([a, b, c]) => { s += moBoxSvg(a, -0.22, 0, b - a, 0.22, WH, { t: "cap-" + c, l: "w-" + c, r: "w-" + c }); });
     // dinding belakang: 3 TV berita, papan tulis grafik batang, layar pie kepemilikan
-    [[0.8, 2.25, "tv"], [2.45, 3.9, "tv mint"], [4.1, 5.55, "tv"]].forEach(([a, b, c]) => {
+    s += '<g id="mo-tv">';
+    [[0.8, 2.25, "tv"], [2.45, 3.9, "tv mint"], [4.1, 5.55, "tv"]].forEach(([a, b, c], i) => {
       s += moQ(false, 0.004, a - 0.07, b + 0.07, 0.98, 2.07, "c-bg") + moQ(false, 0.008, a, b, 1.05, 2.0, c + " glow");
-      for (let k = 0; k < 3; k++) { const v = 1.78 - k * 0.22; s += moL(false, 0.01, [[a + 0.14, v], [b - 0.14 - (k % 2) * 0.4, v]], "ln" + (k ? " thin" : "")); } });
+      for (let k = 0; k < 3; k++) { const v = 1.78 - k * 0.22; s += moL(false, 0.01, [[a + 0.14, v], [b - 0.14 - (k % 2) * 0.4, v]], "ln" + (k ? " thin" : "")); }
+      // ticker berita: teks judul topik teratas bergulir pelan di pita bawah layar
+      s += moWallG(0.011, '<clipPath id="mo-tc' + i + '"><rect x="' + moN(a) + '" y="-1.27" width="' + moN(b - a) + '" height=".21"/></clipPath><rect class="mo-tkb" x="' + moN(a) + '" y="-1.27" width="' + moN(b - a) + '" height=".21"/>' +
+        '<g clip-path="url(#mo-tc' + i + ')"><g class="mo-tick" style="--ph:' + moN(-i / 3) + '"><text class="mo-tkt" x="' + moN(a + 0.1) + '" y="-1.115"></text><text class="mo-tkt" x="' + moN(a + 0.1) + '" y="-1.115"></text></g></g>');
+      s += moQ(false, 0.013, a, b, 1.05, 2.0, "mo-flash red"); });
+    s += "</g>";
     s += moQ(false, 0.004, 8.9, 11.5, 0.9, 2.2, "c-muted") + moQ(false, 0.008, 8.97, 11.43, 0.96, 2.14, "board");
-    [0.3, 0.52, 0.42, 0.72, 0.9].forEach((h, i) => { const u = 9.25 + i * 0.42; s += moQ(false, 0.01, u, u + 0.26, 1.08, 1.08 + h, i % 2 ? "c-blue" : "c-mint"); });
+    s += moWallG(0.01, '<g id="mo-board">' + moBoardSvg(null) + "</g>");
     s += moL(false, 0.012, [[9.2, 1.06], [11.25, 1.06]], "ln dark thin") + moL(false, 0.012, [[9.3, 1.5], [9.8, 1.62], [10.3, 1.55], [10.8, 1.86], [11.2, 2.0]], "ln peach thin");
     s += moQ(false, 0.004, 12.75, 14.95, 0.85, 2.15, "c-bg") + moQ(false, 0.008, 12.82, 14.88, 0.92, 2.08, "scr cyan glow");
-    [[0, 0.42, "c-cyan"], [0.42, 0.66, "c-blue"], [0.66, 0.85, "c-mint"], [0.85, 1, "c-peach"]].forEach(([a, b, c]) => {
-      const pts = [[13.55, 0.012, 1.5]]; for (let t = a; t <= b + 1e-9; t += 0.02) { const an = Math.PI / 2 - t * 2 * Math.PI; pts.push([13.55 + 0.48 * Math.cos(an), 0.012, 1.5 + 0.48 * Math.sin(an)]); } s += moPoly(pts, c); });
+    s += moWallG(0.012, '<g class="mo-pie">' + [[0, 0.42, "c-cyan"], [0.42, 0.66, "c-blue"], [0.66, 0.85, "c-mint"], [0.85, 1, "c-peach"]].map(([a, b, c]) => {
+      const pts = [[13.55, -1.5]]; for (let t = a; t <= b + 1e-9; t += 0.02) { const an = Math.PI / 2 - t * 2 * Math.PI; pts.push([13.55 + 0.48 * Math.cos(an), -1.5 - 0.48 * Math.sin(an)]); }
+      return '<polygon class="' + c + '" points="' + pts.map((q) => moN(q[0]) + "," + moN(q[1])).join(" ") + '"/>'; }).join("") + "</g>");
     [["c-cyan", 1.82], ["c-blue", 1.6], ["c-mint", 1.38], ["c-peach", 1.16]].forEach(([c, v]) => { s += moQ(false, 0.012, 14.2, 14.32, v - 0.06, v + 0.06, c) + moL(false, 0.012, [[14.42, v], [14.75, v]], "ln thin"); });
     s += moQ(false, 0.004, 15.3, 17.5, 0.95, 2.05, "c-bg") + moQ(false, 0.008, 15.37, 17.43, 1.02, 1.98, "scr glow") + moL(false, 0.012, [[15.5, 1.2], [15.9, 1.45], [16.3, 1.35], [16.7, 1.7], [17.25, 1.8]], "ln cyan");
+    s += '<g id="mo-ownf">' + moQ(false, 0.014, 12.82, 14.88, 0.92, 2.08, "mo-flash cyan") + moQ(false, 0.014, 15.37, 17.43, 1.02, 1.98, "mo-flash cyan") + "</g>";
     [[0, 6, "blue"], [6, 8, "lobby"], [8, 14, "lav"]].forEach(([a, b, c]) => { s += moBoxSvg(-0.22, a, 0, 0.22, b - a, WH, { t: "cap-" + c, l: "w-" + c, r: "w-" + c }); });
     // dinding kiri: jendela, pintu masuk lobi
     [[1.0, 2.4], [3.4, 4.8], [9.0, 10.4], [11.6, 13.0]].forEach(([a, b]) => { s += moQ(true, 0.004, a, b, 0.95, 2.15, "win") + moL(true, 0.008, [[(a + b) / 2, 0.95], [(a + b) / 2, 2.15]], "ln thin") + moL(true, 0.008, [[a, 1.55], [b, 1.55]], "ln thin"); });
     s += moQ(true, 0.004, 6.35, 7.65, 0, 1.95, "c-bg") + moQ(true, 0.008, 6.45, 6.97, 0.06, 1.86, "win") + moQ(true, 0.008, 7.03, 7.55, 0.06, 1.86, "win");
-    s += moOrder(O).map((o) => o.s).join("") + '</g><g id="mo-ov"></g>';
+    const [bx, by] = moP(15.3, 6, 1.35);
+    s += moOrder(O).map((o) => o.s).join("") + '</g><g id="mo-fx"><path id="mo-dim" fill-rule="evenodd" d="M0 0"/><polygon id="mo-out" points="0,0"/><g id="mo-lines"></g>' +
+      '<g id="mo-badge" class="mo-badge" data-go="ownership" transform="translate(' + moF(bx) + " " + moF(by) + ')" style="display:none"><g class="mo-bdg-in"><circle r="9.5"/><text y="4.4" text-anchor="middle">!</text></g></g>' +
+      '<g id="mo-env" opacity="0"><rect class="c-text" x="-9" y="-6.5" width="18" height="13" rx="2.2"/><path class="mo-env-v" d="M-8.4 -5.6 L0 1 L8.4 -5.6"/></g></g><g id="mo-ov"></g>';
     return s;
   }
 
@@ -4768,29 +4904,369 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
   }
   function moFeedItems() {
     const D = MO.D, E = [];
-    if (D.live) { const n = Array.isArray(D.live.topics) ? D.live.topics.length : 0; E.push({ t: moMs(D.live.updated), v: "news", c: "blue", tx: moT("Berita: " + n + " topik diperbarui", "News: " + n + " topics refreshed") }); }
-    ((D.riset && D.riset.items) || []).slice().sort((a, b) => moMs(b.at) - moMs(a.at)).slice(0, 2).forEach((x) => E.push({ t: moMs(x.at), v: "research", c: "mint", tx: moT("Riset: laporan " + x.kode + " selesai", "Research: " + x.kode + " report done") }));
-    if (D.fng && D.fng.composite) { const sc = Math.round(D.fng.composite.score), zi = Math.min(4, Math.max(0, Math.floor(sc / 20))); E.push({ t: moMs(D.fng.generated_at), v: "psych", c: "lav", tx: moT("Psikologi: Fear & Greed " + sc + " (" + MO_ZN.id[zi] + ")", "Psychology: Fear & Greed " + sc + " (" + MO_ZN.en[zi] + ")") }); }
-    if (D.kom && D.kom.asOf) E.push({ t: moMs(D.kom.asOf), v: "macro", c: "peach", tx: moT("Makro: harga komoditas diperbarui", "Macro: commodity prices refreshed") });
-    if (D.macro && D.macro.updated) E.push({ t: moMs(D.macro.updated), d: true, v: "macro", c: "blue", tx: moT("Makro: indikator harian diperbarui", "Macro: daily indicators refreshed") });
-    if (D.own) E.push({ t: moMs(D.own.at), v: "ownership", c: "cyan", tx: moT("Kepemilikan: data KSEI " + moMonY(D.own.periode) + " diimpor", "Ownership: KSEI " + moMonY(D.own.periode) + " data imported") });
-    return E.filter((e) => Number.isFinite(e.t)).sort((a, b) => b.t - a.t).slice(0, 5);
+    if (D.live) { const n = Array.isArray(D.live.topics) ? D.live.topics.length : 0, t = moMs(D.live.updated); E.push({ k: "news|" + t, t, v: "news", c: "blue", tx: moT("Berita: " + n + " topik diperbarui", "News: " + n + " topics refreshed") }); }
+    if (MO.brk) E.push({ k: "brk|" + MO.brk.id, t: MO.brk.t, v: "news", c: "red", tx: moT("Berita baru: ", "Breaking: ") + MO.brk.title });
+    ((D.riset && D.riset.items) || []).slice().sort((a, b) => moMs(b.at) - moMs(a.at)).slice(0, 2).forEach((x) => E.push({ k: "res|" + x.id, t: moMs(x.at), v: "research", c: "mint", tx: moT("Riset: laporan " + x.kode + " selesai", "Research: " + x.kode + " report done") }));
+    if (D.fng && D.fng.composite) { const sc = Math.round(D.fng.composite.score), zi = Math.min(4, Math.max(0, Math.floor(sc / 20))), t = moMs(D.fng.generated_at); E.push({ k: "fng|" + t + "|" + sc, t, v: "psych", c: "lav", tx: moT("Psikologi: Fear & Greed " + sc + " (" + MO_ZN.id[zi] + ")", "Psychology: Fear & Greed " + sc + " (" + MO_ZN.en[zi] + ")") }); }
+    if (D.kom && D.kom.asOf) { const t = moMs(D.kom.asOf); E.push({ k: "kom|" + t, t, v: "macro", c: "peach", tx: moT("Makro: harga komoditas diperbarui", "Macro: commodity prices refreshed") }); }
+    if (D.macro && D.macro.updated) { const t = moMs(D.macro.updated); E.push({ k: "mac|" + t, t, d: true, v: "macro", c: "blue", tx: moT("Makro: indikator harian diperbarui", "Macro: daily indicators refreshed") }); }
+    if (MO.rel) E.push({ k: "rel|" + MO.rel.t, t: MO.rel.t + 1, v: "macro", c: "blue", tx: moT("Makro: rilis ", "Macro: new ") + MO.rel.n.map((x) => x[moLang() === "en" ? 1 : 0]).join(", ") });
+    if (D.own) E.push({ k: "own|" + D.own.id, t: moMs(D.own.at), v: "ownership", c: "cyan", tx: moT("Kepemilikan: data KSEI " + moMonY(D.own.periode) + " diimpor", "Ownership: KSEI " + moMonY(D.own.periode) + " data imported") });
+    return E.filter((e) => Number.isFinite(e.t) && !MO.gate.has(e.k)).sort((a, b) => b.t - a.t).slice(0, 5);
+  }
+  // Perubahan pemegang ≥5% (masuk, keluar, atau porsinya berubah) antara dua impor KSEI.
+  function moOwnChg(a, b) {
+    if (!a || !b || !a.emiten || !b.emiten) return 0;
+    const M = (d) => { const m = new Map(); d.emiten.forEach((e) => (e.pemegang || []).forEach((h) => m.set(e.ticker + "|" + h.nama, +h.persen || 0))); return m; };
+    const A = M(a), B = M(b); let n = 0; new Set([...A.keys(), ...B.keys()]).forEach((k) => { const x = A.get(k) || 0, y = B.get(k) || 0; if ((x >= 5 || y >= 5) && Math.abs(x - y) >= 0.005) n++; });
+    return n;
   }
   async function moLoad() {
-    const g = (u) => getJSON(u).catch(() => null);
-    const [live, riset, macro, fng, kom] = await Promise.all([g("data/live.json"), g("data/riset/index.json"), g("data/macro_live.json"), g("data/fng.json"), g("data/komoditas.json")]);
-    let own = null;
-    try { const all = await owIDB.all(); own = (all || []).filter((x) => x && x.periode && x.id !== "server" && !String(x.id).startsWith("foto|")).sort((a, b) => (a.periode < b.periode ? 1 : -1))[0] || null; } catch (e) {}
-    MO.D = { live, riset, macro, fng, kom, own }; moRender();
+    if (MO.loading) return; MO.loading = true; MO.loadedAt = Date.now();
+    try {
+      const g = (u) => getJSON(u).catch(() => null);
+      const [live, riset, macro, fng, kom] = await Promise.all([g("data/live.json"), g("data/riset/index.json"), g("data/macro_live.json"), g("data/fng.json"), g("data/komoditas.json")]);
+      let own = null, ownChg = 0;
+      try { const all = await owIDB.all(), L = (all || []).filter((x) => x && x.periode && x.id !== "server" && !String(x.id).startsWith("foto|")).sort((a, b) => (a.periode < b.periode ? 1 : -1));
+        own = L[0] || null; const pv = own && L.find((x) => x !== own && +x.ambang === +own.ambang && x.periode < own.periode); ownChg = pv ? moOwnChg(own.doc, pv.doc) : 0; } catch (e) {}
+      MO.D = { live, riset, macro, fng, kom, own, ownChg }; moDetect(); moRender();
+    } finally { MO.loading = false; }
   }
 
-  // ---------- tampilan ----------
-  function moGauge(score) {
+  // ===================== Motion: token, easing, jam animasi tunggal =====================
+  const moRM = matchMedia("(prefers-reduced-motion: reduce)");
+  const moReduced = () => moRM.matches;
+  const moSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const moOfficeOn = () => { const v = $("view-office"); return !!v && !v.hidden; };
+  const MOTION = (() => {
+    let T = null, E = null;
+    const bez = (x1, y1, x2, y2) => { const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      const X = (t) => ((ax * t + bx) * t + cx) * t, Y = (t) => ((ay * t + by) * t + cy) * t, dX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+      return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dX(t); if (Math.abs(d) < 1e-6) break; t -= (X(t) - x) / d; } return Y(Math.min(1, Math.max(0, t))); }; };
+    function load() {
+      const cs = getComputedStyle(document.documentElement);
+      const ms = (n, d) => { const v = cs.getPropertyValue(n).trim(); return !v ? d : /ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000; };
+      const cb = (n, d) => { const m = cs.getPropertyValue(n).match(/cubic-bezier\(([^)]+)\)/), a = m ? m[1].split(",").map(Number) : d; return bez(a[0], a[1], a[2], a[3]); };
+      T = { fast: ms("--dur-fast", 150), base: ms("--dur-base", 300), slow: ms("--dur-slow", 600), camera: ms("--dur-camera", 700), gauge: ms("--dur-gauge", 800), draw: ms("--dur-draw", 900), fly: ms("--dur-fly", 900),
+        intro: ms("--dur-intro", 1500), xfade: ms("--dur-xfade", 400), flash: ms("--dur-flash", 400), pulse: ms("--dur-pulse", 500), stagger: ms("--stagger", 80), gap: ms("--event-gap", 500), meet: ms("--dur-meet", 3600) };
+      E = { out: cb("--ease-out", [0.22, 1, 0.36, 1]), inout: cb("--ease-inout", [0.65, 0, 0.35, 1]) };
+    }
+    return { get T() { if (!T) load(); return T; }, get E() { if (!E) load(); return E; } };
+  })();
+  // Satu requestAnimationFrame untuk semua animasi JS; berhenti saat tab tersembunyi atau Market Office tidak tampil.
+  const AnimationClock = {
+    subs: new Set(), raf: 0, last: 0, wt: 0, wn: 0, bad: 0, q: 0,
+    add(fn) { this.subs.add(fn); this.sync(); return () => this.subs.delete(fn); },
+    running() { return !document.hidden && moOfficeOn(); },
+    sync() {
+      if (this.running() && this.subs.size) { if (!this.raf) { this.last = performance.now(); this.wt = this.wn = 0; this.raf = requestAnimationFrame(this.tick); } }
+      else if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+      const svg = $("mo-svg"); if (svg) svg.classList.toggle("mo-paused", !this.running());
+    },
+    tick: (now) => {
+      const C = AnimationClock; C.raf = 0; if (!C.running()) return;
+      const dt = Math.min(100, now - C.last); C.last = now;
+      if (dt > 0) C.watch(dt);
+      C.subs.forEach((fn) => { if (fn(dt, now) === false) C.subs.delete(fn); });
+      if (C.subs.size) C.raf = requestAnimationFrame(C.tick);
+    },
+    // Turunkan kualitas bila FPS per jendela 1 detik < 45 dua kali berturut-turut.
+    watch(dt) { if (!AmbientEffects.on || this.q >= 2) return; this.wt += dt; this.wn++; if (this.wt < 1000) return;
+      this.bad = this.wn * 1000 / this.wt < 45 ? this.bad + 1 : 0; this.wt = this.wn = 0; if (this.bad >= 2) { this.bad = 0; this.q++; AmbientEffects.quality(this.q); } },
+  };
+  document.addEventListener("visibilitychange", () => AnimationClock.sync());
+  // tweens: helper durasi + easing, termasuk count-up angka
+  const Tweens = {
+    run(dur, ease, fn) {
+      return new Promise((res) => {
+        if (moReduced() || dur <= 0 || !AnimationClock.running()) { fn(1); res(); return; }
+        let t = 0; if (fn(0) === false) { res(); return; }
+        AnimationClock.add((dt) => { t += dt; const k = Math.min(1, t / dur); if (fn(ease(k)) === false || k >= 1) { res(); return false; } });
+      });
+    },
+    num(el, from, to, dur) {
+      if (!el) return Promise.resolve(); const id = (el._tw = (el._tw || 0) + 1);
+      return this.run(dur, MOTION.E.out, (k) => { if (el._tw !== id) return false; el.textContent = Math.round(from + (to - from) * k); });
+    },
+  };
+
+  // ===================== Kamera: pan/zoom halus, inertia, terbang ke ruangan =====================
+  const moRoomZ = (r) => (r.y0 === 0 ? 2.6 : 2.0);
+  function moRoomHex(r) { const h = moRoomZ(r); return [moP(r.x0, r.y0, h), moP(r.x1, r.y0, h), moP(r.x1, r.y0, 0), moP(r.x1, r.y1, 0), moP(r.x0, r.y1, 0), moP(r.x0, r.y1, h)]; }
+  const moBaseVB = () => (matchMedia("(min-width: 1024px)").matches ? [0, 10, 1224, 680] : [0, 10, 1104, 680]);
+  const CameraController = {
+    cx: 0, cy: 0, z: 1, fly: 0, vel: null,
+    full() { const [X, Y, W, H] = MO.vb0; return { cx: X + W / 2, cy: Y + H / 2, z: 1 }; },
+    clamp(c) {
+      const [X, Y, W, H] = MO.vb0; c.z = Math.min(2.2, Math.max(0.6, c.z)); const w = W / c.z, h = H / c.z;
+      c.cx = w >= W ? X + W / 2 : Math.min(X + W - w / 2, Math.max(X + w / 2, c.cx));
+      c.cy = h >= H ? Y + H / 2 : Math.min(Y + H - h / 2, Math.max(Y + h / 2, c.cy)); return c;
+    },
+    set(cx, cy, z) {
+      const c = this.clamp({ cx, cy, z }), [, , W, H] = MO.vb0; this.cx = c.cx; this.cy = c.cy; this.z = c.z;
+      const w = W / c.z, h = H / c.z; MO.vb = [c.cx - w / 2, c.cy - h / 2, w, h];
+      const svg = $("mo-svg"); svg.setAttribute("viewBox", MO.vb.map(moF).join(" ")); svg.classList.toggle("grab", c.z > 1.001);
+    },
+    flyTo(t, dur, ease) {
+      this.vel = null; const f = this.clamp({ ...t }), a = { cx: this.cx, cy: this.cy, z: this.z }, id = ++this.fly;
+      return Tweens.run(dur, ease || MOTION.E.inout, (k) => { if (id !== this.fly) return false;
+        this.set(a.cx + (f.cx - a.cx) * k, a.cy + (f.cy - a.cy) * k, Math.exp(Math.log(a.z) + (Math.log(f.z) - Math.log(a.z)) * k)); });
+    },
+    zoomAt(f, ux, uy) { this.fly++; this.vel = null; const z = Math.min(2.2, Math.max(0.6, this.z * f)), k = this.z / z; this.set(ux + (this.cx - ux) * k, uy + (this.cy - uy) * k, z); },
+    zoomBy(f) { return this.flyTo({ cx: this.cx, cy: this.cy, z: this.z * f }, MOTION.T.base, MOTION.E.out); },
+    toUser(x, y) { const m = $("mo-svg").getScreenCTM(); if (!m) return [this.cx, this.cy]; const p = new DOMPoint(x, y).matrixTransform(m.inverse()); return [p.x, p.y]; },
+    upp() { const m = $("mo-svg").getScreenCTM(); return m && m.a ? 1 / m.a : 1; },
+    roomTarget(r) {
+      const P = moRoomHex(r), xs = P.map((p) => p[0]), ys = P.map((p) => p[1]), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys), [, , W, H] = MO.vb0;
+      return { cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2, z: Math.max(1, Math.min(W / (bw * 1.3), H / (bh * 1.3))) };
+    },
+    // Inertia setelah drag: kecepatan meluruh eksponensial (konstanta waktu = --dur-base).
+    coast(vx, vy) {
+      if (moReduced()) return; this.vel = [vx, vy]; const id = this.fly;
+      AnimationClock.add((dt) => { const v = this.vel; if (!v || id !== this.fly) return false; this.set(this.cx + v[0] * dt, this.cy + v[1] * dt, this.z);
+        const d = Math.exp(-dt / MOTION.T.base); v[0] *= d; v[1] *= d; if (Math.hypot(v[0], v[1]) < 0.004) { this.vel = null; return false; } });
+    },
+  };
+  // Fokus ruangan: ruangan lain diredupkan, ruangan aktif diberi outline aksen berdenyut.
+  function moFocus(k) {
+    const fx = $("mo-fx"), r = k && MO_ROOMS.find((x) => x.k === k); if (!fx) return;
+    if (!r) { fx.classList.remove("mo-focus"); MO.focus = null; return; }
+    const hex = moRoomHex(r), fl = [moP(r.x0, r.y0, 0), moP(r.x1, r.y0, 0), moP(r.x1, r.y1, 0), moP(r.x0, r.y1, 0)];
+    $("mo-dim").setAttribute("d", "M-3000 -3000H5000V5000H-3000Z M" + hex.map((p) => moF(p[0]) + " " + moF(p[1])).join(" L") + "Z");
+    $("mo-out").setAttribute("points", fl.map((p) => moF(p[0]) + "," + moF(p[1])).join(" ")); $("mo-out").setAttribute("class", "ac-" + r.ac);
+    fx.classList.add("mo-focus"); MO.focus = k;
+  }
+
+  // ===================== Hologram Command Lobby =====================
+  const HologramEffect = {
+    meetOn: false,
+    meet(on) { this.meetOn = on; const h = $("mo-holo"); if (h) h.classList.toggle("meet", on); },
+    pulse() { const h = $("mo-holo"); if (!h || moReduced()) return; h.classList.remove("pulse"); h.getBoundingClientRect(); h.classList.add("pulse"); setTimeout(() => h.classList.remove("pulse"), MOTION.T.slow); },
+    rate() { return (this.meetOn ? 9 : 3) * (AnimationClock.q ? 0.5 : 1); },
+    origin() { const [x, y] = moP(9, 7, 0.6); return [x, y - 6]; },
+  };
+
+  // ===================== Efek ambient: layar, lampu, tanaman (CSS) + debu & partikel hologram (canvas) =====================
+  const AmbientEffects = {
+    on: false, dust: [], holo: [], acc: 0, cv: null, ctx: null, cw: 0, ch: 0, dpr: 1, col: null, todT: 0,
+    init() {
+      const svg = $("mo-svg"), rnd = (a, b) => a + Math.random() * (b - a), per = (sel, a, b) => svg.querySelectorAll(sel).forEach((el) => { const p = rnd(a, b); el.style.setProperty("--p", p.toFixed(2) + "s"); el.style.setProperty("--ph", (-rnd(0, p)).toFixed(2) + "s"); });
+      svg.querySelectorAll(".scr").forEach((el) => el.classList.add("mo-amb"));
+      per(".scr", 3, 5); per(".mo-sway", 4, 6); per(".mo-flick", 5, 8);
+      svg.querySelectorAll(".mo-sway").forEach((el) => el.style.setProperty("--a", rnd(1, 2).toFixed(2) + "deg"));
+      svg.querySelectorAll(".mo-mac").forEach((el) => el.setAttribute("pathLength", "1"));
+      this.cv = $("mo-pt"); this.ctx = this.cv.getContext("2d");
+      const st = getComputedStyle($("mo-stage")); this.col = { dust: st.getPropertyValue("--mo-text").trim() || "white", holo: st.getPropertyValue("--mo-cyan").trim() || "white" };
+      if (window.ResizeObserver) new ResizeObserver(() => this.resize()).observe(svg); this.resize();
+      this.tod(); this.todT = setInterval(() => this.tod(), 60e3);
+      moRM.addEventListener("change", () => this.start());
+      this.start();
+    },
+    // Siklus siang-malam mengikuti jam WIB: jendela biru gelap malam, hangat sore.
+    tod() { const h = moJkt(Date.now()).getUTCHours(), k = h >= 18 || h < 5 ? "night" : h >= 15 ? "dusk" : h < 7 ? "dawn" : "day", svg = $("mo-svg");
+      ["night", "dusk", "dawn", "day"].forEach((x) => svg.classList.toggle("tod-" + x, x === k)); },
+    // q1: denyut sidebar statis + debu 12; q2: loop SVG dijeda + partikel mati.
+    quality(q) { document.documentElement.classList.toggle("mo-q1", q >= 1); $("mo-svg").classList.toggle("mo-lite", q >= 2); this.start(); },
+    nDust() { return AnimationClock.q >= 2 ? 0 : AnimationClock.q ? 12 : 30; },
+    start() {
+      const want = !moReduced() && AnimationClock.q < 2;
+      if (want && !this.on) { this.on = true; this.seed(); AnimationClock.add(this.frame); }
+      else if (!want && this.on) { this.on = false; this.clear(); }
+      else if (want) this.seed();
+    },
+    seed() { const n = this.nDust(); while (this.dust.length < n) this.dust.push(this.mk()); this.dust.length = n; },
+    mk() { const [X, Y, W, H] = MO.vb0; return { x: X + 40 + Math.random() * (W - 80), y: Y + 30 + Math.random() * (H - 60), vx: (Math.random() - 0.5) * 0.008, vy: -0.004 - Math.random() * 0.008, r: 0.8 + Math.random() * 1.3, a: 0.05 + Math.random() * 0.12, ph: Math.random() * 6.28 }; },
+    resize() { const svg = $("mo-svg"); if (!svg || !this.cv) return; this.dpr = Math.min(2, window.devicePixelRatio || 1); this.cw = svg.clientWidth; this.ch = svg.clientHeight;
+      this.cv.style.width = this.cw + "px"; this.cv.style.height = this.ch + "px"; this.cv.width = Math.round(this.cw * this.dpr); this.cv.height = Math.round(this.ch * this.dpr); },
+    clear() { if (this.ctx) this.ctx.clearRect(0, 0, this.cv.width, this.cv.height); this.holo.length = 0; },
+    frame: (dt, now) => {
+      const A = AmbientEffects; if (!A.on) { A.clear(); return false; }
+      const [X, Y, W, H] = MO.vb0;
+      A.dust.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; if (p.y < Y + 20) { p.y = Y + H - 30; p.x = X + 40 + Math.random() * (W - 80); } if (p.x < X) p.x = X + W; if (p.x > X + W) p.x = X; });
+      A.acc += dt * HologramEffect.rate() / 1000; const [ox, oy] = HologramEffect.origin();
+      while (A.acc >= 1) { A.acc -= 1; A.holo.push({ x: ox + (Math.random() - 0.5) * 22, y: oy, t: 0, life: 2000 + Math.random() * 1000, dx: (Math.random() - 0.5) * 0.008 }); }
+      A.holo = A.holo.filter((p) => (p.t += dt) < p.life); A.holo.forEach((p) => { p.y -= 0.03 * dt; p.x += p.dx * dt; });
+      // gambar
+      const c = A.ctx, v = MO.vb, s = Math.min(A.cw / v[2], A.ch / v[3]), ox2 = (A.cw - v[2] * s) / 2, oy2 = (A.ch - v[3] * s) / 2, d = A.dpr;
+      c.setTransform(d * s, 0, 0, d * s, d * (ox2 - v[0] * s), d * (oy2 - v[1] * s)); c.clearRect(v[0] - 50, v[1] - 50, v[2] + 100, v[3] + 100);
+      c.fillStyle = A.col.dust; A.dust.forEach((p) => { c.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(now / 1400 + p.ph)); c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); });
+      c.fillStyle = A.col.holo; const m = HologramEffect.meetOn ? 1 : 0.7;
+      A.holo.forEach((p) => { const k = p.t / p.life; c.globalAlpha = m * Math.sin(k * Math.PI) * 0.8; c.beginPath(); c.arc(p.x, p.y, 1.3, 0, 6.283); c.fill(); });
+      c.globalAlpha = 1;
+    },
+  };
+
+  // ===================== Koreografi event dari data (antrean: 1 efek besar sekaligus, jeda 500 ms) =====================
+  const MO_REL = { ihk: ["IHK", "CPI"], inti: ["Inflasi inti", "Core inflation"], birate: ["BI-Rate", "BI-Rate"], pmi: ["PMI", "PMI"], pdb: ["PDB", "GDP"], cadev: ["Cadangan devisa", "FX reserves"],
+    ikk: ["Keyakinan konsumen", "Consumer confidence"], nd: ["Neraca dagang", "Trade balance"], tpt: ["Pengangguran", "Unemployment"], apbn: ["APBN", "State budget"] };
+  function moSnap(D) {
+    const s = {};
+    if (D.live && Array.isArray(D.live.topics)) s.news = D.live.topics.map((t) => t.id);
+    if (D.fng && D.fng.composite) s.fng = Math.round(D.fng.composite.score);
+    if (D.riset && Array.isArray(D.riset.items)) s.riset = D.riset.items.map((x) => x.id);
+    if (D.macro && D.macro.id && D.macro.id.kpis) { s.macro = {}; Object.entries(D.macro.id.kpis).forEach(([k, v]) => { if (v && (v.freq === "m" || v.freq === "q")) s.macro[k] = String(v.period || ""); }); }
+    if (D.own) s.own = String(D.own.id) + "|" + (D.own.at || "");
+    return s;
+  }
+  const moResAsc = () => ((MO.D.riset && MO.D.riset.items) || []).slice().sort((a, b) => moMs(a.at) - moMs(b.at));
+  function moDetect() {
+    const D = MO.D, cur = moSnap(D);
+    let prev = MO.snap; if (!prev) { try { prev = JSON.parse(localStorage.getItem("destranomic.moSeen") || "null"); } catch (e) {} }
+    const next = Object.assign({}, prev || {}, cur); MO.snap = next; try { localStorage.setItem("destranomic.moSeen", JSON.stringify(next)); } catch (e) {}
+    if (!prev) return;
+    const rooms = [], C = EventChoreographer;
+    if (cur.news && prev.news) { const old = new Set(prev.news), top = D.live.topics.slice(0, 3).find((t) => !old.has(t.id));
+      if (top) { const t = Math.max(...(top.sources || []).map((x) => moMs(x.time)).filter(Number.isFinite), moMs(D.live.updated));
+        MO.brk = { id: top.id, t, title: (top.tickers && top.tickers[0] ? top.tickers[0] + ": " : "") + top.title };
+        C.push({ type: "news", feed: ["brk|" + top.id, "news|" + moMs(D.live.updated)], run: FX.news }); rooms.push("news"); } }
+    if (cur.fng != null && prev.fng != null && cur.fng !== prev.fng) {
+      MO.fgHold = prev.fng; const t = moMs(D.fng.generated_at);
+      C.push({ type: "fng", from: prev.fng, to: cur.fng, feed: ["fng|" + t + "|" + cur.fng], run: FX.fng }); rooms.push("psych"); }
+    if (cur.riset && prev.riset) { const old = new Set(prev.riset), asc = moResAsc(), nw = asc.filter((x) => !old.has(x.id));
+      if (nw.length) { MO.boardHold = asc.filter((x) => old.has(x.id)).slice(-5).map((x) => x.id);
+        C.push({ type: "riset", ids: asc.slice(-5).map((x) => x.id), feed: nw.map((x) => "res|" + x.id), run: FX.riset }); rooms.push("research"); } }
+    if (cur.macro && prev.macro) { const ch = Object.keys(cur.macro).filter((k) => prev.macro[k] && prev.macro[k] !== cur.macro[k]);
+      if (ch.length) { const t = moMs(D.macro.updated); MO.rel = { t, n: ch.map((k) => MO_REL[k] || [k, k]) };
+        C.push({ type: "macro", feed: ["rel|" + t, "mac|" + t], run: FX.macro }); rooms.push("macro"); } }
+    if (cur.own && prev.own && cur.own !== prev.own && D.ownChg > 0) {
+      MO.badgeHold = true; C.push({ type: "own", feed: ["own|" + D.own.id], run: FX.own }); rooms.push("ownership"); }
+    if (rooms.length >= 2) C.push({ type: "meet", rooms, run: FX.meet });
+  }
+  function moRelease(ev) { if (!ev.feed || !ev.feed.length) return; ev.feed.forEach((k) => MO.gate.delete(k)); ev.feed = []; moFeedPaint(); }
+  const EventChoreographer = {
+    q: [], busy: false,
+    push(ev) { (ev.feed || []).forEach((k) => MO.gate.add(k)); this.q.push(ev); this.kick(); },
+    kick() {
+      if (this.busy || !this.q.length || !MO.introDone || !moOfficeOn() || MO.nav) return;
+      this.busy = true; const ev = this.q.shift();
+      Promise.resolve().then(() => ev.run(ev)).catch(() => {}).then(() => { moRelease(ev); return moSleep(MOTION.T.gap); }).then(() => { this.busy = false; this.kick(); });
+    },
+  };
+  function moFlash(sel, cls, dur) { document.querySelectorAll(sel).forEach((el) => { el.classList.remove(cls); el.getBoundingClientRect(); el.classList.add(cls); }); setTimeout(() => document.querySelectorAll(sel).forEach((el) => el.classList.remove(cls)), dur); }
+  function moEnvelope() {
+    const g = $("mo-env"), [ax, ay] = moP(3.2, 0.2, 1.55), [ox, oy] = HologramEffect.origin(), bx = ox, by = oy - 40, cx = (ax + bx) / 2, cy = Math.min(ay, by) - 110;
+    return Tweens.run(MOTION.T.fly, MOTION.E.inout, (k) => { const u = 1 - k, x = u * u * ax + 2 * u * k * cx + k * k * bx, y = u * u * ay + 2 * u * k * cy + k * k * by;
+      g.setAttribute("transform", "translate(" + moF(x) + " " + moF(y) + ") scale(" + (0.7 + Math.sin(k * Math.PI) * 0.5).toFixed(2) + ") rotate(" + moF((0.5 - k) * 24) + ")");
+      g.setAttribute("opacity", Math.min(1, Math.min(k, 1 - k) * 8).toFixed(2)); }).then(() => g.setAttribute("opacity", "0"));
+  }
+  function moMacroDraw() {
+    const L = [...document.querySelectorAll("#mo-svg .mo-mac")]; if (!L.length || moReduced()) return Promise.resolve();
+    L.forEach((el) => { el.style.strokeDasharray = "1 1"; el.style.strokeDashoffset = "1"; });
+    return Tweens.run(MOTION.T.draw, MOTION.E.inout, (k) => L.forEach((el) => { el.style.strokeDashoffset = (1 - k).toFixed(3); })).then(() => L.forEach((el) => { el.style.strokeDasharray = ""; el.style.strokeDashoffset = ""; }));
+  }
+  async function moBoardGrow(ids) {
+    const g = $("mo-board"), old = MO.boardIds || [];
+    if (!g || moReduced()) { MO.boardHold = null; moBoardSync(); return; }
+    const shift = old.length >= 5 && ids.length >= 5 && ids[ids.length - 1] !== old[old.length - 1];
+    if (shift) { const B = g.querySelectorAll(".mo-bb"); B.forEach((b, i) => { b.classList.add("shift"); if (i === 0) b.classList.add("gone"); }); await moSleep(MOTION.T.slow); }
+    MO.boardHold = null; MO.boardIds = ids.slice(); g.innerHTML = moBoardSvg(ids, true); await moSleep(MOTION.T.slow);
+    g.querySelectorAll(".grow").forEach((b) => b.classList.remove("grow"));
+  }
+  function moBoardSync() {
+    const g = $("mo-board"); if (!g) return; const ids = MO.boardHold || moResAsc().slice(-5).map((x) => x.id);
+    if (!ids.length || MO.boardIds && MO.boardIds.join() === ids.join()) return; MO.boardIds = ids.slice(); g.innerHTML = moBoardSvg(ids);
+  }
+  function moBadgeSync(pop) {
+    const b = $("mo-badge"); if (!b) return; const own = MO.D.own; let ack = ""; try { ack = localStorage.getItem("destranomic.moOwnAck") || ""; } catch (e) {}
+    const on = !!own && MO.D.ownChg > 0 && ack !== String(own.id) && !MO.badgeHold;
+    b.style.display = on ? "" : "none"; b.setAttribute("tabindex", on ? "0" : "-1"); b.setAttribute("role", "link");
+    if (on) b.setAttribute("aria-label", moT(MO.D.ownChg + " perubahan pemegang ≥5% di data KSEI " + moMonY(own.periode) + ". Buka Kepemilikan", MO.D.ownChg + " changes among ≥5% holders in KSEI " + moMonY(own.periode) + " data. Open Ownership"));
+    if (on && pop && !moReduced()) { b.classList.remove("pop"); b.getBoundingClientRect(); b.classList.add("pop"); }
+  }
+  async function moMeet(rooms) {
+    const svg = $("mo-svg"), g = $("mo-lines"), [hx, hy] = HologramEffect.origin(), ty = hy - 40;
+    g.innerHTML = rooms.map((k) => { const r = MO_ROOMS.find((x) => x.k === k); if (!r) return ""; const [x, y] = moP((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, 0.05);
+      return '<path class="mo-mline ac-' + r.ac + '" pathLength="1" d="M' + moF(x) + " " + moF(y) + " Q" + moF((x + hx) / 2) + " " + moF(Math.min(y, ty) - 50) + " " + moF(hx) + " " + moF(ty) + '"/>'; }).join("");
+    g.classList.remove("off"); svg.classList.add("mo-meet"); HologramEffect.meet(true);
+    await Tweens.run(MOTION.T.slow, MOTION.E.out, (k) => g.style.setProperty("--k", (1 - k).toFixed(3)));
+    await moSleep(MOTION.T.meet);
+    svg.classList.remove("mo-meet"); HologramEffect.meet(false); g.classList.add("off"); await moSleep(MOTION.T.slow); g.innerHTML = ""; g.classList.remove("off");
+  }
+  const FX = {
+    async news(ev) { if (!moReduced()) { moFlash("#mo-tv .mo-flash", "go", MOTION.T.flash * 3); await moSleep(MOTION.T.flash * 2); await moEnvelope(); } moRelease(ev); HologramEffect.pulse(); },
+    async fng(ev) { MO.fgHold = null; moRelease(ev); await moFgTween(ev.from, ev.to, true); },
+    async own(ev) { if (!moReduced()) moFlash("#mo-ownf .mo-flash", "go2", MOTION.T.pulse * 3); MO.badgeHold = false; moBadgeSync(true); moRelease(ev); if (!moReduced()) await moSleep(MOTION.T.pulse * 3); },
+    async macro(ev) { moRelease(ev); await moMacroDraw(); },
+    async riset(ev) { moRelease(ev); await moBoardGrow(ev.ids); },
+    async meet(ev) { await moMeet(ev.rooms); },
+  };
+
+  // ---------- tampilan: kartu Fear & Greed, Status Agen, Live Feed ----------
+  const moZone = (v) => Math.min(4, Math.max(0, Math.floor(v / 20)));
+  function moFgSkel() {
     const cx = 66, cy = 70, r = 52, P = (v, rr) => [cx + rr * Math.cos(Math.PI + v / 100 * Math.PI), cy + rr * Math.sin(Math.PI + v / 100 * Math.PI)];
     let s = '<svg viewBox="0 0 132 78" aria-hidden="true">';
     for (let i = 0; i < 5; i++) { const a = P(i * 20 + (i ? 1.3 : 0), r), b = P(i * 20 + 20 - (i < 4 ? 1.3 : 0), r); s += '<path d="M' + moF(a[0]) + " " + moF(a[1]) + " A" + r + " " + r + " 0 0 1 " + moF(b[0]) + " " + moF(b[1]) + '" fill="none" stroke="' + FG_COLORS[i] + '" stroke-width="12"/>'; }
-    if (score != null) { const n = P(Math.max(0, Math.min(100, score)), r - 17); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + moF(n[0]) + '" y2="' + moF(n[1]) + '" style="stroke:var(--mo-text)" stroke-width="3.4" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="5.5" style="fill:var(--mo-text)"/>'; }
-    return s + "</svg>";
+    s += '<line id="mo-fg-nd" x1="' + cx + '" y1="' + cy + '" x2="' + (cx - r + 17) + '" y2="' + cy + '" stroke-width="3.4" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="5.5" style="fill:var(--mo-text)"/></svg>';
+    $("mo-fg").innerHTML = '<p class="mo-k">Fear &amp; Greed</p><div class="mo-fg-row">' + s + '<div><b class="mo-fg-n" id="mo-fg-n">0</b><span class="mo-fg-z" id="mo-fg-z"></span><span class="mo-fg-d" id="mo-fg-d"></span></div></div>';
+  }
+  // Gambar jarum gauge kartu + monitor Psikologi pada nilai v.
+  function moFgNeedle(v) {
+    const n = $("mo-fg-nd"); if (n) { const a = Math.PI + Math.max(0, Math.min(100, v)) / 100 * Math.PI; n.setAttribute("x2", moF(66 + 35 * Math.cos(a))); n.setAttribute("y2", moF(70 + 35 * Math.sin(a))); n.style.stroke = FG_COLORS[moZone(v)]; }
+    const m = $("mo-psy-n"), G = MO.psyG; if (m && G) { const a = Math.PI - Math.max(0, Math.min(100, v)) / 100 * Math.PI; m.setAttribute("x2", moN(G.cu + G.L * Math.cos(a))); m.setAttribute("y2", moN(-G.cv - G.L * Math.sin(a))); m.style.stroke = FG_COLORS[moZone(v)]; m.style.strokeOpacity = "1"; }
+  }
+  function moFgLabel(v) { const z = moZone(v), n = $("mo-fg-n"); n.style.color = FG_COLORS[z]; $("mo-fg-z").textContent = MO_ZN[moLang()][z]; }
+  async function moFgTween(from, to, ev) {
+    const n = $("mo-fg-n"); if (!n) return; MO.fgTw = true; MO.fgShown = to;
+    await Promise.all([Tweens.run(ev ? MOTION.T.gauge : MOTION.T.slow, MOTION.E.out, (k) => moFgNeedle(from + (to - from) * k)),
+      Tweens.run(MOTION.T.slow, MOTION.E.out, (k) => { const v = Math.round(from + (to - from) * k); n.textContent = v; moFgLabel(v); })]);
+    MO.fgTw = false;
+  }
+  function moFgSync() {
+    if (!$("mo-fg-n")) moFgSkel();
+    const fg = MO.D.fng, sc = fg && fg.composite ? Math.round(fg.composite.score) : null, n = $("mo-fg-n");
+    $("mo-fg").setAttribute("aria-label", moT("Buka halaman Psikologi", "Open the Psychology page") + (sc != null ? " · Fear & Greed " + sc : ""));
+    n.hidden = sc == null; $("mo-fg-nd").style.visibility = sc == null ? "hidden" : "";
+    if (sc == null) { $("mo-fg-z").textContent = moT("Data belum tersedia", "No data yet"); $("mo-fg-d").textContent = ""; return; }
+    $("mo-fg-d").textContent = moT("data per ", "data as of ") + moDay(moMs(fg.as_of));
+    if (MO.fgTw) return;
+    if (!MO.introDone) { moFgNeedle(0); n.textContent = "–"; n.style.color = ""; $("mo-fg-z").textContent = ""; return; }
+    if (MO.fgHold != null) { moFgNeedle(MO.fgHold); n.textContent = MO.fgHold; moFgLabel(MO.fgHold); return; }
+    if (MO.fgShown !== sc) moFgTween(MO.fgShown == null ? 0 : MO.fgShown, sc, MO.fgShown != null); else { moFgNeedle(sc); n.textContent = sc; moFgLabel(sc); }
+  }
+  function moAgPaint(A) {
+    const box = $("mo-ag"); if (!box) return; box.hidden = false;
+    if (!$("mo-ag-a")) box.innerHTML = '<p class="mo-k" id="mo-ag-k"></p><div class="mo-ag-n"><span><b id="mo-ag-a">0</b><span id="mo-ag-al"></span></span><span><b id="mo-ag-i">0</b>idle</span></div><div class="mo-bar" id="mo-ag-bar" role="img"><i style="width:0%"></i></div><p id="mo-ag-o"></p><p id="mo-ag-t"></p>';
+    const act = A.filter((a) => a.st === "on").length, idle = A.length - act, orch = A.find((a) => a.k === "orch");
+    $("mo-ag-k").textContent = moT("Status agen", "Agent status"); $("mo-ag-al").textContent = moT("aktif", "active"); $("mo-ag-bar").setAttribute("aria-label", act + "/" + A.length);
+    $("mo-ag-o").textContent = "Orchestrator: " + orch.task; const t = $("mo-ag-t"); t.hidden = !Number.isFinite(orch.t);
+    if (Number.isFinite(orch.t)) t.textContent = moT("Update terakhir ", "Last update ") + (moSameDay(orch.t) ? moHM(orch.t) : moDay(orch.t) + ", " + moHM(orch.t)) + " WIB";
+    if (!MO.introDone) return;
+    [["mo-ag-a", act], ["mo-ag-i", idle]].forEach(([id, v]) => { const el = $(id), p = el.dataset.v == null ? 0 : +el.dataset.v; if (p !== v || el.dataset.v == null) { el.dataset.v = v; Tweens.num(el, p, v, MOTION.T.slow); } });
+    const bar = $("mo-ag-bar").firstElementChild, w = Math.round(act / A.length * 100), pw = bar.dataset.w == null ? 0 : +bar.dataset.w;
+    if (bar.dataset.w == null || pw !== w) { bar.dataset.w = w; bar.style.width = w + "%"; if (w > pw && !moReduced()) { bar.classList.remove("shim"); void bar.offsetWidth; bar.classList.add("shim"); setTimeout(() => bar.classList.remove("shim"), MOTION.T.slow * 2); } }
+  }
+  // Live Feed: item baru masuk dari atas, item lama bergeser turun (FLIP), yang terlama keluar dengan fade.
+  function moFeedPaint() {
+    const box = $("mo-feed"); if (!box) return;
+    if (!box.querySelector(".mo-k")) box.innerHTML = '<p class="mo-k">Live feed</p><ul></ul><p class="mo-empty"></p>';
+    const ul = box.querySelector("ul"), em = box.querySelector(".mo-empty"), F = moFeedItems();
+    em.hidden = !!F.length; em.textContent = moT("Belum ada aktivitas yang termuat.", "No activity loaded yet.");
+    const anim = MO.feedReady && !moReduced() && moOfficeOn(), old = new Map(), top = new Map();
+    [...ul.children].forEach((li) => { if (li.classList.contains("out")) return; old.set(li.dataset.k, li); top.set(li.dataset.k, li.getBoundingClientRect().top); });
+    const keep = new Set(F.map((e) => e.k));
+    old.forEach((li, k) => { if (keep.has(k)) return; if (!anim) { li.remove(); return; } li.style.top = li.offsetTop + "px"; li.classList.add("out"); setTimeout(() => li.remove(), MOTION.T.base); });
+    F.forEach((e) => {
+      let li = old.get(e.k); const html = '<button type="button" data-go="' + e.v + '"><span class="d mo-dot-' + e.c + '" aria-hidden="true"></span><span class="mo-tx">' + esc(e.tx) + "</span><time>" + esc(moWhen(e.t, e.d)) + "</time></button>";
+      if (!li) { li = document.createElement("li"); li.dataset.k = e.k; li.innerHTML = html; if (anim) { li.classList.add("in"); setTimeout(() => li.classList.remove("in"), MOTION.T.base + 50); } }
+      else if (li.innerHTML !== html) li.innerHTML = html;
+      ul.appendChild(li);
+    });
+    [...ul.querySelectorAll("li.out")].forEach((li) => ul.appendChild(li));
+    if (anim) old.forEach((li, k) => { if (!keep.has(k)) return; const d = top.get(k) - li.getBoundingClientRect().top; if (Math.abs(d) < 1) return;
+      li.style.transition = "none"; li.style.transform = "translateY(" + moF(d) + "px)"; void li.offsetWidth; li.style.transition = ""; li.style.transform = ""; });
+    MO.feedReady = true;
+  }
+  // Ticker layar TV: judul topik teratas dari data berita.
+  function moTickerSet() {
+    const T = MO.D.live && Array.isArray(MO.D.live.topics) ? MO.D.live.topics.slice(0, 4).map((t) => (t.tickers && t.tickers[0] ? t.tickers[0] + " · " : "") + t.title) : [];
+    const tx = T.join("    •    "); if (tx === MO.tickTx) return; MO.tickTx = tx; MO.tickW = 0;
+    document.querySelectorAll("#mo-tv .mo-tkt").forEach((t) => { t.textContent = tx; }); moTickFit();
+  }
+  function moTickFit() {
+    const t = document.querySelector("#mo-tv .mo-tkt"); if (!t || !MO.tickTx || MO.tickW) return; let w = 0; try { w = t.getComputedTextLength(); } catch (e) {} if (!w) return;
+    MO.tickW = w; const gap = 1.4;
+    document.querySelectorAll("#mo-tv .mo-tick").forEach((g) => { const [a, b] = g.querySelectorAll("text"); b.setAttribute("x", moN(+a.getAttribute("x") + w + gap)); g.style.setProperty("--tw", moN(w + gap)); g.style.setProperty("--td", ((w + gap) / 0.3).toFixed(1) + "s"); });
   }
   function moRender() {
     if (!$("view-office")) return;
@@ -4801,67 +5277,100 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
     $("mo-svg-t").textContent = moT("Denah Market Office: tujuh ruangan dan enam agen", "Market Office floor plan: seven rooms and six agents");
     [["mo-zi", "Perbesar", "Zoom in"], ["mo-zo", "Perkecil", "Zoom out"], ["mo-zr", "Atur ulang tampilan", "Reset view"], ["mo-lb", "Tampilkan label", "Show labels"]].forEach(([id, a, b]) => { const e = $(id); e.setAttribute("aria-label", moT(a, b)); e.title = moT(a, b); });
     $("mo-ctl").setAttribute("aria-label", moT("Kontrol denah", "Floor plan controls"));
-    // Fear & Greed
-    const fg = MO.D.fng, sc = fg && fg.composite ? Math.round(fg.composite.score) : null, zi = sc == null ? 0 : Math.min(4, Math.max(0, Math.floor(sc / 20)));
-    const pv = fg && fg.composite && Number.isFinite(+fg.composite.prev) ? Math.round(+fg.composite.prev) : null;
-    $("mo-fg").innerHTML = '<p class="mo-k">Fear &amp; Greed</p><div class="mo-fg-row">' + moGauge(sc) + "<div>" +
-      (sc == null ? '<span class="mo-fg-z">' + moT("Data belum tersedia", "No data yet") + "</span>" :
-        '<b class="mo-fg-n" style="color:' + FG_COLORS[zi] + '">' + sc + '</b><span class="mo-fg-z">' + esc(MO_ZN[lang][zi]) + '</span><span class="mo-fg-d">' +
-        esc(pv != null && pv !== sc ? moT((pv > sc ? "turun dari " : "naik dari ") + pv, (pv > sc ? "down from " : "up from ") + pv) : moT("data per ", "data as of ") + moDay(moMs(fg.as_of))) + "</span>") + "</div></div>";
-    $("mo-fg").setAttribute("aria-label", moT("Buka halaman Psikologi", "Open the Psychology page"));
-    // Live feed
-    const F = moFeedItems();
-    $("mo-feed").innerHTML = '<p class="mo-k">Live feed</p>' + (F.length ? "<ul>" + F.map((e) => '<li><button type="button" data-go="' + e.v + '"><span class="d mo-dot-' + e.c + '" aria-hidden="true"></span><span class="mo-tx">' + esc(e.tx) + "</span><time>" + esc(moWhen(e.t, e.d)) + "</time></button></li>").join("") + "</ul>" : '<p class="mo-empty">' + moT("Belum ada aktivitas yang termuat.", "No activity loaded yet.") + "</p>");
-    // Sidebar
+    moFgSync(); moFeedPaint(); moAgPaint(A);
     document.querySelectorAll(".tabbar .tb").forEach((b) => { const a = A.find((x) => x.k === b.dataset.view), sub = b.querySelector(".tb-sub"), dot = b.querySelector(".tb-dot"); if (!a || !sub) return;
       sub.textContent = MO_AG[a.k].role[li] + " · " + a.task; dot.className = "tb-dot is-" + a.st; dot.title = SN[a.st]; });
-    const act = A.filter((a) => a.st === "on").length, orch = A.find((a) => a.k === "orch");
-    $("mo-ag").hidden = false;
-    $("mo-ag").innerHTML = '<p class="mo-k">' + moT("Status agen", "Agent status") + '</p><div class="mo-ag-n"><span><b>' + act + "</b>" + moT("aktif", "active") + "</span><span><b>" + (A.length - act) + "</b>idle</span></div>" +
-      '<div class="mo-bar" role="img" aria-label="' + act + "/" + A.length + '"><i style="width:' + Math.round(act / A.length * 100) + '%"></i></div><p>Orchestrator: ' + esc(orch.task) + "</p>" +
-      (Number.isFinite(orch.t) ? "<p>" + moT("Update terakhir ", "Last update ") + (moSameDay(orch.t) ? moHM(orch.t) : moDay(orch.t) + ", " + moHM(orch.t)) + " WIB</p>" : "");
-    // Label, mchip dan bubble di denah
     if (!MO.built) return;
     let s = "";
-    A.forEach((a) => { const m = MO_AG[a.k], [x, y] = moP(m.at[0], m.at[1], 0);
-      s += '<g class="lbl" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/><circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
-        '<g class="bub" transform="translate(0 -104)"><path d="M-4.5 9 L0 14.5 L4.5 9 Z"/><rect y="-10" height="20" rx="10" width="0"/><text y="3.6" text-anchor="middle">' + esc(moCut(a.task, 28)) + "</text></g></g>";
-      const g = document.querySelector('#mo-svg [data-ag="' + a.k + '"]'); if (g) { const t = m.role[li] + " · " + a.task + " · " + SN[a.st]; g.querySelector("title").textContent = t; if (m.v) g.setAttribute("aria-label", t); } });
-    $("mo-ov").innerHTML = s; moFit();
+    A.forEach((a, i) => { const m = MO_AG[a.k], [x, y] = moP(m.at[0], m.at[1], 0);
+      s += '<g class="lbl" transform="translate(' + moF(x) + " " + moF(y) + ')"><g class="lbl-in" style="--i:' + i + '"><g class="mchip" transform="translate(0 -80)"><rect y="-8.5" height="17" rx="8.5" width="0"/>' + (a.st === "on" ? '<circle class="st-ring" r="3.6"/>' : "") + '<circle class="st st-' + a.st + '" r="3.6"/><text y="3.4">' + esc(m.n[li]) + "</text></g>" +
+        '<g class="bub" transform="translate(0 -104)"><path d="M-4.5 9 L0 14.5 L4.5 9 Z"/><rect y="-10" height="20" rx="10" width="0"/><text y="3.6" text-anchor="middle">' + esc(moCut(a.task, 28)) + "</text></g></g></g>";
+      const g = document.querySelector('#mo-svg [data-ag="' + a.k + '"]'); if (g) { g.setAttribute("aria-label", m.role[li] + " · " + a.task + " · " + SN[a.st]); const tt = g.querySelector("title"); if (tt) tt.remove(); } });
+    $("mo-ov").innerHTML = s; moTickerSet(); moBoardSync(); moBadgeSync(); moFit();
   }
   function moFit() {
     const svg = $("mo-svg"); if (!svg || !MO.built || !svg.getBoundingClientRect().width) return;
-    svg.querySelectorAll("#mo-ov .mpill").forEach((g) => { const w = g.querySelector("text").getComputedTextLength() + 28, r = g.querySelector("rect"); r.setAttribute("x", moF(-w / 2)); r.setAttribute("width", moF(w)); });
     svg.querySelectorAll("#mo-ov .mchip").forEach((g) => { const t = g.querySelector("text"), w = t.getComputedTextLength() + 30, r = g.querySelector("rect");
-      r.setAttribute("x", moF(-w / 2)); r.setAttribute("width", moF(w)); g.querySelector("circle").setAttribute("cx", moF(-w / 2 + 11)); t.setAttribute("x", moF(-w / 2 + 19)); });
+      r.setAttribute("x", moF(-w / 2)); r.setAttribute("width", moF(w)); g.querySelectorAll("circle").forEach((c) => c.setAttribute("cx", moF(-w / 2 + 11))); t.setAttribute("x", moF(-w / 2 + 19)); });
     svg.querySelectorAll("#mo-ov .bub").forEach((g) => { const w = g.querySelector("text").getComputedTextLength() + 22, r = g.querySelector("rect"); r.setAttribute("x", moF(-w / 2)); r.setAttribute("width", moF(w)); });
+    moTickFit(); AmbientEffects.resize();
   }
-  // ---------- zoom dan geser ----------
-  const moBaseVB = () => (matchMedia("(min-width: 1024px)").matches ? [0, 10, 1224, 680] : [0, 10, 1104, 680]);
-  const moSetVB = (v) => { MO.vb = v; $("mo-svg").setAttribute("viewBox", v.map(moF).join(" ")); };
-  function moClampVB(v) { const [X, Y, W, H] = MO.vb0; v[0] = Math.min(Math.max(v[0], X), X + W - v[2]); v[1] = Math.min(Math.max(v[1], Y), Y + H - v[3]); return v; }
-  function moZoom(f) { const [x, y, w, h] = MO.vb, W = MO.vb0[2], nw = Math.min(W, Math.max(W / 3, w / f)), k = nw / w, cx = x + w / 2, cy = y + h / 2; moSetVB(moClampVB([cx - (cx - x) * k, cy - (cy - y) * k, nw, h * k])); $("mo-svg").classList.toggle("grab", nw < W - 1); }
+  // ---------- intro, navigasi, input kamera ----------
+  async function moIntro() {
+    const svg = $("mo-svg"), done = () => { MO.introDone = true; moRender(); EventChoreographer.kick(); };
+    if (moReduced()) { CameraController.set(...Object.values(CameraController.full())); done(); return; }
+    svg.classList.add("mo-intro"); const [hx, hy] = HologramEffect.origin(); CameraController.set(hx, hy - 30, 2.1);
+    await CameraController.flyTo(CameraController.full(), MOTION.T.intro, MOTION.E.inout);
+    svg.classList.remove("mo-intro"); svg.classList.add("mo-lbl-in"); setTimeout(() => svg.classList.remove("mo-lbl-in"), MOTION.T.base + MOTION.T.stagger * 8);
+    done();
+  }
+  async function moSwap(v) {
+    const from = document.querySelector('main[id^="view-"]:not([hidden])');
+    if (moReduced() || !from || from.id === "view-" + v) { setView(v); return; }
+    const h = MOTION.T.xfade / 2; from.classList.add("mo-leave"); await moSleep(h); from.classList.remove("mo-leave"); setView(v);
+    const to = document.querySelector('main[id^="view-"]:not([hidden])'); if (to) { to.classList.add("mo-enter"); setTimeout(() => to.classList.remove("mo-enter"), h + 30); }
+  }
+  // Ke halaman modul: kamera terbang ke ruangan (700 ms), lalu cross-fade (400 ms).
+  async function moNav(v) {
+    if (MO.nav) return; const rv = v === "report" ? "research" : v, r = MO_ROOMS.find((x) => x.v === rv);
+    if (!moOfficeOn() || !r || !MO.built) { await moSwap(v); return; }
+    MO.nav = true; const tip = $("mo-tip"); if (tip) tip.classList.remove("on");
+    try { moFocus(r.k); if (!moReduced()) { await CameraController.flyTo(CameraController.roomTarget(r), MOTION.T.camera, MOTION.E.inout); await moSleep(MOTION.T.fast); } await moSwap(v); }
+    finally { MO.nav = false; }
+  }
   function moBuild() {
     if (MO.built) return; const svg = $("mo-svg");
-    svg.insertAdjacentHTML("beforeend", moScene()); MO.built = true; MO.vb0 = moBaseVB(); moSetVB(MO.vb0.slice());
-    svg.addEventListener("click", (e) => { if (MO.moved) return; const g = e.target.closest("[data-go]"); if (g) setView(g.dataset.go); });
-    svg.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); setView(g.dataset.go); } });
-    svg.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || MO.vb[2] >= MO.vb0[2] - 1) return; MO.drag = { x: e.clientX, y: e.clientY, v: MO.vb.slice() }; MO.moved = false; svg.setPointerCapture(e.pointerId); svg.classList.add("drag"); });
-    svg.addEventListener("pointermove", (e) => { const d = MO.drag; if (!d) return; const r = svg.getBoundingClientRect(), k = Math.max(d.v[2] / r.width, d.v[3] / r.height), dx = e.clientX - d.x, dy = e.clientY - d.y;
-      if (Math.abs(dx) + Math.abs(dy) > 3) MO.moved = true; moSetVB(moClampVB([d.v[0] - dx * k, d.v[1] - dy * k, d.v[2], d.v[3]])); });
-    const end = () => { if (!MO.drag) return; MO.drag = null; svg.classList.remove("drag"); setTimeout(() => { MO.moved = false; }, 0); };
+    svg.insertAdjacentHTML("beforeend", moScene()); MO.built = true; MO.vb0 = moBaseVB(); const f = CameraController.full(); CameraController.set(f.cx, f.cy, 1);
+    svg.addEventListener("click", (e) => { if (MO.moved) return; const g = e.target.closest("[data-go]"); if (g) moNav(g.dataset.go); });
+    svg.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); moNav(g.dataset.go); } });
+    svg.addEventListener("wheel", (e) => { e.preventDefault(); const [ux, uy] = CameraController.toUser(e.clientX, e.clientY), d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      CameraController.zoomAt(Math.exp(-d * (e.ctrlKey ? 0.01 : 0.0015)), ux, uy); }, { passive: false });
+    const P = new Map(); let pin = null;
+    svg.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return; P.set(e.pointerId, [e.clientX, e.clientY]);
+      if (P.size === 2) { const [a, b] = [...P.values()]; pin = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z: CameraController.z }; MO.drag = null; MO.moved = true; return; }
+      if (CameraController.z <= 1.001 || (e.pointerType === "touch" && !matchMedia("(min-width: 768px)").matches)) return;
+      CameraController.vel = null; CameraController.fly++;
+      MO.drag = { x: e.clientX, y: e.clientY, cx: CameraController.cx, cy: CameraController.cy, k: CameraController.upp(), h: [[performance.now(), e.clientX, e.clientY]] }; MO.moved = false;
+      try { svg.setPointerCapture(e.pointerId); } catch (er) {} svg.classList.add("drag");
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (P.has(e.pointerId)) P.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pin && P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), [ux, uy] = CameraController.toUser((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); CameraController.zoomAt(pin.z * d / pin.d / CameraController.z, ux, uy); return; }
+      const d = MO.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.abs(dx) + Math.abs(dy) > 3) MO.moved = true;
+      CameraController.set(d.cx - dx * d.k, d.cy - dy * d.k, CameraController.z); d.h.push([performance.now(), e.clientX, e.clientY]); if (d.h.length > 6) d.h.shift();
+    });
+    const end = (e) => {
+      P.delete(e.pointerId); if (P.size < 2) pin = null; const d = MO.drag; if (!d) { if (!P.size) setTimeout(() => { MO.moved = false; }, 0); return; }
+      MO.drag = null; svg.classList.remove("drag");
+      const h = d.h, a = h[0], b = h[h.length - 1], dt = b[0] - a[0];
+      if (e.type === "pointerup" && dt > 0 && performance.now() - b[0] < 90) CameraController.coast(-(b[1] - a[1]) / dt * d.k, -(b[2] - a[2]) / dt * d.k);
+      setTimeout(() => { MO.moved = false; }, 0);
+    };
     svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
-    $("mo-zi").addEventListener("click", () => moZoom(1.3)); $("mo-zo").addEventListener("click", () => moZoom(1 / 1.3));
-    $("mo-zr").addEventListener("click", () => { moSetVB(MO.vb0.slice()); svg.classList.remove("grab"); });
+    // tooltip agen (fade 150 ms)
+    const tip = $("mo-tip"), cv = svg.closest(".mo-cv");
+    svg.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse" || MO.drag) return; const g = e.target.closest(".agent"); if (!g) { tip.classList.remove("on"); return; }
+      const a = MO.ag.find((x) => x.k === g.dataset.ag), m = MO_AG[g.dataset.ag]; if (!a || !m) return; const li = moLang() === "en" ? 1 : 0, r = cv.getBoundingClientRect();
+      tip.innerHTML = "<b>" + esc(m.role[li]) + '</b><span><i class="st-' + a.st + '"></i>' + esc(a.task) + "</span>";
+      tip.style.left = moF(Math.min(e.clientX - r.left + 14, r.width - 240)) + "px"; tip.style.top = moF(e.clientY - r.top + 16) + "px"; tip.classList.add("on"); });
+    svg.addEventListener("pointerleave", () => tip.classList.remove("on"));
+    $("mo-zi").addEventListener("click", () => CameraController.zoomBy(1.3)); $("mo-zo").addEventListener("click", () => CameraController.zoomBy(1 / 1.3));
+    $("mo-zr").addEventListener("click", () => { moFocus(null); CameraController.flyTo(CameraController.full(), MOTION.T.camera, MOTION.E.inout); });
     $("mo-lb").addEventListener("click", () => { MO.labels = !MO.labels; svg.classList.toggle("nolabel", !MO.labels); $("mo-lb").setAttribute("aria-pressed", String(MO.labels)); });
-    $("mo-fg").addEventListener("click", () => setView("psych"));
-    $("mo-feed").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) setView(b.dataset.go); });
-    matchMedia("(min-width: 1024px)").addEventListener("change", () => { MO.vb0 = moBaseVB(); moSetVB(MO.vb0.slice()); });
+    $("mo-fg").addEventListener("click", () => moNav("psych"));
+    $("mo-feed").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) moNav(b.dataset.go); });
+    matchMedia("(min-width: 1024px)").addEventListener("change", () => { MO.vb0 = moBaseVB(); const c = CameraController.full(); CameraController.set(c.cx, c.cy, 1); AmbientEffects.seed(); });
+    AmbientEffects.init();
   }
   function moShow() {
-    moBuild(); moRender();
+    moBuild(); moRender(); AnimationClock.sync();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(moFit);
     const v = $("mo-view"); if (v && v.scrollWidth > v.clientWidth) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2;
+    if (!MO.introStarted) { MO.introStarted = true; moIntro(); }
+    else if (MO.focus || Math.abs(CameraController.z - 1) > 0.01) { moFocus(null); CameraController.flyTo(CameraController.full(), MOTION.T.camera, MOTION.E.inout); }
+    if (Date.now() - (MO.loadedAt || 0) > 60e3) moLoad();
+    requestAnimationFrame(moFit); EventChoreographer.kick();
   }
   function moSideInit() {
     document.querySelectorAll(".tabbar .tb").forEach((b) => { if (b.querySelector(".tb-tx")) return;
@@ -4869,8 +5378,8 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
       [...b.childNodes].filter((n) => !(n.nodeType === 1 && n.tagName.toLowerCase() === "svg")).forEach((n) => tx.appendChild(n));
       const sub = document.createElement("span"); sub.className = "tb-sub"; sub.setAttribute("data-no-i18n", ""); tx.appendChild(sub); b.appendChild(tx);
       const dot = document.createElement("i"); dot.className = "tb-dot"; dot.setAttribute("aria-hidden", "true"); b.appendChild(dot); });
-    document.addEventListener("click", (e) => { if (e.target.closest("[data-go-home]")) setView("office"); });
-    document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-go-home]")) { e.preventDefault(); setView("office"); } });
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-go-home]")) moSwap("office"); });
+    document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-go-home]")) { e.preventDefault(); moSwap("office"); } });
     new MutationObserver(() => moRender()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 
@@ -4884,9 +5393,11 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
     if (v === "macro") showMacro();
     if (v === "ownership") showOwnership();
     if (v === "office") moShow();
+    if (v === "ownership" && MO.D.own) { try { localStorage.setItem("destranomic.moOwnAck", String(MO.D.own.id)); } catch (e) {} moBadgeSync(); }
+    AnimationClock.sync();
     window.scrollTo(0, 0);
   }
-  document.querySelector(".tabbar").addEventListener("click", (e) => { const b = e.target.closest(".tb"); if (b) setView(b.dataset.view); });
+  document.querySelector(".tabbar").addEventListener("click", (e) => { const b = e.target.closest(".tb"); if (b) moNav(b.dataset.view); });
   $("rs-trend").addEventListener("click", (e) => { const b = e.target.closest(".tr"); if (!b) return; rsTicker = rsTicker === b.dataset.tk ? null : b.dataset.tk; renderResearch(); $("rs-card").scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("rs-tickers").addEventListener("click", (e) => { const b = e.target.closest(".tk-chip"); if (!b) return; rsTicker = rsTicker === b.dataset.tk ? null : b.dataset.tk; renderResearch(); });
   // ===== Buat riset (Claude Opus 5.5) + riwayat =====
@@ -5311,7 +5822,7 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
   setInterval(tickProgress, 3000);
   setInterval(() => { if (document.visibilityState === "visible") loadRiset(); }, 30000);
   loadRiset();
-  moSideInit(); moShow(); moLoad();
+  moSideInit(); moShow();
   setInterval(() => { if (document.visibilityState === "visible") moLoad(); }, 3 * 60 * 1000);
   // ===== Autocomplete saham BEI =====
   let EMITEN = null, emitenLoading = null, acItems = [], acIdx = -1, acTimer = null;
