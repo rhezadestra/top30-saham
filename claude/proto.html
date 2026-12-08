@@ -1942,8 +1942,9 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 :root { --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-camera: 700ms;
   --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-inout: cubic-bezier(.65, 0, .35, 1);
   --dur-gauge: 800ms; --dur-draw: 900ms; --dur-fly: 900ms; --dur-intro: 1500ms; --dur-xfade: 400ms; --dur-flash: 400ms; --dur-pulse: 500ms; --dur-meet: 3600ms;
-  --stagger: 80ms; --event-gap: 500ms; --loop-ring: 1.6s; --loop-blink: 1.2s; --loop-outline: 2.4s; --loop-holo: 6s; --loop-dash: 8s; --loop-pie: 90s; }
+  --stagger: 80ms; --loop-breath: 3.6s; --dur-blink: 140ms; --breath-dy: -1.5px; --event-gap: 500ms; --loop-ring: 1.6s; --loop-blink: 1.2s; --loop-outline: 2.4s; --loop-holo: 6s; --loop-dash: 8s; --loop-pie: 90s; }
 /* Ambient (loop) */
+@keyframes mo-breath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--breath-dy)); } }
 @keyframes mo-scr { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
 @keyframes mo-sway { 0%, 100% { transform: rotate(calc(var(--a, 1.5deg) * -1)); } 50% { transform: rotate(var(--a, 1.5deg)); } }
 @keyframes mo-flick { 0%, 100% { opacity: 1; } 38% { opacity: .86; } 42% { opacity: .97; } 71% { opacity: .9; } 74% { opacity: 1; } }
@@ -1964,6 +1965,10 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 @keyframes mo-vout { to { opacity: 0; } }
 @keyframes mo-vin { from { opacity: 0; } }
 .mo-svg .scr.mo-amb { animation: mo-scr var(--p, 4s) ease-in-out var(--ph, 0s) infinite; }
+/* Karakter diam: napas (bagian atas naik-turun) + kedip mata (kelas .blink dari JS) */
+.mo-svg .ch-up { animation: mo-breath var(--p, var(--loop-breath)) ease-in-out var(--ph, 0s) infinite; }
+.mo-svg .eyes { transform-box: fill-box; transform-origin: center; transition: transform calc(var(--dur-blink) / 2) var(--ease-inout); }
+.mo-svg .agent.blink .eyes { transform: scaleY(.12); }
 .mo-svg .mo-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: mo-sway var(--p, 5s) ease-in-out var(--ph, 0s) infinite; }
 .mo-svg .mo-flick { animation: mo-flick var(--p, 6s) ease-in-out var(--ph, 0s) infinite; }
 .mo-svg .mo-pool { opacity: .7; transition: opacity var(--dur-slow) var(--ease-inout); }
@@ -1977,7 +1982,7 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 .mo-svg #mo-holo.meet .holo { fill-opacity: .32; stroke-opacity: 1; }
 .mo-svg #mo-holo.meet .holo-c, .mo-svg #mo-holo.pulse .holo-c { stroke-opacity: 1; stroke-width: 2; }
 .mo-svg #mo-holo.pulse .holo { fill-opacity: .3; }
-.mo-svg.mo-paused .mo-amb, .mo-svg.mo-paused .mo-sway, .mo-svg.mo-paused .mo-flick, .mo-svg.mo-paused .mo-tick, .mo-svg.mo-paused .mo-pie, .mo-svg.mo-paused .mo-ring, .mo-svg.mo-paused .mo-dash,
+.mo-svg.mo-paused .ch-up, .mo-svg.mo-paused .mo-amb, .mo-svg.mo-paused .mo-sway, .mo-svg.mo-paused .mo-flick, .mo-svg.mo-paused .mo-tick, .mo-svg.mo-paused .mo-pie, .mo-svg.mo-paused .mo-ring, .mo-svg.mo-paused .mo-dash,
 .mo-svg.mo-lite .mo-amb, .mo-svg.mo-lite .mo-sway, .mo-svg.mo-lite .mo-flick, .mo-svg.mo-lite .mo-tick, .mo-svg.mo-lite .mo-pie, .mo-svg.mo-lite .mo-ring, .mo-svg.mo-lite .mo-dash { animation-play-state: paused; }
 /* Siang-malam (jam WIB) */
 .mo-svg .win { transition: fill var(--dur-slow) var(--ease-inout); }
@@ -2081,7 +2086,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   <div class="gutter mo-wrap">
     <div class="mo-stage" id="mo-stage">
       <div class="mo-cv">
-        <div class="mo-view" id="mo-view"><svg class="mo-svg" id="mo-svg" viewBox="0 10 1104 680" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mo-svg-t"><title id="mo-svg-t">Market Office</title></svg><canvas class="mo-pt" id="mo-pt" aria-hidden="true"></canvas></div><div class="mo-tip" id="mo-tip" role="presentation"></div>
+        <div class="mo-view" id="mo-view"><svg class="mo-svg" id="mo-svg" viewBox="0 10 1104 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Market Office"></svg><canvas class="mo-pt" id="mo-pt" aria-hidden="true"></canvas></div><div class="mo-tip" id="mo-tip" role="presentation"></div>
         <div class="mo-ctl" id="mo-ctl" role="group">
           <button type="button" id="mo-zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           <button type="button" id="mo-zo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
@@ -4676,10 +4681,10 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       psych: ["k-sa", "k-hb", "sh-lav", "pants-d"], ownership: ["k-sb", "k-hd", "suit", "pants-d"], orch: ["k-sa", "k-hy", "blazer", "pants-d"] }[k];
     const [sk, hr, sh, pa] = C;
     let s = '<ellipse class="sh" cx="0" cy="0" rx="13" ry="5"/>' +
-      '<g class="legs"><rect class="' + pa + '" x="-6.6" y="-18" width="5.6" height="16" rx="2.2"/><rect class="' + pa + '" x="1" y="-18" width="5.6" height="16" rx="2.2"/>' +
-      '<rect class="shoe" x="-7.8" y="-3.8" width="7" height="4" rx="2"/><rect class="shoe" x="0.8" y="-3.8" width="7" height="4" rx="2"/></g>' +
-      '<g class="arms"><rect class="' + sh + '" x="-14.6" y="-35" width="5.8" height="15.5" rx="2.9"/><rect class="' + sh + '" x="8.8" y="-35" width="5.8" height="15.5" rx="2.9"/>' +
-      '<circle class="' + sk + '" cx="-11.7" cy="-19" r="2.8"/><circle class="' + sk + '" cx="11.7" cy="-19" r="2.8"/></g>' +
+      '<g class="ch-fig"><g class="legs"><g class="leg-l"><rect class="' + pa + '" x="-6.6" y="-18" width="5.6" height="16" rx="2.2"/><rect class="shoe" x="-7.8" y="-3.8" width="7" height="4" rx="2"/></g>' +
+      '<g class="leg-r"><rect class="' + pa + '" x="1" y="-18" width="5.6" height="16" rx="2.2"/><rect class="shoe" x="0.8" y="-3.8" width="7" height="4" rx="2"/></g></g>' +
+      '<g class="ch-up"><g class="arms"><g class="arm-l"><rect class="' + sh + '" x="-14.6" y="-35" width="5.8" height="15.5" rx="2.9"/><circle class="' + sk + '" cx="-11.7" cy="-19" r="2.8"/></g>' +
+      '<g class="arm-r"><rect class="' + sh + '" x="8.8" y="-35" width="5.8" height="15.5" rx="2.9"/><circle class="' + sk + '" cx="11.7" cy="-19" r="2.8"/></g></g>' +
       '<g class="body"><rect class="' + sh + '" x="-10" y="-37.5" width="20" height="21.5" rx="6.5"/>';
     if (k === "research") s += '<rect class="sh-white" x="-10.4" y="-22" width="20.8" height="9" rx="3"/><polygon class="c-cyan" points="-3.8,-37.4 0,-29.5 3.8,-37.4"/><path class="ln dark thin" d="M-3.8 -37.4 L0 -29.5 L3.8 -37.4 M0 -29.5 V-13.5"/>';
     if (k === "ownership") s += '<polygon class="sh-white" points="-4.4,-37.4 0,-27.5 4.4,-37.4"/><polygon class="c-red" points="-1.5,-36 1.5,-36 2.1,-26.5 0,-23.6 -2.1,-26.5"/>';
@@ -4692,7 +4697,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     else if (k !== "news") s += '<path class="' + hr + '" d="M-12.8 -51 C-13.2 -60.5 -6.5 -65 0 -65 C6.5 -65 13.2 -60.5 12.8 -51 C10 -55.5 5.5 -57 0 -56.6 C-5 -57 -9.8 -55.5 -12.8 -51 Z"/>';
     if (k === "macro") s += '<circle class="' + hr + '" cx="0" cy="-66.5" r="4.6"/>';
     if (k === "orch") s += '<path class="' + hr + '" d="M-12.8 -51 C-11 -60 -2 -60 6 -56.5 C9 -58.5 12.5 -55.5 12.8 -51 C12.8 -61 6.5 -65 0 -65 C-6.5 -65 -13.2 -60.5 -12.8 -51 Z"/>';
-    s += '<circle class="eye" cx="-4.5" cy="-50" r="1.7"/><circle class="eye" cx="4.5" cy="-50" r="1.7"/><path class="mouth" d="M-2.8 -44.6 q2.8 2.3 5.6 0"/>';
+    s += '<g class="eyes"><circle class="eye" cx="-4.5" cy="-50" r="1.7"/><circle class="eye" cx="4.5" cy="-50" r="1.7"/></g><path class="mouth" d="M-2.8 -44.6 q2.8 2.3 5.6 0"/>';
     if (k === "news") s += '<path class="c-red" d="M-13.2 -52.5 C-13.2 -62 -6.6 -66.5 0 -66.5 C6.6 -66.5 13.2 -62 13.2 -52.5 Z"/><path class="brim" d="M-2 -53.6 L15.5 -53.6 Q18.5 -53.2 17.5 -51.6 L-2 -51.6 Z"/>';
     if (k === "psych") s += '<g class="ln dark thin" style="fill:none"><circle cx="-4.6" cy="-50" r="3.7"/><circle cx="4.6" cy="-50" r="3.7"/><path d="M-0.9 -50 H0.9"/></g>';
     if (k === "macro") s += '<path class="ln dark" style="stroke-width:2.4" d="M-12.6 -52 C-12.6 -67.5 12.6 -67.5 12.6 -52"/><rect class="c-bg" x="-15.8" y="-56" width="5.2" height="9.5" rx="2.2"/><rect class="c-bg" x="10.6" y="-56" width="5.2" height="9.5" rx="2.2"/><path class="ln dark thin" d="M-13.2 -47 Q-12.5 -42 -5 -42.2"/><circle class="c-bg" cx="-4.6" cy="-42.2" r="1.7"/>';
@@ -4702,7 +4707,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (k === "psych") s += '<g class="prop"><rect class="c-peach" x="-21.6" y="-31" width="9.8" height="13" rx="1.2"/><rect class="c-text" x="-20.4" y="-29.2" width="7.4" height="10" rx=".6"/><path class="ln dark thin" d="M-19.2 -26.6 H-14.4 M-19.2 -24 H-14.4 M-19.2 -21.4 H-16"/></g>';
     if (k === "orch") s += '<g class="prop"><rect class="c-bg" x="-21.8" y="-31" width="9.6" height="13" rx="1.6"/><rect class="c-cyan" x="-20.7" y="-29.8" width="7.4" height="10.4" rx=".8" style="fill-opacity:.85"/></g>';
     if (k === "ownership") s += '<g class="prop"><path class="ln" style="stroke:var(--mo-text);stroke-width:2" d="M14.2 -21 L17.8 -27.5"/></g>';
-    return s;
+    return s + "</g></g>";
   }
 
   // Urutan gambar: kotak A digambar sebelum B bila A seluruhnya di belakang B (x, y) atau di bawahnya (z).
@@ -4948,7 +4953,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const ms = (n, d) => { const v = cs.getPropertyValue(n).trim(); return !v ? d : /ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000; };
       const cb = (n, d) => { const m = cs.getPropertyValue(n).match(/cubic-bezier\(([^)]+)\)/), a = m ? m[1].split(",").map(Number) : d; return bez(a[0], a[1], a[2], a[3]); };
       T = { fast: ms("--dur-fast", 150), base: ms("--dur-base", 300), slow: ms("--dur-slow", 600), camera: ms("--dur-camera", 700), gauge: ms("--dur-gauge", 800), draw: ms("--dur-draw", 900), fly: ms("--dur-fly", 900),
-        intro: ms("--dur-intro", 1500), xfade: ms("--dur-xfade", 400), flash: ms("--dur-flash", 400), pulse: ms("--dur-pulse", 500), stagger: ms("--stagger", 80), gap: ms("--event-gap", 500), meet: ms("--dur-meet", 3600) };
+        intro: ms("--dur-intro", 1500), blink: ms("--dur-blink", 140), xfade: ms("--dur-xfade", 400), flash: ms("--dur-flash", 400), pulse: ms("--dur-pulse", 500), stagger: ms("--stagger", 80), gap: ms("--event-gap", 500), meet: ms("--dur-meet", 3600) };
       E = { out: cb("--ease-out", [0.22, 1, 0.36, 1]), inout: cb("--ease-inout", [0.65, 0, 0.35, 1]) };
     }
     return { get T() { if (!T) load(); return T; }, get E() { if (!E) load(); return E; } };
@@ -5052,14 +5057,14 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     init() {
       const svg = $("mo-svg"), rnd = (a, b) => a + Math.random() * (b - a), per = (sel, a, b) => svg.querySelectorAll(sel).forEach((el) => { const p = rnd(a, b); el.style.setProperty("--p", p.toFixed(2) + "s"); el.style.setProperty("--ph", (-rnd(0, p)).toFixed(2) + "s"); });
       svg.querySelectorAll(".scr").forEach((el) => el.classList.add("mo-amb"));
-      per(".scr", 3, 5); per(".mo-sway", 4, 6); per(".mo-flick", 5, 8);
+      per(".scr", 3, 5); per(".mo-sway", 4, 6); per(".mo-flick", 5, 8); per(".ch-up", 3.2, 4.2);
       svg.querySelectorAll(".mo-sway").forEach((el) => el.style.setProperty("--a", rnd(1, 2).toFixed(2) + "deg"));
       svg.querySelectorAll(".mo-mac").forEach((el) => el.setAttribute("pathLength", "1"));
       this.cv = $("mo-pt"); this.ctx = this.cv.getContext("2d");
       const st = getComputedStyle($("mo-stage")); this.col = { dust: st.getPropertyValue("--mo-text").trim() || "white", holo: st.getPropertyValue("--mo-cyan").trim() || "white" };
       if (window.ResizeObserver) new ResizeObserver(() => this.resize()).observe(svg); this.resize();
       this.tod(); this.todT = setInterval(() => this.tod(), 60e3);
-      moRM.addEventListener("change", () => this.start());
+      moRM.addEventListener("change", () => { this.start(); AgentIdle.start(); }); AgentIdle.start();
       this.start();
     },
     // Siklus siang-malam mengikuti jam WIB: jendela biru gelap malam, hangat sore.
@@ -5093,6 +5098,20 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       c.fillStyle = A.col.holo; const m = HologramEffect.meetOn ? 1 : 0.7;
       A.holo.forEach((p) => { const k = p.t / p.life; c.globalAlpha = m * Math.sin(k * Math.PI) * 0.8; c.beginPath(); c.arc(p.x, p.y, 1.3, 0, 6.283); c.fill(); });
       c.globalAlpha = 1;
+    },
+  };
+
+  // ===================== Karakter: kedip mata acak (2–6 dtk per agen, kadang kedip ganda) =====================
+  const AgentIdle = {
+    on: false, next: new Map(),
+    start() { if (moReduced() || this.on) return; this.on = true; AnimationClock.add(this.frame); },
+    frame: (dt, now) => {
+      const S = AgentIdle; if (moReduced()) { S.on = false; return false; }
+      document.querySelectorAll("#mo-svg .agent").forEach((g) => {
+        const k = g.dataset.ag, t = S.next.get(k); if (t == null) { S.next.set(k, now + 800 + Math.random() * 4000); return; }
+        if (now < t) return; g.classList.add("blink"); setTimeout(() => g.classList.remove("blink"), MOTION.T.blink);
+        S.next.set(k, now + (Math.random() < 0.15 ? MOTION.T.blink * 2 : 2000 + Math.random() * 4000));
+      });
     },
   };
 
@@ -5274,7 +5293,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     MO.ag = A;
     $("mo-sub").textContent = moT("Kantor virtual multi-agen · status dari data terbaru tiap halaman", "Multi-agent virtual office · status from each page's latest data");
     $("mo-foot").textContent = moT("Ilustrasi status agen. Bukan nasihat investasi.", "Illustration of agent status. Not investment advice.");
-    $("mo-svg-t").textContent = moT("Denah Market Office: tujuh ruangan dan enam agen", "Market Office floor plan: seven rooms and six agents");
+    $("mo-svg").setAttribute("aria-label", moT("Denah Market Office: tujuh ruangan dan enam agen", "Market Office floor plan: seven rooms and six agents"));
     [["mo-zi", "Perbesar", "Zoom in"], ["mo-zo", "Perkecil", "Zoom out"], ["mo-zr", "Atur ulang tampilan", "Reset view"], ["mo-lb", "Tampilkan label", "Show labels"]].forEach(([id, a, b]) => { const e = $(id); e.setAttribute("aria-label", moT(a, b)); e.title = moT(a, b); });
     $("mo-ctl").setAttribute("aria-label", moT("Kontrol denah", "Floor plan controls"));
     moFgSync(); moFeedPaint(); moAgPaint(A);
