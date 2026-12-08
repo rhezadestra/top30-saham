@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T05:25:46+07:00",
+ "updated": "2026-12-09T05:31:45+07:00",
  "window": {
-  "start": "2026-12-08T05:25:46+07:00",
-  "end": "2026-12-09T05:25:46+07:00",
+  "start": "2026-12-08T05:31:45+07:00",
+  "end": "2026-12-09T05:31:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 239
+   "items": 238
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 142
+   "items": 66,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1656,6 +1659,28 @@
      "time": "2026-12-08T06:00:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWFVZQzJQNHpZY3V1amJmTHppY0JrZjgxVnF6TjlUMlYzYzVjVVpNdHhrQkhDQWU2dUhGWXlXalRsZFpwY0h1dmQ3NWx1d3o0OFlqRWtXRmx5MmZULUg2U0FST05feHRBa1lTRG5FT19rczZZNGZjczVXVGhFbE56R2w1MDNIUk1h?oc=5",
      "title": "Evaluasi MSCI Membayangi Kinerja Reksadana Saham"
+    }
+   ]
+  },
+  {
+   "id": "aedf4f602e71",
+   "title": "BSI Perbesar Porsi Penyaluran KUR ke Sektor Produksi",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T15:41:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORkxHSkVVcEpNY0s4SXNQVnEzeGd0M1RjVkxyaks4MUJ0SGM5Y0QwOXBqNldCY0tqVVBPQ1M0aGtVM2tfRjVBOG04ZC1VQVZ2UkJ4UmNubDE2UWd1YV9HQVV1d1hkV0xiaXM2ZDJsSzBuNWtZRkl2U2dKTHlSSDJHMVJIYXp1RHA5UkxzV1p5WUjSAYoBQVVfeXFMTTdZbGNwOC1hbUxyalpOOGlMdXBLUGpyTGhWTWN4ZUF2cnhraHRFRC1GYXhLNTNNOHF4a1FScHhfTlBvQUFhVGNfbDFoYW83SkVtTGVqWHc3cHhUUWNvd1l1Ull3aXNYeGt2LXVZSjVnVG9EVTh2R0VUS3FFQ3JDdm9Kc1E5WE9JN3ln?oc=5",
+     "title": "BSI Perbesar Porsi Penyaluran KUR ke Sektor Produksi"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T05:25:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9TQ1pSVFZ6cnlJUmJuS1lodjlfcEl3ekk2MUp2VTVhOWdjc2hmMHVwNnBRUjRfYW5EMHQwUktmRlNlaDl2Y1RRYTVEQ0Jhb0c1NVlXU2pXY1VoTGFBTlR3WHZGeHNtQV9uS2NaVmhVY0liMHFVYnM1RQ?oc=5",
+     "title": "Kucuran KUR ke Sektor Produksi Naik"
     }
    ]
   },
@@ -3437,22 +3462,6 @@
      "time": "2026-12-08T16:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130037/kinerja-lifting-blok-cepu-di-tengah-wacana-hengkangnya-exxonmobil",
      "title": "Kinerja Lifting Blok Cepu di Tengah Wacana Hengkangnya ExxonMobil"
-    }
-   ]
-  },
-  {
-   "id": "aedf4f602e71",
-   "title": "BSI Perbesar Porsi Penyaluran KUR ke Sektor Produksi",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T15:41:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORkxHSkVVcEpNY0s4SXNQVnEzeGd0M1RjVkxyaks4MUJ0SGM5Y0QwOXBqNldCY0tqVVBPQ1M0aGtVM2tfRjVBOG04ZC1VQVZ2UkJ4UmNubDE2UWd1YV9HQVV1d1hkV0xiaXM2ZDJsSzBuNWtZRkl2U2dKTHlSSDJHMVJIYXp1RHA5UkxzV1p5WUjSAYoBQVVfeXFMTTdZbGNwOC1hbUxyalpOOGlMdXBLUGpyTGhWTWN4ZUF2cnhraHRFRC1GYXhLNTNNOHF4a1FScHhfTlBvQUFhVGNfbDFoYW83SkVtTGVqWHc3cHhUUWNvd1l1Ull3aXNYeGt2LXVZSjVnVG9EVTh2R0VUS3FFQ3JDdm9Kc1E5WE9JN3ln?oc=5",
-     "title": "BSI Perbesar Porsi Penyaluran KUR ke Sektor Produksi"
     }
    ]
   },
