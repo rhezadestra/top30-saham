@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T08:55:15+07:00",
+ "updated": "2026-12-08T09:01:15+07:00",
  "window": {
-  "start": "2026-12-07T08:55:15+07:00",
-  "end": "2026-12-08T08:55:15+07:00",
+  "start": "2026-12-07T09:01:15+07:00",
+  "end": "2026-12-08T09:01:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 226
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 71
+   "items": 72
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +49,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 122
+   "items": 95,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -4024,25 +4030,6 @@
      "time": "2026-12-07T09:14:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSFdmcEtYS0dfcFFLdDNseUtTLUcyRFgyaFRFLWJDZ2hmZWpjTmI1eGkzV2dTVzhkdGFjQXJyX0JIbllBUnJXN29Uakd6RklWWnlod3lzNlg3NktUV3Z0RUFsNWR4RUl0aU55UUlIZkpHVlg5NlRWU2h6aWU0MC11Q3JFRlNYWG81ZmJ6MDJCaF91M09wR0U2SjFCajJFZEZuWHh2b3UyVU1uS0VPMUlzbGxVYnBTYVloOHBsc3ZIWXk?oc=5",
      "title": "Sinyal Beragam Ekonomi AS Tak Goyahkan Proyeksi Kenaikan Bunga The Fed"
-    }
-   ]
-  },
-  {
-   "id": "b85223ca030f",
-   "title": "Pemerintah Menggadang Proyek Smart City, Simak Prospek PTPP, SMGR, SSIA, hingga BBTN",
-   "category": "Makro",
-   "tickers": [
-    "SMGR",
-    "BBTN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-07T08:58:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSXF5RWp4YzN0ZGNZLXFoOHJvUGlxcnhDU2tYSS1vNmdRb3diMk1LYU8teTBqVC1UOWtSVndrdTk2b20xekJ5bnU4MS1sQ1V4aTVhMDIyM29NX2VPaU43ZjljUXV0eWljYlh5TjZsejVkMG40Uk1RVlVOR2xJOUZpY3p0b0FDLWNjc0h4aUxEWVNIRWN0RGFSU2c5VG1LNVdyZ2xEdGZyZFMyenZkQnJPc3MyT3Y?oc=5",
-     "title": "Pemerintah Menggadang Proyek Smart City, Simak Prospek PTPP, SMGR, SSIA, hingga BBTN"
     }
    ]
   }
