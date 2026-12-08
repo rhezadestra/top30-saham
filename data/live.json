@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T13:01:27+07:00",
+ "updated": "2026-12-08T13:04:27+07:00",
  "window": {
-  "start": "2026-12-07T13:01:27+07:00",
-  "end": "2026-12-08T13:01:27+07:00",
+  "start": "2026-12-07T13:04:27+07:00",
+  "end": "2026-12-08T13:04:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 151,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 87
+   "items": 88
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,18 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 83,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 113
   },
   "Investor.id": {
    "via": "google",
-   "items": 8,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -733,6 +729,36 @@
    ]
   },
   {
+   "id": "a3ec1f60c323",
+   "title": "Laba Bank Mandiri (BMRI) Tumbuh 16% Hingga November 2026, Ada Risiko Margin Bunga",
+   "category": "Kinerja",
+   "tickers": [
+    "BMRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T11:22:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOczJ3Yms5dEdUYkZGSVo3anZCQ3E4dC1ZMWJWV1dSNWVPY1ZqRzFGNzhRYm95MG1iRkRwRWM1cElDUkc2QWhhbVhEOUtiOUZ6WEhoc0FLM2wwUzBiNHAyOVJVdVY0NjFpVGIzanNQcDZURWN2ZXJ6THA0MVFSSVlDMmtvSktQdVJLUlc4dUJQbk1vTGpnUmx5N3hhdU42NmwzY3ZWRU1ZYjdkNVpfRmIxMjJB0gGrAUFVX3lxTE1TSHJQM0hPWlY2b2JpN1gxLS01U3NNbC1UaEM1UzJnZmUzbUlRWnJ0VHlINWhvSmFKSkVycjRfbFdPdGVEcmEwUFlBRkk1YlpHVTJ5cmxoX2x2YWlFVzRWZE5MOXdQZVdUVTRtYVh1aHVUcm5HNEpiQXdGek1YeTA3eF9CTzF1WGV4djFHS3NfTTVxd2RRZlBNUHZnS2VnN25IZUVuVzBPTE11MA?oc=5",
+     "title": "Laba Bank Mandiri (BMRI) Tumbuh 16% Hingga November 2026, Ada Risiko Margin Bunga"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T11:47:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcC10X3ZOcTloby1IdUVjbnhEYmYyTi04VjMtYU9VcmNSdURxQ1N0TmhXeS1Dek9ScGVubEt5LVFUXzd3b3NjNlRrSV9qWFhfNzdMR3pnRjFLSldXX1I4Um1CODhfc052ckVucWNzekpiY1ZIUUJtcy1vRGtmODQ3eTNuOTFzY000NHFWM3RhLWdqb0NpMzN6Q3ZWVEJtM0p0OTVTdWtqMEtzZHPSAaQBQVVfeXFMTTJaMUxNbk9DUVd5RlI4MG1od0hzWUg5NzM5Ykl5X1Q5OGI2UThPZ2d5ZzBQNXMwVG5rS1JQVGNMdUV2VUNDbFNBcWZTZmhLbXZWdFlXN0MzNFk0WUJWbHhiX19MRUdxVEN1S29WajFpNnh0akdhcGliNkdJZmlsQm42T2tNam9RbjlyTlhXLWpnd0VFWWNKYTI4S0I5OUtrT0NUTTU?oc=5",
+     "title": "Bank Mandiri (BMRI) Bukukan Laba Rp 51,13 Triliun November 2026, Tumbuh 15,83%"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T13:01:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWGU1eV81T1hIMVVBVDdpUW4wOTJBc3JPSUJZdThDT1M3WTZfNjhLZzBIS1JaYlUtcnF2SzFLR1IyUVR4NmFmYV9RNl9oZTlBVW1BaGd2QlM5Z0lIcmhwSW5TMDZOSTBPZ1V5SFZCSF9RVFlCVFZqM3BkQlBWRDZhYWlvSEprX0F5dXd6dThCMExQTWJGYW1sVUl6SQ?oc=5",
+     "title": "Laba Bank Mandiri (BMRI) November, plus Potensi Cuan Sahamnya 62%"
+    }
+   ]
+  },
+  {
    "id": "a92b1d48cd0f",
    "title": "Jeff Bezos Kantongi Restu untuk Akuisisi 38% Saham Liverpool",
    "category": "Aksi korporasi",
@@ -1071,30 +1097,6 @@
    ]
   },
   {
-   "id": "efa4d29e4cc4",
-   "title": "Saham BBCA di Ambang Fase Krusial",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BBCA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T13:02:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1BTFNCdDVhLWkwbzdkU2wwd25PcndVU2E5WGlpc05TTmMwQ0RuMzlobGR4MFlURXRaQ1hTZ1BjY1NnNmRTUVdsS3hJMndzY1hveGZfbVlmd2FOT1loWTU3VFdVM1BOTEFtTWdJVUZHMVUxb3JFWWc?oc=5",
-     "title": "Saham BBCA di Ambang Fase Krusial"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-08T05:09:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdlhiVkJ5QmRSdC1OZTFVanUyX3c5dU1fWXVqVDg1bTFyX2VOdmxGRVZ1UHpfVDhqZkxuQWVyZlRtZmo2dk9wS3daeVg4OWFLQmZPME5hUlhnMTFDWUtOdDlKeTlBSkowN1dXdFl0SlVVXzEwcUlpckNfTjNEamZ0aE1TOVFXTHh2ZHBvbGMzZDcwajBrbVpRVmVpNHNNTy0xSzRWUmJOaHhObF9WeG5KY0ZsMHhXYXNLOGc?oc=5",
-     "title": "BERITA POPULER: Putusan Adaro (AAD) soal Dividen Interim hingga Fase Krusial Saham BBCA"
-    }
-   ]
-  },
-  {
    "id": "cf5f8d17fb67",
    "title": "Penjualan Obat Daring Dibatasi, Medela (MDLA) Alihkan Dana IPO Rp23,98 Miliar",
    "category": "Aksi korporasi",
@@ -1321,30 +1323,6 @@
    ]
   },
   {
-   "id": "a3ec1f60c323",
-   "title": "Laba Bank Mandiri (BMRI) Tumbuh 16% Hingga November 2026, Ada Risiko Margin Bunga",
-   "category": "Kinerja",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T11:22:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOczJ3Yms5dEdUYkZGSVo3anZCQ3E4dC1ZMWJWV1dSNWVPY1ZqRzFGNzhRYm95MG1iRkRwRWM1cElDUkc2QWhhbVhEOUtiOUZ6WEhoc0FLM2wwUzBiNHAyOVJVdVY0NjFpVGIzanNQcDZURWN2ZXJ6THA0MVFSSVlDMmtvSktQdVJLUlc4dUJQbk1vTGpnUmx5N3hhdU42NmwzY3ZWRU1ZYjdkNVpfRmIxMjJB0gGrAUFVX3lxTE1TSHJQM0hPWlY2b2JpN1gxLS01U3NNbC1UaEM1UzJnZmUzbUlRWnJ0VHlINWhvSmFKSkVycjRfbFdPdGVEcmEwUFlBRkk1YlpHVTJ5cmxoX2x2YWlFVzRWZE5MOXdQZVdUVTRtYVh1aHVUcm5HNEpiQXdGek1YeTA3eF9CTzF1WGV4djFHS3NfTTVxd2RRZlBNUHZnS2VnN25IZUVuVzBPTE11MA?oc=5",
-     "title": "Laba Bank Mandiri (BMRI) Tumbuh 16% Hingga November 2026, Ada Risiko Margin Bunga"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T11:47:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcC10X3ZOcTloby1IdUVjbnhEYmYyTi04VjMtYU9VcmNSdURxQ1N0TmhXeS1Dek9ScGVubEt5LVFUXzd3b3NjNlRrSV9qWFhfNzdMR3pnRjFLSldXX1I4Um1CODhfc052ckVucWNzekpiY1ZIUUJtcy1vRGtmODQ3eTNuOTFzY000NHFWM3RhLWdqb0NpMzN6Q3ZWVEJtM0p0OTVTdWtqMEtzZHPSAaQBQVVfeXFMTTJaMUxNbk9DUVd5RlI4MG1od0hzWUg5NzM5Ykl5X1Q5OGI2UThPZ2d5ZzBQNXMwVG5rS1JQVGNMdUV2VUNDbFNBcWZTZmhLbXZWdFlXN0MzNFk0WUJWbHhiX19MRUdxVEN1S29WajFpNnh0akdhcGliNkdJZmlsQm42T2tNam9RbjlyTlhXLWpnd0VFWWNKYTI4S0I5OUtrT0NUTTU?oc=5",
-     "title": "Bank Mandiri (BMRI) Bukukan Laba Rp 51,13 Triliun November 2026, Tumbuh 15,83%"
-    }
-   ]
-  },
-  {
    "id": "c1539366bc09",
    "title": "Produksi Minyak Blok Cepu Bertambah, SKK Migas Harap Bisa Kembali ke 100 Ribu BOPD",
    "category": "Kinerja",
@@ -1433,30 +1411,6 @@
      "time": "2026-12-08T05:25:24+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWXV6QmZSSUVUME1NQWRJajd0WTVxTEhCNTJPZXlLbTl4dmxHaEYtNjR5X2NTSFJqWTY5bFNCNDNzOFRMdENOZUFBUEtvc3F1bTRIX0ZCblpfY0N1YnNYcUtqTEJXSlh4aG5vWF9RbGRGRDVMWGxqN0xCQzk2UkZXQ1pOWkxkazF5S0pKcktEZmlZV09iYVE?oc=5",
      "title": "Bank Memacu Pendapatan Bunga dari SBN"
-    }
-   ]
-  },
-  {
-   "id": "8854e72e130f",
-   "title": "Dana Asing Banyak Masuk Saham GOTO",
-   "category": "Kinerja",
-   "tickers": [
-    "GOTO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T13:04:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB6QS1sZnY3ZjVmT0JTWVJ4RFlJTEoyWnJUbXhxTzYwOWluY1hOTnh4eVVkYk5NVnBmWWp4LVdfWWxubW8wdUZqNElva0RBUklidmc2aWxkeWVxdWpicjhiRTdabng5ZFRoVzlJZGJVVXZqSS00dGdv?oc=5",
-     "title": "Dana Asing Banyak Masuk Saham GOTO"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-07T21:21:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBQaHdfdnVUUWhCMVBmMkxpcl91R1BNWmJNcExCemRROWpoZTBYcWZXWUlOeFdBU2R1bFFvUTFzZ3lPRHF1YlhNb1BGQWhtUHB2Vk1aOU5UeVhJcUE2emZaMm9SSUk5cC02Q3dndW03T2F2WHVh?oc=5",
-     "title": "Dana Besar Merapat ke Saham GOTO"
     }
    ]
   },
@@ -1971,6 +1925,24 @@
    ]
   },
   {
+   "id": "95f70bb7654b",
+   "title": "BERITA POPULER: Putusan Adaro (AAD) soal Dividen Interim hingga Fase Krusial Saham BBCA",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBCA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T05:09:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdlhiVkJ5QmRSdC1OZTFVanUyX3c5dU1fWXVqVDg1bTFyX2VOdmxGRVZ1UHpfVDhqZkxuQWVyZlRtZmo2dk9wS3daeVg4OWFLQmZPME5hUlhnMTFDWUtOdDlKeTlBSkowN1dXdFl0SlVVXzEwcUlpckNfTjNEamZ0aE1TOVFXTHh2ZHBvbGMzZDcwajBrbVpRVmVpNHNNTy0xSzRWUmJOaHhObF9WeG5KY0ZsMHhXYXNLOGc?oc=5",
+     "title": "BERITA POPULER: Putusan Adaro (AAD) soal Dividen Interim hingga Fase Krusial Saham BBCA"
+    }
+   ]
+  },
+  {
    "id": "6beb1c14569f",
    "title": "Direksi Borong Saham Bank Mandiri (BMRI), Segini Dana yang Digelontorkan",
    "category": "Aksi korporasi",
@@ -2473,6 +2445,22 @@
    ]
   },
   {
+   "id": "4807dcefcd8d",
+   "title": "Kredit Bank Swasta Tumbuh Tertinggi, Korporasi Ngebut",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "OJK melaporkan pertumbuhan kredit perbankan Oktober 2026 mencapai 13,21% YoY, dengan bank swasta nasional tumbuh tertinggi.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T13:02:49+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208130030-17-791989/kredit-bank-swasta-tumbuh-tertinggi-korporasi-ngebut",
+     "title": "Kredit Bank Swasta Tumbuh Tertinggi, Korporasi Ngebut"
+    }
+   ]
+  },
+  {
    "id": "a3a7ccf9f2fa",
    "title": "Wanti-wanti soal ADRO",
    "category": "Kinerja",
@@ -2660,6 +2648,24 @@
      "time": "2026-12-07T23:23:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUTJCZEFoN0ZqaHV6S3FJRGhwVy1DWFFOODJhbkJxUmtSS29LQ1dscGhQSkR3QnhFVnduUWNBMExtUXFzeDBXdHF4ZEdwaDRLYmRGMEZWZjlMaFBsS2NPOG80alNZcUZBeEs2UzlMWmtNd21Ma0ZOQ1JfdW83RXRNZUxsQ2k1UXRVNFZEbzg0ZVk0TElFWWtwT2pKQ1hVNzVyZGhIU0JmM2puVXU3cEpnU2U2anJ3dlnSAbABQVVfeXFMT0hFVFFFSXpzNmJ2Zm55ZlFNZUxadVBFYXFGRGtfanN2dUJGbFpzNFlmajJibWxVQTJLOGVyLVF6dWMxNFVaak1VOGlTUGVVeWI0RE1qV0ZxMlhBS1lrTkozamR2bW9GVlk3OHJ3cWdCZmpYV2l0VUdGOThJU0M4c2RoZk5rSDJremZMMzZzNGRTRVVrYXR5QXpxb1NUUFppajZEMzNGZVVaVWxUWDRFUjM?oc=5",
      "title": "Asuransi Umum Terapkan Strategi Ini Guna Mendorong Kinerja Segmen Ritel pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "fe788406bb47",
+   "title": "Dana Besar Merapat ke Saham GOTO",
+   "category": "Kinerja",
+   "tickers": [
+    "GOTO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-07T21:21:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBQaHdfdnVUUWhCMVBmMkxpcl91R1BNWmJNcExCemRROWpoZTBYcWZXWUlOeFdBU2R1bFFvUTFzZ3lPRHF1YlhNb1BGQWhtUHB2Vk1aOU5UeVhJcUE2emZaMm9SSUk5cC02Q3dndW03T2F2WHVh?oc=5",
+     "title": "Dana Besar Merapat ke Saham GOTO"
     }
    ]
   },
@@ -2986,6 +2992,22 @@
      "time": "2026-12-08T12:57:00+07:00",
      "url": "https://www.idxchannel.com/news/ekonomi-jepang-susut-08-persen-pada-kuartal-iii-2026-lebih-parah-dari-estimasi-awal",
      "title": "Ekonomi Jepang Susut 0,8 Persen pada Kuartal III-2026, Lebih Parah dari Estimasi Awal"
+    }
+   ]
+  },
+  {
+   "id": "c4e53e5df5fd",
+   "title": "Rencana Besar Bengkel Pesawat di Bursa Saham",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T12:57:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeEk2aDVBZkdnY0NfTjJYaEFCWXZsZ1hhZmZRRThEcThxNHFFbHZnTTVmT003bnZJbmRMRzQ3X2hMZ0IzQmRvbXBpLXdWUjR1VjNyYmNITE83bnNRRk5rT0dCcm85dzdNNGtERGI3R0YwN25JWS11ODVSeXBVNmxGTjFNUFk?oc=5",
+     "title": "Rencana Besar Bengkel Pesawat di Bursa Saham"
     }
    ]
   },
@@ -4111,22 +4133,6 @@
      "time": "2026-12-07T13:53:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVll2dXBPbzBVWnhuRG8wbm91ZS14SU56bUVTVzhNYWRkeUxpYnA4SzRCS3paNDJZOFBrbUdWTm9acThxTzJoNUNVZXk2eTNaVlNxMEZ5N0h2d1RSY2MzSW1Nb2I2Q3g3aWZxOFdsZGtBaE5FcHZTVEVmYXpzUjlZN1VidU5oeW00ZkE?oc=5",
      "title": "Bursa Ketok Keputusan, Ada Nama Emiten Hary Tanoe"
-    }
-   ]
-  },
-  {
-   "id": "9411dd12c351",
-   "title": "BI Proyeksi Ekonomi RI Tumbuh hingga 6% 2027, Kredit Bank Sampai 13%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T13:04:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNEFOSlVBQzVFdFdqUERMZHJleDE0REpVRjZoenIzVlJfZHBha2lzbFFLTmtUaFUyUTI2el9wVi1iN1d4TlZsdk1WWjJTMk1PU1BURGhEelFfNXVfZ0I1VzlHc1pHekV4SzU4YTJaTWV0ZXI2M25hM24tSDJtaXFQRjFuQjkzRXZVTVIyN2hYZ3ZrYmRmQmpnOGlMRlhBaFRqVEZrYjlhQ0I4WlhNdlFBLTFjWlh3TmM?oc=5",
-     "title": "BI Proyeksi Ekonomi RI Tumbuh hingga 6% 2027, Kredit Bank Sampai 13%"
     }
    ]
   }
