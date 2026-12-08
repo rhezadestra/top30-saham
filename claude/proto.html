@@ -1872,11 +1872,11 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
 button.mo-card { font: inherit; text-align: left; cursor: pointer; width: 100%; transition: border-color .18s, transform .18s; }
 button.mo-card:hover { border-color: color-mix(in srgb, var(--mo-blue) 50%, var(--mo-line)); transform: translateY(-1px); }
 button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset: 2px; }
-.mo-fg-row { display: flex; align-items: center; gap: 16px; }
-.mo-fg-row svg { width: 132px; height: 78px; flex: none; }
-.mo-fg-n { display: block; font: 800 40px/1 var(--font-kpi); color: var(--mo-peach); }
-.mo-fg-z { display: block; margin-top: 4px; font-weight: 700; font-size: 15px; }
-.mo-fg-d { display: block; margin-top: 4px; font-size: 12px; color: var(--mo-muted); }
+.mo-ih-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.mo-ih-px { font: 800 30px/1.1 var(--font-kpi); color: var(--mo-text); font-variant-numeric: tabular-nums; }
+.mo-ih-pct { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mo-ih-ch { display: block; width: 100%; height: 86px; margin-top: 10px; }
+.mo-ih-d { display: block; margin-top: 8px; font-size: 12px; color: var(--mo-muted); }
 .mo-feed ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .mo-feed li button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 6px; border-radius: 8px; cursor: pointer; font-size: 13px; line-height: 1.35; }
 .mo-feed li button:hover { background: color-mix(in srgb, var(--mo-text) 7%, transparent); }
@@ -4958,11 +4958,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (MO.loading) return; MO.loading = true; MO.loadedAt = Date.now();
     try {
       const g = (u) => getJSON(u).catch(() => null);
-      const [live, riset, macro, fng, kom] = await Promise.all([g("data/live.json"), g("data/riset/index.json"), g("data/macro_live.json"), g("data/fng.json"), g("data/komoditas.json")]);
+      const [live, riset, macro, fng, kom, px] = await Promise.all([g("data/live.json"), g("data/riset/index.json"), g("data/macro_live.json"), g("data/fng.json"), g("data/komoditas.json"), g("data/harga.json")]);
       let own = null, ownChg = 0;
       try { const all = await owIDB.all(), L = (all || []).filter((x) => x && x.periode && x.id !== "server" && !String(x.id).startsWith("foto|")).sort((a, b) => (a.periode < b.periode ? 1 : -1));
         own = L[0] || null; const pv = own && L.find((x) => x !== own && +x.ambang === +own.ambang && x.periode < own.periode); ownChg = pv ? moOwnChg(own.doc, pv.doc) : 0; } catch (e) {}
-      MO.D = { live, riset, macro, fng, kom, own, ownChg }; moDetect(); moRender();
+      MO.D = { live, riset, macro, fng, kom, px, own, ownChg }; moDetect(); moRender();
     } finally { MO.loading = false; }
   }
 
@@ -5488,36 +5488,38 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 
   // ---------- tampilan: kartu Fear & Greed, Status Agen, Live Feed ----------
   const moZone = (v) => Math.min(4, Math.max(0, Math.floor(v / 20)));
-  function moFgSkel() {
-    const cx = 66, cy = 70, r = 52, P = (v, rr) => [cx + rr * Math.cos(Math.PI + v / 100 * Math.PI), cy + rr * Math.sin(Math.PI + v / 100 * Math.PI)];
-    let s = '<svg viewBox="0 0 132 78" aria-hidden="true">';
-    for (let i = 0; i < 5; i++) { const a = P(i * 20 + (i ? 1.3 : 0), r), b = P(i * 20 + 20 - (i < 4 ? 1.3 : 0), r); s += '<path d="M' + moF(a[0]) + " " + moF(a[1]) + " A" + r + " " + r + " 0 0 1 " + moF(b[0]) + " " + moF(b[1]) + '" fill="none" stroke="' + FG_COLORS[i] + '" stroke-width="12"/>'; }
-    s += '<line id="mo-fg-nd" x1="' + cx + '" y1="' + cy + '" x2="' + (cx - r + 17) + '" y2="' + cy + '" stroke-width="3.4" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="5.5" style="fill:var(--mo-text)"/></svg>';
-    $("mo-fg").innerHTML = '<p class="mo-k">Fear &amp; Greed</p><div class="mo-fg-row">' + s + '<div><b class="mo-fg-n" id="mo-fg-n">0</b><span class="mo-fg-z" id="mo-fg-z"></span><span class="mo-fg-d" id="mo-fg-d"></span></div></div>';
-  }
-  // Gambar jarum gauge kartu + monitor Psikologi pada nilai v.
+  // Gambar jarum monitor Psikologi pada nilai v.
   function moFgNeedle(v) {
-    const n = $("mo-fg-nd"); if (n) { const a = Math.PI + Math.max(0, Math.min(100, v)) / 100 * Math.PI; n.setAttribute("x2", moF(66 + 35 * Math.cos(a))); n.setAttribute("y2", moF(70 + 35 * Math.sin(a))); n.style.stroke = FG_COLORS[moZone(v)]; }
     const m = $("mo-psy-n"), G = MO.psyG; if (m && G) { const a = Math.PI - Math.max(0, Math.min(100, v)) / 100 * Math.PI; m.setAttribute("x2", moN(G.cu + G.L * Math.cos(a))); m.setAttribute("y2", moN(-G.cv - G.L * Math.sin(a))); m.style.stroke = FG_COLORS[moZone(v)]; m.style.strokeOpacity = "1"; }
   }
-  function moFgLabel(v) { const z = moZone(v), n = $("mo-fg-n"); n.style.color = FG_COLORS[z]; $("mo-fg-z").textContent = MO_ZN[moLang()][z]; }
   async function moFgTween(from, to, ev) {
-    const n = $("mo-fg-n"); if (!n) return; MO.fgTw = true; MO.fgShown = to;
-    await Promise.all([Tweens.run(ev ? MOTION.T.gauge : MOTION.T.slow, MOTION.E.out, (k) => moFgNeedle(from + (to - from) * k)),
-      Tweens.run(MOTION.T.slow, MOTION.E.out, (k) => { const v = Math.round(from + (to - from) * k); n.textContent = v; moFgLabel(v); })]);
+    MO.fgTw = true; MO.fgShown = to;
+    await Tweens.run(ev ? MOTION.T.gauge : MOTION.T.slow, MOTION.E.out, (k) => moFgNeedle(from + (to - from) * k));
     MO.fgTw = false;
   }
+  // Monitor Psikologi di dalam ruangan tetap mengikuti skor Fear & Greed.
   function moFgSync() {
-    if (!$("mo-fg-n")) moFgSkel();
-    const fg = MO.D.fng, sc = fg && fg.composite ? Math.round(fg.composite.score) : null, n = $("mo-fg-n");
-    $("mo-fg").setAttribute("aria-label", moT("Buka halaman Psikologi", "Open the Psychology page") + (sc != null ? " · Fear & Greed " + sc : ""));
-    n.hidden = sc == null; $("mo-fg-nd").style.visibility = sc == null ? "hidden" : "";
-    if (sc == null) { $("mo-fg-z").textContent = moT("Data belum tersedia", "No data yet"); $("mo-fg-d").textContent = ""; return; }
-    $("mo-fg-d").textContent = moT("data per ", "data as of ") + moDay(moMs(fg.as_of));
-    if (MO.fgTw) return;
-    if (!MO.introDone) { moFgNeedle(0); n.textContent = "–"; n.style.color = ""; $("mo-fg-z").textContent = ""; return; }
-    if (MO.fgHold != null) { moFgNeedle(MO.fgHold); n.textContent = MO.fgHold; moFgLabel(MO.fgHold); return; }
-    if (MO.fgShown !== sc) moFgTween(MO.fgShown == null ? 0 : MO.fgShown, sc, MO.fgShown != null); else { moFgNeedle(sc); n.textContent = sc; moFgLabel(sc); }
+    const fg = MO.D.fng, sc = fg && fg.composite ? Math.round(fg.composite.score) : null;
+    if (sc == null || MO.fgTw) return;
+    if (!MO.introDone) { moFgNeedle(0); return; }
+    if (MO.fgHold != null) { moFgNeedle(MO.fgHold); return; }
+    if (MO.fgShown !== sc) moFgTween(MO.fgShown == null ? 0 : MO.fgShown, sc, MO.fgShown != null); else moFgNeedle(sc);
+  }
+  // Kartu IHSG di atas panggung (data/harga.json, intraday tertunda).
+  function moIhsgSync() {
+    const box = $("mo-fg"); if (!box) return;
+    const d = MO.D.px && MO.D.px.ihsg, ok = d && d.c && d.c.length > 1 && d.price != null;
+    const f2 = (v) => new Intl.NumberFormat(moLang() === "en" ? "en-US" : "id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+    box.setAttribute("aria-label", moT("Buka halaman Riset", "Open the Research page") + (ok ? " · IHSG " + f2(d.price) : ""));
+    if (!ok) { box.innerHTML = '<p class="mo-k">IHSG</p><span class="mo-ih-d">' + moT("Data belum tersedia", "No data yet") + "</span>"; return; }
+    const w = 280, h = 86, c = d.c, ys = c.concat(d.prev ? [d.prev] : []), lo = Math.min(...ys), hi = Math.max(...ys), r = hi - lo || 1;
+    const t0 = d.t[0], t1 = Math.max(d.t[d.t.length - 1], t0 + 1), X = (t) => (t - t0) / (t1 - t0) * w, Y = (v) => h - 4 - (v - lo) / r * (h - 8);
+    const pts = c.map((v, i) => moF(X(d.t[i])) + "," + moF(Y(v))).join(" "), col = d.pct > 0 ? "var(--mo-on)" : d.pct < 0 ? "var(--mo-red)" : "var(--mo-muted)";
+    const base = d.prev ? '<line x1="0" x2="' + w + '" y1="' + moF(Y(d.prev)) + '" y2="' + moF(Y(d.prev)) + '" stroke="var(--mo-muted)" stroke-dasharray="3 3" stroke-width="1" opacity=".6"/>' : "";
+    const ch = d.prev ? d.price - d.prev : null, pc = d.pct == null ? "" : (d.pct > 0 ? "+" : "") + d.pct.toFixed(2) + "%";
+    box.innerHTML = '<p class="mo-k">IHSG</p><div class="mo-ih-row"><b class="mo-ih-px">' + f2(d.price) + '</b><span class="mo-ih-pct" style="color:' + col + '">' + (ch == null ? "" : (ch > 0 ? "+" : "") + f2(ch) + " · ") + pc + "</span></div>" +
+      '<svg class="mo-ih-ch" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' + base + '<polygon points="0,' + h + " " + pts + " " + moF(X(d.t[d.t.length - 1])) + "," + h + '" fill="' + col + '" opacity=".14"/><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>' +
+      '<span class="mo-ih-d">' + moT("data per ", "data as of ") + moDay(moMs(d.asof)) + "</span>";
   }
   function moAgPaint(A) {
     const box = $("mo-ag"); if (!box) return; box.hidden = false;
@@ -5572,7 +5574,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     $("mo-svg").setAttribute("aria-label", moT("Denah Market Office: tujuh ruangan dan enam agen", "Market Office floor plan: seven rooms and six agents"));
     [["mo-zi", "Perbesar", "Zoom in"], ["mo-zo", "Perkecil", "Zoom out"], ["mo-zr", "Atur ulang tampilan", "Reset view"], ["mo-lb", "Tampilkan label", "Show labels"]].forEach(([id, a, b]) => { const e = $(id); e.setAttribute("aria-label", moT(a, b)); e.title = moT(a, b); });
     $("mo-ctl").setAttribute("aria-label", moT("Kontrol denah", "Floor plan controls"));
-    moFgSync(); moFeedPaint(); moAgPaint(A); if (AgentMotion.grid) AgentMotion.setStatus(A);
+    moFgSync(); moIhsgSync(); moFeedPaint(); moAgPaint(A); if (AgentMotion.grid) AgentMotion.setStatus(A);
     document.querySelectorAll(".tabbar .tb").forEach((b) => { const a = A.find((x) => x.k === b.dataset.view), sub = b.querySelector(".tb-sub"), dot = b.querySelector(".tb-dot"); if (!a || !sub) return;
       sub.textContent = MO_AG[a.k].role[li] + " · " + a.task; dot.className = "tb-dot is-" + a.st; dot.title = SN[a.st]; });
     if (!MO.built) return;
@@ -5653,7 +5655,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     $("mo-zi").addEventListener("click", () => CameraController.zoomBy(1.3)); $("mo-zo").addEventListener("click", () => CameraController.zoomBy(1 / 1.3));
     $("mo-zr").addEventListener("click", () => { moFocus(null); CameraController.flyTo(CameraController.full(), MOTION.T.camera, MOTION.E.inout); });
     $("mo-lb").addEventListener("click", () => { MO.labels = !MO.labels; svg.classList.toggle("nolabel", !MO.labels); $("mo-lb").setAttribute("aria-pressed", String(MO.labels)); });
-    $("mo-fg").addEventListener("click", () => moNav("psych"));
+    $("mo-fg").addEventListener("click", () => moNav("research"));
     $("mo-feed").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) moNav(b.dataset.go); });
     matchMedia("(min-width: 1024px)").addEventListener("change", () => { MO.vb0 = moBaseVB(); const c = CameraController.full(); CameraController.set(c.cx, c.cy, 1); AmbientEffects.seed(); });
     AmbientEffects.init(); AgentMotion.init();
