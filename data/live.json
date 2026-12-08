@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T14:14:04+07:00",
+ "updated": "2026-12-08T14:17:03+07:00",
  "window": {
-  "start": "2026-12-07T14:14:04+07:00",
-  "end": "2026-12-08T14:14:04+07:00",
+  "start": "2026-12-07T14:17:03+07:00",
+  "end": "2026-12-08T14:17:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 234
+   "items": 172,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,10 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 86,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 113
   },
   "Investor.id": {
    "via": "google",
@@ -771,6 +771,28 @@
    ]
   },
   {
+   "id": "8dcb237effc7",
+   "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK menjatuhkan sanksi denda Rp2,61 triliun kepada 1.070 pihak hingga November 2026.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T13:53:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWFdBT2pLOWRuZ29sT01KWjV2WngxYTI2SWFVWjlySEJRMjJMX0Rfb2ZRTVRGOUpNZU9HMG1LTHJGNU4yT2VKRDdUWEFzZldvYjhwVDNKUVRPLVlKeE8xcmZlcHFZWGJtNU5YaTB0UTRFZjJZdWxUOHMwQjEtdlI3Qmg4U3NlQzhZS0tyNGJrVFpHeG1SclJ6dm1mU3lkNllzRGIw0gGbAUFVX3lxTE91bVV3SENPdU0td2tGbGJRTjFyejNyX2NwMS1kbklhZmNfS2plalRDMEtxbkNGTkJNN29YWHZPOTVMUklxRW5QeHE4enlpTGFLYjc4ZHFma21nZTVIcWNMLVM1N0ZuYi0xV2d4XzRhWWhKbldYZUhCNmpCQTlJSFdhYkNudzI4VGlBS2tobko3UVhIZlNqTnNRdmI4?oc=5",
+     "title": "OJK Jatuhkan Denda Rp2,61 Triliun kepada 1.070 Pihak Sepanjang 2026"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T13:56:42+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208135357-17-792027/ojk-denda-rp261-t-ke-1070-pihak-di-pasar-modal-hingga-november-2026",
+     "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026"
+    }
+   ]
+  },
+  {
    "id": "3c01e64373a8",
    "title": "OJK: Kredit dan DPK Tumbuh Melambat pada Oktober 2026",
    "category": "Regulasi",
@@ -1471,28 +1493,6 @@
    ]
   },
   {
-   "id": "6b2659fda88a",
-   "title": "PLTU Captive Tak Dapat DMO Batu Bara, Margin Smelter Nikel Bisa Terdampak",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T14:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQY2VmX2N2N2hTMkc5VGl1S1RJS1NEcjhNRXdPTmhBUExhZDJ5MWUxQkdPODdsLVFwVGh0anIzbDdjY1paX3VIYS1kUnl5X1pVcFc5QzRvR0gyX2NqSzRYd1pjUEZIODNQekcteW9WTnVkbHM5Nm9VeE9kTXMzYWRDRDlFaGlOOGJGNDU3dmxSZGZqa0ZJdG5TRkxEdFVLZG1qX2ZvZWN2WmY5ZFBIVmxuOE5xLU40VUxvWldqNjZPajdGQQ?oc=5",
-     "title": "PLTU Captive Tak Dapat DMO Batu Bara, Margin Smelter Nikel Bisa Terdampak"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-07T15:33:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSDJ3SjFNbGtQSF9PQnVxcUVFSV9ndjlzSkV2NW1KRV9SWVJoMkpDVlI0QXpOWEtFbG5oVlZkeExORkF0Nno3c0Z5eW5pVnQ5MXM2aE50QU9QbGtwLTBLVGVjMGFPTkVFMFRQMU04M0pQSS1SZXE3WG1VSTdqODVza1RyZUZiZHJMVTNaVDFaVi11a3c5UkNwTDcxbGpWamJlaWRfWGdHZThMWHo4?oc=5",
-     "title": "PLTU Captive Tak Dapat DMO Batu Bara, Begini Respons APNI"
-    }
-   ]
-  },
-  {
    "id": "7c14c7176af8",
    "title": "Stok Minyak Sawit Diproyeksi Cetak Rekor, Harga CPO Turun 3 Hari Beruntun",
    "category": "Kinerja",
@@ -2092,18 +2092,18 @@
    ]
   },
   {
-   "id": "8e839e72ad5e",
-   "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026",
+   "id": "a2fe0472180a",
+   "title": "OJK: Bisnis Leasing Mulai Menggeliat Jelang Tutup Tahun",
    "category": "Regulasi",
    "tickers": [],
-   "summary": "OJK menjatuhkan sanksi denda Rp2,61 triliun kepada 1.070 pihak hingga November 2026.",
-   "summaryFrom": "CNBC Indonesia",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-08T13:56:42+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208135357-17-792027/ojk-denda-rp261-t-ke-1070-pihak-di-pasar-modal-hingga-november-2026",
-     "title": "OJK Denda Rp2,61 T ke 1.070 Pihak di Pasar Modal hingga November 2026"
+     "media": "Bisnis",
+     "time": "2026-12-08T14:10:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOX09hQ1hyT1NKU0xLM1lBUjdlaWZjWEpZNVhKX0ZUTmJUZENncm9NS0ZKZXdIQzBWcXlhblducXZUcnZ6NTI4clNzRm9SUGtoNlF0b0doS3JITUlma1l1bS04ZzBtckxhTXdsS1RIc1RiOXhVQU1OY1luMjRqYlJYS0dzeXE0M1pPd055Y0hwSXBMVHFpR2s5SE10aGM2LVVkUEp2a2JGejlGQkNq?oc=5",
+     "title": "OJK: Bisnis Leasing Mulai Menggeliat Jelang Tutup Tahun"
     }
    ]
   },
@@ -4095,18 +4095,18 @@
    ]
   },
   {
-   "id": "155cee774126",
-   "title": "Danantara Ungkap Syarat Ekonomi RI Tumbuh 6%, Investasi Harus Ngebut",
+   "id": "08cccb9d1db9",
+   "title": "PLTU Captive Tak Dapat DMO Batu Bara, Begini Respons APNI",
    "category": "Makro",
    "tickers": [],
-   "summary": "BPI Danantara menekankan pentingnya investasi untuk mencapai pertumbuhan ekonomi Indonesia 6%-7%.",
-   "summaryFrom": "CNBC Indonesia",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-07T15:23:14+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261207113147-17-791623/danantara-ungkap-syarat-ekonomi-ri-tumbuh-6-investasi-harus-ngebut",
-     "title": "Danantara Ungkap Syarat Ekonomi RI Tumbuh 6%, Investasi Harus Ngebut"
+     "media": "Bisnis",
+     "time": "2026-12-07T15:33:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSDJ3SjFNbGtQSF9PQnVxcUVFSV9ndjlzSkV2NW1KRV9SWVJoMkpDVlI0QXpOWEtFbG5oVlZkeExORkF0Nno3c0Z5eW5pVnQ5MXM2aE50QU9QbGtwLTBLVGVjMGFPTkVFMFRQMU04M0pQSS1SZXE3WG1VSTdqODVza1RyZUZiZHJMVTNaVDFaVi11a3c5UkNwTDcxbGpWamJlaWRfWGdHZThMWHo4?oc=5",
+     "title": "PLTU Captive Tak Dapat DMO Batu Bara, Begini Respons APNI"
     }
    ]
   }
