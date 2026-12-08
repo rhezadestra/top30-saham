@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T11:18:11+07:00",
+ "updated": "2026-12-08T11:21:11+07:00",
  "window": {
-  "start": "2026-12-07T11:18:11+07:00",
-  "end": "2026-12-08T11:18:11+07:00",
+  "start": "2026-12-07T11:21:11+07:00",
+  "end": "2026-12-08T11:21:11+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 221
+   "items": 154,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 116
+   "items": 117
   },
   "Investor.id": {
    "via": "google",
@@ -4045,22 +4048,6 @@
      "time": "2026-12-07T11:39:37+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261207113808-17-791624/yield-sbn-dekati-8-investor-asing-serbu-ri-bawa-duit-rp167-triliun",
      "title": "Yield SBN Dekati 8%, Investor Asing Serbu RI-Bawa Duit Rp167 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "ae152594b24a",
-   "title": "Dulux Resmi Masuk Portofolio Nippon Paint di Indonesia",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Merek Dulux di Indonesia kini masuk ke dalam portofolio Nippon Paint setelah menuntaskan akuisisi PT ICI Paints Indonesia. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-07T11:20:00+07:00",
-     "url": "https://www.idxchannel.com/economics/dulux-resmi-masuk-portofolio-nippon-paint-di-indonesia",
-     "title": "Dulux Resmi Masuk Portofolio Nippon Paint di Indonesia"
     }
    ]
   }
