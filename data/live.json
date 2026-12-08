@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-08T13:50:03+07:00",
+ "updated": "2026-12-08T13:53:03+07:00",
  "window": {
-  "start": "2026-12-07T13:50:03+07:00",
-  "end": "2026-12-08T13:50:03+07:00",
+  "start": "2026-12-07T13:53:03+07:00",
+  "end": "2026-12-08T13:53:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,15 +37,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 229
+   "items": 231
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 93
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 50,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -1413,6 +1416,31 @@
    ]
   },
   {
+   "id": "e0960e8159c5",
+   "title": "FTSE Tetapkan Belasan Saham RI Tak Penuhi Syarat Masuk Indeks, Ada CLEO hingga MAPI",
+   "category": "Kinerja",
+   "tickers": [
+    "FTSE",
+    "MAPI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T06:35:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOODZQdmk2dzVGbEx4cjJ4dnhlbThUNUc4RGVQWE5jVUdPM1Z1UTAxOHppdjI1U3BlNjAyQVZjNXJLZFZ0aXJ2LTM4Sm1pR0lBU3hhMzZyZHdwc3Fmd0l2TEtZLTM2YlphMEUyMzBFdmJPR00zazJJb054cy1PaUJlWGxMaU1BdEJGc2NWb1VpMVZkc1lGQVBobnR3bDhUSmpCeFVGWDA3OXJzaEloNWlFWXMxb01pZndMZEpOX1ZB0gHDAUFVX3lxTE1CZDNORkdGaTdXazUyT1prSllBMVNtLVd6TTRZanZyMElfbWNrTVdwS21fZ1dYcmQtSzBpbVprUHYzc3BTamdDZ2VtcE1EMzk4RUpxVS1TOWQtUE9MRnU3OUtDUk5FMFRJekc3TlJSZVpIdzRDeDBGa0MzY0p1ekhNX01jcmQwMnpvc3Q3QWY3OGlwMnZUbjNENmFXcUFWU09JMTI5cHlHdHE2NTNpZHpSeW1BaXN2TG1fNkllVXdtenFIOA?oc=5",
+     "title": "FTSE Tetapkan Belasan Saham RI Tak Penuhi Syarat Masuk Indeks, Ada CLEO hingga MAPI"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T06:35:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOC1NMTEycUlZNEFhNFNnbi0zRmZmTEFaQXpqQ3lhQXQyclZDSVVpb01SMGZuTXdyWkc4VjBSbWFGNmt5TVdvS09fLUpzWGQ0NTJ5YUFsU1p6NU51VVlYa1V2RzJHc2tuRFg2U28xRWdIaENzZmVjQjlfMUVaREtiYWQ5b0s0RmlySk5VX1lpYXpBSy15cGJpeTdhTEtGVEFqdm05RjAwbGV3dTNwTEI4VV9LZ0FIVmcxemN5NjZoTm5iTDTSAcMBQVVfeXFMTUJkM05GR0ZpN1drNTJPWmtKWUExU20tV3pNNFlqdnIwSV9tY2tNV3BLbV9nV1hyZC1LMGltWmtQdjNzcFNqZ0NnZW1wTUQzOThFSnFVLVM5ZC1QT0xGdTc5S0NSTkUwVEl6RzdOUlJlWkh3NEN4MEZrQzNjSnV6SE1fTWNyZDAyem9zdDdBZjc4aXAydlRuM0Q2YVdxQVZTT0kxMjlweUd0cTY1M2lkelJ5bUFpc3ZMbV82SWVVd216cUg4?oc=5",
+     "title": "FTSE Tetapkan Belasan Saham RI Tak Penuhi Syarat Masuk Indeks, Ada CLEO hingga MAPI"
+    }
+   ]
+  },
+  {
    "id": "90892477510b",
    "title": "Bank Memacu Pendapatan Bunga dari SBN",
    "category": "Kinerja",
@@ -1523,6 +1551,28 @@
      "time": "2026-12-07T14:46:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWDJQbWlzM2V0ZGVaSHdEQnFQdERqU1dXcWViS0Mxd2RRbVBLaTdZeDBKNFd5REFIYWpBT18zZGdMR3BDblNfNEswSUVaUGctaU9Ka3BCeG40N3M0YzEydnc5VWF6blJCYWNXWTcxMU9BWXJfeTJzRExBUXBvcVhPS0FRSmNQSFFaeUFPLTNqajh1XzJLd1lpT3dRbXR1NjRTbDhQeTJaMTl3YUlXOVV1VNIBtgFBVV95cUxNcXMyX2Z6VkNFTmpyT3R1dGhVX2w3Q0dORF9SSFlqSFFyZFNvc0hVLXg2R1RSdWtHQnU2UTdqeTFDOWFrM19mY3ZRNV9nZGotOWwxTEdzX002R01oR3hXVEM4YlNZMFo2U2VxQzRfclcwdWZtc0YwYnQ3b0JHTXdLSnU4TmRoWkdrc1Z4aXJzTU1TbkxBbDNpYVNsQ0tCYlpja29mSkp1UE5rYldPSTFQal9Kcm56dw?oc=5",
      "title": "MTDL Andalkan Dua Lini Bisnis, Distribusi Telekomunikasi Tumbuh 40 Persen"
+    }
+   ]
+  },
+  {
+   "id": "aded29d063c2",
+   "title": "Wamenkeu Luky Sebut Kepercayaan Investor pada RI Masih Tinggi, Ini Buktinya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Wamenkeu Luky Sebut Kepercayaan Investor pada RI Masih Tinggi, Ini Buktinya. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T12:43:00+07:00",
+     "url": "https://www.idxchannel.com/economics/wamenkeu-luky-sebut-kepercayaan-investor-pada-ri-masih-tinggi-ini-buktinya",
+     "title": "Wamenkeu Luky Sebut Kepercayaan Investor pada RI Masih Tinggi, Ini Buktinya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T12:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQS2tqQUNjaXBHU0ZReEJmbDJpdHFLdl95WTg5TmVnc3JpN2lwb1J5dlRWT1RxOFhfcjNwMHhqanR3cWdXS1gzMlhaYU1NN24yTVVHWk5JR0o5Rk1SdW1jRE9kYkU1MzhFSEY5R3dhOFI4QnVZeHNvc1paZU1iaWxrb3B0SnNSc3M5cWZhcU8yV3F6MnJOOEJoVmp1X29WQ3VvaHNuazZwcTM5RWJJU0ZCVtIBtgFBVV95cUxOSmJKcHBkQmNWdTBneFB3RzNOMGVTaVdtaDRaWU00Q21HOUc5X0NZZlpSY0hYRW1HbXNnbXNLaV9tZW5GdEpIZUxITkhNanFkU3hzWjRVaGxvMHh0cHV3d0dhRk1XR0s0czljSkVMNEMtWW4yYnkwWlBVVVJQOWY1OThnSWxIX2c0MmJiLVVYdGhyUHkxdk9Kb0JycXl5SDdYbURHalYxRWwxNTRvT0xiMFBWX1V2QQ?oc=5",
+     "title": "Wamenkeu Luky Sebut Kepercayaan Investor pada RI Masih Tinggi, Ini Buktinya"
     }
    ]
   },
@@ -2674,25 +2724,6 @@
    ]
   },
   {
-   "id": "e0960e8159c5",
-   "title": "FTSE Tetapkan Belasan Saham RI Tak Penuhi Syarat Masuk Indeks, Ada CLEO hingga MAPI",
-   "category": "Kinerja",
-   "tickers": [
-    "FTSE",
-    "MAPI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T06:35:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOODZQdmk2dzVGbEx4cjJ4dnhlbThUNUc4RGVQWE5jVUdPM1Z1UTAxOHppdjI1U3BlNjAyQVZjNXJLZFZ0aXJ2LTM4Sm1pR0lBU3hhMzZyZHdwc3Fmd0l2TEtZLTM2YlphMEUyMzBFdmJPR00zazJJb054cy1PaUJlWGxMaU1BdEJGc2NWb1VpMVZkc1lGQVBobnR3bDhUSmpCeFVGWDA3OXJzaEloNWlFWXMxb01pZndMZEpOX1ZB0gHDAUFVX3lxTE1CZDNORkdGaTdXazUyT1prSllBMVNtLVd6TTRZanZyMElfbWNrTVdwS21fZ1dYcmQtSzBpbVprUHYzc3BTamdDZ2VtcE1EMzk4RUpxVS1TOWQtUE9MRnU3OUtDUk5FMFRJekc3TlJSZVpIdzRDeDBGa0MzY0p1ekhNX01jcmQwMnpvc3Q3QWY3OGlwMnZUbjNENmFXcUFWU09JMTI5cHlHdHE2NTNpZHpSeW1BaXN2TG1fNkllVXdtenFIOA?oc=5",
-     "title": "FTSE Tetapkan Belasan Saham RI Tak Penuhi Syarat Masuk Indeks, Ada CLEO hingga MAPI"
-    }
-   ]
-  },
-  {
    "id": "30675b967bb3",
    "title": "Giliran Alamtri Resources Indonesia (ADRO)",
    "category": "Kinerja",
@@ -3091,22 +3122,6 @@
      "time": "2026-12-08T12:57:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeEk2aDVBZkdnY0NfTjJYaEFCWXZsZ1hhZmZRRThEcThxNHFFbHZnTTVmT003bnZJbmRMRzQ3X2hMZ0IzQmRvbXBpLXdWUjR1VjNyYmNITE83bnNRRk5rT0dCcm85dzdNNGtERGI3R0YwN25JWS11ODVSeXBVNmxGTjFNUFk?oc=5",
      "title": "Rencana Besar Bengkel Pesawat di Bursa Saham"
-    }
-   ]
-  },
-  {
-   "id": "aded29d063c2",
-   "title": "Wamenkeu Luky Sebut Kepercayaan Investor pada RI Masih Tinggi, Ini Buktinya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Wamenkeu Luky Sebut Kepercayaan Investor pada RI Masih Tinggi, Ini Buktinya. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T12:43:00+07:00",
-     "url": "https://www.idxchannel.com/economics/wamenkeu-luky-sebut-kepercayaan-investor-pada-ri-masih-tinggi-ini-buktinya",
-     "title": "Wamenkeu Luky Sebut Kepercayaan Investor pada RI Masih Tinggi, Ini Buktinya"
     }
    ]
   },
