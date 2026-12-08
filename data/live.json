@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T05:58:46+07:00",
+ "updated": "2026-12-09T06:01:46+07:00",
  "window": {
-  "start": "2026-12-08T05:58:46+07:00",
-  "end": "2026-12-09T05:58:46+07:00",
+  "start": "2026-12-08T06:01:46+07:00",
+  "end": "2026-12-09T06:01:46+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 235
+   "items": 182,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 144
+   "items": 40,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 171
+   "items": 170
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1629,28 +1636,6 @@
    ]
   },
   {
-   "id": "39ede2353cb3",
-   "title": "Evaluasi MSCI Membayangi Kinerja Reksadana Saham",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T06:00:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNckstbE1EREo2V1dWX1pJblBpRzFLU195VmZ5aFNzdk95NEltSHhMcTZ2TlF3dlR6UUV1UldnbUJSMy0xTl9aVVhzTU1GVDRVdUFyYllZOXkzamRObmZwMDhPcWFQT096NHNiSXBUaldDaFFXQXhHSDVoRHJNUWJkM0lUMXVuU1NpcXc?oc=5",
-     "title": "Evaluasi MSCI Membayangi Kinerja Reksadana Saham"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T06:00:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWFVZQzJQNHpZY3V1amJmTHppY0JrZjgxVnF6TjlUMlYzYzVjVVpNdHhrQkhDQWU2dUhGWXlXalRsZFpwY0h1dmQ3NWx1d3o0OFlqRWtXRmx5MmZULUg2U0FST05feHRBa1lTRG5FT19rczZZNGZjczVXVGhFbE56R2w1MDNIUk1h?oc=5",
-     "title": "Evaluasi MSCI Membayangi Kinerja Reksadana Saham"
-    }
-   ]
-  },
-  {
    "id": "aedf4f602e71",
    "title": "BSI Perbesar Porsi Penyaluran KUR ke Sektor Produksi",
    "category": "Kinerja",
@@ -2230,6 +2215,24 @@
      "time": "2026-12-09T05:53:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdXlOcFBibmoyUkkycEh6eUJkQU9wbmhZMG83RUJVbVdLUjFJOWVvX3ItMU1OZ0Y5SU1GYzBqcGpnZU5ndUk0WVdMOElYSmxYVHViaGNEX3RoT3FBcXFVQndkV1ljeUxNRXIzSHZTMDVrOTJZSFdnNUM4TWw4QmJkLW9iRGxSS2t6WTRRLVF2Wm1TbWsyWTdnS2oydkl0a2FFUEhEMUp6UWVzdw?oc=5",
      "title": "BUAT Resmi Melantai di BEI, Raup Dana IPO Rp89,71 Miliar"
+    }
+   ]
+  },
+  {
+   "id": "aee4d80e471a",
+   "title": "Gandeng Agung Podomoro (APLN), Centrepark Ekspansi ke Balikpapan",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "APLN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T05:50:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQano4RV8teFU2Ym0tQUZNc09ZV0ZsYTB5YkpNN3oxdFVWejVOQmJpYVZYYmxZS09LQ1NoaVJPb0hKeWNMMk1ES1JLdndhbjM1NnhDMzVrZjdIYU5FZUc4ZWZjS2wzaFVnaTJycDlJNDFDWVIzRHJnckc3cmVLajkzaW9tY0V3V1dGVkJ0Y2tQa2hZU1FIcHd1bHlsR2p3QXZDRkVvRW1uQTAxd1MwZnRPMElwWQ?oc=5",
+     "title": "Gandeng Agung Podomoro (APLN), Centrepark Ekspansi ke Balikpapan"
     }
    ]
   },
@@ -3329,6 +3332,22 @@
    ]
   },
   {
+   "id": "ab0cc7711212",
+   "title": "Produksi Minyak AS Cetak Rekor Lagi pada 2026, Harga Brent Terancam Turun",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T05:34:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZXpLMkpXX2NpOVlJNkR6aDNvdGduWGJJZnk2cnZEWnlJOV9sOTA2S29fWHEya0Rud0NndmIyd0E0b1VQSW90bWVoTUhteWlaYjZVeEdPX2lzaHBSR0dGNlNBTmloM0FHUnhxblZULXQ4OXU5SEdCbXN3d2xGeWRMdnNkeUc1OE1pUDRxWThoc1VRTUw5NnpuZUdraTM0dW5ydm5EZ0k3akJZdjE30gGkAUFVX3lxTE1qay1HMWVpbUZaY0x3UlhGUm9LM3htZnRQOEZrSElvYzAyUGRZYmxtaTg3R19KUFlDMlIwei1oNzJTOE1FWkR1bHhEck9TbGZ1WWM2QnBVa2k1Q1R0UUdaVW5VTmZlZUlCY2MwWW1oZzlRLWtOdld1ZV9hd2Q0RDJRLVpqc2VERE15R3JVbm1NZGMxRFF2NVc4SGJaVjdNbDAwTFJT?oc=5",
+     "title": "Produksi Minyak AS Cetak Rekor Lagi pada 2026, Harga Brent Terancam Turun"
+    }
+   ]
+  },
+  {
    "id": "8372043b9bf2",
    "title": "Progres 3 Proyek Nikel Milik Vale (INCO) dari Pomalaa hingga Sorowako",
    "category": "Kinerja",
@@ -3734,20 +3753,34 @@
    ]
   },
   {
-   "id": "30675b967bb3",
-   "title": "Giliran Alamtri Resources Indonesia (ADRO)",
-   "category": "Kinerja",
-   "tickers": [
-    "ADRO"
-   ],
+   "id": "960ea2cb0833",
+   "title": "Menanti Keputusan The Fed dan Nvidia, Bursa Asia Bersiap Melemah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa saham Asia diperkirakan melemah pada perdagangan Rabu (9/12).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T06:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130110/menanti-keputusan-the-fed-dan-nvidia-bursa-asia-bersiap-melemah",
+     "title": "Menanti Keputusan The Fed dan Nvidia, Bursa Asia Bersiap Melemah"
+    }
+   ]
+  },
+  {
+   "id": "db0532818852",
+   "title": "Harga Saham Anjlok, Emiten Aguan Incar Segmen Premium",
+   "category": "Makro",
+   "tickers": [],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-08T05:59:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5GYWVsRGdRV0ZKSjBxMW9WNzl2QkNjZVdqQ0dITlRqUzh1OGVUeXE1THJfZnpLM081MldxYnNIRmRJWC1IeUVkQ1Zibi1LN0h2NS1fU096ZGtmMExTWDVIU3ktUHhfeFNBZnF3T1F3VU93RE15SzlZTzhmT1E5T28?oc=5",
-     "title": "Giliran Alamtri Resources Indonesia (ADRO)"
+     "media": "Kontan",
+     "time": "2026-12-09T05:57:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPR1F5WGNCMWxQN0djTTY0MGJSb3NRcDJmS0VtQ2lDUXYtTG5ub1RDX2R0Rzl5ZlFWTTBJMnljYW5OLUV6bThFNmx5ZVNucTJBSDEwV0J0cGpaRTFkMmNES2lxc2g4NDBqMTB4NVdoeWpMNVg1b05kWE1jbzh3bWRBdnBObEJCek14VWRDcWhYNA?oc=5",
+     "title": "Harga Saham Anjlok, Emiten Aguan Incar Segmen Premium"
     }
    ]
   },
@@ -4294,38 +4327,6 @@
      "time": "2026-12-08T16:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130103/bangun-ekosistem-haji-umrah-danantara-hadirkan-bait-jemaah",
      "title": "Bangun Ekosistem Haji Umrah, Danantara Hadirkan Bait Jemaah"
-    }
-   ]
-  },
-  {
-   "id": "a288ff043c36",
-   "title": "Bank Mandiri Taspen Gandeng Universitas Lampung untuk Perkuat Transformasi Digital",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T15:42:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYUtfVlZBZWF6NFpYb2ltbGNUczBYM21YY3JuQXlxWk5Sa2RjT0VIaFpiS0REODhBSUx0WXJmNmlxQ3JuaXlJakxFR3FsQmJwTE1pZjhiRVBrTFF4dkd0S21CdDR4dTRWVk1BRmkwUkZnZGRCMkVHZGFtVVhDaWRqN25BNFFGN2cwM3N1ZE1JR210ZTRUZUx2TVNjMV85a3pncV9ReGxEaFlPdUF2dHVXR0I0R0ZySk5K0gGyAUFVX3lxTE91OVM2RmhIU25BTFJMNlVtZGhpd09fVXdVMmYtUmNsRTZTSkp0eXFESFNIb0dUNVQybmxUWWdQVkhCVHhNRkh3OC1rVVU0d1Q3NXBGb2o3R0piSVpxOS1WVWJRaUFrYnltWEpmWVdXamstbFNwQ1pXUWZfaFJnQ2tEbXFtS0U4Mm5DTFA5Q1dXUFc4ZW9EWEhYYUpWcXBhQkRZYUlJOEozUVNYVEh2WGZMNWc?oc=5",
-     "title": "Bank Mandiri Taspen Gandeng Universitas Lampung untuk Perkuat Transformasi Digital"
-    }
-   ]
-  },
-  {
-   "id": "2e937d118504",
-   "title": "Bunga The Fed Diramal Naik, Panin AM Sarankan Diversifikasi Mata Uang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T15:15:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQnFKTkxvWjZVa3k5Z0hyNTV0RnM2QW1fT2w3M2xYOXFLUnY1M1BLVmk3bUk2bkEtSFBUQTIwSWFieF9kT1VGMEw1MUpTSndBUm5Rc3c3b0xRTnI3YnBMZXNxV0R6SjZVZjZSdHBxYWFQaF82bUZNbWNSenBCSVR2OXBuQXo5eHlwM2F2UGpFR1oxZjdHZmVsQ2YwZ3Y1ZzFHdDNLN1F5c9IBnwFBVV95cUxPczk4WVpCblE3amlycjVMT0p4STlZODRpQXRsck9PaUxQNXdoRzdVMGtjTGVWZF9RUUFtRGRiQ09kS2xjLVZ4NzVoMDBpNTBOZWhlZ2ZmUUdxVjZEcjlsOWNnWDAxLVMxdHVDa3ZHTXc2cmltenB3OFV4TTBhdnVRR2ZfTjB0UFhJT25YdjZLMWpWV0ExdHFkc0wzUkhPWlU?oc=5",
-     "title": "Bunga The Fed Diramal Naik, Panin AM Sarankan Diversifikasi Mata Uang"
     }
    ]
   }
