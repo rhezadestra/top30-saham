@@ -5539,7 +5539,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const ch = d.prev ? d.price - d.prev : null, pc = d.pct == null ? "" : (d.pct > 0 ? "+" : "") + d.pct.toFixed(2) + "%";
     box.innerHTML = '<p class="mo-k">IHSG</p><div class="mo-ih-row"><b class="mo-ih-px">' + f2(d.price) + '</b><span class="mo-ih-pct" style="color:' + col + '">' + (ch == null ? "" : (ch > 0 ? "+" : "") + f2(ch) + " · ") + pc + "</span></div>" +
       '<svg class="mo-ih-ch" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' + base + '<polygon points="0,' + h + " " + pts + " " + moF(X(d.t[d.t.length - 1])) + "," + h + '" fill="' + col + '" opacity=".14"/><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>' +
-      '<span class="mo-ih-d">' + moT("data per ", "data as of ") + moDay(moMs(d.asof)) + "</span>";
+      '<span class="mo-ih-d">' + moT("data per ", "data as of ") + moDay(moMs(d.asof)) + ", " + new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(moMs(d.asof)).replace(":", ".") + " WIB · " + moT("tertunda ±10 mnt", "delayed ~10 min") + "</span>";
   }
   function moAgPaint(A) {
     const box = $("mo-ag"); if (!box) return; box.hidden = false;
@@ -6176,7 +6176,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   setInterval(() => { if (document.visibilityState === "visible") loadRiset(); }, 30000);
   loadRiset();
   moSideInit(); moShow();
-  setInterval(() => { if (document.visibilityState === "visible") moLoad(); }, 3 * 60 * 1000);
+  setInterval(() => { if (document.visibilityState === "visible") moLoad(); }, 60 * 1000);
   // ===== Autocomplete saham BEI =====
   let EMITEN = null, emitenLoading = null, acItems = [], acIdx = -1, acTimer = null;
   const acInput = $("rs-q"), acList = $("ac-list");
