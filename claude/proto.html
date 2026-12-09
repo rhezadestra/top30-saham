@@ -309,6 +309,8 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .hist p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
 .hist-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .hist-btns .btn { padding: 6px 11px; font-size: 13px; }
+.hist.pending .hist-btns { margin-top: 10px; align-items: center; }
+.pc-q { font-size: 13px; color: var(--text); margin-right: 2px; }
 .pending { border-style: dashed; }
 .bm { margin-left: auto; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 9px; cursor: pointer; }
 .bm svg { width: 18px; height: 18px; }
@@ -5933,7 +5935,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function dlButtons(id) {
     return dlApi ? '<button class="btn ghost" type="button" data-dlmenu="' + esc(id) + '">Download</button>' : "";
   }
-  let histPage = 1;
+  let histPage = 1, pcAsk = null; // pcAsk = kode yang sedang menunggu konfirmasi batal
   function renderHistory() {
     const box = $("rs-history"); if (!box) return;
     const pend = readPending();
@@ -5945,7 +5947,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const from = (histPage - 1) * PER, to = from + PER;
     const pendArr = Object.entries(pend);
     const p = pendArr.slice(from, to).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Research in progress…</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
-      '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p></div>').join("");
+      '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p>' +
+      '<div class="hist-btns">' + (pcAsk === k ? '<span class="pc-q">Cancel this research?</span><button class="btn" type="button" data-pcyes="' + esc(k) + '">Yes, cancel</button><button class="btn ghost" type="button" data-pckeep>Keep</button>' : '<button class="btn ghost" type="button" data-pcancel="' + esc(k) + '">Cancel research</button>') + '</div></div>').join("");
     const items = sorted.slice(Math.max(0, from - pn), Math.max(0, to - pn)).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
       (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + "</div></div>"; }).join("");
     setTimeout(tickProgress, 0); renderLynch();
@@ -6150,6 +6153,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     b.disabled = false; b.textContent = "Create Research";
   });
   $("view-research").addEventListener("click", (e) => {
+    const pc = e.target.closest("[data-pcancel]"); if (pc) { pcAsk = pc.dataset.pcancel; renderHistory(); const y = document.querySelector("[data-pcyes]"); if (y) y.focus(); return; }
+    if (e.target.closest("[data-pckeep]")) { pcAsk = null; renderHistory(); return; }
+    const py = e.target.closest("[data-pcyes]"); if (py) { const k = py.dataset.pcyes, pend = readPending(); delete pend[k]; writePending(pend); pcAsk = null; renderHistory(); rsMsg(k + " research cancelled. It is no longer tracked here; if it already started, the report may still appear in Research History.", ""); return; }
     const o = e.target.closest("[data-open]"); if (o) { openReport(o.dataset.open); return; }
     const d = e.target.closest("[data-dlmenu]"); if (d) { openDl(d.dataset.dlmenu); return; }
     const pgb = e.target.closest("[data-pg]"); if (pgb && !pgb.disabled) { histPage = Number(pgb.dataset.pg); renderHistory(); const h = $("rs-history"); if (h) h.scrollIntoView({ block: "start" }); return; }
