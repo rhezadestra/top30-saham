@@ -1615,6 +1615,38 @@ html.is-dark #gp-root::before { content: ""; position: absolute; inset: 180px 10
 .gw-fm { color: #a3afc2; font-size: 13px; }
 .gw-fmn { position: relative; margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 700; } .gw-fmn span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #e2b66e; margin-bottom: 2px; }
 .gw-fs { position: relative; margin: 12px 0 0; text-align: center; font-size: 10.5px; letter-spacing: .16em; color: #a3afc2; }
+/* Gameplan: gerak bergaya game */
+.gw-cv { box-shadow: inset 0 0 0 1px rgba(111,207,176,.14), 0 0 40px rgba(111,207,176,.08); }
+.gw-scan { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 0, rgba(111,207,176,.10) 48%, rgba(111,207,176,.22) 50%, transparent 52%); background-size: 100% 220%; animation: gw-scan 6s linear infinite; mix-blend-mode: screen; }
+.gw-cv::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
+@keyframes gw-scan { from { background-position: 0 120%; } to { background-position: 0 -120%; } }
+.gw-svg .gp-pl.on .gp-j { animation: gw-bob 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -.29s); }
+@keyframes gw-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.gw-svg .gp-pl.sel .gp-j { animation: gw-selj 1.4s ease-in-out infinite; }
+@keyframes gw-selj { 0%,100% { transform: translateY(-4px); filter: drop-shadow(0 0 6px rgba(111,207,176,.7)); } 50% { transform: translateY(-8px); filter: drop-shadow(0 0 14px rgba(111,207,176,.95)); } }
+.gw-svg .gp-ring { animation: gw-ring 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes gw-ring { 0%,100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+.gw-svg .gp-ghost circle { animation: gw-ghost 2.4s ease-in-out infinite, gw-dash 8s linear infinite; }
+@keyframes gw-ghost { 0%,100% { stroke-opacity: .35; } 50% { stroke-opacity: .85; } }
+@keyframes gw-dash { to { stroke-dashoffset: -64; } }
+.gw-intro .gw-svg .gp-pl { animation: gw-in .6s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: calc(var(--i) * 70ms + .15s); }
+@keyframes gw-in { from { opacity: 0; } }
+.gw-intro .gw-svg .gp-pl .gp-j { animation: gw-drop .6s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: calc(var(--i) * 70ms + .15s); }
+@keyframes gw-drop { from { transform: translateY(-34px) scale(.4); } }
+.gw-fut { animation: gw-card .55s cubic-bezier(.2,.9,.3,1.2) both; transform-origin: 50% 0; }
+@keyframes gw-card { from { opacity: 0; transform: perspective(900px) rotateY(-75deg) scale(.9); } }
+.gw-fi::after { content: ""; position: absolute; inset: -40% -60%; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,240,210,.22) 50%, transparent 60%); animation: gw-shine 3.6s ease-in-out infinite; animation-delay: .5s; }
+@keyframes gw-shine { 0% { transform: translateX(-60%); } 45%,100% { transform: translateX(60%); } }
+.gw-fut .gw-pos { animation: gw-glow 2.2s ease-in-out infinite; }
+@keyframes gw-glow { 0%,100% { text-shadow: 0 0 0 rgba(226,182,110,0); } 50% { text-shadow: 0 0 12px rgba(226,182,110,.8); } }
+.gw-fut svg { animation: gw-float 3s ease-in-out infinite; }
+@keyframes gw-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+.gw-pop { animation: gw-pop .25s cubic-bezier(.2,.9,.3,1.4) both; }
+@keyframes gw-pop { from { opacity: 0; transform: translate(-50%, 24px) scale(.8); } }
+.gw-bc { transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease; } .gw-bc:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(111,207,176,.18); }
+.gw-bc.sel { animation: gw-bsel 1.4s ease-in-out infinite; }
+@keyframes gw-bsel { 50% { box-shadow: 0 0 0 4px rgba(111,207,176,.25), 0 0 16px rgba(111,207,176,.35); } }
+@media (prefers-reduced-motion: reduce) { #view-gameplan *, #view-gameplan *::before, #view-gameplan *::after { animation: none !important; transition: none !important; } }
 .gw-sub { margin: 10px 0 0; max-width: 62ch; font-size: 14px; color: var(--gp-t2); }
 .gw-bar { padding: 16px 18px; margin: 18px 0; border-radius: 24px; }
 .gw-bar form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
@@ -6108,11 +6140,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         } else {
           inner = ring + '<g class="gp-ghost"><circle r="' + r.toFixed(1) + '" fill="none" stroke="#d6efe8" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M-6 0H6M0 -6V6" stroke="#d6efe8" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></g>';
         }
-        P.push({ y, html: '<g class="gp-pl' + (sel ? " sel" : "") + '" data-gw="' + id + '" tabindex="0" role="button" aria-label="' + role + " " + jn[id] + ": " + (tk ? tk : "empty") + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')">' + inner + "</g>" });
+        P.push({ y, html: '<g class="gp-pl' + (sel ? " sel" : "") + (tk ? " on" : "") + '" style="--i:' + jn[id] + '" data-gw="' + id + '" tabindex="0" role="button" aria-label="' + role + " " + jn[id] + ": " + (tk ? tk : "empty") + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')">' + inner + "</g>" });
       }
     });
     P.sort((a, b) => a.y - b.y);
-    return '<svg class="gp-svg" viewBox="0 0 ' + GP_W + " " + GP_H + '" role="group" aria-label="Watchlist formation ' + gw.form + '">' + pitch + P.map((q) => q.html).join("") + tags + "</svg>";
+    return '<svg class="gp-svg gw-svg" viewBox="0 0 ' + GP_W + " " + GP_H + '" role="group" aria-label="Watchlist formation ' + gw.form + '">' + pitch + P.map((q) => q.html).join("") + tags + "</svg>";
   }
   function gwPop() {
     const id = gw.adding; if (!id || gw.sel !== id || gwGet(id) || !gw.pos[id]) return "";
@@ -6147,7 +6179,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     $("gw-demo").hidden = total > 0; const cl = $("gw-clear"); cl.hidden = !total; cl.textContent = gw.clrAsk ? "Confirm clear all?" : "Clear all"; cl.classList.toggle("warn", gw.clrAsk);
     const dl = $("gw-dl"); if (!dl.childElementCount && gw.names.size) dl.innerHTML = [...gw.names].map(([k, n]) => '<option value="' + k + '">' + esc(n) + "</option>").join("");
     $("gw-hint").textContent = gw.sel && !gwGet(gw.sel) ? "Adding to the selected empty slot." : "Goes to the selected empty slot, otherwise the first free slot, otherwise the bench.";
-    $("gw-body").innerHTML = '<div class="gp-grid"><div class="gp-l"><section class="gp-card gp-fc" id="gp-fc" aria-label="Watchlist formation"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + gpDefs() + '</svg><div class="gp-fh"><h3 class="gp-ct">Formation</h3></div><div class="gp-canvas"><span class="gp-fchip l">Formation ' + gw.form + '</span><span class="gp-fchip r">Tap to select · tap another to swap</span><div class="gp-pz"><div class="gp-pi">' + gwPitch() + gwPop() + "</div></div></div>" + gwBench() + '</section></div><div class="gp-r">' + gwCard() + gwLineup() + "</div></div>";
+    $("gw-body").innerHTML = '<div class="gp-grid"><div class="gp-l"><section class="gp-card gp-fc" id="gp-fc" aria-label="Watchlist formation"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + gpDefs() + '</svg><div class="gp-fh"><h3 class="gp-ct">Formation</h3></div><div class="gp-canvas gw-cv"><i class="gw-scan" aria-hidden="true"></i><span class="gp-fchip l">Formation ' + gw.form + '</span><span class="gp-fchip r">Tap to select · tap another to swap</span><div class="gp-pz"><div class="gp-pi">' + gwPitch() + gwPop() + "</div></div></div>" + gwBench() + '</section></div><div class="gp-r">' + gwCard() + gwLineup() + "</div></div>";
+    if (!gw.intro && gw.st === "ready") { gw.intro = true; const gb = $("gw-body"); gb.classList.add("gw-intro"); setTimeout(() => gb.classList.remove("gw-intro"), 1800); }
     const nq = gwAll().filter((t) => gwQuote(t)).length;
     $("gw-foot").textContent = total ? "Your watchlist, saved in this browser only. Prices: " + nq + " of " + total + " tickers have data in the app (live Yahoo Finance, delayed ±10 min, or last close from the TradingView market cap file). Not a buy or sell recommendation." : "Nothing is saved until you add a ticker. Your watchlist stays in this browser only.";
     if ($("gw-pop-tk")) $("gw-pop-tk").focus({ preventScroll: true });
