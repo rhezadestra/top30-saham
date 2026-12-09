@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T21:19:33+07:00",
+ "updated": "2026-12-09T21:22:33+07:00",
  "window": {
-  "start": "2026-12-08T21:19:33+07:00",
-  "end": "2026-12-09T21:19:33+07:00",
+  "start": "2026-12-08T21:22:33+07:00",
+  "end": "2026-12-09T21:22:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 257
+   "items": 204,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 122
+   "items": 91,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 152
+   "items": 153
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -673,6 +679,48 @@
    ]
   },
   {
+   "id": "8bad87613f24",
+   "title": "LTLS Tegaskan Pemenuhan Kewajiban atas Sanksi Administratif OJK",
+   "category": "Regulasi",
+   "tickers": [
+    "LTLS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T21:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVmxWWEV6TjhNXzJ4amtZcjQ3aVJ5ZldITVJobHdXYTZUOW5oMThLTk9kSlRKTnY5bkIwVWxncHh2RTNrd0s1ZTlBcW5kWC1lc1B5S0xhT0c5SGx3SlJoNENZQk9Xc3VNVWxDamUzMkIxTkQzem9FakFGQWNEM3p0UUhESHFzUk8xeF9mdWlwSmdlRGxxZG9XbGNIWThncHNO0gGYAUFVX3lxTE5jYmlsNTBhVHhtRnJCcUp2VF9VUHczdkdHczI5d29ERllURUdpbEN1QU1GSERKU1gzMERLZ0I5bnZCNWNzMGxPTTh2ekszLUktNERrLTRUU2h6YzhkSFZhalMxZ1pKR044eUZwbGZHYjVkSko5NXVUdVpRQ1BsT0lWVFJEOTRuVDhKcF9UYll6S3cxQkRUU2hu?oc=5",
+     "title": "LTLS Tegaskan Pemenuhan Kewajiban atas Sanksi Administratif OJK"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-09T20:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdllNNlhSSnJiWENNSUVDWVA3S200SWhkSWxPOGFaYWo4X1NxSjRfMjRkRERydEVpaEo2RkpNa05FMGxCMVVNRVktMFRmSXNwX0E4aExOenV0R05MZ2RPeFNMdlRDcTVSanprcUpQSUUzdjN4eEJJemhONWpzNEFOMkoycGJyVGtnR1NXc0tWODc3MGo3X2oxakhJOV9BdmpfdFh6QjUtM2Y3aEJrM1E?oc=5",
+     "title": "Lautan Luas (LTLS) Jelaskan Sanksi OJK atas Pelaporan Transaksi Afiliasi 2014"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T20:47:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWVk0bloxUVloRWxaWEhLdGFycEd0cWV3WmZGM1F2SklMMUdvNWFaTXJIcXo2ODVrZ3FYVXhMNGlod3R3QlUyb19DMno1V28tS3RVZ21TMV9Nc2xicG5DaHBwaF81TFVXVWtGeDd1NnlGdDBydkVMQnBzVjFiTDlBSTQ3TE1RajZEeDBDd1hxLVU4UmYwV2ZjcjVJc29HczVSWlJXdXkzMlYtUlBZNlHSAacBQVVfeXFMTVNsb2JqY2oxRWJPTjByWF9PcDlfMTF0LWJ4ZXRaZ2h0NTBXazFKX2tQeFcwZm44Sk1EamREQU8xUzlac0JtTXRUaUVhVXlhMjhiWVAxSGFRSWR2MnNaZUw5M3FDMWlETTEzR3ZBenhoY3VuY055N3hkbWpPZkRwdWpBcWFyMTY2TUdCMklCU2I0c0hWMTlOT043bU4xWWtrd2l1RFpaRFE?oc=5",
+     "title": "OJK Beri 164 Sanksi Administratif kepada PUJK Terkait Pelindungan Konsumen"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T20:53:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQYnRVdExHbF8yQ2VKUFlxNndLY2V4emJaRDVHOGtZdzRaRkcyaFZEZVd1aTNBUnZTMTd1TG9UclVFUHRQbFhTR2JIMjNzN0laRVQxVDFsRWRMOUxGRm1hT3dnVjJ4ZDlCRUoyS1hTeWpFZC15VDY3TXhmeHlGd2J0eXA5ODYyZHI2NExJOWxzZXlJVFZRSzZBTms2NUFPSGtaSWNFUllWcDcwQkY3YjhwU2xuNV91Y0FvM3Zn0gG0AUFVX3lxTE1kY185V0NORDZRMGZMZENWZXdYRndBYnhYLXk2dnVuN0pWZ0lFTUtPT3NjTlFTUHRZbF9tWll4YnBiQkFOWnVFZHZPVGRST0dzamtsaEJxVlVkY3RLMGdtWVRiMzZab0dOM0FYUFY1TktlaXNYWmRGTGFDS1RYU09JODZSVWtmOWt0ZkhFX3pTZTNnek16WlE1cmlCNHQxX3RUaTZDUXUzdzhYRU5VQkhSSUp3Zg?oc=5",
+     "title": "OJK Beri 45 Sanksi Soal Kewajiban Laporan Kegiatan Literasi&Inklusi per November 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T20:53:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQYnRVdExHbF8yQ2VKUFlxNndLY2V4emJaRDVHOGtZdzRaRkcyaFZEZVd1aTNBUnZTMTd1TG9UclVFUHRQbFhTR2JIMjNzN0laRVQxVDFsRWRMOUxGRm1hT3dnVjJ4ZDlCRUoyS1hTeWpFZC15VDY3TXhmeHlGd2J0eXA5ODYyZHI2NExJOWxzZXlJVFZRSzZBTms2NUFPSGtaSWNFUllWcDcwQkY3YjhwU2xuNV91Y0FvM3Zn?oc=5",
+     "title": "OJK Beri 45 Sanksi Soal Kewajiban Laporan Kegiatan Literasi&Inklusi per November 2026"
+    }
+   ]
+  },
+  {
    "id": "517c4cb8b5d7",
    "title": "Jejak Solusi Bangun (SMCB), dari Emiten Pertama BEI hingga Rencana Delisting",
    "category": "Aksi korporasi",
@@ -741,42 +789,6 @@
      "time": "2026-12-09T09:46:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUS1rd09ZdE1GSHVpWnlJVUVVRVZOTmF3S1lVa3JtckNCbFRoMVVEclA1bHJhcEZtWTR2My1oQkRYeEgxYXE3dE5pMnhnREE0VFI0T2ZBX256R0RCMk9WakhYQmk4S0dmU3BrLWNiTjBYYkxuYUU3TnRra2tnaXIxUkhwd3E2dHh6TGZ1RnpNNlFvRmhEdGJ6X1dtRlJYdlFVTFlmcVBhOUFpd9IBowFBVV95cUxQZVMtajRXeEgxR0xwV2NqQUk4bjlzUjZKeGdUQldxOEZfSnBDdFpMRWk2amlOYkczNmFMNE1QMVVqeTdyS1NyQ0M3YmVkbk83UjZoRmk3eGdYOEZzLV9DU1YtcXh1WDRubzNXQk5xNGcxSEx0Sk9qMTJiVTBLREl5UWNGc0JIb2lQZnB3UVdLWTYwY2Z2Z082cXBGbGFqYVdqSktr?oc=5",
      "title": "Bank Ina Perkuat Modal Lewat PMTHMETD, Free Float Terancam Turun ke 13,12%"
-    }
-   ]
-  },
-  {
-   "id": "8bad87613f24",
-   "title": "LTLS Tegaskan Pemenuhan Kewajiban atas Sanksi Administratif OJK",
-   "category": "Regulasi",
-   "tickers": [
-    "LTLS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T21:23:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVmxWWEV6TjhNXzJ4amtZcjQ3aVJ5ZldITVJobHdXYTZUOW5oMThLTk9kSlRKTnY5bkIwVWxncHh2RTNrd0s1ZTlBcW5kWC1lc1B5S0xhT0c5SGx3SlJoNENZQk9Xc3VNVWxDamUzMkIxTkQzem9FakFGQWNEM3p0UUhESHFzUk8xeF9mdWlwSmdlRGxxZG9XbGNIWThncHNO0gGYAUFVX3lxTE5jYmlsNTBhVHhtRnJCcUp2VF9VUHczdkdHczI5d29ERllURUdpbEN1QU1GSERKU1gzMERLZ0I5bnZCNWNzMGxPTTh2ekszLUktNERrLTRUU2h6YzhkSFZhalMxZ1pKR044eUZwbGZHYjVkSko5NXVUdVpRQ1BsT0lWVFJEOTRuVDhKcF9UYll6S3cxQkRUU2hu?oc=5",
-     "title": "LTLS Tegaskan Pemenuhan Kewajiban atas Sanksi Administratif OJK"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-09T20:04:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdllNNlhSSnJiWENNSUVDWVA3S200SWhkSWxPOGFaYWo4X1NxSjRfMjRkRERydEVpaEo2RkpNa05FMGxCMVVNRVktMFRmSXNwX0E4aExOenV0R05MZ2RPeFNMdlRDcTVSanprcUpQSUUzdjN4eEJJemhONWpzNEFOMkoycGJyVGtnR1NXc0tWODc3MGo3X2oxakhJOV9BdmpfdFh6QjUtM2Y3aEJrM1E?oc=5",
-     "title": "Lautan Luas (LTLS) Jelaskan Sanksi OJK atas Pelaporan Transaksi Afiliasi 2014"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T20:47:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWVk0bloxUVloRWxaWEhLdGFycEd0cWV3WmZGM1F2SklMMUdvNWFaTXJIcXo2ODVrZ3FYVXhMNGlod3R3QlUyb19DMno1V28tS3RVZ21TMV9Nc2xicG5DaHBwaF81TFVXVWtGeDd1NnlGdDBydkVMQnBzVjFiTDlBSTQ3TE1RajZEeDBDd1hxLVU4UmYwV2ZjcjVJc29HczVSWlJXdXkzMlYtUlBZNlHSAacBQVVfeXFMTVNsb2JqY2oxRWJPTjByWF9PcDlfMTF0LWJ4ZXRaZ2h0NTBXazFKX2tQeFcwZm44Sk1EamREQU8xUzlac0JtTXRUaUVhVXlhMjhiWVAxSGFRSWR2MnNaZUw5M3FDMWlETTEzR3ZBenhoY3VuY055N3hkbWpPZkRwdWpBcWFyMTY2TUdCMklCU2I0c0hWMTlOT043bU4xWWtrd2l1RFpaRFE?oc=5",
-     "title": "OJK Beri 164 Sanksi Administratif kepada PUJK Terkait Pelindungan Konsumen"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T20:53:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQYnRVdExHbF8yQ2VKUFlxNndLY2V4emJaRDVHOGtZdzRaRkcyaFZEZVd1aTNBUnZTMTd1TG9UclVFUHRQbFhTR2JIMjNzN0laRVQxVDFsRWRMOUxGRm1hT3dnVjJ4ZDlCRUoyS1hTeWpFZC15VDY3TXhmeHlGd2J0eXA5ODYyZHI2NExJOWxzZXlJVFZRSzZBTms2NUFPSGtaSWNFUllWcDcwQkY3YjhwU2xuNV91Y0FvM3Zn0gG0AUFVX3lxTE1kY185V0NORDZRMGZMZENWZXdYRndBYnhYLXk2dnVuN0pWZ0lFTUtPT3NjTlFTUHRZbF9tWll4YnBiQkFOWnVFZHZPVGRST0dzamtsaEJxVlVkY3RLMGdtWVRiMzZab0dOM0FYUFY1TktlaXNYWmRGTGFDS1RYU09JODZSVWtmOWt0ZkhFX3pTZTNnek16WlE1cmlCNHQxX3RUaTZDUXUzdzhYRU5VQkhSSUp3Zg?oc=5",
-     "title": "OJK Beri 45 Sanksi Soal Kewajiban Laporan Kegiatan Literasi&Inklusi per November 2026"
     }
    ]
   },
