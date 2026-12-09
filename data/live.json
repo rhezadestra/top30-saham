@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T20:55:33+07:00",
+ "updated": "2026-12-09T21:01:33+07:00",
  "window": {
-  "start": "2026-12-08T20:55:33+07:00",
-  "end": "2026-12-09T20:55:33+07:00",
+  "start": "2026-12-08T21:01:33+07:00",
+  "end": "2026-12-09T21:01:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 254
+   "items": 194,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 90
+   "items": 88
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +52,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 125
+   "items": 62,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 158
+   "items": 145,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -985,6 +994,30 @@
      "time": "2026-12-09T13:55:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRzcwY1M1N1M5R1ByMUgtSnVyeUtzYVZ5LTBtbXk3aFg4MG1paW1PZXZrVUNUZEpmcXMySFl4WWhRbkg2UkFQZGZKVF9nOUJOclJDQkZ2b2NscV92UDdaN2w1V0FQT1dSNm9JbjVjZHN1VDJ2RUMySVhlYkpwZU9JVDFkWEVHWkFPUmNYQnFiakxWX0pmMjg2MnFNemQ1c2g0V1HSAacBQVVfeXFMTUV3SDBrNVJiSW4xQmxxTjRVQ0YzTFdWVm1rMnhsSlhJUDZvc3lrR0dfejdWbkhNM015UUZERWNpaklnS3lpaHRGVC12YzdXNjd2SUxob3RlMEVXWVNFUUxjUDRHWUoxbHlzX0EtNGMtQnZDMkZ2Y2F3SVpmemhVSUZ1Yzdrc2NqRkJJNG0xcjRocmlGMTZjTUZpQS1GMndSOHN2eVJ0ck0?oc=5",
      "title": "Produksi Minyak AS Capai 13,9 Juta Bph pada 2026, Rekor Tertinggi"
+    }
+   ]
+  },
+  {
+   "id": "596ace208379",
+   "title": "Daya Intiguna Yasa (MDIY) Yakin Target Ekspansi 270 Toko Tahun Ini Tercapai",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MDIY"
+   ],
+   "summary": "MDIY Kejar Ekspansi 270 Toko di 2026, Satu Provinsi Jadi Target Idaman",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T17:46:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUWZuUFhtMjc2WklIa3l5dHd2WEgxWHIteXQzck9JYl9rNk8wTkoxQmNsek9oMXRrT0FyUFluVzB6MnpjMGxmNnJ6WkJnTHM1RlFRVDVNelg3TmxFS2RJdjZMV2hSNG1QSnhSMVNQTXVQb29QcWVELUZ6MVdMVHdRZ1NKbTIxZG5JYTI1U2VqazJma2JQMS1OOEpPemwzcE4ydDJ2V3hqUnYtR0FfQlHSAaYBQVVfeXFMT2pBbjdhU1ZNNUxPNEtNU0NOV2dKX0pMdThRMjNZc0NCR1FxQ1hMUEZCUzVmaUpNa1RxR2MzcnU0b1dVOEhuTkFLd0cyaEUwTWJJbkNLa1lYdm5XbUsyZGRwTnRpLWZGbHRydlRaM193YmJWYmdkRk9MUEgtbTZyS3RzSWxrVXVDQmlVNWxzX1B5ZWl2ZzFPU0g1Q0ZYaWR5aDVCanBOQQ?oc=5",
+     "title": "Daya Intiguna Yasa (MDIY) Yakin Target Ekspansi 270 Toko Tahun Ini Tercapai"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T20:49:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mdiy-kejar-ekspansi-270-toko-di-2026-satu-provinsi-jadi-target-idaman",
+     "title": "MDIY Kejar Ekspansi 270 Toko di 2026, Satu Provinsi Jadi Target Idaman"
     }
    ]
   },
@@ -2074,24 +2107,6 @@
    ]
   },
   {
-   "id": "596ace208379",
-   "title": "Daya Intiguna Yasa (MDIY) Yakin Target Ekspansi 270 Toko Tahun Ini Tercapai",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MDIY"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T17:46:27+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUWZuUFhtMjc2WklIa3l5dHd2WEgxWHIteXQzck9JYl9rNk8wTkoxQmNsek9oMXRrT0FyUFluVzB6MnpjMGxmNnJ6WkJnTHM1RlFRVDVNelg3TmxFS2RJdjZMV2hSNG1QSnhSMVNQTXVQb29QcWVELUZ6MVdMVHdRZ1NKbTIxZG5JYTI1U2VqazJma2JQMS1OOEpPemwzcE4ydDJ2V3hqUnYtR0FfQlHSAaYBQVVfeXFMT2pBbjdhU1ZNNUxPNEtNU0NOV2dKX0pMdThRMjNZc0NCR1FxQ1hMUEZCUzVmaUpNa1RxR2MzcnU0b1dVOEhuTkFLd0cyaEUwTWJJbkNLa1lYdm5XbUsyZGRwTnRpLWZGbHRydlRaM193YmJWYmdkRk9MUEgtbTZyS3RzSWxrVXVDQmlVNWxzX1B5ZWl2ZzFPU0g1Q0ZYaWR5aDVCanBOQQ?oc=5",
-     "title": "Daya Intiguna Yasa (MDIY) Yakin Target Ekspansi 270 Toko Tahun Ini Tercapai"
-    }
-   ]
-  },
-  {
    "id": "066e190026c5",
    "title": "Trader Minyak Bagi Dividen Rp148 T, Untung Besar dari Perang AS-Iran",
    "category": "Aksi korporasi",
@@ -2887,38 +2902,6 @@
      "time": "2026-12-08T21:27:02+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOVVHTzFSUWhrdFd4ak1JMDRYby1lYXBacmY2cU5yMUNrbkY0eGstSmw4VU9hMzhIWWNwZzhXSlZLRlJzMjhTUzJlbmJTaTlyVF9tR1JubDFBQ0J5MENLMGxhRV9VRURmZHpoTm8xdUNmSW90TV9jQ2lYRFY5Y0hsbTV5MEdweWRrVjFBSzk4cXFkOFZxcFB3ZXQxNE1KRURKMWRLQU9XcTTSAaIBQVVfeXFMT3JUSi00MDZnU3hzczZWTFg2YVBZSWdGaDFld3hhZmdLRW5ZejJnWDF3QW83endobjBOZVJjUFdlV3F1YTF6aVQzOUFtQ1BYOW15ejk0azZTX1Z4Umo1Wjd1eHlORF80bUIzeG9JWktHMGNRVGlLTm53NzNIb052V3VGVXA2MW5hVUNDd0EtcG55eEZSM1p3Wkd3QkZNRkIzMnhB?oc=5",
      "title": "OJK: 8 Fintech P2P Lending Belum Penuhi Ketentuan Ekuitas Rp 12,5 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "2e66f89731ea",
-   "title": "Kondisi Likuiditas MNC Bank Masih Jadi Perhatian, OJK Pantau Strategi Bank",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T21:00:01+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTXdLc0trZVFSajk4cnFSdDBpem5KLWZxTjh1WXBTXzdpRG44RTZnLU1uN3FxeUVzdXhxZlVkMGRwS2pKQU5vT0xfNmNaWkVzT0hVeTB3dDlSOEZFUEhwbHJMQ3FCMGYxTF9KTkZRV0N4dzE2Ri1DbzZpbjV5ZTlhZk1DTHRVOGt1SUpPMXFjSzFfX2RQNnF1cmNUZDN1MUlVRnBEUldaSldrZDVD0gGmAUFVX3lxTE5kX2g0djdOd3Z1NWY5aGtXOENleXRuWjN1SjBSekRQLUFKMF9XNUN1RXctS0VkWWpIVDJDMFEwVWhILTc3MFpweHlKOExkb1lYMXJId0Q3amxIT0NyTi1BajNuMVo0aDZWUmtOcEdzQWxNT0NQTFZ1SmswUnItMVFpTmRUTE9uRVVDT2lNbklRSm45VzJtU3JlbHc4N1JDSEtBc2JsVmc?oc=5",
-     "title": "Kondisi Likuiditas MNC Bank Masih Jadi Perhatian, OJK Pantau Strategi Bank"
-    }
-   ]
-  },
-  {
-   "id": "07011ece1a3d",
-   "title": "OJK Blokir 792.397 Rekening Terindikasi Scam, Amankan Rp950,98 Miliar Dana Korban",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T20:59:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPY1BQNzdjUjloc0d5VlpFN2YtNk1CdFI1UnZ2ZkF2OV95TXA0OHJHb1g5bldpOHRGWXhId2g2azlLZjBqeGFUXzhJdHhTdDhfbm81YkNKUG5nZVFOV2xmcTFRaGE1TVJuRHBFNzk1cmFzU1FlQkxGM2o2WFFLOE1aemNlWWRlOF94N2RXV3BPYVpxZmRSVlowWHJOLWtwTm5yWE9uZDJhVGNTdmhZV0JSSzNzS2pXcWt3WnctbmVxcHdBdTBfQ1FVaEZiMDc?oc=5",
-     "title": "OJK Blokir 792.397 Rekening Terindikasi Scam, Amankan Rp950,98 Miliar Dana Korban"
     }
    ]
   },
@@ -4314,6 +4297,38 @@
      "time": "2026-12-09T09:27:52+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130138/as-percepat-kontrol-ekspor-chip-usai-ceo-nvidia-jalani-sidang",
      "title": "AS Percepat Kontrol Ekspor Chip Usai CEO Nvidia Jalani Sidang"
+    }
+   ]
+  },
+  {
+   "id": "c318350d91ef",
+   "title": "Pembahasan RUU Migas Terancam Molor ke 2027, Masih Tunggu DIM Pemerintah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T09:19:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNnprS21GRGF6cDBnMDBxUUVHcmdBSVRzYklXdEt0ZnYybG5lMEo0OUpRZ0xiQ0JWV3BseVExTVpqNC1tY3ItenE3QXRGTzdsVHdKN0paTWY4MUtSTzdJN2g3aEVvNm9jTkdsaVJZUHZmSUVVZjBQckhSS2xDUEZKU2hvRHZRb3lBcmVraFM4MmtRLVJMSHJXbzUxZGNXMzVmQndfcTlaY2NCUdIBowFBVV95cUxOX2hyNWFlX1ViOHptYVpYdF90OVVYckZjY1gxaEhQR2p2cndQVVQtN1FkMW5hQlcxV2dSWmdja1dNT2htMEhlaHJMNTZaTDNYeHE3aWhZT2lYN0VncnJZWG43Z1ZkUTJRSktOUE11SVR1ZTFZcFY3VHhuYnphLVlBSGtBdzRYanU3SVFHOHNwMzB1Y0xkVENSWTR4Rl9PdnkwOVNj?oc=5",
+     "title": "Pembahasan RUU Migas Terancam Molor ke 2027, Masih Tunggu DIM Pemerintah"
+    }
+   ]
+  },
+  {
+   "id": "2f004d481a1d",
+   "title": "Pembayaran PKB 2,9 Juta Transaksi, Bank Jakarta Dukung Operasional Bus Samsat Keliling",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-09T08:55:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOczMtTXFyNnpHVWxad21OSDR4bERod1o0a3dlY2tlTDBackVMSnBxdkdMc2tkd3RwZGRLa0JFMG03cTlaZHB2UERnVHVrMGNXZUc4TEhnV3c3M0U4a1QyV1VjaXFUS2ROU2tWOUhLSXp6b0NtSThBSlFBNGhFSUFZZHhwMjVpVVFaOW1IdVRhZnc4ZXp0dmNYd3p1Sk9VeEMzdW9mRkp5STlVWW5XQU9lSzc1bjlsMVktalZN?oc=5",
+     "title": "Pembayaran PKB 2,9 Juta Transaksi, Bank Jakarta Dukung Operasional Bus Samsat Keliling"
     }
    ]
   }
