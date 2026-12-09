@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T13:10:02+07:00",
+ "updated": "2026-12-09T13:16:02+07:00",
  "window": {
-  "start": "2026-12-08T13:10:02+07:00",
-  "end": "2026-12-09T13:10:02+07:00",
+  "start": "2026-12-08T13:16:02+07:00",
+  "end": "2026-12-09T13:16:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 246
+   "items": 106,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +53,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 147
+   "items": 148
   },
   "Investor.id": {
    "via": "google",
@@ -523,6 +527,12 @@
      "time": "2026-12-09T11:09:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcXlHNFNXSURMdjRrMGtCVHJVY3Baczc5YmNqMW43cjZsdUZsT0tWbk14WGFSQ1dNQTlJbm1GOV9JNXRqLWV2bEJObGpRcVM2aXlTdmN6cTEtTVhfMGVOZlBQY1kxaGdzM3BpcFhSaUVQcjJhZS1fVE11X1pvckdHZjRtNE1Id09nX2pueWl6M1dfUlp2bDZPQW9ZTFpxWVhJ?oc=5",
      "title": "BI: Penjualan Eceran Tumbuh 1,6% pada November 2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T11:09:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOX0tTNHNHX1FNSlU2QU1KdG1MMUlIOXpmeTk1bU1oVkxBNEh5UTh5MGlTUVpOR3dsVEVKZ0R2SUN6ZFFNcHJFakNlUzRDMkVnQWdjY2JJWVVoVkJQS0pYNl9HSGdqaE84MW8yOUppMkp4NjdZVllEUGdadXRrWVFqeDRzRWhVNWZJWHprRmdoZGx0ZFh2Zi1UMEh5ekxmczg?oc=5",
+     "title": "BI: Penjualan Eceran Tumbuh 1,6% pada Oktober 2026"
     },
     {
      "media": "Investor.id",
@@ -1090,6 +1100,34 @@
    ]
   },
   {
+   "id": "f017390934a8",
+   "title": "Bapanas Ungkap Biang Kerok Biaya Produksi Tahu-Tempe Makin Mahal",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-08T15:23:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVGxOb0FPblVrdlk0ek1nZ2x2c0hlYWJZLVNPZHFYajRDb1JrWm5xZUhHeHVMOVliMUhGSGpsMDcyb2l3OXp1REFZNHgzWWtkQUUwZUM2a0xlX2kzV0xrc1IwOS0zRFE3Qk5jeU53YVM0dFVQT3F0TGZFM2NsTUhQVjNlcGs2R25pcnptbDBQZEQ4blFRakNYem8zQ2szQWl2Yjk5bDFSODFPazFFSWlERGlLRHdVWWs?oc=5",
+     "title": "Bapanas Ungkap Biang Kerok Biaya Produksi Tahu-Tempe Makin Mahal"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T06:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZWQyeE9QN0xrZXVPVlRHOHMyTnloVWxmd0NPcC1ZajdaRmoyWFF5RXJPUUFHQk0wOVJwZ0VhSWNaWjA5c1dOUUh0VVRDdjNRNmYtd0lvMDV2RWl3aVNQenNFUGF6aGE0U29hS3lNZ0k5OWlDQkV1aURfdGhHMzd6TXNnMzlhUjh1aFV2bjloZkZmNHZWdEE?oc=5",
+     "title": "Biaya Produksi Naik, Pengrajin Tahu Tempe di Jakarta Mogok"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T11:56:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9uYzdTMjlZdkZyekU2RVU5LWZRa19udHFOX25KZ3o4S0hkLU9HVEFRcXp3dW5Hc05zSmtYd2RGUGh0VzMzUXotV2ROU3lweTF1SXZZVEVmQzQ5bGZXYWZRSVJQWnRhOXNL?oc=5",
+     "title": "Biaya Produksi Naik, Pengrajin Tahu Tempe di Jakarta Mogok"
+    }
+   ]
+  },
+  {
    "id": "35c3f3e79eba",
    "title": "Laba Caturkarda (DEPO) Naik 16,4 Persen Jadi Rp58,70 Miliar hingga September 2026",
    "category": "Kinerja",
@@ -1235,28 +1273,6 @@
    ]
   },
   {
-   "id": "102e55871f80",
-   "title": "Aset Industri Asuransi RI Terkontraksi 0,44% per Oktober 2026",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "OJK melaporkan kinerja industri asuransi per Oktober 2026. Aset industri terkontraksi 0,44% YoY.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-08T13:13:20+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208131015-17-791995/aset-industri-asuransi-ri-terkontraksi-044-per-oktober-2026",
-     "title": "Aset Industri Asuransi RI Terkontraksi 0,44% per Oktober 2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T14:00:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNb1c2NXBFMnh1UWxIQUZVNnB4V3dqaXFqckRDaDhpME5fYjdIM3R5M2o0WkEyb2RlVWlJUThKQ25uVkpnc0NfT19NQU9Td2JHWGFVNENpTDJsNFp0aWFaRElvMnppVERrQk8wcmlXa3d3RElma19rbUNuU2Q0a05OZXhvODA4TVRva1pNY0R1NGt3LXBPdldfcGJqOWRBRm1YZkJCN1hIOG5SQkt0M0stUnhnRHdkVGlDZmfSAbMBQVVfeXFMTmk0TnNSS1REdmdIVWpFaGZPc2dYcFJlRXVRR0lwY1JhSUE4RWNCMWZZSGJpQW1jdkwtQnotQnNkNkF2YnFYR0V4U2hDOUxSRTRPOGNJQTE5RGlGMVdic2xaTHIwa1lfUUtlZWdyS184ajQxRjZ3dnQxRGNsT0E5UEI1OHA0MmpqZHpRQW5BMjh0N25QOExwNnpWVVhYZnFwTm1XMFBUMHVDb29QLThSNHh6MHc?oc=5",
-     "title": "OJK Catat Nilai Aset Industri Asuransi Komersial Terkontraksi 0,79% pada Okotober2026"
-    }
-   ]
-  },
-  {
    "id": "939333f45315",
    "title": "Trump Ancam Bereaksi Keras Jika The Fed Naikkan Suku Bunga",
    "category": "Regulasi",
@@ -1297,28 +1313,6 @@
      "time": "2026-12-08T14:17:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOcll1dHlfQlpYaHZXVGhNQUE3MWdMVHg4UWktV1U2clBCMFRZQTlzb0xwSXpsOTYwcDl1N0hLcFVaQ0FHaDI1WlFyVlBrYUZPTWtfNnVYQjRpVEhYU3B6TkNpczlsT2F0TEpmLXB3VXZ1d29SLWxpTHl4UGRSWW5hSTZOQTFzY0pKbE91aEs2N0NRamtWdXE2M0N2ZnZ1U1RGOUNHSXBjOVF4V1U2NzIxNE9TWXg0cGhiakllNg?oc=5",
      "title": "OJK Pastikan Sektor Jasa Keuangan Stabil di Tengah Ketidakpastian Ekonomi Global"
-    }
-   ]
-  },
-  {
-   "id": "f017390934a8",
-   "title": "Bapanas Ungkap Biang Kerok Biaya Produksi Tahu-Tempe Makin Mahal",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T15:23:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVGxOb0FPblVrdlk0ek1nZ2x2c0hlYWJZLVNPZHFYajRDb1JrWm5xZUhHeHVMOVliMUhGSGpsMDcyb2l3OXp1REFZNHgzWWtkQUUwZUM2a0xlX2kzV0xrc1IwOS0zRFE3Qk5jeU53YVM0dFVQT3F0TGZFM2NsTUhQVjNlcGs2R25pcnptbDBQZEQ4blFRakNYem8zQ2szQWl2Yjk5bDFSODFPazFFSWlERGlLRHdVWWs?oc=5",
-     "title": "Bapanas Ungkap Biang Kerok Biaya Produksi Tahu-Tempe Makin Mahal"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T06:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZWQyeE9QN0xrZXVPVlRHOHMyTnloVWxmd0NPcC1ZajdaRmoyWFF5RXJPUUFHQk0wOVJwZ0VhSWNaWjA5c1dOUUh0VVRDdjNRNmYtd0lvMDV2RWl3aVNQenNFUGF6aGE0U29hS3lNZ0k5OWlDQkV1aURfdGhHMzd6TXNnMzlhUjh1aFV2bjloZkZmNHZWdEE?oc=5",
-     "title": "Biaya Produksi Naik, Pengrajin Tahu Tempe di Jakarta Mogok"
     }
    ]
   },
@@ -1895,28 +1889,6 @@
      "time": "2026-12-08T13:45:23+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261208134258-17-792023/utang-pinjol-warga-ri-rp10616-triliun-kredit-macet-tembus-593",
      "title": "Utang Pinjol Warga RI Rp106,16 Triliun, Kredit Macet Tembus 5,93%"
-    }
-   ]
-  },
-  {
-   "id": "f9d346d97247",
-   "title": "Ini 10 Unitlink Pendapatan Tetap dengan Return Tertinggi per November 2026",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T13:15:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdEszSGJPRXhPU2x1SGRoRXpabzEtbFdHdng4M3dDN0tSb1lfc2ljV0MtR2o3dmJoUGtZUUYxSHV5RmVaYk1TeW9FRWRzRVhlOTlOLVp4cTZSUXV2cGJNdy1PR08zUFpuYk9JZ1JyWnJBN3hjcTBQUUlfLUlSdTVfTXRqd1VfMDd3TkxhaUlUTjRlS0F6czh2YWtzbzAtMUpnSHZZV2J0X1M2aTZLeWfSAacBQVVfeXFMTzRaN1Z4bG5KR0RNRkMyamowd2lIaTk3TWJNSV9iRFc5d254V0dETnhETFR4cXRNcHRpdURMSFBybmdJQ25INkMwc2FsdlhsemlVWlhPMGxpRWNIamxmWU1xM1VTM0pIX19tTFprRUNFQW5fYmh0NXNMcW1nZ3RYOWE1Nk1wSjFZb2l2d25TQnJZdjBTOHpvOVdVS2l1eWo1Mks2VnkxSkE?oc=5",
-     "title": "Ini 10 Unitlink Pendapatan Tetap dengan Return Tertinggi per November 2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T13:15:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdEszSGJPRXhPU2x1SGRoRXpabzEtbFdHdng4M3dDN0tSb1lfc2ljV0MtR2o3dmJoUGtZUUYxSHV5RmVaYk1TeW9FRWRzRVhlOTlOLVp4cTZSUXV2cGJNdy1PR08zUFpuYk9JZ1JyWnJBN3hjcTBQUUlfLUlSdTVfTXRqd1VfMDd3TkxhaUlUTjRlS0F6czh2YWtzbzAtMUpnSHZZV2J0X1M2aTZLeWc?oc=5",
-     "title": "Ini 10 Unitlink Pendapatan Tetap dengan Return Tertinggi per November 2026"
     }
    ]
   },
@@ -2610,6 +2582,22 @@
    ]
   },
   {
+   "id": "8cc19f94433d",
+   "title": "OJK Catat Nilai Aset Industri Asuransi Komersial Terkontraksi 0,79% pada Okotober2026",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T14:00:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNb1c2NXBFMnh1UWxIQUZVNnB4V3dqaXFqckRDaDhpME5fYjdIM3R5M2o0WkEyb2RlVWlJUThKQ25uVkpnc0NfT19NQU9Td2JHWGFVNENpTDJsNFp0aWFaRElvMnppVERrQk8wcmlXa3d3RElma19rbUNuU2Q0a05OZXhvODA4TVRva1pNY0R1NGt3LXBPdldfcGJqOWRBRm1YZkJCN1hIOG5SQkt0M0stUnhnRHdkVGlDZmfSAbMBQVVfeXFMTmk0TnNSS1REdmdIVWpFaGZPc2dYcFJlRXVRR0lwY1JhSUE4RWNCMWZZSGJpQW1jdkwtQnotQnNkNkF2YnFYR0V4U2hDOUxSRTRPOGNJQTE5RGlGMVdic2xaTHIwa1lfUUtlZWdyS184ajQxRjZ3dnQxRGNsT0E5UEI1OHA0MmpqZHpRQW5BMjh0N25QOExwNnpWVVhYZnFwTm1XMFBUMHVDb29QLThSNHh6MHc?oc=5",
+     "title": "OJK Catat Nilai Aset Industri Asuransi Komersial Terkontraksi 0,79% pada Okotober2026"
+    }
+   ]
+  },
+  {
    "id": "633f54e3c26e",
    "title": "Defisit Likuiditas Rp4,78 Triliun, MNC Bank (BABP) Lirik Pinjaman Antarbank",
    "category": "Aksi korporasi",
@@ -3145,6 +3133,24 @@
      "time": "2026-12-08T13:24:26+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261208132005-17-792004/ojk-ungkap-14-leasing-pinjol-belum-penuhi-modal-minimum",
      "title": "OJK Ungkap 14 Leasing dan Pinjol Belum Penuhi Modal Minimum"
+    }
+   ]
+  },
+  {
+   "id": "90aa33b03d9a",
+   "title": "Saham BBCA Tergerus Arus Jual Asing",
+   "category": "Kinerja",
+   "tickers": [
+    "BBCA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-09T13:11:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1xTFAwV01JT0pYbFQySzdBRFhFSzJPMXNpQlJ6ejJqYUFfbFlzUm1GRlhCNVlHUkNkTjBPSFIyTE4zQVJmRk1GLWhjMkI1ZjJpMmc3VGktaWpzMm1DTDMyWHZ4ckt0NlROXzQ3QjZIcTE0TUNLMHNvLQ?oc=5",
+     "title": "Saham BBCA Tergerus Arus Jual Asing"
     }
    ]
   },
@@ -3743,6 +3749,22 @@
      "time": "2026-12-08T14:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130026/menkeu-hingga-november-pendapatan-negara-baru-terkumpul-rp2-919t",
      "title": "Menkeu: Hingga November Pendapatan Negara Baru Terkumpul Rp2.919T"
+    }
+   ]
+  },
+  {
+   "id": "841cdb9fb9d9",
+   "title": "Beban Bunga dan Subsidi Capai 36% APBN, Bank Dunia Usul Pangkas Subsidi Pupuk",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T13:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTW1WNll6ZHdfSzYxX0NYNHVkNmE2SEU1dmxTWU9VaTlPaDJRTEJ4TVF6WGJjQ0lMM0Y1QkxKMEJDbFRGb3pOLTJPeTZ6bWVUZE5tN1J4SWh6RVY1Q042dHg5SGNDZVBMaW5hWlNOOVVaYjloUE91VjVXbGV3Y194N0Q1YzlqN0xjb2xXSWYtZWxrLUtGM0hGNGlSUGxjbUFEaVFXR0pKZVAxbjZLYmhjU3hZWEd0M2JvTFU0UEx0RTNTZlNGbHc?oc=5",
+     "title": "Beban Bunga dan Subsidi Capai 36% APBN, Bank Dunia Usul Pangkas Subsidi Pupuk"
     }
    ]
   },
@@ -4369,22 +4391,6 @@
      "time": "2026-12-09T04:53:37+07:00",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX1d6Sjk1QTQ1cWNBN3dYRC1hVDk4WUpSUXZ1OTl4SUJFR0NvUUg2bVczY0J3REdCR2FOUXpsa0VZSHFVQ3doNmhfRTlTSlBrR053NUgyWjNMY0VDdVc0bU9Ud3RTbGJKVVVxc1N3WXpYR0N1NVRsc2pFVGg4S1YtVHozVkdZZzc5R2JBeg?oc=5",
      "title": "Wall Street Pulih, Saham Teknologi Kembali Mengilap"
-    }
-   ]
-  },
-  {
-   "id": "2e8f119843be",
-   "title": "Danantara Bangun 4.721 Kamar Hotel Tambahan di Makkah untuk Jamaah Haji dan Umrah Indonesia",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Danantara Bangun 4.721 Kamar Hotel Tambahan di Makkah untuk Jamaah Haji dan Umrah Indonesia (FOTO:iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T03:04:00+07:00",
-     "url": "https://www.idxchannel.com/syariah/danantara-bangun-4721-kamar-hotel-tambahan-di-makkah-untuk-jamaah-haji-dan-umrah-indonesia",
-     "title": "Danantara Bangun 4.721 Kamar Hotel Tambahan di Makkah untuk Jamaah Haji dan Umrah Indonesia"
     }
    ]
   }
