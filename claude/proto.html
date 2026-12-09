@@ -2488,7 +2488,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     <header class="gp-head">
       <div><p class="gp-eyebrow">Portfolio</p><h1>Stock Portfolio Proportion</h1>
         <div class="gp-hrow"><span class="gp-pill" id="gp-port"><i aria-hidden="true"></i><span class="t">No holdings yet</span></span>
-          <button class="gp-btn" type="button" id="gp-editbtn" aria-expanded="false" aria-controls="gp-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="t">Add holding</span></button>
+          <button class="gp-btn" type="button" id="gp-demo" hidden>Try demo data</button><button class="gp-btn" type="button" id="gp-editbtn" aria-expanded="false" aria-controls="gp-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="t">Add holding</span></button>
           <button class="gp-btn ghost" type="button" id="gp-del" hidden>Clear all</button>
           <span class="gp-msg" id="gp-msg" role="status"></span></div>
       </div>
@@ -6004,6 +6004,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (/konsum|consum|ritel|retail|makanan|food|kesehatan|health|farmasi|rokok|tobacco|otomotif|auto|perkebunan|agri/.test(s)) return "Consumer";
     return "Other";
   }
+  const GP_DEMO = [["BBCA",1500,8200,"Financials"],["BBRI",2500,4300,"Financials"],["BMRI",1200,5600,"Financials"],["TLKM",2000,3100,"Infra"],["ASII",1000,5000,"Consumer"],["ICBP",300,11000,"Consumer"],["UNVR",800,2400,"Consumer"],["ADRO",2000,2500,"Mining"],["PTBA",1500,2700,"Mining"],["ANTM",1800,1500,"Mining"],["MDKA",900,2300,"Mining"],["GOTO",30000,70,"Tech"],["TOWR",2500,700,"Infra"],["KLBF",1500,1500,"Consumer"],["BBNI",1000,4700,"Financials"]];
+  function gpDemo() { gp.P = { h: GP_DEMO.map(([tk, lot, av, sec]) => ({ tk, sh: lot * 100, av, val: 0, sec, nm: gp.names.get(tk) || "" })), cash: 150e6, file: "Demo", demo: true, at: new Date().toISOString() }; gp.edit = false; gpSave(); gpMsg("Demo data loaded (example only, not a real portfolio). Edit it or press Clear all."); gpRender(); }
   // ---------- Input manual ----------
   const gpSave = () => { try { localStorage.setItem(GP_KEY, JSON.stringify(gp.P)); } catch (e) {} };
   const gpMsg = (t, err) => { const m = $("gp-msg"); m.textContent = t || ""; m.className = "gp-msg" + (err ? " err" : ""); };
@@ -6213,11 +6215,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     document.querySelectorAll("[data-gp-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gpView === gp.view)));
     $("gp-form").value = gp.form; $("gp-size").value = gp.size;
     const M = (gp.M = gpModel()), del = $("gp-del");
-    $("gp-port").querySelector(".t").textContent = !M.empty ? "My portfolio · IDR · as of " + gpDate(M.asof) : "No holdings yet";
+    $("gp-port").querySelector(".t").textContent = !M.empty ? (gp.P && gp.P.demo ? "DEMO DATA · " : "My portfolio · IDR · as of ") + "" + gpDate(M.asof) : "No holdings yet";
     $("gp-port").classList.toggle("on", !M.empty); const hasAny = !!(gp.P && (gp.P.h.length || gp.P.cash)); del.hidden = !hasAny; del.textContent = gp.delAsk ? "Confirm clear all?" : "Clear all"; del.classList.toggle("warn", gp.delAsk);
     const ed = gp.edit || !hasAny; $("gp-edit").hidden = !ed; $("gp-editbtn").setAttribute("aria-expanded", String(ed)); $("gp-editbtn").querySelector(".t").textContent = ed && hasAny ? "Hide editor" : "Add holding";
     if (ed) { $("gp-elist").innerHTML = gpEList(); if (document.activeElement !== $("gp-cash")) $("gp-cash").value = gp.P && gp.P.cash ? gp.P.cash : ""; const dl = $("gp-dl"); if (!dl.childElementCount && gp.names.size) dl.innerHTML = [...gp.names].map(([k, n]) => '<option value="' + k + '">' + esc(n) + "</option>").join(""); }
-    $("gp-filters").hidden = M.empty;
+    $("gp-filters").hidden = M.empty; $("gp-demo").hidden = hasAny;
     if (!gp.sel || !M.H.some((h) => h.tk === gp.sel)) gp.sel = M.H[0] ? M.H[0].tk : null;
     let html = gpKpis(M);
     if (gp.tab === "alloc") html += '<div class="gp-grid"><div class="gp-l">' + gpFormation(M) + '</div><div class="gp-r">' + gpSelCard(M) + gpLineup(M) + "</div></div>" + gpTable(M, false);
@@ -6244,6 +6246,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (gp.bound) return; gp.bound = true;
     const root = $("gp-root");
     $("gp-add").addEventListener("submit", (e) => { e.preventDefault(); gpSubmit(); });
+    $("gp-demo").addEventListener("click", gpDemo);
     $("gp-cancel").addEventListener("click", () => { gpEditReset(); gpMsg(""); gpRender(); });
     $("gp-cashset").addEventListener("click", () => { const v = +$("gp-cash").value || 0; if (v < 0) return gpMsg("Cash cannot be negative.", true); if (!gp.P) gp.P = { h: [], cash: 0, file: "Manual", at: new Date().toISOString() }; gp.P.cash = v; gp.P.at = new Date().toISOString(); gpSave(); gpMsg("Cash set."); gpRender(); });
     $("gp-editbtn").addEventListener("click", () => { gp.edit = !gp.edit; gpRender(); if (gp.edit) $("gp-tk").focus(); });
