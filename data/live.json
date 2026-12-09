@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T13:22:02+07:00",
+ "updated": "2026-12-09T13:25:03+07:00",
  "window": {
-  "start": "2026-12-08T13:22:02+07:00",
-  "end": "2026-12-09T13:22:02+07:00",
+  "start": "2026-12-08T13:25:03+07:00",
+  "end": "2026-12-09T13:25:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 246
+   "items": 193,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 149
+   "items": 150
   },
   "Investor.id": {
    "via": "google",
@@ -1154,6 +1157,30 @@
    ]
   },
   {
+   "id": "43ad674ee614",
+   "title": "Bank Ina (BINA) Risiko Gagal Penuhi Free Float Usai Private Placement",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BINA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T01:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaFI3QTJtSGRvMGhnNE9XZjBWempQOUZzWnhmZEs1ODhudzdpbGZTY1h2OU1sc3BKd0dkMjN0a25ydDIxODRENzA0Y084eS04dVJDQTlHd0NnNEZuTy01QmstWEplX3ljOWdILTZzcS10NFFFaEJCcno1OFVoSnVZeVg3SVYzckoyTjFxSjVva2lwNWVfX1dDOFQzTmhRbnhEbFctbU96Mm5DZkt2NlZ4N0pmajR3YU5MaXB4WDVB?oc=5",
+     "title": "Bank Ina (BINA) Risiko Gagal Penuhi Free Float Usai Private Placement"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T13:18:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbHdvQjVJNEUwalhNTVJiSVVES2tfcGNuMmp4S3pLUWtxMTZ3ZFVoVXh5V1lnOWxTQjNqLWQ4SkdpTGdMRnJGTVhFdUlXZ2Z1MzUwVHo5dmdTdVFlQnBkWDVnbEdJOS1QMXpHOUMxMFMzQXNVYVF3WGp3Y1JBUFAzVWowNXdkN3NfQnU0ei1iTTdZWHduOFgwemsyYVp1eDMwR0RIZllMZktmSGZtczRiNDJ6MnhFcGtBbU1N0gG0AUFVX3lxTE9YUVRXVnkzYlBud0hfSE55YVF5cWs4UUJFSklSSm9iUTRORjYwVHpJbUZvcHp0YlpnZUlEWDZtZUdZSTkxeThxbktMREktNVJFVjF1S0lOcmtQNUMyanloRUxOMFpHR3BZaWM0dzB5S211dWx5bnFLMm5uMV8zYXBULXh4QjZ3R3NlTFNhekx0UFlWa1dBajU4M3I0MjNjR05FcHcxZWlxamJrY0sxZTdlSUhVWA?oc=5",
+     "title": "Ini Alasan Bank Ina Tetap Eksekusi Private Placement Meski Free Float Terancam Susut"
+    }
+   ]
+  },
+  {
    "id": "9ed768b97dac",
    "title": "Yield SBN 10 Tahun Tembus 8%, Tekanan Suku Bunga Global Bayangi Pasar Obligasi",
    "category": "Aksi korporasi",
@@ -2153,6 +2180,22 @@
    ]
   },
   {
+   "id": "d93d73c2a013",
+   "title": "Daftar Emiten yang Memilih Go Private dan Delisting 5 Tahun Terakhir",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T13:20:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPRWZubHZqS0tPdTFlQ1Fic2cwS1llTDNxM2Q0UmlMZDc4cFEtS1FyWG5qaUhDMW5NVEZVQU5SbW1oeFpHNHc2SFF3Qm9EclBBRFBBUnhoT29JUjhyb1Boc0NNYmk3N2RZMUxCT1lBRFVZZWN5SG9reG9jRHZTbmtJMlZMX3ZuUkRSLVdmRXNRcTJFLWMxOFNCSk96STlyeHRwVTNYa1lvUDN0cTM0bHpSUlgxOW9mVkZIVnc?oc=5",
+     "title": "Daftar Emiten yang Memilih Go Private dan Delisting 5 Tahun Terakhir"
+    }
+   ]
+  },
+  {
    "id": "555d89ff5bb7",
    "title": "Target IPO OpenAI pada 2027, Ini Panduan untuk Investor",
    "category": "Aksi korporasi",
@@ -2392,24 +2435,6 @@
      "time": "2026-12-09T05:05:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNW90cFZxNTgyTEhsWWZKNGR3T1JkY0RxSG8xUS1iN1dnWUFOUkdySDVJd190U0VkYU8teE9SSFZQcFpuOFlrdlgtQmtCYzFZNlBxVFhYTEVzdS1KWU5UMzNYTnNEZzNHZ3BlRjJNZDVVSFRjUVVBX3VrNk9FbU1XSkFESS13eG9INjhCcWJNTHYzVVZxbFFPVXVOUTB1LU0?oc=5",
      "title": "BERITA POPULER: Kabar Dividen BBNI hingga Potensi Cuan Saham BMRI"
-    }
-   ]
-  },
-  {
-   "id": "43ad674ee614",
-   "title": "Bank Ina (BINA) Risiko Gagal Penuhi Free Float Usai Private Placement",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BINA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T01:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaFI3QTJtSGRvMGhnNE9XZjBWempQOUZzWnhmZEs1ODhudzdpbGZTY1h2OU1sc3BKd0dkMjN0a25ydDIxODRENzA0Y084eS04dVJDQTlHd0NnNEZuTy01QmstWEplX3ljOWdILTZzcS10NFFFaEJCcno1OFVoSnVZeVg3SVYzckoyTjFxSjVva2lwNWVfX1dDOFQzTmhRbnhEbFctbU96Mm5DZkt2NlZ4N0pmajR3YU5MaXB4WDVB?oc=5",
-     "title": "Bank Ina (BINA) Risiko Gagal Penuhi Free Float Usai Private Placement"
     }
    ]
   },
@@ -3117,22 +3142,6 @@
    ]
   },
   {
-   "id": "2793c171c317",
-   "title": "OJK Ungkap 14 Leasing dan Pinjol Belum Penuhi Modal Minimum",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK menyebutkan masih ada fintech lending dan perusahaan pembiayaan belum memenuhi ketentuan modal minimum.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-08T13:24:26+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208132005-17-792004/ojk-ungkap-14-leasing-pinjol-belum-penuhi-modal-minimum",
-     "title": "OJK Ungkap 14 Leasing dan Pinjol Belum Penuhi Modal Minimum"
-    }
-   ]
-  },
-  {
    "id": "2d229e8bd6b5",
    "title": "Prabowo Sebut Penjualan Motor-Mobil Meningkat Luar Biasa: Artinya Rakyat Punya Uang",
    "category": "Kinerja",
@@ -3765,6 +3774,24 @@
    ]
   },
   {
+   "id": "c2a0107802b5",
+   "title": "TINS: Ekspor Timah ke Luar Asia Sulit Jika Tak Lewat Singapura",
+   "category": "Makro",
+   "tickers": [
+    "TINS"
+   ],
+   "summary": "PT Timah Tbk. (TINS) meminta Kementerian Energi dan Sumber Daya Mineral (ESDM) untuk mengkaji ulang kebijakan larangan ekspor mineral lewat Singapura.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T13:22:45+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130160/tins-ekspor-timah-ke-luar-asia-sulit-jika-tak-lewat-singapura",
+     "title": "TINS: Ekspor Timah ke Luar Asia Sulit Jika Tak Lewat Singapura"
+    }
+   ]
+  },
+  {
    "id": "841cdb9fb9d9",
    "title": "Beban Bunga dan Subsidi Capai 36% APBN, Bank Dunia Usul Pangkas Subsidi Pupuk",
    "category": "Makro",
@@ -4371,22 +4398,6 @@
      "time": "2026-12-09T05:57:34+07:00",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPR1F5WGNCMWxQN0djTTY0MGJSb3NRcDJmS0VtQ2lDUXYtTG5ub1RDX2R0Rzl5ZlFWTTBJMnljYW5OLUV6bThFNmx5ZVNucTJBSDEwV0J0cGpaRTFkMmNES2lxc2g4NDBqMTB4NVdoeWpMNVg1b05kWE1jbzh3bWRBdnBObEJCek14VWRDcWhYNA?oc=5",
      "title": "Harga Saham Anjlok, Emiten Aguan Incar Segmen Premium"
-    }
-   ]
-  },
-  {
-   "id": "a7531d1f4440",
-   "title": "Wall Street Menguat Jelang Laporan Nvidia dan Keputusan The Fed",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa saham Amerika Serikat (AS) menguat pada perdagangan Selasa (8/12) jelang laporan Nvidia dan keputusan suku bunga The Fed.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T05:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130108/wall-street-menguat-jelang-laporan-nvidia-dan-keputusan-the-fed",
-     "title": "Wall Street Menguat Jelang Laporan Nvidia dan Keputusan The Fed"
     }
    ]
   }
