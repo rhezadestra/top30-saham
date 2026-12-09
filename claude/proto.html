@@ -1416,6 +1416,7 @@ button.ow-pill svg { width: 14px; height: 14px; opacity: .7; }
 .ow-ff output { min-width: 38px; color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; }
 .ow-sel { position: relative; display: block; }
 .ow-sel select { appearance: none; -webkit-appearance: none; height: 48px; border-radius: 12px; border: 1px solid var(--ow-line); background: transparent; color: var(--navy); padding: 0 36px 0 14px; font: 600 13.5px var(--font-ui); cursor: pointer; max-width: 100%; transition: border-color .15s; }
+#gp-root { padding-top: 32px; padding-bottom: 48px; }
 .ow-thn { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 .ow-sel select:hover { border-color: color-mix(in srgb, var(--accent-blue) 45%, transparent); }
 .ow-sel select option { background: var(--surface); color: var(--navy); }
@@ -2307,6 +2308,14 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   <div class="gutter mc" id="mc-root"><p class="mc-state">Memuat…</p></div>
 </main>
 
+<main id="view-gameplan" hidden>
+  <div class="gutter" id="gp-root">
+    <header class="fg-head">
+      <p class="fg-eyebrow">Gameplan</p>
+      <h1>Gameplan</h1>
+    </header>
+  </div>
+</main>
 <main id="view-ownership" hidden>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ow-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent-blue)"/><stop offset="1" style="stop-color:var(--accent-green)"/></linearGradient></defs></svg>
   <div class="gutter ow" id="ow-root">
@@ -2407,6 +2416,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 
   <button class="tb" type="button" data-view="psych"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20v-2.2a6.5 6.5 0 1 1 4.6-1.9"/><path d="M9.5 20h5M12 6.5v1.8M9.2 9.3l1.4 1.1M14.8 9.3l-1.4 1.1"/></svg>Psychology</button>
   <button class="tb" type="button" data-view="ownership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6 6"/></svg>Ownership</button>
+  <button class="tb" type="button" data-view="gameplan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 5h11l-2 3.5 2 3.5H5"/></svg>Gameplan</button>
 </div><div class="mo-ag" id="mo-ag" data-no-i18n hidden aria-live="polite"></div></nav>
 <button class="nav-hot" id="nav-hot" type="button" aria-label="Show toolbar" tabindex="-1"></button>
 
@@ -5757,7 +5767,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   }
 
   function setView(v) {
-    $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-report").hidden = v !== "report";
+    $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
     document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" ? "research" : v) ? "page" : "false"));
     if (v === "research") renderResearch();
