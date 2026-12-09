@@ -417,6 +417,31 @@ def to_pdf(r, path):
     doc.build(story)
 
 
+def add_cover(r, out):
+    """Sisipkan cover (halaman 1) bila laporan punya "cover" yang sah. Gagal di sini tidak menggagalkan PDF isi."""
+    if not r.get("cover"):
+        return
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import riset_cover
+        errs = riset_cover.check(r["cover"])
+        if errs:
+            print("cover dilewati (tidak sah):", "; ".join(errs)); return
+        from pypdf import PdfReader, PdfWriter
+        tmp = out + ".cover.pdf"
+        if not riset_cover.cover_pdf(r, tmp):
+            return
+        w = PdfWriter()
+        for f in (tmp, out):
+            for pg in PdfReader(f).pages:
+                w.add_page(pg)
+        with open(out + ".tmp", "wb") as fh:
+            w.write(fh)
+        os.replace(out + ".tmp", out); os.remove(tmp)
+    except Exception as e:  # noqa: BLE001
+        print("cover dilewati:", e)
+
+
 def main():
     want_docx = "--docx" in sys.argv
     ids = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -425,7 +450,9 @@ def main():
                and not os.path.exists(os.path.join(DIR, f[:-5] + ".pdf"))]
     for i in ids:
         r = json.load(open(os.path.join(DIR, i + ".json"), encoding="utf-8"))
-        to_pdf(r, os.path.join(DIR, i + ".pdf"))
+        out = os.path.join(DIR, i + ".pdf")
+        to_pdf(r, out)
+        add_cover(r, out)
         if want_docx:
             to_docx(r, os.path.join(DIR, i + ".docx"))
         print("ok", i, os.path.getsize(os.path.join(DIR, i + ".pdf")))
