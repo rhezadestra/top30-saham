@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T09:43:22+07:00",
+ "updated": "2026-12-09T09:46:22+07:00",
  "window": {
-  "start": "2026-12-08T09:43:22+07:00",
-  "end": "2026-12-09T09:43:22+07:00",
+  "start": "2026-12-08T09:46:22+07:00",
+  "end": "2026-12-09T09:46:22+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 235
+   "items": 152,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 68
+   "items": 69
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 142
+   "items": 32,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -788,42 +795,6 @@
    ]
   },
   {
-   "id": "8b16562b03de",
-   "title": "Dividen Interim AADI Capai Rp1.182 per Saham, Total Rp9,2 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "AADI"
-   ],
-   "summary": "PT Adaro Andalan Indonesia Tbk (AADI) menetapkan dividen interim tahun buku 2026 sebesar Rp1.182 per saham atau sekitar Rp9,21 triliun.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T09:43:31+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130000/dividen-interim-aadi-capai-rp1-182-per-saham-total-rp9-2-triliun",
-     "title": "Dividen Interim AADI Capai Rp1.182 per Saham, Total Rp9,2 Triliun"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T09:43:31+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQLWNldVdFRTYxTTJ5ZzA3eVdLUEhmVUFsVElXLWxrVWc1emhad1ZUYW45dWtEWmRVZXVnT0tENnZ0dXNsaXQyV0RtVnlVcVdYSGNOMG4xMkVKa2ItbFhGRVh6aWF6WV9vb1J6VTk0MHpKdi1aM1lIcGVZSGZTTFphaHZ0T2QyZ19sdlpQSWp5V1BFTnFWX0lPQ3BTMm5XY0gxRmZUblNJT0RhSGw2QnhLX1NlQkJ3Sk0?oc=5",
-     "title": "Dividen Interim AADI Capai Rp1.182 per Saham, Total Rp9,2 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T19:29:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTVJYSU1UY2pweG1uRVltSFlQa2IxZ2pfZGJMVDY3THd2TjRvX0dNMm5LU3l3SEYyWXNBTHJYR2JBSFVrUkptMV9RazFmR3hqZDJCYnJJVEQ3czFabkNCNDhoUlVaaXRqcXJQREZZNV9pZ1kwT1E4U0RDTXVGYXZXSDFQUnpsMnZjR3Nfdm1JV1lfM1U3X051UEpyVVY2SXp6QkVQcVF3WU83TzRqTWln0gGnAUFVX3lxTE9GUnlabzRNWkZxSGhRQ21YQUdaSFU4MFJRanlJSjQ3bXdXY3pjTzdEbVNDeW1tMUFkcDdwWDVreUZ2TFZaSU1sd3NTZVlhWWFoSGtJSjBabkNxeTl6SFAzX3N2S2dvV1ZhalNXT3EwQldzaUROY2NBaGNTM211YUY2MlFGR2FVZmJjSElidnpxTkJTeUpJeURUZ1hlamhtV1J5ZkotdndR?oc=5",
-     "title": "Adaro Andalan (AADI) Bagikan Dividen Interim Rp 9,21 Triliun, Simak Prospeknya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T06:32:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcG5MVlN2dFVySkhTMjM5cEZveHN1c0dYZTNmT2hNNzVTWHNDN1I3VUZCS0cwNXpqTTFPVHNkeDdmby1LMUJva1EtSWNONFdUN042YUNRYldaRWY5czhIbkJqRXc2cVdpamlvMHphWi11TTd0UmJVN2F6d3RpWjRMRG5RM3dkTHl0ZHlWc09vd3lEU1F0NXo1eGpCb0pTMk5FN3pLX0pqT0VxRll0cWtsb2V30gGqAUFVX3lxTE5Ybnk5Yi1jM1lndlJPQXFPUkN3VG1nRjhBVzBudU5FcEMtQjMtaDBJc1lMZmhwbG1OX1FlZHc2VzRMblJ5WjBsY19vd0J5TFlLaldLeHZJY1hzM1FCbFUyOVk4TjlyTE5CanRrUWRjR0ZiVnNiczdKRTIzZGZxMFZRNER1UzNuamxVbkZrNE9WT2p2a0JlR0JyM3RjdlpnS1pEMmNUdmxVbnZ3?oc=5",
-     "title": "Jelang Bayar Dividen Jumbo Rp 9,21 T, Harga Saham AADI Rebound, Pilih Beli / Jual?"
-    }
-   ]
-  },
-  {
    "id": "822818aa7405",
    "title": "WIKA Gedung (WEGE) Optimistis Raih Nilai Kontrak Baru Rp 2,8 triliun di Akhir 2026",
    "category": "Aksi korporasi",
@@ -857,34 +828,6 @@
      "time": "2026-12-08T16:56:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZ2ZYd3NkcXpqVS1QbGNFSzlMVGE5UTZyWjZaZW4yVWZDRXRqTWFhdENYYWJGN1ZLS2JqTFBkdXhMaFBTVWxyVThTZ3YyNDNrMmlvTk05ckFBaHVNQ2l0ME1ZMWM4WW9SWm9COXRnbGp6d1VwenFUMGJQcUhlOUZpdHZoZUxEbWd3ZW9lclRwVklxc1pnLXU1TTZPQVh6bW_SAZcBQVVfeXFMUFpHbGRfMml3ODFDQUJrUDRXX3ZDYnlqVlhLSFBGenIwOVFCZFBiQjlISmJWaW9TM2c4NUR5MW9NUjlnZ3BZa2VOOGZUYkJ0U3lIT0E1MEVjZThXTDN0eWhkdTlrUVZkMjNaaDVnR1ZhNDZNOTRnX0pWU0swVGNHNFJBVEtkSVE4WkVDWE1zNlpFZ0U0akFYVQ?oc=5",
      "title": "WEGE Bidik Kontrak Baru Rp 2,8 Triliun, Ini Prospeknya pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "512ff7c7c36c",
-   "title": "Penyebab Rencana Matang Merger Tesla-SpaceX Bubar: Selisih Harga",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Tidak ada kesepakatan mengenai penilaian nilai perusahaan antara manajemen Tesla dan SpaceX. Keduanya sempat mewacanakan untuk merger.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T09:45:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/129999/penyebab-rencana-matang-merger-tesla-spacex-bubar-selisih-harga",
-     "title": "Penyebab Rencana Matang Merger Tesla-SpaceX Bubar: Selisih Harga"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T09:45:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUkJ3UjR4YXp6a1l2b2Z2cFA3OGtYLVFqcmxCSmZZNFNhb0VLYlI0X2xlM0dJMHVManNZbzRhblY5VnRHbi1yZmM5eWZZbDI1MEF0RndtRDZjWjJnaXFNdnl0aTFZaHNBSzJ6NnRIUkVFamdwdjZqR0t4YWpTU21vSE05bElPYTUtQWlBYlkzSS11MTRLTTMzMkZLdkdqU3ZJdUI4eGUxUk40aTkxWjd0V0lxS0FCdw?oc=5",
-     "title": "Penyebab Rencana Matang Merger Tesla-SpaceX Bubar: Selisih Harga"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T12:45:00+07:00",
-     "url": "https://www.idxchannel.com/technology/valuasi-tesla-berkurang-rp3000-triliun-usai-batal-merger-dengan-spacex",
-     "title": "Valuasi Tesla Berkurang Rp3.000 Triliun usai Batal Merger dengan SpaceX"
     }
    ]
   },
@@ -1499,6 +1442,30 @@
      "time": "2026-12-08T14:52:57+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMzdUb0FxdmEyekx5MGJqdXdvYkNBZ0tYV3o5blRhM3JNVW4xSnV1Q1owUVAxTW5BblV4ejN0ZXhqVm0wbDhETWM3Ykp1Mjc2NzUzM3VyekdEMDNEbVY0WjlManltblJlQzNtRGtnNUhGdlRWT2Z5c1dTYnJSZGgwOHRoZDRtN0J1TE9FRWtYbEtOaHphUEs0SUNPWkJLbjczNEFlTFV4VlFmekZOc2RYXzhn?oc=5",
      "title": "Ada Investor yang Tak Terima Jensen Huang Kembali Jadi CEO - Teknologi"
+    }
+   ]
+  },
+  {
+   "id": "06095c1d0542",
+   "title": "Adaro Andalan (AADI) Bagikan Dividen Interim Rp 9,21 Triliun, Simak Prospeknya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "AADI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T19:29:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTVJYSU1UY2pweG1uRVltSFlQa2IxZ2pfZGJMVDY3THd2TjRvX0dNMm5LU3l3SEYyWXNBTHJYR2JBSFVrUkptMV9RazFmR3hqZDJCYnJJVEQ3czFabkNCNDhoUlVaaXRqcXJQREZZNV9pZ1kwT1E4U0RDTXVGYXZXSDFQUnpsMnZjR3Nfdm1JV1lfM1U3X051UEpyVVY2SXp6QkVQcVF3WU83TzRqTWln0gGnAUFVX3lxTE9GUnlabzRNWkZxSGhRQ21YQUdaSFU4MFJRanlJSjQ3bXdXY3pjTzdEbVNDeW1tMUFkcDdwWDVreUZ2TFZaSU1sd3NTZVlhWWFoSGtJSjBabkNxeTl6SFAzX3N2S2dvV1ZhalNXT3EwQldzaUROY2NBaGNTM211YUY2MlFGR2FVZmJjSElidnpxTkJTeUpJeURUZ1hlamhtV1J5ZkotdndR?oc=5",
+     "title": "Adaro Andalan (AADI) Bagikan Dividen Interim Rp 9,21 Triliun, Simak Prospeknya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T06:32:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcG5MVlN2dFVySkhTMjM5cEZveHN1c0dYZTNmT2hNNzVTWHNDN1I3VUZCS0cwNXpqTTFPVHNkeDdmby1LMUJva1EtSWNONFdUN042YUNRYldaRWY5czhIbkJqRXc2cVdpamlvMHphWi11TTd0UmJVN2F6d3RpWjRMRG5RM3dkTHl0ZHlWc09vd3lEU1F0NXo1eGpCb0pTMk5FN3pLX0pqT0VxRll0cWtsb2V30gGqAUFVX3lxTE5Ybnk5Yi1jM1lndlJPQXFPUkN3VG1nRjhBVzBudU5FcEMtQjMtaDBJc1lMZmhwbG1OX1FlZHc2VzRMblJ5WjBsY19vd0J5TFlLaldLeHZJY1hzM1FCbFUyOVk4TjlyTE5CanRrUWRjR0ZiVnNiczdKRTIzZGZxMFZRNER1UzNuamxVbkZrNE9WT2p2a0JlR0JyM3RjdlpnS1pEMmNUdmxVbnZ3?oc=5",
+     "title": "Jelang Bayar Dividen Jumbo Rp 9,21 T, Harga Saham AADI Rebound, Pilih Beli / Jual?"
     }
    ]
   },
@@ -2518,6 +2485,22 @@
      "time": "2026-12-08T12:54:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPR2l2TXdTTERVX1VlZEFqdUEtOWNZNW1GN2JfNnpYLWhHWWI0QWxFRFZpdmNNd0c2TzNCblhzbC1jNXYtSGpRa3NvUXRqSUNrUFRXX0RncTZxS09iY291VVZLTGotRDNFeHJTLUdxRUNwM1I3aEJWNXJaNmIxSzR3NTllcDRmUHYwUXhsX1JOVEhjQ2VmS21xbk82dWl2MEh4bTV0YWZVaDNucWdiaVVv0gGnAUFVX3lxTFBKUlBaUUd4T2tLUzVOZVdyeEJiV3ZGbElfNVZJcVlzYkYzM0hVNjFlSjZQZmdGQXV5ZENyMG5mb3JwZ2ZqTWRMdTFnRExKZFRtRWlNdjZqX0E5WGtzOVhDbE9rbWFYSkM0Y3pnaFg1UXYxNGxIak5aYTI2dXpydXNRRkRoNUMwSWpfalRRSXh3UU9Vc2lMY0RoUExCODBBdnlxYVlrLUJB?oc=5",
      "title": "WEGE Pasang Target Moderat, Kontrak Baru 2027 Diproyeksi Tumbuh Maksimal 10%"
+    }
+   ]
+  },
+  {
+   "id": "cbadcb7ae08f",
+   "title": "Valuasi Tesla Berkurang Rp3.000 Triliun usai Batal Merger dengan SpaceX",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Valuasi Tesla Berkurang Rp3.000 Triliun usai Batal Merger dengan SpaceX. (Foto: Tesla)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T12:45:00+07:00",
+     "url": "https://www.idxchannel.com/technology/valuasi-tesla-berkurang-rp3000-triliun-usai-batal-merger-dengan-spacex",
+     "title": "Valuasi Tesla Berkurang Rp3.000 Triliun usai Batal Merger dengan SpaceX"
     }
    ]
   },
