@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T00:49:26+07:00",
+ "updated": "2026-12-10T01:01:26+07:00",
  "window": {
-  "start": "2026-12-09T00:49:26+07:00",
-  "end": "2026-12-10T00:49:26+07:00",
+  "start": "2026-12-09T01:01:26+07:00",
+  "end": "2026-12-10T01:01:26+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,15 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 253
+   "items": 107,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 76
+   "items": 75
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 120
+   "items": 53,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 138
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -995,30 +1006,6 @@
      "time": "2026-12-09T20:49:00+07:00",
      "url": "https://www.idxchannel.com/market-news/mdiy-kejar-ekspansi-270-toko-di-2026-satu-provinsi-jadi-target-idaman",
      "title": "MDIY Kejar Ekspansi 270 Toko di 2026, Satu Provinsi Jadi Target Idaman"
-    }
-   ]
-  },
-  {
-   "id": "43ad674ee614",
-   "title": "Bank Ina (BINA) Risiko Gagal Penuhi Free Float Usai Private Placement",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BINA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T01:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaFI3QTJtSGRvMGhnNE9XZjBWempQOUZzWnhmZEs1ODhudzdpbGZTY1h2OU1sc3BKd0dkMjN0a25ydDIxODRENzA0Y084eS04dVJDQTlHd0NnNEZuTy01QmstWEplX3ljOWdILTZzcS10NFFFaEJCcno1OFVoSnVZeVg3SVYzckoyTjFxSjVva2lwNWVfX1dDOFQzTmhRbnhEbFctbU96Mm5DZkt2NlZ4N0pmajR3YU5MaXB4WDVB?oc=5",
-     "title": "Bank Ina (BINA) Risiko Gagal Penuhi Free Float Usai Private Placement"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T13:18:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbHdvQjVJNEUwalhNTVJiSVVES2tfcGNuMmp4S3pLUWtxMTZ3ZFVoVXh5V1lnOWxTQjNqLWQ4SkdpTGdMRnJGTVhFdUlXZ2Z1MzUwVHo5dmdTdVFlQnBkWDVnbEdJOS1QMXpHOUMxMFMzQXNVYVF3WGp3Y1JBUFAzVWowNXdkN3NfQnU0ei1iTTdZWHduOFgwemsyYVp1eDMwR0RIZllMZktmSGZtczRiNDJ6MnhFcGtBbU1N0gG0AUFVX3lxTE9YUVRXVnkzYlBud0hfSE55YVF5cWs4UUJFSklSSm9iUTRORjYwVHpJbUZvcHp0YlpnZUlEWDZtZUdZSTkxeThxbktMREktNVJFVjF1S0lOcmtQNUMyanloRUxOMFpHR3BZaWM0dzB5S211dWx5bnFLMm5uMV8zYXBULXh4QjZ3R3NlTFNhekx0UFlWa1dBajU4M3I0MjNjR05FcHcxZWlxamJrY0sxZTdlSUhVWA?oc=5",
-     "title": "Ini Alasan Bank Ina Tetap Eksekusi Private Placement Meski Free Float Terancam Susut"
     }
    ]
   },
@@ -2388,6 +2375,22 @@
      "time": "2026-12-09T13:35:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdjN6d2VvQ0YzTmdEcDRBTDVqZzV5ZzhZRG1PbTBnUUx0UE81Tkd2WnQtSlJGYlljUjVEM3MtMlpxOF9mdzh4SmFudU5IQjJmMjhJa0tmak5xWWNiWmdVMmltN09zY2RKVFFNOGxyVzZkek9uay1LeW9tSUdmTHBqWUhYWGhnQ0xkNFA3NktQNA?oc=5",
      "title": "PP Presisi (PPRE) Kantongi Kontrak Baru Rp 1,79 Triliun"
+    }
+   ]
+  },
+  {
+   "id": "70a01adc12f6",
+   "title": "Ini Alasan Bank Ina Tetap Eksekusi Private Placement Meski Free Float Terancam Susut",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T13:18:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbHdvQjVJNEUwalhNTVJiSVVES2tfcGNuMmp4S3pLUWtxMTZ3ZFVoVXh5V1lnOWxTQjNqLWQ4SkdpTGdMRnJGTVhFdUlXZ2Z1MzUwVHo5dmdTdVFlQnBkWDVnbEdJOS1QMXpHOUMxMFMzQXNVYVF3WGp3Y1JBUFAzVWowNXdkN3NfQnU0ei1iTTdZWHduOFgwemsyYVp1eDMwR0RIZllMZktmSGZtczRiNDJ6MnhFcGtBbU1N0gG0AUFVX3lxTE9YUVRXVnkzYlBud0hfSE55YVF5cWs4UUJFSklSSm9iUTRORjYwVHpJbUZvcHp0YlpnZUlEWDZtZUdZSTkxeThxbktMREktNVJFVjF1S0lOcmtQNUMyanloRUxOMFpHR3BZaWM0dzB5S211dWx5bnFLMm5uMV8zYXBULXh4QjZ3R3NlTFNhekx0UFlWa1dBajU4M3I0MjNjR05FcHcxZWlxamJrY0sxZTdlSUhVWA?oc=5",
+     "title": "Ini Alasan Bank Ina Tetap Eksekusi Private Placement Meski Free Float Terancam Susut"
     }
    ]
   },
