@@ -438,6 +438,7 @@ def add_cover(r, out):
         with open(out + ".tmp", "wb") as fh:
             w.write(fh)
         os.replace(out + ".tmp", out); os.remove(tmp)
+        riset_cover.stamp_logo(out)
     except Exception as e:  # noqa: BLE001
         print("cover dilewati:", e)
 

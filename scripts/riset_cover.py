@@ -65,7 +65,14 @@ def illu(c, svg):
         return c["ilustrasi"]
     s = str(c.get("sektor", "")).lower()
     has = lambda ws: any(w in s for w in ws)
-    if has(["telekom", "telco", "telecom", "internet", "digital", "menara", "fiber", "data center"]): return "telko"
+    if has(["nikel", "nickel", "baterai", "battery"]): return "nikel"
+    if has(["jasa pertambangan", "kontraktor tambang", "mining contractor", "mining services"]): return "tambang"
+    if has(["batu bara", "batubara", "coal"]): return "batubara"
+    if has(["lepas pantai", "offshore", "pelayaran", "kapal", "shipping"]): return "offshore"
+    if has(["kawasan industri", "industrial estate", "industrial park"]): return "kawasan"
+    if has(["konstruksi", "construction", "kontraktor"]): return "konstruksi"
+    if has(["internet", "isp", "broadband", "wi-fi", "wifi", "fiber"]): return "internet"
+    if has(["telekom", "telco", "telecom", "digital", "menara", "data center"]): return "telko"
     if has(["bank", "keuangan", "finans", "financ", "asuransi", "multifinance", "sekuritas"]): return "bank"
     if has(["energi", "energy", "batu bara", "batubara", "coal", "tambang", "mining", "minyak", "oil", "gas", "listrik", "nikel", "aluminium", "logam", "metal"]): return "energi"
     if has(["konsumer", "consumer", "ritel", "retail", "makanan", "minuman", "food", "barang konsumsi", "fmcg"]): return "konsumer"
@@ -117,3 +124,25 @@ if __name__ == "__main__":
         print("OK" if not errs else "GAGAL:\n- " + "\n- ".join(errs)); sys.exit(1 if errs else 0)
     if cmd == "html":
         open(sys.argv[3], "w", encoding="utf-8").write(page_html(r["cover"])); print("ok")
+
+
+def stamp_logo(path, skip_first=True):
+    """Tempel logo Destra Media kecil di pojok kanan atas tiap halaman isi PDF (cover sudah punya logo sendiri)."""
+    import io
+    from pypdf import PdfReader, PdfWriter
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.utils import ImageReader
+    logo = os.path.join(ROOT, "assets", "logo-destra-mark.png")
+    if not os.path.exists(logo):
+        return False
+    rd = PdfReader(path); w = PdfWriter(); img = ImageReader(logo); iw, ih = img.getSize()
+    for i, pg in enumerate(rd.pages):
+        if not (skip_first and i == 0):
+            W, H = float(pg.mediabox.width), float(pg.mediabox.height)
+            lw = 20; lh = lw * ih / iw
+            buf = io.BytesIO(); c = canvas.Canvas(buf, pagesize=(W, H))
+            c.drawImage(img, W - 22 - lw, H - 14 - lh, lw, lh, mask="auto"); c.save()
+            buf.seek(0); pg.merge_page(PdfReader(buf).pages[0])
+        w.add_page(pg)
+    tmp = path + ".logo.pdf"; w.write(tmp); os.replace(tmp, path)
+    return True

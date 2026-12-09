@@ -15,13 +15,14 @@ sama (blok `/*RCOVER*/` di proto.html). Jangan menulis HTML di JSON.
   "skor": {"red_flag": "7", "manajemen": "2,6", "orang_dalam": "2"},
   "ringkasan": [{"label": "Kinerja", "isi": "maks 150 karakter"}, ...],
   "kpi": [{"label": "", "nilai": "", "catatan": ""}, ...],
-  "ilustrasi": "opsional: telko | bank | energi | konsumer | properti | umum"
+  "ilustrasi": "opsional: internet | telko | batubara | tambang | nikel | offshore | kawasan | konstruksi | energi | bank | konsumer | properti | umum"
 }
 ```
 - `ringkasan`: tepat 6 butir dengan label berurutan: Kinerja, Pendorong, Risiko, Utang, Kepemilikan, Perlu dicek.
 - `kpi`: tepat 4 butir, angka paling relevan untuk emiten itu (nilai pendek, mis. "Rp2,96 T").
 - `skor` sama dengan `skor` laporan (redflag, manajemen, orangdalam), desimal pakai koma.
-- Ilustrasi dipilih otomatis dari kata kunci `sektor`; isi `ilustrasi` hanya bila sektornya tidak jelas.
+- Ilustrasi mengikuti bisnis perusahaan, bukan sektor luas. Dipilih otomatis dari kata kunci `sektor`; isi `ilustrasi` bila teks sektornya tidak menyebut bisnis intinya (mis. "Energi & Pertambangan" untuk produsen batu bara → `batubara`; "Telekomunikasi" untuk penyedia internet → `internet`).
+- Gambar: internet = serat optik + router Wi-Fi; batubara = tambang terbuka + ban berjalan + tongkang; tambang = ekskavator + dump truck (kontraktor); nikel = pabrik + kotak Ni + baterai; offshore = kapal + anjungan; kawasan = pabrik + kontainer; konstruksi = derek menara + rangka gedung.
 
 ## Aturan isi
 - Semua angka berasal dari isi laporan yang bersumber (bagian 1–11, takeaways). Jangan mengarang. Bila tidak ada, tulis "n/a".
