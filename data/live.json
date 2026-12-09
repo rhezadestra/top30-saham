@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T18:13:58+07:00",
+ "updated": "2026-12-09T18:16:58+07:00",
  "window": {
-  "start": "2026-12-08T18:13:58+07:00",
-  "end": "2026-12-09T18:13:58+07:00",
+  "start": "2026-12-08T18:16:58+07:00",
+  "end": "2026-12-09T18:16:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 238
+   "items": 192,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 94
+   "items": 95
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 129
+   "items": 131
   },
   "Investor.id": {
    "via": "google",
-   "items": 170
+   "items": 171
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -513,46 +516,6 @@
    ]
   },
   {
-   "id": "5014d7424016",
-   "title": "Bank Dunia Ramal Ekonomi Indonesia Bisa Tumbuh 5,3% pada 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bank Dunia memproyeksikan pertumbuhan ekonomi Indonesia 5,3% pada 2026, didorong investasi dan proyek infrastruktur, meski di bawah target APBN.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-08T18:15:26+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208180405-17-792172/bank-dunia-ramal-ekonomi-indonesia-bisa-tumbuh-53-pada-2026",
-     "title": "Bank Dunia Ramal Ekonomi Indonesia Bisa Tumbuh 5,3% pada 2026"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T19:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130078/bank-dunia-proyeksi-ekonomi-ri-tumbuh-5-2-pada-2027",
-     "title": "Bank Dunia Proyeksi Ekonomi RI Tumbuh 5,2% pada 2027"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T11:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130150/bank-dunia-proyeksi-ekonomi-ri-2026-tumbuh-5-3-di-bawah-target",
-     "title": "Bank Dunia Proyeksi Ekonomi RI 2026 Tumbuh 5,3%, di Bawah Target"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T15:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130190/bank-dunia-proyeksi-inflasi-indonesia-capai-3-4-pada-2028",
-     "title": "Bank Dunia Proyeksi Inflasi Indonesia Capai 3,4% pada 2028"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T15:58:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjR3T0VHc3FxV1JjOGFWMGFyYnMwQnh1UkJFcHF3MW9DcEV2WHFiMGJ1N2tNMWpKWDhYczVRRU02MG9Ldl9iNmhUTWxVVUdGcFlHdjQxamdBZGswV1d4cTdZblVRQlkwaFRZWDNnbnIyWDByU0N1N0ZtalR0U0pZWFBRN21qcU9MYW9ibTV2b0xFRFFBN1B6SXpJaVlTaGkxN1BjVNIBngFBVV95cUxNQ2hMbHFyTHFab2p6U1BrRktROG5iUk9sVGVIZTBFLThPc1N2OTJqR2Y0cU1rNGRkNlVlQWltQXo0ZmRYSlk1cmdBaW41azdCbTlXRjNYRndtbGFlbzZoeTBzTVFfd1ZFQ3RXMk5ITnZhMll4OHJiYWRXNXZ5WHRQNk8zOTZ3SjBOYUluVEhJYWRMU3gzN21OTGh1R1F4dw?oc=5",
-     "title": "OECD, ADB, dan Bank Dunia Kompak Revisi Naik Proyeksi Ekonomi RI 2026"
-    }
-   ]
-  },
-  {
    "id": "9ed768b97dac",
    "title": "Yield SBN 10 Tahun Tembus 8%, Tekanan Suku Bunga Global Bayangi Pasar Obligasi",
    "category": "Aksi korporasi",
@@ -752,6 +715,46 @@
      "time": "2026-12-09T05:52:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNaDZrWUI0WElUVHd0UjB0RURNUXhac085d0VnUHQyaTNLZjR5cEVmUUJqUG1FbFZrUVNPLVJSb1RGMG9FdUNVY2Y3UG1UWUkyVzF6dUsyRHJyU1d2czlfY3BDcGpNbS1LZk12bG9adVlpRmYyVWtoOURYT0FlNnNiV3VKOUthRTA5X25USzZIbkZxalhkVmI1RDJjZlJsdFRoZlpsRU9QanZQOEdFbHBiREZGSmRnYzJ1Z1loTnpERXVhaFYwSlUzWk1vbw?oc=5",
      "title": "Darma Henwa (DEWA) Raih Kontrak Rp 4,19 Triliun dari PTBA, Simak Prospek Sahamnya"
+    }
+   ]
+  },
+  {
+   "id": "242fb293dfa0",
+   "title": "Bank Dunia Proyeksi Pertumbuhan Ekonomi RI 5,2% di 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank Dunia memproyeksikan pertumbuhan ekonomi Indonesia pada tahun 2027 melambat menjadi 5,2% sebelum pada akhirnya akan kembali menguat ke level 5,3%",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-08T19:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130078/bank-dunia-proyeksi-pertumbuhan-ekonomi-ri-5-2-di-2027",
+     "title": "Bank Dunia Proyeksi Pertumbuhan Ekonomi RI 5,2% di 2027"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-08T19:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130078/bank-dunia-proyeksi-ekonomi-ri-tumbuh-5-2-pada-2027",
+     "title": "Bank Dunia Proyeksi Ekonomi RI Tumbuh 5,2% pada 2027"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T11:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130150/bank-dunia-proyeksi-ekonomi-ri-2026-tumbuh-5-3-di-bawah-target",
+     "title": "Bank Dunia Proyeksi Ekonomi RI 2026 Tumbuh 5,3%, di Bawah Target"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T15:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130190/bank-dunia-proyeksi-inflasi-indonesia-capai-3-4-pada-2028",
+     "title": "Bank Dunia Proyeksi Inflasi Indonesia Capai 3,4% pada 2028"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T15:58:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjR3T0VHc3FxV1JjOGFWMGFyYnMwQnh1UkJFcHF3MW9DcEV2WHFiMGJ1N2tNMWpKWDhYczVRRU02MG9Ldl9iNmhUTWxVVUdGcFlHdjQxamdBZGswV1d4cTdZblVRQlkwaFRZWDNnbnIyWDByU0N1N0ZtalR0U0pZWFBRN21qcU9MYW9ibTV2b0xFRFFBN1B6SXpJaVlTaGkxN1BjVNIBngFBVV95cUxNQ2hMbHFyTHFab2p6U1BrRktROG5iUk9sVGVIZTBFLThPc1N2OTJqR2Y0cU1rNGRkNlVlQWltQXo0ZmRYSlk1cmdBaW41azdCbTlXRjNYRndtbGFlbzZoeTBzTVFfd1ZFQ3RXMk5ITnZhMll4OHJiYWRXNXZ5WHRQNk8zOTZ3SjBOYUluVEhJYWRMU3gzN21OTGh1R1F4dw?oc=5",
+     "title": "OECD, ADB, dan Bank Dunia Kompak Revisi Naik Proyeksi Ekonomi RI 2026"
     }
    ]
   },
@@ -1444,28 +1447,6 @@
      "time": "2026-12-09T04:45:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcl9jejNkU3BmNU9CWmtuUHJnelp6TmdxZElZZldlMEd3ZXlXUEJhRFV4aG1kMm9rOVF3UmR4N1NLMG4xRFBQRUR4c3RlTzdkMVZSVjltVEpkbzNXamczS29zODQ2VUFKbUJvbFFwSV90dHdDT2YtQUk2OEVvVGFGMlNxN0hGSmh2dkl3UUNoMFNfTWdYanFzUHFMcU4tcVdzSkdiWmxSUjA0anJWTVFxSkt30gGqAUFVX3lxTFBMLXRrUG96UEs0NTNPdEVLMXdVbHNJOC01VS1NSGR3RkJpeE0tVW9wNGllY3NqSEx3dkp1blU4WEV5aXFhYjYzWDR4d3dfbllvN3kwZ04yeVNoR2JJVjZtclJTYXlwVmJldDdiaVZKbU9DOU9RZGQ1Nk9LM0tfdHlwbEhpUjRnTUwxeEpFNE1zTU40Y1lQa2J3LVdJVkhnNERwcXgzcDlSd2FR?oc=5",
      "title": "NFC Indonesia (NFCX) Berpotensi Kehilangan Status Pengendali di Anak Usaha ESB"
-    }
-   ]
-  },
-  {
-   "id": "31cd95cd53e4",
-   "title": "325 Emiten Belum Penuhi Free Float 15%, OJK-BEI Bentuk Satgas",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Pembentukan satgas ini dilakukan seiring masih banyaknya emiten yang belum memenuhi aturan free float per 30 September 2026.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T18:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130088/325-emiten-belum-penuhi-free-float-15-ojk-bei-bentuk-satgas",
-     "title": "325 Emiten Belum Penuhi Free Float 15%, OJK-BEI Bentuk Satgas"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T18:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNlczNEExdG0zS0pxTnpqcDZwZDlIVnAxLXZDWS1HVkk2cHV1aGo3MmtwVndGdHhfVG9rVkp6OEIySWJydnVXbjdKbVJSMjNEa20yU1NaN2Y0Mjg4Y3k4el9HcW5FbTFzMTdZc2pfNlIyc3lsUXRqUzByYjFvYlVrVFBhdzJXMFJkc204YjU3eVc0VGQ1NGVKdjJFMml4cVkwX1ExcXczQnRTY2FMOWJ5Tg?oc=5",
-     "title": "325 Emiten Belum Penuhi Free Float 15%, OJK-BEI Bentuk Satgas"
     }
    ]
   },
@@ -2199,6 +2180,22 @@
    ]
   },
   {
+   "id": "bb8302fd40eb",
+   "title": "Reksadana Syariah Tumbuh 3,91%, OJK Soroti Kesenjangan Literasi",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T18:03:39+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYm1HeGlydS1iMDhaaEtHWjZPUGNrcmdicnEtbGhoODVma2Z4UGVFNUFEODdvenZndy0yNVNUR1VBaE8xWWI3RGdUMmVPTlZrZDlkbG5Bek1ZUmlWdk0ydFdDYmtSSm5ST1B3enIyWW1YQ0VpUk42VXJ6cnJFbWU3ZlFtRTdxXzV4UEM3WUlKMmhTZE9CMDFUZTlSanLSAZQBQVVfeXFMTVRNZkpvWm9XYkNieFU0aVJyaFpFSHIwWFdnLVh5dXVTMkNSa09nSl9FSGptMVNNOWwzMFF4ZVk4YWVQNHozcXhxM3RkTElqcmVTdFhfN1VuckJZUVNIYm1qenpONHVrRHlVbEtPN2RrakZxSFN5d2VaV1BDOTlFYW1fVl9xeTV4dnVVWnZXTzlJelpxWg?oc=5",
+     "title": "Reksadana Syariah Tumbuh 3,91%, OJK Soroti Kesenjangan Literasi"
+    }
+   ]
+  },
+  {
    "id": "2144a07a26da",
    "title": "Lobi MSCI, Turki Janji Reformasi Pasar Modal Tuntas sebelum Juni 2027",
    "category": "Regulasi",
@@ -2211,6 +2208,24 @@
      "time": "2026-12-09T17:05:37+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261209151736-17-792441/lobi-msci-turki-janji-reformasi-pasar-modal-tuntas-sebelum-juni-2027",
      "title": "Lobi MSCI, Turki Janji Reformasi Pasar Modal Tuntas sebelum Juni 2027"
+    }
+   ]
+  },
+  {
+   "id": "1dfd906b6440",
+   "title": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan",
+   "category": "Regulasi",
+   "tickers": [
+    "PLTN"
+   ],
+   "summary": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T17:05:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ri-siapkan-pltn-500-mw-hingga-2034-regulasi-hingga-sdm-masih-jadi-tantangan",
+     "title": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan"
     }
    ]
   },
@@ -2619,6 +2634,24 @@
    ]
   },
   {
+   "id": "4221d0f4b6ca",
+   "title": "PLN Targetkan Tender Pembangkit Nuklir (PLTN) 2027, Begini Persiapannya",
+   "category": "Kinerja",
+   "tickers": [
+    "PLTN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T18:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVGtNQ2tpcFFyVDhSdmk1c0NDVW15WmxLdms4VEVoX2ZZeVZBOXhjeEhLc280OGQ3YnBJWUlVQnIzSkZxSExKMGRBNHltdko0TnhKYnVaLXkzcXY2al9jN0ItNVVkU3FuR0dQYXY1R1Roc3ZVSDBuY29XX2FOM0U5YVlFZm13U3J6S3FMcUNBZzdKalk5cjZKMVJXOE10NjlWdjJ0b3h5U3RucFo0X3VhMWZPTWllYXZSX1FmcA?oc=5",
+     "title": "PLN Targetkan Tender Pembangkit Nuklir (PLTN) 2027, Begini Persiapannya"
+    }
+   ]
+  },
+  {
    "id": "c8c7c401c3d6",
    "title": "AAJI Catat Premi Asuransi Jiwa Rp141,93 Triliun hingga Kuartal III/2026",
    "category": "Kinerja",
@@ -2633,6 +2666,42 @@
      "time": "2026-12-09T18:06:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNd3JHSXdaRnFkZ3VtWlBCTGlJTGNIU3l1cTBWZkVLTEtySFlUbS1aYWdBSmM4M2dXaWVWNm4zRWFiaTcweDhZdkJwZjNFNDRYajZkVW5pY29GXzJ1Y0ZvQUdPWHJoeVpyelJESGcyckRvMW1fT3FlbUE4Y3hRUFN3T3RaWWdhcjlGaHdheEtkNU01ZGpqb2dSQnM3aW8xakgyYkoxbFZfQk1LcmxEeHdiWFIxMzdEXy1IMjk2N0hkMWVuQQ?oc=5",
      "title": "AAJI Catat Premi Asuransi Jiwa Rp141,93 Triliun hingga Kuartal III/2026"
+    }
+   ]
+  },
+  {
+   "id": "8c5dc6c5ec70",
+   "title": "Bali Towerindo (BALI) Kantongi Fasilitas Kredit Rp 414,85 Miliar dari Bank Mandiri",
+   "category": "Kinerja",
+   "tickers": [
+    "BALI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T17:53:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd0E4RHZ5aEJGSV9IQnQ2V0g1WVR3NWw5Z1VEcnJ4MUhtRVZFZW54MU5mbkpwN3ZQMUF2NnBvMmlReW9TVHFuRGc2OTRNcVVKTm9aZXhyX01KclJ0Nkt2RWZuWEFyMDU3MlpRbHhUQjg1YTlRaHE0VTVBT2l6bXFlemRaOEN2NG9wcm56Qk9YaU1FeWZZdWd5bUpFZzk1bDVqbGczaWFCd3lzckxfTVU3cEhydERVZ9IBrgFBVV95cUxNWGVQZGFCdjZZZUZwTXRDTEJJMVh5MU02WFpiV2Z6MC0zOTBsZUdrX1djQVBzY1E2VlpDXzZwN19MWUYyWGltbUNGcFNwV0ZSOFpsNDNOZWhJYTlDQjFRYVZzbHBMQW5kUURuMDJ4ZWxwTGZzTGdNc1djbEdRS3pQelNyT2dTemUzekEwQ0ZwTEZ5MnA2QVcwWS01TkRfMjJVN3E3UFAzdFh6djF1U2c?oc=5",
+     "title": "Bali Towerindo (BALI) Kantongi Fasilitas Kredit Rp 414,85 Miliar dari Bank Mandiri"
+    }
+   ]
+  },
+  {
+   "id": "c9a155f4e511",
+   "title": "Perusahaan RI Gandeng Rosatom Bangun PLTN, Permintaan Listrik Data Center 600 MW Menanti",
+   "category": "Kinerja",
+   "tickers": [
+    "PLTN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T16:53:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSWptSkhDWjBnUE5RSGFoODh6ZjcyZGxud1NxUDVxWThxWWlEc0F4a1BUMC1DSkRXeXJueUtfUzV6Vmh1aTQwa3BFTUtCYWszZTN4OXFWMW1ZTlByRjlJSTY5ZDRzWUdZVWZZdnlFVWtZdE8xR3VRNm1wSnZHSjh1RjNEeDRZUzBuQldtd0ZINl84TWpSck5KVW93QmJ3c2ZCNmY4RHhuelRiSjNtdWpnSm04RXlwaGJza0xaUmZvZ2thRTFfcDZJaG5rSHAwWE53R1dIWVh3?oc=5",
+     "title": "Perusahaan RI Gandeng Rosatom Bangun PLTN, Permintaan Listrik Data Center 600 MW Menanti"
     }
    ]
   },
@@ -4149,70 +4218,6 @@
      "time": "2026-12-09T06:40:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPc2p5VU81Vm1laGpkUE12QW5PVmJZU1RmazBuTzQweTJYQTliUGlXTzVMel8tTFJJeGduRzEyZnNQeVpZenBONS1EbENaTXRWUnk2NllKRE1EcFJmSFpWVjU2bzMwMklraGNSQ20zd2pKRzEwTnRlSWJXM1dHMFRCdVl1am1sWDNfZ2plMm5Ib1B6QQ?oc=5",
      "title": "325 Emiten Belum Penuhi Ketentuan, Waktunya Makin Mepet"
-    }
-   ]
-  },
-  {
-   "id": "947a37c36919",
-   "title": "Menkeu Estimasi Belanja Barang dan Jasa Rp100 Triliun Dipusatkan Lewat Badan Baru",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kementerian Keuangan mengidentifikasi potensi pengadaan barang dan jasa kementerian/lembaga mencapai Rp100 triliun melalui APBN 2027. (Foto: IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T06:40:00+07:00",
-     "url": "https://www.idxchannel.com/economics/menkeu-estimasi-belanja-barang-dan-jasa-rp100-triliun-dipusatkan-lewat-badan-baru",
-     "title": "Menkeu Estimasi Belanja Barang dan Jasa Rp100 Triliun Dipusatkan Lewat Badan Baru"
-    }
-   ]
-  },
-  {
-   "id": "1263da9cd9ac",
-   "title": "Harga CPO Kian Merosot, Pelemahan Berlanjut 4 Hari Beruntun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-09T06:39:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMTEtcS1oVUM0T3E1QmZHaUxzNFpyVnVpUnBoUzcxOEdkdEZnRy0zdWNaZVZQbGNjcEozYWZNNFU5dHppOVBUN2stU0FoSGhfd195ZjdJSzA2RmVJX3V0eWxfeHpJTExoODBfb1ZGdjhKZXQ3Q3ZsOUxqWHk5bE5Ga2NYbXo5UzJCQ2o5UHVoWmVfU2o4Qjhn?oc=5",
-     "title": "Harga CPO Kian Merosot, Pelemahan Berlanjut 4 Hari Beruntun"
-    }
-   ]
-  },
-  {
-   "id": "859fcc6f3f73",
-   "title": "Formula Harga ICP Disesuaikan, Praktisi Soroti Risiko Keekonomian Proyek Migas",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T06:22:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZkxDbmR2b1VKeUhpV290bU5NaXgyeXBlOC12anFEeWl0eGZFbTNBTVhFUXktREs1VGxiNU9FZ3BOLXlMZ1A1VWtMTjVhbl9IVzFCTjg5QUZwb20wNGR3bjJMSjFtYXB5UTRKRVB1Vzh4LTREamE4MnFvN2s4MFdDeGdsR3dBQk1UQjU2ZDhFX3NYeG1qdDFfYVNHWGI1ZjJTM2V4MFlvQ01peE8wNFhXOEVTb2Zqa21QRFBGTnBOMTlhOVZvVXpFRw?oc=5",
-     "title": "Formula Harga ICP Disesuaikan, Praktisi Soroti Risiko Keekonomian Proyek Migas"
-    }
-   ]
-  },
-  {
-   "id": "68bcafe132dc",
-   "title": "Dalam Sebulan 3 BPR Tumbang, Total 18 Bank Tutup per November 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "OJK mencabut izin usaha 3 BPR pada November 2026 untuk penegakan hukum. Total, 18 bank telah dicabut izinnya.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-09T06:20:21+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208182720-17-792176/dalam-sebulan-3-bpr-tumbang-total-18-bank-tutup-per-november-2026",
-     "title": "Dalam Sebulan 3 BPR Tumbang, Total 18 Bank Tutup per November 2026"
     }
    ]
   }
