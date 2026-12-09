@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T10:29:00+07:00",
+ "updated": "2026-12-09T10:32:01+07:00",
  "window": {
-  "start": "2026-12-08T10:29:00+07:00",
-  "end": "2026-12-09T10:29:00+07:00",
+  "start": "2026-12-08T10:32:01+07:00",
+  "end": "2026-12-09T10:32:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 246
+   "items": 191,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 139
+   "items": 141
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -653,6 +656,36 @@
    ]
   },
   {
+   "id": "325457843953",
+   "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka",
+   "category": "Regulasi",
+   "tickers": [
+    "ARTI"
+   ],
+   "summary": "OJK telah menyelesaikan penyidikan kasus manipulasi saham PT Ratu Prabu Energi (ARTI).",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-09T08:23:22+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261209082041-17-792252/ojk-bongkar-kasus-goreng-saham-ratu-prabu--arti--serahkan-3-tersangka",
+     "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T09:16:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130133/ojk-serahkan-3-tersangka-manipulasi-saham-arti-ke-kejaksaan",
+     "title": "OJK Serahkan 3 Tersangka Manipulasi Saham ARTI ke Kejaksaan"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T10:28:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYWFKd05MWFZlSkJ4S3lxTWtsOUNMbm5SdFUtSTVPOXFvanY2VGVaT3l5OVRYdUplNE1tSXpOY3FGdlh2TkcxYzhKaGVnVUtWaW1zWV9vR2hrQkh4TnFMM0FPSTFqOFBEV0c3Nk92WE0wUUNBb2x0R2xTU3FMWjJwY0plQS01bGY2RXVzSi0tRWZkMEg1Y1JLOTdUdEpmLVR2S3lDTmxUU2wxakpBbEtCN0NB?oc=5",
+     "title": "OJK Serahkan 3 Tersangka Pelaku Goreng Saham ARTI ke Kejaksaan"
+    }
+   ]
+  },
+  {
    "id": "ec78707cc382",
    "title": "Penghimpunan Dana Pasar Modal Capai Rp 218,85 Triliun, 87,5% dari Target OJK",
    "category": "Regulasi",
@@ -1071,30 +1104,6 @@
      "time": "2026-12-08T13:53:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOQkh6S0JTeHMwNGNiT0l1QzludXZtdDFfUlZsMDRnUVpjRjZvZGVRcUpVZ3ZkNFNfNHRtenNPY0gyVi1SM1REbE1ZdjIydFA3aWI5TkI0VElMcGR1YVBhOEFDZ184S3F4Um83Q3Q1OWNVcmVuZF9zc1RlTHpOU2pUQWZ0NzR6NzJQUUczV0puLU15NS1lbGw2bktZcTY3X0dSRHYyU2htQzZ2MnltWXVOQ1c5SkVJcXFzWE91U1dMcnZmc1k?oc=5",
      "title": "Defisit Likuiditas Rp4,78 Triliun, MNC Bank (BABP) Lirik Pinjaman Antarbank"
-    }
-   ]
-  },
-  {
-   "id": "325457843953",
-   "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka",
-   "category": "Regulasi",
-   "tickers": [
-    "ARTI"
-   ],
-   "summary": "OJK telah menyelesaikan penyidikan kasus manipulasi saham PT Ratu Prabu Energi (ARTI).",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-09T08:23:22+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261209082041-17-792252/ojk-bongkar-kasus-goreng-saham-ratu-prabu--arti--serahkan-3-tersangka",
-     "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T09:16:21+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130133/ojk-serahkan-3-tersangka-manipulasi-saham-arti-ke-kejaksaan",
-     "title": "OJK Serahkan 3 Tersangka Manipulasi Saham ARTI ke Kejaksaan"
     }
    ]
   },
@@ -2162,6 +2171,22 @@
    ]
   },
   {
+   "id": "9579b0191225",
+   "title": "Telkomsigma Teken CSPA Divestasi 70% Saham Collega ke Vela Software",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T10:28:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOT2F0WEthMFpTVlI1aXpPTm1pcU1RSnJsRTBtREtyLTRtdC1TMldEd25ULV9jeXJKMVREYlZVTHMzNzBKMFQ2bVBwOUlQd2IxNm5kX0ZSSEhvMVliOEVoS1h1RE1CQ21CYmE1SHgzSHYwY0NqaW44VC1DUGVvQWJCb1FzbFF1V29pSWhsNkZ6ekkxYWdNdVE2LWZ2bGczUVVDQ2xVamJKY3E3QzJmSWdzZUNoelNfcERHdEE?oc=5",
+     "title": "Telkomsigma Teken CSPA Divestasi 70% Saham Collega ke Vela Software"
+    }
+   ]
+  },
+  {
    "id": "9ed768b97dac",
    "title": "Yield SBN 10 Tahun Tembus 8%, Tekanan Suku Bunga Global Bayangi Pasar Obligasi",
    "category": "Aksi korporasi",
@@ -3139,6 +3164,24 @@
      "time": "2026-12-08T11:11:17+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZ2g5OFRhcGV6NUhHTGFmWmlDNWQtYUlKQkUtbFh6ZEVHUUlWLTk1SFRSbWUxSGM0YzJqYy1KUGhZZmhkUEF2aHF6bDlmRloxcUE0Y1dFRDR5c1ZwbHdaV05PWEdsZFozY0tFVExJRFJDWXNxaFpNYmw3MWZFZHpqOU91ZzhiODBwQmNGTlg3V18zUnBYOWV5cV82U3QwaEFCRjJuTXR2WW0ta3M0SEpxSUYtU3RQQdIBrgFBVV95cUxNdkVHQWZQbUJtRTY4WGlpdVVWUVRZNTVhT3MzdXpYaHBWak01ZTBNekVpd1dPMEsxSmtnYVJ0N2FUdnYtUG5SMC1rQ3V3bG15X0txSm9GSGtZcGcxMUFjSkFicFZrcXkzOHNacGRXY05qaVc0c2YyZUFyb1dxV0JZY20yQWpyQTNGYk9qczV5N21icmQ3dnhvY1RpLTNJVUNKNUxpS2Nsa1ltQnVpTVE?oc=5",
      "title": "Transaksi Diperiksa BEI, Intip Profil Saham BSML, Lini Bisnis, dan Kinerja Terbaru"
+    }
+   ]
+  },
+  {
+   "id": "706df86b71d0",
+   "title": "RKAB Nikel 2027 Dipangkas, FINI Sebut Smelter Akan Tekan Produksi",
+   "category": "Kinerja",
+   "tickers": [
+    "RKAB"
+   ],
+   "summary": "FINI memproyeksikan industri smelter nikel bakal memangkas produksi dan menurunkan tingkat utilisasi pada 2027 akibat pemangkasan kuota produksi RKAB.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T10:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130140/rkab-nikel-2027-dipangkas-fini-sebut-smelter-akan-tekan-produksi",
+     "title": "RKAB Nikel 2027 Dipangkas, FINI Sebut Smelter Akan Tekan Produksi"
     }
    ]
   },
@@ -4288,38 +4331,6 @@
      "time": "2026-12-08T18:30:49+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261208154109-17-792104/danantara-mau-dirikan-asuransi-jiwa-syariah-indonesia-modal-rp500-m",
      "title": "Danantara Mau Dirikan Asuransi Jiwa Syariah Indonesia, Modal Rp500 M"
-    }
-   ]
-  },
-  {
-   "id": "4e53f7904db8",
-   "title": "Mendag Bidik Ekspor RI Tumbuh 7% pada 2027, Andalkan Pasar Baru",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T18:30:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeHlfQWQwa0Nzd0pGUnEwS2Q0c1BfVHNIN3BJYmdQYU85S05vaHhmSm0waEFLRmhuZWJpZGRZS0t4b05yemItOFZ1U1RWaHZiR1Z6QWI1RDJSNkl6WVdOMm9kaGZIbHlRR1AzYkcwTEdqZ2RqUzR3dndCQjQ3Wm1qclNLREgyLVlianNBUDhuS29YTHlVbG9FMVhvNTBackRKdEZNSXNBclZ5SWpaMjBfVEdscw?oc=5",
-     "title": "Mendag Bidik Ekspor RI Tumbuh 7% pada 2027, Andalkan Pasar Baru"
-    }
-   ]
-  },
-  {
-   "id": "b8ab77ae0c5e",
-   "title": "Airlangga Targetkan Agreement Tarif Resiprokal dengan AS Rampung Desember 2026 atau Januari 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T18:25:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNeXpEcTRQOVQ2QWhNQlU1M1lsckhiY00xRTU4N2c5QXk3YXdHQ09rbHRKbXp6UFYxTnVOckxZRnRQTzdvTGJybFdLQXBOd2hEZjVpSVFjRmR3Rkg0VVBuWU1aWE13ZUl4OFUtZmUtaEtncC14WTEtUGVadGdPUWRzUndnWTM5QURBTUF3TTNPYWRVRUgxRG9xdFprVWtVWWZQcmZrbzdjQ2dxMDd1MHlvTDlCRk1YdEFIR1VZWmNqT2x5anVjUGdQcGRjdXA5YndVd2JPX1lTY0RWM1M4aDZFZA?oc=5",
-     "title": "Airlangga Targetkan Agreement Tarif Resiprokal dengan AS Rampung Desember 2026 atau Januari 2027"
     }
    ]
   }
