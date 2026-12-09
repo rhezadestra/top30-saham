@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T19:00:13+07:00",
+ "updated": "2026-12-09T19:03:12+07:00",
  "window": {
-  "start": "2026-12-08T19:00:13+07:00",
-  "end": "2026-12-09T19:00:13+07:00",
+  "start": "2026-12-08T19:03:12+07:00",
+  "end": "2026-12-09T19:03:12+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,19 +37,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 239
+   "items": 140,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 93
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 63,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 128
+   "items": 129
   },
   "Investor.id": {
    "via": "google",
@@ -305,6 +312,12 @@
      "title": "OJK Limpahkan 3 Tersangka Manipulasi Saham ARTI ke Kejaksaan, Transaksi Semu Capai 64 Persen"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-09T11:26:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWVpwZ2p3WWltd0tXQ0dRTFkyQVZYUDJmZHRFVkdaX1hUbzJUWm56bG55UEU3YnplS1ltd0Y1OF9udlpCN2FFYm5ZT205TW13cVZGWWVqbmJ2dG5CUHpMZUN1NTVtZmlWRGJwaW9FTEVKTWt2M3F6djRyVVpQcTJyRS1xbkVVcWFHNS1uQVdzTUdDeWdTV0lBSW5LUGdkS2haYS1yMFQ0Z1N3cFEwdlNtX3lOMGNDOWpxQ0RkTWpTOHFuR0Fqd3RDOWhB0gHPAUFVX3lxTE1hYTdmWnpTMlJtQm1PekxwS1RBMXc0cFRVcWpPRmtYWlpXanVjcTk4eUx2dU9Gc05wTkVBMnkzbW1NeFVxWFFRcXVFNkQyTG5UOUMzTjlxVlk2cEhNZGUzZU9DZjIzTFFSSFlaNFlqUTAzYTgyZFdGdFZjeGNQdHQ0UXNKUGlicDN4ZmphVk5FaXVVLWppSWZJSnRIb0E0SFVSTW5wVmZyOHhWZVYyNEVUOUo1UXZqQzc1WjN1QTZ1d0d1UHk0cXNLWFlvVWwwZw?oc=5",
+     "title": "OJK Limpahkan 3 Tersangka Manipulasi Saham ARTI ke Kejaksaan, Transaksi Semu Capai 64 Persen"
+    },
+    {
      "media": "CNBC Indonesia",
      "time": "2026-12-09T11:54:53+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261209115150-17-792330/ojk-seret-3-tersangka-ke-jaksa-ini-kronologi-manipulasi-saham-arti",
@@ -368,6 +381,12 @@
      "media": "IDX Channel",
      "time": "2026-12-09T10:50:00+07:00",
      "url": "https://www.idxchannel.com/market-news/bumi-atsiri-prima-buat-resmi-listing-jadi-emiten-minyak-atsiri-pertama-di-bei",
+     "title": "Bumi Atsiri Prima (BUAT) Resmi Listing, Jadi Emiten Minyak Atsiri Pertama di BEI"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T10:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU3hYMzc5SU92TmRuM0RhLV90Q1VjelFnTjE4N2JHR2ZkQko1NmhmN0YtNTVjX1J6TmxoT1k2b29aTDRoRlVCVERBYk1hU3BEVDhCeDZzeDN1c0VQN0NQNFVlQTdzd2k4cGV0V1p2STRGb2Yta1NrMXhSX2gtM1R6MEhBOU1faE53QzhEb01vXzU4SzZJWllORG5PRnRhUFdFbDR5VVdYeVZmRHJwS1FTMFJnOXRRS2vSAbwBQVVfeXFMT3k3S3RqWWtxUzJ5WENkUnNZMTJBQ2hvZzQ5SXVNOHVMaTBMemtVSXd6T2ExMDNyMkRHNTlfWk1KZHJFNFNHdTVrTlNObkttX3pwZVA4Y1VILXNIckp0M2hRSE1Nak9KOGdDQkRaX1B1cjkxYm9PeTVhUTR4SW51WDNqZEo3OUtHT3FGUXdablAwYkEzSW1PSU0xa1RuQ0FUOGtWeXRnTmtyR2UwMDkxNk9sSmdNZDRjTHdCUkg?oc=5",
      "title": "Bumi Atsiri Prima (BUAT) Resmi Listing, Jadi Emiten Minyak Atsiri Pertama di BEI"
     },
     {
@@ -435,6 +454,12 @@
      "title": "BI: Penjualan Eceran November 2026 Diprakirakan Tetap Tumbuh, Ini Penopangnya"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-09T12:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTno0YUR5OU1YSDluN3JzS2QwY1JCcWFna3ZjZlNqeDdEN1pPRHpKZDdhSlNRc1NMXzJRRzY0azJzMmptcXZHSkd2RzFodTF2c0Z0RUp3aU1jbEFxSThfcWlZd2VhV0pWd3ViTjZMY2hJeUVuTzB3c1JuMk80VG02QU56MnRxWDQ4djlqWV9oN2h3bDhhN3A1X012RmxpdXRQcFVleTV4STlxUy1MYW93X3ZR0gG3AUFVX3lxTE5FVmlYMFRPV25kNi1mR3BQT0tXemRlSkdIT0hVOXZLV1NRekhmd1N3RlA1cklFN2FGaDEwSzZEY0Jtdkt4UjJqd2dWSXd2c2FwblFJZDJRSTVuSFZUOVUwdjl4di1TRXo4dTFxY2dZYXRtUzdqR3pnNmRaNVBUZ3hjZVBpT2ZQQ0Myazg3MWFfVFBFaXRiVmxpSm1mZktuUWxxSm1mcDRZRHdOUGR5aG5hOWJZdW9OOA?oc=5",
+     "title": "BI: Penjualan Eceran November 2026 Diprakirakan Tetap Tumbuh, Ini Penopangnya"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-09T15:16:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSzUzR2dsai1Nc2hwdmtEWXl0VU9mUWFqVWZZN0lLNjVaN3JFaVNpbktSeFpfMHpHZUp0eHlESXFqdVI4S3Rza3luMGltVHg2Y1NId3Jjczl5SzRXd0FRZlZUNG8wc3hkNHd3b0NBRUJ3MzhYSUdmc2FCRXRUbzVYb1AtMVczdWNoZk1WZEl3QVMyLXZlanczR3ItQWE5Mk5zdHI1TFhveE9QUFp2XzJvVWU4d3E2c0XSAbABQVVfeXFMUF8wMnhPSEZCWnNaU3VBRXlXR0tBRXRIOFUwZ09vYk9qU0RpQ1NBcmlaWHV4XzBsMGJFd0pGVGZQWmpUSXgwVmdBWGFZelU3TlZpMl9HTjZ3MmltRGhvdmFocTVVVFpQdGpnQXM2NXc3c3BHd2E3WWhWMHlxdGQyTG8tUkhrZlhtaGxCTDkyWmZJZzE0Mnh6emtiNDhzM25IQ1djcW1yX0hhTTZMTWNGVy0?oc=5",
@@ -460,6 +485,12 @@
      "media": "IDX Channel",
      "time": "2026-12-09T11:11:00+07:00",
      "url": "https://www.idxchannel.com/market-news/telkomsigma-divestasi-70-persen-saham-collega-ke-vela-software",
+     "title": "Telkomsigma Divestasi 70 Persen Saham Collega ke Vela Software"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T11:11:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNUdTY0FoWGlXUHVBVkRfT0tRbTlnZlc4YjAtdjBodHBiRWIzV0c2ZHBzdnhJLXlFMEtaak9vb1ljNGp2WGhJbDE1QXlTYmNUQ3VDWTBuMktXS2F3YUJWcFJWN1V2eVJzanN1aWp5TFlqeGZBVWpwNzJhNTFzOUZxb193UjNEMTVGam9DendpYUgtNUdtX2lLUGp4YWd2c2VYa3hN0gGoAUFVX3lxTE0xeHRuV21BazZYMWVhVHJkTng5Y19uOWNrc3pDbHBaOG1MY1dVdlNHaVlqUk9EZmxKRGEtNGFTQzlJQXhFVlhKYWdmbFh1cXVRLXdyT0VjbFEyZmd5amFQdWh3QjQtcllQYng2MGVXVXZDbnRENnNZZ1RpekIycklOTFFGZlF3dXFTZzRBeURkNGdTSnJQNUpGc2syWk42OHh6UDlaQi12MQ?oc=5",
      "title": "Telkomsigma Divestasi 70 Persen Saham Collega ke Vela Software"
     },
     {
@@ -499,6 +530,12 @@
      "title": "TOWR Alokasikan Dividen Interim Rp450 Miliar, Cair 23 Desember 2026"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-09T06:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc3QycWVzQzBwUk1CbC1Zc1ZHYkFfSExEMG5Hb2NMMzNKdld1aWtkTi1hNk9nbXZES2Z3el9IeTgyNTZBNmhoekZzMWdQckQwZ0dKdUtTV2VpR3NuN0g4dHhUaWQzRUpwU2RSQTVjTVUxTFA1VEhIZEFlQWNmbkxuZmI4ZXhqUk45ekFENFljclNnRzRzSDAzLXA3cElIZWtMd2JnbE1SaTPSAa4BQVVfeXFMT2hJempqV2RFcHNyX0NleXhUYURnalg2NFFDZzlFNUhrMzBVYjZNbmhMcW5NTDVXdlhlZ2NCWnZ3R2EyaFBqT3pNaHRpeXAyR3FJTW5rU3RmTTlCRVJzaFcteHFFZkJrQm5OQTRETW0tXy1qc0RJVVlLUmo0OXVmYnpZTDVpRDNDWlg3R1c5RlhxNHMwTk1oSHFibDVoa20td0k5QmZzcXUzdlR0MWx3?oc=5",
+     "title": "TOWR Alokasikan Dividen Interim Rp450 Miliar, Cair 23 Desember 2026"
+    },
+    {
      "media": "Investor.id",
      "time": "2026-12-09T10:35:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE81UTVueVBOQmY1ZFVocTBDblRGWUY5QXlCc0pJbmNoNHhsdEpHVGE4blh1aUxQclZaM3h6alVKSWdCVjZSQlVVcHNxazg2ZFdvWkwzZjVIMVBDdmZZb2NMTFR5S3BqZE5hejJNZ3RBNWg3NlgxVVZB?oc=5",
@@ -509,6 +546,48 @@
      "time": "2026-12-09T14:29:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdmJmLUhpTUtCR05zczhMM1Z3SndTOGJRLVdFT191UEVyTXhRRjhOMW8yRmRNU0xodEIxV003blZDNXMxZkdWSHV1RnRyUndsVk96WkpTYThDVThxRUlEcnQtaG5fU2NOSDcyYWRLbl9YTmJNS2d4dWE3WVJqQmRwSnRfMkZxc0hjdmR1ZjY3Ty0xTGpxVUt3SDZJOWdGcTdhU2dNeEdYUm9wQk1NdDhDU1FaOEhXeVnSAa8BQVVfeXFMT19vZHBnTjBNVmNwY3RSX0xMLU5UY19YMTd5WGNYYXlnbXFzUnNQSEpuVjN6NFA4THoyYk0xV2J0el93OGJJVWxqWWVOdE41LVh0VVVUT2llb3oxckFXT0xiZGI4dG1TbjNaY0lEWnZlcXFRMjdlZ0g3UTVGcXVKUUVLbXdFWk5GaVg1YVlndG9jVVRyLXBCcWRnNXgya3g1OWkxOWdqd1V0Vnc3bWpfUQ?oc=5",
      "title": "Sarana Menara Nusantara (TOWR) Tebar Dividen Interim Rp 449,76 Miliar, Cek Jadwalnya"
+    }
+   ]
+  },
+  {
+   "id": "f64cfd6f738a",
+   "title": "Delisting dari BEI, SMCB akan Beli Saham Publik dengan Harga Tinggi, Di Atas Suspensi",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SMCB"
+   ],
+   "summary": "Minta Restu Go Private dan Delisting, SMCB Gelar RUPSLB Januari 2027 (Foto: dok SMCB)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T19:46:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdjJ4MjY1UWRFb3ZjQVE0dU5mYlVtTE5pU3RvWFlBR1FReG41R1pieFZUdjJ5VVR2dk9TWUJSR1JhTmlUcC1DT0R5THpqRjdrazljd0x0cHFxa2JuLXZrSFcxSC00XzVMZlpodEhSXzBpeXVSTWpHTkpNbk5GVVdub3pxaEpNYW9ZbXY4LW1NM1BRZkpmaUNua3VXbWduc0RnSExlRGpBdnp1dmZUeW4yVUc3Tnp1V0xQcTMw0gGzAUFVX3lxTE0yU0V4RG04djhxQXhXRTJmampyeURHSlNwWlZzMWpTS0M4dl9JQ0l3Ykw1N1NuMXJicGM2c3NST2FfcjdIRGlqTFhYVFVyYjlHV0ROR0RWNHY0OGUxSVlNUFNKd2NQMVNjMU5VZFlaY1RLSGFiRzFNeHRScWFvTnZpNXlKQ0FSb1RmOTdMV0hROEJIdXFSVWNaX2pjdVhMRkZLMkRsckJicTBib1Rhb25Va2E0?oc=5",
+     "title": "Delisting dari BEI, SMCB akan Beli Saham Publik dengan Harga Tinggi, Di Atas Suspensi"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T07:00:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWlI5VUlkZHdqV1NsQ3FyWjZ2SG53d3dLU1ZDbkZjdW5PczlYdmFqZWJYQTlWOE54dFhTRE9QbERlaFd0Q2dLSkpHaE1OUjduTUoyWmZhVnFXcW9KaTZYcE5vendaNzlwMmgteTd3TnBld1lfVzQyTzN4eTNteVJfRllhdTllaTlYM0pyQmIwS3Jnd3k0ZWhyVnp0Vm02cGh3MlBhZjNJSWl2Um43LUxqUEZXcXVWZW9IM0tPYXBrNUE2NkE?oc=5",
+     "title": "Jejak Solusi Bangun (SMCB), dari Emiten Pertama BEI hingga Rencana Delisting"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T07:00:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWDhnMnRsMDZ3UzJkLXJENmgtcVo4blZlaURzZ0UwVFU1dXJWX3I3a2psQkNLV001YlFfX2lUeUtneU5tSHV0QkF0aVVJYl9mb2J0Y1E5SHUyU3NXNGZpYk9KV0tiOUdPTmVKNVRvNXpoQkYxU0NoSkdXSTdiUzhXWV9rSHI0OUJkWVdfYzd3SGd3Zmx5WHRXdVFzdE5wNUJITm8zLU13T2ZyRjUtUlR1YWpXTWhvd2pVSWJnWFk0ZjdlNjFaa2c?oc=5",
+     "title": "Jejak Solusi Bangun (SMCB), dari Emiten Pertama BEI hingga Rencana Delisting"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T15:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/minta-restu-go-private-dan-delisting-smcb-gelar-rupslb-januari-2027",
+     "title": "Minta Restu Go Private dan Delisting, SMCB Gelar RUPSLB Januari 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T15:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQczgyN3M2RThnWHlOdkpHZWZxY1lvaVk0UXV4cC1sbUJ1QzZFeHgtTEVxNEc0QV9wa3FYTGxGY2tWY1B2TDBkSjlwNXc1WFZKb2VaS1hwNjdGVFdacFItdEVUV21vT3poQVoyWGpIT2MtY3NEZEtUMllnQzVzOEVZLW95NTBsbXB1RUVjWjNtZ3p3OVZvQmZaS05NRFBUVkpYXzMxSGtJUmVVQdIBrwFBVV95cUxNRmZXNHllbjQxMzJSSEdQSjlhbzNZU1hLRWJEZ2lPamFrWTBXR0hnbm1FLW5PTy1sSENYUzJaaV93VFFkZDRvcjVqUXg3SndJOFo4aHNsUG9qcVJBVTlZZFEzOEoxRXFkb1p3TWNaR011LW1YVzFMMFFEM0NyV3lpdERmZlc4ejQ4VndZWmxSNXhwd3JYNDFUV25HVWo3SkNtanJFc3dFOS1wc0ZxdWhr?oc=5",
+     "title": "Minta Restu Go Private dan Delisting, SMCB Gelar RUPSLB Januari 2027"
     }
    ]
   },
@@ -579,42 +658,6 @@
      "time": "2026-12-09T16:16:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUTlNQWFsZ3FDelpBMk9EMWkydURHd3UwWmdISi15Z3JOSURJeWdzSnlhRk1tQllkYWx4U0RIZndrWmIxR0lwRDRiUXJJTXRwUUFwVDNGSUh2RzRlWTE5ZUhIYXFVaC04c1IwLXlGd3BqaWdPZEw2VVM2bHpCMHo3aUkxMTdOOGJmWmdvbHgwd2toSjE5YVBicVJJb1d6VFBEQTNxc3o3dlc1aVlybVRj?oc=5",
      "title": "Prioritaskan Kualitas Emiten, BEI Banyak Tolak IPO Tahun 2026"
-    }
-   ]
-  },
-  {
-   "id": "f64cfd6f738a",
-   "title": "Delisting dari BEI, SMCB akan Beli Saham Publik dengan Harga Tinggi, Di Atas Suspensi",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMCB"
-   ],
-   "summary": "Minta Restu Go Private dan Delisting, SMCB Gelar RUPSLB Januari 2027 (Foto: dok SMCB)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T19:46:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdjJ4MjY1UWRFb3ZjQVE0dU5mYlVtTE5pU3RvWFlBR1FReG41R1pieFZUdjJ5VVR2dk9TWUJSR1JhTmlUcC1DT0R5THpqRjdrazljd0x0cHFxa2JuLXZrSFcxSC00XzVMZlpodEhSXzBpeXVSTWpHTkpNbk5GVVdub3pxaEpNYW9ZbXY4LW1NM1BRZkpmaUNua3VXbWduc0RnSExlRGpBdnp1dmZUeW4yVUc3Tnp1V0xQcTMw0gGzAUFVX3lxTE0yU0V4RG04djhxQXhXRTJmampyeURHSlNwWlZzMWpTS0M4dl9JQ0l3Ykw1N1NuMXJicGM2c3NST2FfcjdIRGlqTFhYVFVyYjlHV0ROR0RWNHY0OGUxSVlNUFNKd2NQMVNjMU5VZFlaY1RLSGFiRzFNeHRScWFvTnZpNXlKQ0FSb1RmOTdMV0hROEJIdXFSVWNaX2pjdVhMRkZLMkRsckJicTBib1Rhb25Va2E0?oc=5",
-     "title": "Delisting dari BEI, SMCB akan Beli Saham Publik dengan Harga Tinggi, Di Atas Suspensi"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T07:00:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWlI5VUlkZHdqV1NsQ3FyWjZ2SG53d3dLU1ZDbkZjdW5PczlYdmFqZWJYQTlWOE54dFhTRE9QbERlaFd0Q2dLSkpHaE1OUjduTUoyWmZhVnFXcW9KaTZYcE5vendaNzlwMmgteTd3TnBld1lfVzQyTzN4eTNteVJfRllhdTllaTlYM0pyQmIwS3Jnd3k0ZWhyVnp0Vm02cGh3MlBhZjNJSWl2Um43LUxqUEZXcXVWZW9IM0tPYXBrNUE2NkE?oc=5",
-     "title": "Jejak Solusi Bangun (SMCB), dari Emiten Pertama BEI hingga Rencana Delisting"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T07:00:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWDhnMnRsMDZ3UzJkLXJENmgtcVo4blZlaURzZ0UwVFU1dXJWX3I3a2psQkNLV001YlFfX2lUeUtneU5tSHV0QkF0aVVJYl9mb2J0Y1E5SHUyU3NXNGZpYk9KV0tiOUdPTmVKNVRvNXpoQkYxU0NoSkdXSTdiUzhXWV9rSHI0OUJkWVdfYzd3SGd3Zmx5WHRXdVFzdE5wNUJITm8zLU13T2ZyRjUtUlR1YWpXTWhvd2pVSWJnWFk0ZjdlNjFaa2c?oc=5",
-     "title": "Jejak Solusi Bangun (SMCB), dari Emiten Pertama BEI hingga Rencana Delisting"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T15:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/minta-restu-go-private-dan-delisting-smcb-gelar-rupslb-januari-2027",
-     "title": "Minta Restu Go Private dan Delisting, SMCB Gelar RUPSLB Januari 2027"
     }
    ]
   },
@@ -709,6 +752,42 @@
    ]
   },
   {
+   "id": "c7894b7d9f86",
+   "title": "Bakal Go Private, Solusi Bangun (SMCB) Tawarkan Buyback Saham Rp 960 per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SMCB"
+   ],
+   "summary": "PT Solusi Bangun Indonesia Tbk (SMCB) berencana menjadi perusahaan tertutup (go private) sekaligus membatalkan sahamnya di BEI alias delisting. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-08T20:04:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ2NiRjdMeTNrcVdpYk5RdkNmOHNuVm9nemNzd3p4UWZ4QlJycVQ4YW14SkxFMWF2Ry02d0ZsSi0zNGJEZWozaW1seWk4aTgyTkFBdHdqSnQtczh0QnI4UWROTXV1dFRNWWZmQ2pKdlQ0Z09ldzZvWnd5NkNMS1JCQW55ZlRLMWpZTXdqdmJldE45Z3FtZFhJRW5SejdubXhjUEhNR0x4VnNtRkxTQmV6atIBqAFBVV95cUxPNVE5N2E2bWNzSllDTk1EeDZneTc2OVFWbHlNZ1l2cmJrdFk1NGVKUU10R05Td29ZRmg1V1dDVlp2WTlaOFdfVUh5ZnNoMTRPY1ZNczRIdFZWTkQ2M19Wa2F1THhkazlUQ0NfM25wSlF6R2JyTXBmV0Q2UnltVkpBa2pDQTNVbWhuNkN5UHpweHduc3B4aU0tVXFKY1NhSTV5SUhGSlBzYmg?oc=5",
+     "title": "Bakal Go Private, Solusi Bangun (SMCB) Tawarkan Buyback Saham Rp 960 per Saham"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T07:01:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbEtWc2Yzc3ZCTTdHRzBpLTBjMmFBajVJdzc4cWxOTnVOd3hyZVJvWElEaEE0cnpvbUJjYm1JOFpZaUtTSDlpTkNETVF5OUFBUS13ZTZlVTZSSWJOZ0pTMWNjcGhWalpLMFB6RHYzUXpDdVZCeVNiWDF6dGdzQlhnZ3NwODQ2aWRabDdEUXNxTGJPRHJBUFJXemI2cHdoZFNWendIRjlGTS1KS2_SAaMBQVVfeXFMTWtJdmJ0MkZfVnhGRXNET1NkalctZndPLWViWFI1NjRybHp2Zl9sM1F0UE1rLWJhUHhWMmhZcG9ua1Q2QU5Hd0FjTlBJVUdKZzVYdWJENHBLaWdoS1NYVlBnYVJqNU1sTzV0eWFmdnlOYVBEVkR2MlY1Qld3SzdFQjZRY3NvelV4blVlZmVNWjdMaDZ1cWZ0eXZrNzByTjZ1NG5tbw?oc=5",
+     "title": "SMCB Siapkan Rp 114 Miliar untuk Buyback Saham, Ini Penjelasan Manajemen"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T07:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/go-private-solusi-bangun-smcb-buka-penawaran-harga-buyback-rp960-per-saham",
+     "title": "Go Private, Solusi Bangun (SMCB) Buka Penawaran Harga Buyback Rp960 per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T07:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSjlwNS1qOWdxcm1yWFJuWUE4ZDZFUHZfNUtEdnB2QU1JT2tvVEc1cFhWX3gwcHk1VTJFSGNZRENMZ2lqTFBKeWVDNUQ4alA3YldhY2dlY1NTdFZuQUNBRU1zQmN0ZDNnU2dOcG1QTXFXRy1wa2Q4eDNkUG1abDd6cmVnSFF0cGdkNS0yT2ZONGJKS1ljemVtb2xFc3RwYWtwekxodFhLNzVEX2ZrdWt6U2lxRdIBuAFBVV95cUxPNVZRZjZhbzM3MG9MVm5idHJqaWFVSU5GZE5KdXpaUHdlMGVwblNtSllVODJsaldnTzVZbUE1NklRaXJnNVI0a2licHpCaEpjQjV3Q2loSEZibzBfT05yMGQ4LS1JM0hETFVCOERRLTJoTmZUVGRLa1JsenB3TmxVZHYzenhVR1ZjMXgtNVhJSWRVaG11MER6UzdfejdURUVNa01GQUFnT1Q0Ylh2NzJpVnB1V2gyaVdi?oc=5",
+     "title": "Go Private, Solusi Bangun (SMCB) Buka Penawaran Harga Buyback Rp960 per Saham"
+    }
+   ]
+  },
+  {
    "id": "c8193035b5f4",
    "title": "OJK Jatuhkan Denda Rp2,61 Triliun ke 1.070 Pihak Pelanggar Aturan Pasar Modal",
    "category": "Regulasi",
@@ -745,66 +824,6 @@
    ]
   },
   {
-   "id": "a86ccadabbb6",
-   "title": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUDI"
-   ],
-   "summary": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T05:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/emiten-tepung-rose-brand-budi-berencana-buyback-saham-rp40-miliar",
-     "title": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T05:03:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMG5ZMklEZW9FRlRRSVIzdzZQcmJRTFVBOUlMc3AyRlhqcHREZHNmNzc2ZFhxdGVOa08wQnRNd1g3UGp0R0hIMGdBT0dxRW5wNklvNXBSdHRoaDkyTWg5Zk1JNmxLZlFZZHF0RnI4TGFuQUMyQ29PV1pocE9jTnNoUDJDUjIzRHBhTTh1cXFjd00wVGlpWmRRaVk2VTRoS1plX1RDeHpONNIBrAFBVV95cUxNQ21XOXdRdE1tdm1PcjFfWnVGdzhiWTNQTXpHc0lFZHVlYm1lLVRyTXBkUGpfTGJDVXp5N1haNXlmd1ZacVFoNlViT0NpYklTUzg1NG5JbjdkbjllT1NsbWZwVDBDcGJlMlFzWGVhTFhBbWo5VFpZZ1ZtSTh3VDlMQzRFZnY2dkVUMmZMS1BORVkxbUw5MW9xSG9kVTJJWmllSTF2UmpqUXV6S2JN?oc=5",
-     "title": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T14:11:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRmFGZlFjWHJUZDNQN0pTRHYzVWNFSGkyNTlRQmdiVElObHBtY1FXYmlfeDh1VjNTQllRS013QUlwZXhsTUNGM0tVR0o3T2NBMnFSUnF3OFcybXhkZVlQYUIzWHZGdnN6OGxRa1dlT3A3eUZkODg0eFdXNU5xUDlqd1A1TUdDcU8wdWJNRkMzVDU3V0pXbGJSQzZ4bTN3azU3WG9MelZSaUs4UlNqQm4tYVp3Q1PSAawBQVVfeXFMTXBpaWE4OGN1RGhiMFBFNWNISDBmZGFjbmNVbkxSU0dRZTZFVXF4TVZYNEg0a0E0N005RjRmbHdHVy1NMFhFNjJVYlliSnhpdDlRTzh3WFlrN2lfS1JhbV9KQWNNbmhCdS11UDdKVzNqMVVkMEJOSTIyb212VXFMM01MYzRDTlVSdGk3QUJlTjN4MEZCRG5XRnV4aHpabUFIQ1BjZHFnMjRqUXdVMw?oc=5",
-     "title": "Budi Starch & Sweetener (BUDI) Siapkan Buyback Saham Rp 40 Miliar hingga Juni 2027"
-    }
-   ]
-  },
-  {
-   "id": "c7894b7d9f86",
-   "title": "Bakal Go Private, Solusi Bangun (SMCB) Tawarkan Buyback Saham Rp 960 per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMCB"
-   ],
-   "summary": "PT Solusi Bangun Indonesia Tbk (SMCB) berencana menjadi perusahaan tertutup (go private) sekaligus membatalkan sahamnya di BEI alias delisting. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T20:04:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ2NiRjdMeTNrcVdpYk5RdkNmOHNuVm9nemNzd3p4UWZ4QlJycVQ4YW14SkxFMWF2Ry02d0ZsSi0zNGJEZWozaW1seWk4aTgyTkFBdHdqSnQtczh0QnI4UWROTXV1dFRNWWZmQ2pKdlQ0Z09ldzZvWnd5NkNMS1JCQW55ZlRLMWpZTXdqdmJldE45Z3FtZFhJRW5SejdubXhjUEhNR0x4VnNtRkxTQmV6atIBqAFBVV95cUxPNVE5N2E2bWNzSllDTk1EeDZneTc2OVFWbHlNZ1l2cmJrdFk1NGVKUU10R05Td29ZRmg1V1dDVlp2WTlaOFdfVUh5ZnNoMTRPY1ZNczRIdFZWTkQ2M19Wa2F1THhkazlUQ0NfM25wSlF6R2JyTXBmV0Q2UnltVkpBa2pDQTNVbWhuNkN5UHpweHduc3B4aU0tVXFKY1NhSTV5SUhGSlBzYmg?oc=5",
-     "title": "Bakal Go Private, Solusi Bangun (SMCB) Tawarkan Buyback Saham Rp 960 per Saham"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T07:01:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbEtWc2Yzc3ZCTTdHRzBpLTBjMmFBajVJdzc4cWxOTnVOd3hyZVJvWElEaEE0cnpvbUJjYm1JOFpZaUtTSDlpTkNETVF5OUFBUS13ZTZlVTZSSWJOZ0pTMWNjcGhWalpLMFB6RHYzUXpDdVZCeVNiWDF6dGdzQlhnZ3NwODQ2aWRabDdEUXNxTGJPRHJBUFJXemI2cHdoZFNWendIRjlGTS1KS2_SAaMBQVVfeXFMTWtJdmJ0MkZfVnhGRXNET1NkalctZndPLWViWFI1NjRybHp2Zl9sM1F0UE1rLWJhUHhWMmhZcG9ua1Q2QU5Hd0FjTlBJVUdKZzVYdWJENHBLaWdoS1NYVlBnYVJqNU1sTzV0eWFmdnlOYVBEVkR2MlY1Qld3SzdFQjZRY3NvelV4blVlZmVNWjdMaDZ1cWZ0eXZrNzByTjZ1NG5tbw?oc=5",
-     "title": "SMCB Siapkan Rp 114 Miliar untuk Buyback Saham, Ini Penjelasan Manajemen"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T07:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/go-private-solusi-bangun-smcb-buka-penawaran-harga-buyback-rp960-per-saham",
-     "title": "Go Private, Solusi Bangun (SMCB) Buka Penawaran Harga Buyback Rp960 per Saham"
-    }
-   ]
-  },
-  {
    "id": "f559645be823",
    "title": "PGEO Teken Kesepakatan, Bidik Data Center Berbasis Panas Bumi",
    "category": "Kinerja",
@@ -824,6 +843,12 @@
      "media": "IDX Channel",
      "time": "2026-12-09T13:52:00+07:00",
      "url": "https://www.idxchannel.com/economics/pgeo-gandeng-lintasarta-kaji-pengembangan-sovereign-green-data-center-berbasis-panas-bumi",
+     "title": "PGEO Gandeng Lintasarta Kaji Pengembangan Sovereign Green Data Center Berbasis Panas Bumi"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T13:52:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcUI2OG9iMWxPeDgxUFQwTXowR3dpLXlGeXdYNUpfNm50QWs3QURFNHFjLUo4NHdQY1lBNkJERHRfVlpfN2NZTjYxWENLZFB3WTE5RnhyLTFYTG9kZ2w1RWlPbmU2M2JZaVYwS2hhN194WGwzWkFwNi1QN2t2R0lwRlF5cnhnVHhLdEt1Z01RVW96TXZNa0U0b3Q1TThERXgzdG5vcVB2UXlOdjF6clJaeGgtZDFhWWl0NXhSbENSb0tqakJS0gHKAUFVX3lxTE94aTlCYjFob2ZVVGdhLWYwWnY0OFo3WHRxMDNiaFJ5UkhYTVItRG5oV2hRcDNrNXcxUmlXRTBpb3ZTUm1lM0ZIeU11dVRsdUc3UnFLOGJBSzdmTVNkeWxyVDVyVkVaejJuSHRBRHd1dkhiUmNDaTk2NWN3YVczTXBYSEo5MzBHQy1YZGpCa2xxUDBEMi1jVGN2YTRZbHJfd3NVLTRIVzl1Sl9oWEZWNzhLZi12MmowdTM3Y2FjRHNaWFBockJUSVFsZ1E?oc=5",
      "title": "PGEO Gandeng Lintasarta Kaji Pengembangan Sovereign Green Data Center Berbasis Panas Bumi"
     },
     {
@@ -855,6 +880,100 @@
      "time": "2026-12-09T14:45:00+07:00",
      "url": "https://www.idxchannel.com/market-news/gandeng-jchx-merdeka-mdka-gelontorkan-rp66-triliun-untuk-proyek-tembaga-tujuh-bukit",
      "title": "Gandeng JCHX, Merdeka (MDKA) Gelontorkan Rp6,6 Triliun untuk Proyek Tembaga Tujuh Bukit"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T14:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOeTQyeUJwYWdOX190STVBWmMzcVF6blVUa1NNTjdtOTRHRnloaFhyaVVWcnR4bFByRUt0N1FGVlg0cnVLeHk1SzhYenVUMEtnaWI4TWRRbE5MNmI5eVdoM191Nk5FNFh3OEFWLUZMalRwbURQM1VfY1JvdnRSZjNpS28wb1JtdDM3d3B1ZHMwTDBkZ1RJQnJqRTVsU29EQVFKQ2E2RmlOcHcxWnJmaWc5R2ZqVDRtWnRRUVBoMkhFMFJLZ9IBxAFBVV95cUxOT3BLc1U3b3A1bFFPdUpsMlp5Yl9Ta3BSUTdMUGtmSW12NkNDR2Z0OTJkZ1lKbzNucnM5SzAyc0pyZG1XTkRmd2cyTy0yS2dxNVhwZjZGeFJwYzIwSjRfdWpZVHNPT0lmM3pyZVBub0VCUzZSQ2NvMWExLVEyd1NhdTV4ZlFIOGFxWGVuZ1lld1dldDh6TGM3a1RSNHFVRE1ITVdOaF9ublRUZEdQX29DX3dUU2p5U0oteXV6XzFnUTR5MHVC?oc=5",
+     "title": "Gandeng JCHX, Merdeka (MDKA) Gelontorkan Rp6,6 Triliun untuk Proyek Tembaga Tujuh Bukit"
+    }
+   ]
+  },
+  {
+   "id": "a86ccadabbb6",
+   "title": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUDI"
+   ],
+   "summary": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T05:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/emiten-tepung-rose-brand-budi-berencana-buyback-saham-rp40-miliar",
+     "title": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T05:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMG5ZMklEZW9FRlRRSVIzdzZQcmJRTFVBOUlMc3AyRlhqcHREZHNmNzc2ZFhxdGVOa08wQnRNd1g3UGp0R0hIMGdBT0dxRW5wNklvNXBSdHRoaDkyTWg5Zk1JNmxLZlFZZHF0RnI4TGFuQUMyQ29PV1pocE9jTnNoUDJDUjIzRHBhTTh1cXFjd00wVGlpWmRRaVk2VTRoS1plX1RDeHpONNIBrAFBVV95cUxNQ21XOXdRdE1tdm1PcjFfWnVGdzhiWTNQTXpHc0lFZHVlYm1lLVRyTXBkUGpfTGJDVXp5N1haNXlmd1ZacVFoNlViT0NpYklTUzg1NG5JbjdkbjllT1NsbWZwVDBDcGJlMlFzWGVhTFhBbWo5VFpZZ1ZtSTh3VDlMQzRFZnY2dkVUMmZMS1BORVkxbUw5MW9xSG9kVTJJWmllSTF2UmpqUXV6S2JN?oc=5",
+     "title": "Emiten Tepung Rose Brand (BUDI) Berencana Buyback Saham Rp40 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T14:11:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRmFGZlFjWHJUZDNQN0pTRHYzVWNFSGkyNTlRQmdiVElObHBtY1FXYmlfeDh1VjNTQllRS013QUlwZXhsTUNGM0tVR0o3T2NBMnFSUnF3OFcybXhkZVlQYUIzWHZGdnN6OGxRa1dlT3A3eUZkODg0eFdXNU5xUDlqd1A1TUdDcU8wdWJNRkMzVDU3V0pXbGJSQzZ4bTN3azU3WG9MelZSaUs4UlNqQm4tYVp3Q1PSAawBQVVfeXFMTXBpaWE4OGN1RGhiMFBFNWNISDBmZGFjbmNVbkxSU0dRZTZFVXF4TVZYNEg0a0E0N005RjRmbHdHVy1NMFhFNjJVYlliSnhpdDlRTzh3WFlrN2lfS1JhbV9KQWNNbmhCdS11UDdKVzNqMVVkMEJOSTIyb212VXFMM01MYzRDTlVSdGk3QUJlTjN4MEZCRG5XRnV4aHpabUFIQ1BjZHFnMjRqUXdVMw?oc=5",
+     "title": "Budi Starch & Sweetener (BUDI) Siapkan Buyback Saham Rp 40 Miliar hingga Juni 2027"
+    }
+   ]
+  },
+  {
+   "id": "6446065cbdf5",
+   "title": "Tokyu Jadi Investor Strategis, DGIK Bidik Transfer Teknologi Konstruksi Standar Jepang",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "DGIK"
+   ],
+   "summary": "PT Nusa Konstruksi Enjiniring Tbk (DGIK) membuka peluang transfer teknologi konstruksi Jepang melalui kemitraan strategis dengan Tokyu. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T07:05:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tokyu-jadi-investor-strategis-dgik-bidik-transfer-teknologi-konstruksi-standar-jepang",
+     "title": "Tokyu Jadi Investor Strategis, DGIK Bidik Transfer Teknologi Konstruksi Standar Jepang"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T07:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbEktZF9acmwyVXhHWmNTcGxvV2VyMllmYkdSRmxKUTRsM2xmNkpUYjBzNG9Sc0doRXNCSlEwTV80Vk9QVWx1amF2Zy1MMWxOVkQybjdYb1VyV0VmQkl2dk1aS2VwTlRLc2RPd2xBSnNOMTVKZUQzT01abUJEUzZ6SzRsR1FqQUVWU3NaSl9XNDhSYnVESkoxT3BsODlKbGRWNmEtZkJoMkFmZlh3Nzc3OE8zdFdjVXM0LWJITEFLdVJud9IBxwFBVV95cUxOUEZzeGpKcnVad3MzZzM1ZzZ0cFZFMzViZHZabkxBYnB0cE9JWENTb3Q4MDFWbW1uYnBGMzMyUlZ1SXdPdXl6ZExxWDI4TkltY1E4dWFYUlVUUkNPemlCWDNCa3M3LXJRR3ZPSy1FdC1JM19wMGhkNmIyQklFMUJCY19pU2xtbklEOG5Jc2hPZ1YtdGxIQjBTaU02RzNXcFJ2bk1pSTYybk80d3RyNm1Lb0xrVExTbFRIZ3pBNGdHbjlhLXNISHk0?oc=5",
+     "title": "Tokyu Jadi Investor Strategis, DGIK Bidik Transfer Teknologi Konstruksi Standar Jepang"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T08:45:54+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTGVGNVU5SXdKV19kTFp5MEpNWXd2US12T1YzYlVqbFhwUDRVX19DVHF2cG5aMFd6ZGxzdWo0ZElUS0lPYlRPVTFaWXdKMkNYN3NIS2hGTXRwV01mZDV1RDhELVlkSGJDLWEwVDFUZ0VRX1dSU0NwQzB6X3FueTdKbXVhZmwyUGVhODJTS3lhajJMZ1FGamhwbE5YWC1ackFpMW9jMzBHVFozdGVFREE?oc=5",
+     "title": "Tokyu Construction Akuisisi 25% Saham Nusa Konstruksi (DGIK)"
+    }
+   ]
+  },
+  {
+   "id": "ab0cc7711212",
+   "title": "Produksi Minyak AS Cetak Rekor Lagi pada 2026, Harga Brent Terancam Turun",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Produksi Minyak AS Capai 13,9 Juta Bph pada 2026, Rekor Tertinggi. (Foto: AP)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T05:34:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZXpLMkpXX2NpOVlJNkR6aDNvdGduWGJJZnk2cnZEWnlJOV9sOTA2S29fWHEya0Rud0NndmIyd0E0b1VQSW90bWVoTUhteWlaYjZVeEdPX2lzaHBSR0dGNlNBTmloM0FHUnhxblZULXQ4OXU5SEdCbXN3d2xGeWRMdnNkeUc1OE1pUDRxWThoc1VRTUw5NnpuZUdraTM0dW5ydm5EZ0k3akJZdjE30gGkAUFVX3lxTE1qay1HMWVpbUZaY0x3UlhGUm9LM3htZnRQOEZrSElvYzAyUGRZYmxtaTg3R19KUFlDMlIwei1oNzJTOE1FWkR1bHhEck9TbGZ1WWM2QnBVa2k1Q1R0UUdaVW5VTmZlZUlCY2MwWW1oZzlRLWtOdld1ZV9hd2Q0RDJRLVpqc2VERE15R3JVbm1NZGMxRFF2NVc4SGJaVjdNbDAwTFJT?oc=5",
+     "title": "Produksi Minyak AS Cetak Rekor Lagi pada 2026, Harga Brent Terancam Turun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T13:55:00+07:00",
+     "url": "https://www.idxchannel.com/economics/produksi-minyak-as-capai-139-juta-bph-pada-2026-rekor-tertinggi",
+     "title": "Produksi Minyak AS Capai 13,9 Juta Bph pada 2026, Rekor Tertinggi"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T13:55:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRzcwY1M1N1M5R1ByMUgtSnVyeUtzYVZ5LTBtbXk3aFg4MG1paW1PZXZrVUNUZEpmcXMySFl4WWhRbkg2UkFQZGZKVF9nOUJOclJDQkZ2b2NscV92UDdaN2w1V0FQT1dSNm9JbjVjZHN1VDJ2RUMySVhlYkpwZU9JVDFkWEVHWkFPUmNYQnFiakxWX0pmMjg2MnFNemQ1c2g0V1HSAacBQVVfeXFMTUV3SDBrNVJiSW4xQmxxTjRVQ0YzTFdWVm1rMnhsSlhJUDZvc3lrR0dfejdWbkhNM015UUZERWNpaklnS3lpaHRGVC12YzdXNjd2SUxob3RlMEVXWVNFUUxjUDRHWUoxbHlzX0EtNGMtQnZDMkZ2Y2F3SVpmemhVSUZ1Yzdrc2NqRkJJNG0xcjRocmlGMTZjTUZpQS1GMndSOHN2eVJ0ck0?oc=5",
+     "title": "Produksi Minyak AS Capai 13,9 Juta Bph pada 2026, Rekor Tertinggi"
     }
    ]
   },
@@ -879,30 +998,6 @@
      "time": "2026-12-09T13:18:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbHdvQjVJNEUwalhNTVJiSVVES2tfcGNuMmp4S3pLUWtxMTZ3ZFVoVXh5V1lnOWxTQjNqLWQ4SkdpTGdMRnJGTVhFdUlXZ2Z1MzUwVHo5dmdTdVFlQnBkWDVnbEdJOS1QMXpHOUMxMFMzQXNVYVF3WGp3Y1JBUFAzVWowNXdkN3NfQnU0ei1iTTdZWHduOFgwemsyYVp1eDMwR0RIZllMZktmSGZtczRiNDJ6MnhFcGtBbU1N0gG0AUFVX3lxTE9YUVRXVnkzYlBud0hfSE55YVF5cWs4UUJFSklSSm9iUTRORjYwVHpJbUZvcHp0YlpnZUlEWDZtZUdZSTkxeThxbktMREktNVJFVjF1S0lOcmtQNUMyanloRUxOMFpHR3BZaWM0dzB5S211dWx5bnFLMm5uMV8zYXBULXh4QjZ3R3NlTFNhekx0UFlWa1dBajU4M3I0MjNjR05FcHcxZWlxamJrY0sxZTdlSUhVWA?oc=5",
      "title": "Ini Alasan Bank Ina Tetap Eksekusi Private Placement Meski Free Float Terancam Susut"
-    }
-   ]
-  },
-  {
-   "id": "6446065cbdf5",
-   "title": "Tokyu Jadi Investor Strategis, DGIK Bidik Transfer Teknologi Konstruksi Standar Jepang",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "DGIK"
-   ],
-   "summary": "PT Nusa Konstruksi Enjiniring Tbk (DGIK) membuka peluang transfer teknologi konstruksi Jepang melalui kemitraan strategis dengan Tokyu. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T07:05:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tokyu-jadi-investor-strategis-dgik-bidik-transfer-teknologi-konstruksi-standar-jepang",
-     "title": "Tokyu Jadi Investor Strategis, DGIK Bidik Transfer Teknologi Konstruksi Standar Jepang"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T08:45:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTGVGNVU5SXdKV19kTFp5MEpNWXd2US12T1YzYlVqbFhwUDRVX19DVHF2cG5aMFd6ZGxzdWo0ZElUS0lPYlRPVTFaWXdKMkNYN3NIS2hGTXRwV01mZDV1RDhELVlkSGJDLWEwVDFUZ0VRX1dSU0NwQzB6X3FueTdKbXVhZmwyUGVhODJTS3lhajJMZ1FGamhwbE5YWC1ackFpMW9jMzBHVFozdGVFREE?oc=5",
-     "title": "Tokyu Construction Akuisisi 25% Saham Nusa Konstruksi (DGIK)"
     }
    ]
   },
@@ -997,24 +1092,24 @@
    ]
   },
   {
-   "id": "ab0cc7711212",
-   "title": "Produksi Minyak AS Cetak Rekor Lagi pada 2026, Harga Brent Terancam Turun",
-   "category": "Kinerja",
+   "id": "960ea2cb0833",
+   "title": "Menanti Keputusan The Fed dan Nvidia, Bursa Asia Bersiap Melemah",
+   "category": "Makro",
    "tickers": [],
-   "summary": "Produksi Minyak AS Capai 13,9 Juta Bph pada 2026, Rekor Tertinggi. (Foto: AP)",
-   "summaryFrom": "IDX Channel",
+   "summary": "Bursa saham Asia diperkirakan melemah pada perdagangan Rabu (9/12).",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-09T05:34:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZXpLMkpXX2NpOVlJNkR6aDNvdGduWGJJZnk2cnZEWnlJOV9sOTA2S29fWHEya0Rud0NndmIyd0E0b1VQSW90bWVoTUhteWlaYjZVeEdPX2lzaHBSR0dGNlNBTmloM0FHUnhxblZULXQ4OXU5SEdCbXN3d2xGeWRMdnNkeUc1OE1pUDRxWThoc1VRTUw5NnpuZUdraTM0dW5ydm5EZ0k3akJZdjE30gGkAUFVX3lxTE1qay1HMWVpbUZaY0x3UlhGUm9LM3htZnRQOEZrSElvYzAyUGRZYmxtaTg3R19KUFlDMlIwei1oNzJTOE1FWkR1bHhEck9TbGZ1WWM2QnBVa2k1Q1R0UUdaVW5VTmZlZUlCY2MwWW1oZzlRLWtOdld1ZV9hd2Q0RDJRLVpqc2VERE15R3JVbm1NZGMxRFF2NVc4SGJaVjdNbDAwTFJT?oc=5",
-     "title": "Produksi Minyak AS Cetak Rekor Lagi pada 2026, Harga Brent Terancam Turun"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T06:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130110/menanti-keputusan-the-fed-dan-nvidia-bursa-asia-bersiap-melemah",
+     "title": "Menanti Keputusan The Fed dan Nvidia, Bursa Asia Bersiap Melemah"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-09T13:55:00+07:00",
-     "url": "https://www.idxchannel.com/economics/produksi-minyak-as-capai-139-juta-bph-pada-2026-rekor-tertinggi",
-     "title": "Produksi Minyak AS Capai 13,9 Juta Bph pada 2026, Rekor Tertinggi"
+     "time": "2026-12-09T09:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQeWFuaG9XaXZWa0RXRUxVS1MzVVBiNi1CQmNjS2s4ZW83dXJ2U3ByYXlIc2ZIUmlIakRBZkxHUUZSZWFsMm5FR0Y3cEIxd0pnUHhqSjRSNE9PRTktME00a3ZKaldaYXJVenJtV2hscTItcVhoMkNqVlR3c1YyeUd3YUZnbXl0LWtxeUZWd3VsX2thMHpXeWRQc3ktc1pHS01FVzlCN1R1akU1N3k4UUNUdk5kME5zeWV6dGfSAb8BQVVfeXFMUFNWNTlfR1FzWjBlX0JlY3gwbnZwTGtGS3FqbkpOeUwzd3FMUTZhSG82eWtqemZ4dmtYSmdnUy1zVkx3aVdrZFdDWkZFRUVtalRVX1BkWEpnandzVVdNblZwRHg1VzRHZjkzcHhsZVBWajl6Q05TMS1ETklSbjg4MmVqUXJuV2gxM0xtZy02d2Fhb0FYelp2TWFaaVZSNDdrU3pJWFVmcXJNX290Qkt4bjg2eXl2ckg0VFp2NXdEbFE?oc=5",
+     "title": "Bursa Asia Turun Jelang Keputusan The Fed, Kekhawatiran Saham AI Kembali Mencuat"
     }
    ]
   },
@@ -1091,6 +1186,36 @@
    ]
   },
   {
+   "id": "5a257004dda8",
+   "title": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "VICO"
+   ],
+   "summary": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T06:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/vico-suntik-modal-ke-anak-usaha-lewat-private-placement-tahap-ii",
+     "title": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T06:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdUJBd0JJUkJCNVVMbVhWcDViM1l1OEpDSVp5TVlfWVUwNHpIMGpPZVNicHNHbUdwZmlkLVBObWYxRGp5dkdoV2laSS1HR0pDY3ljZEVoSWFWQ2NHaXFITGpKcGhyVkl3cTVtZFpGS0wyNll0TWdvSEotektmWl8ydWdHMHhLVEFiN0N3WFpVQjlERkVVS1hERnFEXzB3Qms5Vml1RDNR0gGrAUFVX3lxTFAzS0ZkbU9NVDZrLXQ5Q196RFJKaDBJZ2pGTG9RZVJDVEFDc19iMEhPU2ZHQ3FRNnl4dGc3Y3F2X1lZLXRrTWRFVXhzQ3BYc2V5eWdRY0huTUxKS0VaVWpBLVM5RHlndlpvbHRrTUJkVXU2aXFhTUpxWU0zSVU0VU9xUC1WclNYX3hGcDVTZ1FfOWh2NVFqT2JUd3NKSHV5blM2Nkp0SFVvUG1ESQ?oc=5",
+     "title": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T06:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRHE5SkxKd2YtWFQxelZPR1VCdG5TZC11a0luZWhvdElDNFduQzBBRHI4b3pybGRVX0hnVmk5ZmVsbUtHM00yWG5qRE5XT1hSNWVJYjJ3Q2M3RFdRSDZoQXcxNGh0WTNNdVFkMGx6bnFfU0k2eTIyeDVHNXZXS0xJdmY3UVY1YkhiWE1CVDdibVlQUkd2YW5tY1paNTZWSVdubXJkNzlFYlFNT03SAasBQVVfeXFMUDNLRmRtT01UNmstdDlDX3pEUkpoMElnakZMb1FlUkNUQUNzX2IwSE9TZkdDcVE2eXh0ZzdjcXZfWVktdGtNZEVVeHNDcFhzZXl5Z1FjSG5NTEpLRVpVakEtUzlEeWd2Wm9sdGtNQmRVdTZpcWFNSnFZTTNJVTRVT3FQLVZyU1hfeEZwNVNnUV85aHY1UWpPYlR3c0pIdXluUzY2SnRIVW9QbURJ?oc=5",
+     "title": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II"
+    }
+   ]
+  },
+  {
    "id": "cc814239005f",
    "title": "Saham Properti Grup Aguan PANI dan CBDK Anjlok Lebih 70%, Cek Rekomendasi Analis",
    "category": "Kinerja",
@@ -1145,6 +1270,58 @@
      "time": "2026-12-09T06:50:01+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM3llRHhZUlNjTTJDcXpkZmJPa2FUeVVZMlN2Wko0TGNZajRzMGtDeFl3elNjUU9LRDNZSG94c25pX0lQdW9renVFRUhaWUNXeDJ6RzJjRjdQT3N5ZUdnUVY5U1Zjbk0xdmZMUWdfeDNEUURZUU1mci1kQjEtbDJXZEJZZU4tMkMyM0hDbzNhTldFX3B5ank3a3FxOGxPYzBJZGZQZDlBdVpYZmV4aWE0dVF2dw?oc=5",
      "title": "Perdagangan Saham AS 23 Jam, Likuiditas Investor Indonesia Jadi Rebutan"
+    }
+   ]
+  },
+  {
+   "id": "780ea06d8ba4",
+   "title": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T19:50:00+07:00",
+     "url": "https://www.idxchannel.com/economics/rosan-roeslani-bicara-pengganti-pandu-sjahrir-di-danantara",
+     "title": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T19:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNSWVVUUlBT0xJTU5ha29saWZzY29YcGZycDVnRHdZT3dUXzFpdVcyZWQ1d1ZsOHhVdzRmNFNLMFhTbjQtV2tUQ0NZUUlDWHJSbi1sT3JvOGdURGlPektJc1dtejhMbTh6NTNWZDg3dWY0QldhRFNJanFzRWloMTlOYW05YUszTDczMXFaT1lSN0tsanczQjV2SWlVa9IBoAFBVV95cUxOMnpHcGRlRDBuNWQwTlBJSmlmTXRxUDBWSkhvYjZSd21Fa3laTGFON3ZMN1ZfUUFFbWFLQ1BuWXJoODM4anh5dnRCVllwUHRESVZUdjdlaS1jdGpydWdfVElMaWZwTnFZLTBhZGdhNnBOc3JaS0MwT0xEdWhoSFZqMWFZYk1CMjhSdmRfcFVvLTJNYW5vTG15bE9MMFRLR2NW?oc=5",
+     "title": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-08T19:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNSWVVUUlBT0xJTU5ha29saWZzY29YcGZycDVnRHdZT3dUXzFpdVcyZWQ1d1ZsOHhVdzRmNFNLMFhTbjQtV2tUQ0NZUUlDWHJSbi1sT3JvOGdURGlPektJc1dtejhMbTh6NTNWZDg3dWY0QldhRFNJanFzRWloMTlOYW05YUszTDczMXFaT1lSN0tsanczQjV2SWlVaw?oc=5",
+     "title": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara"
+    }
+   ]
+  },
+  {
+   "id": "e525dbb8193e",
+   "title": "Catat Jadwal Stock Split Prodia (PRDA) 1:5",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PRDA"
+   ],
+   "summary": "Catat Jadwal Stock Split Prodia (PRDA) 1:5 (Foto: dok PRDA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T17:06:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/catat-jadwal-stock-split-prodia-prda-15",
+     "title": "Catat Jadwal Stock Split Prodia (PRDA) 1:5"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T17:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNaV9uVWFqTUR1SXc0NEEtSmtMYkZIRlFsTXlnU0g3N21lLWNSZGRydUp4MFpOZjV1M3R2eE1Wa0pkYWdMWnpQa0MzbWlsZ3N1Z1hmVnhwTTdOdHVFY1JJSVNZbU5RYVJZb1Y2MHV0Q1R3M0JRVGRsQnFsMUdZc25JLUsyUzHSAYoBQVVfeXFMUFg3aHoybFhVX0xCWmxCMjM4UUlfMGdJd0JpblF3U09wZ2JreHJGRGVEdDZoZzNKMS1kUld5SDRDcUdKb3U2VmpmWm11bk5vLWxNazJTcm85N1lmc2M5eUl3UlAyNEN1WGpaSmVXSmdvZThXZjE4QWdCbWp2NlhhalpjbG9wZm1wMmRR?oc=5",
+     "title": "Catat Jadwal Stock Split Prodia (PRDA) 1:5"
     }
    ]
   },
@@ -1267,30 +1444,6 @@
    ]
   },
   {
-   "id": "5a257004dda8",
-   "title": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "VICO"
-   ],
-   "summary": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T06:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/vico-suntik-modal-ke-anak-usaha-lewat-private-placement-tahap-ii",
-     "title": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T06:03:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdUJBd0JJUkJCNVVMbVhWcDViM1l1OEpDSVp5TVlfWVUwNHpIMGpPZVNicHNHbUdwZmlkLVBObWYxRGp5dkdoV2laSS1HR0pDY3ljZEVoSWFWQ2NHaXFITGpKcGhyVkl3cTVtZFpGS0wyNll0TWdvSEotektmWl8ydWdHMHhLVEFiN0N3WFpVQjlERkVVS1hERnFEXzB3Qms5Vml1RDNR0gGrAUFVX3lxTFAzS0ZkbU9NVDZrLXQ5Q196RFJKaDBJZ2pGTG9RZVJDVEFDc19iMEhPU2ZHQ3FRNnl4dGc3Y3F2X1lZLXRrTWRFVXhzQ3BYc2V5eWdRY0huTUxKS0VaVWpBLVM5RHlndlpvbHRrTUJkVXU2aXFhTUpxWU0zSVU0VU9xUC1WclNYX3hGcDVTZ1FfOWh2NVFqT2JUd3NKSHV5blM2Nkp0SFVvUG1ESQ?oc=5",
-     "title": "VICO Suntik Modal ke Anak Usaha Lewat Private Placement Tahap II"
-    }
-   ]
-  },
-  {
    "id": "9e850b7d197b",
    "title": "Darma Henwa (DEWA) Raih Kontrak Rp 4,19 Triliun dari PTBA, Simak Prospek Sahamnya",
    "category": "Aksi korporasi",
@@ -1340,6 +1493,52 @@
    ]
   },
   {
+   "id": "1dfd906b6440",
+   "title": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan",
+   "category": "Regulasi",
+   "tickers": [
+    "PLTN"
+   ],
+   "summary": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T17:05:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ri-siapkan-pltn-500-mw-hingga-2034-regulasi-hingga-sdm-masih-jadi-tantangan",
+     "title": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T17:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaHNrRTFHRENtMkI1c3lrcExRVk9IY2lnRlQ2ME1IV1hLSGduMmFXS1JDbS0zYXdwOEFLbzB6THRwZE45U1JOQVpmR2FaY2ZCaW8teTNpVVFfRjctN1pKT2daS1BfZ0xLOWppTjlsRURUWk9rb3VnTXVzU2t6RURjaHNxcGNydW5TZ3NvNC1rQzcyNUt4Q1RVcnpMeWR1dUp4VnZPZF9CMzZwcERDenh4eWFR0gG3AUFVX3lxTE9zV3pJSVBiSkVOX3Y4Nmd1bTNoLW0xaUR6NkJqaWZMWlFEbkt4T29HcXpfcEhPMWhwNzlRS2VPMHUyVGd6N2pwVmlFc0huZlZHWHNqZFpzZXY2cjJYZ1pxSlNzOFhTOUlzeFJWRzN1aUtGTllJWGVTTzNibnNOV3IxRC03ZXV1ci1aUmtrVmtKWm15dmdyeFd3SWVfWWVSV2VuTUEySWo4dFQtN2Z3WGEydk9LcXdHYw?oc=5",
+     "title": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan"
+    }
+   ]
+  },
+  {
+   "id": "fd4fc9c1788c",
+   "title": "BEI Ungkap Sejumlah Tolok Ukur Keberhasilan Reformasi Pasar Modal",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "BEI Ungkap Sejumlah Tolok Ukur Keberhasilan Reformasi Pasar Modal. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T13:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bei-ungkap-sejumlah-tolok-ukur-keberhasilan-reformasi-pasar-modal",
+     "title": "BEI Ungkap Sejumlah Tolok Ukur Keberhasilan Reformasi Pasar Modal"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T13:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR0pXZFdoVDJPN2lVdnU2OEdjbDRJM0hEdmp5SWgxU2ljMEc2RkRhTFFqTWRIclBLMS1wYXR6a09UYUtWRUZjcVN4ZHJVazVBck9NTUVRN1ZOVVhHRTE4SmRQNjB6WGpUWlhRb3F2YXdKSWQ1M3VIZUZGWXAtZkNaQ2sydmJtd1hoR0IxdUFtN2IzZF80SkF1dzVScmg5WFp1WVUzaWg2ZXZVUdIBrAFBVV95cUxORmVhellzZkx2UGVHaHAtbmVBZEVPRzlHZ3RaajVseVhoaVpsNUg5U3k5Vm5MdGd2X1ZrbFV1bllRTGpGRDRlbUdGaExMRS1vV294ZDBwOTh1WlRHd2NiS3JyNjFoaERrN0N0al9ZZHFxNHg5TmRXYUwyanpvejdFOFNyczJIZHF2d0p5NENnaXhqTlZYc3ROOXRzeGFJSGNHU1Q0VEFfMXdpUzd1?oc=5",
+     "title": "BEI Ungkap Sejumlah Tolok Ukur Keberhasilan Reformasi Pasar Modal"
+    }
+   ]
+  },
+  {
    "id": "442cc77465f6",
    "title": "Terkait Kinerja Asuransi Umum hingga Akhir Tahun 2026, Begini Kata AAUI",
    "category": "Kinerja",
@@ -1380,6 +1579,52 @@
      "time": "2026-12-09T15:53:34+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWFVBMVhkcU1JZUNGM25zY1dfdUdlYmUtQTdyb2NjWS1peVRVR2k1TTFGcmwwaF8xZVJsZHhmaUN4Mkx1c1B0WkNqYTlRUWcwak5CdzZScU5WUVBnbHZFWVRJeHNnbkhJc3REN25NQ3k5WkNNZktGSWFMck9vTkhSWGVWUjJLNS1CUEw0eHVmU0tSV1dKdGV2OHV1b000ZVp3V3lmcmZoUDZxaTBq0gGmAUFVX3lxTE0waTJwclR2LUJkYi1nQmIzX2c5MldOd1R6QXlzYWx6MGVCOVNYc29hUUo2Mi0wSXFIdDA0UnhRYnpDWkdjTkd4czZoS3V5ajVNcWlNblRLV2lMck9maFByNkhkQks2cHFkY0lnOFRIb292RVFJYW9nam44MnpMZlJvR200Z2JSZzVMSWdNc1k0Z1JtOVBPbDlFZjNXaXIyRGpLUDZFZWc?oc=5",
      "title": "Rasio Undisbursed Loan Empat Bank Besar Turun, Kredit Tumbuh Lebih Kencang"
+    }
+   ]
+  },
+  {
+   "id": "5083b64805b5",
+   "title": "Pertamina Temukan Cadangan Gas, SKK Migas Optimistis Target Lifting 2026 Tercapai",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Pertamina Temukan Cadangan Gas Baru, SKK Migas Optimistis Target Lifting 2026 Tercapai. (Foto: Dok. SKK Migas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T14:52:00+07:00",
+     "url": "https://www.idxchannel.com/economics/pertamina-temukan-cadangan-gas-skk-migas-optimistis-target-lifting-2026-tercapai",
+     "title": "Pertamina Temukan Cadangan Gas, SKK Migas Optimistis Target Lifting 2026 Tercapai"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T14:52:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbHJ6dE1MZWN1S0NCTUJEa3RFd011emkxcG0zM1cweE9oNjlEcFdkWUFybHJFaVExRloxM2pxamM3SDBmXzJnOUJodmVIUzZZVktMLXBsTF91VktlQnpoVDhjZVk2OS1JRGNmWi01R1NRbVM0S1otWGFrd0ZTZHpHcGRmZEsyZWpCM1EydFA4V2VXYmowV1pySnZlaXNHeGgtUW9ScVp6S19vaUlqRjJiSEpTaEx3VEdj0gG-AUFVX3lxTE4xc3J5YUdpTDF2dFY3aGN4Q3N2eUhialNkRm1LdThLNzcxZGRxbGRScFU5YS1wcllZTV9Xc3VuSmdDWVFtSkZ2Z1R6STdWMTU0NzBMRmhURzFnN3U3OU9ZVkJYY3lhVEd4MzJPUXRaSER5Q0hPd3RtS0tZaGxyUWdESVo0TWpDUWdhLVhSVHNqVW9CcFZtNnNtX0V5R3hLWkRpTk1UVVl0NG9GdVpmQmJBV3ZzQkM4SnRnczVGT0E?oc=5",
+     "title": "Pertamina Temukan Cadangan Gas, SKK Migas Optimistis Target Lifting 2026 Tercapai"
+    }
+   ]
+  },
+  {
+   "id": "b49f4a31c816",
+   "title": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan",
+   "category": "Kinerja",
+   "tickers": [
+    "BUAT"
+   ],
+   "summary": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan. (Foto Tangguh/IMG)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T12:12:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/permintaan-minyak-atsiri-besar-buat-dinilai-punya-prospek-pertumbuhan-bisnis-menjanjikan",
+     "title": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T12:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYm11aTZkOXNpVzljSlJYb1JLdFdFbVJUYTFPLWNrTXN6Zmk2cmVTcG9IWVExc3d4T2xncVpiUkNWQ2xQVVdXTzFZcUt2S2ZSNmRLVWotOHUxOU1RdjFlSlBna3dYb3RPSTBnMVM5RGNQUjlpR1pFcWh2Ykp1MEEyVU1SZXZUZnBnNjNPTnMzUHdDd2VjZHozQTBiNEJhcFNfMXNVS0QxRzgzYjc3ems2amEyQVQ2QnNNTm5HVnZYR0FWQ3JzTWfSAcsBQVVfeXFMTTEyTmNmbXRJZDEzaEROZEhBdlFVS09saktlQU85akY5TGJQTmY5aFZHNlN4czMyUHBfRVJWS3FVMjh4bGY2dldpQTVCLXpXS1R0T01sX04ybFdwWkhjRi0wZExvQUpnVkpLZUU3c2gzZ29RbWNNcHl2ellUMzZ5TTBySi1Ec001cmE0RlhmU3JtaGd6VUVrZ1h5aS1maDZhU2lUWjNzS0p2OGgzUUZSZllwNERnVmNSQkZiRW93ZnhMbjdscjNKMnBfZEU?oc=5",
+     "title": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan"
     }
    ]
   },
@@ -1426,6 +1671,30 @@
      "time": "2026-12-09T11:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130147/kuota-nikel-2027-drop-smelter-sorot-distribusi-wilayah-produksi",
      "title": "Kuota Nikel 2027 Drop, Smelter Sorot Distribusi Wilayah Produksi"
+    }
+   ]
+  },
+  {
+   "id": "44a93e48be30",
+   "title": "Saham BUAT Diborong Investor, Oversubscribed Lebih dari 11 Kali",
+   "category": "Kinerja",
+   "tickers": [
+    "BUAT"
+   ],
+   "summary": "Saham BUAT Diborong Investor, Oversubscribed Lebih dari 11 Kali. (Foto: Tangguh Yudha/iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T11:12:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/saham-buat-diborong-investor-oversubscribed-lebih-dari-11-kali",
+     "title": "Saham BUAT Diborong Investor, Oversubscribed Lebih dari 11 Kali"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T11:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNMUNJTlZoOERXMlRsZHJ4T3ZXamVNTENfNTZfZ1hpa2lyNUpIZ21hR1NUYUlvMm14YU9rS2xodkt0dU9YZlEwRUlMTi1aaDNrZXlEajJ3c1NNR1A0Z3ZkSFJNN0F4LU5jOHpPQ016YXB3TUtSTVlsNS1Wcm9hU182VU1BNWM4VlNodEhTdnBTSXMzdUVYNjFEOUtLNW1WR1hOckZv0gGoAUFVX3lxTE9vM1UyWXpGT2xnanRmckdlX2M2ak1lMWVad2Zud0VCcUhFVTh5a3FRQ0tVX0wyNE0wQjFLRnhYNFB2enVmUnhjS1BNSkdvV0pBV19abHNXemNjUHMtaWNDdlBrcHE0QUxQUmtZNC1STm5RYnZlWG5TbUVGb1o3UkdBUUpoYVB2Z1lYRnhIRHdtSW1mTVJQbzhyLXlWRTRKTjRkNllQenljcQ?oc=5",
+     "title": "Saham BUAT Diborong Investor, Oversubscribed Lebih dari 11 Kali"
     }
    ]
   },
@@ -1494,6 +1763,72 @@
      "time": "2026-12-09T16:57:49+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSDRTS29DeFgyYTlyVUNmZVRSdTJHN3l0Q2FMc3lkXzVkZzczVTBjeUE2SUN6UzlkeEFtYjFSTjRjRXlrUHNvZ0lqdHl4eGw4N25xVFRGd29IS2VYVVg4cHpOWVhpT190c09mWDZxZi05YmQ4YU1MVVVrSTlDMU5JS0NsWHZZSFp3OVJuYkpweVlGTU5RckRORm04X3VGYUNy?oc=5",
      "title": "Strategi Bank Konvensional Berebut Dana Nasabah pada Akhir Tahun"
+    }
+   ]
+  },
+  {
+   "id": "6a98b6c68e3c",
+   "title": "Bukan Cuma Pangkas Tarif, IEU-CEPA Bidik Investasi Rp2,24 Triliun",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bukan Cuma Pangkas Tarif, IEU-CEPA Bidik Investasi Rp2,24 Triliun (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T16:08:00+07:00",
+     "url": "https://www.idxchannel.com/economics/bukan-cuma-pangkas-tarif-ieu-cepa-bidik-investasi-rp224-triliun",
+     "title": "Bukan Cuma Pangkas Tarif, IEU-CEPA Bidik Investasi Rp2,24 Triliun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T16:08:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYWg0cl9idXJkY1ZKN2hPc2ZMeUtYdENtTm5SSHlwbWZld1l2V3NiNUJ2SjVIUEdYblIzcXRmZWhDeEhzUDBIb3A0d3dzRWZOUlFGdWNOcHZRa0xrYXJpb3YydzBBUHptdmNhNmM0QnBGVHdhSVpXczh1dlQ4clpKOHg4bjVVS0NRMllnTEN3T013NHU1TzRnZ09hZHl3eHc4NUHSAacBQVVfeXFMUFRtX01DdUxzVlRJVlh6eEVKalg3U0lKaDhfRTdKa1ZlTFNkN3h5NVVJajFUS1BVYjVVMFluRzNkTnJZTzNPTUFBNGVSb3BBa0JINkI2Z2lGa2xnaHJSaXFNNVVKWHd6NjhaMjhxY0hGZDhjRV83b0kzX3VlQ3VYTlFsWlRMY0kwbS1ZSXJWSzlwWHBfSmF1ZHZKeEVCR19mblRfT3JxUkk?oc=5",
+     "title": "Bukan Cuma Pangkas Tarif, IEU-CEPA Bidik Investasi Rp2,24 Triliun"
+    }
+   ]
+  },
+  {
+   "id": "f3dbe16b92fd",
+   "title": "Harga CPO Rebound, Tekanan Stok Membayangi",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga CPO Rebound, Tekanan Stok Membayangi. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T14:52:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-rebound-tekanan-stok-membayangi",
+     "title": "Harga CPO Rebound, Tekanan Stok Membayangi"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T14:52:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPY0tYS201VmdqbG9IVGllX0RRSVk0X3MyTUQwdDM2TElOTjVkdTBsbmJZdzFJMWRrVFd2MFloQXZmZ0NpOWw0dmZxX0lBV2JnR0hvTzg5cXZ3VlZKdENYSWY3MWZ6Q1VWUnN0NlIyYTM0TEhkTm9nenh0YVU0NHZxMWhSOVBrUlnSAYwBQVVfeXFMTXNjS0NzN2NoRFlDbUtPRkFIdTBUeDM4WjdNUHVYZGdNdFhWRDdBZEg4eW5iRUVWTXg2Q1VJaTJmWHl5WGFEN21BQ2lNa2J1WnpZRHkzRWN4eU8zVzVRTjl3bXpHQzNfMzRBQzhXZllBV3JJYmpxYzJNSXJURm02SVRPdy1jTXVUUDdQc2U?oc=5",
+     "title": "Harga CPO Rebound, Tekanan Stok Membayangi"
+    }
+   ]
+  },
+  {
+   "id": "b53f7bb2d837",
+   "title": "Lima Bulan Penentu Pasar Saham Indonesia, Berapa Peluang Hindari Status Standalone?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Lima Bulan Penentu Pasar Saham Indonesia, Berapa Peluang Hindari Status Standalone? (Foto: Shutterstock)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T10:41:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/lima-bulan-penentu-pasar-saham-indonesia-berapa-peluang-hindari-status-standalone",
+     "title": "Lima Bulan Penentu Pasar Saham Indonesia, Berapa Peluang Hindari Status Standalone?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T10:41:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeV91dzlMbnBCOVdKdkY0QklVY3ZCLXNHeEZLc25HaXB2ZFNhdDlIcGVCZTk4OS04QVQ5OEFDcW9YU3NpZHQ5OUNITlRWRjc3c3FUdWY1WlhFWjFVTDVibzF1anBDRXN5WGVWTGtyWmpJc2pLMVZrcXdLX1JFdTg0cVN5eUFqa3BXNWt3c2NBaE1PSWZzSVprdXlFYWlzVnI2VmRVQkZERXpUVFFIdjVaUXh1Z1NQWGNOMlN4aNIBwgFBVV95cUxPaXpMeW9SczJsVDBWOWVMTkZnUENBazlmSXpRQUxnTzB2cmhuTm9yX2ozSU44OFlCZDhJU0gxQkEtUGFBU0lMWHBBTU1KVVRkam92NjRzSHJjNFVST1p0ZG96SHltS3drT3pXTFZDZXp0WjhKWmI1dmszcjJuczhrWGltVkp0ak01TmZxaVZJSVNTVEFTbVBnRGdCVVQwdmV6bk9JNGpHRk5JMUtYdjhab3JYMzRkNmRObEpsaHkwS2h4QQ?oc=5",
+     "title": "Lima Bulan Penentu Pasar Saham Indonesia, Berapa Peluang Hindari Status Standalone?"
     }
    ]
   },
@@ -1652,28 +1987,6 @@
    ]
   },
   {
-   "id": "780ea06d8ba4",
-   "title": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T19:50:00+07:00",
-     "url": "https://www.idxchannel.com/economics/rosan-roeslani-bicara-pengganti-pandu-sjahrir-di-danantara",
-     "title": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-08T19:50:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNSWVVUUlBT0xJTU5ha29saWZzY29YcGZycDVnRHdZT3dUXzFpdVcyZWQ1d1ZsOHhVdzRmNFNLMFhTbjQtV2tUQ0NZUUlDWHJSbi1sT3JvOGdURGlPektJc1dtejhMbTh6NTNWZDg3dWY0QldhRFNJanFzRWloMTlOYW05YUszTDczMXFaT1lSN0tsanczQjV2SWlVa9IBoAFBVV95cUxOMnpHcGRlRDBuNWQwTlBJSmlmTXRxUDBWSkhvYjZSd21Fa3laTGFON3ZMN1ZfUUFFbWFLQ1BuWXJoODM4anh5dnRCVllwUHRESVZUdjdlaS1jdGpydWdfVElMaWZwTnFZLTBhZGdhNnBOc3JaS0MwT0xEdWhoSFZqMWFZYk1CMjhSdmRfcFVvLTJNYW5vTG15bE9MMFRLR2NW?oc=5",
-     "title": "Rosan Roeslani Bicara Pengganti Pandu Sjahrir di Danantara"
-    }
-   ]
-  },
-  {
    "id": "596ace208379",
    "title": "Daya Intiguna Yasa (MDIY) Yakin Target Ekspansi 270 Toko Tahun Ini Tercapai",
    "category": "Aksi korporasi",
@@ -1688,24 +2001,6 @@
      "time": "2026-12-09T17:46:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUWZuUFhtMjc2WklIa3l5dHd2WEgxWHIteXQzck9JYl9rNk8wTkoxQmNsek9oMXRrT0FyUFluVzB6MnpjMGxmNnJ6WkJnTHM1RlFRVDVNelg3TmxFS2RJdjZMV2hSNG1QSnhSMVNQTXVQb29QcWVELUZ6MVdMVHdRZ1NKbTIxZG5JYTI1U2VqazJma2JQMS1OOEpPemwzcE4ydDJ2V3hqUnYtR0FfQlHSAaYBQVVfeXFMT2pBbjdhU1ZNNUxPNEtNU0NOV2dKX0pMdThRMjNZc0NCR1FxQ1hMUEZCUzVmaUpNa1RxR2MzcnU0b1dVOEhuTkFLd0cyaEUwTWJJbkNLa1lYdm5XbUsyZGRwTnRpLWZGbHRydlRaM193YmJWYmdkRk9MUEgtbTZyS3RzSWxrVXVDQmlVNWxzX1B5ZWl2ZzFPU0g1Q0ZYaWR5aDVCanBOQQ?oc=5",
      "title": "Daya Intiguna Yasa (MDIY) Yakin Target Ekspansi 270 Toko Tahun Ini Tercapai"
-    }
-   ]
-  },
-  {
-   "id": "e525dbb8193e",
-   "title": "Catat Jadwal Stock Split Prodia (PRDA) 1:5",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PRDA"
-   ],
-   "summary": "Catat Jadwal Stock Split Prodia (PRDA) 1:5 (Foto: dok PRDA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T17:06:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/catat-jadwal-stock-split-prodia-prda-15",
-     "title": "Catat Jadwal Stock Split Prodia (PRDA) 1:5"
     }
    ]
   },
@@ -2153,24 +2448,6 @@
    ]
   },
   {
-   "id": "1dfd906b6440",
-   "title": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan",
-   "category": "Regulasi",
-   "tickers": [
-    "PLTN"
-   ],
-   "summary": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T17:05:00+07:00",
-     "url": "https://www.idxchannel.com/economics/ri-siapkan-pltn-500-mw-hingga-2034-regulasi-hingga-sdm-masih-jadi-tantangan",
-     "title": "RI Siapkan PLTN 500 MW hingga 2034, Regulasi hingga SDM Masih Jadi Tantangan"
-    }
-   ]
-  },
-  {
    "id": "b8eb22b40a35",
    "title": "OJK: Dana Masuk Reksadana Mencapai Rp 16,28 Triliun pada November 2026",
    "category": "Regulasi",
@@ -2231,22 +2508,6 @@
      "time": "2026-12-09T13:35:33+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261209115212-17-792331/daftar-emiten-disanksi-ojk-november-2026-imbas-goreng-saham-lapkeu",
      "title": "Daftar Emiten Disanksi OJK November 2026 Imbas Goreng Saham-Lapkeu"
-    }
-   ]
-  },
-  {
-   "id": "fd4fc9c1788c",
-   "title": "BEI Ungkap Sejumlah Tolok Ukur Keberhasilan Reformasi Pasar Modal",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI Ungkap Sejumlah Tolok Ukur Keberhasilan Reformasi Pasar Modal. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T13:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-ungkap-sejumlah-tolok-ukur-keberhasilan-reformasi-pasar-modal",
-     "title": "BEI Ungkap Sejumlah Tolok Ukur Keberhasilan Reformasi Pasar Modal"
     }
    ]
   },
@@ -2763,22 +3024,6 @@
    ]
   },
   {
-   "id": "5083b64805b5",
-   "title": "Pertamina Temukan Cadangan Gas, SKK Migas Optimistis Target Lifting 2026 Tercapai",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Pertamina Temukan Cadangan Gas Baru, SKK Migas Optimistis Target Lifting 2026 Tercapai. (Foto: Dok. SKK Migas)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T14:52:00+07:00",
-     "url": "https://www.idxchannel.com/economics/pertamina-temukan-cadangan-gas-skk-migas-optimistis-target-lifting-2026-tercapai",
-     "title": "Pertamina Temukan Cadangan Gas, SKK Migas Optimistis Target Lifting 2026 Tercapai"
-    }
-   ]
-  },
-  {
    "id": "9561b2803198",
    "title": "Penjualan Listrik Arkora Hydro (ARKO) Melonjak 61,9% Hingga Kuartal III-2026",
    "category": "Kinerja",
@@ -2833,24 +3078,6 @@
    ]
   },
   {
-   "id": "b49f4a31c816",
-   "title": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan",
-   "category": "Kinerja",
-   "tickers": [
-    "BUAT"
-   ],
-   "summary": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan. (Foto Tangguh/IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T12:12:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/permintaan-minyak-atsiri-besar-buat-dinilai-punya-prospek-pertumbuhan-bisnis-menjanjikan",
-     "title": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan"
-    }
-   ]
-  },
-  {
    "id": "968f7bd428fb",
    "title": "Perang Bunga Bayangi Prospek Laba Big Banks pada 2027",
    "category": "Kinerja",
@@ -2863,24 +3090,6 @@
      "time": "2026-12-09T11:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdWVOaE1sa2E5OV9RcTFpLTlKbmFIc3RrUXZ6bUgtSVdyWmRyXzVyMVltZE9zQlVCSjlDWXJOWW00alpUcUpCUV91bFlreW9NV01yWmF3QTdRMDhWY0x6Q2JKQXJ0Wmw5SkZDVFJ2SjM4ZDdLUkJTOVhWMlFwMk92ZEtqRGlHR1dRUGNJZVR5X2FncDdQbERKa2c4ZDZXVWxoblhGVDl0V0JfcXc?oc=5",
      "title": "Perang Bunga Bayangi Prospek Laba Big Banks pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "44a93e48be30",
-   "title": "Saham BUAT Diborong Investor, Oversubscribed Lebih dari 11 Kali",
-   "category": "Kinerja",
-   "tickers": [
-    "BUAT"
-   ],
-   "summary": "Saham BUAT Diborong Investor, Oversubscribed Lebih dari 11 Kali. (Foto: Tangguh Yudha/iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T11:12:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/saham-buat-diborong-investor-oversubscribed-lebih-dari-11-kali",
-     "title": "Saham BUAT Diborong Investor, Oversubscribed Lebih dari 11 Kali"
     }
    ]
   },
@@ -3489,22 +3698,6 @@
    ]
   },
   {
-   "id": "6a98b6c68e3c",
-   "title": "Bukan Cuma Pangkas Tarif, IEU-CEPA Bidik Investasi Rp2,24 Triliun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bukan Cuma Pangkas Tarif, IEU-CEPA Bidik Investasi Rp2,24 Triliun (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T16:08:00+07:00",
-     "url": "https://www.idxchannel.com/economics/bukan-cuma-pangkas-tarif-ieu-cepa-bidik-investasi-rp224-triliun",
-     "title": "Bukan Cuma Pangkas Tarif, IEU-CEPA Bidik Investasi Rp2,24 Triliun"
-    }
-   ]
-  },
-  {
    "id": "ad3744591fec",
    "title": "Trump Sebut Ekonomi AS Bisa Tumbuh 25 Persen Jika The Fed Pangkas Suku Bunga",
    "category": "Makro",
@@ -3661,22 +3854,6 @@
      "time": "2026-12-09T15:10:39+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRFNyaVhXNTl0TU43SUtsNHRTR2phck1Fa2U2bThPWGtIdEU4MDFNZmtSRFRDLTFFX3JWTjJVNmJpUTdIOEpIbDZ5RU56eEduLW1tT1VmdHZ1MXVaYzVyZS1nbjBDSjJ4NzVRS0ZEcVF6OHJCbW1hVGtObzlzLUQyai1xNDhnMVFpendJTm12Z1kwTlV6T29aLVIxQ1g1WkRn0gGaAUFVX3lxTFAyQU5udjBUQVE4M1k0dkRleFlRTFZvS3hKRy1TZ24yZjg1aGpkQjE3VWhFZXdFZlRCYWNJc202Y1Z3anpqalhwVEpiZ1pibFV1bFJlZVBrQ2x5WUhhU0dReVViX2FWaF91bVlrZkdlcE9NQXdKLXd1Tk5iTkdoMWIxZUVuNy01Y18zVWZBbXRidGlMLWZvNGZuNnc?oc=5",
      "title": "Mau Susun APBN, Pemerintah Kini Wajib Mengacu Data Dasar Nasional"
-    }
-   ]
-  },
-  {
-   "id": "f3dbe16b92fd",
-   "title": "Harga CPO Rebound, Tekanan Stok Membayangi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga CPO Rebound, Tekanan Stok Membayangi. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T14:52:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-rebound-tekanan-stok-membayangi",
-     "title": "Harga CPO Rebound, Tekanan Stok Membayangi"
     }
    ]
   },
@@ -3939,22 +4116,6 @@
    ]
   },
   {
-   "id": "b53f7bb2d837",
-   "title": "Lima Bulan Penentu Pasar Saham Indonesia, Berapa Peluang Hindari Status Standalone?",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Lima Bulan Penentu Pasar Saham Indonesia, Berapa Peluang Hindari Status Standalone? (Foto: Shutterstock)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T10:41:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/lima-bulan-penentu-pasar-saham-indonesia-berapa-peluang-hindari-status-standalone",
-     "title": "Lima Bulan Penentu Pasar Saham Indonesia, Berapa Peluang Hindari Status Standalone?"
-    }
-   ]
-  },
-  {
    "id": "7d2397fed14e",
    "title": "BI Ramal Ekonomi Dunia Melambat, Inflasi Global Tembus 4,6%",
    "category": "Makro",
@@ -4145,22 +4306,6 @@
      "time": "2026-12-09T08:32:59+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBZSGRPelBvaWZlSVRZTzBLN1I3U0hjNjBGOHBXOFpDb0xDU0ZQXzdKOHVDM1FQeXBLc0tBUGZOMXRZdEN4RE5oM3VYdXFmS1RRcm5kS0gzaXRETWJ5UjBZUjBUTlJ4dw?oc=5",
      "title": "Investor Ragu Usai Diguncang DeepSeek, Raksasa Teknologi AS Membela Diri"
-    }
-   ]
-  },
-  {
-   "id": "8313f886fcc6",
-   "title": "Penambang Usul Relaksasi RKAB Batu Bara 2027, Singgung Risiko PHK",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pengusaha sektor pertambangan meminta Kementerian ESDM mengkaji ulang besaran kuota produksi dalam RKAB batu bara 2027.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T08:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130124/penambang-usul-relaksasi-rkab-batu-bara-2027-singgung-risiko-phk",
-     "title": "Penambang Usul Relaksasi RKAB Batu Bara 2027, Singgung Risiko PHK"
     }
    ]
   }
