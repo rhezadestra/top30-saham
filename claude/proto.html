@@ -5767,6 +5767,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   $("rs-tickers").addEventListener("click", (e) => { const b = e.target.closest(".tk-chip"); if (!b) return; rsTicker = rsTicker === b.dataset.tk ? null : b.dataset.tk; renderResearch(); });
   // ===== Buat riset (Claude Opus 5.5) + riwayat =====
   const RESEARCH_TRIGGER = "trig_01MGXsQbx3czZuv7WJofdtF2";
+  const KIND_KEY = "destranomic.risetKind";
+  const readKind = () => { try { return JSON.parse(localStorage.getItem(KIND_KEY) || "{}") || {}; } catch (e) { return {}; } };
+  const setKind = (k, v) => { try { const o = readKind(); if (v) o[k] = v; else delete o[k]; localStorage.setItem(KIND_KEY, JSON.stringify(o)); } catch (e) {} };
   const PENDING_KEY = "top30.risetPending", HID_KEY = "destranomic.hiddenReports";
   let HID = []; try { HID = JSON.parse(localStorage.getItem(HID_KEY) || "[]") || []; } catch (e) { HID = []; }
   const hidSave = () => { try { localStorage.setItem(HID_KEY, JSON.stringify(HID)); } catch (e) {} };
@@ -5966,7 +5969,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (histPage > pages) histPage = pages; if (histPage < 1) histPage = 1;
     const from = (histPage - 1) * PER, to = from + PER;
     const pendArr = pendAll.map((k) => [k, pend[k]]);
-    const p = pendArr.slice(from, to).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Research in progress…</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
+    const p = pendArr.slice(from, to).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>' + (readKind()[k] === "update" ? "Updating report…" : "Research in progress…") + '</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
       '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p>' +
       '<div class="hist-btns">' + (pcAsk === k ? '<span class="pc-q">Cancel this research? This stops the running research.</span><button class="btn" type="button" data-pcyes="' + esc(k) + '">Yes, cancel</button><button class="btn ghost" type="button" data-pckeep>Keep</button>' : '<button class="btn ghost" type="button" data-pcancel="' + esc(k) + '">Cancel research</button>') + '</div></div>').join("");
     const items = sorted.slice(Math.max(0, from - pn), Math.max(0, to - pn)).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(atLabel(it)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
@@ -6163,7 +6166,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     try {
       const t0 = Date.now(); // penanda unik run ini, dipakai untuk pembatalan
       await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: RESEARCH_TRIGGER, text: "KODE: " + k + " #" + t0 }, { cache: false });
-      pend[k] = t0; writePending(pend); renderHistory();
+      pend[k] = t0; writePending(pend); setKind(k, ""); renderHistory();
       rsMsg(k + " research started. Usually 15–30 min; the report will appear in Research History.", "ok");
     } catch (err) {
       const code = err && err.code;
@@ -6186,7 +6189,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     try {
       const t0 = Date.now();
       await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: RESEARCH_TRIGGER, text: "PERBARUI: " + id + " #" + t0 }, { cache: false });
-      pend[k] = t0; writePending(pend); upAsk = null; renderHistory();
+      pend[k] = t0; writePending(pend); setKind(k, "update"); upAsk = null; renderHistory();
       rsMsg(k + " update started. Usually 15–30 min; the report keeps its place and shows the new date when done. You can cancel it while in progress.", "ok");
     } catch (err) {
       upAsk = null; renderHistory();
@@ -6324,7 +6327,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const left = Math.ceil((EST_MS - e) / 60000);
       el.querySelector(".pbar i").style.width = pct + "%";
       el.querySelector(".ppct").textContent = pct + "%";
-      el.querySelector(".peta").textContent = left > 1 ? "About " + left + " min left." : left === 1 ? "About 1 min left." : "Almost done, finalizing the report…";
+      const used = Math.floor(e / 60000);
+      el.querySelector(".peta").textContent = "Running " + used + " min · " + (left > 1 ? "about " + left + " min left" : left === 1 ? "about 1 min left" : "almost done, finalizing the report") + ". Percent is an estimate from typical duration.";
     });
   }
   $("view-report").addEventListener("click", (e) => {
