@@ -329,6 +329,18 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .lf span { font-size: 12px; color: var(--ink-2); }
 .lf .cnt { font-family: var(--font-data); font-size: 12px; color: var(--accent); }
 .lf[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.lf-add { border-style: dashed; align-content: center; color: var(--accent); }
+.lf-add b svg { width: 16px; height: 16px; }
+.lf .lf-n { font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; }
+.lf-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lf-head h3 { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
+.lf-head .btn, .lf-del .btn, .lf-new .btn { padding: 5px 10px; font-size: 12.5px; }
+.lf-new { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lf-new input { flex: 1 1 160px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; }
+.lf-new input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lf-err { flex-basis: 100%; margin: 0; font-size: 12.5px; color: var(--down, #C62828); }
+.lf-del { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.lf-del span { flex: 1 1 200px; }
 .lf-open { border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; background: var(--surface); }
 .lf-open h3 { margin: 0; font-family: var(--font-display); font-size: 15px; }
 .lf-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; }
@@ -2329,7 +2341,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 <div class="dl-pop" id="bm-pop" hidden role="dialog" aria-modal="true" aria-labelledby="bm-title">
   <div class="dl-box">
     <h3 id="bm-title">Save to folder</h3>
-    <p class="hint" id="bm-sub">Which Peter Lynch category fits this stock?</p>
+    <p class="hint" id="bm-sub">Choose a folder, or create a new one.</p>
     <div id="bm-opts" style="display:grid;gap:8px"></div>
     <button class="btn ghost" type="button" data-bmremove hidden style="width:100%">Remove from folder</button>
     <button class="btn ghost" type="button" data-bmclose style="width:100%">Cancel</button>
@@ -6062,43 +6074,66 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const d = e.target.closest("[data-dlmenu]"); if (d) { openDl(d.dataset.dlmenu); return; }
     const pgb = e.target.closest("[data-pg]"); if (pgb && !pgb.disabled) { histPage = Number(pgb.dataset.pg); renderHistory(); const h = $("rs-history"); if (h) h.scrollIntoView({ block: "start" }); return; }
     const bm = e.target.closest("[data-bm]"); if (bm) { openBm(bm.dataset.bm); return; }
-    const lf = e.target.closest("[data-lf]"); if (lf) { lyOpen = lyOpen === lf.dataset.lf ? null : lf.dataset.lf; renderLynch(); return; }
+    const lf = e.target.closest("[data-lf]"); if (lf) { lyOpen = lyOpen === lf.dataset.lf ? null : lf.dataset.lf; fdAdding = fdRen = fdDel = false; renderLynch(); return; }
+    if (e.target.closest("[data-fnew]")) { fdAdding = !fdAdding; fdRen = fdDel = false; renderLynch(); return; }
+    if (e.target.closest("[data-fren]")) { fdRen = true; fdDel = false; renderLynch(); return; }
+    if (e.target.closest("[data-fdel]")) { fdDel = true; renderLynch(); return; }
+    if (e.target.closest("[data-fcancel]")) { fdAdding = fdRen = fdDel = false; renderLynch(); return; }
+    if (e.target.closest("[data-fdelok]")) { const id = lyOpen; FD.f = FD.f.filter((x) => x.id !== id); Object.keys(LY).forEach((k) => { if (LY[k] === id) delete LY[k]; }); lySave(); lyOpen = null; fdDel = false; renderHistory(); return; }
     const un = e.target.closest("[data-lyrm]"); if (un) { delete LY[un.dataset.lyrm]; lySave(); renderHistory(); return; }
 
   });
-  // Folder 6 kategori saham ala Peter Lynch (disimpan di browser ini).
-  const LYNCH = [
-    { id: "slow", n: "Slow Growers", d: "Large, mature, grows slowly; often pays steady dividends." },
-    { id: "stalwart", n: "Stalwarts", d: "Big, solid companies growing about 10–12% a year." },
-    { id: "fast", n: "Fast Growers", d: "Small, aggressive companies growing 20–25% a year." },
-    { id: "cyclical", n: "Cyclicals", d: "Profits rise and fall with the economy or commodity prices." },
-    { id: "turnaround", n: "Turnarounds", d: "Troubled companies that may recover." },
-    { id: "asset", n: "Asset Plays", d: "Hold valuable assets the market overlooks." }];
-  const lyName = (id) => (LYNCH.find((c) => c.id === id) || {}).n || id;
-  const LY_KEY = "destranomic.lynch";
+  // Folder buatan sendiri di My Research List (nama bebas, tersimpan di browser ini).
+  const FD_KEY = "destranomic.folders", LY_KEY = "destranomic.lynch", FD_MAX = 30, FD_LEN = 40;
   const FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>';
-  let LY = {}; try { LY = JSON.parse(localStorage.getItem(LY_KEY) || "{}") || {}; } catch (e) { LY = {}; }
-  const lySave = () => { try { localStorage.setItem(LY_KEY, JSON.stringify(LY)); } catch (e) {} };
-  let lyOpen = null;
+  let FD = { f: [] }, LY = {}; // FD.f = [{id, n}], LY = idLaporan -> idFolder
+  try { const j = JSON.parse(localStorage.getItem(FD_KEY) || "null"); if (j && Array.isArray(j.f)) { FD.f = j.f; LY = j.m || {}; } else {
+    // Migrasi satu kali: laporan yang dulu tersimpan di folder bawaan dipertahankan sebagai folder biasa.
+    const old = JSON.parse(localStorage.getItem(LY_KEY) || "{}") || {}, nm = { slow: "Slow Growers", stalwart: "Stalwarts", fast: "Fast Growers", cyclical: "Cyclicals", turnaround: "Turnarounds", asset: "Asset Plays" };
+    Object.keys(old).forEach((r) => { const c = old[r]; if (!nm[c]) return; if (!FD.f.some((x) => x.id === "m-" + c)) FD.f.push({ id: "m-" + c, n: nm[c] }); LY[r] = "m-" + c; }); } } catch (e) { FD = { f: [] }; LY = {}; }
+  const lySave = () => { try { localStorage.setItem(FD_KEY, JSON.stringify({ f: FD.f, m: LY })); } catch (e) {} };
+  const lyName = (id) => (FD.f.find((c) => c.id === id) || {}).n || "";
+  const fdCount = (id) => Object.values(LY).filter((v) => v === id).length;
+  let lyOpen = null, fdAdding = false, fdRen = false, fdDel = false;
+  // Buat folder baru; mengembalikan {id} atau {err}.
+  function fdCreate(raw) {
+    const n = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!n) return { err: "Enter a folder name." };
+    if (n.length > FD_LEN) return { err: "Folder name is too long (max " + FD_LEN + " characters)." };
+    if (FD.f.some((x) => x.n.toLowerCase() === n.toLowerCase())) return { err: "A folder with this name already exists." };
+    if (FD.f.length >= FD_MAX) return { err: "Folder limit reached." };
+    const id = "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); FD.f.push({ id, n }); lySave(); return { id };
+  }
+  const fdForm = (attr, val, btn) => '<form class="lf-new" ' + attr + ' autocomplete="off"><input type="text" name="n" maxlength="' + FD_LEN + '" value="' + esc(val || "") + '" placeholder="Folder name" aria-label="Folder name" required><button class="btn" type="submit">' + btn + '</button><button class="btn ghost" type="button" data-fcancel>Cancel</button><p class="lf-err" role="alert" hidden></p></form>';
   function renderLynch() {
     const g = $("rs-lynch"); if (!g) return;
     const items = RISET.items || [];
-    for (const id of Object.keys(LY)) if (items.length && !items.some((x) => x.id === id)) delete LY[id];
-    g.innerHTML = LYNCH.map((c) => { const n = Object.values(LY).filter((v) => v === c.id).length;
-      return '<button class="lf" type="button" data-lf="' + c.id + '" aria-expanded="' + (lyOpen === c.id) + '"><b>' + FOLDER + esc(c.n) + '</b><span>' + esc(c.d) + '</span><span class="cnt">' + n + (n === 1 ? " report" : " reports") + "</span></button>"; }).join("");
-    const box = $("rs-lynch-open"); if (!lyOpen) { box.innerHTML = ""; return; }
-    const list = items.filter((x) => LY[x.id] === lyOpen);
-    box.innerHTML = '<div class="lf-open" style="margin-top:8px"><h3>' + esc(lyName(lyOpen)) + "</h3>" + (list.length ? list.map((x) =>
-      '<div class="lf-row"><span class="tk">' + esc(x.kode) + "</span><b>" + esc(x.nama || x.kode) + '</b><button class="btn" type="button" data-open="' + esc(x.id) + '">Open</button><button class="btn ghost" type="button" data-lyrm="' + esc(x.id) + '">Remove</button></div>').join("")
-      : '<p class="hint" style="margin:0">No reports yet. Tap the bookmark icon on a report in Research History.</p>') + "</div>";
+    for (const id of Object.keys(LY)) if ((items.length && !items.some((x) => x.id === id)) || !lyName(LY[id])) delete LY[id];
+    if (lyOpen && !lyName(lyOpen)) lyOpen = null;
+    g.innerHTML = FD.f.map((c) => { const n = fdCount(c.id);
+      return '<button class="lf" type="button" data-lf="' + c.id + '" aria-expanded="' + (lyOpen === c.id) + '"><b>' + FOLDER + "<span class=\"lf-n\">" + esc(c.n) + '</span></b><span class="cnt">' + n + (n === 1 ? " report" : " reports") + "</span></button>"; }).join("") +
+      '<button class="lf lf-add" type="button" data-fnew aria-expanded="' + fdAdding + '"><b>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create folder</b></button>';
+    const box = $("rs-lynch-open"); let h = "";
+    if (fdAdding) h += '<div class="lf-open" style="margin-top:8px"><h3>New folder</h3>' + fdForm("data-fform=\"new\"", "", "Create") + "</div>";
+    else if (!FD.f.length) h += '<p class="hint" style="margin:8px 0 0">No folders yet. Tap Create folder, name it anything, then use the bookmark icon on a report in Research History to save it here.</p>';
+    if (lyOpen && !fdAdding) {
+      const list = items.filter((x) => LY[x.id] === lyOpen);
+      h += '<div class="lf-open" style="margin-top:8px">' + (fdRen ? fdForm("data-fform=\"ren\"", lyName(lyOpen), "Save") : '<div class="lf-head"><h3>' + esc(lyName(lyOpen)) + '</h3><button class="btn ghost" type="button" data-fren>Rename</button><button class="btn ghost" type="button" data-fdel>Delete folder</button></div>') +
+        (fdDel ? '<div class="lf-del" role="alert"><span>Delete this folder? Reports inside are not deleted, only removed from the folder.</span><button class="btn" type="button" data-fdelok>Delete</button><button class="btn ghost" type="button" data-fcancel>Cancel</button></div>' : "") +
+        (list.length ? list.map((x) => '<div class="lf-row"><span class="tk">' + esc(x.kode) + "</span><b>" + esc(x.nama || x.kode) + '</b><button class="btn" type="button" data-open="' + esc(x.id) + '">Open</button><button class="btn ghost" type="button" data-lyrm="' + esc(x.id) + '">Remove</button></div>').join("")
+        : '<p class="hint" style="margin:0">No reports yet. Tap the bookmark icon on a report in Research History.</p>') + "</div>";
+    }
+    box.innerHTML = h; const inp = box.querySelector("input"); if (inp && (fdAdding || fdRen)) inp.focus();
   }
   function openBm(id) {
     const it = (RISET.items || []).find((x) => x.id === id); if (!it) return;
     const pop = $("bm-pop"); pop.dataset.id = id;
     $("bm-title").textContent = "Save " + it.kode + " to folder";
-    $("bm-opts").innerHTML = LYNCH.map((c) => '<button class="dl-opt" type="button" data-bmcat="' + c.id + '"' + (LY[id] === c.id ? ' style="border-color:var(--accent);background:var(--accent-soft)"' : "") + "><b>" + esc(c.n) + (LY[id] === c.id ? " ✓" : "") + "</b><span>" + esc(c.d) + "</span></button>").join("");
+    $("bm-sub").textContent = FD.f.length ? "Choose a folder, or create a new one." : "Create your first folder to save this report.";
+    $("bm-opts").innerHTML = FD.f.map((c) => '<button class="dl-opt" type="button" data-bmcat="' + c.id + '"' + (LY[id] === c.id ? ' style="border-color:var(--accent);background:var(--accent-soft)"' : "") + "><b>" + esc(c.n) + (LY[id] === c.id ? " ✓" : "") + "</b><span>" + fdCount(c.id) + (fdCount(c.id) === 1 ? " report" : " reports") + "</span></button>").join("") + fdForm("data-fform=\"bm\"", "", "Create and save");
+    pop.querySelector("[data-fcancel]").hidden = true;
     pop.querySelector("[data-bmremove]").hidden = !LY[id];
-    pop.hidden = false; pop.querySelector("[data-bmcat]").focus();
+    pop.hidden = false; (pop.querySelector("[data-bmcat]") || pop.querySelector("input")).focus();
   }
   const closeBm = () => { $("bm-pop").hidden = true; };
   $("bm-pop").addEventListener("click", (e) => {
@@ -6109,6 +6144,17 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (e.target === $("bm-pop") || e.target.closest("[data-bmclose]")) closeBm();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("bm-pop").hidden) closeBm(); });
+  // Form nama folder: buat baru (daftar / popup simpan) atau ganti nama.
+  document.addEventListener("submit", (e) => {
+    const f = e.target.closest("[data-fform]"); if (!f) return; e.preventDefault();
+    const kind = f.dataset.fform, v = f.elements.n.value, er = f.querySelector(".lf-err"), fail = (m) => { er.textContent = m; er.hidden = false; f.elements.n.focus(); };
+    if (kind === "ren") { const n = v.replace(/\s+/g, " ").trim(); if (!n) return fail("Enter a folder name."); if (n.length > FD_LEN) return fail("Folder name is too long (max " + FD_LEN + " characters).");
+      if (FD.f.some((x) => x.id !== lyOpen && x.n.toLowerCase() === n.toLowerCase())) return fail("A folder with this name already exists.");
+      FD.f.find((x) => x.id === lyOpen).n = n; lySave(); fdRen = false; renderLynch(); renderHistory(); return; }
+    const r = fdCreate(v); if (r.err) return fail(r.err);
+    if (kind === "bm") { const id = $("bm-pop").dataset.id; LY[id] = r.id; lySave(); closeBm(); lyOpen = r.id; fdAdding = false; renderHistory(); return; }
+    fdAdding = false; lyOpen = r.id; renderLynch();
+  });
 
   // Perkiraan kemajuan dari lama berjalan (riset biasanya ±20 menit); berhenti di 95% sampai laporan benar-benar masuk.
   const EST_MS = 20 * 60000;
@@ -6311,7 +6357,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     ["Slow Growers", "Pertumbuhan Lambat"], ["Stalwarts", "Stalwart"], ["Fast Growers", "Pertumbuhan Cepat"], ["Cyclicals", "Siklikal"], ["Turnarounds", "Pemulihan"], ["Asset Plays", "Aset Terpendam"],
     ["Large, mature, grows slowly; often pays steady dividends.", "Besar, matang, tumbuh lambat; sering membayar dividen stabil."], ["Big, solid companies growing about 10–12% a year.", "Perusahaan besar dan solid yang tumbuh sekitar 10–12% per tahun."], ["Small, aggressive companies growing 20–25% a year.", "Perusahaan kecil dan agresif yang tumbuh 20–25% per tahun."],
     ["Profits rise and fall with the economy or commodity prices.", "Laba naik turun mengikuti ekonomi atau harga komoditas."], ["Troubled companies that may recover.", "Perusahaan bermasalah yang bisa pulih."], ["Hold valuable assets the market overlooks.", "Memiliki aset berharga yang terabaikan pasar."],
-    ["Which Peter Lynch category fits this stock?", "Kategori Peter Lynch mana yang cocok untuk saham ini?"], ["Save to folder", "Simpan ke folder"], ["Remove from folder", "Hapus dari folder"], ["Price alerts (coming soon)", "Peringatan harga (segera hadir)"],
+    ["Save to folder", "Simpan ke folder"], ["Create folder", "Buat folder"], ["New folder", "Folder baru"], ["Folder name", "Nama folder"], ["Create", "Buat"], ["Create and save", "Buat dan simpan"], ["Rename", "Ganti nama"], ["Delete folder", "Hapus folder"], ["Choose a folder, or create a new one.", "Pilih folder, atau buat yang baru."], ["Create your first folder to save this report.", "Buat folder pertama untuk menyimpan laporan ini."], ["Enter a folder name.", "Isi nama folder."], ["A folder with this name already exists.", "Folder dengan nama ini sudah ada."], ["Folder limit reached.", "Batas jumlah folder tercapai."], ["Delete this folder? Reports inside are not deleted, only removed from the folder.", "Hapus folder ini? Laporan di dalamnya tidak ikut terhapus, hanya dikeluarkan dari folder."], ["No folders yet. Tap Create folder, name it anything, then use the bookmark icon on a report in Research History to save it here.", "Belum ada folder. Ketuk Buat folder, beri nama bebas, lalu pakai ikon bookmark pada laporan di Riwayat Riset untuk menyimpannya di sini."], ["Remove from folder", "Hapus dari folder"], ["Price alerts (coming soon)", "Peringatan harga (segera hadir)"],
     ["Download Report", "Unduh Laporan"], ["Choose a file format.", "Pilih format file."], [".docx · editable", ".docx · dapat diedit"], [".pdf · ready to read and print", ".pdf · siap dibaca dan dicetak"], ["Word", "Word"],
     ["← Back to Research", "← Kembali ke Riset"], ["Indeks Harga Saham Gabungan", "Composite Stock Price Index"], ["Stock", "Saham"], ["Index", "Indeks"],
     // Psychology
