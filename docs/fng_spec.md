@@ -141,3 +141,13 @@ CATATAN IMPLEMENTASI (Destranomic)
   saham HANYA memakai indikator 2 (net foreign ±1 bulan terakhir, seluruh pasar). Indikator 1 (YTD) dan
   indikator 3 (harian 3 hari) TIDAK dipakai. Cari angka net foreign sebulan terbaru (mis. sebulan penuh
   terakhir atau 30 hari terakhir) dari berita yang mengutip data BEI.
+- KEPUTUSAN PENGGUNA (9 Des 2026): kelompok DOMESTIK DITAMBAH indikator 13, "Nilai transaksi IHSG (rata-rata harian BEI)".
+  Data: rata-rata nilai transaksi harian (RNTH) pekan bursa terakhir dari rilis mingguan BEI yang dikutip media (Bisnis.com,
+  Kontan, KabarBursa, Pasardana, Katadata), beserta RNTH 3 pekan sebelumnya (disebut di berita yang sama sebagai "pekan
+  sebelumnya"). Nilai harian satu hari hanya sebagai catatan di "reading" (angka tiap sumber bisa berbeda), tidak dipakai skor.
+  Skor memakai rasio = RNTH pekan terakhir ÷ rata-rata RNTH 3 pekan sebelumnya:
+    rasio < 0,60 → 20 | 0,60–0,85 → 35 | 0,85–1,15 → 50 | 1,15–1,50 → 65 | > 1,50 → 80.
+  Pengecualian arah: bila IHSG pekan itu turun ≥3% dan rasio ≥ 1,15 (volume naik karena jual panik), skor 30.
+  Tulis di value: RNTH pekan terakhir (periode) dan rasionya; di rule: rentang rasio yang dipakai. Total indikator: 11
+  (Asing 6, Domestik 4, Ritel & Kripto 1). Bila RNTH pekan terbaru belum terbit, pakai pekan terakhir yang ada
+  dengan stale true; bila tidak ada, score null.

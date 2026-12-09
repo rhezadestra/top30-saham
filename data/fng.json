@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-08",
- "generated_at": "2026-12-08T15:53:50+07:00",
+ "generated_at": "2026-12-09T12:53:11+07:00",
  "composite": {
-  "score": 32,
-  "score_raw": 31.75,
+  "score": 31,
+  "score_raw": 31.12,
   "zone": "Takut"
  },
  "weights": {
@@ -177,12 +177,38 @@
      "data_date": "2026-09-30",
      "stale": true,
      "zone": "Takut"
+    },
+    {
+     "name": "Nilai transaksi IHSG (rata-rata harian BEI)",
+     "value": "Rp11,82 T per hari (30 Nov–4 Des 2026); 0,78× rata-rata 3 pekan sebelumnya (Rp15,21 T)",
+     "score": 35,
+     "reading": "aktivitas naik 23,3% dari pekan sebelumnya (Rp9,59 T), tetapi masih sekitar 22% di bawah rata-rata 3 pekan sebelumnya (Rp23,70 T, Rp12,35 T, Rp9,59 T) saat IHSG sepekan naik 1,35%. Senin 7 Des nilai transaksi turun lagi ke sekitar Rp6,4–6,9 T (angka tiap sumber berbeda; tidak dipakai untuk skor)",
+     "rule": "rasio RNTH pekan terakhir ÷ rata-rata 3 pekan sebelumnya 0,60–0,85 → 35",
+     "source": "Bisnis.com (rilis mingguan BEI)",
+     "url": "https://market.bisnis.com/read/20261205/7/2027015/ihsg-sepekan-menguat-135-nilai-transaksi-harian-naik-jadi-rp1182-triliun",
+     "data_date": "2026-12-04",
+     "stale": false,
+     "also": [
+      {
+       "source": "Pasardana (rilis BEI, pekan 23–27 Nov: Rp9,587 T dari Rp12,35 T)",
+       "url": "https://pasardana.id/news/2026/11/28/data-sepekan-perdagangan-bei-kapitalisasi-pasar-tembus-rp8-972-triliun-meningkat-2-83-dibanding-pekan-sebelumnya"
+      },
+      {
+       "source": "Pasardana (rilis BEI, pekan 16–20 Nov: Rp12,347 T dari Rp23,698 T)",
+       "url": "https://pasardana.id/news/2026/11/20/data-sepekan-pedagangan-bei-kapitalisasi-pasar-mencapai-rp8-725-triliun-anjlok-3-56-dibanding-pekan-lalu"
+      },
+      {
+       "source": "Katadata (nilai transaksi 7 Des)",
+       "url": "https://katadata.co.id/finansial/bursa/6b1688d248e9a/ihsg-ditutup-turun-ke-level-5357-saham-emiten-tembakau-menguat"
+      }
+     ],
+     "zone": "Takut"
     }
    ],
-   "score_raw": 43.33,
-   "score": 43,
+   "score_raw": 41.25,
+   "score": 41,
    "zone": "Netral",
-   "n_used": 3
+   "n_used": 4
   },
   {
    "key": "ritel_kripto",
@@ -209,7 +235,7 @@
  ],
  "insight": [
   "Asing masih takut, tetapi arahnya terbelah: net sell saham menyusut ke Rp2,76 T pada November dan asing membeli SBN Rp26,16 T, sementara rupiah (Rp18.370/US$) masih dekat rekor terlemah dan yield SBN 10 tahun nyaris 8%, tertinggi sejak 2018.",
-  "Domestik lebih berperan sebagai peredam daripada penggerak: bank menambah SBN (+5,27% sejak akhir Oktober), tetapi belum ada data yang menunjukkan institusi domestik aktif menyerap saham big caps, dan emisi obligasi korporasi Jan–Sep turun 12,75% yoy.",
+  "Domestik lebih berperan sebagai peredam daripada penggerak: bank menambah SBN (+5,27% sejak akhir Oktober), tetapi belum ada data yang menunjukkan institusi domestik aktif menyerap saham big caps, dan emisi obligasi korporasi Jan–Sep turun 12,75% yoy; nilai transaksi harian BEI pekan 30 Nov–4 Des (Rp11,82 T) masih sekitar 22% di bawah rata-rata tiga pekan sebelumnya, tanda partisipasi yang belum pulih.",
   "Ritel & kripto: Crypto Fear & Greed Index di 6 (Ketakutan Ekstrem) per 7 Des 2026, turun dari 8 sehari sebelumnya dan 19 sepekan lalu. Sentimen risiko memburuk; indikator ini global, jadi hanya proksi untuk ritel Indonesia."
  ],
  "excluded": [
