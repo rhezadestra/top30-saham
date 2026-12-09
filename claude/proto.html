@@ -1622,6 +1622,8 @@ html.is-dark #gp-root::before { content: ""; position: absolute; inset: 180px 10
 @keyframes gw-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 .gw-svg .gp-pl.sel .gp-j { animation: gw-selj 1.4s ease-in-out infinite; }
 @keyframes gw-selj { 0%,100% { transform: translateY(-4px); filter: drop-shadow(0 0 6px rgba(111,207,176,.7)); } 50% { transform: translateY(-8px); filter: drop-shadow(0 0 14px rgba(111,207,176,.95)); } }
+.gw-svg .gw-holo { animation: gw-holo 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.23s); }
+@keyframes gw-holo { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
 .gw-svg .gp-ring { animation: gw-ring 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes gw-ring { 0%,100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
 .gw-svg .gp-ghost circle { animation: gw-ghost 2.4s ease-in-out infinite, gw-dash 8s linear infinite; }
@@ -6123,12 +6125,16 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function gpRect(u0, v0, u1, v1, n = 1) { const P = []; for (let i = 0; i <= n; i++) P.push(gpProj(u0 + ((u1 - u0) * i) / n, v0)); for (let i = 0; i <= n; i++) P.push(gpProj(u1, v0 + ((v1 - v0) * i) / n)); for (let i = 0; i <= n; i++) P.push(gpProj(u1 - ((u1 - u0) * i) / n, v1)); for (let i = 0; i <= n; i++) P.push(gpProj(u0, v1 - ((v1 - v0) * i) / n)); return P; }
   function gwPitch() {
     const st = [], N = 10;
-    for (let i = 0; i < N; i++) st.push('<polygon points="' + gpPoly(gpRect(0, i / N, 1, (i + 1) / N)) + '" fill="' + (i % 2 ? "#17503f" : "#134039") + '"/>');
-    const ln = 'fill="none" stroke="#d6efe8" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"';
+    for (let i = 0; i < N; i++) st.push('<polygon points="' + gpPoly(gpRect(0, i / N, 1, (i + 1) / N)) + '" fill="' + (i % 2 ? "#134039" : "#0d2c27") + '"/>');
+    const ln = 'fill="none" stroke="#6fcfb0" stroke-opacity=".9" stroke-width="1.7" stroke-linejoin="round" filter="url(#gw-neon)"';
     const circ = []; for (let a = 0; a <= 48; a++) { const t = (a / 48) * Math.PI * 2; circ.push(gpProj(0.5 + 0.13 * Math.cos(t), 0.5 + 0.1 * Math.sin(t))); }
     const near = gpProj(0, 0), nearR = gpProj(1, 0), gl = gpProj(0.43, 1), gr = gpProj(0.57, 1), gh = 22 * gl[2];
     const pitch = '<ellipse cx="380" cy="' + (near[1] + 26) + '" rx="380" ry="34" fill="url(#gp-sh)"/>' +
-      '<polygon points="' + gpPoly([near, nearR, [nearR[0], nearR[1] + 14], [near[0], near[1] + 14]]) + '" fill="#0d2c27"/>' + st.join("") +
+      '<polygon points="' + gpPoly([near, nearR, [nearR[0], nearR[1] + 14], [near[0], near[1] + 14]]) + '" fill="#0b121d"/><polyline points="' + gpPoly([[near[0], near[1] + 14], [nearR[0], nearR[1] + 14]]) + '" fill="none" stroke="#6fcfb0" stroke-opacity=".35" stroke-width="1.2"/>' + st.join("") +
+      '<defs><filter id="gw-neon" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="gw-hb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>' +
+      '<linearGradient id="gw-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b121d" stop-opacity=".55"/><stop offset=".55" stop-color="#6fcfb0" stop-opacity=".03"/><stop offset="1" stop-color="#6fcfb0" stop-opacity=".1"/></linearGradient>' +
+      '<linearGradient id="gw-jsd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>' +
+      '<polygon points="' + gpPoly(gpRect(0, 0, 1, 1, 8)) + '" fill="url(#gw-glass)"/>' +
       '<polygon points="' + gpPoly(gpRect(0, 0, 1, 1, 8)) + '" fill="url(#gp-vig)"/>' +
       '<polygon points="' + gpPoly(gpRect(0.02, 0.02, 0.98, 0.98, 8)) + '" ' + ln + "/>" +
       '<polyline points="' + gpPoly([gpProj(0.02, 0.5), gpProj(0.98, 0.5)]) + '" ' + ln + "/>" +
@@ -6151,7 +6157,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         let inner;
         if (tk) {
           const q = gwQuote(tk), pw = tk.length * 7.2 + 14, ly = r * 0.96 + 15, pct = q && q.pct;
-          inner = ring + '<ellipse cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 0.85).toFixed(1) + '" ry="' + (r * 0.22).toFixed(1) + '" fill="#000" fill-opacity=".35"/>' + gpShirt(role, r, jn[id]) +
+          inner = ring + '<g class="gw-holo"><ellipse cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 0.95).toFixed(1) + '" ry="' + (r * 0.27).toFixed(1) + '" fill="#6fcfb0" fill-opacity=".16"/><ellipse cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 1.1).toFixed(1) + '" ry="' + (r * 0.32).toFixed(1) + '" fill="none" stroke="#6fcfb0" stroke-width="2" filter="url(#gw-hb)"/><ellipse cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 1.1).toFixed(1) + '" ry="' + (r * 0.32).toFixed(1) + '" fill="none" stroke="#6fcfb0" stroke-opacity=".8" stroke-width="1.2"/></g>' +
+            '<g opacity=".2" transform="translate(0 ' + (r * 1.96).toFixed(1) + ') scale(1 -.5)" style="pointer-events:none">' + gpShirt(role, r) + '</g>' + gpShirt(role, r, jn[id]) + '<path d="' + GP_SHIRT + '" transform="scale(' + r.toFixed(2) + ')" fill="url(#gw-jsd)" style="pointer-events:none"/>' +
             '<g class="gp-lab"><rect x="' + (-pw / 2).toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="18" rx="9"/><text y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">' + tk + '</text><text class="gp-dc ' + (pct == null ? "flat" : pct > 0 ? "up" : pct < 0 ? "down" : "flat") + '" y="' + (ly + 21).toFixed(1) + '" text-anchor="middle">' + (pct == null ? (q ? "close" : "–") : (pct > 0 ? "▲ +" : pct < 0 ? "▼ −" : "● ") + gwN(Math.abs(pct), 2) + "%") + "</text></g>";
         } else {
           inner = ring + '<g class="gp-ghost"><circle r="' + r.toFixed(1) + '" fill="#d6efe8" fill-opacity="0.001" style="pointer-events:all" stroke="#d6efe8" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M-6 0H6M0 -6V6" stroke="#d6efe8" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></g>';
