@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T23:36:45+07:00",
+ "updated": "2026-12-09T23:45:45+07:00",
  "window": {
-  "start": "2026-12-08T23:36:45+07:00",
-  "end": "2026-12-09T23:36:45+07:00",
+  "start": "2026-12-08T23:45:45+07:00",
+  "end": "2026-12-09T23:45:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 193,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 138
+   "items": 141
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1407,6 +1410,30 @@
    ]
   },
   {
+   "id": "a5075de7b812",
+   "title": "Fortune Resources Investment (FITT) Dirikan Tiga Anak Usaha Baru",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "FITT"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T14:27:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ1ozTnpXeWpINF9jV29CVElFVC1xNEpNUVRnNTBuZWRqc243QTM1a0VrQWlxRzhkZ2trVzlteDdVRjJWV2tuTmdBUDFjR1F5UXB6Y1RaeFh1LU9DM3BVT1pGU1VBVkxqMThnQlUwWEdrZG9SdUs3UGhwb0haaklHem9aZUZkRy1YdVlmXzdZT1hsNUlBb1pNdmtkQlIyMjDSAZcBQVVfeXFMUEE4SkFEY0l0Q1JyVHBkV09hLXF4R2hNZnhRanhZY3F4eFJiRkVmZmMtNC03VU9MbmN3TEpLMHpIR19iOWJzbG1VdkwtamUtRXRaUDlQOTBFc0FhejdvU2lodXlHbEQyQXc0V05TemM1V1JXTjM3SExSOVlMQ2tDbVNYS1ZoaWVieVBnWVpNeUotWUVNcEdxdw?oc=5",
+     "title": "Fortune Resources Investment (FITT) Dirikan Tiga Anak Usaha Baru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T14:27:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ1ozTnpXeWpINF9jV29CVElFVC1xNEpNUVRnNTBuZWRqc243QTM1a0VrQWlxRzhkZ2trVzlteDdVRjJWV2tuTmdBUDFjR1F5UXB6Y1RaeFh1LU9DM3BVT1pGU1VBVkxqMThnQlUwWEdrZG9SdUs3UGhwb0haaklHem9aZUZkRy1YdVlmXzdZT1hsNUlBb1pNdmtkQlIyMjA?oc=5",
+     "title": "Fortune Resources Investment (FITT) Dirikan Tiga Anak Usaha Baru"
+    }
+   ]
+  },
+  {
    "id": "a45205b6c31b",
    "title": "Bank Victoria Siapkan Dana Bayar Kupon Obligasi Subordinasi Rp 12,5 Miliar",
    "category": "Aksi korporasi",
@@ -2306,24 +2333,6 @@
      "time": "2026-12-09T15:50:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMGkycFotdkVvc1R3STU2N1p5RHczZVEwSkNsYktSaXcwclBsdUdiNEVfZFBDUHowMzVtN1FPTkM3THZOMk9kSnY3emNBOF9CZ1BrSzJCUVhybW41RzR6dUtHdFItOFA0dTB5N0ZKUFJXS2oxcEdVQkpBdXpJbWp3VzQyX1JUcjlLVDRONnhqYTg?oc=5",
      "title": "Muncul Skenario Delisting HMSP, termasuk Harga Buyback"
-    }
-   ]
-  },
-  {
-   "id": "a5075de7b812",
-   "title": "Fortune Resources Investment (FITT) Dirikan Tiga Anak Usaha Baru",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "FITT"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T14:27:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ1ozTnpXeWpINF9jV29CVElFVC1xNEpNUVRnNTBuZWRqc243QTM1a0VrQWlxRzhkZ2trVzlteDdVRjJWV2tuTmdBUDFjR1F5UXB6Y1RaeFh1LU9DM3BVT1pGU1VBVkxqMThnQlUwWEdrZG9SdUs3UGhwb0haaklHem9aZUZkRy1YdVlmXzdZT1hsNUlBb1pNdmtkQlIyMjDSAZcBQVVfeXFMUEE4SkFEY0l0Q1JyVHBkV09hLXF4R2hNZnhRanhZY3F4eFJiRkVmZmMtNC03VU9MbmN3TEpLMHpIR19iOWJzbG1VdkwtamUtRXRaUDlQOTBFc0FhejdvU2lodXlHbEQyQXc0V05TemM1V1JXTjM3SExSOVlMQ2tDbVNYS1ZoaWVieVBnWVpNeUotWUVNcEdxdw?oc=5",
-     "title": "Fortune Resources Investment (FITT) Dirikan Tiga Anak Usaha Baru"
     }
    ]
   },
