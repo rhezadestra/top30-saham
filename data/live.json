@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T16:06:01+07:00",
+ "updated": "2026-12-09T16:09:02+07:00",
  "window": {
-  "start": "2026-12-08T16:06:01+07:00",
-  "end": "2026-12-09T16:06:01+07:00",
+  "start": "2026-12-08T16:09:02+07:00",
+  "end": "2026-12-09T16:09:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 238
+   "items": 184,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 128
+   "items": 129
   },
   "Investor.id": {
    "via": "google",
-   "items": 172
+   "items": 171
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -734,40 +737,6 @@
    ]
   },
   {
-   "id": "98f107475a99",
-   "title": "OJK Tuntaskan Pemeriksaan 47 Kasus Pasar Modal",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Jumlah pelanggaran pasar modal yang diusut OJK melampaui target dari sebelumnya 32 kasus.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-08T16:08:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZzRSaV9FdXZudFRkRFE4QUIyc3A1QWNmYWxKd284LWVXUUE4Qmk3b1IwS2oweUItUmlxSE9wZ1daWlBEYnAwUEZIc2ZRMy1pNS1SN1NqZjVjM0U1T3VPM1RqaVhzblcyR3NNbnU3THB2dXdEUVpVSnJQOThnM3o3YU90RGZsZw?oc=5",
-     "title": "OJK Tuntaskan Pemeriksaan 47 Kasus Pasar Modal"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-08T16:42:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWUViWGlhY1pkVExSVGEzd1R2eWJSald4SzZqckxpN2szREVWclphc3F4UTRrdXFPaE1OclljVlF5eHV0d1NJbXhsQVpwX1NENDlpR2pIMEQwQ1p6akpwc2VXWEdQMTVMQ3JwbHA3amcxbW9RX3ZTSVBFNm9NQ2g1OHVSVmdOaUkzY19GNGFoR0hEOUYzYW1lRldNMA?oc=5",
-     "title": "OJK Bidik Penyelesaian 56 Kasus Pasar Modal hingga Akhir 2026"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-08T18:10:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVXRfbW9maDJBZWpuSjRCczBGMnhHQy1pTEtiWXdIeUhMQVVZb2ZfdkE1UjBtOVJaaDBFOXlGcXhtM0V4amt0VTVuWUdxUmxySXo1enlyN091SWpQVXlOa2t2OWZ6Z0pQQmdoU01YMGVyS0ExZmNsU2xxQzBMeWtsM1dLTWdxTE9KbEVibm80NGtJRkdFVVlxOC1oSkhSUQ?oc=5",
-     "title": "OJK Targetkan 9 Kasus Pelanggaran Pasar Modal Tuntas Akhir 2026"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-08T20:25:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130104/ojk-usut-47-pelanggaran-pasar-modal-bertambah-dari-32-kasus",
-     "title": "OJK Usut 47 Pelanggaran Pasar Modal, Bertambah dari 32 Kasus"
-    }
-   ]
-  },
-  {
    "id": "5014d7424016",
    "title": "Bank Dunia Ramal Ekonomi Indonesia Bisa Tumbuh 5,3% pada 2026",
    "category": "Makro",
@@ -886,6 +855,34 @@
      "time": "2026-12-09T08:40:38+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261209070137-17-792236/ojk-usut-15-pialang-asuransi-ilegal-4-masuk-penyidikan",
      "title": "OJK Usut 15 Pialang Asuransi Ilegal, 4 Masuk Penyidikan"
+    }
+   ]
+  },
+  {
+   "id": "237010abff3a",
+   "title": "OJK Bidik Penyelesaian 56 Kasus Pasar Modal hingga Akhir 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Jumlah pelanggaran pasar modal yang diusut OJK melampaui target dari sebelumnya 32 kasus.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T16:42:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWUViWGlhY1pkVExSVGEzd1R2eWJSald4SzZqckxpN2szREVWclphc3F4UTRrdXFPaE1OclljVlF5eHV0d1NJbXhsQVpwX1NENDlpR2pIMEQwQ1p6akpwc2VXWEdQMTVMQ3JwbHA3amcxbW9RX3ZTSVBFNm9NQ2g1OHVSVmdOaUkzY19GNGFoR0hEOUYzYW1lRldNMA?oc=5",
+     "title": "OJK Bidik Penyelesaian 56 Kasus Pasar Modal hingga Akhir 2026"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T18:10:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVXRfbW9maDJBZWpuSjRCczBGMnhHQy1pTEtiWXdIeUhMQVVZb2ZfdkE1UjBtOVJaaDBFOXlGcXhtM0V4amt0VTVuWUdxUmxySXo1enlyN091SWpQVXlOa2t2OWZ6Z0pQQmdoU01YMGVyS0ExZmNsU2xxQzBMeWtsM1dLTWdxTE9KbEVibm80NGtJRkdFVVlxOC1oSkhSUQ?oc=5",
+     "title": "OJK Targetkan 9 Kasus Pelanggaran Pasar Modal Tuntas Akhir 2026"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-08T20:25:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130104/ojk-usut-47-pelanggaran-pasar-modal-bertambah-dari-32-kasus",
+     "title": "OJK Usut 47 Pelanggaran Pasar Modal, Bertambah dari 32 Kasus"
     }
    ]
   },
@@ -3235,6 +3232,22 @@
    ]
   },
   {
+   "id": "ad3744591fec",
+   "title": "Trump Sebut Ekonomi AS Bisa Tumbuh 25 Persen Jika The Fed Pangkas Suku Bunga",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Trump Sebut Ekonomi AS Bisa Tumbuh 25 Persen Jika The Fed Pangkas Suku Bunga. (Foto: AP)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T16:07:00+07:00",
+     "url": "https://www.idxchannel.com/news/trump-sebut-ekonomi-as-bisa-tumbuh-25-persen-jika-the-fed-pangkas-suku-bunga",
+     "title": "Trump Sebut Ekonomi AS Bisa Tumbuh 25 Persen Jika The Fed Pangkas Suku Bunga"
+    }
+   ]
+  },
+  {
    "id": "13ada38a5386",
    "title": "Hampir Degradasi, Saham Manchester United Malah Terbang, Apa Sebabnya?",
    "category": "Makro",
@@ -4229,22 +4242,6 @@
      "time": "2026-12-08T19:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130078/bank-dunia-proyeksi-pertumbuhan-ekonomi-ri-5-2-di-2027",
      "title": "Bank Dunia Proyeksi Pertumbuhan Ekonomi RI 5,2% di 2027"
-    }
-   ]
-  },
-  {
-   "id": "d66a348d53e3",
-   "title": "Pemerintah Percepat Penyaluran 1 Juta Ton Beras SPHP, Antisipasi Produksi Turun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T18:59:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQVhmU1ZwMTljR1hGMHFidGREel9CRFJnZ3hGcVFRRzZNOEN5X1VSVXJScWd0RGtNTVk1MTFjbE9MWG5mNS1WX1VBdHNGX19xREdTTlBsRWYxYWtmbmZZMG9DdjJRaXhmcTFsMWprWWRsZTZobFVMSkl4OVFGVmhOMnNKRGdiNm43OHVWVlczZ0diZ0hVTmFLNUo0em9YWVBvMjVKYjNqWC1EZ0ktY2dFYlJaY9IBrAFBVV95cUxONVNvM2FLTW41Q3NKdExhOXF1LU1TaC1jbDlETmVaN2pFZTB6ako0OFQ1V09BQUpfOTNpeGV1akV1c0hsaWtHazRiSXZGdmFUQkFwb0owenVIek1CUFlTbUZNWld2Nks3QXYwUW5CZFVWWGlfVTNUSng1U2dzUlU1SmRmLVRqZmtGVHl4Q3RjRWJHMVhlRnZ3aUdrRTl6OVkwaDUtd2swbFhXUW1Z?oc=5",
-     "title": "Pemerintah Percepat Penyaluran 1 Juta Ton Beras SPHP, Antisipasi Produksi Turun"
     }
    ]
   }
