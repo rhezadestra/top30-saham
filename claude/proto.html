@@ -1592,6 +1592,27 @@ html.is-dark #gp-root::before { content: ""; position: absolute; inset: 180px 10
   .gp-tbl tr.sel { border-color: #6fcfb0; background: rgba(111,207,176,.08); } .gp-tbl td, .gp-tbl td:first-child, .gp-tbl td:last-child { border: 0; padding: 0; border-radius: 0; background: none !important; text-align: left; }
   .gp-tbl td:first-child { grid-column: 1 / -1; } .gp-tbl td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gp-t3); margin-bottom: 2px; }
 }
+.gw-sub { margin: 10px 0 0; max-width: 62ch; font-size: 14px; color: var(--gp-t2); }
+.gw-bar { padding: 16px 18px; margin: 18px 0; border-radius: 24px; }
+.gw-bar form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.gw-bar label { display: grid; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gp-t3); }
+.gw-bar input, .gw-bar select { height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--gp-ln); background: var(--gp-in); color: var(--gp-t1); font: inherit; font-size: 14px; letter-spacing: 0; box-sizing: border-box; min-width: 0; }
+.gw-bar input { width: 160px; } .gw-bar select option { background: var(--gp-c1); color: var(--gp-t1); }
+.gw-bar input:focus-visible, .gw-bar select:focus-visible { outline: 2px solid var(--gp-blue); outline-offset: 1px; }
+.gw-bar .gp-btn.pri { margin: 0; height: 44px; } .gw-fl { margin-left: auto; }
+.gw-hint { margin: 10px 0 0; font-size: 12.5px; }
+.gw-sel { padding: 18px; border-radius: 24px; } .gw-t { margin: 6px 0 2px; font-size: 26px; font-weight: 800; color: var(--gp-t1); }
+.gw-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .gw-nop { margin: 10px 0 0; font-size: 12.5px; }
+.gw-bl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.gw-bc { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--gp-ln); background: var(--gp-in); color: var(--gp-t1); font: inherit; font-size: 13px; cursor: pointer; }
+.gw-bc span { color: var(--gp-t2); font-size: 12px; } .gw-bc:hover, .gw-bc.sel { border-color: var(--gp-mint); } .gw-bc.sel { box-shadow: 0 0 0 2px rgba(111,207,176,.25); }
+.gw-bc:focus-visible { outline: 2px solid var(--gp-blue); outline-offset: 2px; }
+.gw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.gp-pl[data-gw] { cursor: pointer; outline: none; }
+.gp-pl[data-gw]:hover .gp-j, .gp-pl[data-gw]:focus-visible .gp-j { transform: translateY(-5px); filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+.gp-pl[data-gw]:hover .gp-ghost circle, .gp-pl[data-gw]:focus-visible .gp-ghost circle { stroke-opacity: .9; }
+.gp-pl:focus-visible .gp-lab rect { stroke: #7aa7e8; stroke-width: 2; }
+@media (max-width: 640px) { .gw-fl { margin-left: 0; } .gw-bar input { width: 130px; } }
 .ow-thn { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 .ow-sel select:hover { border-color: color-mix(in srgb, var(--accent-blue) 45%, transparent); }
 .ow-sel select option { background: var(--surface); color: var(--navy); }
@@ -2486,46 +2507,25 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 <main id="view-gameplan" hidden>
   <div class="gutter gp" id="gp-root">
     <header class="gp-head">
-      <div><p class="gp-eyebrow">Portfolio</p><h1>Stock Portfolio Proportion</h1>
-        <div class="gp-hrow"><span class="gp-pill" id="gp-port"><i aria-hidden="true"></i><span class="t">No holdings yet</span></span>
-          <button class="gp-btn" type="button" id="gp-demo" hidden>Try demo data</button><button class="gp-btn" type="button" id="gp-editbtn" aria-expanded="false" aria-controls="gp-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="t">Add holding</span></button>
-          <button class="gp-btn ghost" type="button" id="gp-del" hidden>Clear all</button>
-          <span class="gp-msg" id="gp-msg" role="status"></span></div>
+      <div><p class="gp-eyebrow">Watchlist</p><h1>Watchlist Formation</h1>
+        <p class="gw-sub">Arrange the stocks you follow like a football line-up: one goalkeeper, then defence, midfield and attack. Tap a slot, add a ticker, tap another slot to swap.</p>
+        <div class="gp-hrow"><span class="gp-pill" id="gw-count"><i aria-hidden="true"></i><span class="t">Empty line-up</span></span>
+          <button class="gp-btn" type="button" id="gw-demo" hidden>Fill sample line-up</button>
+          <button class="gp-btn ghost" type="button" id="gw-clear" hidden>Clear all</button>
+          <span class="gp-msg" id="gw-msg" role="status"></span></div>
       </div>
     </header>
-    <section class="gp-card gp-edit" id="gp-edit" hidden aria-label="Edit holdings">
-      <form id="gp-add" autocomplete="off" novalidate>
-        <div class="gp-ef">
-          <label>Ticker<input id="gp-tk" list="gp-dl" maxlength="4" placeholder="e.g. BBCA" required style="text-transform:uppercase"></label>
-          <label>Quantity<span class="gp-pair"><input id="gp-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1500" required><select id="gp-unit" aria-label="Unit"><option value="lot">Lot</option><option value="sh">Shares</option></select></span></label>
-          <label>Avg price (Rp, optional)<input id="gp-avg" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 8200"></label>
-          <label>Sector (sets the line)<select id="gp-sec"><option value="Financials">Financials</option><option value="Mining">Mining</option><option value="Consumer">Consumer</option><option value="Infra">Infra</option><option value="Tech">Tech</option><option value="Other">Other</option></select></label>
-          <div class="gp-eb"><button class="gp-btn pri" type="submit" id="gp-sub">Add</button><button class="gp-btn ghost" type="button" id="gp-cancel" hidden>Cancel edit</button></div>
-        </div>
-        <datalist id="gp-dl"></datalist>
+    <section class="gp-card gw-bar" aria-label="Add to watchlist">
+      <form id="gw-form" autocomplete="off" novalidate>
+        <label>Ticker<input id="gw-tk" list="gw-dl" maxlength="4" placeholder="e.g. BBCA" style="text-transform:uppercase"></label>
+        <button class="gp-btn pri" type="submit">Add</button>
+        <label class="gw-fl">Formation<select id="gw-fsel"><option value="4-3-3">4-3-3</option><option value="4-4-2">4-4-2</option><option value="3-4-3">3-4-3</option><option value="3-5-2">3-5-2</option><option value="4-5-1">4-5-1</option></select></label>
+        <datalist id="gw-dl"></datalist>
       </form>
-      <div class="gp-cashf"><label>Cash (Rp) — shown as the goalkeeper<input id="gp-cash" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label><button class="gp-btn" type="button" id="gp-cashset">Set cash</button></div>
-      <div id="gp-elist"></div>
+      <p class="gp-mut gw-hint" id="gw-hint">Goes to the selected empty slot, otherwise the first free slot, otherwise the bench.</p>
     </section>
-    <div class="gp-tabs" role="tablist" aria-label="Portfolio view" id="gp-tabs">
-      <button type="button" role="tab" data-gp-tab="alloc" aria-selected="true">Allocation</button>
-      <button type="button" role="tab" data-gp-tab="hold" aria-selected="false">Holdings</button>
-      <button type="button" role="tab" data-gp-tab="perf" aria-selected="false">Performance</button>
-      <button type="button" role="tab" data-gp-tab="risk" aria-selected="false">Risk</button>
-      <button type="button" role="tab" data-gp-tab="trx" aria-selected="false">Transactions</button>
-    </div>
-    <div class="gp-filters gp-card" id="gp-filters">
-      <label class="gp-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Search holding</span><input type="search" id="gp-q" placeholder="Search ticker or company…" autocomplete="off"></label>
-      <label class="gp-rng">Min weight ≥ <input type="range" id="gp-min" min="0" max="10" step="0.5" value="0"><output id="gp-minv" for="gp-min">0%</output></label>
-      <label class="gp-sel"><span class="sr-only">Formation</span><select id="gp-form"><option value="3-4-3">Formation: 3-4-3</option><option value="4-4-2">Formation: 4-4-2</option><option value="4-3-3">Formation: 4-3-3</option><option value="3-5-2">Formation: 3-5-2</option><option value="4-5-1">Formation: 4-5-1</option></select></label>
-      <label class="gp-sel"><span class="sr-only">Jersey size</span><select id="gp-size"><option value="value">Size: Value</option><option value="weight">Size: Weight</option></select></label>
-      <div class="gp-seg" role="group" aria-label="Chart type" id="gp-views">
-        <button type="button" data-gp-view="pitch" aria-pressed="true">Pitch</button><button type="button" data-gp-view="bubble" aria-pressed="false">Bubble</button><button type="button" data-gp-view="tree" aria-pressed="false">Treemap</button><button type="button" data-gp-view="list" aria-pressed="false">List</button>
-      </div>
-    </div>
-    <div id="gp-body"></div>
-    <p class="gp-foot" id="gp-foot"></p>
-    <div class="gp-tip" id="gp-tip" hidden></div>
+    <div id="gw-body"></div>
+    <p class="gp-foot" id="gw-foot"></p>
   </div>
 </main>
 <main id="view-ownership" hidden>
@@ -5978,92 +5978,58 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     new MutationObserver(() => moRender()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 
-  // ===== Gameplan: proporsi portofolio sebagai formasi sepak bola =====
-  // Data HANYA dari portofolio yang diimpor pengguna (CSV/XLSX), disimpan di browser ini. Tanpa data contoh.
-  // Harga terakhir: data/harga.json (ada perubahan harian & intraday) lalu data/mcap.json (penutupan terakhir), lalu harga rata-rata beli.
-  const GP_KEY = "destranomic.gpPort";
-  const GP_SEC = { Financials: "#7aa7e8", Mining: "#6fcfb0", Consumer: "#9b8fe6", Infra: "#5cc3da", Tech: "#e2b66e", Cash: "#8896ab", Other: "#7b889c" };
-  const GP_LINE = { Mining: 2, Tech: 2, Financials: 1, Consumer: 0, Infra: 0, Other: 0 };
-  const GP_FORM = { "3-4-3": [3, 4, 3], "4-4-2": [4, 4, 2], "4-3-3": [4, 3, 3], "3-5-2": [3, 5, 2], "4-5-1": [4, 5, 1] };
-  const GP_ROLE = ["Defense", "Midfield", "Attack"];
-  const GP_CAP = 15;
-  const gp = { st: "idle", P: null, px: null, mc: null, names: new Map(), sel: null, q: "", min: 0, form: "3-4-3", size: "value", view: "pitch", tab: "alloc", zoom: 1, delAsk: false, rmAsk: null, edit: false, editTk: null, bound: false, M: null };
-  try { const f = localStorage.getItem("destranomic.gpForm"); if (GP_FORM[f]) gp.form = f; const s = localStorage.getItem("destranomic.gpSize"); if (s === "weight") gp.size = s; } catch (e) {}
-  const gpN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
-  const gpP = (v, d = 2) => gpN(v, d) + "%";
-  const gpRp = (v) => { const a = Math.abs(v || 0), s = v < 0 ? "−" : ""; return "Rp " + s + (a >= 1e12 ? gpN(a / 1e12, 2) + " T" : a >= 1e9 ? gpN(a / 1e9, 2) + " B" : a >= 1e6 ? gpN(a / 1e6, 2) + " M" : gpN(a)); };
-  const gpD = (v, unit, d = 2) => (v == null || !isFinite(v) ? '<span class="gp-d flat">–</span>' : '<span class="gp-d ' + (v > 0.0001 ? "up" : v < -0.0001 ? "down" : "flat") + '">' + (v > 0.0001 ? "▲ +" : v < -0.0001 ? "▼ −" : "● ") + gpN(Math.abs(v), d) + unit + "</span>");
-  const gpDate = (iso) => { if (!iso) return "–"; const d = new Date(String(iso).slice(0, 10) + "T12:00:00+07:00"); return isNaN(d) ? String(iso) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
-  function gpSector(s) {
-    s = String(s || "").toLowerCase(); if (!s) return "Other";
-    if (/^(kas|cash)|money market|rdpu/.test(s)) return "Cash";
-    if (/bank|keuangan|financ|asuransi|insur|sekuritas|multifinance/.test(s)) return "Financials";
-    if (/tambang|mining|energ|batu ?bara|coal|nikel|nickel|logam|metal|material|mineral|minyak|oil|gas/.test(s)) return "Mining";
-    if (/teknologi|tech|digital|software/.test(s)) return "Tech";
-    if (/infra|telko|telekom|telecom|transport|logistik|properti|property|real estate|konstruksi|utilit|menara|tower/.test(s)) return "Infra";
-    if (/konsum|consum|ritel|retail|makanan|food|kesehatan|health|farmasi|rokok|tobacco|otomotif|auto|perkebunan|agri/.test(s)) return "Consumer";
-    return "Other";
+  // ===== Gameplan: watchlist saham sebagai formasi sepak bola =====
+  // Hanya daftar yang disusun pengguna (disimpan di browser ini). Harga dari data/harga.json lalu data/mcap.json. Tanpa data contoh harga.
+  const GW_KEY = "destranomic.gpWatch";
+  const GP_SEC = { Financials: "#7aa7e8", Mining: "#6fcfb0", Consumer: "#9b8fe6", Infra: "#5cc3da", Tech: "#e2b66e", Cash: "#8896ab", Other: "#7b889c", GK: "#8896ab", Defense: "#9b8fe6", Midfield: "#7aa7e8", Attack: "#6fcfb0" };
+  const GW_FORM = { "4-3-3": [4, 3, 3], "4-4-2": [4, 4, 2], "3-4-3": [3, 4, 3], "3-5-2": [3, 5, 2], "4-5-1": [4, 5, 1] };
+  const GW_LINE = [["G", "GK", 0.07], ["D", "Defense", 0.28], ["M", "Midfield", 0.55], ["A", "Attack", 0.83]];
+  const GW_SAMPLE = { G: ["TLKM"], D: ["BBCA", "BBRI", "BMRI", "ASII"], M: ["ICBP", "UNVR", "KLBF"], A: ["ADRO", "ANTM", "MDKA"], bench: ["PTBA", "GOTO", "TOWR"] };
+  const gw = { form: "4-3-3", slots: {}, bench: [], sel: null, px: null, mc: null, names: new Map(), st: "idle", bound: false, clrAsk: false };
+  const gwSlots = (form) => { const F = GW_FORM[form], out = ["G"]; ["D", "M", "A"].forEach((k, i) => { for (let j = 1; j <= F[i]; j++) out.push(k + j); }); return out; };
+  const gwLine = (id) => GW_LINE.find((l) => l[0] === id[0]);
+  const gwN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+  function gwSave() { try { localStorage.setItem(GW_KEY, JSON.stringify({ form: gw.form, slots: gw.slots, bench: gw.bench })); } catch (e) {} }
+  function gwLoad() { try { const o = JSON.parse(localStorage.getItem(GW_KEY) || "null"); if (o && GW_FORM[o.form]) { gw.form = o.form; gw.slots = o.slots || {}; gw.bench = Array.isArray(o.bench) ? o.bench : []; } } catch (e) {} }
+  const gwAll = () => Object.values(gw.slots).filter(Boolean).concat(gw.bench);
+  const gwMsg = (t, err) => { const m = $("gw-msg"); m.textContent = t || ""; m.className = "gp-msg" + (err ? " err" : ""); };
+  function gwQuote(tk) {
+    const t = gw.px && gw.px.tickers && gw.px.tickers[tk], m = gw.mc && gw.mc.items && gw.mc.items[tk];
+    if (t && +t.price) return { last: +t.price, pct: t.pct != null ? +t.pct : null, src: "live", asof: t.asof };
+    if (m && +m.harga) return { last: +m.harga, pct: null, src: "close", asof: gw.mc.updated };
+    return null;
   }
-  const GP_DEMO = [["BBCA",1500,8200,"Financials"],["BBRI",2500,4300,"Financials"],["BMRI",1200,5600,"Financials"],["TLKM",2000,3100,"Infra"],["ASII",1000,5000,"Consumer"],["ICBP",300,11000,"Consumer"],["UNVR",800,2400,"Consumer"],["ADRO",2000,2500,"Mining"],["PTBA",1500,2700,"Mining"],["ANTM",1800,1500,"Mining"],["MDKA",900,2300,"Mining"],["GOTO",30000,70,"Tech"],["TOWR",2500,700,"Infra"],["KLBF",1500,1500,"Consumer"],["BBNI",1000,4700,"Financials"]];
-  function gpDemo() { gp.P = { h: GP_DEMO.map(([tk, lot, av, sec]) => ({ tk, sh: lot * 100, av, val: 0, sec, nm: gp.names.get(tk) || "" })), cash: 150e6, file: "Demo", demo: true, at: new Date().toISOString() }; gp.edit = false; gpSave(); gpMsg("Demo data loaded (example only, not a real portfolio). Edit it or press Clear all."); gpRender(); }
-  // ---------- Input manual ----------
-  const gpSave = () => { try { localStorage.setItem(GP_KEY, JSON.stringify(gp.P)); } catch (e) {} };
-  const gpMsg = (t, err) => { const m = $("gp-msg"); m.textContent = t || ""; m.className = "gp-msg" + (err ? " err" : ""); };
-  function gpAdd(tk, sh, av, sec) {
-    if (!gp.P) gp.P = { h: [], cash: 0, file: "Manual", at: new Date().toISOString() };
-    const o = gp.P.h.find((x) => x.tk === tk); if (o) { o.sh = sh; o.av = av; o.sec = sec; } else gp.P.h.push({ tk, sh, av, val: 0, sec, nm: gp.names.get(tk) || "" });
-    gp.P.at = new Date().toISOString(); gpSave(); return !!o;
+  const gwName = (tk) => gw.names.get(tk) || tk;
+  // lokasi: id slot ("GK","D1",...) atau "B<i>" untuk bangku cadangan
+  const gwGet = (loc) => loc[0] === "B" && /^B\d+$/.test(loc) ? gw.bench[+loc.slice(1)] || null : gw.slots[loc] || null;
+  function gwPut(loc, tk) { if (/^B\d+$/.test(loc)) { const i = +loc.slice(1); if (tk) gw.bench[i] = tk; else gw.bench.splice(i, 1); } else if (tk) gw.slots[loc] = tk; else delete gw.slots[loc]; }
+  function gwSwap(a, b) { const x = gwGet(a), y = gwGet(b); if (/^B\d+$/.test(a) && /^B\d+$/.test(b)) { gw.bench[+a.slice(1)] = y; gw.bench[+b.slice(1)] = x; return; } if (/^B\d+$/.test(a)) { gwPut(b, x); if (y) gw.bench[+a.slice(1)] = y; else gwPut(a, null); return; } if (/^B\d+$/.test(b)) { gwPut(a, y); if (x) gw.bench[+b.slice(1)] = x; else gwPut(b, null); return; } gwPut(a, y); gwPut(b, x); }
+  function gwAdd(tk) {
+    if (!/^[A-Z]{4}$/.test(tk)) return gwMsg("Enter a 4-letter IDX ticker, e.g. BBCA.", true);
+    if (gw.names.size && !gw.names.has(tk)) return gwMsg(tk + " is not in the app's emiten list.", true);
+    if (gwAll().includes(tk)) return gwMsg(tk + " is already in your line-up.", true);
+    let loc = gw.sel && !gwGet(gw.sel) ? gw.sel : null;
+    if (!loc) loc = gwSlots(gw.form).find((id) => !gw.slots[id]) || null;
+    if (loc) gwPut(loc, tk); else gw.bench.push(tk);
+    gw.sel = null; gwSave(); gwMsg(tk + (loc ? " added." : " added to the bench.")); gwRender();
   }
-  function gpEditFill(tk) {
-    const x = gp.P && gp.P.h.find((h) => h.tk === tk); if (!x) return; gp.editTk = tk; gp.edit = true;
-    $("gp-tk").value = tk; $("gp-unit").value = "sh"; $("gp-qty").value = x.sh; $("gp-avg").value = x.av || ""; $("gp-sec").value = gpSector(x.sec) === "Other" ? "Other" : gpSector(x.sec);
-    $("gp-sub").textContent = "Update"; $("gp-cancel").hidden = false; gpRender(); $("gp-tk").focus();
+  function gwSetForm(f) {
+    if (!GW_FORM[f]) return;
+    const keep = []; gwSlots(gw.form).forEach((id) => { if (gw.slots[id]) keep.push(gw.slots[id]); });
+    // isi ulang per baris sesuai urutan lama; kelebihan pindah ke bangku
+    const byLine = { G: [], D: [], M: [], A: [] }; gwSlots(gw.form).forEach((id) => { if (gw.slots[id]) byLine[id[0]].push(gw.slots[id]); });
+    gw.form = f; gw.slots = {}; const over = [];
+    gwSlots(f).forEach((id) => { const q = byLine[id[0]]; if (q.length) gw.slots[id] = q.shift(); });
+    Object.values(byLine).forEach((q) => q.forEach((t) => over.push(t)));
+    gw.bench = over.concat(gw.bench); gw.sel = null; gwSave(); gwRender();
   }
-  function gpEditReset() { gp.editTk = null; $("gp-add").reset(); $("gp-sub").textContent = "Add"; $("gp-cancel").hidden = true; }
-  function gpSubmit() {
-    const tk = $("gp-tk").value.trim().toUpperCase().replace(/\.JK$/, ""), q = +$("gp-qty").value, av = +$("gp-avg").value || 0, sec = $("gp-sec").value;
-    if (!/^[A-Z]{4}$/.test(tk)) return gpMsg("Enter a 4-letter IDX ticker, e.g. BBCA.", true);
-    if (gp.names.size && !gp.names.has(tk)) return gpMsg(tk + " is not in the app's emiten list.", true);
-    if (!(q > 0)) return gpMsg("Quantity must be greater than 0.", true);
-    const sh = $("gp-unit").value === "lot" ? q * 100 : q;
-    if (gp.editTk && gp.editTk !== tk) { gp.P.h = gp.P.h.filter((x) => x.tk !== gp.editTk); }
-    const upd = gpAdd(tk, sh, av, sec); gp.edit = true; gpEditReset(); gp.sel = tk; gpMsg(tk + (upd ? " updated." : " added.")); gpRender(); $("gp-tk").focus();
+  function gwTap(loc) {
+    const cur = gw.sel;
+    if (!cur) { gw.sel = loc; return gwRender(); }
+    if (cur === loc) { gw.sel = null; return gwRender(); }
+    if (!gwGet(cur)) { gw.sel = loc; return gwRender(); }
+    gwSwap(cur, loc); gw.sel = null; gwSave(); gwRender();
   }
-  function gpEList() {
-    const L = gp.P ? gp.P.h.slice().sort((a, b) => (gp.M && gp.M.H ? (gp.M.H.findIndex((h) => h.tk === a.tk) + 1 || 999) - (gp.M.H.findIndex((h) => h.tk === b.tk) + 1 || 999) : 0)) : [];
-    if (!L.length) return '<p class="gp-mut gp-el0">No holdings yet. Pick a ticker from the app\'s emiten list, enter your quantity, and press Add. Nothing is uploaded; it stays in this browser.</p>';
-    return '<div class="gp-tw"><table class="gp-tbl gp-et"><thead><tr><th scope="col">Ticker</th><th scope="col" class="num">Shares</th><th scope="col" class="num">Avg price</th><th scope="col">Sector</th><th scope="col"></th></tr></thead><tbody>' + L.map((x) => '<tr><td data-l="Ticker"><b>' + esc(x.tk) + "</b><small>" + esc(gp.names.get(x.tk) || "") + '</small></td><td class="num" data-l="Shares">' + gpN(x.sh) + '</td><td class="num" data-l="Avg price">' + (x.av ? "Rp " + gpN(x.av, x.av % 1 ? 2 : 0) : "–") + '</td><td data-l="Sector">' + esc(gpSector(x.sec)) + '</td><td class="num"><button type="button" class="gp-btn ghost sm" data-gp-ed="' + esc(x.tk) + '">Edit</button> <button type="button" class="gp-btn ghost sm' + (gp.rmAsk === x.tk ? " warn" : "") + '" data-gp-rm="' + esc(x.tk) + '">' + (gp.rmAsk === x.tk ? "Confirm?" : "Remove") + "</button></td></tr>").join("") + "</tbody></table></div>";
-  }
-  // ---------- Model ----------
-  function gpModel() {
-    const P = gp.P || { h: [], cash: 0, at: null };
-    const T = (gp.px && gp.px.tickers) || {}, MC = (gp.mc && gp.mc.items) || {};
-    const H = P.h.map((x) => {
-      const t = T[x.tk], m = MC[x.tk];
-      const src = t && +t.price ? "live" : m && +m.harga ? "close" : x.av ? "cost" : "value";
-      const last = src === "live" ? +t.price : src === "close" ? +m.harga : src === "cost" ? x.av : x.sh ? x.val / x.sh : 0;
-      const value = x.sh ? x.sh * last : x.val;
-      return { tk: x.tk, name: gp.names.get(x.tk) || x.nm || x.tk, sec: gpSector(x.sec), sh: x.sh, av: x.av, last, src, value,
-        pct: src === "live" && t.pct != null ? +t.pct : null, pnl: x.av && x.sh && src !== "cost" ? (last - x.av) * x.sh : null,
-        pnlP: x.av && src !== "cost" ? (last / x.av - 1) * 100 : null, spark: src === "live" && Array.isArray(t.c) ? t.c.filter((v) => v != null) : null, asof: src === "live" ? t.asof : null };
-    }).filter((h) => h.value > 0);
-    const tot = H.reduce((s, h) => s + h.value, 0) + (P.cash || 0);
-    H.forEach((h) => { h.w = tot ? (h.value / tot) * 100 : 0; });
-    H.sort((a, b) => b.w - a.w);
-    const F = GP_FORM[gp.form], nXI = F[0] + F[1] + F[2], XI = H.slice(0, nXI), bench = H.slice(nXI);
-    const ord = XI.slice().sort((a, b) => (GP_LINE[a.sec] || 0) - (GP_LINE[b.sec] || 0) || b.w - a.w);
-    const lines = [ord.slice(0, F[0]), ord.slice(F[0], F[0] + F[1]), ord.slice(F[0] + F[1])];
-    lines.forEach((L, i) => { L.sort((a, b) => b.w - a.w); L.forEach((h) => { h.role = GP_ROLE[i]; }); });
-    bench.forEach((h) => { h.role = "Bench"; });
-    let dv = 0, nP = 0; H.forEach((h) => { if (h.pct != null) { nP++; dv += h.value - h.value / (1 + h.pct / 100); } });
-    const cashW = tot ? ((P.cash || 0) / tot) * 100 : 0, sumW = (L) => L.reduce((s, h) => s + h.w, 0);
-    const secW = {}; H.forEach((h) => { secW[h.sec] = (secW[h.sec] || 0) + h.w; }); if (cashW > 0) secW.Cash = (secW.Cash || 0) + cashW;
-    const dates = H.map((h) => h.asof).filter(Boolean).sort();
-    const asof = dates.length ? dates[dates.length - 1] : H.some((h) => h.src === "close") && gp.mc ? gp.mc.updated : P.at;
-    return { H, tot, cash: P.cash || 0, cashW, lines, bench, XI, F, dayV: nP ? dv : null, dayP: nP ? (dv / (tot - dv)) * 100 : null, nP,
-      empty: !H.length, lineW: lines.map(sumW), benchW: sumW(bench), xiW: sumW(XI) + cashW, top5: sumW(H.slice(0, 5)), secW, asof, cap: H[0] || null, nCost: H.filter((h) => h.src === "cost" || h.src === "value").length };
-  }
-  const gpMatch = (h) => h.w + 1e-9 >= gp.min && (!gp.q || (h.tk + " " + h.name).toLowerCase().includes(gp.q));
   // ---------- Jersey ----------
   const GP_SHIRT = "M-.36 -.95 L-.96 -.64 L-1 -.12 L-.64 -.04 L-.64 .96 L.64 .96 L.64 -.04 L1 -.12 L.96 -.64 L.36 -.95 Q0 -.62 -.36 -.95 Z";
   const gpGrad = (sec) => "gp-gr-" + sec;
@@ -6082,7 +6048,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function gpProj(u, v) { const s = 1 - 0.38 * v, y = 478 - 392 * ((v * 1.25) / (1 + 0.25 * v)); return [380 + (u - 0.5) * 690 * s, y, s]; }
   const gpPoly = (pts) => pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
   function gpRect(u0, v0, u1, v1, n = 1) { const P = []; for (let i = 0; i <= n; i++) P.push(gpProj(u0 + ((u1 - u0) * i) / n, v0)); for (let i = 0; i <= n; i++) P.push(gpProj(u1, v0 + ((v1 - v0) * i) / n)); for (let i = 0; i <= n; i++) P.push(gpProj(u1 - ((u1 - u0) * i) / n, v1)); for (let i = 0; i <= n; i++) P.push(gpProj(u0, v1 - ((v1 - v0) * i) / n)); return P; }
-  function gpPitchSvg(M) {
+  function gwPitch() {
     const st = [], N = 10;
     for (let i = 0; i < N; i++) st.push('<polygon points="' + gpPoly(gpRect(0, i / N, 1, (i + 1) / N)) + '" fill="' + (i % 2 ? "#17503f" : "#134039") + '"/>');
     const ln = 'fill="none" stroke="#d6efe8" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"';
@@ -6100,188 +6066,85 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       '<polyline points="' + gpPoly([gpProj(0.36, 0.98), gpProj(0.36, 0.93), gpProj(0.64, 0.93), gpProj(0.64, 0.98)]) + '" ' + ln + "/>" +
       '<g stroke="#e9edf5" stroke-opacity=".85" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M' + gl[0].toFixed(1) + " " + gl[1].toFixed(1) + "V" + (gl[1] - gh).toFixed(1) + "H" + gr[0].toFixed(1) + "V" + gr[1].toFixed(1) + '"/></g>' +
       '<path d="M' + gl[0].toFixed(1) + " " + (gl[1] - gh).toFixed(1) + "L" + (gl[0] + 4).toFixed(1) + " " + (gl[1] - gh - 7).toFixed(1) + "H" + (gr[0] - 4).toFixed(1) + "L" + gr[0].toFixed(1) + " " + (gl[1] - gh).toFixed(1) + '" fill="none" stroke="#d6efe8" stroke-opacity=".35" stroke-width="1.2"/>';
-    // Tag peran di tepi kiri
-    const tags = [[0.82, "Attack", M.lineW[2]], [0.56, "Midfield", M.lineW[1]], [0.31, "Defense", M.lineW[0]]].concat(M.cashW > 0 ? [[0.08, "GK", M.cashW]] : [])
-      .map(([v, l, w]) => { const p = gpProj(0, v); return '<g class="gp-rt" transform="translate(12 ' + p[1].toFixed(1) + ')"><rect x="0" y="-10" rx="6" width="' + (l.length * 6.6 + 50) + '" height="20" fill="#0b121d" fill-opacity=".62"/><text class="gp-role" x="8" y="4">' + l.toUpperCase() + ' <tspan class="v">' + gpN(w, 1) + "%</tspan></text></g>"; }).join("");
-    // Pemain
-    const maxW = Math.max(...M.H.map((h) => h.w), M.cashW, 1), size = (w) => (gp.size === "weight" ? 12 + 36 * (w / maxW) : 12 + 36 * Math.sqrt(w / maxW));
-    const P = [];
-    const put = (h, u, v, isCash) => {
-      const [x, y, s] = gpProj(u, v), r = size(isCash ? M.cashW : h.w) * (0.55 + 0.45 * s), sel = !isCash && gp.sel === h.tk, cap = !isCash && M.cap && M.cap.tk === h.tk, dim = !isCash && !gpMatch(h);
-      const tk = isCash ? "CASH" : h.tk, w = isCash ? M.cashW : h.w, sec = isCash ? "Cash" : h.sec;
-      const ring = sel ? '<ellipse class="gp-ring" cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 1.25).toFixed(1) + '" ry="' + (r * 0.38).toFixed(1) + '"/>' : "";
-      const shadow = '<ellipse cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 0.85).toFixed(1) + '" ry="' + (r * 0.22).toFixed(1) + '" fill="#000" fill-opacity=".35"/>';
-      const badge = cap ? '<g class="gp-cbadge" transform="translate(' + (r * 0.78).toFixed(1) + " " + (-r * 0.78).toFixed(1) + ')"><circle r="' + Math.max(7, r * 0.24).toFixed(1) + '"/><text y="' + (Math.max(7, r * 0.24) * 0.38).toFixed(1) + '" font-size="' + Math.max(8, r * 0.27).toFixed(1) + '" text-anchor="middle">C</text></g>' : "";
-      const pw = tk.length * 7.2 + 14, ly = r * 0.96 + 15;
-      const lab = '<g class="gp-lab"><rect x="' + (-pw / 2).toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="18" rx="9"/><text y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">' + tk + "</text>" +
-        (isCash ? "" : '<text class="gp-dc ' + (h.pct == null ? "flat" : h.pct > 0 ? "up" : h.pct < 0 ? "down" : "flat") + '" y="' + (ly + 21).toFixed(1) + '" text-anchor="middle">' + (h.pct == null ? "–" : (h.pct > 0 ? "▲ +" : h.pct < 0 ? "▼ −" : "● ") + gpN(Math.abs(h.pct), 2) + "%") + "</text>") + "</g>";
-      P.push({ y, html: '<g class="gp-pl' + (sel ? " sel" : "") + (dim ? " dim" : "") + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')"' + (isCash ? ' data-gp-cash="1"' : ' data-gp-tk="' + esc(h.tk) + '" tabindex="0" role="button" aria-label="' + esc(h.tk + ", " + gpP(h.w, 1) + " of portfolio") + '"') + ">" + shadow + ring + gpShirt(sec, r, gpN(w, 1), "") + badge + lab + "</g>" });
-    };
-    const V = [0.27, 0.54, 0.82];
-    M.lines.forEach((L, i) => L.forEach((h, j) => put(h, L.length === 1 ? 0.5 : 0.14 + (0.72 * j) / (L.length - 1), V[i])));
-    if (M.cashW > 0) put(null, 0.5, 0.06, true);
-    if (M.empty) M.F.slice(0, 3).forEach((n, i) => { for (let j = 0; j < n; j++) { const [x, y, s] = gpProj(n === 1 ? 0.5 : 0.14 + (0.72 * j) / (n - 1), V[i]), r = 22 * (0.55 + 0.45 * s); P.push({ y, html: '<g class="gp-ghost" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')"><circle r="' + r.toFixed(1) + '" fill="none" stroke="#d6efe8" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M-6 0H6M0 -6V6" stroke="#d6efe8" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></g>' }); } });
-    P.sort((a, b) => a.y - b.y);
-    return '<svg class="gp-svg" viewBox="0 0 ' + GP_W + " " + GP_H + '" role="img" aria-label="Portfolio formation ' + gp.form + '">' + pitch + P.map((p) => p.html).join("") + tags + "</svg>";
-  }
-  // ---------- Tampilan lain ----------
-  function gpBubbles(M) {
-    const maxW = Math.max(...M.H.map((h) => h.w), 1);
-    return '<div class="gp-bub">' + M.H.map((h) => { const d = 46 + 150 * Math.sqrt(h.w / maxW); return '<button type="button" class="gp-b' + (gp.sel === h.tk ? " sel" : "") + (gpMatch(h) ? "" : " dim") + '" data-gp-tk="' + esc(h.tk) + '" style="width:' + d.toFixed(0) + "px;height:" + d.toFixed(0) + "px;--c:" + GP_SEC[h.sec] + '"><b>' + esc(h.tk) + "</b><span>" + gpP(h.w, 1) + "</span></button>"; }).join("") +
-      (M.cashW > 0 ? '<span class="gp-b cash" style="width:' + (46 + 150 * Math.sqrt(M.cashW / maxW)).toFixed(0) + "px;height:" + (46 + 150 * Math.sqrt(M.cashW / maxW)).toFixed(0) + 'px;--c:#8896ab"><b>CASH</b><span>' + gpP(M.cashW, 1) + "</span></span>" : "") + "</div>";
-  }
-  function gpTree(M) {
-    const items = M.H.map((h) => ({ k: h.tk, w: h.w, c: GP_SEC[h.sec], hd: h })).concat(M.cashW > 0 ? [{ k: "CASH", w: M.cashW, c: "#8896ab" }] : []), out = [];
-    const split = (A, x, y, w, h) => {
-      if (!A.length) return; if (A.length === 1) { out.push({ ...A[0], x, y, bw: w, bh: h }); return; }
-      const tot = A.reduce((s, a) => s + a.w, 0); let acc = 0, i = 0; while (i < A.length - 1 && acc + A[i].w < tot / 2) acc += A[i++].w; if (i === 0) { acc = A[0].w; i = 1; }
-      const f = acc / tot; if (w >= h) { split(A.slice(0, i), x, y, w * f, h); split(A.slice(i), x + w * f, y, w * (1 - f), h); } else { split(A.slice(0, i), x, y, w, h * f); split(A.slice(i), x, y + h * f, w, h * (1 - f)); }
-    };
-    split(items, 0, 0, 100, 100);
-    return '<div class="gp-tree">' + out.map((o) => '<' + (o.hd ? 'button type="button" data-gp-tk="' + esc(o.k) + '"' : "span") + ' class="gp-tc' + (o.hd && gp.sel === o.k ? " sel" : "") + (o.hd && !gpMatch(o.hd) ? " dim" : "") + '" style="left:' + o.x.toFixed(3) + "%;top:" + o.y.toFixed(3) + "%;width:" + o.bw.toFixed(3) + "%;height:" + o.bh.toFixed(3) + "%;--c:" + o.c + '"><b>' + esc(o.k) + "</b><span>" + gpP(o.w, 1) + "</span></" + (o.hd ? "button" : "span") + ">").join("") + "</div>";
-  }
-  function gpListV(M) {
-    const maxW = Math.max(...M.H.map((h) => h.w), M.cashW, 1);
-    return '<ol class="gp-lst">' + M.H.filter(gpMatch).map((h, i) => '<li><button type="button" data-gp-tk="' + esc(h.tk) + '" class="' + (gp.sel === h.tk ? "sel" : "") + '"><span class="n">' + (i + 1) + '</span><span class="gp-dot" style="--c:' + GP_SEC[h.sec] + '"></span><b>' + esc(h.tk) + '</b><span class="gp-lb"><i style="width:' + ((h.w / maxW) * 100).toFixed(1) + '%;--c:' + GP_SEC[h.sec] + '"></i></span><span class="v">' + gpP(h.w) + "</span></button></li>").join("") + "</ol>";
-  }
-  // ---------- Kartu ----------
-  const gpKpi = (lab, val, sub) => '<div class="gp-kpi gp-card"><p class="gp-lab">' + lab + '</p><p class="gp-val">' + val + '</p><p class="gp-sub">' + sub + "</p></div>";
-  function gpKpis(M) {
-    const c = M.cap;
-    return '<div class="gp-kpis">' +
-      gpKpi("Total value", gpRp(M.tot), M.dayP == null ? '<span class="gp-mut">' + (M.empty ? "Add a holding to start" : "No intraday prices for these holdings") + "</span>" : gpD(M.dayP, "%") + ' <span class="gp-mut">today' + (M.nP < M.H.length ? " · " + M.nP + " of " + M.H.length + " priced live" : "") + "</span>") +
-      gpKpi("Starting XI", gpP(M.xiW), '<span class="gp-mut">' + gpN(M.bench.length) + " on bench</span>") +
-      gpKpi("Top 5 weight", gpP(M.top5), '<span class="gp-mut">of ' + gpN(M.H.length) + " holdings</span>") +
-      gpKpi("Largest position", c ? esc(c.tk) + " " + gpP(c.w, 1) : "–", c ? (c.w > GP_CAP ? '<span class="gp-neg">Over ' + GP_CAP + "% cap by " + gpN(c.w - GP_CAP, 2) + " pp</span>" : '<span class="gp-mut">Within ' + GP_CAP + "% cap</span>") : "") +
-      gpKpi("Cash", gpP(M.cashW), '<span class="gp-mut">' + (M.cash ? gpRp(M.cash) : "No cash set") + "</span>") + "</div>";
-  }
-  function gpSelCard(M) {
-    const h = M.H.find((x) => x.tk === gp.sel) || M.H[0]; if (!h) return "";
-    const c = 2 * Math.PI * 34, v = Math.min(100, h.w), col = GP_SEC[h.sec];
-    const st = (l, val) => '<div><p class="gp-lab">' + l + '</p><p class="gp-sv">' + val + "</p></div>";
-    let spark = '<p class="gp-mut gp-nos">Price chart available only for stocks in the live price feed.</p>';
-    if (h.spark && h.spark.length > 2) {
-      const a = h.spark, lo = Math.min(...a), hi = Math.max(...a), rg = hi - lo || 1, pts = a.map((y, i) => ((i / (a.length - 1)) * 300).toFixed(1) + "," + (56 - ((y - lo) / rg) * 50).toFixed(1));
-      spark = '<svg class="gp-spark" viewBox="0 0 300 62" preserveAspectRatio="none" aria-label="Intraday price"><defs><linearGradient id="gp-spg" x1="0" x2="1"><stop offset="0" stop-color="#7aa7e8"/><stop offset="1" stop-color="#6fcfb0"/></linearGradient></defs><polyline points="' + pts.join(" ") + '" fill="none" stroke="url(#gp-spg)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><p class="gp-mut gp-spl">Intraday · ' + esc(gpDate(h.asof)) + " · delayed ±10 min</p>";
-    }
-    const scale = Math.max(GP_CAP * 1.5, h.w * 1.1), inCap = Math.min(h.w, GP_CAP), over = Math.max(0, h.w - GP_CAP);
-    return '<section class="gp-card gp-selc" aria-label="Selected holding"><div class="gp-selh"><span class="gp-tkc">' + esc(h.tk) + '</span><div class="gp-seln"><b>' + esc(h.name) + '</b><span class="gp-spill" style="--c:' + col + '">' + h.sec + " · " + h.role + "</span></div>" +
-      '<span class="gp-donut"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="tr"/><circle cx="40" cy="40" r="34" class="fg" stroke="' + col + '" stroke-dasharray="' + ((c * v) / 100).toFixed(1) + " " + c.toFixed(1) + '"/></svg><b>' + gpN(h.w, 1) + "%</b></span></div>" +
-      '<div class="gp-stats">' + st("Market value", gpRp(h.value)) + st("Shares", gpN(h.sh) + (h.sh ? " <small>(" + gpN(h.sh / 100) + " lot)</small>" : "")) + st("Avg price", h.av ? "Rp " + gpN(h.av, h.av % 1 ? 2 : 0) : "–") +
-      st("Last price", "Rp " + gpN(h.last) + ' <small class="gp-src">' + (h.src === "live" ? "live" : h.src === "close" ? "close" : "cost") + "</small>") + st("Unrealized P&amp;L", h.pnl == null ? "–" : gpD(h.pnl / 1e6, " M", 1) + (h.pnlP != null ? ' <small>(' + (h.pnlP >= 0 ? "+" : "−") + gpN(Math.abs(h.pnlP), 1) + "%)</small>" : "")) + st("Day change", gpD(h.pct, "%")) + "</div>" + spark +
-      '<div class="gp-capw"><p class="gp-lab">Position cap <span>' + gpP(h.w, 1) + " / " + GP_CAP + '%</span></p><div class="gp-capb"><i class="in" style="width:' + ((inCap / scale) * 100).toFixed(2) + '%"></i>' + (over ? '<i class="ov" style="left:' + ((GP_CAP / scale) * 100).toFixed(2) + "%;width:" + ((over / scale) * 100).toFixed(2) + '%"></i>' : "") + '<em style="left:' + ((GP_CAP / scale) * 100).toFixed(2) + '%"></em></div></div></section>';
-  }
-  function gpLineup(M) {
-    const seg = [["Attack", M.lineW[2], "#6fcfb0"], ["Midfield", M.lineW[1], "#7aa7e8"], ["Defense", M.lineW[0], "#9b8fe6"], ["Keeper", M.cashW, "#8896ab"], ["Bench", M.benchW, "#4a5a70"]];
-    const chips = (L) => L.map((h) => '<button type="button" class="gp-chip" data-gp-tk="' + esc(h.tk) + '" style="--c:' + GP_SEC[h.sec] + '">' + esc(h.tk) + "</button>").join("");
-    const secs = (L) => [...new Set(L.map((h) => h.sec))].join(", ") || "–";
-    const row = (n, L, w, extra) => '<div class="gp-lr"><div class="gp-lrh"><b>' + n + '</b><span class="gp-mut">' + (extra || secs(L)) + "</span><span class=\"v\">" + gpP(w, 1) + '</span></div><div class="gp-chips">' + (L ? chips(L) : "") + "</div></div>";
-    return '<section class="gp-card gp-lu" aria-label="Line-up"><h3 class="gp-ct">Line-up</h3><div class="gp-stk" role="img" aria-label="Weight by line">' + seg.filter((s) => s[1] > 0).map((s) => '<i style="width:' + s[1].toFixed(2) + "%;background:" + s[2] + '" title="' + s[0] + " " + gpP(s[1], 1) + '"></i>').join("") + "</div>" +
-      '<div class="gp-stkl">' + seg.map((s) => '<span><i style="background:' + s[2] + '"></i>' + s[0] + " " + gpN(s[1], 1) + "%</span>").join("") + "</div>" +
-      row("Attack", M.lines[2], M.lineW[2]) + row("Midfield", M.lines[1], M.lineW[1]) + row("Defense", M.lines[0], M.lineW[0]) + row("Keeper", null, M.cashW, M.cash ? "Cash" : "No cash set") + row("Bench", M.bench, M.benchW, gpN(M.bench.length) + " holdings") + "</section>";
-  }
-  function gpTable(M, all) {
-    const maxW = Math.max(...M.H.map((h) => h.w), 1), L = M.H.filter(gpMatch), rows = all ? L : L.slice(0, 10);
-    const ini = (t) => '<span class="gp-av" style="--c:' + GP_SEC[t.sec] + '">' + esc(t.tk.slice(0, 2)) + "</span>";
-    return '<section class="gp-card gp-tblc" aria-label="Top holdings"><div class="gp-th"><h3 class="gp-ct">' + (all ? "Holdings" : "Top holdings") + '</h3><span class="gp-mut">' + gpN(L.length) + " of " + gpN(M.H.length) + ' shown · click a row to focus its jersey</span></div><div class="gp-tw"><table class="gp-tbl"><thead><tr><th scope="col">Holding</th><th scope="col">Role · Sector</th><th scope="col" class="num">Position</th><th scope="col" class="num">Market value</th><th scope="col">% Portfolio</th><th scope="col" class="num">Day change</th><th scope="col" class="num">Unrealized P&amp;L</th></tr></thead><tbody>' +
-      (rows.length ? rows.map((h) => '<tr data-gp-row="' + esc(h.tk) + '" tabindex="0" class="' + (gp.sel === h.tk ? "sel" : "") + '"><td data-l="Holding"><span class="gp-hold">' + ini(h) + "<span><b>" + esc(h.tk) + "</b><small>" + esc(h.name) + "</small></span></span></td>" +
-        '<td data-l="Role · Sector"><span class="gp-spill" style="--c:' + GP_SEC[h.sec] + '">' + h.role + " · " + h.sec + "</span></td>" +
-        '<td class="num" data-l="Position">' + gpN(h.sh) + " sh<small>" + (h.av ? "avg Rp " + gpN(h.av, h.av % 1 ? 2 : 0) : "") + "</small></td>" +
-        '<td class="num" data-l="Market value">' + gpRp(h.value) + "<small>Rp " + gpN(h.last) + "</small></td>" +
-        '<td data-l="% Portfolio"><span class="gp-pc"><span class="gp-pb"><i style="width:' + ((h.w / maxW) * 100).toFixed(1) + '%"></i></span><b>' + gpP(h.w) + "</b></span></td>" +
-        '<td class="num" data-l="Day change">' + gpD(h.pct, "%") + "</td>" +
-        '<td class="num" data-l="Unrealized P&amp;L">' + (h.pnl == null ? "–" : gpD(h.pnl / 1e6, " M", 1) + "<small>" + (h.pnlP == null ? "" : (h.pnlP >= 0 ? "+" : "−") + gpN(Math.abs(h.pnlP), 1) + "%") + "</small>") + "</td></tr>").join("")
-        : '<tr><td colspan="7" class="gp-mut">' + (M.empty ? "No holdings yet. Use Add holding above." : "No holdings match the search or minimum weight.") + "</td></tr>") + "</tbody></table></div></section>";
-  }
-  function gpBench(M) {
-    if (!M.bench.length) return '<div class="gp-bench"><p class="gp-lab">Bench</p><p class="gp-mut">No bench: all holdings are in the starting XI.</p></div>';
-    return '<div class="gp-bench"><p class="gp-lab">Bench <span>' + gpN(M.bench.length) + " · " + gpP(M.benchW, 1) + '</span></p><div class="gp-bl">' + M.bench.map((h) => '<button type="button" class="gp-bj' + (gp.sel === h.tk ? " sel" : "") + (gpMatch(h) ? "" : " dim") + '" data-gp-tk="' + esc(h.tk) + '"><svg viewBox="-24 -24 48 48" aria-hidden="true">' + gpShirt(h.sec, 20, null) + "</svg><b>" + esc(h.tk) + "</b><span>" + gpP(h.w, 1) + "</span></button>").join("") + "</div></div>";
-  }
-  function gpLegend(M) {
-    return '<div class="gp-leg">' + Object.entries(M.secW).sort((a, b) => b[1] - a[1]).map(([k, w]) => '<span class="gp-lg"><i style="background:' + GP_SEC[k] + '"></i>' + k + " <b>" + gpP(w, 1) + "</b></span>").join("") + "</div>" +
-      '<p class="gp-key">Jersey area grows with ' + (gp.size === "weight" ? "weight (linear)" : "√ weight (area ∝ value)") + " · Further rows look smaller (perspective) · " + '<span class="gp-d up">▲</span> <span class="gp-d down">▼</span> = today\'s price change · <b class="gp-c">C</b> = largest holding</p>';
-  }
-  function gpFormation(M) {
-    const body = gp.view === "pitch" ? '<div class="gp-pz" style="--z:' + gp.zoom + '">' + gpPitchSvg(M) + "</div>" : gp.view === "bubble" ? gpBubbles(M) : gp.view === "tree" ? gpTree(M) : gpListV(M);
-    return '<section class="gp-card gp-fc" id="gp-fc" aria-label="Portfolio formation"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + gpDefs() + '</svg><div class="gp-fh"><h3 class="gp-ct">Portfolio formation</h3><div class="gp-zb">' +
-      '<button type="button" class="gp-ib" data-gp-z="-1" aria-label="Zoom out"' + (gp.view !== "pitch" ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
-      '<button type="button" class="gp-ib" data-gp-z="1" aria-label="Zoom in"' + (gp.view !== "pitch" ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>' +
-      '<button type="button" class="gp-ib" data-gp-fs aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>' +
-      '<div class="gp-canvas">' + (gp.view === "pitch" ? '<span class="gp-fchip l">Formation ' + gp.form + '</span><span class="gp-fchip r">Jersey number = weight %</span>' : "") + body + "</div>" + gpBench(M) + gpLegend(M) + "</section>";
-  }
-  function gpRender() {
-    const root = $("gp-root"); if (!root) return;
-    document.querySelectorAll("[data-gp-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.gpTab === gp.tab)));
-    document.querySelectorAll("[data-gp-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gpView === gp.view)));
-    $("gp-form").value = gp.form; $("gp-size").value = gp.size;
-    const M = (gp.M = gpModel()), del = $("gp-del");
-    $("gp-port").querySelector(".t").textContent = !M.empty ? (gp.P && gp.P.demo ? "DEMO DATA · " : "My portfolio · IDR · as of ") + "" + gpDate(M.asof) : "No holdings yet";
-    $("gp-port").classList.toggle("on", !M.empty); const hasAny = !!(gp.P && (gp.P.h.length || gp.P.cash)); del.hidden = !hasAny; del.textContent = gp.delAsk ? "Confirm clear all?" : "Clear all"; del.classList.toggle("warn", gp.delAsk);
-    const ed = gp.edit || !hasAny; $("gp-edit").hidden = !ed; $("gp-editbtn").setAttribute("aria-expanded", String(ed)); $("gp-editbtn").querySelector(".t").textContent = ed && hasAny ? "Hide editor" : "Add holding";
-    if (ed) { $("gp-elist").innerHTML = gpEList(); if (document.activeElement !== $("gp-cash")) $("gp-cash").value = gp.P && gp.P.cash ? gp.P.cash : ""; const dl = $("gp-dl"); if (!dl.childElementCount && gp.names.size) dl.innerHTML = [...gp.names].map(([k, n]) => '<option value="' + k + '">' + esc(n) + "</option>").join(""); }
-    $("gp-filters").hidden = M.empty; $("gp-demo").hidden = hasAny;
-    if (!gp.sel || !M.H.some((h) => h.tk === gp.sel)) gp.sel = M.H[0] ? M.H[0].tk : null;
-    let html = gpKpis(M);
-    if (gp.tab === "alloc") html += '<div class="gp-grid"><div class="gp-l">' + gpFormation(M) + '</div><div class="gp-r">' + gpSelCard(M) + gpLineup(M) + "</div></div>" + gpTable(M, false);
-    else if (gp.tab === "hold") html += gpTable(M, true);
-    else html += '<div class="gp-card gp-empty"><h3>' + { perf: "Performance", risk: "Risk", trx: "Transactions" }[gp.tab] + ' needs transaction history</h3><p>A manually entered position list has no buy/sell dates or price history, so this view has nothing real to show yet.</p></div>';
-    $("gp-body").innerHTML = html;
-    requestAnimationFrame(() => { const pz = document.querySelector("#gp-body .gp-pz"); if (pz && pz.scrollWidth > pz.clientWidth) pz.scrollLeft = (pz.scrollWidth - pz.clientWidth) / 2; });
-    const srcN = { live: 0, close: 0, cost: 0 }; M.H.forEach((h) => { srcN[h.src === "value" ? "cost" : h.src]++; });
-    $("gp-foot").textContent = "Positions you entered, saved in this browser only. Prices: " + srcN.live + " live (Yahoo Finance, delayed ±10 min), " + srcN.close + " last close (TradingView market cap file), " + srcN.cost + " at your average cost. Sectors and pitch lines come from your Sector column; holdings without one sit in Defense as Other. Not a buy or sell recommendation.";
-  }
-  function gpSelect(tk, scroll) {
-    if (!gp.M || !gp.M.H.some((h) => h.tk === tk)) return; gp.sel = tk; gpRender();
-    if (scroll) { const el = document.querySelector('#gp-fc [data-gp-tk="' + CSS.escape(tk) + '"]'); const fc = $("gp-fc"); if (fc) fc.scrollIntoView({ behavior: "smooth", block: "start" }); if (el && el.focus) setTimeout(() => el.focus({ preventScroll: true }), 300); }
-  }
-  function gpTip(e) {
-    const tip = $("gp-tip"), g = e.target.closest && e.target.closest(".gp-pl[data-gp-tk],.gp-pl[data-gp-cash]");
-    if (!g || !gp.M) { tip.hidden = true; return; }
-    const h = g.dataset.gpTk ? gp.M.H.find((x) => x.tk === g.dataset.gpTk) : null;
-    tip.innerHTML = h ? "<b>" + esc(h.tk) + " · " + esc(h.name) + "</b><span>" + gpRp(h.value) + " · " + gpP(h.w) + "</span><span>Day " + gpD(h.pct, "%") + "</span>" : "<b>Cash</b><span>" + gpRp(gp.M.cash) + " · " + gpP(gp.M.cashW) + "</span>";
-    const r = g.getBoundingClientRect(), rr = $("gp-root").getBoundingClientRect(); tip.hidden = false;
-    tip.style.left = Math.max(8, Math.min(rr.width - tip.offsetWidth - 8, r.left - rr.left + r.width / 2 - tip.offsetWidth / 2)) + "px"; tip.style.top = r.top - rr.top - tip.offsetHeight - 8 + "px";
-  }
-  function gpBind() {
-    if (gp.bound) return; gp.bound = true;
-    const root = $("gp-root");
-    $("gp-add").addEventListener("submit", (e) => { e.preventDefault(); gpSubmit(); });
-    $("gp-demo").addEventListener("click", gpDemo);
-    $("gp-cancel").addEventListener("click", () => { gpEditReset(); gpMsg(""); gpRender(); });
-    $("gp-cashset").addEventListener("click", () => { const v = +$("gp-cash").value || 0; if (v < 0) return gpMsg("Cash cannot be negative.", true); if (!gp.P) gp.P = { h: [], cash: 0, file: "Manual", at: new Date().toISOString() }; gp.P.cash = v; gp.P.at = new Date().toISOString(); gpSave(); gpMsg("Cash set."); gpRender(); });
-    $("gp-editbtn").addEventListener("click", () => { gp.edit = !gp.edit; gpRender(); if (gp.edit) $("gp-tk").focus(); });
-    $("gp-q").addEventListener("input", (e) => { gp.q = e.target.value.trim().toLowerCase(); gpRender(); });
-    $("gp-min").addEventListener("input", (e) => { gp.min = +e.target.value; $("gp-minv").textContent = gpN(gp.min, gp.min % 1 ? 1 : 0) + "%"; gpRender(); });
-    $("gp-form").addEventListener("change", (e) => { gp.form = e.target.value; try { localStorage.setItem("destranomic.gpForm", gp.form); } catch (er) {} gpRender(); });
-    $("gp-size").addEventListener("change", (e) => { gp.size = e.target.value; try { localStorage.setItem("destranomic.gpSize", gp.size); } catch (er) {} gpRender(); });
-    root.addEventListener("click", (e) => {
-      const t = e.target.closest("[data-gp-tab]"); if (t) { gp.tab = t.dataset.gpTab; gpRender(); return; }
-      const v = e.target.closest("[data-gp-view]"); if (v) { gp.view = v.dataset.gpView; gpRender(); return; }
-      if (e.target.closest("#gp-del")) { if (!gp.delAsk) { gp.delAsk = true; gpRender(); return; } gp.delAsk = false; gp.P = null; gp.sel = null; gp.edit = false; gpEditReset(); try { localStorage.removeItem(GP_KEY); } catch (er) {} gpMsg("All holdings cleared from this browser."); gpRender(); return; }
-      const ed = e.target.closest("[data-gp-ed]"); if (ed) { gpEditFill(ed.dataset.gpEd); return; }
-      const rm = e.target.closest("[data-gp-rm]"); if (rm) { const tk = rm.dataset.gpRm; if (gp.rmAsk !== tk) { gp.rmAsk = tk; gpRender(); return; } gp.rmAsk = null; gp.P.h = gp.P.h.filter((x) => x.tk !== tk); if (gp.editTk === tk) gpEditReset(); gpSave(); gpMsg(tk + " removed."); gpRender(); return; }
-      if (gp.rmAsk) { gp.rmAsk = null; gpRender(); }
-      if (gp.delAsk) { gp.delAsk = false; gpRender(); }
-      const z = e.target.closest("[data-gp-z]"); if (z) { gp.zoom = Math.max(0.7, Math.min(1.8, +(gp.zoom + 0.15 * +z.dataset.gpZ).toFixed(2))); const pz = root.querySelector(".gp-pz"); if (pz) pz.style.setProperty("--z", gp.zoom); return; }
-      if (e.target.closest("[data-gp-fs]")) { const fc = $("gp-fc"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (fc && fc.requestFullscreen) fc.requestFullscreen().catch(() => {}); return; }
-      const row = e.target.closest("[data-gp-row]"); if (row) { if (gp.tab !== "alloc") gp.tab = "alloc"; gpSelect(row.dataset.gpRow, true); return; }
-      const p = e.target.closest("[data-gp-tk]"); if (p) gpSelect(p.dataset.gpTk, false);
+    const tags = GW_LINE.filter((l) => l[0] !== "G").reverse().map((l) => { const p = gpProj(0, l[2]); return '<g class="gp-rt" transform="translate(12 ' + p[1].toFixed(1) + ')"><rect x="0" y="-10" rx="6" width="' + (l[1].length * 6.6 + 18) + '" height="20" fill="#0b121d" fill-opacity=".62"/><text x="9" y="4" font-size="10.5" font-weight="700" fill="#a3afc2" letter-spacing=".08em">' + l[1].toUpperCase() + "</text></g>"; }).join("");
+    const P = [], F = GW_FORM[gw.form], jn = {};
+    let n = 0; gwSlots(gw.form).forEach((id) => { jn[id] = ++n; });
+    GW_LINE.forEach(([k, role, v]) => {
+      const cnt = k === "G" ? 1 : F["DMA".indexOf(k)];
+      for (let j = 1; j <= cnt; j++) {
+        const id = k === "G" ? "G" : k + j, tk = gw.slots[id], u = cnt === 1 ? 0.5 : 0.14 + (0.72 * (j - 1)) / (cnt - 1);
+        const [x, y, sc] = gpProj(u, v), r = 27 * (0.55 + 0.45 * sc), sel = gw.sel === id;
+        const ring = sel ? '<ellipse class="gp-ring" cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 1.25).toFixed(1) + '" ry="' + (r * 0.38).toFixed(1) + '"/>' : "";
+        let inner;
+        if (tk) {
+          const q = gwQuote(tk), pw = tk.length * 7.2 + 14, ly = r * 0.96 + 15, pct = q && q.pct;
+          inner = ring + '<ellipse cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 0.85).toFixed(1) + '" ry="' + (r * 0.22).toFixed(1) + '" fill="#000" fill-opacity=".35"/>' + gpShirt(role, r, jn[id]) +
+            '<g class="gp-lab"><rect x="' + (-pw / 2).toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="18" rx="9"/><text y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">' + tk + '</text><text class="gp-dc ' + (pct == null ? "flat" : pct > 0 ? "up" : pct < 0 ? "down" : "flat") + '" y="' + (ly + 21).toFixed(1) + '" text-anchor="middle">' + (pct == null ? (q ? "close" : "–") : (pct > 0 ? "▲ +" : pct < 0 ? "▼ −" : "● ") + gwN(Math.abs(pct), 2) + "%") + "</text></g>";
+        } else {
+          inner = ring + '<g class="gp-ghost"><circle r="' + r.toFixed(1) + '" fill="none" stroke="#d6efe8" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M-6 0H6M0 -6V6" stroke="#d6efe8" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></g>';
+        }
+        P.push({ y, html: '<g class="gp-pl' + (sel ? " sel" : "") + '" data-gw="' + id + '" tabindex="0" role="button" aria-label="' + role + " " + jn[id] + ": " + (tk ? tk : "empty") + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')">' + inner + "</g>" });
+      }
     });
-    root.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const r = e.target.closest("[data-gp-row],.gp-pl[data-gp-tk]"); if (!r) return; e.preventDefault(); if (r.dataset.gpRow) { gp.tab = "alloc"; gpSelect(r.dataset.gpRow, true); } else gpSelect(r.dataset.gpTk, false); });
-    root.addEventListener("mouseover", gpTip); root.addEventListener("focusin", gpTip);
-    root.addEventListener("mouseleave", () => { $("gp-tip").hidden = true; });
+    P.sort((a, b) => a.y - b.y);
+    return '<svg class="gp-svg" viewBox="0 0 ' + GP_W + " " + GP_H + '" role="group" aria-label="Watchlist formation ' + gw.form + '">' + pitch + P.map((q) => q.html).join("") + tags + "</svg>";
+  }
+  function gwCard() {
+    const id = gw.sel; if (!id) return '<section class="gp-card gw-sel"><p class="gp-lab">Selected</p><p class="gp-mut">Tap a slot or a bench chip. Tap another one to swap places. Tap an empty slot, then use Add, to put a ticker there.</p></section>';
+    const tk = gwGet(id), isB = /^B\d+$/.test(id), lineName = isB ? "Bench" : gwLine(id)[1] + (id === "G" ? "" : " " + id.slice(1));
+    if (!tk) return '<section class="gp-card gw-sel"><p class="gp-lab">Selected slot</p><h3 class="gw-t">' + lineName + '</h3><p class="gp-mut">Empty. Type a ticker above and press Add, or tap a filled slot to move it here.</p></section>';
+    const q = gwQuote(tk), st = (l, v) => '<div><p class="gp-lab">' + l + '</p><p class="gp-sv">' + v + "</p></div>";
+    const pct = q && q.pct != null ? '<span class="gp-d ' + (q.pct > 0.0001 ? "up" : q.pct < -0.0001 ? "down" : "flat") + '">' + (q.pct > 0.0001 ? "▲ +" : q.pct < -0.0001 ? "▼ −" : "● ") + gwN(Math.abs(q.pct), 2) + "%</span>" : "–";
+    return '<section class="gp-card gw-sel"><p class="gp-lab">' + lineName + '</p><h3 class="gw-t">' + esc(tk) + '</h3><p class="gp-mut">' + esc(gwName(tk)) + '</p><div class="gp-stats">' + st("Last price", q ? "Rp " + gwN(q.last) + ' <small class="gp-src">' + (q.src === "live" ? "live" : "close") + "</small>" : "–") + st("Day change", pct) + "</div>" +
+      (q ? "" : '<p class="gp-mut gw-nop">No price in the app\'s data for this ticker.</p>') +
+      '<div class="gw-act">' + (isB ? "" : '<button type="button" class="gp-btn sm" data-gw-act="bench">Move to bench</button>') + '<button type="button" class="gp-btn sm ghost" data-gw-act="remove">Remove</button></div><p class="gp-mut gw-nop">Tap another slot or bench chip to swap.</p></section>';
+  }
+  function gwBench() {
+    const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + "</span></button>"; }).join("");
+    return '<div class="gp-bench"><p class="gp-lab">Bench <span>' + gw.bench.length + '</span></p><div class="gw-bl">' + (chips || '<p class="gp-mut">No one on the bench. Extra tickers land here when all slots are full.</p>') + "</div></div>";
+  }
+  function gwLineup() {
+    const rows = GW_LINE.map(([k, role]) => { const ids = gwSlots(gw.form).filter((id) => id[0] === k), L = ids.map((id) => gw.slots[id]).filter(Boolean); return '<div class="gp-lr"><div class="gp-lrh"><b>' + role + '</b><span class="v">' + L.length + " / " + ids.length + '</span></div><div class="gw-chips">' + (L.map((t) => '<span class="gp-chip" style="--c:' + GP_SEC[role] + '">' + esc(t) + "</span>").join("") || '<span class="gp-mut">–</span>') + "</div></div>"; }).join("");
+    return '<section class="gp-card gp-lu"><h3 class="gp-ct">Line-up</h3>' + rows + "</section>";
+  }
+  function gwRender() {
+    const total = gwAll().length, slotsN = gwSlots(gw.form).length, filled = gwSlots(gw.form).filter((id) => gw.slots[id]).length;
+    $("gw-fsel").value = gw.form; $("gw-count").classList.toggle("on", total > 0);
+    $("gw-count").querySelector(".t").textContent = total ? filled + " / " + slotsN + " in line-up · " + gw.bench.length + " on bench" : "Empty line-up";
+    $("gw-demo").hidden = total > 0; const cl = $("gw-clear"); cl.hidden = !total; cl.textContent = gw.clrAsk ? "Confirm clear all?" : "Clear all"; cl.classList.toggle("warn", gw.clrAsk);
+    const dl = $("gw-dl"); if (!dl.childElementCount && gw.names.size) dl.innerHTML = [...gw.names].map(([k, n]) => '<option value="' + k + '">' + esc(n) + "</option>").join("");
+    $("gw-hint").textContent = gw.sel && !gwGet(gw.sel) ? "Adding to the selected empty slot." : "Goes to the selected empty slot, otherwise the first free slot, otherwise the bench.";
+    $("gw-body").innerHTML = '<div class="gp-grid"><div class="gp-l"><section class="gp-card gp-fc" id="gp-fc" aria-label="Watchlist formation"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + gpDefs() + '</svg><div class="gp-fh"><h3 class="gp-ct">Formation</h3></div><div class="gp-canvas"><span class="gp-fchip l">Formation ' + gw.form + '</span><span class="gp-fchip r">Tap to select · tap another to swap</span><div class="gp-pz">' + gwPitch() + "</div></div>" + gwBench() + '</section></div><div class="gp-r">' + gwCard() + gwLineup() + "</div></div>";
+    const nq = gwAll().filter((t) => gwQuote(t)).length;
+    $("gw-foot").textContent = total ? "Your watchlist, saved in this browser only. Prices: " + nq + " of " + total + " tickers have data in the app (live Yahoo Finance, delayed ±10 min, or last close from the TradingView market cap file). Not a buy or sell recommendation." : "Nothing is saved until you add a ticker. Your watchlist stays in this browser only.";
+    requestAnimationFrame(() => { const pz = document.querySelector("#gw-body .gp-pz"); if (pz && pz.scrollWidth > pz.clientWidth) pz.scrollLeft = (pz.scrollWidth - pz.clientWidth) / 2; });
+  }
+  function gwBind() {
+    if (gw.bound) return; gw.bound = true;
+    $("gw-form").addEventListener("submit", (e) => { e.preventDefault(); const t = $("gw-tk").value.trim().toUpperCase().replace(/\.JK$/, ""); gwAdd(t); if (!/^$/.test($("gw-msg").className.replace("gp-msg", "").trim())) return; $("gw-tk").value = ""; $("gw-tk").focus(); });
+    $("gw-fsel").addEventListener("change", (e) => gwSetForm(e.target.value));
+    $("gw-demo").addEventListener("click", () => {
+      if (gw.names.size && !Object.values(GW_SAMPLE).flat().every((t) => gw.names.has(t))) return gwMsg("Sample tickers are not all in the emiten list.", true);
+      gw.slots = {}; const ids = gwSlots(gw.form); ["G", "D", "M", "A"].forEach((k) => { ids.filter((id) => id[0] === k).forEach((id, i) => { if (GW_SAMPLE[k][i]) gw.slots[id] = GW_SAMPLE[k][i]; }); }); gw.bench = GW_SAMPLE.bench.slice(); gw.sel = null; gwSave(); gwMsg("Sample line-up loaded. Replace the tickers with your own."); gwRender();
+    });
+    $("gw-clear").addEventListener("click", () => { if (!gw.clrAsk) { gw.clrAsk = true; gwRender(); return; } gw.clrAsk = false; gw.slots = {}; gw.bench = []; gw.sel = null; gwSave(); gwMsg("Line-up cleared."); gwRender(); });
+    const root = $("gp-root");
+    root.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-gw-act]"); if (a && gw.sel) { const tk = gwGet(gw.sel); if (a.dataset.gwAct === "remove") { gwPut(gw.sel, null); gw.sel = null; gwMsg((tk || "") + " removed."); } else if (tk) { gwPut(gw.sel, null); gw.bench.push(tk); gw.sel = "B" + (gw.bench.length - 1); } gwSave(); gwRender(); return; }
+      const t = e.target.closest("[data-gw]"); if (t) { gw.clrAsk = false; gwMsg(""); gwTap(t.dataset.gw); return; }
+      if (gw.clrAsk && !e.target.closest("#gw-clear")) { gw.clrAsk = false; gwRender(); }
+    });
+    root.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const t = e.target.closest(".gp-pl[data-gw]"); if (!t) return; e.preventDefault(); gwTap(t.dataset.gw); });
   }
   async function showGameplan() {
-    gpBind();
-    if (gp.st === "idle") {
-      gp.st = "loading";
-      try { const s = localStorage.getItem(GP_KEY); if (s) { const P = JSON.parse(s); if (P && Array.isArray(P.h)) gp.P = P; } } catch (e) {}
-      gpRender();
+    gwBind();
+    if (gw.st === "idle") {
+      gw.st = "loading"; gwLoad(); gwRender();
       const [px, mc, em] = await Promise.all([getJSON("data/harga.json").catch(() => null), getJSON("data/mcap.json").catch(() => null), getJSON("data/emiten.json").catch(() => null)]);
-      gp.px = px; gp.mc = mc; if (em && em.items) em.items.forEach((x) => gp.names.set(x.k, String(x.n || x.k).replace(/^p[tT]\s+/, "PT ").replace(/\s+Tbk.*$/i, " Tbk")));
-      gp.st = "ready";
+      gw.px = px; gw.mc = mc; if (em && em.items) em.items.forEach((x) => gw.names.set(x.k, String(x.n || x.k).replace(/^p[tT]\s+/, "PT ").replace(/\s+Tbk.*$/i, " Tbk")));
+      gw.st = "ready";
     }
-    gpRender();
+    gwRender();
   }
   function setView(v) {
     $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-report").hidden = v !== "report";
