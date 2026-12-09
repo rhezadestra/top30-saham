@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T04:58:57+07:00",
+ "updated": "2026-12-10T05:01:56+07:00",
  "window": {
-  "start": "2026-12-09T04:58:57+07:00",
-  "end": "2026-12-10T04:58:57+07:00",
+  "start": "2026-12-09T05:01:56+07:00",
+  "end": "2026-12-10T05:01:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 248
+   "items": 247
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 121
+   "items": 119
   },
   "Investor.id": {
    "via": "google",
-   "items": 137
+   "items": 128,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -953,6 +956,34 @@
    ]
   },
   {
+   "id": "c85e3690d168",
+   "title": "Redam Inflasi, The Fed Diprediksi Kembali Naikkan Suku Bunga",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Federal Reserve (The Fed) diperkirakan akan kembali menaikkan suku bunga untuk kedua kalinya sepanjang tahun ini pada Rabu (9/12).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T08:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130121/redam-inflasi-the-fed-diprediksi-kembali-naikkan-suku-bunga",
+     "title": "Redam Inflasi, The Fed Diprediksi Kembali Naikkan Suku Bunga"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T04:07:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaG4tVWlXS0oyZUlSNzdwem9rWTBXd3JHSmNIb0hqOGlqV0hEQ1dJVXVEQXNENWw2WDRiWk0zUVlOUW1Oazd0QV9sSFBBT1VDX09XTkU1RnZIUmhmanIwT2xWSmw1YkpmZEI3dEdWYTduSUNxQWJSNGhFSnFxc2M3QXBMWG94bVlVQTdtd3BTaEMwaWM?oc=5",
+     "title": "The Fed Naikkan Suku Bunga, Ada Sinyal Dua Kenaikan Lagi"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T05:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130226/the-fed-naikkan-suku-bunga-25-bps-sinyalkan-kenaikan-lanjutan",
+     "title": "The Fed Naikkan Suku Bunga 25 Bps, Sinyalkan Kenaikan Lanjutan"
+    }
+   ]
+  },
+  {
    "id": "eaf51c59d274",
    "title": "Bhineka Inovasi (BIKE) Dapat Standby Loan Rp1,1 Triliun, Transformasi Bisnis ke Energi",
    "category": "Aksi korporasi",
@@ -1069,30 +1100,6 @@
    ]
   },
   {
-   "id": "8372043b9bf2",
-   "title": "Progres 3 Proyek Nikel Milik Vale (INCO) dari Pomalaa hingga Sorowako",
-   "category": "Kinerja",
-   "tickers": [
-    "INCO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T05:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSVVmajBNWFFxSS10WDVpS2FZSk5XeTcybFNSNW1RbGRtVFJZaFRhc2NERWJlZ00xdHJQa3VrRzF6YU90anhYbFIwWW1BS293dUs4X1pja1J6RlBGMEZRMHRUTTItVTRJZlFxd1lHSmNLUU9yTXFXLXdCNHM1RUREZnBWSmE2VElnZXItSGxDalNyME5HeXNuYlhRS1dnRFlKS2pySnhzMnNLc01jb0ZvRFM5UXRMNWljQzdB?oc=5",
-     "title": "Progres 3 Proyek Nikel Milik Vale (INCO) dari Pomalaa hingga Sorowako"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T15:04:51+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONHQtZDF3dUFkTEV0T2I2TnkzcTE3QkY3d3RwVHdXQXoxZXhZbXVIMXJiUFRESS1HZklnNmxRS0tpd29CdFdpTDNyTVNoeGpaZ3lhU2pOejVtWmRhM3hLZjR5eWdMWHVMaGw2aWNsNjhmbkx3bmthY185R0dLM3E4YmRTdXB4aWhTNmhHY0xiWGVSX0pROHliT1plR0ItRHRZc2o1UEtZZ1QyV0HSAaMBQVVfeXFMTjRPRzdsSy1LOWg0ZXVsT0R5cy1XeEQ2MG1DTjFQQ0VCbXBCdVdZUnFZVzl2cmJLRmx2OFRvNlFnZXUwLW9WeTJIUWdzUHdtRzNQYmdnLTNjSF9aeHozZ215T0JmT2lIbXY2bGcyY1BrYmt1VnJPYnVmdXhlMFJNbUNfTWt3dDA2OXFuV1ZPWS03WVdIZEVoX3ZVQ3lQS1JKQmRqYw?oc=5",
-     "title": "Proyek Hilirisasi Vale Indonesia (INCO) Terus Perlihatkan Progres Positif"
-    }
-   ]
-  },
-  {
    "id": "2d229e8bd6b5",
    "title": "Prabowo Sebut Penjualan Motor-Mobil Meningkat Luar Biasa: Artinya Rakyat Punya Uang",
    "category": "Kinerja",
@@ -1133,28 +1140,6 @@
      "time": "2026-12-09T13:58:59+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbVR3VDRoejUyU1JIRHQ3QmVjYU9ieGdkRW91a2lISUE5akhoOTllckxvU2ZlTU5JbEM5anVqUG0wT0V6cGhQS2djRzlCVGpjTjRRdDJJUThjQm9CYmk3SmRrd3hFX3BZWnphT1lvN3o4Nk9ncm9PQnZQai1UTlV0bjB2aVdyY1VFeG84VXViY25yWUlKQkxTdWJxYmc2ZG9LTkU1T1BBYmUxd2pmdG8yYjlkUmdNZU40SUE?oc=5",
      "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS"
-    }
-   ]
-  },
-  {
-   "id": "c85e3690d168",
-   "title": "Redam Inflasi, The Fed Diprediksi Kembali Naikkan Suku Bunga",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Federal Reserve (The Fed) diperkirakan akan kembali menaikkan suku bunga untuk kedua kalinya sepanjang tahun ini pada Rabu (9/12).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T08:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130121/redam-inflasi-the-fed-diprediksi-kembali-naikkan-suku-bunga",
-     "title": "Redam Inflasi, The Fed Diprediksi Kembali Naikkan Suku Bunga"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T04:07:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaG4tVWlXS0oyZUlSNzdwem9rWTBXd3JHSmNIb0hqOGlqV0hEQ1dJVXVEQXNENWw2WDRiWk0zUVlOUW1Oazd0QV9sSFBBT1VDX09XTkU1RnZIUmhmanIwT2xWSmw1YkpmZEI3dEdWYTduSUNxQWJSNGhFSnFxc2M3QXBMWG94bVlVQTdtd3BTaEMwaWM?oc=5",
-     "title": "The Fed Naikkan Suku Bunga, Ada Sinyal Dua Kenaikan Lagi"
     }
    ]
   },
@@ -2979,38 +2964,6 @@
    ]
   },
   {
-   "id": "235bdb1331aa",
-   "title": "Masuk HSC, YUPI Sebut Bukan Berarti Pelanggaran Pasar Modal",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Penetapan status HSC ini mengacu pada Surat Keputusan Bersama Direksi Bursa Efek Indonesia (BEI) dan Kustodian Sentral Efek Indonesia (KSEI).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T05:01:16+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130105/masuk-hsc-yupi-sebut-bukan-berarti-pelanggaran-pasar-modal",
-     "title": "Masuk HSC, YUPI Sebut Bukan Berarti Pelanggaran Pasar Modal"
-    }
-   ]
-  },
-  {
-   "id": "47a1c65f6c3c",
-   "title": "Mengkritisi Pengawasan di Balik Masalah Bank MNC",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T05:00:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQMDEzNnUzR3RaNlZBZmFOWTBWS1NKVThRWDM1M3VMUVVldjVYelBxVGw1VUdvNnNtNnhXcXp0Wk14VE1rMmtyLUx3ME1uc0ZpNWowTWFfWWhKc0dlY3BGX3BwbXhqN0NpOHJuY2VZTUl3cFhqTUtYdXZRd2NVcEdNakJvem9lOGIzeGc?oc=5",
-     "title": "Mengkritisi Pengawasan di Balik Masalah Bank MNC"
-    }
-   ]
-  },
-  {
    "id": "00a73266b00c",
    "title": "Bos BRI (BBRI) Waspadai Likuiditas Ketat Perbankan pada 2027",
    "category": "Kinerja",
@@ -3212,6 +3165,24 @@
      "time": "2026-12-09T15:23:04+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130192/penjualan-ritel-ditopang-kebutuhan-pokok-daya-beli-belum-kuat",
      "title": "Penjualan Ritel Ditopang Kebutuhan Pokok, Daya Beli Belum Kuat"
+    }
+   ]
+  },
+  {
+   "id": "69efb26c17a3",
+   "title": "Proyek Hilirisasi Vale Indonesia (INCO) Terus Perlihatkan Progres Positif",
+   "category": "Kinerja",
+   "tickers": [
+    "INCO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T15:04:51+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONHQtZDF3dUFkTEV0T2I2TnkzcTE3QkY3d3RwVHdXQXoxZXhZbXVIMXJiUFRESS1HZklnNmxRS0tpd29CdFdpTDNyTVNoeGpaZ3lhU2pOejVtWmRhM3hLZjR5eWdMWHVMaGw2aWNsNjhmbkx3bmthY185R0dLM3E4YmRTdXB4aWhTNmhHY0xiWGVSX0pROHliT1plR0ItRHRZc2o1UEtZZ1QyV0HSAaMBQVVfeXFMTjRPRzdsSy1LOWg0ZXVsT0R5cy1XeEQ2MG1DTjFQQ0VCbXBCdVdZUnFZVzl2cmJLRmx2OFRvNlFnZXUwLW9WeTJIUWdzUHdtRzNQYmdnLTNjSF9aeHozZ215T0JmT2lIbXY2bGcyY1BrYmt1VnJPYnVmdXhlMFJNbUNfTWt3dDA2OXFuV1ZPWS03WVdIZEVoX3ZVQ3lQS1JKQmRqYw?oc=5",
+     "title": "Proyek Hilirisasi Vale Indonesia (INCO) Terus Perlihatkan Progres Positif"
     }
    ]
   },
@@ -4349,6 +4320,38 @@
      "time": "2026-12-09T09:39:38+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRHA3Y1I5bzR5cWx3cl9tcUN1THlScDlydFVfdjVaU2haWk9OUTh3bVp3bEFUaUdtZ2w2MHZwSllrRjNaMXkybEJ3M05TNDhWeHNiTWdJakRxWmFGVUZiSWRqWmtCR2tXTkJ0QTk2aEVZOVhzSmU4T1JrMjVYXzN0dy1jWmQweG4wcW5iU0dmWEMxd2FoMDZPV0NjZ3VjU0NVdkNENXBWcFA5blhfRlJF0gGnAUFVX3lxTE5ibnFubkdTN0hNVHE1TzU4UXRWUzRNZWZ1SkVSQ2drWDNuUFkta0piMGJ5U2l6X2NickRVVWl0NGJjcHFrLU5jTVYtY0xhMmZPcFBGMHpBeHRhN1RsZ3ZGNHAyM3BoUFYxSHhHZkhJVi1DWHpGeWNyVFhRN0R1UEFSXzl1SkIyU1hsZF9Ea0hiVm1jSm5tYWwwNnlZbmd6OWM3R0M4ZC1r?oc=5",
      "title": "Bursa Asia Melemah Rabu (9/12), Saham Teknologi Tertekan Ketidakpastian Nvidia"
+    }
+   ]
+  },
+  {
+   "id": "25e48954f45d",
+   "title": "AS Percepat Kontrol Ekspor Chip Usai CEO Nvidia Jalani Sidang",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kongres Amerika Serikat diperkirakan akan mengesahkan kebijakan pengendalian ekspor baru terkait chip dalam beberapa hari ke depan.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T09:27:52+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130138/as-percepat-kontrol-ekspor-chip-usai-ceo-nvidia-jalani-sidang",
+     "title": "AS Percepat Kontrol Ekspor Chip Usai CEO Nvidia Jalani Sidang"
+    }
+   ]
+  },
+  {
+   "id": "c318350d91ef",
+   "title": "Pembahasan RUU Migas Terancam Molor ke 2027, Masih Tunggu DIM Pemerintah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T09:19:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNnprS21GRGF6cDBnMDBxUUVHcmdBSVRzYklXdEt0ZnYybG5lMEo0OUpRZ0xiQ0JWV3BseVExTVpqNC1tY3ItenE3QXRGTzdsVHdKN0paTWY4MUtSTzdJN2g3aEVvNm9jTkdsaVJZUHZmSUVVZjBQckhSS2xDUEZKU2hvRHZRb3lBcmVraFM4MmtRLVJMSHJXbzUxZGNXMzVmQndfcTlaY2NCUdIBowFBVV95cUxOX2hyNWFlX1ViOHptYVpYdF90OVVYckZjY1gxaEhQR2p2cndQVVQtN1FkMW5hQlcxV2dSWmdja1dNT2htMEhlaHJMNTZaTDNYeHE3aWhZT2lYN0VncnJZWG43Z1ZkUTJRSktOUE11SVR1ZTFZcFY3VHhuYnphLVlBSGtBdzRYanU3SVFHOHNwMzB1Y0xkVENSWTR4Rl9PdnkwOVNj?oc=5",
+     "title": "Pembahasan RUU Migas Terancam Molor ke 2027, Masih Tunggu DIM Pemerintah"
     }
    ]
   }
