@@ -2589,7 +2589,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       <form id="gw-form" autocomplete="off" novalidate>
         <label>Ticker<input id="gw-tk" list="gw-dl" maxlength="4" placeholder="e.g. BBCA" style="text-transform:uppercase"></label>
         <button class="gp-btn pri" type="submit">Add</button>
-        <label class="gw-fl">Formation<select id="gw-fsel"><option value="4-3-3">4-3-3</option><option value="4-4-2">4-4-2</option><option value="3-4-3">3-4-3</option><option value="3-5-2">3-5-2</option><option value="4-5-1">4-5-1</option></select></label>
+        <label class="gw-fl">Formation<select id="gw-fsel"><option value="4-3-3">4-3-3</option><option value="4-4-2">4-4-2</option><option value="3-4-3">3-4-3</option><option value="3-5-2">3-5-2</option><option value="4-5-1">4-5-1</option><option value="5-3-2">5-3-2</option><option value="5-4-1">5-4-1</option></select></label>
         <datalist id="gw-dl"></datalist>
       </form>
       <p class="gp-mut gw-hint" id="gw-hint">Goes to the selected empty slot, otherwise the first free slot, otherwise the bench.</p>
@@ -6052,7 +6052,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   // Hanya daftar yang disusun pengguna (disimpan di browser ini). Harga dari data/harga.json lalu data/mcap.json. Tanpa data contoh harga.
   const GW_KEY = "destranomic.gpWatch";
   const GP_SEC = { Financials: "#7aa7e8", Mining: "#6fcfb0", Consumer: "#9b8fe6", Infra: "#5cc3da", Tech: "#e2b66e", Cash: "#8896ab", Other: "#7b889c", GK: "#8896ab", Defense: "#9b8fe6", Midfield: "#7aa7e8", Attack: "#6fcfb0" };
-  const GW_FORM = { "4-3-3": [4, 3, 3], "4-4-2": [4, 4, 2], "3-4-3": [3, 4, 3], "3-5-2": [3, 5, 2], "4-5-1": [4, 5, 1] };
+  const GW_FORM = { "4-3-3": [4, 3, 3], "4-4-2": [4, 4, 2], "3-4-3": [3, 4, 3], "3-5-2": [3, 5, 2], "4-5-1": [4, 5, 1], "5-3-2": [5, 3, 2], "5-4-1": [5, 4, 1] };
   const GW_LINE = [["G", "GK", 0.07], ["D", "Defense", 0.28], ["M", "Midfield", 0.55], ["A", "Attack", 0.83]];
   const GW_SAMPLE = { G: ["TLKM"], D: ["BBCA", "BBRI", "BMRI", "ASII"], M: ["ICBP", "UNVR", "KLBF"], A: ["ADRO", "ANTM", "MDKA"], bench: ["PTBA", "GOTO", "TOWR"] };
   const gw = { form: "4-3-3", slots: {}, bench: [], sel: null, px: null, mc: null, names: new Map(), st: "idle", bound: false, clrAsk: false, adding: null, pos: {}, editBiz: null, aiBusy: null, biz: {} };
