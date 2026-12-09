@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T12:58:03+07:00",
+ "updated": "2026-12-09T13:01:02+07:00",
  "window": {
-  "start": "2026-12-08T12:58:03+07:00",
-  "end": "2026-12-09T12:58:03+07:00",
+  "start": "2026-12-08T13:01:02+07:00",
+  "end": "2026-12-09T13:01:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 247
+   "items": 165,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 148
+   "items": 147
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 167,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3183,22 +3189,6 @@
    ]
   },
   {
-   "id": "2ba977d29842",
-   "title": "OJK Waspadai Risiko Global, Lakukan Stress Test Ketahanan Sektor Jasa Keuangan",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T12:59:01+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWGxIdEZtbmU1OGhKN3RWbDJXSi1ieF9kNkdGOXloLXNXZC16YmVlRXdJZHI4NVgzWC1ocFNZcDRaQVM0c2YtMlkyRUlEMTNEYlVWQ09uRmlOYS1KWjhtVGQ2elNOMkl2Y3Z4YU5DX0RzTEtyNlpYTDctVFM2VEpzd0lSNVJFZXllbGlaaXVSaU1XMU92b0Y1WC1KLURwZGttcmFtenBsNXNjcm9ETXlvVjBJYVotRHNYNXcwN0t4aFpodTNOdndpY1VUTQ?oc=5",
-     "title": "OJK Waspadai Risiko Global, Lakukan Stress Test Ketahanan Sektor Jasa Keuangan"
-    }
-   ]
-  },
-  {
    "id": "4e2fbab03638",
    "title": "Arkora (ARKO) Incar Produksi Listrik 2027 Melonjak 40%",
    "category": "Kinerja",
@@ -3815,24 +3805,6 @@
    ]
   },
   {
-   "id": "cdf9e1f13ec3",
-   "title": "Laba Bank Mandiri (BMRI) November, plus Potensi Cuan Sahamnya 62%",
-   "category": "Kinerja",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-08T13:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWGU1eV81T1hIMVVBVDdpUW4wOTJBc3JPSUJZdThDT1M3WTZfNjhLZzBIS1JaYlUtcnF2SzFLR1IyUVR4NmFmYV9RNl9oZTlBVW1BaGd2QlM5Z0lIcmhwSW5TMDZOSTBPZ1V5SFZCSF9RVFlCVFZqM3BkQlBWRDZhYWlvSEprX0F5dXd6dThCMExQTWJGYW1sVUl6SQ?oc=5",
-     "title": "Laba Bank Mandiri (BMRI) November, plus Potensi Cuan Sahamnya 62%"
-    }
-   ]
-  },
-  {
    "id": "58639a7ba1a5",
    "title": "Babak Baru Manajemen Ekspor-Impor Berbasis Risiko",
    "category": "Makro",
@@ -4407,6 +4379,38 @@
      "time": "2026-12-09T05:57:34+07:00",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPR1F5WGNCMWxQN0djTTY0MGJSb3NRcDJmS0VtQ2lDUXYtTG5ub1RDX2R0Rzl5ZlFWTTBJMnljYW5OLUV6bThFNmx5ZVNucTJBSDEwV0J0cGpaRTFkMmNES2lxc2g4NDBqMTB4NVdoeWpMNVg1b05kWE1jbzh3bWRBdnBObEJCek14VWRDcWhYNA?oc=5",
      "title": "Harga Saham Anjlok, Emiten Aguan Incar Segmen Premium"
+    }
+   ]
+  },
+  {
+   "id": "a7531d1f4440",
+   "title": "Wall Street Menguat Jelang Laporan Nvidia dan Keputusan The Fed",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa saham Amerika Serikat (AS) menguat pada perdagangan Selasa (8/12) jelang laporan Nvidia dan keputusan suku bunga The Fed.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T05:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130108/wall-street-menguat-jelang-laporan-nvidia-dan-keputusan-the-fed",
+     "title": "Wall Street Menguat Jelang Laporan Nvidia dan Keputusan The Fed"
+    }
+   ]
+  },
+  {
+   "id": "2d09248f4c54",
+   "title": "Wall Street Pulih, Saham Teknologi Kembali Mengilap",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-09T04:53:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX1d6Sjk1QTQ1cWNBN3dYRC1hVDk4WUpSUXZ1OTl4SUJFR0NvUUg2bVczY0J3REdCR2FOUXpsa0VZSHFVQ3doNmhfRTlTSlBrR053NUgyWjNMY0VDdVc0bU9Ud3RTbGJKVVVxc1N3WXpYR0N1NVRsc2pFVGg4S1YtVHozVkdZZzc5R2JBeg?oc=5",
+     "title": "Wall Street Pulih, Saham Teknologi Kembali Mengilap"
     }
    ]
   }
