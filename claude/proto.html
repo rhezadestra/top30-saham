@@ -1592,6 +1592,17 @@ html.is-dark #gp-root::before { content: ""; position: absolute; inset: 180px 10
   .gp-tbl tr.sel { border-color: #6fcfb0; background: rgba(111,207,176,.08); } .gp-tbl td, .gp-tbl td:first-child, .gp-tbl td:last-child { border: 0; padding: 0; border-radius: 0; background: none !important; text-align: left; }
   .gp-tbl td:first-child { grid-column: 1 / -1; } .gp-tbl td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gp-t3); margin-bottom: 2px; }
 }
+.gp-pi { position: relative; }
+.gw-pop { position: absolute; z-index: 5; transform: translate(-50%, 34px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border-radius: 14px; background: #0b121d; border: 1px solid #263243; box-shadow: 0 10px 24px rgba(0,0,0,.45); width: 236px; box-sizing: border-box; }
+.gw-pop input { flex: 1 1 90px; min-width: 0; height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid #263243; background: #131c29; color: #e9edf5; font: inherit; font-size: 13px; }
+.gw-pop input:focus-visible { outline: 2px solid #7aa7e8; outline-offset: 1px; }
+.gw-pop .gp-btn.pri { height: 34px; margin: 0; padding: 0 14px; }
+.gw-pe { flex-basis: 100%; font-size: 11.5px; color: #ff8a7a; } .gw-pe:empty { display: none; }
+.gw-bw { display: inline-flex; align-items: center; gap: 2px; }
+.gw-x { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--gp-ln); background: var(--gp-in); color: var(--gp-t2); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; padding: 0; }
+.gw-pop .gw-x { background: #131c29; border-color: #263243; color: #a3afc2; }
+.gw-x:hover { color: var(--gp-neg); border-color: var(--gp-neg); } .gw-x:focus-visible { outline: 2px solid var(--gp-blue); outline-offset: 2px; }
+@media (max-width: 640px) { .gp-pi { width: calc(165% * var(--z, 1)); } .gp-pi .gp-svg { width: 100%; } }
 .gw-sub { margin: 10px 0 0; max-width: 62ch; font-size: 14px; color: var(--gp-t2); }
 .gw-bar { padding: 16px 18px; margin: 18px 0; border-radius: 24px; }
 .gw-bar form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
@@ -5985,14 +5996,14 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   const GW_FORM = { "4-3-3": [4, 3, 3], "4-4-2": [4, 4, 2], "3-4-3": [3, 4, 3], "3-5-2": [3, 5, 2], "4-5-1": [4, 5, 1] };
   const GW_LINE = [["G", "GK", 0.07], ["D", "Defense", 0.28], ["M", "Midfield", 0.55], ["A", "Attack", 0.83]];
   const GW_SAMPLE = { G: ["TLKM"], D: ["BBCA", "BBRI", "BMRI", "ASII"], M: ["ICBP", "UNVR", "KLBF"], A: ["ADRO", "ANTM", "MDKA"], bench: ["PTBA", "GOTO", "TOWR"] };
-  const gw = { form: "4-3-3", slots: {}, bench: [], sel: null, px: null, mc: null, names: new Map(), st: "idle", bound: false, clrAsk: false };
+  const gw = { form: "4-3-3", slots: {}, bench: [], sel: null, px: null, mc: null, names: new Map(), st: "idle", bound: false, clrAsk: false, adding: null, pos: {} };
   const gwSlots = (form) => { const F = GW_FORM[form], out = ["G"]; ["D", "M", "A"].forEach((k, i) => { for (let j = 1; j <= F[i]; j++) out.push(k + j); }); return out; };
   const gwLine = (id) => GW_LINE.find((l) => l[0] === id[0]);
   const gwN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
   function gwSave() { try { localStorage.setItem(GW_KEY, JSON.stringify({ form: gw.form, slots: gw.slots, bench: gw.bench })); } catch (e) {} }
   function gwLoad() { try { const o = JSON.parse(localStorage.getItem(GW_KEY) || "null"); if (o && GW_FORM[o.form]) { gw.form = o.form; gw.slots = o.slots || {}; gw.bench = Array.isArray(o.bench) ? o.bench : []; } } catch (e) {} }
   const gwAll = () => Object.values(gw.slots).filter(Boolean).concat(gw.bench);
-  const gwMsg = (t, err) => { const m = $("gw-msg"); m.textContent = t || ""; m.className = "gp-msg" + (err ? " err" : ""); };
+  const gwMsg = (t, err) => { const m = $("gw-msg"); m.textContent = t || ""; m.className = "gp-msg" + (err ? " err" : ""); const pe = document.querySelector(".gw-pe"); if (pe) pe.textContent = err ? t : ""; };
   function gwQuote(tk) {
     const t = gw.px && gw.px.tickers && gw.px.tickers[tk], m = gw.mc && gw.mc.items && gw.mc.items[tk];
     if (t && +t.price) return { last: +t.price, pct: t.pct != null ? +t.pct : null, src: "live", asof: t.asof };
@@ -6011,7 +6022,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     let loc = gw.sel && !gwGet(gw.sel) ? gw.sel : null;
     if (!loc) loc = gwSlots(gw.form).find((id) => !gw.slots[id]) || null;
     if (loc) gwPut(loc, tk); else gw.bench.push(tk);
-    gw.sel = null; gwSave(); gwMsg(tk + (loc ? " added." : " added to the bench.")); gwRender();
+    gw.sel = null; gw.adding = null; gwSave(); gwMsg(tk + (loc ? " added." : " added to the bench.")); gwRender();
   }
   function gwSetForm(f) {
     if (!GW_FORM[f]) return;
@@ -6025,9 +6036,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   }
   function gwTap(loc) {
     const cur = gw.sel;
-    if (!cur) { gw.sel = loc; return gwRender(); }
-    if (cur === loc) { gw.sel = null; return gwRender(); }
-    if (!gwGet(cur)) { gw.sel = loc; return gwRender(); }
+    const open = (l) => { gw.sel = l; gw.adding = !/^B\d+$/.test(l) && !gwGet(l) ? l : null; gwRender(); };
+    if (!cur) return open(loc);
+    if (cur === loc) { gw.sel = null; gw.adding = null; return gwRender(); }
+    if (!gwGet(cur)) return open(loc);
+    gw.adding = null;
     gwSwap(cur, loc); gw.sel = null; gwSave(); gwRender();
   }
   // ---------- Jersey ----------
@@ -6073,7 +6086,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const cnt = k === "G" ? 1 : F["DMA".indexOf(k)];
       for (let j = 1; j <= cnt; j++) {
         const id = k === "G" ? "G" : k + j, tk = gw.slots[id], u = cnt === 1 ? 0.5 : 0.14 + (0.72 * (j - 1)) / (cnt - 1);
-        const [x, y, sc] = gpProj(u, v), r = 27 * (0.55 + 0.45 * sc), sel = gw.sel === id;
+        const [x, y, sc] = gpProj(u, v), r = 27 * (0.55 + 0.45 * sc), sel = gw.sel === id; gw.pos[id] = [x, y];
         const ring = sel ? '<ellipse class="gp-ring" cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 1.25).toFixed(1) + '" ry="' + (r * 0.38).toFixed(1) + '"/>' : "";
         let inner;
         if (tk) {
@@ -6089,6 +6102,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     P.sort((a, b) => a.y - b.y);
     return '<svg class="gp-svg" viewBox="0 0 ' + GP_W + " " + GP_H + '" role="group" aria-label="Watchlist formation ' + gw.form + '">' + pitch + P.map((q) => q.html).join("") + tags + "</svg>";
   }
+  function gwPop() {
+    const id = gw.adding; if (!id || gw.sel !== id || gwGet(id) || !gw.pos[id]) return "";
+    const [x, y] = gw.pos[id], lx = Math.max(20, Math.min(80, (x / GP_W) * 100)), ty = (y / GP_H) * 100;
+    return '<form class="gw-pop" id="gw-pop" autocomplete="off" novalidate style="left:' + lx.toFixed(2) + "%;top:" + ty.toFixed(2) + '%"><input id="gw-pop-tk" list="gw-dl" maxlength="4" placeholder="Ticker" aria-label="Ticker for this slot" style="text-transform:uppercase"><button class="gp-btn pri" type="submit">Add</button><button class="gw-x" type="button" data-gw-close aria-label="Cancel">×</button><span class="gw-pe" role="alert"></span></form>';
+  }
   function gwCard() {
     const id = gw.sel; if (!id) return '<section class="gp-card gw-sel"><p class="gp-lab">Selected</p><p class="gp-mut">Tap a slot or a bench chip. Tap another one to swap places. Tap an empty slot, then use Add, to put a ticker there.</p></section>';
     const tk = gwGet(id), isB = /^B\d+$/.test(id), lineName = isB ? "Bench" : gwLine(id)[1] + (id === "G" ? "" : " " + id.slice(1));
@@ -6100,7 +6118,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       '<div class="gw-act">' + (isB ? "" : '<button type="button" class="gp-btn sm" data-gw-act="bench">Move to bench</button>') + '<button type="button" class="gp-btn sm ghost" data-gw-act="remove">Remove</button></div><p class="gp-mut gw-nop">Tap another slot or bench chip to swap.</p></section>';
   }
   function gwBench() {
-    const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + "</span></button>"; }).join("");
+    const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<span class="gw-bw"><button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + '</span></button><button type="button" class="gw-x" data-gw-del="' + i + '" aria-label="Remove ' + esc(tk) + ' from bench">×</button></span>'; }).join("");
     return '<div class="gp-bench"><p class="gp-lab">Bench <span>' + gw.bench.length + '</span></p><div class="gw-bl">' + (chips || '<p class="gp-mut">No one on the bench. Extra tickers land here when all slots are full.</p>') + "</div></div>";
   }
   function gwLineup() {
@@ -6114,9 +6132,10 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     $("gw-demo").hidden = total > 0; const cl = $("gw-clear"); cl.hidden = !total; cl.textContent = gw.clrAsk ? "Confirm clear all?" : "Clear all"; cl.classList.toggle("warn", gw.clrAsk);
     const dl = $("gw-dl"); if (!dl.childElementCount && gw.names.size) dl.innerHTML = [...gw.names].map(([k, n]) => '<option value="' + k + '">' + esc(n) + "</option>").join("");
     $("gw-hint").textContent = gw.sel && !gwGet(gw.sel) ? "Adding to the selected empty slot." : "Goes to the selected empty slot, otherwise the first free slot, otherwise the bench.";
-    $("gw-body").innerHTML = '<div class="gp-grid"><div class="gp-l"><section class="gp-card gp-fc" id="gp-fc" aria-label="Watchlist formation"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + gpDefs() + '</svg><div class="gp-fh"><h3 class="gp-ct">Formation</h3></div><div class="gp-canvas"><span class="gp-fchip l">Formation ' + gw.form + '</span><span class="gp-fchip r">Tap to select · tap another to swap</span><div class="gp-pz">' + gwPitch() + "</div></div>" + gwBench() + '</section></div><div class="gp-r">' + gwCard() + gwLineup() + "</div></div>";
+    $("gw-body").innerHTML = '<div class="gp-grid"><div class="gp-l"><section class="gp-card gp-fc" id="gp-fc" aria-label="Watchlist formation"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + gpDefs() + '</svg><div class="gp-fh"><h3 class="gp-ct">Formation</h3></div><div class="gp-canvas"><span class="gp-fchip l">Formation ' + gw.form + '</span><span class="gp-fchip r">Tap to select · tap another to swap</span><div class="gp-pz"><div class="gp-pi">' + gwPitch() + gwPop() + "</div></div></div>" + gwBench() + '</section></div><div class="gp-r">' + gwCard() + gwLineup() + "</div></div>";
     const nq = gwAll().filter((t) => gwQuote(t)).length;
     $("gw-foot").textContent = total ? "Your watchlist, saved in this browser only. Prices: " + nq + " of " + total + " tickers have data in the app (live Yahoo Finance, delayed ±10 min, or last close from the TradingView market cap file). Not a buy or sell recommendation." : "Nothing is saved until you add a ticker. Your watchlist stays in this browser only.";
+    if ($("gw-pop-tk")) $("gw-pop-tk").focus({ preventScroll: true });
     requestAnimationFrame(() => { const pz = document.querySelector("#gw-body .gp-pz"); if (pz && pz.scrollWidth > pz.clientWidth) pz.scrollLeft = (pz.scrollWidth - pz.clientWidth) / 2; });
   }
   function gwBind() {
@@ -6131,10 +6150,13 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const root = $("gp-root");
     root.addEventListener("click", (e) => {
       const a = e.target.closest("[data-gw-act]"); if (a && gw.sel) { const tk = gwGet(gw.sel); if (a.dataset.gwAct === "remove") { gwPut(gw.sel, null); gw.sel = null; gwMsg((tk || "") + " removed."); } else if (tk) { gwPut(gw.sel, null); gw.bench.push(tk); gw.sel = "B" + (gw.bench.length - 1); } gwSave(); gwRender(); return; }
+      const dl = e.target.closest("[data-gw-del]"); if (dl) { const i = +dl.dataset.gwDel, tk = gw.bench[i]; gw.bench.splice(i, 1); gw.sel = null; gw.adding = null; gwSave(); gwMsg((tk || "") + " removed from the bench."); gwRender(); return; }
+      if (e.target.closest("[data-gw-close]")) { gw.sel = null; gw.adding = null; gwRender(); return; }
       const t = e.target.closest("[data-gw]"); if (t) { gw.clrAsk = false; gwMsg(""); gwTap(t.dataset.gw); return; }
       if (gw.clrAsk && !e.target.closest("#gw-clear")) { gw.clrAsk = false; gwRender(); }
     });
-    root.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const t = e.target.closest(".gp-pl[data-gw]"); if (!t) return; e.preventDefault(); gwTap(t.dataset.gw); });
+    root.addEventListener("submit", (e) => { if (e.target.id !== "gw-pop") return; e.preventDefault(); const t = $("gw-pop-tk").value.trim().toUpperCase().replace(/\.JK$/, ""); gwAdd(t); });
+    root.addEventListener("keydown", (e) => { if (e.key === "Escape" && gw.adding) { gw.sel = null; gw.adding = null; gwRender(); return; } if (e.key !== "Enter" && e.key !== " ") return; const t = e.target.closest(".gp-pl[data-gw]"); if (!t) return; e.preventDefault(); gwTap(t.dataset.gw); });
   }
   async function showGameplan() {
     gwBind();
