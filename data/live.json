@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T17:03:40+07:00",
+ "updated": "2026-12-09T17:07:20+07:00",
  "window": {
-  "start": "2026-12-08T17:03:40+07:00",
-  "end": "2026-12-09T17:03:40+07:00",
+  "start": "2026-12-08T17:07:20+07:00",
+  "end": "2026-12-09T17:07:20+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 231
+   "items": 187,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 93
+   "items": 94
   },
   "IDX Channel": {
    "via": "rss",
@@ -1826,6 +1829,24 @@
    ]
   },
   {
+   "id": "e525dbb8193e",
+   "title": "Catat Jadwal Stock Split Prodia (PRDA) 1:5",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PRDA"
+   ],
+   "summary": "Catat Jadwal Stock Split Prodia (PRDA) 1:5 (Foto: dok PRDA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T17:06:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/catat-jadwal-stock-split-prodia-prda-15",
+     "title": "Catat Jadwal Stock Split Prodia (PRDA) 1:5"
+    }
+   ]
+  },
+  {
    "id": "066e190026c5",
    "title": "Trader Minyak Bagi Dividen Rp148 T, Untung Besar dari Perang AS-Iran",
    "category": "Aksi korporasi",
@@ -2217,6 +2238,22 @@
      "time": "2026-12-08T17:27:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWGZMNkN4RlZYYU5iNmFRQ0JuY0ZNcVlPMlBJMmF6c3FVNnBTNUhDNktfdTVjUGx4SzZlVXpHRGl6dFJsZGtlTU9wQmpGcG9kNEJjYllwR29UM3lFalRzZ2JwTVY4bXoxOVdoWHdBTURpOEFhcEZjZkc1Z3k3V1hKUzV2emlNeVRIRnBtcVFEbnBrV1J2VHYtdHdwUXlRSWh4OGJsQ1BMZ0rSAaIBQVVfeXFMUFJ2QVFFSnlfbFFfZDdnU1d5Xy11MEZDcDlVSl9aS0x4azVTQVFDd0hMQ2lKZ2NJeE9Ya1JZQkxxRTNNaV9heUdoblptTDZ2N1oydzMwc0JVazRxUWUxVTJTR3NaR0VTd0thbnI5NHB0aWpGRUFaVUE5M2FhSmZhdHN6Wlgyb28tSVZlSE5IdXY1QmtWb1gyS0Y2ZXRrOHdKSTVR?oc=5",
      "title": "OJK Targetkan 35 Perusahaan Asuransi Rampungkan Spin Off UUS pada 2026"
+    }
+   ]
+  },
+  {
+   "id": "2144a07a26da",
+   "title": "Lobi MSCI, Turki Janji Reformasi Pasar Modal Tuntas sebelum Juni 2027",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Menteri Keuangan Turki, Mehmet Simsek, bertemu MSCI di London untuk membahas roadmap penyelesaian pembekuan indeks ekuitas Turki dan reformasi pasar modal.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-09T17:05:37+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261209151736-17-792441/lobi-msci-turki-janji-reformasi-pasar-modal-tuntas-sebelum-juni-2027",
+     "title": "Lobi MSCI, Turki Janji Reformasi Pasar Modal Tuntas sebelum Juni 2027"
     }
    ]
   },
@@ -4185,38 +4222,6 @@
      "time": "2026-12-08T21:24:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQy1BT0ZfR1N5SzhQTk05RjNsN2REQXFMNW1pS2pEaFBNbHhYVklhQ25kc3d0akpnY01sZVp3cGE3dVhEYlMxYWx1NDcya0Y4MkNKNTFuOENSQWRGT3lPWVJoR004d3VFd1EtY0I1aHdpSG9uaVAyOGc2cTVPTzdZNg?oc=5",
      "title": "Pasar Saham RI Kian Sepi, Apa yang Terjadi?"
-    }
-   ]
-  },
-  {
-   "id": "9d3bc93e16b7",
-   "title": "RI Kembangkan Produk Stablecoin yang Jadi Incaran Investor Global",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T21:00:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOemVRSXFpTGJkeXhSV3NTWThWR3dWVTBJTWNuUWhsUWFmUlNGX1c2a0lVRmtoWk1xTWpkel9ZdHQweUFjeVl5Sl9tMnh4Wkg3eUVQbGg4Q3FVVUVLNGZxbnBMb09QQ0dBTktnU3R0TGh2LWdxaTU5UFo4MzBtR1ZzTWVmYnJCdTBHMWoyaGlOS0RYa0tfcllyaThoVlRzWXQwMDJMQXZxMFB1MFdERXJRb2sxMDZVa2c?oc=5",
-     "title": "RI Kembangkan Produk Stablecoin yang Jadi Incaran Investor Global"
-    }
-   ]
-  },
-  {
-   "id": "b67ec093f0a3",
-   "title": "Pasokan Emas Nasional Berpotensi Surplus, Intip Prospek Saham Emas",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T20:06:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNX2sxMEVHSTFsaXJjNFM5YzRLNnNmbmoxZHMxUWc4dkNTaVBxbHBma0U4ZjQyeERHSWo4Wlc3R0tLTDFETWZaQ1UzYjgwOWFMVENvc3gzek1nUl8zcERvS0FvcDdNNUpaX3dGSldlR1ltOGV3UnA0c1p6dUpDYkdHVC1OLUxlbjVfOXUzZW5GcXlCX3hrZTlUYkxQblB3aU01Zk9J0gGbAUFVX3lxTE5VeVo2aTRUam80aWpxS2VhVTJXdFA3WjZ5Njk3MGtxTk04cmdiLURvT0JSVDdMa2NtcUlGdlFId2dkOGE1ZzdJZzRFUFVVWWtpWkRvUkM1VGtTZ2NRSVFld1V5SHJwdlYwRXZKWUQ1bVZteTdnYnBiU05ieTd0RkJqZzVFVzFOU2d0ZnJNcUpDSkI4NmRiVG5QRGF3?oc=5",
-     "title": "Pasokan Emas Nasional Berpotensi Surplus, Intip Prospek Saham Emas"
     }
    ]
   }
