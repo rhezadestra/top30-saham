@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T19:27:12+07:00",
+ "updated": "2026-12-09T19:30:12+07:00",
  "window": {
-  "start": "2026-12-08T19:27:12+07:00",
-  "end": "2026-12-09T19:27:12+07:00",
+  "start": "2026-12-08T19:30:12+07:00",
+  "end": "2026-12-09T19:30:12+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 241
+   "items": 193,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -1435,30 +1438,6 @@
    ]
   },
   {
-   "id": "06095c1d0542",
-   "title": "Adaro Andalan (AADI) Bagikan Dividen Interim Rp 9,21 Triliun, Simak Prospeknya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "AADI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T19:29:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTVJYSU1UY2pweG1uRVltSFlQa2IxZ2pfZGJMVDY3THd2TjRvX0dNMm5LU3l3SEYyWXNBTHJYR2JBSFVrUkptMV9RazFmR3hqZDJCYnJJVEQ3czFabkNCNDhoUlVaaXRqcXJQREZZNV9pZ1kwT1E4U0RDTXVGYXZXSDFQUnpsMnZjR3Nfdm1JV1lfM1U3X051UEpyVVY2SXp6QkVQcVF3WU83TzRqTWln0gGnAUFVX3lxTE9GUnlabzRNWkZxSGhRQ21YQUdaSFU4MFJRanlJSjQ3bXdXY3pjTzdEbVNDeW1tMUFkcDdwWDVreUZ2TFZaSU1sd3NTZVlhWWFoSGtJSjBabkNxeTl6SFAzX3N2S2dvV1ZhalNXT3EwQldzaUROY2NBaGNTM211YUY2MlFGR2FVZmJjSElidnpxTkJTeUpJeURUZ1hlamhtV1J5ZkotdndR?oc=5",
-     "title": "Adaro Andalan (AADI) Bagikan Dividen Interim Rp 9,21 Triliun, Simak Prospeknya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T06:32:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcG5MVlN2dFVySkhTMjM5cEZveHN1c0dYZTNmT2hNNzVTWHNDN1I3VUZCS0cwNXpqTTFPVHNkeDdmby1LMUJva1EtSWNONFdUN042YUNRYldaRWY5czhIbkJqRXc2cVdpamlvMHphWi11TTd0UmJVN2F6d3RpWjRMRG5RM3dkTHl0ZHlWc09vd3lEU1F0NXo1eGpCb0pTMk5FN3pLX0pqT0VxRll0cWtsb2V30gGqAUFVX3lxTE5Ybnk5Yi1jM1lndlJPQXFPUkN3VG1nRjhBVzBudU5FcEMtQjMtaDBJc1lMZmhwbG1OX1FlZHc2VzRMblJ5WjBsY19vd0J5TFlLaldLeHZJY1hzM1FCbFUyOVk4TjlyTE5CanRrUWRjR0ZiVnNiczdKRTIzZGZxMFZRNER1UzNuamxVbkZrNE9WT2p2a0JlR0JyM3RjdlpnS1pEMmNUdmxVbnZ3?oc=5",
-     "title": "Jelang Bayar Dividen Jumbo Rp 9,21 T, Harga Saham AADI Rebound, Pilih Beli / Jual?"
-    }
-   ]
-  },
-  {
    "id": "9e850b7d197b",
    "title": "Darma Henwa (DEWA) Raih Kontrak Rp 4,19 Triliun dari PTBA, Simak Prospek Sahamnya",
    "category": "Aksi korporasi",
@@ -2384,6 +2363,24 @@
      "time": "2026-12-09T06:45:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261209044429-17-792214/milenial-borong-sukuk-tabungan-st017-pemerintah-dapat-dana-rp26-t",
      "title": "Milenial Borong Sukuk Tabungan ST017, Pemerintah Dapat Dana Rp26 T"
+    }
+   ]
+  },
+  {
+   "id": "86faf4ecea29",
+   "title": "Jelang Bayar Dividen Jumbo Rp 9,21 T, Harga Saham AADI Rebound, Pilih Beli / Jual?",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "AADI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T06:32:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcG5MVlN2dFVySkhTMjM5cEZveHN1c0dYZTNmT2hNNzVTWHNDN1I3VUZCS0cwNXpqTTFPVHNkeDdmby1LMUJva1EtSWNONFdUN042YUNRYldaRWY5czhIbkJqRXc2cVdpamlvMHphWi11TTd0UmJVN2F6d3RpWjRMRG5RM3dkTHl0ZHlWc09vd3lEU1F0NXo1eGpCb0pTMk5FN3pLX0pqT0VxRll0cWtsb2V30gGqAUFVX3lxTE5Ybnk5Yi1jM1lndlJPQXFPUkN3VG1nRjhBVzBudU5FcEMtQjMtaDBJc1lMZmhwbG1OX1FlZHc2VzRMblJ5WjBsY19vd0J5TFlLaldLeHZJY1hzM1FCbFUyOVk4TjlyTE5CanRrUWRjR0ZiVnNiczdKRTIzZGZxMFZRNER1UzNuamxVbkZrNE9WT2p2a0JlR0JyM3RjdlpnS1pEMmNUdmxVbnZ3?oc=5",
+     "title": "Jelang Bayar Dividen Jumbo Rp 9,21 T, Harga Saham AADI Rebound, Pilih Beli / Jual?"
     }
    ]
   },
