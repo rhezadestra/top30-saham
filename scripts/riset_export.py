@@ -24,6 +24,11 @@ title_of = lambda s: SEC_EN.get(s.get("id"), s.get("judul", ""))
 BULAN = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
 
 
+def at_label(r):
+    """Tanggal laporan; bila sudah diperbarui: tanggal update + tanggal riset awal."""
+    return ("Updated " + when(r["updated"]) + " (first researched " + when(r["at"]) + ")") if r.get("updated") else when(r["at"])
+
+
 def when(iso):
     d = datetime.fromisoformat(iso)
     return f"{d.day} {BULAN[d.month - 1]} {d.year}, {d:%H.%M} WIB"
@@ -181,7 +186,7 @@ def to_docx(r, path):
                 par.add_run(t).bold = bold
 
     doc.add_heading(f"{r['kode']} Research Report · {r.get('nama', '')}", 0)
-    meta = doc.add_paragraph(when(r["at"]) + " · Riset AI")
+    meta = doc.add_paragraph(at_label(r) + " · Riset AI")
     sk = r.get("skor") or {}
     if sk:
         meta.add_run(f" · Skor red flag {sk.get('redflag', '-')}/10 · Skor manajemen {sk.get('manajemen', '-')}/5"
@@ -322,7 +327,7 @@ def to_pdf(r, path):
         return out
     story = [Paragraph(escape(f"{r['kode']} Research Report · {r.get('nama', '')}"), S["title"])]
     sk = r.get("skor") or {}
-    meta = when(r["at"]) + " · AI Research" + (f" · Red flag score {sk.get('redflag', '-')}/10 · Management score {sk.get('manajemen', '-')}/5" if sk else "") + (f" · Insider signal score {sk['orangdalam']}/5" if sk.get("orangdalam") is not None else "")
+    meta = at_label(r) + " · AI Research" + (f" · Red flag score {sk.get('redflag', '-')}/10 · Management score {sk.get('manajemen', '-')}/5" if sk else "") + (f" · Insider signal score {sk['orangdalam']}/5" if sk.get("orangdalam") is not None else "")
     story.append(Paragraph(escape(meta), S["meta"]))
     tk = r.get("takeaways") or []
     if tk:

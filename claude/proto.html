@@ -5778,12 +5778,14 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function writePending(p) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(p)); } catch (e) {} }
   function rsMsg(text, kind) { const m = $("rs-msg"); m.hidden = !text; m.className = "upd-status" + (kind ? " " + kind : ""); m.textContent = text || ""; }
 
+  // Tanggal laporan: bila sudah diperbarui, tampilkan tanggal update + tanggal riset awal.
+  const atLabel = (r) => r && r.updated ? "Updated " + fmtFull(r.updated) + " (first researched " + fmtFull(r.at) + ")" : fmtFull(r && r.at);
   async function loadRiset() {
     try { RISET = await getJSON("data/riset/index.json"); RISET.all = RISET.items || []; } catch (e) { RISET = RISET || { items: [] }; }
     hidApply();
     const pend = readPending(); let changed = false;
     for (const [k, t] of Object.entries(pend)) {
-      const done = (RISET.items || []).find((it) => it.kode === k && Date.parse(it.at) >= t - 60000);
+      const done = (RISET.items || []).find((it) => it.kode === k && Date.parse(it.updated || it.at) >= t - 60000);
       if (done) { delete pend[k]; changed = true; rsMsg(k + " research is ready. Opening the report.", "ok"); openReport(done.id); }
       else if (Date.now() - t > 60 * 60000) { delete pend[k]; changed = true; }
     }
@@ -5934,7 +5936,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const scores = (sc.redflag != null ? "<span>Red flag score " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Management score " + esc(sc.manajemen) + "/5</span>" : "") + (sc.orangdalam != null ? "<span>Insider signal score " + esc(sc.orangdalam) + "/5</span>" : "");
     const secs = (r.sections || []).map((x, i) => "<details open" + (x.id === "redflag" ? ' class="neg-sec"' : "") + "><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + mdToHtml(x.md, x.id) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
-    return coverHTML(r) + '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(fmtFull(r.at)) + " · " + esc("AI Research") + "</p></div>" +
+    return coverHTML(r) + '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(atLabel(r)) + " · " + esc("AI Research") + "</p></div>" +
       ((r.takeaways || []).length ? '<section class="kt"><h3>Key Takeaways</h3><ol>' + r.takeaways.map((t) => "<li" + (isNeg(t) ? ' class="neg"' : "") + ">" + inlineMd(t) + "</li>").join("") + "</ol></section>" : "") +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (scores ? '<div class="scores">' + scores + "</div>" : "") + '<p class="neg-key"><i></i>Red box = bearish view, risk, or negative sentiment</p>' + secs +
       (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
@@ -5951,13 +5953,13 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function dlButtons(id) {
     return dlApi ? '<button class="btn ghost" type="button" data-dlmenu="' + esc(id) + '">Download</button>' : "";
   }
-  let histPage = 1, pcAsk = null, hdAsk = null, histQ = ""; // pcAsk = kode yang sedang menunggu konfirmasi batal
+  let histPage = 1, pcAsk = null, hdAsk = null, histQ = "", upAsk = null; // pcAsk = kode yang sedang menunggu konfirmasi batal
   function renderHistory() {
     const box = $("rs-history"); if (!box) return;
     const pend = readPending();
     const PER = 3;
     const q = histQ.trim().toLowerCase();
-    const sorted = (RISET.items || []).filter((x) => !q || [x.kode, x.nama, x.ringkas].some((v) => String(v || "").toLowerCase().includes(q))).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const sorted = (RISET.items || []).filter((x) => !q || [x.kode, x.nama, x.ringkas].some((v) => String(v || "").toLowerCase().includes(q))).sort((a, b) => String(b.updated || b.at).localeCompare(String(a.updated || a.at)));
     const pendAll = pend ? Object.keys(pend).filter((k) => !q || k.toLowerCase().includes(q)) : [];
     const pn = pendAll.length;
     const total = pn + sorted.length, pages = Math.max(1, Math.ceil(total / PER));
@@ -5967,8 +5969,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const p = pendArr.slice(from, to).map(([k, t]) => '<div class="hist pending" data-start="' + t + '"><div class="hist-top"><span class="tk">' + esc(k) + '</span><b>Research in progress…</b><span class="when">started ' + esc(fmtTime(new Date(t).toISOString())) + '</span></div>' +
       '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p>' +
       '<div class="hist-btns">' + (pcAsk === k ? '<span class="pc-q">Cancel this research? This stops the running research.</span><button class="btn" type="button" data-pcyes="' + esc(k) + '">Yes, cancel</button><button class="btn ghost" type="button" data-pckeep>Keep</button>' : '<button class="btn ghost" type="button" data-pcancel="' + esc(k) + '">Cancel research</button>') + '</div></div>').join("");
-    const items = sorted.slice(Math.max(0, from - pn), Math.max(0, to - pn)).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
-      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + (hdAsk === it.id ? '<span class="pc-q">Delete this report from History?</span><button class="btn" type="button" data-hdyes="' + esc(it.id) + '">Yes, delete</button><button class="btn ghost" type="button" data-hdkeep>Keep</button>' : '<button class="btn ghost" type="button" data-hdel="' + esc(it.id) + '">Delete</button>') + "</div></div>"; }).join("");
+    const items = sorted.slice(Math.max(0, from - pn), Math.max(0, to - pn)).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(atLabel(it)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
+      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + (upAsk === it.id ? '<span class="pc-q">Update this report with the latest data? Takes about 15–30 min.</span><button class="btn" type="button" data-upyes="' + esc(it.id) + '">Yes, update</button><button class="btn ghost" type="button" data-upkeep>Keep</button>' : '<button class="btn ghost" type="button" data-upd="' + esc(it.id) + '">Update</button>') + (hdAsk === it.id ? '<span class="pc-q">Delete this report from History?</span><button class="btn" type="button" data-hdyes="' + esc(it.id) + '">Yes, delete</button><button class="btn ghost" type="button" data-hdkeep>Keep</button>' : '<button class="btn ghost" type="button" data-hdel="' + esc(it.id) + '">Delete</button>') + "</div></div>"; }).join("");
     const nh = (RISET.all || []).filter((x) => HID.includes(x.id)).length;
     const hnote = nh ? '<p class="hid-note">' + nh + ' deleted report' + (nh > 1 ? "s" : "") + ' hidden on this device. <button class="btn ghost" type="button" data-hrestore>Restore</button></p>' : "";
     setTimeout(tickProgress, 0); renderLynch();
@@ -5990,7 +5992,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 
   // Ekspor: Markdown dan HTML mandiri.
   function toMarkdown(r) {
-    const head = "# Riset " + r.kode + " · " + (r.nama || "") + "\n\n" + fmtFull(r.at) + " · " + ("AI Research") + "\n\n" + (r.ringkas ? "> " + r.ringkas + "\n\n" : "");
+    const head = "# Riset " + r.kode + " · " + (r.nama || "") + "\n\n" + atLabel(r) + " · " + ("AI Research") + "\n\n" + (r.ringkas ? "> " + r.ringkas + "\n\n" : "");
     const sc = r.skor || {};
     const skor = (sc.redflag != null || sc.manajemen != null) ? "Skor red flag: " + (sc.redflag ?? "-") + "/10 · Skor manajemen: " + (sc.manajemen ?? "-") + "/5" + (sc.orangdalam != null ? " · Skor sinyal orang dalam: " + sc.orangdalam + "/5" : "") + "\n\n" : "";
     const body = (r.sections || []).map((x, i) => "## " + (i + 1) + ". " + x.judul + "\n\n" + x.md.trim() + "\n").join("\n");
@@ -6003,7 +6005,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const secs = (r.sections || []).map((x, i) => "<h2>" + (i + 1) + ". " + esc(x.judul) + "</h2>" + mdToHtml(x.md)).join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riset ' + esc(r.kode) + "</title><style>" + css + "</style></head><body>" +
-      "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(fmtFull(r.at)) + " · " + esc("AI Research") +
+      "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(atLabel(r)) + " · " + esc("AI Research") +
       (sc.redflag != null ? " · Red flag score " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Management score " + esc(sc.manajemen) + "/5" : "") + (sc.orangdalam != null ? " · Insider signal score " + esc(sc.orangdalam) + "/5" : "") + "</p>" +
       (r.ringkas ? '<p class="sum">' + inlineMd(r.ringkas) + "</p>" : "") + secs + "<h2>Sumber</h2><ol>" + src + '</ol><p class="note">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual..</p></body></html>';
   }
@@ -6049,7 +6051,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const body = [];
     body.push(para(run(r.kode + " Research Report · " + (r.nama || "")), "Title"));
     const sc = r.skor || {};
-    body.push(para(run(fmtFull(r.at) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : "") + (sc.orangdalam != null ? " · Insider signal score " + sc.orangdalam + "/5" : ""), { c: "4A586A", sz: 18 })));
+    body.push(para(run(atLabel(r) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : "") + (sc.orangdalam != null ? " · Insider signal score " + sc.orangdalam + "/5" : ""), { c: "4A586A", sz: 18 })));
     if ((r.takeaways || []).length) {
       body.push(para(run("Key Takeaways", { b: true, c: "2447C7", sz: 28 }), "Heading1"));
       r.takeaways.forEach((t, k) => body.push(para(run((k + 1) + ".\t", { b: true, c: "2447C7" }) + inl(t, isNeg(t) ? { c: "B13A22" } : {}), null, '<w:spacing w:after="80"/><w:ind w:left="360" w:hanging="360"/>')));
@@ -6174,6 +6176,28 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     }
     b.disabled = false; b.textContent = "Create Research";
   });
+  // Update riset (manual): tugas riset menulis ulang laporan yang sama dengan data terbaru; ID tetap, tanggal "updated" berubah.
+  async function updateResearch(id, btn) {
+    const it = (RISET.all || RISET.items || []).find((x) => x.id === id); if (!it) return;
+    const k = it.kode, pend = readPending();
+    if (pend[k] && Date.now() - pend[k] < 60 * 60000) { upAsk = null; renderHistory(); rsMsg(k + " research is already in progress.", ""); return; }
+    if (!mcpApi) { upAsk = null; renderHistory(); rsMsg("Update only works in the Claude card with Claude Code Remote connected.", "err"); return; }
+    if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    try {
+      const t0 = Date.now();
+      await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: RESEARCH_TRIGGER, text: "PERBARUI: " + id + " #" + t0 }, { cache: false });
+      pend[k] = t0; writePending(pend); upAsk = null; renderHistory();
+      rsMsg(k + " update started. Usually 15–30 min; the report keeps its place and shows the new date when done. You can cancel it while in progress.", "ok");
+    } catch (err) {
+      upAsk = null; renderHistory();
+      rsMsg({
+        approval_required: "Allow this card to use Claude Code Remote to update research.",
+        not_in_manifest: "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu.",
+        server_not_connected: "Claude Code Remote is not connected to your account. Add it in Settings → Connectors.",
+        needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors."
+      }[err && err.code] || "Update was not sent. Try again shortly.", "err");
+    }
+  }
   $("rs-find").addEventListener("input", (e) => { histQ = e.target.value; histPage = 1; renderHistory(); });
   // Batalkan riset berjalan: kirim sinyal BATAL ke tugas riset; sesinya memeriksa sinyal ini sebelum menulis atau memasang laporan.
   async function cancelResearch(k, btn) {
@@ -6195,6 +6219,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     }
   }
   $("view-research").addEventListener("click", (e) => {
+    const ud = e.target.closest("[data-upd]"); if (ud) { upAsk = ud.dataset.upd; hdAsk = null; renderHistory(); const y = document.querySelector("[data-upyes]"); if (y) y.focus(); return; }
+    if (e.target.closest("[data-upkeep]")) { upAsk = null; renderHistory(); return; }
+    const uy = e.target.closest("[data-upyes]"); if (uy) { updateResearch(uy.dataset.upyes, uy); return; }
     const hd = e.target.closest("[data-hdel]"); if (hd) { hdAsk = hd.dataset.hdel; renderHistory(); const y = document.querySelector("[data-hdyes]"); if (y) y.focus(); return; }
     if (e.target.closest("[data-hdkeep]")) { hdAsk = null; renderHistory(); return; }
     const hy = e.target.closest("[data-hdyes]"); if (hy) { const id = hy.dataset.hdyes; if (!HID.includes(id)) HID.push(id); hidSave(); delete LY[id]; lySave(); hdAsk = null; hidApply(); if (openId === id) openId = null; renderHistory(); rsMsg("Report deleted from History on this device. Use Restore to bring it back.", ""); return; }

@@ -11,3 +11,11 @@ Sesi yang sedang berjalan tidak bisa dimatikan dari luar, jadi pembatalan bersif
   dan tepat sebelum commit di Langkah 5.1. Bila ada: berhenti, jangan menulis/commit/memasang laporan.
 - Run lama tanpa token tidak punya pemeriksaan batal.
 - Batas: bila laporan sudah ter-commit/terpasang sebelum penanda terbaca, laporan tetap muncul (bisa di-Delete).
+
+# Update riset (manual)
+
+Tombol **Update** di Research History mengirim `PERBARUI: <ID> #<token>` ke tugas riset.
+- Laporan ditulis ulang penuh dari data terbaru dengan ID yang sama (ditimpa; versi lama tetap ada di riwayat git).
+- `at` = tanggal riset awal (tetap); `updated` = waktu update (ISO +07:00), juga di entri index.json; entri dipindah ke paling atas.
+- Bagian tambahan `{"id":"perubahan","judul":"Perubahan sejak <tanggal lama>"}` di akhir sections: angka lama → baru, status matriks yang berubah, skor sebelum → sesudah. Bila tidak ada data baru, ditulis "tidak ada data baru per <tanggal>".
+- Cover `tanggal` = tanggal update. Aturan batal (token) berlaku sama; kunci pending = kode saham.
