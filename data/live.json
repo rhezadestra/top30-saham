@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T13:58:43+07:00",
+ "updated": "2026-12-09T14:01:44+07:00",
  "window": {
-  "start": "2026-12-08T13:58:43+07:00",
-  "end": "2026-12-09T13:58:43+07:00",
+  "start": "2026-12-08T14:01:44+07:00",
+  "end": "2026-12-09T14:01:44+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 242
+   "items": 189,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +52,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 149
+   "items": 151
   },
   "Investor.id": {
    "via": "google",
-   "items": 165,
+   "items": 105,
    "errors": [
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
@@ -1284,6 +1287,28 @@
      "time": "2026-12-08T19:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130093/ojk-kredit-perbankan-tumbuh-melambat-13-21-di-oktober-2026",
      "title": "OJK: Kredit Perbankan Tumbuh Melambat 13,21% di Oktober 2026"
+    }
+   ]
+  },
+  {
+   "id": "39c19dc1d1f5",
+   "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T12:27:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ0gGOAUFVX3lxTE00c3RwMGQyT1RvTUdCVTRqMVgzNWxMX2tNQkItbldzMzRrTHRsSjE4V2hSQWFwRlFqRllZNE5FQlRLbFdZQldUdGRRNk5fMjRqNmNreU9KUDNDRVQzQWJrb3B3Umlod1hTRXZFYXFxRkpLWVlnWVloYlNKbVlrdmg0TWVRZi15cHNKQWF1M1E?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T13:58:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbVR3VDRoejUyU1JIRHQ3QmVjYU9ieGdkRW91a2lISUE5akhoOTllckxvU2ZlTU5JbEM5anVqUG0wT0V6cGhQS2djRzlCVGpjTjRRdDJJUThjQm9CYmk3SmRrd3hFX3BZWnphT1lvN3o4Nk9ncm9PQnZQai1UTlV0bjB2aVdyY1VFeG84VXViY25yWUlKQkxTdWJxYmc2ZG9LTkU1T1BBYmUxd2pmdG8yYjlkUmdNZU40SUE?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS"
     }
    ]
   },
@@ -2549,38 +2574,6 @@
    ]
   },
   {
-   "id": "3459f43fb313",
-   "title": "OJK Catat 31 Rencana Penawaran Umum dalam Pipeline Nilainya Tembus Rp 47,07 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T14:01:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQnc4cURiN2lNV0M0b1gwTlpESmJfWFRXZm5EZWVyTGdjc1hiMkNoY1BuZGp1c1JsUThFcnBhN1ZIVWNNY21VeHJIZG9kbVg0VDFRb1QxWlhUMXE2cTdzN2Mzc2daVVdQYmJqUE56YzQ1UHMtOEFuNjMtVUJHd1RYVlR1QXZETHItOWp6eU94WmlLeWNCT2YxUVZGMzd5ZThfdjFSTzF1RmpKeHB4R3hzbVR2Q1JXYnpkZ2fSAbIBQVVfeXFMT281NVB1R1VwbXZsSW1idXY3Znc3YmNtLXZRcXFxME8yMURrUlVZZm1yQ2ZLamhMSWRpdFZaaEFoYUNNWEhwSExOdVUtRWtMc1ZLOG1KU0RyMWkwNk1OZkdxR1NxZjE1YmtJRWZVSHVJMnVjUFVtS3JRZFl1TzRfQkZxUXJSeGZrcjhxMThvNVpmR1oyVFMxczlxVS1XZnh2WkJodVRYR2tGQTJmOG1ucFRPZw?oc=5",
-     "title": "OJK Catat 31 Rencana Penawaran Umum dalam Pipeline Nilainya Tembus Rp 47,07 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "8cc19f94433d",
-   "title": "OJK Catat Nilai Aset Industri Asuransi Komersial Terkontraksi 0,79% pada Okotober2026",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T14:00:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNb1c2NXBFMnh1UWxIQUZVNnB4V3dqaXFqckRDaDhpME5fYjdIM3R5M2o0WkEyb2RlVWlJUThKQ25uVkpnc0NfT19NQU9Td2JHWGFVNENpTDJsNFp0aWFaRElvMnppVERrQk8wcmlXa3d3RElma19rbUNuU2Q0a05OZXhvODA4TVRva1pNY0R1NGt3LXBPdldfcGJqOWRBRm1YZkJCN1hIOG5SQkt0M0stUnhnRHdkVGlDZmfSAbMBQVVfeXFMTmk0TnNSS1REdmdIVWpFaGZPc2dYcFJlRXVRR0lwY1JhSUE4RWNCMWZZSGJpQW1jdkwtQnotQnNkNkF2YnFYR0V4U2hDOUxSRTRPOGNJQTE5RGlGMVdic2xaTHIwa1lfUUtlZWdyS184ajQxRjZ3dnQxRGNsT0E5UEI1OHA0MmpqZHpRQW5BMjh0N25QOExwNnpWVVhYZnFwTm1XMFBUMHVDb29QLThSNHh6MHc?oc=5",
-     "title": "OJK Catat Nilai Aset Industri Asuransi Komersial Terkontraksi 0,79% pada Okotober2026"
-    }
-   ]
-  },
-  {
    "id": "50b1721b7381",
    "title": "Pinjol Ilegal Bikin Resah, Aduan ke OJK Tembus 43 Ribu",
    "category": "Regulasi",
@@ -3154,22 +3147,6 @@
    ]
   },
   {
-   "id": "39c19dc1d1f5",
-   "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T12:27:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ0gGOAUFVX3lxTE00c3RwMGQyT1RvTUdCVTRqMVgzNWxMX2tNQkItbldzMzRrTHRsSjE4V2hSQWFwRlFqRllZNE5FQlRLbFdZQldUdGRRNk5fMjRqNmNreU9KUDNDRVQzQWJrb3B3Umlod1hTRXZFYXFxRkpLWVlnWVloYlNKbVlrdmg0TWVRZi15cHNKQWF1M1E?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
-    }
-   ]
-  },
-  {
    "id": "b49f4a31c816",
    "title": "Permintaan Minyak Atsiri Besar, BUAT Dinilai Punya Prospek Pertumbuhan Bisnis Menjanjikan",
    "category": "Kinerja",
@@ -3696,6 +3673,22 @@
      "time": "2026-12-08T14:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130026/menkeu-hingga-november-pendapatan-negara-baru-terkumpul-rp2-919t",
      "title": "Menkeu: Hingga November Pendapatan Negara Baru Terkumpul Rp2.919T"
+    }
+   ]
+  },
+  {
+   "id": "10efca2c4a6e",
+   "title": "Bank Dunia: Restitusi Pajak Mini Turut Poles Kinerja APBN 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank Dunia menyoroti kondisi penurunan restitusi pajak yang turut memoles kinerja Anggaran Pendapatan dan Belanja Negara (APBN) hingga bulan Oktober 2",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T14:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130164/bank-dunia-restitusi-pajak-mini-turut-poles-kinerja-apbn-2026",
+     "title": "Bank Dunia: Restitusi Pajak Mini Turut Poles Kinerja APBN 2026"
     }
    ]
   },
@@ -4356,6 +4349,22 @@
      "time": "2026-12-09T05:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130108/wall-street-menguat-jelang-laporan-nvidia-dan-keputusan-the-fed",
      "title": "Wall Street Menguat Jelang Laporan Nvidia dan Keputusan The Fed"
+    }
+   ]
+  },
+  {
+   "id": "2d09248f4c54",
+   "title": "Wall Street Pulih, Saham Teknologi Kembali Mengilap",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-09T04:53:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX1d6Sjk1QTQ1cWNBN3dYRC1hVDk4WUpSUXZ1OTl4SUJFR0NvUUg2bVczY0J3REdCR2FOUXpsa0VZSHFVQ3doNmhfRTlTSlBrR053NUgyWjNMY0VDdVc0bU9Ud3RTbGJKVVVxc1N3WXpYR0N1NVRsc2pFVGg4S1YtVHozVkdZZzc5R2JBeg?oc=5",
+     "title": "Wall Street Pulih, Saham Teknologi Kembali Mengilap"
     }
    ]
   }
