@@ -1416,7 +1416,167 @@ button.ow-pill svg { width: 14px; height: 14px; opacity: .7; }
 .ow-ff output { min-width: 38px; color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; }
 .ow-sel { position: relative; display: block; }
 .ow-sel select { appearance: none; -webkit-appearance: none; height: 48px; border-radius: 12px; border: 1px solid var(--ow-line); background: transparent; color: var(--navy); padding: 0 36px 0 14px; font: 600 13.5px var(--font-ui); cursor: pointer; max-width: 100%; transition: border-color .15s; }
-#gp-root { padding-top: 32px; padding-bottom: 48px; }
+/* ===== Gameplan (proporsi portofolio) ===== */
+#gp-root { --gp-c1: #17202c; --gp-c2: #151e29; --gp-ln: #263243; --gp-t1: #e9edf5; --gp-t2: #a3afc2; --gp-t3: #7b889c; --gp-blue: #7aa7e8; --gp-mint: #6fcfb0; --gp-pos: #7be2a1; --gp-neg: #ff8a7a; --gp-chip: linear-gradient(90deg, #82b3e6, #80cdb6); --gp-ink: #13202f; --gp-in: rgba(255,255,255,.04);
+  position: relative; padding-top: 32px; padding-bottom: 56px; color: var(--gp-t1); font-variant-numeric: tabular-nums; }
+html:not(.is-dark) #gp-root { --gp-c1: var(--surface); --gp-c2: var(--surface); --gp-ln: var(--border); --gp-t1: var(--navy); --gp-t2: var(--text); --gp-t3: var(--muted); --gp-pos: #2f9e6a; --gp-neg: #d4553f; --gp-in: rgba(19,32,47,.04); }
+html.is-dark #view-gameplan { background: linear-gradient(180deg, #0b121d, #0f1824); }
+html.is-dark #gp-root::before { content: ""; position: absolute; inset: 180px 10% auto; height: 520px; background: radial-gradient(closest-side, rgba(111,207,176,.10), transparent); pointer-events: none; z-index: 0; }
+#gp-root > * { position: relative; z-index: 1; }
+.gp-card { background: linear-gradient(180deg, var(--gp-c1), var(--gp-c2)); border: 1px solid var(--gp-ln); border-radius: 24px; box-shadow: 0 18px 40px -28px rgba(0,0,0,.6); }
+.gp-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gp-blue); }
+.gp-eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gp-mint), transparent); }
+.gp-head h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--gp-t1); text-wrap: balance; }
+.gp-hrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.gp-pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gp-ln); background: var(--gp-in); font-size: 13px; font-weight: 600; color: var(--gp-t1); }
+.gp-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--gp-t3); }
+.gp-pill.on i { background: var(--gp-mint); box-shadow: 0 0 0 3px rgba(111,207,176,.2); }
+.gp-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gp-ln); background: var(--gp-in); color: var(--gp-t1); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.gp-btn svg { width: 16px; height: 16px; }
+.gp-btn:hover { border-color: var(--gp-blue); }
+.gp-btn.pri { background: var(--gp-chip); color: var(--gp-ink); border: 0; height: 42px; padding: 0 20px; margin-top: 8px; }
+.gp-btn.ghost { color: var(--gp-t2); }
+.gp-btn.warn { color: var(--gp-neg); border-color: var(--gp-neg); }
+.gp-btn:focus-within, .gp-btn:focus-visible { outline: 2px solid var(--gp-blue); outline-offset: 2px; }
+.gp-msg { font-size: 12.5px; color: var(--gp-t2); }
+.gp-msg.err { color: var(--gp-neg); }
+.gp-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 22px 0 16px; padding: 5px; border-radius: 999px; border: 1px solid var(--gp-ln); background: linear-gradient(180deg, var(--gp-c1), var(--gp-c2)); max-width: 100%; overflow-x: auto; }
+.gp-tabs button { border: 0; background: transparent; color: var(--gp-t2); font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.gp-tabs button[aria-selected="true"] { background: var(--gp-chip); color: var(--gp-ink); }
+.gp-tabs button:focus-visible, .gp-seg button:focus-visible { outline: 2px solid var(--gp-blue); outline-offset: 1px; }
+.gp-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; margin-bottom: 18px; border-radius: 24px; }
+.gp-q { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--gp-ln); background: var(--gp-in); color: var(--gp-t3); }
+.gp-q svg { width: 18px; height: 18px; flex: none; }
+.gp-q input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--gp-t1); font: inherit; font-size: 14px; outline: none; }
+.gp-q:focus-within { border-color: var(--gp-blue); }
+.gp-rng { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--gp-ln); font-size: 13px; font-weight: 600; color: var(--gp-t2); }
+.gp-rng input { width: 110px; accent-color: var(--gp-mint); }
+.gp-rng output { min-width: 34px; color: var(--gp-t1); }
+.gp-sel select { appearance: none; -webkit-appearance: none; height: 44px; padding: 0 34px 0 14px; border-radius: 14px; border: 1px solid var(--gp-ln); background: var(--gp-in) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b889c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 14px; color: var(--gp-t1); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.gp-sel select option { background: var(--gp-c1); color: var(--gp-t1); }
+.gp-sel select:focus-visible { outline: 2px solid var(--gp-blue); }
+.gp-seg { display: inline-flex; padding: 4px; gap: 2px; border-radius: 14px; border: 1px solid var(--gp-ln); }
+.gp-seg button { border: 0; background: transparent; color: var(--gp-t2); font: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+.gp-seg button[aria-pressed="true"] { background: var(--gp-chip); color: var(--gp-ink); }
+.gp-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.gp-kpi { padding: 18px 20px; border-radius: 22px; min-width: 0; }
+.gp-lab { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gp-t3); }
+.gp-lab span { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--gp-t2); margin-left: 6px; }
+.gp-val { margin: 10px 0 6px; font-size: 26px; font-weight: 800; color: var(--gp-t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gp-sub { margin: 0; font-size: 12.5px; font-weight: 600; }
+.gp-mut { color: var(--gp-t3); font-weight: 500; }
+.gp-neg { color: var(--gp-neg); }
+.gp-d { font-weight: 700; white-space: nowrap; } .gp-d.up { color: var(--gp-pos); } .gp-d.down { color: var(--gp-neg); } .gp-d.flat { color: var(--gp-t3); }
+.gp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; margin-bottom: 18px; }
+.gp-r { display: grid; gap: 18px; min-width: 0; }
+.gp-l { min-width: 0; }
+.gp-ct { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gp-t1); }
+.gp-fc { padding: 18px; border-radius: 28px; }
+.gp-fc:fullscreen { overflow: auto; background: #0b121d; }
+.gp-fh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 4px 14px; }
+.gp-zb { display: flex; gap: 6px; }
+.gp-ib { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--gp-ln); background: var(--gp-in); color: var(--gp-t1); cursor: pointer; }
+.gp-ib svg { width: 16px; height: 16px; } .gp-ib:disabled { opacity: .35; cursor: default; } .gp-ib:focus-visible { outline: 2px solid var(--gp-blue); }
+.gp-canvas { position: relative; border-radius: 20px; overflow: hidden; background: #0d1520 radial-gradient(rgba(163,175,194,.16) 1px, transparent 1.2px) 0 0 / 18px 18px; border: 1px solid #1e2938; min-height: 320px; }
+.gp-pz { overflow: auto; }
+.gp-svg { display: block; width: calc(100% * var(--z, 1)); height: auto; margin: 0 auto; }
+.gp-fchip { position: absolute; top: 12px; z-index: 2; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; background: rgba(11,18,29,.72); border: 1px solid #263243; color: #e9edf5; backdrop-filter: blur(6px); }
+.gp-fchip.l { left: 12px; text-transform: uppercase; color: #6fcfb0; } .gp-fchip.r { right: 12px; color: #a3afc2; font-weight: 600; letter-spacing: 0; }
+.gp-svg .gp-rt { pointer-events: none; }
+.gp-svg .gp-role { font: 700 10.5px Inter, system-ui, sans-serif; letter-spacing: .08em; fill: #a3afc2; }
+.gp-svg .gp-role .v { fill: #e9edf5; letter-spacing: 0; }
+.gp-svg .gp-num { font-family: Inter, system-ui, sans-serif; font-weight: 800; fill: #13202f; }
+.gp-svg .gp-lab rect { fill: #0b121d; fill-opacity: .86; stroke: #263243; }
+.gp-svg .gp-lab text { font: 700 11px Inter, system-ui, sans-serif; fill: #e9edf5; letter-spacing: .03em; }
+.gp-svg .gp-lab .gp-dc { font-size: 10px; font-weight: 700; paint-order: stroke; stroke: #0b121d; stroke-width: 3px; stroke-opacity: .7; }
+.gp-svg .gp-dc.up { fill: #7be2a1; } .gp-svg .gp-dc.down { fill: #ff8a7a; } .gp-svg .gp-dc.flat { fill: #a3afc2; }
+.gp-svg .gp-cbadge circle { fill: #6fcfb0; stroke: #0b121d; stroke-width: 1.5; } .gp-svg .gp-cbadge text { font-family: Inter, system-ui, sans-serif; font-weight: 900; fill: #13202f; }
+.gp-svg .gp-ring { fill: rgba(111,207,176,.12); stroke: #6fcfb0; stroke-width: 2; stroke-dasharray: 5 4; }
+.gp-pl[data-gp-tk] { cursor: pointer; outline: none; }
+.gp-pl .gp-j { transition: transform .18s ease, filter .18s ease; }
+.gp-pl[data-gp-tk]:hover .gp-j, .gp-pl[data-gp-tk]:focus-visible .gp-j { transform: translateY(-5px); filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+.gp-pl:focus-visible .gp-lab rect { stroke: #7aa7e8; stroke-width: 2; }
+.gp-pl.dim { opacity: .22; }
+.gp-tip { position: absolute; z-index: 20; pointer-events: none; display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #0b121d; border: 1px solid #263243; color: #e9edf5; font-size: 12.5px; box-shadow: 0 12px 26px -12px rgba(0,0,0,.7); max-width: 280px; }
+.gp-tip span { color: #a3afc2; }
+.gp-bench { margin-top: 14px; padding: 14px; border-radius: 18px; border: 1px solid var(--gp-ln); background: var(--gp-in); }
+.gp-bench > .gp-mut { margin: 8px 0 0; font-size: 13px; }
+.gp-bl { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 2px; }
+.gp-bj { flex: none; width: 72px; display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: var(--gp-t1); font: inherit; cursor: pointer; }
+.gp-bj svg { width: 34px; height: 34px; } .gp-bj b { font-size: 12px; } .gp-bj span { font-size: 11.5px; color: var(--gp-t2); }
+.gp-bj:hover, .gp-bj.sel { border-color: var(--gp-mint); background: rgba(111,207,176,.08); } .gp-bj.dim { opacity: .3; }
+.gp-leg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.gp-lg { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--gp-ln); font-size: 12.5px; color: var(--gp-t2); }
+.gp-lg i { width: 9px; height: 9px; border-radius: 50%; } .gp-lg b { color: var(--gp-t1); }
+.gp-key { margin: 12px 2px 0; font-size: 12px; color: var(--gp-t3); line-height: 1.6; }
+.gp-key .gp-c { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--gp-mint); color: #13202f; font-size: 10px; }
+.gp-bub { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 28px 16px; }
+.gp-b { display: grid; place-content: center; text-align: center; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 18%, #0d1520)); color: #e9edf5; font: inherit; cursor: pointer; }
+.gp-b b { font-size: 12.5px; } .gp-b span { font-size: 11px; color: #d6dde8; } .gp-b.sel { outline: 2px dashed #6fcfb0; outline-offset: 3px; } .gp-b.dim, .gp-tc.dim { opacity: .25; } .gp-b.cash { cursor: default; }
+.gp-tree { position: relative; height: 460px; margin: 10px; }
+.gp-tc { position: absolute; box-sizing: border-box; border: 2px solid #0d1520; border-radius: 10px; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 62%, #0d1520)); color: #13202f; font: inherit; text-align: left; padding: 8px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
+.gp-tc b { font-size: 13px; } .gp-tc span { font-size: 11.5px; font-weight: 600; } .gp-tc.sel { box-shadow: inset 0 0 0 2px #e9edf5; } span.gp-tc { cursor: default; }
+.gp-lst { list-style: none; margin: 0; padding: 12px; display: grid; gap: 4px; }
+.gp-lst button { width: 100%; display: grid; grid-template-columns: 26px 10px 56px 1fr 64px; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: #e9edf5; font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.gp-lst button.sel, .gp-lst button:hover { border-color: #6fcfb0; background: rgba(111,207,176,.08); }
+.gp-lst .n { color: #7b889c; } .gp-lst .v { text-align: right; font-weight: 700; }
+.gp-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.gp-lb { height: 8px; border-radius: 8px; background: rgba(255,255,255,.06); overflow: hidden; } .gp-lb i { display: block; height: 100%; background: var(--c); border-radius: 8px; }
+.gp-selc { padding: 20px; border-radius: 28px; }
+.gp-selh { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.gp-tkc { padding: 10px 14px; border-radius: 14px; background: var(--gp-chip); color: var(--gp-ink); font-weight: 800; font-size: 16px; letter-spacing: .04em; }
+.gp-seln { min-width: 0; display: grid; gap: 6px; } .gp-seln b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gp-spill { display: inline-flex; width: fit-content; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); white-space: nowrap; }
+.gp-donut { position: relative; width: 70px; height: 70px; display: grid; place-items: center; }
+.gp-donut svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.gp-donut .tr { fill: none; stroke: var(--gp-ln); stroke-width: 7; } .gp-donut .fg { fill: none; stroke-width: 7; stroke-linecap: round; }
+.gp-donut b { font-size: 14px; }
+.gp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin: 18px 0 14px; }
+.gp-sv { margin: 4px 0 0; font-size: 15px; font-weight: 700; } .gp-sv small { font-size: 11.5px; color: var(--gp-t3); font-weight: 600; }
+.gp-src { text-transform: uppercase; letter-spacing: .06em; }
+.gp-spark { display: block; width: 100%; height: 62px; } .gp-spl, .gp-nos { margin: 4px 0 0; font-size: 11.5px; } .gp-nos { padding: 12px; border-radius: 12px; border: 1px dashed var(--gp-ln); }
+.gp-capw { margin-top: 16px; }
+.gp-capb { position: relative; height: 10px; margin-top: 10px; border-radius: 10px; background: var(--gp-in); border: 1px solid var(--gp-ln); }
+.gp-capb i { position: absolute; top: 0; bottom: 0; border-radius: 10px; } .gp-capb .in { left: 0; background: linear-gradient(90deg, #6fcfb0, #7aa7e8); } .gp-capb .ov { background: var(--gp-neg); }
+.gp-capb em { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--gp-t1); border-radius: 2px; }
+.gp-lu { padding: 20px; border-radius: 28px; }
+.gp-stk { display: flex; height: 12px; margin: 14px 0 8px; border-radius: 12px; overflow: hidden; gap: 2px; } .gp-stk i { display: block; height: 100%; }
+.gp-stkl { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--gp-t2); margin-bottom: 6px; }
+.gp-stkl i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+.gp-lr { padding: 12px 0; border-top: 1px solid var(--gp-ln); }
+.gp-lrh { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; font-size: 13px; }
+.gp-lrh .gp-mut { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gp-lrh .v { font-weight: 700; }
+.gp-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; } .gp-chips:empty { display: none; }
+.gp-chip { padding: 3px 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--gp-t1); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.gp-tblc { padding: 20px; border-radius: 28px; }
+.gp-th { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; } .gp-th .gp-mut { font-size: 12.5px; }
+.gp-tw { overflow-x: auto; }
+.gp-tbl { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 13px; min-width: 860px; }
+.gp-tbl th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gp-t3); padding: 0 12px 4px; }
+.gp-tbl td { padding: 12px; border-top: 1px solid var(--gp-ln); border-bottom: 1px solid var(--gp-ln); vertical-align: middle; }
+.gp-tbl td:first-child { border-left: 1px solid var(--gp-ln); border-radius: 14px 0 0 14px; } .gp-tbl td:last-child { border-right: 1px solid var(--gp-ln); border-radius: 0 14px 14px 0; }
+.gp-tbl .num { text-align: right; } .gp-tbl td small { display: block; color: var(--gp-t3); font-size: 11.5px; margin-top: 2px; }
+.gp-tbl tr[data-gp-row] { cursor: pointer; } .gp-tbl tr[data-gp-row]:hover td { background: var(--gp-in); }
+.gp-tbl tr.sel td { background: rgba(111,207,176,.08); border-color: #6fcfb0; }
+.gp-tbl tr[data-gp-row]:focus-visible { outline: 2px solid var(--gp-blue); }
+.gp-hold { display: flex; align-items: center; gap: 10px; } .gp-hold b { font-size: 13.5px; }
+.gp-av { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--c) 20%, transparent); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); color: var(--c); font-size: 11.5px; font-weight: 800; }
+.gp-pc { display: flex; align-items: center; gap: 10px; } .gp-pb { flex: 1; min-width: 80px; height: 8px; border-radius: 8px; background: var(--gp-in); border: 1px solid var(--gp-ln); overflow: hidden; }
+.gp-pb i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #6fcfb0, #7aa7e8); }
+.gp-empty { padding: 28px; border-radius: 28px; max-width: 720px; } .gp-empty h3 { margin: 0 0 10px; font-size: 18px; color: var(--gp-t1); }
+.gp-empty p, .gp-empty li { color: var(--gp-t2); font-size: 14px; line-height: 1.6; } .gp-empty ul { margin: 0 0 12px; padding-left: 20px; } .gp-empty b { color: var(--gp-t1); }
+.gp-foot { margin: 18px 4px 0; font-size: 12px; color: var(--gp-t3); line-height: 1.6; max-width: 110ch; }
+@media (max-width: 1180px) { .gp-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gp-grid { grid-template-columns: minmax(0, 1fr); } .gp-r { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } }
+@media (max-width: 640px) {
+  .gp-kpis { grid-template-columns: 1fr 1fr; } .gp-kpi:first-child { grid-column: 1 / -1; } .gp-val { font-size: 21px; }
+  .gp-filters { padding: 10px; } .gp-rng, .gp-sel, .gp-sel select, .gp-seg { width: 100%; } .gp-rng input { flex: 1; width: auto; } .gp-seg button { flex: 1; }
+  .gp-fc, .gp-selc, .gp-lu, .gp-tblc { padding: 14px; border-radius: 22px; } .gp-fchip { font-size: 10px; top: 8px; } .gp-fchip.r { display: none; }
+  .gp-canvas { min-height: 0; } .gp-svg { width: calc(165% * var(--z, 1)); max-width: none; } .gp-pz { -webkit-overflow-scrolling: touch; }
+  .gp-tree { height: 340px; } .gp-r { grid-template-columns: minmax(0, 1fr); }
+  .gp-tbl { min-width: 0; border-spacing: 0; } .gp-tbl thead { display: none; } .gp-tbl tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 12px; margin-bottom: 8px; border: 1px solid var(--gp-ln); border-radius: 14px; }
+  .gp-tbl tr.sel { border-color: #6fcfb0; background: rgba(111,207,176,.08); } .gp-tbl td, .gp-tbl td:first-child, .gp-tbl td:last-child { border: 0; padding: 0; border-radius: 0; background: none !important; text-align: left; }
+  .gp-tbl td:first-child { grid-column: 1 / -1; } .gp-tbl td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gp-t3); margin-bottom: 2px; }
+}
 .ow-thn { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 .ow-sel select:hover { border-color: color-mix(in srgb, var(--accent-blue) 45%, transparent); }
 .ow-sel select option { background: var(--surface); color: var(--navy); }
@@ -2309,11 +2469,34 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 </main>
 
 <main id="view-gameplan" hidden>
-  <div class="gutter" id="gp-root">
-    <header class="fg-head">
-      <p class="fg-eyebrow">Gameplan</p>
-      <h1>Gameplan</h1>
+  <div class="gutter gp" id="gp-root">
+    <header class="gp-head">
+      <div><p class="gp-eyebrow">Portfolio</p><h1>Stock Portfolio Proportion</h1>
+        <div class="gp-hrow"><span class="gp-pill" id="gp-port"><i aria-hidden="true"></i><span class="t">No portfolio imported</span></span>
+          <label class="gp-btn"><input type="file" id="gp-file" accept=".csv,.txt,.xlsx" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Import</label>
+          <button class="gp-btn ghost" type="button" id="gp-del" hidden>Remove</button>
+          <span class="gp-msg" id="gp-msg" role="status"></span></div>
+      </div>
     </header>
+    <div class="gp-tabs" role="tablist" aria-label="Portfolio view" id="gp-tabs">
+      <button type="button" role="tab" data-gp-tab="alloc" aria-selected="true">Allocation</button>
+      <button type="button" role="tab" data-gp-tab="hold" aria-selected="false">Holdings</button>
+      <button type="button" role="tab" data-gp-tab="perf" aria-selected="false">Performance</button>
+      <button type="button" role="tab" data-gp-tab="risk" aria-selected="false">Risk</button>
+      <button type="button" role="tab" data-gp-tab="trx" aria-selected="false">Transactions</button>
+    </div>
+    <div class="gp-filters gp-card" id="gp-filters">
+      <label class="gp-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Search holding</span><input type="search" id="gp-q" placeholder="Search ticker or company…" autocomplete="off"></label>
+      <label class="gp-rng">Min weight ≥ <input type="range" id="gp-min" min="0" max="10" step="0.5" value="0"><output id="gp-minv" for="gp-min">0%</output></label>
+      <label class="gp-sel"><span class="sr-only">Formation</span><select id="gp-form"><option value="3-4-3">Formation: 3-4-3</option><option value="4-4-2">Formation: 4-4-2</option><option value="4-3-3">Formation: 4-3-3</option><option value="3-5-2">Formation: 3-5-2</option><option value="4-5-1">Formation: 4-5-1</option></select></label>
+      <label class="gp-sel"><span class="sr-only">Jersey size</span><select id="gp-size"><option value="value">Size: Value</option><option value="weight">Size: Weight</option></select></label>
+      <div class="gp-seg" role="group" aria-label="Chart type" id="gp-views">
+        <button type="button" data-gp-view="pitch" aria-pressed="true">Pitch</button><button type="button" data-gp-view="bubble" aria-pressed="false">Bubble</button><button type="button" data-gp-view="tree" aria-pressed="false">Treemap</button><button type="button" data-gp-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+    <div id="gp-body"></div>
+    <p class="gp-foot" id="gp-foot"></p>
+    <div class="gp-tip" id="gp-tip" hidden></div>
   </div>
 </main>
 <main id="view-ownership" hidden>
@@ -5766,6 +5949,323 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     new MutationObserver(() => moRender()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 
+  // ===== Gameplan: proporsi portofolio sebagai formasi sepak bola =====
+  // Data HANYA dari portofolio yang diimpor pengguna (CSV/XLSX), disimpan di browser ini. Tanpa data contoh.
+  // Harga terakhir: data/harga.json (ada perubahan harian & intraday) lalu data/mcap.json (penutupan terakhir), lalu harga rata-rata beli.
+  const GP_KEY = "destranomic.gpPort";
+  const GP_SEC = { Financials: "#7aa7e8", Mining: "#6fcfb0", Consumer: "#9b8fe6", Infra: "#5cc3da", Tech: "#e2b66e", Cash: "#8896ab", Other: "#7b889c" };
+  const GP_LINE = { Mining: 2, Tech: 2, Financials: 1, Consumer: 0, Infra: 0, Other: 0 };
+  const GP_FORM = { "3-4-3": [3, 4, 3], "4-4-2": [4, 4, 2], "4-3-3": [4, 3, 3], "3-5-2": [3, 5, 2], "4-5-1": [4, 5, 1] };
+  const GP_ROLE = ["Defense", "Midfield", "Attack"];
+  const GP_CAP = 15;
+  const gp = { st: "idle", P: null, px: null, mc: null, names: new Map(), sel: null, q: "", min: 0, form: "3-4-3", size: "value", view: "pitch", tab: "alloc", zoom: 1, delAsk: false, bound: false, M: null };
+  try { const f = localStorage.getItem("destranomic.gpForm"); if (GP_FORM[f]) gp.form = f; const s = localStorage.getItem("destranomic.gpSize"); if (s === "weight") gp.size = s; } catch (e) {}
+  const gpN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const gpP = (v, d = 2) => gpN(v, d) + "%";
+  const gpRp = (v) => { const a = Math.abs(v || 0), s = v < 0 ? "−" : ""; return "Rp " + s + (a >= 1e12 ? gpN(a / 1e12, 2) + " T" : a >= 1e9 ? gpN(a / 1e9, 2) + " B" : a >= 1e6 ? gpN(a / 1e6, 2) + " M" : gpN(a)); };
+  const gpD = (v, unit, d = 2) => (v == null || !isFinite(v) ? '<span class="gp-d flat">–</span>' : '<span class="gp-d ' + (v > 0.0001 ? "up" : v < -0.0001 ? "down" : "flat") + '">' + (v > 0.0001 ? "▲ +" : v < -0.0001 ? "▼ −" : "● ") + gpN(Math.abs(v), d) + unit + "</span>");
+  const gpDate = (iso) => { if (!iso) return "–"; const d = new Date(String(iso).slice(0, 10) + "T12:00:00+07:00"); return isNaN(d) ? String(iso) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+  function gpSector(s) {
+    s = String(s || "").toLowerCase(); if (!s) return "Other";
+    if (/^(kas|cash)|money market|rdpu/.test(s)) return "Cash";
+    if (/bank|keuangan|financ|asuransi|insur|sekuritas|multifinance/.test(s)) return "Financials";
+    if (/tambang|mining|energ|batu ?bara|coal|nikel|nickel|logam|metal|material|mineral|minyak|oil|gas/.test(s)) return "Mining";
+    if (/teknologi|tech|digital|software/.test(s)) return "Tech";
+    if (/infra|telko|telekom|telecom|transport|logistik|properti|property|real estate|konstruksi|utilit|menara|tower/.test(s)) return "Infra";
+    if (/konsum|consum|ritel|retail|makanan|food|kesehatan|health|farmasi|rokok|tobacco|otomotif|auto|perkebunan|agri/.test(s)) return "Consumer";
+    return "Other";
+  }
+  // ---------- Impor ----------
+  function gpCSV(t) {
+    t = t.replace(/^﻿/, ""); const L = t.split(/\r?\n/).filter((x) => x.trim()); if (!L.length) return [];
+    const f = L[0], d = f.includes("\t") ? "\t" : (f.match(/;/g) || []).length > (f.match(/,/g) || []).length ? ";" : ",";
+    return L.map((l) => { const a = []; let c = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === d && !q) { a.push(c); c = ""; } else c += ch; } a.push(c); return a.map((x) => x.trim()); });
+  }
+  function gpNum(v) {
+    if (v == null || v === "") return 0; if (typeof v === "number") return v;
+    let s = String(v).replace(/[^\d,.\-]/g, "");
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^-?\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");
+    else s = s.replace(/,/g, "");
+    return +s || 0;
+  }
+  function gpParse(rows) {
+    let hi = rows.findIndex((r) => r && r.some((c) => /^(kode|ticker|code|saham|symbol|stock|emiten)/i.test(String(c || "").trim())));
+    if (hi < 0) throw new Error("No ticker column found (use a header such as Ticker or Kode).");
+    const H = rows[hi].map((h) => String(h || "").trim().toLowerCase()), f = (re) => H.findIndex((h) => re.test(h));
+    const iT = f(/^(kode|ticker|code|saham|symbol|stock|emiten)/), iS = f(/lembar|shares|qty|quantity|jumlah|volume/), iL = f(/^lot/), iA = f(/rata|avg|average|harga beli|cost|buy price/), iSec = f(/sektor|sector/), iV = f(/^(nilai|value|market value|saldo|amount)/), iN = f(/^(nama|name|company|perusahaan)/);
+    if (iS < 0 && iL < 0 && iV < 0) throw new Error("No shares, lot or value column found.");
+    const by = new Map(); let cash = 0;
+    rows.slice(hi + 1).forEach((r) => {
+      if (!r) return; const tk = String(r[iT] || "").trim().toUpperCase().replace(/\.JK$/, ""); if (!tk) return;
+      const sh = iS >= 0 ? gpNum(r[iS]) : iL >= 0 ? gpNum(r[iL]) * 100 : 0, av = iA >= 0 ? gpNum(r[iA]) : 0, val = iV >= 0 ? gpNum(r[iV]) : 0;
+      if (/^(KAS|CASH|RDN|IDR|TUNAI)$/.test(tk)) { cash += val || sh; return; }
+      if (!/^[A-Z]{4}$/.test(tk) || !(sh > 0 || val > 0)) return;
+      const o = by.get(tk);
+      if (o) { const tot = o.sh + sh; o.av = tot ? (o.av * o.sh + av * sh) / tot : o.av; o.sh = tot; o.val += val; return; }
+      by.set(tk, { tk, sh, av, val, sec: iSec >= 0 ? String(r[iSec] || "") : "", nm: iN >= 0 ? String(r[iN] || "") : "" });
+    });
+    const h = [...by.values()];
+    if (!h.length) throw new Error("No valid holdings (4-letter IDX tickers with shares or value).");
+    return { h, cash };
+  }
+  async function gpImport(file) {
+    const msg = $("gp-msg"); msg.textContent = "Reading " + file.name + "…"; msg.className = "gp-msg";
+    try {
+      let rows;
+      if (/\.xlsx$/i.test(file.name)) { const sh = await owXlsx(await file.arrayBuffer()); rows = (sh.find((s) => gpParseOk(s.rows)) || sh[0] || { rows: [] }).rows; }
+      else rows = gpCSV(await file.text());
+      const P = gpParse(rows); P.file = file.name; P.at = new Date().toISOString();
+      gp.P = P; gp.sel = null; try { localStorage.setItem(GP_KEY, JSON.stringify(P)); } catch (e) {}
+      msg.textContent = gpN(P.h.length) + " holdings imported. Saved in this browser only."; gpRender();
+    } catch (e) { msg.textContent = "Import failed: " + (e && e.message ? e.message : "unreadable file"); msg.className = "gp-msg err"; }
+  }
+  const gpParseOk = (rows) => { try { gpParse(rows); return true; } catch (e) { return false; } };
+  // ---------- Model ----------
+  function gpModel() {
+    const P = gp.P; if (!P) return null;
+    const T = (gp.px && gp.px.tickers) || {}, MC = (gp.mc && gp.mc.items) || {};
+    const H = P.h.map((x) => {
+      const t = T[x.tk], m = MC[x.tk];
+      const src = t && +t.price ? "live" : m && +m.harga ? "close" : x.av ? "cost" : "value";
+      const last = src === "live" ? +t.price : src === "close" ? +m.harga : src === "cost" ? x.av : x.sh ? x.val / x.sh : 0;
+      const value = x.sh ? x.sh * last : x.val;
+      return { tk: x.tk, name: gp.names.get(x.tk) || x.nm || x.tk, sec: gpSector(x.sec), sh: x.sh, av: x.av, last, src, value,
+        pct: src === "live" && t.pct != null ? +t.pct : null, pnl: x.av && x.sh && src !== "cost" ? (last - x.av) * x.sh : null,
+        pnlP: x.av && src !== "cost" ? (last / x.av - 1) * 100 : null, spark: src === "live" && Array.isArray(t.c) ? t.c.filter((v) => v != null) : null, asof: src === "live" ? t.asof : null };
+    }).filter((h) => h.value > 0);
+    const tot = H.reduce((s, h) => s + h.value, 0) + (P.cash || 0);
+    H.forEach((h) => { h.w = tot ? (h.value / tot) * 100 : 0; });
+    H.sort((a, b) => b.w - a.w);
+    const F = GP_FORM[gp.form], nXI = F[0] + F[1] + F[2], XI = H.slice(0, nXI), bench = H.slice(nXI);
+    const ord = XI.slice().sort((a, b) => (GP_LINE[a.sec] || 0) - (GP_LINE[b.sec] || 0) || b.w - a.w);
+    const lines = [ord.slice(0, F[0]), ord.slice(F[0], F[0] + F[1]), ord.slice(F[0] + F[1])];
+    lines.forEach((L, i) => { L.sort((a, b) => b.w - a.w); L.forEach((h) => { h.role = GP_ROLE[i]; }); });
+    bench.forEach((h) => { h.role = "Bench"; });
+    let dv = 0, nP = 0; H.forEach((h) => { if (h.pct != null) { nP++; dv += h.value - h.value / (1 + h.pct / 100); } });
+    const cashW = tot ? ((P.cash || 0) / tot) * 100 : 0, sumW = (L) => L.reduce((s, h) => s + h.w, 0);
+    const secW = {}; H.forEach((h) => { secW[h.sec] = (secW[h.sec] || 0) + h.w; }); if (cashW > 0) secW.Cash = (secW.Cash || 0) + cashW;
+    const dates = H.map((h) => h.asof).filter(Boolean).sort();
+    const asof = dates.length ? dates[dates.length - 1] : H.some((h) => h.src === "close") && gp.mc ? gp.mc.updated : P.at;
+    return { H, tot, cash: P.cash || 0, cashW, lines, bench, XI, F, dayV: nP ? dv : null, dayP: nP ? (dv / (tot - dv)) * 100 : null, nP,
+      lineW: lines.map(sumW), benchW: sumW(bench), xiW: sumW(XI) + cashW, top5: sumW(H.slice(0, 5)), secW, asof, cap: H[0] || null, nCost: H.filter((h) => h.src === "cost" || h.src === "value").length };
+  }
+  const gpMatch = (h) => h.w + 1e-9 >= gp.min && (!gp.q || (h.tk + " " + h.name).toLowerCase().includes(gp.q));
+  // ---------- Jersey ----------
+  const GP_SHIRT = "M-.36 -.95 L-.96 -.64 L-1 -.12 L-.64 -.04 L-.64 .96 L.64 .96 L.64 -.04 L1 -.12 L.96 -.64 L.36 -.95 Q0 -.62 -.36 -.95 Z";
+  const gpGrad = (sec) => "gp-gr-" + sec;
+  function gpDefs() {
+    return "<defs>" + Object.entries(GP_SEC).map(([k, c]) => '<linearGradient id="' + gpGrad(k) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity=".62"/></linearGradient>').join("") +
+      '<radialGradient id="gp-vig" cx=".5" cy=".55" r=".7"><stop offset=".55" stop-color="#0b121d" stop-opacity="0"/><stop offset="1" stop-color="#0b121d" stop-opacity=".6"/></radialGradient>' +
+      '<radialGradient id="gp-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="gp-cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#82b3e6"/><stop offset="1" stop-color="#80cdb6"/></linearGradient></defs>';
+  }
+  function gpShirt(sec, r, num, extra) {
+    return '<g class="gp-j"' + (extra || "") + '><path d="' + GP_SHIRT + '" transform="scale(' + r.toFixed(2) + ')" fill="#0e1622"/><path d="' + GP_SHIRT + '" transform="scale(' + r.toFixed(2) + ')" fill="url(#' + gpGrad(sec) + ')" stroke="#0b121d" stroke-opacity=".5" stroke-width="' + (1.2 / r).toFixed(3) + '"/>' +
+      (num != null ? '<text class="gp-num" y="' + (r * 0.32).toFixed(1) + '" font-size="' + Math.max(8, r * 0.48).toFixed(1) + '" text-anchor="middle">' + num + "</text>" : "") + "</g>";
+  }
+  // ---------- Lapangan (perspektif) ----------
+  const GP_W = 760, GP_H = 560;
+  function gpProj(u, v) { const s = 1 - 0.38 * v, y = 478 - 392 * ((v * 1.25) / (1 + 0.25 * v)); return [380 + (u - 0.5) * 690 * s, y, s]; }
+  const gpPoly = (pts) => pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  function gpRect(u0, v0, u1, v1, n = 1) { const P = []; for (let i = 0; i <= n; i++) P.push(gpProj(u0 + ((u1 - u0) * i) / n, v0)); for (let i = 0; i <= n; i++) P.push(gpProj(u1, v0 + ((v1 - v0) * i) / n)); for (let i = 0; i <= n; i++) P.push(gpProj(u1 - ((u1 - u0) * i) / n, v1)); for (let i = 0; i <= n; i++) P.push(gpProj(u0, v1 - ((v1 - v0) * i) / n)); return P; }
+  function gpPitchSvg(M) {
+    const st = [], N = 10;
+    for (let i = 0; i < N; i++) st.push('<polygon points="' + gpPoly(gpRect(0, i / N, 1, (i + 1) / N)) + '" fill="' + (i % 2 ? "#17503f" : "#134039") + '"/>');
+    const ln = 'fill="none" stroke="#d6efe8" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"';
+    const circ = []; for (let a = 0; a <= 48; a++) { const t = (a / 48) * Math.PI * 2; circ.push(gpProj(0.5 + 0.13 * Math.cos(t), 0.5 + 0.1 * Math.sin(t))); }
+    const near = gpProj(0, 0), nearR = gpProj(1, 0), gl = gpProj(0.43, 1), gr = gpProj(0.57, 1), gh = 22 * gl[2];
+    const pitch = '<ellipse cx="380" cy="' + (near[1] + 26) + '" rx="380" ry="34" fill="url(#gp-sh)"/>' +
+      '<polygon points="' + gpPoly([near, nearR, [nearR[0], nearR[1] + 14], [near[0], near[1] + 14]]) + '" fill="#0d2c27"/>' + st.join("") +
+      '<polygon points="' + gpPoly(gpRect(0, 0, 1, 1, 8)) + '" fill="url(#gp-vig)"/>' +
+      '<polygon points="' + gpPoly(gpRect(0.02, 0.02, 0.98, 0.98, 8)) + '" ' + ln + "/>" +
+      '<polyline points="' + gpPoly([gpProj(0.02, 0.5), gpProj(0.98, 0.5)]) + '" ' + ln + "/>" +
+      '<polygon points="' + gpPoly(circ) + '" ' + ln + '/><circle cx="' + gpProj(0.5, 0.5)[0].toFixed(1) + '" cy="' + gpProj(0.5, 0.5)[1].toFixed(1) + '" r="2.4" fill="#d6efe8" fill-opacity=".6"/>' +
+      '<polyline points="' + gpPoly([gpProj(0.22, 0.02), gpProj(0.22, 0.17), gpProj(0.78, 0.17), gpProj(0.78, 0.02)]) + '" ' + ln + "/>" +
+      '<polyline points="' + gpPoly([gpProj(0.36, 0.02), gpProj(0.36, 0.07), gpProj(0.64, 0.07), gpProj(0.64, 0.02)]) + '" ' + ln + "/>" +
+      '<polyline points="' + gpPoly([gpProj(0.22, 0.98), gpProj(0.22, 0.83), gpProj(0.78, 0.83), gpProj(0.78, 0.98)]) + '" ' + ln + "/>" +
+      '<polyline points="' + gpPoly([gpProj(0.36, 0.98), gpProj(0.36, 0.93), gpProj(0.64, 0.93), gpProj(0.64, 0.98)]) + '" ' + ln + "/>" +
+      '<g stroke="#e9edf5" stroke-opacity=".85" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M' + gl[0].toFixed(1) + " " + gl[1].toFixed(1) + "V" + (gl[1] - gh).toFixed(1) + "H" + gr[0].toFixed(1) + "V" + gr[1].toFixed(1) + '"/></g>' +
+      '<path d="M' + gl[0].toFixed(1) + " " + (gl[1] - gh).toFixed(1) + "L" + (gl[0] + 4).toFixed(1) + " " + (gl[1] - gh - 7).toFixed(1) + "H" + (gr[0] - 4).toFixed(1) + "L" + gr[0].toFixed(1) + " " + (gl[1] - gh).toFixed(1) + '" fill="none" stroke="#d6efe8" stroke-opacity=".35" stroke-width="1.2"/>';
+    // Tag peran di tepi kiri
+    const tags = [[0.82, "Attack", M.lineW[2]], [0.56, "Midfield", M.lineW[1]], [0.31, "Defense", M.lineW[0]]].concat(M.cashW > 0 ? [[0.08, "GK", M.cashW]] : [])
+      .map(([v, l, w]) => { const p = gpProj(0, v); return '<g class="gp-rt" transform="translate(12 ' + p[1].toFixed(1) + ')"><rect x="0" y="-10" rx="6" width="' + (l.length * 6.6 + 50) + '" height="20" fill="#0b121d" fill-opacity=".62"/><text class="gp-role" x="8" y="4">' + l.toUpperCase() + ' <tspan class="v">' + gpN(w, 1) + "%</tspan></text></g>"; }).join("");
+    // Pemain
+    const maxW = Math.max(...M.H.map((h) => h.w), M.cashW, 1), size = (w) => (gp.size === "weight" ? 12 + 36 * (w / maxW) : 12 + 36 * Math.sqrt(w / maxW));
+    const P = [];
+    const put = (h, u, v, isCash) => {
+      const [x, y, s] = gpProj(u, v), r = size(isCash ? M.cashW : h.w) * (0.55 + 0.45 * s), sel = !isCash && gp.sel === h.tk, cap = !isCash && M.cap && M.cap.tk === h.tk, dim = !isCash && !gpMatch(h);
+      const tk = isCash ? "CASH" : h.tk, w = isCash ? M.cashW : h.w, sec = isCash ? "Cash" : h.sec;
+      const ring = sel ? '<ellipse class="gp-ring" cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 1.25).toFixed(1) + '" ry="' + (r * 0.38).toFixed(1) + '"/>' : "";
+      const shadow = '<ellipse cx="0" cy="' + (r * 0.98).toFixed(1) + '" rx="' + (r * 0.85).toFixed(1) + '" ry="' + (r * 0.22).toFixed(1) + '" fill="#000" fill-opacity=".35"/>';
+      const badge = cap ? '<g class="gp-cbadge" transform="translate(' + (r * 0.78).toFixed(1) + " " + (-r * 0.78).toFixed(1) + ')"><circle r="' + Math.max(7, r * 0.24).toFixed(1) + '"/><text y="' + (Math.max(7, r * 0.24) * 0.38).toFixed(1) + '" font-size="' + Math.max(8, r * 0.27).toFixed(1) + '" text-anchor="middle">C</text></g>' : "";
+      const pw = tk.length * 7.2 + 14, ly = r * 0.96 + 15;
+      const lab = '<g class="gp-lab"><rect x="' + (-pw / 2).toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="18" rx="9"/><text y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">' + tk + "</text>" +
+        (isCash ? "" : '<text class="gp-dc ' + (h.pct == null ? "flat" : h.pct > 0 ? "up" : h.pct < 0 ? "down" : "flat") + '" y="' + (ly + 21).toFixed(1) + '" text-anchor="middle">' + (h.pct == null ? "–" : (h.pct > 0 ? "▲ +" : h.pct < 0 ? "▼ −" : "● ") + gpN(Math.abs(h.pct), 2) + "%") + "</text>") + "</g>";
+      P.push({ y, html: '<g class="gp-pl' + (sel ? " sel" : "") + (dim ? " dim" : "") + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')"' + (isCash ? ' data-gp-cash="1"' : ' data-gp-tk="' + esc(h.tk) + '" tabindex="0" role="button" aria-label="' + esc(h.tk + ", " + gpP(h.w, 1) + " of portfolio") + '"') + ">" + shadow + ring + gpShirt(sec, r, gpN(w, 1), "") + badge + lab + "</g>" });
+    };
+    const V = [0.27, 0.54, 0.82];
+    M.lines.forEach((L, i) => L.forEach((h, j) => put(h, L.length === 1 ? 0.5 : 0.14 + (0.72 * j) / (L.length - 1), V[i])));
+    if (M.cashW > 0) put(null, 0.5, 0.06, true);
+    P.sort((a, b) => a.y - b.y);
+    return '<svg class="gp-svg" viewBox="0 0 ' + GP_W + " " + GP_H + '" role="img" aria-label="Portfolio formation ' + gp.form + '">' + pitch + P.map((p) => p.html).join("") + tags + "</svg>";
+  }
+  // ---------- Tampilan lain ----------
+  function gpBubbles(M) {
+    const maxW = Math.max(...M.H.map((h) => h.w), 1);
+    return '<div class="gp-bub">' + M.H.map((h) => { const d = 46 + 150 * Math.sqrt(h.w / maxW); return '<button type="button" class="gp-b' + (gp.sel === h.tk ? " sel" : "") + (gpMatch(h) ? "" : " dim") + '" data-gp-tk="' + esc(h.tk) + '" style="width:' + d.toFixed(0) + "px;height:" + d.toFixed(0) + "px;--c:" + GP_SEC[h.sec] + '"><b>' + esc(h.tk) + "</b><span>" + gpP(h.w, 1) + "</span></button>"; }).join("") +
+      (M.cashW > 0 ? '<span class="gp-b cash" style="width:' + (46 + 150 * Math.sqrt(M.cashW / maxW)).toFixed(0) + "px;height:" + (46 + 150 * Math.sqrt(M.cashW / maxW)).toFixed(0) + 'px;--c:#8896ab"><b>CASH</b><span>' + gpP(M.cashW, 1) + "</span></span>" : "") + "</div>";
+  }
+  function gpTree(M) {
+    const items = M.H.map((h) => ({ k: h.tk, w: h.w, c: GP_SEC[h.sec], hd: h })).concat(M.cashW > 0 ? [{ k: "CASH", w: M.cashW, c: "#8896ab" }] : []), out = [];
+    const split = (A, x, y, w, h) => {
+      if (!A.length) return; if (A.length === 1) { out.push({ ...A[0], x, y, bw: w, bh: h }); return; }
+      const tot = A.reduce((s, a) => s + a.w, 0); let acc = 0, i = 0; while (i < A.length - 1 && acc + A[i].w < tot / 2) acc += A[i++].w; if (i === 0) { acc = A[0].w; i = 1; }
+      const f = acc / tot; if (w >= h) { split(A.slice(0, i), x, y, w * f, h); split(A.slice(i), x + w * f, y, w * (1 - f), h); } else { split(A.slice(0, i), x, y, w, h * f); split(A.slice(i), x, y + h * f, w, h * (1 - f)); }
+    };
+    split(items, 0, 0, 100, 100);
+    return '<div class="gp-tree">' + out.map((o) => '<' + (o.hd ? 'button type="button" data-gp-tk="' + esc(o.k) + '"' : "span") + ' class="gp-tc' + (o.hd && gp.sel === o.k ? " sel" : "") + (o.hd && !gpMatch(o.hd) ? " dim" : "") + '" style="left:' + o.x.toFixed(3) + "%;top:" + o.y.toFixed(3) + "%;width:" + o.bw.toFixed(3) + "%;height:" + o.bh.toFixed(3) + "%;--c:" + o.c + '"><b>' + esc(o.k) + "</b><span>" + gpP(o.w, 1) + "</span></" + (o.hd ? "button" : "span") + ">").join("") + "</div>";
+  }
+  function gpListV(M) {
+    const maxW = Math.max(...M.H.map((h) => h.w), M.cashW, 1);
+    return '<ol class="gp-lst">' + M.H.filter(gpMatch).map((h, i) => '<li><button type="button" data-gp-tk="' + esc(h.tk) + '" class="' + (gp.sel === h.tk ? "sel" : "") + '"><span class="n">' + (i + 1) + '</span><span class="gp-dot" style="--c:' + GP_SEC[h.sec] + '"></span><b>' + esc(h.tk) + '</b><span class="gp-lb"><i style="width:' + ((h.w / maxW) * 100).toFixed(1) + '%;--c:' + GP_SEC[h.sec] + '"></i></span><span class="v">' + gpP(h.w) + "</span></button></li>").join("") + "</ol>";
+  }
+  // ---------- Kartu ----------
+  const gpKpi = (lab, val, sub) => '<div class="gp-kpi gp-card"><p class="gp-lab">' + lab + '</p><p class="gp-val">' + val + '</p><p class="gp-sub">' + sub + "</p></div>";
+  function gpKpis(M) {
+    const c = M.cap;
+    return '<div class="gp-kpis">' +
+      gpKpi("Total value", gpRp(M.tot), M.dayP == null ? '<span class="gp-mut">No intraday prices for these holdings</span>' : gpD(M.dayP, "%") + ' <span class="gp-mut">today' + (M.nP < M.H.length ? " · " + M.nP + " of " + M.H.length + " priced live" : "") + "</span>") +
+      gpKpi("Starting XI", gpP(M.xiW), '<span class="gp-mut">' + gpN(M.bench.length) + " on bench</span>") +
+      gpKpi("Top 5 weight", gpP(M.top5), '<span class="gp-mut">of ' + gpN(M.H.length) + " holdings</span>") +
+      gpKpi("Largest position", c ? esc(c.tk) + " " + gpP(c.w, 1) : "–", c ? (c.w > GP_CAP ? '<span class="gp-neg">Over ' + GP_CAP + "% cap by " + gpN(c.w - GP_CAP, 2) + " pp</span>" : '<span class="gp-mut">Within ' + GP_CAP + "% cap</span>") : "") +
+      gpKpi("Cash", gpP(M.cashW), '<span class="gp-mut">' + (M.cash ? gpRp(M.cash) : "No cash row imported") + "</span>") + "</div>";
+  }
+  function gpSelCard(M) {
+    const h = M.H.find((x) => x.tk === gp.sel) || M.H[0]; if (!h) return "";
+    const c = 2 * Math.PI * 34, v = Math.min(100, h.w), col = GP_SEC[h.sec];
+    const st = (l, val) => '<div><p class="gp-lab">' + l + '</p><p class="gp-sv">' + val + "</p></div>";
+    let spark = '<p class="gp-mut gp-nos">Price chart available only for stocks in the live price feed.</p>';
+    if (h.spark && h.spark.length > 2) {
+      const a = h.spark, lo = Math.min(...a), hi = Math.max(...a), rg = hi - lo || 1, pts = a.map((y, i) => ((i / (a.length - 1)) * 300).toFixed(1) + "," + (56 - ((y - lo) / rg) * 50).toFixed(1));
+      spark = '<svg class="gp-spark" viewBox="0 0 300 62" preserveAspectRatio="none" aria-label="Intraday price"><defs><linearGradient id="gp-spg" x1="0" x2="1"><stop offset="0" stop-color="#7aa7e8"/><stop offset="1" stop-color="#6fcfb0"/></linearGradient></defs><polyline points="' + pts.join(" ") + '" fill="none" stroke="url(#gp-spg)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><p class="gp-mut gp-spl">Intraday · ' + esc(gpDate(h.asof)) + " · delayed ±10 min</p>";
+    }
+    const scale = Math.max(GP_CAP * 1.5, h.w * 1.1), inCap = Math.min(h.w, GP_CAP), over = Math.max(0, h.w - GP_CAP);
+    return '<section class="gp-card gp-selc" aria-label="Selected holding"><div class="gp-selh"><span class="gp-tkc">' + esc(h.tk) + '</span><div class="gp-seln"><b>' + esc(h.name) + '</b><span class="gp-spill" style="--c:' + col + '">' + h.sec + " · " + h.role + "</span></div>" +
+      '<span class="gp-donut"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="tr"/><circle cx="40" cy="40" r="34" class="fg" stroke="' + col + '" stroke-dasharray="' + ((c * v) / 100).toFixed(1) + " " + c.toFixed(1) + '"/></svg><b>' + gpN(h.w, 1) + "%</b></span></div>" +
+      '<div class="gp-stats">' + st("Market value", gpRp(h.value)) + st("Shares", gpN(h.sh) + (h.sh ? " <small>(" + gpN(h.sh / 100) + " lot)</small>" : "")) + st("Avg price", h.av ? "Rp " + gpN(h.av, h.av % 1 ? 2 : 0) : "–") +
+      st("Last price", "Rp " + gpN(h.last) + ' <small class="gp-src">' + (h.src === "live" ? "live" : h.src === "close" ? "close" : "cost") + "</small>") + st("Unrealized P&amp;L", h.pnl == null ? "–" : gpD(h.pnl / 1e6, " M", 1) + (h.pnlP != null ? ' <small>(' + (h.pnlP >= 0 ? "+" : "−") + gpN(Math.abs(h.pnlP), 1) + "%)</small>" : "")) + st("Day change", gpD(h.pct, "%")) + "</div>" + spark +
+      '<div class="gp-capw"><p class="gp-lab">Position cap <span>' + gpP(h.w, 1) + " / " + GP_CAP + '%</span></p><div class="gp-capb"><i class="in" style="width:' + ((inCap / scale) * 100).toFixed(2) + '%"></i>' + (over ? '<i class="ov" style="left:' + ((GP_CAP / scale) * 100).toFixed(2) + "%;width:" + ((over / scale) * 100).toFixed(2) + '%"></i>' : "") + '<em style="left:' + ((GP_CAP / scale) * 100).toFixed(2) + '%"></em></div></div></section>';
+  }
+  function gpLineup(M) {
+    const seg = [["Attack", M.lineW[2], "#6fcfb0"], ["Midfield", M.lineW[1], "#7aa7e8"], ["Defense", M.lineW[0], "#9b8fe6"], ["Keeper", M.cashW, "#8896ab"], ["Bench", M.benchW, "#4a5a70"]];
+    const chips = (L) => L.map((h) => '<button type="button" class="gp-chip" data-gp-tk="' + esc(h.tk) + '" style="--c:' + GP_SEC[h.sec] + '">' + esc(h.tk) + "</button>").join("");
+    const secs = (L) => [...new Set(L.map((h) => h.sec))].join(", ") || "–";
+    const row = (n, L, w, extra) => '<div class="gp-lr"><div class="gp-lrh"><b>' + n + '</b><span class="gp-mut">' + (extra || secs(L)) + "</span><span class=\"v\">" + gpP(w, 1) + '</span></div><div class="gp-chips">' + (L ? chips(L) : "") + "</div></div>";
+    return '<section class="gp-card gp-lu" aria-label="Line-up"><h3 class="gp-ct">Line-up</h3><div class="gp-stk" role="img" aria-label="Weight by line">' + seg.filter((s) => s[1] > 0).map((s) => '<i style="width:' + s[1].toFixed(2) + "%;background:" + s[2] + '" title="' + s[0] + " " + gpP(s[1], 1) + '"></i>').join("") + "</div>" +
+      '<div class="gp-stkl">' + seg.map((s) => '<span><i style="background:' + s[2] + '"></i>' + s[0] + " " + gpN(s[1], 1) + "%</span>").join("") + "</div>" +
+      row("Attack", M.lines[2], M.lineW[2]) + row("Midfield", M.lines[1], M.lineW[1]) + row("Defense", M.lines[0], M.lineW[0]) + row("Keeper", null, M.cashW, M.cash ? "Cash" : "No cash row imported") + row("Bench", M.bench, M.benchW, gpN(M.bench.length) + " holdings") + "</section>";
+  }
+  function gpTable(M, all) {
+    const maxW = Math.max(...M.H.map((h) => h.w), 1), L = M.H.filter(gpMatch), rows = all ? L : L.slice(0, 10);
+    const ini = (t) => '<span class="gp-av" style="--c:' + GP_SEC[t.sec] + '">' + esc(t.tk.slice(0, 2)) + "</span>";
+    return '<section class="gp-card gp-tblc" aria-label="Top holdings"><div class="gp-th"><h3 class="gp-ct">' + (all ? "Holdings" : "Top holdings") + '</h3><span class="gp-mut">' + gpN(L.length) + " of " + gpN(M.H.length) + ' shown · click a row to focus its jersey</span></div><div class="gp-tw"><table class="gp-tbl"><thead><tr><th scope="col">Holding</th><th scope="col">Role · Sector</th><th scope="col" class="num">Position</th><th scope="col" class="num">Market value</th><th scope="col">% Portfolio</th><th scope="col" class="num">Day change</th><th scope="col" class="num">Unrealized P&amp;L</th></tr></thead><tbody>' +
+      (rows.length ? rows.map((h) => '<tr data-gp-row="' + esc(h.tk) + '" tabindex="0" class="' + (gp.sel === h.tk ? "sel" : "") + '"><td data-l="Holding"><span class="gp-hold">' + ini(h) + "<span><b>" + esc(h.tk) + "</b><small>" + esc(h.name) + "</small></span></span></td>" +
+        '<td data-l="Role · Sector"><span class="gp-spill" style="--c:' + GP_SEC[h.sec] + '">' + h.role + " · " + h.sec + "</span></td>" +
+        '<td class="num" data-l="Position">' + gpN(h.sh) + " sh<small>" + (h.av ? "avg Rp " + gpN(h.av, h.av % 1 ? 2 : 0) : "") + "</small></td>" +
+        '<td class="num" data-l="Market value">' + gpRp(h.value) + "<small>Rp " + gpN(h.last) + "</small></td>" +
+        '<td data-l="% Portfolio"><span class="gp-pc"><span class="gp-pb"><i style="width:' + ((h.w / maxW) * 100).toFixed(1) + '%"></i></span><b>' + gpP(h.w) + "</b></span></td>" +
+        '<td class="num" data-l="Day change">' + gpD(h.pct, "%") + "</td>" +
+        '<td class="num" data-l="Unrealized P&amp;L">' + (h.pnl == null ? "–" : gpD(h.pnl / 1e6, " M", 1) + "<small>" + (h.pnlP == null ? "" : (h.pnlP >= 0 ? "+" : "−") + gpN(Math.abs(h.pnlP), 1) + "%") + "</small>") + "</td></tr>").join("")
+        : '<tr><td colspan="7" class="gp-mut">No holdings match the search or minimum weight.</td></tr>') + "</tbody></table></div></section>";
+  }
+  function gpBench(M) {
+    if (!M.bench.length) return '<div class="gp-bench"><p class="gp-lab">Bench</p><p class="gp-mut">No bench: all holdings are in the starting XI.</p></div>';
+    return '<div class="gp-bench"><p class="gp-lab">Bench <span>' + gpN(M.bench.length) + " · " + gpP(M.benchW, 1) + '</span></p><div class="gp-bl">' + M.bench.map((h) => '<button type="button" class="gp-bj' + (gp.sel === h.tk ? " sel" : "") + (gpMatch(h) ? "" : " dim") + '" data-gp-tk="' + esc(h.tk) + '"><svg viewBox="-24 -24 48 48" aria-hidden="true">' + gpShirt(h.sec, 20, null) + "</svg><b>" + esc(h.tk) + "</b><span>" + gpP(h.w, 1) + "</span></button>").join("") + "</div></div>";
+  }
+  function gpLegend(M) {
+    return '<div class="gp-leg">' + Object.entries(M.secW).sort((a, b) => b[1] - a[1]).map(([k, w]) => '<span class="gp-lg"><i style="background:' + GP_SEC[k] + '"></i>' + k + " <b>" + gpP(w, 1) + "</b></span>").join("") + "</div>" +
+      '<p class="gp-key">Jersey area grows with ' + (gp.size === "weight" ? "weight (linear)" : "√ weight (area ∝ value)") + " · Further rows look smaller (perspective) · " + '<span class="gp-d up">▲</span> <span class="gp-d down">▼</span> = today\'s price change · <b class="gp-c">C</b> = largest holding</p>';
+  }
+  function gpFormation(M) {
+    const body = gp.view === "pitch" ? '<div class="gp-pz" style="--z:' + gp.zoom + '">' + gpPitchSvg(M) + "</div>" : gp.view === "bubble" ? gpBubbles(M) : gp.view === "tree" ? gpTree(M) : gpListV(M);
+    return '<section class="gp-card gp-fc" id="gp-fc" aria-label="Portfolio formation"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + gpDefs() + '</svg><div class="gp-fh"><h3 class="gp-ct">Portfolio formation</h3><div class="gp-zb">' +
+      '<button type="button" class="gp-ib" data-gp-z="-1" aria-label="Zoom out"' + (gp.view !== "pitch" ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
+      '<button type="button" class="gp-ib" data-gp-z="1" aria-label="Zoom in"' + (gp.view !== "pitch" ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>' +
+      '<button type="button" class="gp-ib" data-gp-fs aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>' +
+      '<div class="gp-canvas">' + (gp.view === "pitch" ? '<span class="gp-fchip l">Formation ' + gp.form + '</span><span class="gp-fchip r">Jersey number = weight %</span>' : "") + body + "</div>" + gpBench(M) + gpLegend(M) + "</section>";
+  }
+  function gpEmpty() {
+    return '<div class="gp-card gp-empty"><h3>Import your portfolio to see the formation</h3><p>Use a CSV or Excel file from your broker or your own sheet. One row per stock. Recognised columns:</p>' +
+      '<ul data-no-i18n><li><b>Ticker</b> or <b>Kode</b> (required, e.g. BBCA)</li><li><b>Shares</b>/<b>Lembar</b> or <b>Lot</b> (or <b>Value</b>/<b>Nilai</b>)</li><li><b>Avg price</b>/<b>Harga rata-rata</b> (for P&amp;L)</li><li><b>Sector</b>/<b>Sektor</b> (optional, sets the line on the pitch)</li><li>A row with ticker <b>CASH</b> or <b>KAS</b> and its value becomes the goalkeeper</li></ul>' +
+      '<p class="gp-mut">The file stays in this browser. Nothing is uploaded and no sample data is shown.</p><label class="gp-btn pri"><input type="file" accept=".csv,.txt,.xlsx" hidden data-gp-file>Import portfolio</label></div>';
+  }
+  function gpRender() {
+    const root = $("gp-root"); if (!root) return;
+    document.querySelectorAll("[data-gp-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.gpTab === gp.tab)));
+    document.querySelectorAll("[data-gp-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gpView === gp.view)));
+    $("gp-form").value = gp.form; $("gp-size").value = gp.size;
+    const M = (gp.M = gpModel()), del = $("gp-del");
+    $("gp-port").querySelector(".t").textContent = M ? (gp.P.file || "Portfolio") + " · IDR · as of " + gpDate(M.asof) : "No portfolio imported";
+    $("gp-port").classList.toggle("on", !!M); del.hidden = !M; del.textContent = gp.delAsk ? "Confirm remove?" : "Remove"; del.classList.toggle("warn", gp.delAsk);
+    $("gp-filters").hidden = !M;
+    if (!M) { $("gp-body").innerHTML = gpEmpty(); $("gp-foot").textContent = ""; return; }
+    if (!gp.sel || !M.H.some((h) => h.tk === gp.sel)) gp.sel = M.H[0] ? M.H[0].tk : null;
+    let html = gpKpis(M);
+    if (gp.tab === "alloc") html += '<div class="gp-grid"><div class="gp-l">' + gpFormation(M) + '</div><div class="gp-r">' + gpSelCard(M) + gpLineup(M) + "</div></div>" + gpTable(M, false);
+    else if (gp.tab === "hold") html += gpTable(M, true);
+    else html += '<div class="gp-card gp-empty"><h3>' + { perf: "Performance", risk: "Risk", trx: "Transactions" }[gp.tab] + ' needs transaction history</h3><p>An imported position list has no buy/sell dates or price history, so this view has nothing real to show yet.</p></div>';
+    $("gp-body").innerHTML = html;
+    requestAnimationFrame(() => { const pz = document.querySelector("#gp-body .gp-pz"); if (pz && pz.scrollWidth > pz.clientWidth) pz.scrollLeft = (pz.scrollWidth - pz.clientWidth) / 2; });
+    const srcN = { live: 0, close: 0, cost: 0 }; M.H.forEach((h) => { srcN[h.src === "value" ? "cost" : h.src]++; });
+    $("gp-foot").textContent = "Positions from your import (" + (gp.P.file || "file") + ", saved in this browser). Prices: " + srcN.live + " live (Yahoo Finance, delayed ±10 min), " + srcN.close + " last close (TradingView market cap file), " + srcN.cost + " at your average cost. Sectors and pitch lines come from your Sector column; holdings without one sit in Defense as Other. Not a buy or sell recommendation.";
+  }
+  function gpSelect(tk, scroll) {
+    if (!gp.M || !gp.M.H.some((h) => h.tk === tk)) return; gp.sel = tk; gpRender();
+    if (scroll) { const el = document.querySelector('#gp-fc [data-gp-tk="' + CSS.escape(tk) + '"]'); const fc = $("gp-fc"); if (fc) fc.scrollIntoView({ behavior: "smooth", block: "start" }); if (el && el.focus) setTimeout(() => el.focus({ preventScroll: true }), 300); }
+  }
+  function gpTip(e) {
+    const tip = $("gp-tip"), g = e.target.closest && e.target.closest(".gp-pl[data-gp-tk],.gp-pl[data-gp-cash]");
+    if (!g || !gp.M) { tip.hidden = true; return; }
+    const h = g.dataset.gpTk ? gp.M.H.find((x) => x.tk === g.dataset.gpTk) : null;
+    tip.innerHTML = h ? "<b>" + esc(h.tk) + " · " + esc(h.name) + "</b><span>" + gpRp(h.value) + " · " + gpP(h.w) + "</span><span>Day " + gpD(h.pct, "%") + "</span>" : "<b>Cash</b><span>" + gpRp(gp.M.cash) + " · " + gpP(gp.M.cashW) + "</span>";
+    const r = g.getBoundingClientRect(), rr = $("gp-root").getBoundingClientRect(); tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(rr.width - tip.offsetWidth - 8, r.left - rr.left + r.width / 2 - tip.offsetWidth / 2)) + "px"; tip.style.top = r.top - rr.top - tip.offsetHeight - 8 + "px";
+  }
+  function gpBind() {
+    if (gp.bound) return; gp.bound = true;
+    const root = $("gp-root");
+    root.addEventListener("change", (e) => { const f = e.target.closest("#gp-file,[data-gp-file]"); if (f && f.files && f.files[0]) { gpImport(f.files[0]); f.value = ""; } });
+    $("gp-q").addEventListener("input", (e) => { gp.q = e.target.value.trim().toLowerCase(); gpRender(); });
+    $("gp-min").addEventListener("input", (e) => { gp.min = +e.target.value; $("gp-minv").textContent = gpN(gp.min, gp.min % 1 ? 1 : 0) + "%"; gpRender(); });
+    $("gp-form").addEventListener("change", (e) => { gp.form = e.target.value; try { localStorage.setItem("destranomic.gpForm", gp.form); } catch (er) {} gpRender(); });
+    $("gp-size").addEventListener("change", (e) => { gp.size = e.target.value; try { localStorage.setItem("destranomic.gpSize", gp.size); } catch (er) {} gpRender(); });
+    root.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-gp-tab]"); if (t) { gp.tab = t.dataset.gpTab; gpRender(); return; }
+      const v = e.target.closest("[data-gp-view]"); if (v) { gp.view = v.dataset.gpView; gpRender(); return; }
+      if (e.target.closest("#gp-del")) { if (!gp.delAsk) { gp.delAsk = true; gpRender(); return; } gp.delAsk = false; gp.P = null; gp.sel = null; try { localStorage.removeItem(GP_KEY); } catch (er) {} $("gp-msg").textContent = "Portfolio removed from this browser."; gpRender(); return; }
+      if (gp.delAsk) { gp.delAsk = false; gpRender(); }
+      const z = e.target.closest("[data-gp-z]"); if (z) { gp.zoom = Math.max(0.7, Math.min(1.8, +(gp.zoom + 0.15 * +z.dataset.gpZ).toFixed(2))); const pz = root.querySelector(".gp-pz"); if (pz) pz.style.setProperty("--z", gp.zoom); return; }
+      if (e.target.closest("[data-gp-fs]")) { const fc = $("gp-fc"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (fc && fc.requestFullscreen) fc.requestFullscreen().catch(() => {}); return; }
+      const row = e.target.closest("[data-gp-row]"); if (row) { if (gp.tab !== "alloc") gp.tab = "alloc"; gpSelect(row.dataset.gpRow, true); return; }
+      const p = e.target.closest("[data-gp-tk]"); if (p) gpSelect(p.dataset.gpTk, false);
+    });
+    root.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const r = e.target.closest("[data-gp-row],.gp-pl[data-gp-tk]"); if (!r) return; e.preventDefault(); if (r.dataset.gpRow) { gp.tab = "alloc"; gpSelect(r.dataset.gpRow, true); } else gpSelect(r.dataset.gpTk, false); });
+    root.addEventListener("mouseover", gpTip); root.addEventListener("focusin", gpTip);
+    root.addEventListener("mouseleave", () => { $("gp-tip").hidden = true; });
+  }
+  async function showGameplan() {
+    gpBind();
+    if (gp.st === "idle") {
+      gp.st = "loading";
+      try { const s = localStorage.getItem(GP_KEY); if (s) { const P = JSON.parse(s); if (P && Array.isArray(P.h)) gp.P = P; } } catch (e) {}
+      gpRender();
+      const [px, mc, em] = await Promise.all([getJSON("data/harga.json").catch(() => null), getJSON("data/mcap.json").catch(() => null), getJSON("data/emiten.json").catch(() => null)]);
+      gp.px = px; gp.mc = mc; if (em && em.items) em.items.forEach((x) => gp.names.set(x.k, String(x.n || x.k).replace(/^p[tT]\s+/, "PT ").replace(/\s+Tbk.*$/i, " Tbk")));
+      gp.st = "ready";
+    }
+    gpRender();
+  }
   function setView(v) {
     $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
@@ -5775,6 +6275,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (v === "psych") showFng();
     if (v === "macro") showMacro();
     if (v === "ownership") showOwnership();
+    if (v === "gameplan") showGameplan();
     if (v === "office") moShow();
     if (v === "ownership" && MO.D.own) { try { localStorage.setItem("destranomic.moOwnAck", String(MO.D.own.id)); } catch (e) {} moBadgeSync(); }
     AnimationClock.sync();
