@@ -5989,7 +5989,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const skor = (sc.redflag != null || sc.manajemen != null) ? "Skor red flag: " + (sc.redflag ?? "-") + "/10 · Skor manajemen: " + (sc.manajemen ?? "-") + "/5" + (sc.orangdalam != null ? " · Skor sinyal orang dalam: " + sc.orangdalam + "/5" : "") + "\n\n" : "";
     const body = (r.sections || []).map((x, i) => "## " + (i + 1) + ". " + x.judul + "\n\n" + x.md.trim() + "\n").join("\n");
     const src = (r.sumber || []).map((x) => (x.n || "") + ". " + (x.judul || "") + (x.media ? " — " + x.media : "") + (x.tanggal ? " (" + x.tanggal + ")" : "") + (x.url ? " " + x.url : "")).join("\n");
-    return head + skor + body + "\n## Sumber\n\n" + src + "\n\n---\nBahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru.\n";
+    return head + skor + body + "\n## Sumber\n\n" + src + "\n\n---\nBahan riset dari sumber publik, bukan rekomendasi beli atau jual..\n";
   }
   function toHtmlDoc(r) {
     const css = "body{font-family:Georgia,'Times New Roman',serif;max-width:780px;margin:40px auto;padding:0 20px;color:#132030;line-height:1.6}h1{font-family:Arial,sans-serif;margin:0 0 4px}h2{font-family:Arial,sans-serif;border-bottom:2px solid #2447C7;padding-bottom:4px;margin-top:32px}h3,h4{font-family:Arial,sans-serif}.meta{color:#4A586A;margin:0 0 16px}.sum{background:#E5EAFB;padding:12px 14px;border-radius:8px}.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}th,td{border:1px solid #DCE2EA;padding:6px 8px;text-align:left;vertical-align:top}th{background:#F3F5F8}.note{color:#758396;font-size:13px;margin-top:32px}";
@@ -5999,7 +5999,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riset ' + esc(r.kode) + "</title><style>" + css + "</style></head><body>" +
       "<h1>Riset " + esc(r.kode) + " · " + esc(r.nama || "") + '</h1><p class="meta">' + esc(fmtFull(r.at)) + " · " + esc("AI Research") +
       (sc.redflag != null ? " · Red flag score " + esc(sc.redflag) + "/10" : "") + (sc.manajemen != null ? " · Management score " + esc(sc.manajemen) + "/5" : "") + (sc.orangdalam != null ? " · Insider signal score " + esc(sc.orangdalam) + "/5" : "") + "</p>" +
-      (r.ringkas ? '<p class="sum">' + inlineMd(r.ringkas) + "</p>" : "") + secs + "<h2>Sumber</h2><ol>" + src + '</ol><p class="note">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru.</p></body></html>';
+      (r.ringkas ? '<p class="sum">' + inlineMd(r.ringkas) + "</p>" : "") + secs + "<h2>Sumber</h2><ol>" + src + '</ol><p class="note">Bahan riset dari sumber publik, bukan rekomendasi beli atau jual..</p></body></html>';
   }
 
   // ===== DOCX dibuat di browser (tanpa pustaka): zip "stored" + Office Open XML =====
@@ -6094,7 +6094,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const u = safeUrl(s2.url), extra = [s2.media, s2.tanggal].filter(Boolean).join(" · ");
       body.push(para(run((s2.n || n + 1) + ".\t", { sz: 18 }) + (u ? '<w:hyperlink r:id="' + relId(u) + '">' + run(s2.judul || u, { c: "2447C7", u: true, sz: 18 }) + "</w:hyperlink>" : run(s2.judul || "", { sz: 18 })) + (extra ? run(" · " + extra, { sz: 18 }) : ""), null, ind));
     });
-    body.push(para(run("Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru; cek angka penting di sumbernya.", { c: "758396", sz: 16 })));
+    body.push(para(run("Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Cek angka penting di sumbernya.", { c: "758396", sz: 16 })));
     const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
     const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + W + "><w:body>" + body.join("") + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
     const sty = (id, name, rpr, ppr = "") => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>' + ppr + "</w:pPr><w:rPr>" + rpr + "</w:rPr></w:style>";

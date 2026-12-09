@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "data", "riset")
-NOTE = "Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Dibuat dengan AI dan bisa keliru; cek angka penting di sumbernya."
+NOTE = "Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Cek angka penting di sumbernya."
 # Judul bagian dalam bahasa Inggris; isi laporan tetap bahasa Indonesia.
 SEC_EN = {"laporan": "Full Stock Research Report", "kinerja": "Earnings Call Breakdown", "redflag": "Red Flag Detector",
           "moat": "Competitive Moat Analysis", "valuasi": "Valuation Comparison", "katalis": "Stock Catalyst Calendar",
