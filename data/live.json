@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T20:03:56+07:00",
+ "updated": "2026-12-09T20:06:55+07:00",
  "window": {
-  "start": "2026-12-08T20:03:56+07:00",
-  "end": "2026-12-09T20:03:56+07:00",
+  "start": "2026-12-08T20:06:55+07:00",
+  "end": "2026-12-09T20:06:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 247
+   "items": 245
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 126
+   "items": 94,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 159
+   "items": 161
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -739,42 +742,6 @@
    ]
   },
   {
-   "id": "c7894b7d9f86",
-   "title": "Bakal Go Private, Solusi Bangun (SMCB) Tawarkan Buyback Saham Rp 960 per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMCB"
-   ],
-   "summary": "PT Solusi Bangun Indonesia Tbk (SMCB) berencana menjadi perusahaan tertutup (go private) sekaligus membatalkan sahamnya di BEI alias delisting. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-08T20:04:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ2NiRjdMeTNrcVdpYk5RdkNmOHNuVm9nemNzd3p4UWZ4QlJycVQ4YW14SkxFMWF2Ry02d0ZsSi0zNGJEZWozaW1seWk4aTgyTkFBdHdqSnQtczh0QnI4UWROTXV1dFRNWWZmQ2pKdlQ0Z09ldzZvWnd5NkNMS1JCQW55ZlRLMWpZTXdqdmJldE45Z3FtZFhJRW5SejdubXhjUEhNR0x4VnNtRkxTQmV6atIBqAFBVV95cUxPNVE5N2E2bWNzSllDTk1EeDZneTc2OVFWbHlNZ1l2cmJrdFk1NGVKUU10R05Td29ZRmg1V1dDVlp2WTlaOFdfVUh5ZnNoMTRPY1ZNczRIdFZWTkQ2M19Wa2F1THhkazlUQ0NfM25wSlF6R2JyTXBmV0Q2UnltVkpBa2pDQTNVbWhuNkN5UHpweHduc3B4aU0tVXFKY1NhSTV5SUhGSlBzYmg?oc=5",
-     "title": "Bakal Go Private, Solusi Bangun (SMCB) Tawarkan Buyback Saham Rp 960 per Saham"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T07:01:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbEtWc2Yzc3ZCTTdHRzBpLTBjMmFBajVJdzc4cWxOTnVOd3hyZVJvWElEaEE0cnpvbUJjYm1JOFpZaUtTSDlpTkNETVF5OUFBUS13ZTZlVTZSSWJOZ0pTMWNjcGhWalpLMFB6RHYzUXpDdVZCeVNiWDF6dGdzQlhnZ3NwODQ2aWRabDdEUXNxTGJPRHJBUFJXemI2cHdoZFNWendIRjlGTS1KS2_SAaMBQVVfeXFMTWtJdmJ0MkZfVnhGRXNET1NkalctZndPLWViWFI1NjRybHp2Zl9sM1F0UE1rLWJhUHhWMmhZcG9ua1Q2QU5Hd0FjTlBJVUdKZzVYdWJENHBLaWdoS1NYVlBnYVJqNU1sTzV0eWFmdnlOYVBEVkR2MlY1Qld3SzdFQjZRY3NvelV4blVlZmVNWjdMaDZ1cWZ0eXZrNzByTjZ1NG5tbw?oc=5",
-     "title": "SMCB Siapkan Rp 114 Miliar untuk Buyback Saham, Ini Penjelasan Manajemen"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T07:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/go-private-solusi-bangun-smcb-buka-penawaran-harga-buyback-rp960-per-saham",
-     "title": "Go Private, Solusi Bangun (SMCB) Buka Penawaran Harga Buyback Rp960 per Saham"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T07:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSjlwNS1qOWdxcm1yWFJuWUE4ZDZFUHZfNUtEdnB2QU1JT2tvVEc1cFhWX3gwcHk1VTJFSGNZRENMZ2lqTFBKeWVDNUQ4alA3YldhY2dlY1NTdFZuQUNBRU1zQmN0ZDNnU2dOcG1QTXFXRy1wa2Q4eDNkUG1abDd6cmVnSFF0cGdkNS0yT2ZONGJKS1ljemVtb2xFc3RwYWtwekxodFhLNzVEX2ZrdWt6U2lxRdIBuAFBVV95cUxPNVZRZjZhbzM3MG9MVm5idHJqaWFVSU5GZE5KdXpaUHdlMGVwblNtSllVODJsaldnTzVZbUE1NklRaXJnNVI0a2licHpCaEpjQjV3Q2loSEZibzBfT05yMGQ4LS1JM0hETFVCOERRLTJoTmZUVGRLa1JsenB3TmxVZHYzenhVR1ZjMXgtNVhJSWRVaG11MER6UzdfejdURUVNa01GQUFnT1Q0Ylh2NzJpVnB1V2gyaVdi?oc=5",
-     "title": "Go Private, Solusi Bangun (SMCB) Buka Penawaran Harga Buyback Rp960 per Saham"
-    }
-   ]
-  },
-  {
    "id": "c8193035b5f4",
    "title": "OJK Jatuhkan Denda Rp2,61 Triliun ke 1.070 Pihak Pelanggar Aturan Pasar Modal",
    "category": "Regulasi",
@@ -933,6 +900,36 @@
      "time": "2026-12-09T08:45:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTGVGNVU5SXdKV19kTFp5MEpNWXd2US12T1YzYlVqbFhwUDRVX19DVHF2cG5aMFd6ZGxzdWo0ZElUS0lPYlRPVTFaWXdKMkNYN3NIS2hGTXRwV01mZDV1RDhELVlkSGJDLWEwVDFUZ0VRX1dSU0NwQzB6X3FueTdKbXVhZmwyUGVhODJTS3lhajJMZ1FGamhwbE5YWC1ackFpMW9jMzBHVFozdGVFREE?oc=5",
      "title": "Tokyu Construction Akuisisi 25% Saham Nusa Konstruksi (DGIK)"
+    }
+   ]
+  },
+  {
+   "id": "48594e67ba31",
+   "title": "SMCB Siapkan Rp 114 Miliar untuk Buyback Saham, Ini Penjelasan Manajemen",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SMCB"
+   ],
+   "summary": "PT Solusi Bangun Indonesia Tbk (SMCB) berencana menjadi perusahaan tertutup (go private) sekaligus membatalkan sahamnya di BEI alias delisting. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T07:01:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbEtWc2Yzc3ZCTTdHRzBpLTBjMmFBajVJdzc4cWxOTnVOd3hyZVJvWElEaEE0cnpvbUJjYm1JOFpZaUtTSDlpTkNETVF5OUFBUS13ZTZlVTZSSWJOZ0pTMWNjcGhWalpLMFB6RHYzUXpDdVZCeVNiWDF6dGdzQlhnZ3NwODQ2aWRabDdEUXNxTGJPRHJBUFJXemI2cHdoZFNWendIRjlGTS1KS2_SAaMBQVVfeXFMTWtJdmJ0MkZfVnhGRXNET1NkalctZndPLWViWFI1NjRybHp2Zl9sM1F0UE1rLWJhUHhWMmhZcG9ua1Q2QU5Hd0FjTlBJVUdKZzVYdWJENHBLaWdoS1NYVlBnYVJqNU1sTzV0eWFmdnlOYVBEVkR2MlY1Qld3SzdFQjZRY3NvelV4blVlZmVNWjdMaDZ1cWZ0eXZrNzByTjZ1NG5tbw?oc=5",
+     "title": "SMCB Siapkan Rp 114 Miliar untuk Buyback Saham, Ini Penjelasan Manajemen"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T07:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/go-private-solusi-bangun-smcb-buka-penawaran-harga-buyback-rp960-per-saham",
+     "title": "Go Private, Solusi Bangun (SMCB) Buka Penawaran Harga Buyback Rp960 per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T07:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSjlwNS1qOWdxcm1yWFJuWUE4ZDZFUHZfNUtEdnB2QU1JT2tvVEc1cFhWX3gwcHk1VTJFSGNZRENMZ2lqTFBKeWVDNUQ4alA3YldhY2dlY1NTdFZuQUNBRU1zQmN0ZDNnU2dOcG1QTXFXRy1wa2Q4eDNkUG1abDd6cmVnSFF0cGdkNS0yT2ZONGJKS1ljemVtb2xFc3RwYWtwekxodFhLNzVEX2ZrdWt6U2lxRdIBuAFBVV95cUxPNVZRZjZhbzM3MG9MVm5idHJqaWFVSU5GZE5KdXpaUHdlMGVwblNtSllVODJsaldnTzVZbUE1NklRaXJnNVI0a2licHpCaEpjQjV3Q2loSEZibzBfT05yMGQ4LS1JM0hETFVCOERRLTJoTmZUVGRLa1JsenB3TmxVZHYzenhVR1ZjMXgtNVhJSWRVaG11MER6UzdfejdURUVNa01GQUFnT1Q0Ylh2NzJpVnB1V2gyaVdi?oc=5",
+     "title": "Go Private, Solusi Bangun (SMCB) Buka Penawaran Harga Buyback Rp960 per Saham"
     }
    ]
   },
@@ -2877,6 +2874,25 @@
    ]
   },
   {
+   "id": "8edb2e6b9aa0",
+   "title": "GOTO hingga DEWA Disasar",
+   "category": "Kinerja",
+   "tickers": [
+    "GOTO",
+    "DEWA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-09T20:02:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RWjBROXRrMU5mcE5pV0RrUkpDck1ZSWlqY3hYX2xCRE5lMEFhYVZpVTZwTXZTR3dpdmlVWGt4TkdVZXF2WGJxT3dONjVHTkt1X043V3IyRWx1QW1jVkJndFB0Rlh0cm9ZMVE?oc=5",
+     "title": "GOTO hingga DEWA Disasar"
+    }
+   ]
+  },
+  {
    "id": "4353e194e6ba",
    "title": "Revisi UU Ketenaganukliran dan Perpres NEPIO Jadi Kunci Pengembangan PLTN",
    "category": "Kinerja",
@@ -4284,22 +4300,6 @@
      "time": "2026-12-09T08:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130128/bahlil-mau-ekspor-listrik-27-sen-us-kwh-singapura-bisa-tak-niat",
      "title": "Bahlil Mau Ekspor Listrik 27 Sen US$/kWh, Singapura Bisa Tak Niat"
-    }
-   ]
-  },
-  {
-   "id": "b3ea7612f80b",
-   "title": "SKK Migas Sebut Exxon Masih Garap 3 WK Meski Tinggalkan Blok Cepu",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "SKK Migas menyebut ExxonMobil telah mengantongi tiga WK eksplorasi baru di Indonesia yang telah merampungkan tahap studi bersama (joint study).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T08:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130127/skk-migas-sebut-exxon-masih-garap-3-wk-meski-tinggalkan-blok-cepu",
-     "title": "SKK Migas Sebut Exxon Masih Garap 3 WK Meski Tinggalkan Blok Cepu"
     }
    ]
   }
