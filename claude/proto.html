@@ -1955,6 +1955,40 @@ button.mo-card:focus-visible { outline: 2px solid var(--mo-blue); outline-offset
 .mo-ag[hidden] { display: none !important; }
 .brand[role="link"] { cursor: pointer; }
 @media (min-width: 1024px) { #view-office .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); } }
+
+/* ===== Market Office: sidebar frosted glass (visual saja; warna dari token yang ada) ===== */
+body:has(#view-office:not([hidden])) {
+  --fg-bg: color-mix(in srgb, var(--surface) 65%, transparent);
+  --fg-bg-solid: color-mix(in srgb, var(--surface) 95%, transparent);
+  --fg-line: color-mix(in srgb, #FFFFFF 12%, transparent);
+  --fg-hover: color-mix(in srgb, #FFFFFF 6%, transparent);
+}
+:root:not(.is-dark) body:has(#view-office:not([hidden])) {
+  /* light mode: latar terang transparan (lebih pekat agar teks gelap tetap ≥4.5:1 di atas panggung gelap), border gelap tipis */
+  --fg-bg: color-mix(in srgb, var(--surface) 84%, transparent);
+  --fg-line: color-mix(in srgb, var(--navy) 12%, transparent);
+  --fg-hover: color-mix(in srgb, var(--navy) 6%, transparent);
+}
+body:has(#view-office:not([hidden])) .tabbar {
+  background: var(--fg-bg-solid); border-color: var(--fg-line);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  body:has(#view-office:not([hidden])) .tabbar { background: var(--fg-bg); -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%); }
+}
+body:has(#view-office:not([hidden])) .tb { border: 1px solid transparent; border-radius: 10px; transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast); }
+body:has(#view-office:not([hidden])) .tb:hover { background: var(--fg-hover); transform: none; }
+body:has(#view-office:not([hidden])) .tb[aria-current="page"] { background: color-mix(in srgb, var(--accent-blue) 22%, transparent); border-color: color-mix(in srgb, var(--accent-blue) 50%, transparent); color: var(--navy); box-shadow: none; }
+body:has(#view-office:not([hidden])) .tb:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+body:has(#view-office:not([hidden])) .tb-sub { opacity: 1; color: var(--text); }
+body:has(#view-office:not([hidden])) .tb { color: var(--navy); }
+body:has(#view-office:not([hidden])) .tb-sub, body:has(#view-office:not([hidden])) .mo-ag p, body:has(#view-office:not([hidden])) .mo-ag .mo-k, body:has(#view-office:not([hidden])) .mo-ag-n span, body:has(#view-office:not([hidden])) .side-lbl { color: color-mix(in srgb, var(--navy) 78%, var(--surface)); }
+body:has(#view-office:not([hidden])) .mo-ag { border-radius: 12px; border: 1px solid var(--fg-line); background: var(--fg-hover); }
+@media (min-width: 1024px) {
+  body:has(#view-office:not([hidden])) .tabbar { border: 0; border-right: 1px solid var(--fg-line); }
+}
+@media (max-width: 1023px) {
+  body:has(#view-office:not([hidden])) .tabbar { border-top: 1px solid var(--fg-line); }
+}
 /* ===== motionTokens: satu sumber kebenaran durasi & easing (dibaca juga oleh JS lewat getComputedStyle) ===== */
 :root { --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-camera: 700ms;
   --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-inout: cubic-bezier(.65, 0, .35, 1);
@@ -5601,7 +5635,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     $("mo-ctl").setAttribute("aria-label", moT("Kontrol denah", "Floor plan controls"));
     moFgSync(); moIhsgSync(); moFeedPaint(); moAgPaint(A); if (AgentMotion.grid) AgentMotion.setStatus(A);
     document.querySelectorAll(".tabbar .tb").forEach((b) => { const a = A.find((x) => x.k === b.dataset.view), sub = b.querySelector(".tb-sub"), dot = b.querySelector(".tb-dot"); if (!a || !sub) return;
-      sub.textContent = MO_AG[a.k].role[li] + " · " + a.task; dot.className = "tb-dot is-" + a.st; dot.title = SN[a.st]; });
+      sub.textContent = MO_AG[a.k].role[li] + " · " + a.task; sub.title = sub.textContent; dot.className = "tb-dot is-" + a.st; dot.title = SN[a.st]; });
     if (!MO.built) return;
     let s = "";
     A.forEach((a, i) => { const m = MO_AG[a.k], at = AgentMotion.pos[a.k] || m.at, [x, y] = moP(at[0], at[1], AgentMotion.st[a.k] ? AgentMotion.st[a.k].z : 0);
