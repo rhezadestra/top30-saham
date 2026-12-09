@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-09T09:13:22+07:00",
+ "updated": "2026-12-09T09:16:21+07:00",
  "window": {
-  "start": "2026-12-08T09:13:22+07:00",
-  "end": "2026-12-09T09:13:22+07:00",
+  "start": "2026-12-08T09:16:21+07:00",
+  "end": "2026-12-09T09:16:21+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,15 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 226
+   "items": 96,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 65
+   "items": 66
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,14 +53,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 143
+   "items": 142
   },
   "Investor.id": {
    "via": "google",
-   "items": 106,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 174
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -978,6 +979,30 @@
    ]
   },
   {
+   "id": "176164f91348",
+   "title": "BUAT Resmi Melantai di BEI, Raup Dana IPO Rp89,71 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUAT"
+   ],
+   "summary": "PT Bumi Atsiri Prima resmi melantai di BEI dengan harga Rp172 per saham. IPO memperkuat modal kerja dan meningkatkan daya saing.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T05:53:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdXlOcFBibmoyUkkycEh6eUJkQU9wbmhZMG83RUJVbVdLUjFJOWVvX3ItMU1OZ0Y5SU1GYzBqcGpnZU5ndUk0WVdMOElYSmxYVHViaGNEX3RoT3FBcXFVQndkV1ljeUxNRXIzSHZTMDVrOTJZSFdnNUM4TWw4QmJkLW9iRGxSS2t6WTRRLVF2Wm1TbWsyWTdnS2oydkl0a2FFUEhEMUp6UWVzdw?oc=5",
+     "title": "BUAT Resmi Melantai di BEI, Raup Dana IPO Rp89,71 Miliar"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-09T09:12:51+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261209090850-17-792273/bumi-atsiri--buat--resmi-ipo-saham-naik-tipis-238",
+     "title": "Bumi Atsiri (BUAT) Resmi IPO, Saham Naik Tipis 2,38%"
+    }
+   ]
+  },
+  {
    "id": "6446065cbdf5",
    "title": "Tokyu Jadi Investor Strategis, DGIK Bidik Transfer Teknologi Konstruksi Standar Jepang",
    "category": "Aksi korporasi",
@@ -1094,6 +1119,30 @@
    ]
   },
   {
+   "id": "325457843953",
+   "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka",
+   "category": "Regulasi",
+   "tickers": [
+    "ARTI"
+   ],
+   "summary": "OJK telah menyelesaikan penyidikan kasus manipulasi saham PT Ratu Prabu Energi (ARTI).",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-09T08:23:22+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261209082041-17-792252/ojk-bongkar-kasus-goreng-saham-ratu-prabu--arti--serahkan-3-tersangka",
+     "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-09T09:16:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130133/ojk-serahkan-3-tersangka-manipulasi-saham-arti-ke-kejaksaan",
+     "title": "OJK Serahkan 3 Tersangka Manipulasi Saham ARTI ke Kejaksaan"
+    }
+   ]
+  },
+  {
    "id": "939333f45315",
    "title": "Trump Ancam Bereaksi Keras Jika The Fed Naikkan Suku Bunga",
    "category": "Regulasi",
@@ -1156,30 +1205,6 @@
      "time": "2026-12-09T06:10:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZWQyeE9QN0xrZXVPVlRHOHMyTnloVWxmd0NPcC1ZajdaRmoyWFF5RXJPUUFHQk0wOVJwZ0VhSWNaWjA5c1dOUUh0VVRDdjNRNmYtd0lvMDV2RWl3aVNQenNFUGF6aGE0U29hS3lNZ0k5OWlDQkV1aURfdGhHMzd6TXNnMzlhUjh1aFV2bjloZkZmNHZWdEE?oc=5",
      "title": "Biaya Produksi Naik, Pengrajin Tahu Tempe di Jakarta Mogok"
-    }
-   ]
-  },
-  {
-   "id": "5cdb42457927",
-   "title": "Ancol (PJAA) Bidik Pendapatan Nataru 2026 Tumbuh 9%",
-   "category": "Kinerja",
-   "tickers": [
-    "PJAA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-08T09:15:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMEFzNUZZenppUDFlMkFESGFOMkQxMzZmczdDU2VwdWRTY0RrTXlfUEZMZ05Vd3o1dl9FNDNWZktwaXl6emNvYmczQ1V2YXJub2Nqb0sxclJXYnNlUlRZcXBHb3g3dHpvaEUtZWowaXZJS012Q0hnR3BSZU4zTE9laThsNmpfWXJVOXFxN2ZHb0EwaF9FZ3pfNXRBV2tnNzk4akE?oc=5",
-     "title": "Ancol (PJAA) Bidik Pendapatan Nataru 2026 Tumbuh 9%"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-08T10:15:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOd3k2WlRzZUluQmtsdUQxejdUMFhnbk9iaHZhVm5TWWhnOTktbHhaUEhCcFB6S0JLd1Exd1dRMXZGeXltbDA3M0Y1U3lwWlFsejZKSW03blVrSFNoRmlFVXN1dGh1Vi10T1pXVmtHbUpEQjdFc0hlRzM0R1pENU96SjJZaEpCOEFucURSSlJQZ1ZvUU5yQUpWQlRjNEhWR0RNQVJybzduZw?oc=5",
-     "title": "Ancol (PJAA) Siapkan 4 Strategi Sambut Liburan Natal dan Tahun Baru 2027"
     }
    ]
   },
@@ -2289,24 +2314,6 @@
    ]
   },
   {
-   "id": "176164f91348",
-   "title": "BUAT Resmi Melantai di BEI, Raup Dana IPO Rp89,71 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUAT"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T05:53:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdXlOcFBibmoyUkkycEh6eUJkQU9wbmhZMG83RUJVbVdLUjFJOWVvX3ItMU1OZ0Y5SU1GYzBqcGpnZU5ndUk0WVdMOElYSmxYVHViaGNEX3RoT3FBcXFVQndkV1ljeUxNRXIzSHZTMDVrOTJZSFdnNUM4TWw4QmJkLW9iRGxSS2t6WTRRLVF2Wm1TbWsyWTdnS2oydkl0a2FFUEhEMUp6UWVzdw?oc=5",
-     "title": "BUAT Resmi Melantai di BEI, Raup Dana IPO Rp89,71 Miliar"
-    }
-   ]
-  },
-  {
    "id": "aee4d80e471a",
    "title": "Gandeng Agung Podomoro (APLN), Centrepark Ekspansi ke Balikpapan",
    "category": "Aksi korporasi",
@@ -2659,24 +2666,6 @@
      "time": "2026-12-08T09:18:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMDJjV0ZmUzlud2dTQXN6NFFEM0w2WXhTaWdkdVNCQTk3MWNEc1M2clJwdXI1RWFDeVJtLXhHNTFYM25va2JlS01qVEZodUo3T0x2S2N0Q1RMRm5jM01WSWRDczlWeXpLVkU2WXB0Y1Z2Xzg4NWJrSzdlWmZObENlRkhJTUxuUTdPQ2JxTkt1NEJ6dGlWLXMxRXBDUDV4WWhvVFp0SVo3OG5kckdKb1ZnZXg2VENSVW5ycmg1Q05QcG1ZdzNs?oc=5",
      "title": "Anak Usaha BMRI, Mandiri Utama Finance Ekspansi 8 Kantor Cabang Baru 2027"
-    }
-   ]
-  },
-  {
-   "id": "325457843953",
-   "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka",
-   "category": "Regulasi",
-   "tickers": [
-    "ARTI"
-   ],
-   "summary": "OJK telah menyelesaikan penyidikan kasus manipulasi saham PT Ratu Prabu Energi (ARTI).",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-09T08:23:22+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261209082041-17-792252/ojk-bongkar-kasus-goreng-saham-ratu-prabu--arti--serahkan-3-tersangka",
-     "title": "OJK Bongkar Kasus Goreng Saham Ratu Prabu (ARTI), Serahkan 3 Tersangka"
     }
    ]
   },
@@ -3188,22 +3177,6 @@
    ]
   },
   {
-   "id": "fec147bd8822",
-   "title": "Selain BSML, BEI Juga Usut Transaksi Mencurigakan 3 Saham Ini",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI sedang menyelidiki transaksi saham PT Bintang Samudra Mandiri Lines Tbk. dan emiten lain yang terindikasi terkonsentrasi pada sedikit investor.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-08T09:15:22+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261208075822-17-791866/selain-bsml-bei-juga-usut-transaksi-mencurigakan-3-saham-ini",
-     "title": "Selain BSML, BEI Juga Usut Transaksi Mencurigakan 3 Saham Ini"
-    }
-   ]
-  },
-  {
    "id": "44bc333452b1",
    "title": "Kredit Macet Pinjol Hampir 6%, 3 Fintech Jadi Biang Kerok",
    "category": "Kinerja",
@@ -3589,6 +3562,24 @@
      "time": "2026-12-08T12:25:00+07:00",
      "url": "https://www.idxchannel.com/news/penjualan-tiket-kereta-api-nataru-tembus-123-juta-masih-tersedia-199-juta-kursi",
      "title": "Penjualan Tiket Kereta Api Nataru Tembus 1,23 Juta, Masih Tersedia 1,99 Juta Kursi"
+    }
+   ]
+  },
+  {
+   "id": "7067481fa295",
+   "title": "Ancol (PJAA) Siapkan 4 Strategi Sambut Liburan Natal dan Tahun Baru 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "PJAA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-08T10:15:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOd3k2WlRzZUluQmtsdUQxejdUMFhnbk9iaHZhVm5TWWhnOTktbHhaUEhCcFB6S0JLd1Exd1dRMXZGeXltbDA3M0Y1U3lwWlFsejZKSW03blVrSFNoRmlFVXN1dGh1Vi10T1pXVmtHbUpEQjdFc0hlRzM0R1pENU96SjJZaEpCOEFucURSSlJQZ1ZvUU5yQUpWQlRjNEhWR0RNQVJybzduZw?oc=5",
+     "title": "Ancol (PJAA) Siapkan 4 Strategi Sambut Liburan Natal dan Tahun Baru 2027"
     }
    ]
   },
@@ -4361,6 +4352,22 @@
      "time": "2026-12-08T16:43:37+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNM3NYUzB0REhqT0o0NU9LTnFROUNRS29sTFdrWmdSdjRpcWRtTDU1SmozUV80czBVRkZhbnIzbFIyVDBuRENYYll4VGhUbEhEbFpEX3lRX2E1WTBIN1hweGdYOVB1TU9WRG84QnFnWGxrZzd1TnZrTDNXcUFvTzByM0tCOWt4bDRrcU5YbHgxUzRZSzBRSEtaUUV0QWRoUnVrWTh4aE4wOExBLTBRLVHSAacBQVVfeXFMTzVUX242cDMwS2Z3RTdNZmR4REhsVEkxZXl4M2VmazRsN2NBUXlhMEoxQU51b3ZSMXdjVVZpQ1BVNTk2blQ4bXhPbzhCRFdUSzhxcnpxOHRyN0VMM2ozenVnNWZoSWU5TTJoUEtoQl80dThSN1d3ZHo0dFZSNGJtZUpVSDJqQ0xfMWd1eUFyV3RsWkkwUlFqaGZmQjU0UzNlanNIWHFhTms?oc=5",
      "title": "APINDO Waspadai Daya Saing Ekspor RI ke Eropa Tergerus Jika IEU-CEPA Molor"
+    }
+   ]
+  },
+  {
+   "id": "3a298eb92cd1",
+   "title": "Deadline Akhir 2026, 32 Asuransi-Reasuransi Masih Kurang Modal",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "OJK mengungkap 32 perusahaan asuransi belum penuhi modal minimum.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-08T16:35:35+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261208152926-17-792090/deadline-akhir-2026-32-asuransi-reasuransi-masih-kurang-modal",
+     "title": "Deadline Akhir 2026, 32 Asuransi-Reasuransi Masih Kurang Modal"
     }
    ]
   }
