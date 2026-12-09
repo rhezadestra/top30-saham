@@ -310,6 +310,8 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .hist-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .hist-btns .btn { padding: 6px 11px; font-size: 13px; }
 .hist.pending .hist-btns { margin-top: 10px; align-items: center; }
+.hid-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hid-note .btn { padding: 4px 10px; font-size: 12.5px; }
 .pc-q { font-size: 13px; color: var(--text); margin-right: 2px; }
 .pending { border-style: dashed; }
 .bm { margin-left: auto; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 9px; cursor: pointer; }
@@ -5762,7 +5764,10 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   $("rs-tickers").addEventListener("click", (e) => { const b = e.target.closest(".tk-chip"); if (!b) return; rsTicker = rsTicker === b.dataset.tk ? null : b.dataset.tk; renderResearch(); });
   // ===== Buat riset (Claude Opus 5.5) + riwayat =====
   const RESEARCH_TRIGGER = "trig_01MGXsQbx3czZuv7WJofdtF2";
-  const PENDING_KEY = "top30.risetPending";
+  const PENDING_KEY = "top30.risetPending", HID_KEY = "destranomic.hiddenReports";
+  let HID = []; try { HID = JSON.parse(localStorage.getItem(HID_KEY) || "[]") || []; } catch (e) { HID = []; }
+  const hidSave = () => { try { localStorage.setItem(HID_KEY, JSON.stringify(HID)); } catch (e) {} };
+  const hidApply = () => { RISET.all = RISET.all || RISET.items || []; RISET.items = RISET.all.filter((x) => !HID.includes(x.id)); };
   let RISET = { items: [] }, openId = null, dlApi = null;
   const repCache = {};
   if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then((d) => { dlApi = d; renderHistory(); }).catch(() => {});
@@ -5771,7 +5776,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function rsMsg(text, kind) { const m = $("rs-msg"); m.hidden = !text; m.className = "upd-status" + (kind ? " " + kind : ""); m.textContent = text || ""; }
 
   async function loadRiset() {
-    try { RISET = await getJSON("data/riset/index.json"); } catch (e) { RISET = RISET || { items: [] }; }
+    try { RISET = await getJSON("data/riset/index.json"); RISET.all = RISET.items || []; } catch (e) { RISET = RISET || { items: [] }; }
+    hidApply();
     const pend = readPending(); let changed = false;
     for (const [k, t] of Object.entries(pend)) {
       const done = (RISET.items || []).find((it) => it.kode === k && Date.parse(it.at) >= t - 60000);
@@ -5942,7 +5948,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function dlButtons(id) {
     return dlApi ? '<button class="btn ghost" type="button" data-dlmenu="' + esc(id) + '">Download</button>' : "";
   }
-  let histPage = 1, pcAsk = null; // pcAsk = kode yang sedang menunggu konfirmasi batal
+  let histPage = 1, pcAsk = null, hdAsk = null; // pcAsk = kode yang sedang menunggu konfirmasi batal
   function renderHistory() {
     const box = $("rs-history"); if (!box) return;
     const pend = readPending();
@@ -5957,7 +5963,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       '<div class="prog"><span class="spin" aria-hidden="true"></span><span class="pbar"><i></i></span><span class="ppct">0%</span></div><p class="peta"></p>' +
       '<div class="hist-btns">' + (pcAsk === k ? '<span class="pc-q">Cancel this research?</span><button class="btn" type="button" data-pcyes="' + esc(k) + '">Yes, cancel</button><button class="btn ghost" type="button" data-pckeep>Keep</button>' : '<button class="btn ghost" type="button" data-pcancel="' + esc(k) + '">Cancel research</button>') + '</div></div>').join("");
     const items = sorted.slice(Math.max(0, from - pn), Math.max(0, to - pn)).map((it) => { const f = LY[it.id]; return '<div class="hist"><div class="hist-top"><span class="tk">' + esc(it.kode) + "</span><b>" + esc(it.nama || it.kode) + '</b><span class="when">' + esc(fmtFull(it.at)) + '</span><button class="bm" type="button" data-bm="' + esc(it.id) + '" aria-pressed="' + !!f + '" aria-label="' + (f ? "Saved in " + esc(lyName(f)) + ". Change folder" : "Save to folder") + '" title="' + (f ? "Saved in " + esc(lyName(f)) : "Save to folder") + '">' + BM_ICON + "</button></div>" +
-      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + "</div></div>"; }).join("");
+      (it.ringkas ? "<p>" + esc(it.ringkas) + "</p>" : "") + '<div class="hist-btns"><button class="btn" type="button" data-open="' + esc(it.id) + '">Open</button>' + dlButtons(it.id) + (hdAsk === it.id ? '<span class="pc-q">Delete this report from History?</span><button class="btn" type="button" data-hdyes="' + esc(it.id) + '">Yes, delete</button><button class="btn ghost" type="button" data-hdkeep>Keep</button>' : '<button class="btn ghost" type="button" data-hdel="' + esc(it.id) + '">Delete</button>') + "</div></div>"; }).join("");
+    const nh = (RISET.all || []).filter((x) => HID.includes(x.id)).length;
+    const hnote = nh ? '<p class="hid-note">' + nh + ' deleted report' + (nh > 1 ? "s" : "") + ' hidden on this device. <button class="btn ghost" type="button" data-hrestore>Restore</button></p>' : "";
     setTimeout(tickProgress, 0); renderLynch();
     let nav = "";
     if (total > PER) {
@@ -5971,7 +5979,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const seq = []; want.forEach((n, i) => { if (i && n - want[i - 1] > 1) seq.push(gap); seq.push(pg(n)); });
       nav = '<nav class="pg" aria-label="Research History pages"><button type="button" data-pg="' + (histPage - 1) + '"' + (histPage <= 1 ? " disabled" : "") + '>Previous</button>' + seq.join("") + '<button type="button" data-pg="' + (histPage + 1) + '"' + (histPage >= pages ? " disabled" : "") + ">Next</button></nav>";
     }
-    box.innerHTML = (p + items + nav) || '<p class="empty">Belum ada riset. Ketik kode saham di atas, lalu ketuk Buat riset.</p>';
+    box.innerHTML = (p + items + nav + hnote) || '<p class="empty">Belum ada riset. Ketik kode saham di atas, lalu ketuk Buat riset.</p>';
   }
 
   // Ekspor: Markdown dan HTML mandiri.
@@ -6160,6 +6168,10 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     b.disabled = false; b.textContent = "Create Research";
   });
   $("view-research").addEventListener("click", (e) => {
+    const hd = e.target.closest("[data-hdel]"); if (hd) { hdAsk = hd.dataset.hdel; renderHistory(); const y = document.querySelector("[data-hdyes]"); if (y) y.focus(); return; }
+    if (e.target.closest("[data-hdkeep]")) { hdAsk = null; renderHistory(); return; }
+    const hy = e.target.closest("[data-hdyes]"); if (hy) { const id = hy.dataset.hdyes; if (!HID.includes(id)) HID.push(id); hidSave(); delete LY[id]; lySave(); hdAsk = null; hidApply(); if (openId === id) openId = null; renderHistory(); rsMsg("Report deleted from History on this device. Use Restore to bring it back.", ""); return; }
+    if (e.target.closest("[data-hrestore]")) { HID = []; hidSave(); hidApply(); renderHistory(); rsMsg("Deleted reports restored.", "ok"); return; }
     const pc = e.target.closest("[data-pcancel]"); if (pc) { pcAsk = pc.dataset.pcancel; renderHistory(); const y = document.querySelector("[data-pcyes]"); if (y) y.focus(); return; }
     if (e.target.closest("[data-pckeep]")) { pcAsk = null; renderHistory(); return; }
     const py = e.target.closest("[data-pcyes]"); if (py) { const k = py.dataset.pcyes, pend = readPending(); delete pend[k]; writePending(pend); pcAsk = null; renderHistory(); rsMsg(k + " research cancelled. It is no longer tracked here; if it already started, the report may still appear in Research History.", ""); return; }
