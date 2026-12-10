@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T10:14:15+07:00",
+ "updated": "2026-12-10T10:17:15+07:00",
  "window": {
-  "start": "2026-12-09T10:14:15+07:00",
-  "end": "2026-12-10T10:14:15+07:00",
+  "start": "2026-12-09T10:17:15+07:00",
+  "end": "2026-12-10T10:17:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 239
+   "items": 152,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1675,6 +1678,30 @@
    ]
   },
   {
+   "id": "83d3d97437fa",
+   "title": "ARKO Bersiap Realisasikan Pipeline",
+   "category": "Kinerja",
+   "tickers": [
+    "ARKO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T08:26:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBKUHRadGRJekM2UmdHcFlfYlNfZEs4VTVPRnRRckRxU1BXS09JX1YwSTBDLWRtUk1vWWUtTlZaQkdpSzBubk9kc0pwSnBEWGplOTFmdDFWX1VNOEM5ZEZ3THl1NkVJMlpMbXRRV2tRSW02QVNWOC1Z?oc=5",
+     "title": "ARKO Bersiap Realisasikan Pipeline"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T08:26:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOck85ZnJZY1I2bllWSHB4Yl9JSW9EYmNyNWlIRWNiQ005eVZ5Y1JzQVVMYUhwS19lVGJ2U1VqclFVNk1kR0J5V2pYRF9HWWxHOTFzUm0yTTN4YXlHcXdZUTQ4NEVhY29zUmJrZVJUX3FhNkwtU0hiQ3UyRlYxLTVVZk5hSDdqMFMzQ1Q2RWIwM0VUZw?oc=5",
+     "title": "ARKO Bersiap Realisasikan Pipeline"
+    }
+   ]
+  },
+  {
    "id": "17043e57f9e4",
    "title": "Bank Terus Memacu Pembiayaan Hijau",
    "category": "Kinerja",
@@ -2119,6 +2146,22 @@
      "time": "2026-12-10T09:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130255/belum-ada-perkembangan-berarti-soal-ekspansi-taksi-airasia-cmpp",
      "title": "Belum Ada Perkembangan Berarti Soal Ekspansi Taksi AirAsia (CMPP)"
+    }
+   ]
+  },
+  {
+   "id": "3352ae147ce2",
+   "title": "Gelar IPO, MR DIY Siap Ekspansi Bisnis",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T09:29:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1LLWMtb2djWjBpcXB4cmp4TnFPYUZYSzhCRHRIYmxLUzEwQVNOY2V0Wmc3UFJjUW1JTVNVZWJiWGludTZES2syV2FqSXktd0tmdXRYVnlIbE9xZ3dPeXFqYlBn?oc=5",
+     "title": "Gelar IPO, MR DIY Siap Ekspansi Bisnis"
     }
    ]
   },
@@ -2949,24 +2992,6 @@
    ]
   },
   {
-   "id": "83d3d97437fa",
-   "title": "ARKO Bersiap Realisasikan Pipeline",
-   "category": "Kinerja",
-   "tickers": [
-    "ARKO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T08:26:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBKUHRadGRJekM2UmdHcFlfYlNfZEs4VTVPRnRRckRxU1BXS09JX1YwSTBDLWRtUk1vWWUtTlZaQkdpSzBubk9kc0pwSnBEWGplOTFmdDFWX1VNOEM5ZEZ3THl1NkVJMlpMbXRRV2tRSW02QVNWOC1Z?oc=5",
-     "title": "ARKO Bersiap Realisasikan Pipeline"
-    }
-   ]
-  },
-  {
    "id": "df3ce5bb5eae",
    "title": "Menpar: BINA Great Sale 2026 Bidik Transaksi Rp45 T",
    "category": "Kinerja",
@@ -3532,24 +3557,6 @@
      "time": "2026-12-09T10:37:45+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130144/bi-lapor-penjualan-ritel-naik-di-oktober-berlanjut-di-november",
      "title": "BI Lapor Penjualan Ritel Naik di Oktober, Berlanjut di November"
-    }
-   ]
-  },
-  {
-   "id": "67ca43a43441",
-   "title": "Jaga Biaya Dana, BBCA Andalkan CASA yang Tumbuh 10,4%",
-   "category": "Kinerja",
-   "tickers": [
-    "BBCA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T10:16:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNajJWbFdVMjE1Z2w0YWI0azJiQ0x4bkJoVDVsZWU3Z29OVzZwWUFpcVZnZGk2Wk51Z1o3V0FURjJEZF9aOE4xdlVCZ2Z3TUZ1R2RIZ2VaQWRRX0tFME81QTJWMXE4OGFfanVGWWFvRjRseF9TTnJZQmQ1bnpkTDdjTVlUTTJIaVdBQXdycjRR0gGHAUFVX3lxTE1RQXBtaWdkaEExUDVzLUR1Rnc0bElyOEhGZ3V0ZFdhdmNFc0pTVWw0NlNZVEtucktwZXhJbC04MUlpWThscW4zZGVDaW1JNlZ1RW8tTzR2S0FaXzB4UHNtX3J4MXJBMW96Mk1wT2hteWZwWjVKQzFXVWNOdG9HQVlaY3NhelQ5OA?oc=5",
-     "title": "Jaga Biaya Dana, BBCA Andalkan CASA yang Tumbuh 10,4%"
     }
    ]
   },
