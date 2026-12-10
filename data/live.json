@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T13:55:54+07:00",
+ "updated": "2026-12-10T14:01:54+07:00",
  "window": {
-  "start": "2026-12-09T13:55:54+07:00",
-  "end": "2026-12-10T13:55:54+07:00",
+  "start": "2026-12-09T14:01:54+07:00",
+  "end": "2026-12-10T14:01:54+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 259
+   "items": 260
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 102
+   "items": 73,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -817,30 +823,6 @@
      "time": "2026-12-10T13:24:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSjJPbHo2cmkwSC1YbGZEaDJoVWFUX09IaDVNZVJnd3EyeGVSQ0Rsdnk1U0V2TWVXdVNQSHNkNGNnMU1fa0FQTXFQNGttQTRZaWJ2QW1VOUhVcFNQZFFzN0V5UThqQW1DZUd2MFY5TGF0WVRXWF84ZVdvN3M0Q20zb0FneXdYejZzbVVkTlQyU1UxYklrWmFVYzVORURJNURXQlhwUlpQM1k2V2hFUjZYLVNzRQ?oc=5",
      "title": "Tugu Insurance Catat Pertumbuhan Laba 17,4%, Perkuat Fondasi Bisnis Berkelanjutan"
-    }
-   ]
-  },
-  {
-   "id": "25ecd99fdaba",
-   "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS",
-   "category": "Kinerja",
-   "tickers": [
-    "BBYB"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T13:58:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbVR3VDRoejUyU1JIRHQ3QmVjYU9ieGdkRW91a2lISUE5akhoOTllckxvU2ZlTU5JbEM5anVqUG0wT0V6cGhQS2djRzlCVGpjTjRRdDJJUThjQm9CYmk3SmRrd3hFX3BZWnphT1lvN3o4Nk9ncm9PQnZQai1UTlV0bjB2aVdyY1VFeG84VXViY25yWUlKQkxTdWJxYmc2ZG9LTkU1T1BBYmUxd2pmdG8yYjlkUmdNZU40SUE?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T11:24:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUhVWFNCUXNrRWRObW5NTk1LNVhITXFxeWd2SW9uc0tIQ1pZMDhMQngzd2Y2MWlpQ0Y1YV9Cd0RLcHdGcUdKUVVhZ01zVGNfcDdmQWQ3UFhfdzYwYV9lSDhqRjVMZlVtcVpHMGF3TGVRVUZwd0l4b21QNzE2QlZoeWNTWHN1VWx4Y3FzSU1kcF9ZTl9MVWhBVGc0bGV5N1U?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce (BBYB) Perkuat Kolaborasi Lewat QRIS"
     }
    ]
   },
@@ -2485,6 +2467,24 @@
    ]
   },
   {
+   "id": "3d58633f07e8",
+   "title": "AsetKu dan Bank Neo Commerce (BBYB) Perkuat Kolaborasi Lewat QRIS",
+   "category": "Kinerja",
+   "tickers": [
+    "BBYB"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T11:24:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUhVWFNCUXNrRWRObW5NTk1LNVhITXFxeWd2SW9uc0tIQ1pZMDhMQngzd2Y2MWlpQ0Y1YV9Cd0RLcHdGcUdKUVVhZ01zVGNfcDdmQWQ3UFhfdzYwYV9lSDhqRjVMZlVtcVpHMGF3TGVRVUZwd0l4b21QNzE2QlZoeWNTWHN1VWx4Y3FzSU1kcF9ZTl9MVWhBVGc0bGV5N1U?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce (BBYB) Perkuat Kolaborasi Lewat QRIS"
+    }
+   ]
+  },
+  {
    "id": "812aa5c5a65c",
    "title": "Arah Investasi Berubah, Rp52,7 Triliun Keluar dari Reksa Dana Pendapatan Tetap",
    "category": "Kinerja",
@@ -3216,6 +3216,22 @@
      "time": "2026-12-09T14:13:42+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMElTX0NicjUxWkwxLTlhZVcyU0xMNWN2SHJMUUZtcF94T1dWNEZ5QmhYNU9GSk9KcjA4RDc3QUs2UzhXQy1Ia0V2ZXR1dThVbS1zYmlFVWkwSlNwX1NDZ1pvSmNFVXFTVi15SHVTbXE0RmlCN3FOcEprdmhyTlBQRkYxVEtCVlFKc2VvS0ViVGI1NW9iTk15LVpaUUdwTW92d2JKNlBLd9IBoAFBVV95cUxPMndCWlZlaTNmb1BFZUhfcGFkZUJHeHhXYlBjTzRhVkJkWkpDQ1BpemhDZ1ZTQk5NUm15UDJrc1M5STRhUVlEUzVzSmExbTRsX1dSMkVva0xjRXBucGFxdnBMV1d3OUNYTUZrU2pOUnlHX1NaV0tDbEZPYXliMDU0ZG1HYUY2bjZiZTBPOXBvalVLNHdZak84bVZDanRoeld1?oc=5",
      "title": "Prabowo: Penjualan Motor dan Mobil Meningkat, Berarti Rakyat Punya Uang"
+    }
+   ]
+  },
+  {
+   "id": "0245d0f71a23",
+   "title": "Kelas Menengah RI Susut, Bank Dunia Usul Keringanan Beban Pajak",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T14:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYlAxY1hlam1lRkVCLV9mVUVDWFlPM2Z5X0EyeTRFcnlXLUlxdEFlRmpaYUg1SHhINjZWUEZCb1B6ZXNERE1XdVNiMXVwUFdoLXJNVGdnZU5lUnMtWHp3Z3JFSk03RGgxSDhkaHNIU25HWHBiYXZpVWRNeGNsZThWU2VzellKS0pEbFdydUxNaGNMbXAxcC02Y1dsRUZHM0xhLWxqa2FkT1QySDBveVZudGNnZw?oc=5",
+     "title": "Kelas Menengah RI Susut, Bank Dunia Usul Keringanan Beban Pajak"
     }
    ]
   },
@@ -4120,22 +4136,6 @@
      "time": "2026-12-09T17:25:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZndZQ1NDTGZ1RjF2cWtqVW5oakwxLWozaTZHY2JRel9oclc4Y0RjbGQycHRqYTFJdWtxSjNpN2p2eUxDYTdEamJWTEVaVzJrUGFpZWNQNFB6TU9id0JEYmc1b3B0T2lMZXpnRFBvSnFVcEYxNWk1WDJxbnNUNkRSY3RwRXFrZDJxb2E4ZWthdXplMHVyNlI1SmdYMVlmZ1lBQm11VExlRUl3TnNPVmcwVHdJcFZJWUda0gGyAUFVX3lxTE53blNJUGRCWUlXdmQ1VkdXelR1RG8xUXZ2MWstRHM1RUdJRVoyS1prUGZSS0hPbTVaR3h3WlU1VmgzRzVoWnV3aF9FajhBZVQtWnNJcTBJamthMWUtVkJxNzVtMjRuMktONmZoNlZyOEFVczdIZEpsMDlKU1hXVVZNZFJvZDNDOXF0Q0dYXzR1d2UzRFJZeXQxNlZhdDgyNEthLWY0V295ZVRCY2xRSTRyaHc?oc=5",
      "title": "Indef Usulkan Cukai Emisi Kendaraan, Potensi Pendapatannya Rp 40,4 Triliun per Tahun"
-    }
-   ]
-  },
-  {
-   "id": "09d7865dbfa7",
-   "title": "Mengenal FTSE Russell? Ini Pengaruhnya ke Saham Koleksi Investor Ritel",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T17:17:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQT0F4V2FsLU9WbUFTNlo4aUQxYkNIUjNfOFJVMzVKQVgzY1l2YjhHbDZSTy1FcS14Ujk3SlBiTFFTQ3ZrSzVRUFhVRTNaWGVSa1NOWFY3WmV6bkZoZEhTZWxGRnhPQU1kUUpuNkotNnNBbnlEbV8xUV9QVzZVZkVmalIxbVVUYVFwanFrcmQ3Um9ZSV9ISzhlREtjU2NZMDVTZTA3TDZ1cXBzaXBvWEdhVmRFZ3VaT2tNUnM0?oc=5",
-     "title": "Mengenal FTSE Russell? Ini Pengaruhnya ke Saham Koleksi Investor Ritel"
     }
    ]
   }
