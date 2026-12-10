@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T11:27:35+07:00",
+ "updated": "2026-12-10T11:30:35+07:00",
  "window": {
-  "start": "2026-12-09T11:27:35+07:00",
-  "end": "2026-12-10T11:27:35+07:00",
+  "start": "2026-12-09T11:30:35+07:00",
+  "end": "2026-12-10T11:30:35+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 241
+   "items": 190,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 115
+   "items": 113
   },
   "Investor.id": {
    "via": "google",
@@ -435,6 +438,42 @@
    ]
   },
   {
+   "id": "39c19dc1d1f5",
+   "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS",
+   "category": "Kinerja",
+   "tickers": [
+    "BBYB"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T12:27:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ0gGOAUFVX3lxTE00c3RwMGQyT1RvTUdCVTRqMVgzNWxMX2tNQkItbldzMzRrTHRsSjE4V2hSQWFwRlFqRllZNE5FQlRLbFdZQldUdGRRNk5fMjRqNmNreU9KUDNDRVQzQWJrb3B3Umlod1hTRXZFYXFxRkpLWVlnWVloYlNKbVlrdmg0TWVRZi15cHNKQWF1M1E?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T12:27:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T13:58:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbVR3VDRoejUyU1JIRHQ3QmVjYU9ieGdkRW91a2lISUE5akhoOTllckxvU2ZlTU5JbEM5anVqUG0wT0V6cGhQS2djRzlCVGpjTjRRdDJJUThjQm9CYmk3SmRrd3hFX3BZWnphT1lvN3o4Nk9ncm9PQnZQai1UTlV0bjB2aVdyY1VFeG84VXViY25yWUlKQkxTdWJxYmc2ZG9LTkU1T1BBYmUxd2pmdG8yYjlkUmdNZU40SUE?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T11:24:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUhVWFNCUXNrRWRObW5NTk1LNVhITXFxeWd2SW9uc0tIQ1pZMDhMQngzd2Y2MWlpQ0Y1YV9Cd0RLcHdGcUdKUVVhZ01zVGNfcDdmQWQ3UFhfdzYwYV9lSDhqRjVMZlVtcVpHMGF3TGVRVUZwd0l4b21QNzE2QlZoeWNTWHN1VWx4Y3FzSU1kcF9ZTl9MVWhBVGc0bGV5N1U?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce (BBYB) Perkuat Kolaborasi Lewat QRIS"
+    }
+   ]
+  },
+  {
    "id": "e375b64e2d3f",
    "title": "Sentimen Bursa Asia Menguat usai The Fed Kerek Suku Bunga Acuan",
    "category": "Makro",
@@ -717,34 +756,6 @@
    ]
   },
   {
-   "id": "39c19dc1d1f5",
-   "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T12:27:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ0gGOAUFVX3lxTE00c3RwMGQyT1RvTUdCVTRqMVgzNWxMX2tNQkItbldzMzRrTHRsSjE4V2hSQWFwRlFqRllZNE5FQlRLbFdZQldUdGRRNk5fMjRqNmNreU9KUDNDRVQzQWJrb3B3Umlod1hTRXZFYXFxRkpLWVlnWVloYlNKbVlrdmg0TWVRZi15cHNKQWF1M1E?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T12:27:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T13:58:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbVR3VDRoejUyU1JIRHQ3QmVjYU9ieGdkRW91a2lISUE5akhoOTllckxvU2ZlTU5JbEM5anVqUG0wT0V6cGhQS2djRzlCVGpjTjRRdDJJUThjQm9CYmk3SmRrd3hFX3BZWnphT1lvN3o4Nk9ncm9PQnZQai1UTlV0bjB2aVdyY1VFeG84VXViY25yWUlKQkxTdWJxYmc2ZG9LTkU1T1BBYmUxd2pmdG8yYjlkUmdNZU40SUE?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS"
-    }
-   ]
-  },
-  {
    "id": "c184aab3b1ea",
    "title": "Wall Street Nyaris Tumbang, The Fed Sinyalkan Dua Kenaikan Bunga",
    "category": "Makro",
@@ -955,18 +966,18 @@
    ]
   },
   {
-   "id": "42a99726ad44",
-   "title": "Bank Dunia Proyeksi Ekonomi RI 2026 Tumbuh 5,3%, di Bawah Target",
+   "id": "232788e30715",
+   "title": "OECD, ADB, dan Bank Dunia Kompak Revisi Naik Proyeksi Ekonomi RI 2026",
    "category": "Makro",
    "tickers": [],
-   "summary": "Bank Dunia Proyeksi Ekonomi RI 2026 Tumbuh 5,3%, di Bawah Target",
-   "summaryFrom": "Bloomberg Technoz",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T11:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130150/bank-dunia-proyeksi-ekonomi-ri-2026-tumbuh-5-3-di-bawah-target",
-     "title": "Bank Dunia Proyeksi Ekonomi RI 2026 Tumbuh 5,3%, di Bawah Target"
+     "media": "Kontan",
+     "time": "2026-12-09T15:58:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjR3T0VHc3FxV1JjOGFWMGFyYnMwQnh1UkJFcHF3MW9DcEV2WHFiMGJ1N2tNMWpKWDhYczVRRU02MG9Ldl9iNmhUTWxVVUdGcFlHdjQxamdBZGswV1d4cTdZblVRQlkwaFRZWDNnbnIyWDByU0N1N0ZtalR0U0pZWFBRN21qcU9MYW9ibTV2b0xFRFFBN1B6SXpJaVlTaGkxN1BjVNIBngFBVV95cUxNQ2hMbHFyTHFab2p6U1BrRktROG5iUk9sVGVIZTBFLThPc1N2OTJqR2Y0cU1rNGRkNlVlQWltQXo0ZmRYSlk1cmdBaW41azdCbTlXRjNYRndtbGFlbzZoeTBzTVFfd1ZFQ3RXMk5ITnZhMll4OHJiYWRXNXZ5WHRQNk8zOTZ3SjBOYUluVEhJYWRMU3gzN21OTGh1R1F4dw?oc=5",
+     "title": "OECD, ADB, dan Bank Dunia Kompak Revisi Naik Proyeksi Ekonomi RI 2026"
     },
     {
      "media": "Bisnis",
