@@ -1614,6 +1614,7 @@ html.is-dark #gp-root::before { content: ""; position: absolute; inset: 180px 10
 .gw-ft { position: relative; margin: 14px 0 0; text-align: center; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
 .gw-fm { color: #a3afc2; font-size: 13px; }
 .gw-fmn { position: relative; margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 700; } .gw-fmn span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #e2b66e; margin-bottom: 2px; }
+.gw-src { margin: 4px 0 0; font-size: 11px; line-height: 1.5; color: #a3afc2; } .gw-src a { color: #82b3e6; text-decoration: none; } .gw-src a:hover { text-decoration: underline; }
 .gw-fs { position: relative; margin: 12px 0 0; text-align: center; font-size: 10.5px; letter-spacing: .16em; color: #a3afc2; }
 /* Gameplan: gerak bergaya game */
 .gw-cv { box-shadow: inset 0 0 0 1px rgba(111,207,176,.14), 0 0 40px rgba(111,207,176,.08); }
@@ -6183,7 +6184,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const GW_BKEY = "destranomic.gpBiz";
   gw.biz = (() => { try { const o = JSON.parse(localStorage.getItem(GW_BKEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } })();
   function gwBiz(tk) {
-    const u = gw.biz[tk]; if (u) return { what: u.what || "", earn: u.earn || "", now: u.now || GW_NOW[tk] || "", asof: u.now ? (u.asof || "") : (GW_NOW[tk] ? GW_ASOF : ""), risks: u.risks || [], swot: u.swot || [[], [], [], []], own: true, ai: !!u.ai };
+    const u = gw.biz[tk]; if (u) return { what: u.what || "", earn: u.earn || "", src: u.now ? (u.src || []) : [], now: u.now || GW_NOW[tk] || "", asof: u.now ? (u.asof || "") : (GW_NOW[tk] ? GW_ASOF : ""), risks: u.risks || [], swot: u.swot || [[], [], [], []], own: true, ai: !!u.ai };
     const b = GW_BIZ[tk]; if (!b) return null; const n = GW_NOTE[tk], w = GW_SWOT[tk];
     return { what: b[0], earn: b[1], now: GW_NOW[tk] || "", asof: GW_NOW[tk] ? GW_ASOF : "", risks: n ? n.r : [], swot: w ? w.map((x) => [x]) : [[], [], [], []], own: false };
   }
@@ -6191,7 +6192,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const gwLines = (v) => String(v || "").split("\n").map((x) => x.trim().slice(0, 200)).filter(Boolean).slice(0, 8);
   function gwBizHtml(B) {
     const sw = B.swot.some((a) => a.length) ? '<p class="gw-eh">SWOT analysis</p><div class="gw-sw">' + GW_SW.map((k, i) => B.swot[i].length ? '<div class="gw-sr" style="--k:' + k[2] + '"><b>' + k[0] + '</b><div><i>' + k[1] + "</i><ul>" + B.swot[i].map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div></div>" : "").join("") + "</div>" : "";
-    return '<div class="gw-ex">' + (B.what ? '<p class="gw-eh">What it does</p><p class="gw-et">' + esc(B.what) + "</p>" : "") + (B.earn ? '<p class="gw-eh">Earns from</p><p class="gw-et">' + esc(B.earn) + "</p>" : "") + (B.now ? '<p class="gw-eh">Current condition' + (B.asof ? " · " + esc(B.asof) : "") + '</p><p class="gw-et">' + esc(B.now) + "</p>" : "") + (B.risks.length ? '<p class="gw-eh">What could go wrong</p><ul class="gw-rk">' + B.risks.map((r) => "<li>" + esc(r) + "</li>").join("") + "</ul>" : "") + sw + "</div>";
+    return '<div class="gw-ex">' + (B.what ? '<p class="gw-eh">What it does</p><p class="gw-et">' + esc(B.what) + "</p>" : "") + (B.earn ? '<p class="gw-eh">Earns from</p><p class="gw-et">' + esc(B.earn) + "</p>" : "") + (B.now ? '<p class="gw-eh">Current condition' + (B.asof ? " · " + esc(B.asof) : "") + '</p><p class="gw-et">' + esc(B.now) + "</p>" + (B.src && B.src.length ? '<p class="gw-src">' + B.src.map((x) => '<a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">' + esc(x.t || "Source") + "</a>").join(" · ") + "</p>" : "") : "") + (B.risks.length ? '<p class="gw-eh">What could go wrong</p><ul class="gw-rk">' + B.risks.map((r) => "<li>" + esc(r) + "</li>").join("") + "</ul>" : "") + sw + "</div>";
   }
   function gwBizForm(tk) {
     const B = gwBiz(tk) || { what: "", earn: "", risks: [], swot: [[], [], [], []] }, ta = (id, lab, v, ph) => '<label>' + lab + '<textarea id="' + id + '" rows="3" maxlength="900" placeholder="' + ph + '">' + esc(v) + "</textarea></label>";
@@ -6234,31 +6235,41 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       gwMsg(c === "not_granted" ? "AI access was declined. You can write the description by hand." : c === "rate_limited" ? "AI is busy, try again in a moment." : "AI could not write this one. Try again or write it by hand.", true); gwRender();
     }
   }
-  async function gwUpd(tk) {
-    const note = (t, err) => { gwMsg(t, err); toast(t); };
-    let sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sm = null; }
-    if (!sm) return note("Update works only when this page is opened as the Destranomic artifact in Claude.", true);
-    gw.updBusy = tk; gwMsg(""); gwRender();
-    const done = (t, err) => { gw.updBusy = null; gwRender(); note(t, err); };
-    let ctx = ""; try { ctx = await gwCtx(tk); } catch (e) { ctx = ""; }
-    if (!ctx) return done("No update for " + tk + ": the app has no news about it. The condition stays as it is.");
-    const b = gwBiz(tk), today = new Date().toISOString().slice(0, 10);
-    const prompt = "You update the 'current condition' text of a company card for a beginner investor. Today is " + today + ". Company: " + gwName(tk) + " (IDX ticker " + tk + "). Reply in Indonesian, simple everyday words, and give ONLY a JSON object, no other text: " +
-      '{"changed":true or false,"now":"2 to 3 short sentences on the current condition, or empty if changed is false","what":"one short sentence on what is new, or empty"}. ' +
-      "Rules: set changed to true only when the RECENT NEWS below contains a result, event or direction that is newer than, or different from, the CURRENT TEXT; if the news only repeats what the current text already says, set changed to false. Numbers only if they appear in the news, never invent figures.\n\nCURRENT TEXT" + (b && b.asof ? " (as of " + b.asof + ")" : "") + ": " + ((b && b.now) || "none") + "\n\nRECENT NEWS from the app (newest first):\n" + ctx;
-    try {
-      const r = await sm(prompt, { modelTier: "default" }), t = String(r && r.text || ""), i = t.indexOf("{"), j = t.lastIndexOf("}");
-      if (i < 0 || j < i) throw new Error("bad");
-      const o = JSON.parse(t.slice(i, j + 1)), nw = String(o.now || "").trim().slice(0, 700);
-      if (!o.changed || !nw) return done("No update for " + tk + ": the news in the app has nothing newer than the current condition (" + (b && b.asof ? b.asof : today) + ").");
-      const u = gw.biz[tk] || {};
-      gw.biz[tk] = { what: b.what, earn: b.earn, risks: b.risks, swot: b.swot, ai: !!b.ai, ...u, now: nw, asof: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · from app news" };
-      try { localStorage.setItem(GW_BKEY, JSON.stringify(gw.biz)); } catch (e) {}
-      done(tk + " updated" + (o.what ? ": " + String(o.what).trim().slice(0, 140) : "") + ".");
-    } catch (e) {
-      const c = e && e.code;
-      done(c === "not_granted" ? "AI access was declined, so the update could not run." : c === "rate_limited" ? "AI is busy, try the update again in a moment." : "The update could not be checked. Try again.", true);
+  const GW_UKEY = "destranomic.gwUpd", GW_UTRIG = "trig_01WcCYbfTJ1J92uBCwqa55ox";
+  const gwUpRead = () => { try { return JSON.parse(localStorage.getItem(GW_UKEY) || "{}") || {}; } catch (e) { return {}; } };
+  const gwUpWrite = (o) => { try { localStorage.setItem(GW_UKEY, JSON.stringify(o)); } catch (e) {} };
+  const gwNote = (t, err) => { gwMsg(t, err); toast(t); };
+  // Hasil tugas web: data/kondisi/<KODE>.json. Dipakai bila t0 sama dengan penanda klik ini.
+  function gwUpApply(tk, d) {
+    const b = gwBiz(tk) || { what: "", earn: "", risks: [], swot: [[], [], [], []] }, f = Array.isArray(d.found) ? d.found.filter((x) => x && x.title && /^https:\/\//.test(x.url || "")) : [], nw = String(d.now || "").trim().slice(0, 700);
+    gw.updBusy = null; const pe = gwUpRead(); delete pe[tk]; gwUpWrite(pe);
+    if (!f.length || !nw) { gwRender(); return gwNote("No update for " + tk + ": no news about it in the last 3 days. The condition stays as it is."); }
+    if (nw === String(b.now || "").trim()) { gwRender(); return gwNote("No update for " + tk + ": the news from the last 3 days matches the current condition."); }
+    const dt = f.map((x) => String(x.date || "")).sort().pop(), u = gw.biz[tk] || {};
+    gw.biz[tk] = { what: b.what, earn: b.earn, risks: b.risks, swot: b.swot, ai: !!b.ai, ...u, now: nw, asof: (dt ? new Date(dt + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) + " · web news, last 3 days", src: f.slice(0, 4).map((x) => ({ t: String(x.media || "").slice(0, 40), h: String(x.title).slice(0, 140), u: x.url })) };
+    try { localStorage.setItem(GW_BKEY, JSON.stringify(gw.biz)); } catch (e) {}
+    gwRender(); gwNote(tk + " updated from " + f.length + " news item" + (f.length > 1 ? "s" : "") + " in the last 3 days" + (d.what ? ": " + String(d.what).trim().slice(0, 120) : "") + ".");
+  }
+  async function gwUpPoll(tk, t0) {
+    for (let n = 0; n < 40; n++) {
+      await new Promise((r) => setTimeout(r, n ? 20000 : 8000));
+      if (gwUpRead()[tk] !== t0) return; // dibatalkan atau sudah selesai
+      try { const d = await getJSON("data/kondisi/" + tk + ".json"); if (d && Number(d.t0) === t0) return gwUpApply(tk, d); } catch (e) {}
     }
+    gw.updBusy = null; const pe = gwUpRead(); delete pe[tk]; gwUpWrite(pe); gwRender();
+    gwNote("The update for " + tk + " is taking longer than usual. Press Update condition again in a few minutes.", true);
+  }
+  async function gwUpd(tk) {
+    if (!mcpApi) return gwNote("Update works only in the Claude card with Claude Code Remote connected.", true);
+    const t0 = Date.now(); gw.updBusy = tk; gwMsg(""); gwRender();
+    try { await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: GW_UTRIG, text: "KONDISI: " + tk + " #" + t0 }, { cache: false }); }
+    catch (err) {
+      gw.updBusy = null; gwRender();
+      return gwNote({ approval_required: "Allow this card to use Claude Code Remote to check the news.", not_in_manifest: "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu.", server_not_connected: "Claude Code Remote is not connected to your account. Add it in Settings → Connectors.", needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors." }[err && err.code] || "The update was not sent. Try again shortly.", true);
+    }
+    const pe = gwUpRead(); pe[tk] = t0; gwUpWrite(pe);
+    gwNote("Checking the last 3 days of news for " + tk + ". Usually a few minutes; you'll get a notice when it is done.");
+    gwUpPoll(tk, t0);
   }
   function gwCard() {
     const id = gw.sel; if (!id) return '<section class="gp-card gw-sel"><p class="gp-lab">Selected</p><p class="gp-mut">Tap a slot or a bench chip. Tap another one to swap places. Tap an empty slot, then use Add, to put a ticker there.</p></section>';
