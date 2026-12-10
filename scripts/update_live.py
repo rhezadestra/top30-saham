@@ -57,6 +57,9 @@ MEDIA = [
      "direct": ["https://www.bloombergtechnoz.com/rss"],
      "google": [gnews("site:bloombergtechnoz.com/detail-news saham OR emiten OR IPO OR dividen OR rights issue"),
                 gnews("site:bloombergtechnoz.com saham OR emiten OR bursa OR OJK")]},
+    {"name": "Stockbit Snips", "abbr": "SNIP", "domains": ["snips.stockbit.com"],
+     "direct": ["https://snips.stockbit.com/snips-terbaru?format=rss"],  # situs Squarespace: ?format=rss
+     "google": [gnews("site:snips.stockbit.com")]},
 ]
 
 CATS = ["Aksi korporasi", "Regulasi", "Kinerja", "Makro"]
@@ -408,7 +411,7 @@ def main():
     for a in articles:
         KNOWN_TICKERS.update(re.findall(r"\(([A-Z]{4})\)", a["title"]))
     for a in articles:
-        if a["media"] in ("Bisnis", "Kontan", "Investor.id", "IDX Channel", "CNBC Indonesia", "Bloomberg Technoz"):
+        if a["media"] in ("Bisnis", "Kontan", "Investor.id", "IDX Channel", "CNBC Indonesia", "Bloomberg Technoz", "Stockbit Snips"):
             a["title"] = MEDIA_SUFFIX.sub("", a["title"]).strip()
     kept = [a for a in articles if keep_article(a) and datetime.fromisoformat(a["time"]) >= start]
     topics = cluster([dict(a) for a in kept])
