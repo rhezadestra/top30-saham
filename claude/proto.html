@@ -4374,7 +4374,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   }
 
   // ---------- Isi per tab ----------
-  function owTabRingkasan(L) { return owCmp() + owLAAll(L) + '<p class="ow-sec-t">' + owN(L.length) + " emiten" + (ow.q || ow.sector || ow.th || ow.ff < 100 ? " cocok dengan filter" : "") + ".</p>" + L.slice(0, ow.lim).map(owCard).join("") + owMore(ow.lim, L.length); }
+  function owTabRingkasan(L) { return owCmp() + '<p class="ow-sec-t">' + owN(L.length) + " emiten" + (ow.q || ow.sector || ow.th || ow.ff < 100 ? " cocok dengan filter" : "") + ".</p>" + L.slice(0, ow.lim).map(owCard).join("") + owMore(ow.lim, L.length); }
   function owTabInvestor(L) {
     const q = ow.q.trim().toLowerCase(), tks = new Set(L.map((e) => e.ticker));
     let I = [...ow.D.inv.values()];
