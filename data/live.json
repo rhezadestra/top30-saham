@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T12:25:15+07:00",
+ "updated": "2026-12-10T12:28:16+07:00",
  "window": {
-  "start": "2026-12-09T12:25:15+07:00",
-  "end": "2026-12-10T12:25:15+07:00",
+  "start": "2026-12-09T12:28:16+07:00",
+  "end": "2026-12-10T12:28:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 249
+   "items": 247
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 87,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -365,42 +368,6 @@
    ]
   },
   {
-   "id": "39c19dc1d1f5",
-   "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS",
-   "category": "Kinerja",
-   "tickers": [
-    "BBYB"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T12:27:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ0gGOAUFVX3lxTE00c3RwMGQyT1RvTUdCVTRqMVgzNWxMX2tNQkItbldzMzRrTHRsSjE4V2hSQWFwRlFqRllZNE5FQlRLbFdZQldUdGRRNk5fMjRqNmNreU9KUDNDRVQzQWJrb3B3Umlod1hTRXZFYXFxRkpLWVlnWVloYlNKbVlrdmg0TWVRZi15cHNKQWF1M1E?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T12:27:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWRaMjdXcDRhd1dqdUhPaFIxT29sSGlwMzdoMW1YZ2JOSkNNZTZQWnl1S0Jrck53RE1hTHRjZU8tSmJFZk04R2E2RWlWU3ktaTNzNmpLV1NWTWZUeEVNVHR3TW0yby13SzV0RUhYTGFqYjlySTdrMzRJUlZibHZGQnFoZE1tMzE2ckNURlQwRkNsWnhZ?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Perkuat Sinergi Lewat QRIS"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T13:58:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbVR3VDRoejUyU1JIRHQ3QmVjYU9ieGdkRW91a2lISUE5akhoOTllckxvU2ZlTU5JbEM5anVqUG0wT0V6cGhQS2djRzlCVGpjTjRRdDJJUThjQm9CYmk3SmRrd3hFX3BZWnphT1lvN3o4Nk9ncm9PQnZQai1UTlV0bjB2aVdyY1VFeG84VXViY25yWUlKQkxTdWJxYmc2ZG9LTkU1T1BBYmUxd2pmdG8yYjlkUmdNZU40SUE?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T11:24:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUhVWFNCUXNrRWRObW5NTk1LNVhITXFxeWd2SW9uc0tIQ1pZMDhMQngzd2Y2MWlpQ0Y1YV9Cd0RLcHdGcUdKUVVhZ01zVGNfcDdmQWQ3UFhfdzYwYV9lSDhqRjVMZlVtcVpHMGF3TGVRVUZwd0l4b21QNzE2QlZoeWNTWHN1VWx4Y3FzSU1kcF9ZTl9MVWhBVGc0bGV5N1U?oc=5",
-     "title": "AsetKu dan Bank Neo Commerce (BBYB) Perkuat Kolaborasi Lewat QRIS"
-    }
-   ]
-  },
-  {
    "id": "e375b64e2d3f",
    "title": "Sentimen Bursa Asia Menguat usai The Fed Kerek Suku Bunga Acuan",
    "category": "Makro",
@@ -431,36 +398,6 @@
      "time": "2026-12-10T08:32:11+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbFJrMGtGRkpTM1hiMUwwY0RDVE5rOXRId3FWc0FIRG9uYldfSmw2dkZqQkU4RkZVME1qLWd3NmVHVHd6Q3U1MVJLaXJtX3BUSlcxT0RwanZGSEZydnZ1Y1VySnlRMlpXN0RKdU5WUFhvc19CdDJZVVJleGJtSXVmbHZmWEJZN0kzVTR6N2ZHTEpJMFd0YlVOcWtB0gGSAUFVX3lxTE5fUzQ1bVJUNGFnV0tmOGZCY1dGUnFzUHNFRzFqV0o0bGU5R19UM2FWRl95YXFXaC1lYzBKdXcyQ0luRjVOa1JYQ1lORkxCbFFzWjlqU0ZDUmVYNy1NcmVuYkRKTy1YSXJOYk5ZXzltdmgtUjZQa3JmVGl1SVhNQWVKenZXdVh1YUoxSkNRbDJIamJB?oc=5",
      "title": "Bursa Asia Kompak Menguat Pada Perdagangan Kamis (10/12) Pagi"
-    }
-   ]
-  },
-  {
-   "id": "83a6910965fb",
-   "title": "Sosok Pengendali Ratu Prabu (ARTI), Emiten yang Sahamnya Dimanipulasi",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ARTI"
-   ],
-   "summary": "OJK menyerahkan tiga tersangka manipulasi saham PT Ratu Prabu Energi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-09T12:25:34+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261209111314-17-792316/sosok-pengendali-ratu-prabu--arti--emiten-yang-sahamnya-dimanipulasi",
-     "title": "Sosok Pengendali Ratu Prabu (ARTI), Emiten yang Sahamnya Dimanipulasi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T12:48:00+07:00",
-     "url": "https://www.idxchannel.com/news/ojk-bongkar-modus-manipulasi-265-juta-saham-arti-perkara-dilimpahkan-ke-kejaksaan",
-     "title": "OJK Bongkar Modus Manipulasi 265 Juta Saham ARTI, Perkara Dilimpahkan ke Kejaksaan"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T16:26:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRjZDbXF0ckluN3FsQ3NCMXhaV3RKeUJSc0RSeGJFeXNWTjc0MEU3ZjY0N2dhdjlmZUE4clhsSGZOb3V4V2lPQVFVRTlOS0lKbTZuYnNReEhnV3poTVFYYUxTb3ZXYzF4UXNJV1ZyLXNUVVVyaGVKemhBZFFsX1Y4cUZ2c0hFVmljcEt1Z2x2d012bXNrOXpDYkhYY0N1d3NNNFBsa1RuazUyUdIBowFBVV95cUxPNVEyNUN1aHQ5YUlTa3A5dDlPTFM0X29KMV9yd0JaVHl6b3VNQ0ppb0QwdmI4dlBTN3hwaFBnOFdjUGd6cWhxOEt3ckpTNEg1NzY5dE4tbE9LRE44a1JDdktySzdGWVFmSU16UTRsV0xGMVhId2hLcXVIbTFqMTllT2hONzBMMHJ3VVVBRVY4cTB5eXJuQXIzamhJRFdGRlhfdFJ3?oc=5",
-     "title": "OJK Serahkan Tiga Tersangka Manipulasi Perdagangan Saham ARTI ke Kejari"
     }
    ]
   },
@@ -931,6 +868,54 @@
      "time": "2026-12-10T02:30:47+07:00",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVlViSDktUGlMLWxOZ0g3YS1pbm44ZENsdGZjMFpvbk9pdkJNQnZ2S1lES2dOVXZBakYtbHk4R2JxUDRSNGs0Yzd0LUhsTy1rcFd1NFlCNERuQ2d3QXM3Mks5N25LM2l1YzBoMzZ5akd1dFFYTmxfV3lKRFJibXl5TGJ4Zmp2NHZ2alo5Z0g2QmF1U181c2NiNEtwejlYaDcxWGxiYzlIQ1hseUNMWXJ6Mk9DaWJWaXRFc09NdUp3OXNVWW1KRUE?oc=5",
      "title": "OJK Terima 225 Pengaduan Jasa Keuangan di Gorontalo, Pinjol Paling Banyak"
+    }
+   ]
+  },
+  {
+   "id": "6902271201c2",
+   "title": "OJK Bongkar Modus Manipulasi 265 Juta Saham ARTI, Perkara Dilimpahkan ke Kejaksaan",
+   "category": "Regulasi",
+   "tickers": [
+    "ARTI"
+   ],
+   "summary": "OJK Bongkar Modus Manipulasi 265 Juta Saham ARTI, Perkara Dilimpahkan ke Kejaksaan. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T12:48:00+07:00",
+     "url": "https://www.idxchannel.com/news/ojk-bongkar-modus-manipulasi-265-juta-saham-arti-perkara-dilimpahkan-ke-kejaksaan",
+     "title": "OJK Bongkar Modus Manipulasi 265 Juta Saham ARTI, Perkara Dilimpahkan ke Kejaksaan"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T16:26:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRjZDbXF0ckluN3FsQ3NCMXhaV3RKeUJSc0RSeGJFeXNWTjc0MEU3ZjY0N2dhdjlmZUE4clhsSGZOb3V4V2lPQVFVRTlOS0lKbTZuYnNReEhnV3poTVFYYUxTb3ZXYzF4UXNJV1ZyLXNUVVVyaGVKemhBZFFsX1Y4cUZ2c0hFVmljcEt1Z2x2d012bXNrOXpDYkhYY0N1d3NNNFBsa1RuazUyUdIBowFBVV95cUxPNVEyNUN1aHQ5YUlTa3A5dDlPTFM0X29KMV9yd0JaVHl6b3VNQ0ppb0QwdmI4dlBTN3hwaFBnOFdjUGd6cWhxOEt3ckpTNEg1NzY5dE4tbE9LRE44a1JDdktySzdGWVFmSU16UTRsV0xGMVhId2hLcXVIbTFqMTllT2hONzBMMHJ3VVVBRVY4cTB5eXJuQXIzamhJRFdGRlhfdFJ3?oc=5",
+     "title": "OJK Serahkan Tiga Tersangka Manipulasi Perdagangan Saham ARTI ke Kejari"
+    }
+   ]
+  },
+  {
+   "id": "25ecd99fdaba",
+   "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS",
+   "category": "Kinerja",
+   "tickers": [
+    "BBYB"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T13:58:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbVR3VDRoejUyU1JIRHQ3QmVjYU9ieGdkRW91a2lISUE5akhoOTllckxvU2ZlTU5JbEM5anVqUG0wT0V6cGhQS2djRzlCVGpjTjRRdDJJUThjQm9CYmk3SmRrd3hFX3BZWnphT1lvN3o4Nk9ncm9PQnZQai1UTlV0bjB2aVdyY1VFeG84VXViY25yWUlKQkxTdWJxYmc2ZG9LTkU1T1BBYmUxd2pmdG8yYjlkUmdNZU40SUE?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce Hadirkan Bayar Angsuran lewat QRIS"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T11:24:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUhVWFNCUXNrRWRObW5NTk1LNVhITXFxeWd2SW9uc0tIQ1pZMDhMQngzd2Y2MWlpQ0Y1YV9Cd0RLcHdGcUdKUVVhZ01zVGNfcDdmQWQ3UFhfdzYwYV9lSDhqRjVMZlVtcVpHMGF3TGVRVUZwd0l4b21QNzE2QlZoeWNTWHN1VWx4Y3FzSU1kcF9ZTl9MVWhBVGc0bGV5N1U?oc=5",
+     "title": "AsetKu dan Bank Neo Commerce (BBYB) Perkuat Kolaborasi Lewat QRIS"
     }
    ]
   },
