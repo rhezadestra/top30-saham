@@ -2812,6 +2812,16 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     return rows.map((t, i) => ({ ...t, rank: i + 1 }));
   }
 
+  // Top 30 populer memakai kuota per kategori agar corporate action tidak tertutup earnings: 10 earnings, 10 aksi korporasi, 5 makro, 5 regulasi.
+  // Kuota yang tidak terisi diberikan ke topik terbaik berikutnya; urutan akhir tetap menurut peringkat populer.
+  function quotaPick(all, target) {
+    const Q = { "Kinerja": 1 / 3, "Aksi korporasi": 1 / 3, "Makro": 1 / 6, "Regulasi": 1 / 6 }, left = {}, pick = new Set();
+    Object.keys(Q).forEach((k) => { left[k] = Math.round(target * Q[k]); });
+    for (const t of all) { if (pick.size >= target) break; if (left[t.category] > 0) { left[t.category]--; pick.add(t); } }
+    for (const t of all) { if (pick.size >= target) break; pick.add(t); }
+    return all.filter((t) => pick.has(t)).map((t, i) => ({ ...t, rank: i + 1 }));
+  }
+
   function renderHead() {
     const ed = state.ed, target = ed.target || 30, n = state.ranked.length;
     // Kartu Claude diperbarui tiap ±2 jam (dan lewat tombol reload), jadi batas "Delayed" di kartu lebih longgar.
@@ -2956,7 +2966,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     // jadi topik lama yang mendapat artikel susulan tidak naik lagi ke atas.
     state.ranked = state.sort === "new"
       ? state.all.slice().sort((a, b) => b.first - a.first).slice(0, target)
-      : state.all.slice(0, target);
+      : quotaPick(state.all, target);
     if (state.cat !== "Semua" && state.cat !== "Tersimpan" && !state.ranked.some((t) => t.category === state.cat)) state.cat = "Semua";
     renderSort(); renderHead(); renderChips(); renderList();
   }
