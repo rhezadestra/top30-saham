@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T21:58:50+07:00",
+ "updated": "2026-12-10T22:01:51+07:00",
  "window": {
-  "start": "2026-12-09T21:58:50+07:00",
-  "end": "2026-12-10T21:58:50+07:00",
+  "start": "2026-12-09T22:01:51+07:00",
+  "end": "2026-12-10T22:01:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,22 +41,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 255
+   "items": 200,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 77
+   "items": 76
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 65,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
-   "items": 115
+   "items": 114
   },
   "Investor.id": {
    "via": "google",
@@ -426,6 +426,12 @@
      "time": "2026-12-10T17:52:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
      "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T22:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
+     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
     }
    ]
   },
@@ -3426,24 +3432,6 @@
    ]
   },
   {
-   "id": "00a73266b00c",
-   "title": "Bos BRI (BBRI) Waspadai Likuiditas Ketat Perbankan pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "BBRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T22:00:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSVIxX0xtY1JuZ3ZKMkg2TGxGQ3lvT2p1VTllRWJjUmx3M2JfYnBrWHN6aExfa1JKV2hTTy1WUkRsbVRybkxLVFBla01UcEhpOF85aFRkeTJMRWNESERGNVktMngxNXd3QWRJLXFxalFOUEhRSEFlN3FzbTBqV2NKbGtFNnRKQkZPYWJPU1Z3eHNwczhoX25RZ2dZR1VyZ3daRExKd0UtaWlYbGJjb1V2WEdR?oc=5",
-     "title": "Bos BRI (BBRI) Waspadai Likuiditas Ketat Perbankan pada 2027"
-    }
-   ]
-  },
-  {
    "id": "64a48d0bbe48",
    "title": "Strategi Bank Jago Cetak SDM Inovatif",
    "category": "Makro",
@@ -4224,6 +4212,22 @@
      "time": "2026-12-10T11:00:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261210102854-17-792829/jakarta-jadi-pusat-transaksi-digital-ri-bi-ungkap-datanya",
      "title": "Jakarta Jadi Pusat Transaksi Digital RI, BI Ungkap Datanya"
+    }
+   ]
+  },
+  {
+   "id": "c81477531933",
+   "title": "Ini Daftar Terbaru 10 Orang Terkaya RI, Hartanya Ratusan Triliun",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kekayaan konglomerat RI tertekan akibat sentimen negatif, termasuk kebakaran hutan dan rencana penurunan klasifikasi pasar saham MSCI.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-10T10:22:29+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261210101811-17-792825/ini-daftar-terbaru-10-orang-terkaya-ri-hartanya-ratusan-triliun",
+     "title": "Ini Daftar Terbaru 10 Orang Terkaya RI, Hartanya Ratusan Triliun"
     }
    ]
   }
