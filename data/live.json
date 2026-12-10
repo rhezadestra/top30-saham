@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T18:47:53+07:00",
+ "updated": "2026-12-10T18:50:53+07:00",
  "window": {
-  "start": "2026-12-09T18:47:53+07:00",
-  "end": "2026-12-10T18:47:53+07:00",
+  "start": "2026-12-09T18:50:53+07:00",
+  "end": "2026-12-10T18:50:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -32,12 +32,16 @@
   {
    "name": "Bloomberg Technoz",
    "abbr": "BBTZ"
+  },
+  {
+   "name": "Stockbit Snips",
+   "abbr": "SNIP"
   }
  ],
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 252
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,15 +53,25 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 118
+   "items": 96,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 156,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
    "items": 100
+  },
+  "Stockbit Snips": {
+   "via": "rss",
+   "items": 2
   }
  },
  "prevAt": "2026-12-10T17:56:12+07:00",
@@ -397,6 +411,18 @@
      "time": "2026-12-10T17:00:00+07:00",
      "url": "https://www.idxchannel.com/market-news/kemenkeu-sebut-naiknya-suku-bunga-the-fed-25-bps-sudah-diantisipasi",
      "title": "Kemenkeu Sebut Naiknya Suku Bunga The Fed 25 Bps Sudah Diantisipasi"
+    },
+    {
+     "media": "Stockbit Snips",
+     "time": "2026-12-10T17:26:22+07:00",
+     "url": "https://snips.stockbit.com/snips-terbaru/-the-fed-naikkan-suku-bunga-25-bps-proyeksikan-kenaikan-50-bps-pada-2027",
+     "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T17:52:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
+     "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
     }
    ]
   },
@@ -2587,6 +2613,24 @@
    ]
   },
   {
+   "id": "0918da36591c",
+   "title": "Perkuat Ekosistem Lokal, BRI (BBRI) Luncurkan Program Mitra BRILiaN",
+   "category": "Kinerja",
+   "tickers": [
+    "BBRI"
+   ],
+   "summary": "Perkuat Ekosistem Lokal, BRI (BBRI) Luncurkan Program Mitra BRILiaN. (Foto Anggie/IMG)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T18:30:00+07:00",
+     "url": "https://www.idxchannel.com/banking/perkuat-ekosistem-lokal-bri-bbri-luncurkan-program-mitra-brilian",
+     "title": "Perkuat Ekosistem Lokal, BRI (BBRI) Luncurkan Program Mitra BRILiaN"
+    }
+   ]
+  },
+  {
    "id": "3ebafd1eb3bb",
    "title": "Phapros (PEHA) Perkuat Inovasi Obat Kardiovaskular",
    "category": "Kinerja",
@@ -3292,22 +3336,6 @@
      "time": "2026-12-10T18:03:38+07:00",
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPdEhIREt3ZUVXbTQyM0JmYmEtY25YY3NqQ2Z6WjA4REVLYVJXNTdsUmtsOXZfZVQyVkpvYTlMMUNndFFkTDk2X0pSS3lPTnNkR3dWRE5XNFpobGNBR0hsSDBDRXpqSEZHWEtfdmk0ZEg0WE11bXNfdUFVVi0zdG1ITzNFdTZQR3I4b1F3SGkydy14YnktVmY1YjZiYzMyZngtdGRWZ0o5a1ZiZlFIODc4ZDRlU2hEc3hTdzRaT1lwVElUV0F4UlZuNWQ4Vzh0WFFh?oc=5",
      "title": "DSI Buka-bukaan Nilai Data Ekspor SDA: Capai Rp802,41 Triliun dari Juni-Desember 2026"
-    }
-   ]
-  },
-  {
-   "id": "5667e4298c2f",
-   "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T17:52:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
-     "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
     }
    ]
   },
