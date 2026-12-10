@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T16:58:33+07:00",
+ "updated": "2026-12-10T17:01:34+07:00",
  "window": {
-  "start": "2026-12-09T16:58:33+07:00",
-  "end": "2026-12-10T16:58:33+07:00",
+  "start": "2026-12-09T17:01:34+07:00",
+  "end": "2026-12-10T17:01:34+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 251
+   "items": 171,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -48,12 +51,20 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 112
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 108,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -531,42 +542,6 @@
    ]
   },
   {
-   "id": "e95a902c254e",
-   "title": "Bank Mandiri (BMRI) Ungkap Arah 2027 di Tengah Kondisi Geopolitik hingga Suku Bunga Tinggi",
-   "category": "Kinerja",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "Bank Mandiri: Risiko Geopolitik hingga Suku Bunga Tinggi Masih Bayangi 2027. Foto: Bank Mandiri.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T16:59:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQMHl4V0J6TG85QmFxQlJvVi1yU21zd3duN3R2MHRjV0VIZDJjZnpZTlVzQW5QYUhJVFk1ekJNZlVKbE0xR0p3T3hfSnB6NjJwQS1OSU9POWIxQjRyYnJWTFgxUjNEQjAxUi1wTGdmR3JzczQ2eEdDRVZnWDJ2NS1TM2lEb1BNa1hMTVdkRS04TWFCSENweWxkSXlMb2x1WllJQm02eXREX1d2bjJKLV9ZN09SWHlHVkFNY01JODJYRTVid3Zydm9GV2x3V2J1TU9Famh1TFZoVzVHQQ?oc=5",
-     "title": "Bank Mandiri (BMRI) Ungkap Arah 2027 di Tengah Kondisi Geopolitik hingga Suku Bunga Tinggi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T19:00:00+07:00",
-     "url": "https://www.idxchannel.com/banking/bank-mandiri-risiko-geopolitik-hingga-suku-bunga-tinggi-masih-bayangi-2027",
-     "title": "Bank Mandiri: Risiko Geopolitik hingga Suku Bunga Tinggi Masih Bayangi 2027"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T19:10:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNb2RMcEhZRzVtVk92dkVmVHp3X2ZBMVJrbWV2aWlLNVlRREtUSUZpSHFpcTVvYTZYa1VybGNxaW1uUkZzbnVTZVRkYTQxYl9fa3JmTHZic2o5TDdUN3M5WlFiY0Y2RzRWMWRnWG9RcEdyOG5RQXFRNW9rXzJtNnljTHV3a0FNYmxFRUNqazAwZVZBT3habVVhRWRneGp5WGFrbVhUcXVGTUtUQQ?oc=5",
-     "title": "Kredit Bank Mandiri (BMRI) Tumbuh 16,5%, Lampaui Industri"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T11:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVm5vb1BKcXplVHZJTEYyNi1UVzVLdkxDT2tMN2UxQ3ZvRWQ3M0VkYWVQM2F2anFtNXo1QjJQQVZGeVVjYS05OG42Um03aTRXZHgwTlltV0JPRmlHME50dzRpczk0MmNuRTI2MlBUUFpjMy1EckNPcDhwX3U5RG5iag?oc=5",
-     "title": "Bank Mandiri (BMRI) Raup Laba Rp51 Triliun"
-    }
-   ]
-  },
-  {
    "id": "c8c7c401c3d6",
    "title": "AAJI Catat Premi Asuransi Jiwa Rp141,93 Triliun hingga Kuartal III/2026",
    "category": "Kinerja",
@@ -919,6 +894,30 @@
    ]
   },
   {
+   "id": "77a873dad859",
+   "title": "Kredit Bank Mandiri (BMRI) Tumbuh 16,5%, Lampaui Industri",
+   "category": "Kinerja",
+   "tickers": [
+    "BMRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T19:10:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNb2RMcEhZRzVtVk92dkVmVHp3X2ZBMVJrbWV2aWlLNVlRREtUSUZpSHFpcTVvYTZYa1VybGNxaW1uUkZzbnVTZVRkYTQxYl9fa3JmTHZic2o5TDdUN3M5WlFiY0Y2RzRWMWRnWG9RcEdyOG5RQXFRNW9rXzJtNnljTHV3a0FNYmxFRUNqazAwZVZBT3habVVhRWRneGp5WGFrbVhUcXVGTUtUQQ?oc=5",
+     "title": "Kredit Bank Mandiri (BMRI) Tumbuh 16,5%, Lampaui Industri"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T11:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVm5vb1BKcXplVHZJTEYyNi1UVzVLdkxDT2tMN2UxQ3ZvRWQ3M0VkYWVQM2F2anFtNXo1QjJQQVZGeVVjYS05OG42Um03aTRXZHgwTlltV0JPRmlHME50dzRpczk0MmNuRTI2MlBUUFpjMy1EckNPcDhwX3U5RG5iag?oc=5",
+     "title": "Bank Mandiri (BMRI) Raup Laba Rp51 Triliun"
+    }
+   ]
+  },
+  {
    "id": "9b46db54c268",
    "title": "Bank Raya Raih Digital Banking Awards 2026, Perkuat Transformasi Digital",
    "category": "Makro",
@@ -937,36 +936,6 @@
      "time": "2026-12-10T16:39:00+07:00",
      "url": "https://www.idxchannel.com/banking/bank-raya-raih-digital-banking-awards-2026-perkuat-komitmen-hadirkan-inovasi-dan-transformasi",
      "title": "Bank Raya Raih Digital Banking Awards 2026, Perkuat Komitmen Hadirkan Inovasi dan Transformasi"
-    }
-   ]
-  },
-  {
-   "id": "be38d2b928ee",
-   "title": "Merdeka Copper Gold (MDKA) Hentikan Penawaran Obligasi Berkelanjutan V",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MDKA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T17:00:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQnducGs0Q0drRlZNUk1DeG40dUR3V2lxaGk2dXE0enJub0dyX2E3UkZmOXdkTmxFWkgyQTRZV2ozbUpnb3pId0NvX0Rhams2TmNJMW5aclBUd1k5V00xUEpwaTRZTzBQTWF0VHVLOTJINmFlUmhQbDJVWXpSbDU5VUozaUhGbGpTQzVRTVBveXlFTG5DSWZsU2pNUDhaRUZvMDNwbVNZTdIBnwFBVV95cUxOQXo5Y1UwVWViN1hvWUY2dUxuZUo0MEdMMDRkbnZkNVE4aHNEdDhzY0REZlhVaW51NE1OQ2lLcmU2dXcxVGduUi1jQXhTVjF0czZwdWRyeTFIQU5RY3JTbDN6ck03LXNrWi12Q1R4NGhCU0ZGTWlPNFZ1UF9zRTEtRWJZVWQxMVVkVHlvV3hERHJpUTFGeHp6RExMd2ROQU0?oc=5",
-     "title": "Merdeka Copper Gold (MDKA) Hentikan Penawaran Obligasi Berkelanjutan V"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T17:00:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQnducGs0Q0drRlZNUk1DeG40dUR3V2lxaGk2dXE0enJub0dyX2E3UkZmOXdkTmxFWkgyQTRZV2ozbUpnb3pId0NvX0Rhams2TmNJMW5aclBUd1k5V00xUEpwaTRZTzBQTWF0VHVLOTJINmFlUmhQbDJVWXpSbDU5VUozaUhGbGpTQzVRTVBveXlFTG5DSWZsU2pNUDhaRUZvMDNwbVNZTQ?oc=5",
-     "title": "Merdeka Copper Gold (MDKA) Hentikan Penawaran Obligasi Berkelanjutan V"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T11:56:35+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGJYdERqRmFvLXlWRjhud0ViRS1oZVExOFpVRzM3VDhGQ2hQVkFjZ0ozbG1CMlpIcXpHWVI5a3FzTUNjT0U4ZUJ2UEdMcGFhSlR1anYySHQxdTZOREhSNnRvd2x0enBjMkZzRnF0Ry1QbnhGQTM2emF2ai1iVjRGZEhoTGtodmswTUtyVzFCSDU1bXFGOUVQYV9oMVZsdENkc0hWbDVzc0RFQdIBogFBVV95cUxOclFXd2tFNGZaQ2M1SS1QSEhNekNiUzZzbGtaTHpWQ285OFAxR3VYdjNOV1pERmtoRElOTldNMTBjUkN3Z1pIMUNILVI5MWMwampYbG9PZGF6WmlZbmhzQk4wZVFFeWpGSlRyaHhvT2lFT1g4cktsWXZVbVBpWHRQQVh4UU1JUWRkMHFSZ2FsaTk1Z0FpaWFyY1VMemZKMU04aVE?oc=5",
-     "title": "Garap Tambang Bawah Tanah, Merdeka Copper Gold (MDKA) Gandeng JCHX Mining"
     }
    ]
   },
@@ -1053,36 +1022,6 @@
      "time": "2026-12-10T14:00:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYUZRM1UwZzRkcWJUUV9PMFJQQ01jSHdPb2RYUDd3cXlXb1ExQVg1RVhGWkhPSS1EOTFvNTFZWmc4ZlljMkdzbUV2WmFxVnNDeGJmSTkwOUtzVGl5LWtQUTlMU1pkeHVJbElpbGI4Y28xck5yeVNhbVhva054X2wxdDA0aE9LNEE3ejRWRmJpdWI3TTU5ZEJfSVAwMXE0UVhNVXE4dDBRR2xrWEZUZEpEOFNQUlZTT0pBZlcwZNIBmgFBVV95cUxQTEsySjFsSDE5NHM5all5Y3JKRTNDcS1ZZHdCXzJQclo4UFZtTXdPc0ExWmM4ZzNvdmttNTNacnBpdC0xNXdRSEJ5NVlxZE5KRUY3ZWFwTkdYZ1BCelp6aFlDdmt3WjlfU0xOaUt5U1daVDY5N3pCOUxqeExSX1hrUFNMdUptRmpSbWNjTUpDLUYtMloxUzV3X21B?oc=5",
      "title": "OJK Gandeng Perusahaan Efek dan Bank Kustodian Perbarui Data UBO"
-    }
-   ]
-  },
-  {
-   "id": "9096bc03d4e8",
-   "title": "Penerimaan Denda OJK Tembus Rp2,3 T, Terbesar dari Kasus DSSA Cs",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "OJK laporkan penerimaan sanksi denda 2026 mencapai Rp2,73 triliun, didorong pelanggaran pasar modal.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-09T16:59:22+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261209164821-17-792511/penerimaan-denda-ojk-tembus-rp23-t-terbesar-dari-kasus-dssa-cs",
-     "title": "Penerimaan Denda OJK Tembus Rp2,3 T, Terbesar dari Kasus DSSA Cs"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-09T16:59:22+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261209164821-17-792511/penerimaan-denda-ojk-tembus-rp273-t-terbesar-dari-kasus-dssa-cs",
-     "title": "Penerimaan Denda OJK Tembus Rp2,73 T, Terbesar dari Kasus DSSA Cs"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-10T08:35:59+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261210072803-17-792760/denda-jumbo-kasus-dssa-cs-rp21-t-sudah-masuk-rekening-ojk",
-     "title": "Denda Jumbo Kasus DSSA Cs Rp2,1 T Sudah Masuk Rekening OJK"
     }
    ]
   },
@@ -1955,6 +1894,22 @@
    ]
   },
   {
+   "id": "f5597db02901",
+   "title": "BEI Kaji IPO",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T16:57:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE12ZmxneXVGSUlHMGY2MjhkY1RzazV3UEZ3c29iRXV2WjZMRWpsbFAzOFQyNHdRTEZUOXJyaEVZaUxKNFFMa09aSFhoclJRUFN1dFRJZ0wxajNOZw?oc=5",
+     "title": "BEI Kaji IPO"
+    }
+   ]
+  },
+  {
    "id": "4aedb0a590e9",
    "title": "Yield SBN Nyaris Sentuh 8 Persen, Prospek Pasar Obligasi 2027 Dinilai Lebih Konstruktif",
    "category": "Aksi korporasi",
@@ -2325,18 +2280,18 @@
    ]
   },
   {
-   "id": "066e190026c5",
-   "title": "Trader Minyak Bagi Dividen Rp148 T, Untung Besar dari Perang AS-Iran",
-   "category": "Aksi korporasi",
+   "id": "aeea1d9501a3",
+   "title": "OJK Kembalikan Uang Manipulasi Saham Rp28,8 Miliar ke Investor",
+   "category": "Regulasi",
    "tickers": [],
-   "summary": "Trafigura, perusahaan komoditas Swiss, akan membagikan dividen US$8,05 miliar setelah mencatat laba bersih rekor US$8,3 miliar.",
-   "summaryFrom": "CNBC Indonesia",
+   "summary": "OJK mengembalikan uang investor yang belakangan rugi imbas praktik manipulasi atau goreng saham.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-09T17:00:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261209161243-17-792475/trader-minyak-bagi-dividen-rp148-t-untung-besar-dari-perang-as-iran",
-     "title": "Trader Minyak Bagi Dividen Rp148 T, Untung Besar dari Perang AS-Iran"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T16:59:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130342/ojk-kembalikan-uang-manipulasi-saham-rp28-8-miliar-ke-investor",
+     "title": "OJK Kembalikan Uang Manipulasi Saham Rp28,8 Miliar ke Investor"
     }
    ]
   },
@@ -2433,6 +2388,24 @@
      "time": "2026-12-10T13:20:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVVRCTmNMeXRpNGp0MFJLME9JQnd2cXlrS3YzaE9YcWxGcVF1U3FubGFqRmdJTnZlLVhZQ0otaHpzREpNNm5QZHcyendVVzJNVHcweGFlTE5pNjhIOHFERXVxbjlXQ2hKcmlkWDduYnhoYVhPX1RhUzJMVnZiYndhcXNUanFXbGtCOHl0QS1VaWVDOVUxcUdsclhKTkRiSnpUZmhwYjZlU01NUFRNYVRv0gGoAUFVX3lxTFBYLWI5UEZFOXEtWmNRVGtuT3pTc1dIcjg0V0VXT2QycEU4eXFpbFkxXy1hMU1YNVVZdVM0UWg2eGd1M05hTFNYcDhkSWlLMG9JdklVT0NMSnZYMWhlOEVYekZ6UGJmZERRVmdTWHUxaUw4TmxWY2NFcGYtUkQ4WFNja25rWmFrd3plblFwZjNHdUx5NTNQWExzMkJhdWZsUTNUaFU0NjVRQQ?oc=5",
      "title": "OJK Awasi Khusus 10 Perusahaan Asuransi dan Reasuransi, serta 9 Dana Pensiun"
+    }
+   ]
+  },
+  {
+   "id": "910d6726a61f",
+   "title": "Denda Jumbo Kasus DSSA Cs Rp2,1 T Sudah Masuk Rekening OJK",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "OJK memastikan dana sanksi denda lebih dari Rp2 triliun telah diterima dan masuk rekening.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-10T08:35:59+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261210072803-17-792760/denda-jumbo-kasus-dssa-cs-rp21-t-sudah-masuk-rekening-ojk",
+     "title": "Denda Jumbo Kasus DSSA Cs Rp2,1 T Sudah Masuk Rekening OJK"
     }
    ]
   },
@@ -2599,6 +2572,22 @@
    ]
   },
   {
+   "id": "cd6541e1b3e6",
+   "title": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T17:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/tumbuh-434-persen-penerimaan-devisa-pariwisata-ri-capai-usd587-miliar-di-kuartal-iii-2026",
+     "title": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026"
+    }
+   ]
+  },
+  {
    "id": "1851cf77a252",
    "title": "Krakatau Steel (KRAS) Dapat Diskon Utang US$ 128 Juta",
    "category": "Kinerja",
@@ -2717,6 +2706,24 @@
      "time": "2026-12-10T13:05:41+07:00",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9OYzdGVFkzZGY4em1ZblBzOXM0Mjg1Z2JIYmE2eEYzbTc0QmlfZkIwejhGWEtKU05QUXk1M2xUZ1RRX3d3ZUV4T1BNZW9QOUJFTFo2T3F1aldBWko5V2tSRVJ6dmFWVE54RVAxWmpmU2pRUjFPMEdNRTl2b3JnY1U?oc=5",
      "title": "Akumulasi Asing di Saham BBCA Kian Tebal"
+    }
+   ]
+  },
+  {
+   "id": "b528541c15f6",
+   "title": "Garap Tambang Bawah Tanah, Merdeka Copper Gold (MDKA) Gandeng JCHX Mining",
+   "category": "Kinerja",
+   "tickers": [
+    "MDKA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T11:56:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGJYdERqRmFvLXlWRjhud0ViRS1oZVExOFpVRzM3VDhGQ2hQVkFjZ0ozbG1CMlpIcXpHWVI5a3FzTUNjT0U4ZUJ2UEdMcGFhSlR1anYySHQxdTZOREhSNnRvd2x0enBjMkZzRnF0Ry1QbnhGQTM2emF2ai1iVjRGZEhoTGtodmswTUtyVzFCSDU1bXFGOUVQYV9oMVZsdENkc0hWbDVzc0RFQdIBogFBVV95cUxOclFXd2tFNGZaQ2M1SS1QSEhNekNiUzZzbGtaTHpWQ285OFAxR3VYdjNOV1pERmtoRElOTldNMTBjUkN3Z1pIMUNILVI5MWMwampYbG9PZGF6WmlZbmhzQk4wZVFFeWpGSlRyaHhvT2lFT1g4cktsWXZVbVBpWHRQQVh4UU1JUWRkMHFSZ2FsaTk1Z0FpaWFyY1VMemZKMU04aVE?oc=5",
+     "title": "Garap Tambang Bawah Tanah, Merdeka Copper Gold (MDKA) Gandeng JCHX Mining"
     }
    ]
   },
@@ -4212,54 +4219,18 @@
    ]
   },
   {
-   "id": "f517cbabe7f3",
-   "title": "Impor Batubara China Anjlok, Begini Dampaknya Bagi Saham GEMS, BYAN hingga ITMG",
-   "category": "Makro",
-   "tickers": [
-    "GEMS",
-    "BYAN",
-    "ITMG"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T18:55:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeVFkSDNvbVJIZ3JMMmNpODhpMGdKbVE2YXJWMDhjeVd3WEJVWVRUMXlSUGFNNjRqNVR3NVhweGdfM3VXMW1JNUNJMm4zTW5nOENKeVFVZVEwWFhnc1U1dzNHbEVjTXQ0a0xSOUs5dTE3MmY5YVoxb2c5bE9xaHlldDRyaTBGVGp2aUY1NjZiOTRWbXA0WHdLUXhucDhXVjhwRzRodV9NWEJZdlBOdEdtcDQtQdIBqwFBVV95cUxNS1hLc3JLMnVaRWhjRkF2YV9EVDJma2JNOXJlTWtVc3gtSzZKbXVQaUpkb09Nd3NTeVoyd2VUNElDQVlPWFdmV3FuYVZONUJtMHMzZWRVVzZNLXJSbXB6RF9nNHVOa3otQlh3NkQxVDlubmpKemVCOVhpajNCMlFzVW53RFVZeVYyWFRrcFVRYS1OTDhjQk0yOGRTZ0dnck9Ld0RVOGk1ekJHMGM?oc=5",
-     "title": "Impor Batubara China Anjlok, Begini Dampaknya Bagi Saham GEMS, BYAN hingga ITMG"
-    }
-   ]
-  },
-  {
-   "id": "d407f2ef2be8",
-   "title": "Pertumbuhan Investor Perlu Diimbangi Penguatan Literasi Keuangan",
+   "id": "9713a5dc3c76",
+   "title": "Bank Mandiri: Risiko Geopolitik hingga Suku Bunga Tinggi Masih Bayangi 2027",
    "category": "Makro",
    "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "summary": "Bank Mandiri: Risiko Geopolitik hingga Suku Bunga Tinggi Masih Bayangi 2027. Foto: Bank Mandiri.",
+   "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-09T18:51:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZ215UUo3SXJZRmpBdTdvME9TRmZ6VW9uNVZGR243M2lBYTZQTTNNZnkwX3I5eFMzUTlfeEo0Mk1UTG5hdmp4VzlscUdrQTh6WFFzby0yMHZ3a1NzRW9fTWhkSnZKUjRlQThwdUh2aUhOc3J4YmhJOU9NbTFxYW9hMmoyX2oxQ1BoQmVRSWpJYllxcEgtclRTNHlFTTdKdXZh?oc=5",
-     "title": "Pertumbuhan Investor Perlu Diimbangi Penguatan Literasi Keuangan"
-    }
-   ]
-  },
-  {
-   "id": "b77328c05eaf",
-   "title": "Upaya Bank BSN Dorong Program Keberlanjutan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-09T18:50:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQi0tXzc1TDFPMU1IZll0SkxLYzBKY2VTU25zOVFPSDBmcllWNWZjeG5ONU5IUmI3T0VKa1lYa3pqUFBLMlNuTl9DSmx5amhrQk00VzhvVVpMTVlrY1JDOTVuR19FMThVTG9CSWJSVm50bHlCYjlRZllzNzR5TjRBRkRpVFo?oc=5",
-     "title": "Upaya Bank BSN Dorong Program Keberlanjutan"
+     "media": "IDX Channel",
+     "time": "2026-12-09T19:00:00+07:00",
+     "url": "https://www.idxchannel.com/banking/bank-mandiri-risiko-geopolitik-hingga-suku-bunga-tinggi-masih-bayangi-2027",
+     "title": "Bank Mandiri: Risiko Geopolitik hingga Suku Bunga Tinggi Masih Bayangi 2027"
     }
    ]
   }
