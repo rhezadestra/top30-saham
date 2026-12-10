@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T15:57:52+07:00",
+ "updated": "2026-12-10T16:00:52+07:00",
  "window": {
-  "start": "2026-12-09T15:57:52+07:00",
-  "end": "2026-12-10T15:57:52+07:00",
+  "start": "2026-12-09T16:00:52+07:00",
+  "end": "2026-12-10T16:00:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 256
+   "items": 255
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 98,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -597,40 +601,6 @@
    ]
   },
   {
-   "id": "232788e30715",
-   "title": "OECD, ADB, dan Bank Dunia Kompak Revisi Naik Proyeksi Ekonomi RI 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T15:58:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjR3T0VHc3FxV1JjOGFWMGFyYnMwQnh1UkJFcHF3MW9DcEV2WHFiMGJ1N2tNMWpKWDhYczVRRU02MG9Ldl9iNmhUTWxVVUdGcFlHdjQxamdBZGswV1d4cTdZblVRQlkwaFRZWDNnbnIyWDByU0N1N0ZtalR0U0pZWFBRN21qcU9MYW9ibTV2b0xFRFFBN1B6SXpJaVlTaGkxN1BjVNIBngFBVV95cUxNQ2hMbHFyTHFab2p6U1BrRktROG5iUk9sVGVIZTBFLThPc1N2OTJqR2Y0cU1rNGRkNlVlQWltQXo0ZmRYSlk1cmdBaW41azdCbTlXRjNYRndtbGFlbzZoeTBzTVFfd1ZFQ3RXMk5ITnZhMll4OHJiYWRXNXZ5WHRQNk8zOTZ3SjBOYUluVEhJYWRMU3gzN21OTGh1R1F4dw?oc=5",
-     "title": "OECD, ADB, dan Bank Dunia Kompak Revisi Naik Proyeksi Ekonomi RI 2026"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T19:40:31+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZ3BjdFpmOWV4dkFlVnhJaWRJN1dRRGdGc21SMVM4WmNGTXpsWThuVlpxN3V3MnN1My02WU5raGF1dW5RbUlxNjExeFB5bW4zaGEtSzQ4SEZuX2VaQmhJbXVmTXA3UnZiYmpGc1VlWHI4NHRGeVE2TElZZDFHV2s4ZkNCcVF5cTVsRDk4ZzdkYUd4LUZXWWhUTDIzZ3ZvNG9nMzFrdllOZ2tfaDJ1LU5qUnlLSmxxYmh6QzFDSmhpZVN6Zw?oc=5",
-     "title": "Daftar Proyeksi Pertumbuhan Ekonomi RI 2026 dan 2027 dari Bank Dunia-OECD"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T11:13:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVGl3eVF6VDgydnBnM05tVW5ncnc1aS1SSU5YR0l1Q2p4MDcxc2xiVm5WcXFNYkVrcE9aRVBmZ0laamNVbkQ2aEozVnQ4eTlpNno1ZFF6VjBHQ3RpV18zUW5LeDVTQmRRazd0NWtuaDE1TDluckx3el84ZzJHTG81cnhlYmpuak44RG5nQ0NWLU5QaHY4TE1INHdEQjBxWmVoSUhlM1Y5TjVUcDBkYWtTODZOa2JDQmdJcUl3ZDZub9IBxAFBVV95cUxQRldHYjhGeUdQdUNzUEdNSFdOdkljbDBHVTVfcWQ5MHRnR0toWm05SDl1TGV2YlVGc1lFWlBoMTVnZFI0bEFpeXFYbDNOWEp4MllxaWJqaXhBLXcycU9tUm1XbC1KdjdCMDh4bEpOcWRTWl9NNWVrbTZ1V0ZLLU1hWmFoUnpuRnJyMXVuaDFZZ2JpUndPS3NTN2hESmJPeXhGaGF6OGtNOUlhLWVZMzZBV2Y2aU1UMVJORFI3RG1OVzAyanVB?oc=5",
-     "title": "ADB Kerek Proyeksi Pertumbuhan Ekonomi RI Jadi 5,4 Persen di 2026, Bank Dunia 5,3 Persen"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T14:40:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxONzNRLXhvYTBWT1E2TU9ObXZYUkE4RFBvT08yRS1tYTBQVHAwdUR4SjB4NnYtbFdvajF2R2Vhdk42eFFmOThib3U2ZGZwUVNCU1VvWHhyRk5wNXJMRG9sb1JGQUdwUXJLNWVpR1Q1clYzOGpPeGxfdlhhRTVzQnNKVHYzMGg2VHdFQXJWTW5vMWJ5YU9GMzBmb01idk00SVFaRkRENWdBaGdiLUdhT3cxUjlwcHpNSUd4SVM4SVlyR0U4MVVld3I1cDF0V2wwVzViWHc?oc=5",
-     "title": "Respons Pemerintah Atas Proyeksi ADB dan Bank Dunia, Pertumbuhan Ekonomi RI Dipatok 5,4%"
-    }
-   ]
-  },
-  {
    "id": "e375b64e2d3f",
    "title": "Sentimen Bursa Asia Menguat usai The Fed Kerek Suku Bunga Acuan",
    "category": "Makro",
@@ -767,6 +737,34 @@
      "time": "2026-12-09T22:28:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVk1xN0ZQeWt5M2NrUEdXSzhVYlgyTTFXcDNyQXpmSU9SQlh3dEE1NVZKc3ZRLTBjNjdxbThTT3NadHRjbFhXZVdwX3p0aXhiODA1dGU1Y0pjOEFTNHp5TnB4S3VTYXlIUjZ3eHo1U3Rxa0o0Mmt5YUhxVHd1RjFJbHZPWF9wMEhVZUJDQUJTaGlLMWJ4S2tvbi1QOHhNQkhzaXd2MlJvTE5YUnN3a3MxeXlKNjNLQdIBuwFBVV95cUxQSGgtNG54aXFLWWx3ZnBOSTZWdzN4OWlaNlE5ZDRpdGtoTFpwWEZROWRYN0I0anJRbjdxMmVvclN5Sk1mcF9nNUEwRmk4ZWk2QldCSGNER3Vla2I5OUxtVkFNOEhnMGxjdGNnZEpQeDktTnRtNlRqZWluTFN6enBaQUk4dTdTSmlpVW5wUk1pdU1jdmtIQUlnUmw3VWVLYzg5RXd0NHFRd3piMHkxNVBtb0tBQXBjSVFEbzFj?oc=5",
      "title": "Tak Hanya Mobil Listrik, Pabrik CATIB Produksi Baterai untuk Motor hingga Kapal"
+    }
+   ]
+  },
+  {
+   "id": "ce1f0aa3f467",
+   "title": "Daftar Proyeksi Pertumbuhan Ekonomi RI 2026 dan 2027 dari Bank Dunia-OECD",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T19:40:31+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZ3BjdFpmOWV4dkFlVnhJaWRJN1dRRGdGc21SMVM4WmNGTXpsWThuVlpxN3V3MnN1My02WU5raGF1dW5RbUlxNjExeFB5bW4zaGEtSzQ4SEZuX2VaQmhJbXVmTXA3UnZiYmpGc1VlWHI4NHRGeVE2TElZZDFHV2s4ZkNCcVF5cTVsRDk4ZzdkYUd4LUZXWWhUTDIzZ3ZvNG9nMzFrdllOZ2tfaDJ1LU5qUnlLSmxxYmh6QzFDSmhpZVN6Zw?oc=5",
+     "title": "Daftar Proyeksi Pertumbuhan Ekonomi RI 2026 dan 2027 dari Bank Dunia-OECD"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T11:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVGl3eVF6VDgydnBnM05tVW5ncnc1aS1SSU5YR0l1Q2p4MDcxc2xiVm5WcXFNYkVrcE9aRVBmZ0laamNVbkQ2aEozVnQ4eTlpNno1ZFF6VjBHQ3RpV18zUW5LeDVTQmRRazd0NWtuaDE1TDluckx3el84ZzJHTG81cnhlYmpuak44RG5nQ0NWLU5QaHY4TE1INHdEQjBxWmVoSUhlM1Y5TjVUcDBkYWtTODZOa2JDQmdJcUl3ZDZub9IBxAFBVV95cUxQRldHYjhGeUdQdUNzUEdNSFdOdkljbDBHVTVfcWQ5MHRnR0toWm05SDl1TGV2YlVGc1lFWlBoMTVnZFI0bEFpeXFYbDNOWEp4MllxaWJqaXhBLXcycU9tUm1XbC1KdjdCMDh4bEpOcWRTWl9NNWVrbTZ1V0ZLLU1hWmFoUnpuRnJyMXVuaDFZZ2JpUndPS3NTN2hESmJPeXhGaGF6OGtNOUlhLWVZMzZBV2Y2aU1UMVJORFI3RG1OVzAyanVB?oc=5",
+     "title": "ADB Kerek Proyeksi Pertumbuhan Ekonomi RI Jadi 5,4 Persen di 2026, Bank Dunia 5,3 Persen"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T14:40:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxONzNRLXhvYTBWT1E2TU9ObXZYUkE4RFBvT08yRS1tYTBQVHAwdUR4SjB4NnYtbFdvajF2R2Vhdk42eFFmOThib3U2ZGZwUVNCU1VvWHhyRk5wNXJMRG9sb1JGQUdwUXJLNWVpR1Q1clYzOGpPeGxfdlhhRTVzQnNKVHYzMGg2VHdFQXJWTW5vMWJ5YU9GMzBmb01idk00SVFaRkRENWdBaGdiLUdhT3cxUjlwcHpNSUd4SVM4SVlyR0U4MVVld3I1cDF0V2wwVzViWHc?oc=5",
+     "title": "Respons Pemerintah Atas Proyeksi ADB dan Bank Dunia, Pertumbuhan Ekonomi RI Dipatok 5,4%"
     }
    ]
   },
