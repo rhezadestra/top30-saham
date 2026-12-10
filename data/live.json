@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T15:00:11+07:00",
+ "updated": "2026-12-10T15:03:11+07:00",
  "window": {
-  "start": "2026-12-09T15:00:11+07:00",
-  "end": "2026-12-10T15:00:11+07:00",
+  "start": "2026-12-09T15:03:11+07:00",
+  "end": "2026-12-10T15:03:11+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 261
+   "items": 192,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 104
+   "items": 72,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1205,6 +1211,28 @@
    ]
   },
   {
+   "id": "e4206b02ee64",
+   "title": "OJK Terbitkan POJK Nomor 21 Tahun 2026 tentang Penilaian Tingkat Kesehatan PVML",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T14:46:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcXRMc2dpS2lGNndCV1BFM3k2X0UycVZqeDllenRERERzR0hxWnl2bktjaFZfc09hWFBMajEwcTZOTzFmV1AtR2ZvLUhtLWIwejdZU3B2X3lTd05aUWl6SGRLX3YyYS1SUDQwMURfQ2VFUkx6YWZUbC1wMWRvdWNQeVJ5VHV2ajBpWE55THFvYndyNjNSM1VqMzdoV1NLeXg2U3Y2ZDBkOHVQR0s2ZHQzR0wwVnLSAa4BQVVfeXFMT2Zrcko3Wmkyb1B1OVJKakczUUNyb0tMQURhVF9LOUFqMVh5RkJRNlllNTlVT3ZiX0RkSXRQMXQwZ25XVUNLOWRSMWtodFBnVmcxVGx4RzE2RTN2NExjbzk3cjhhRl9vbHpyVFdSb1p5aUFUcTRVcXMyZXc0LUxfbkZwdDJLMlhnRWVkM0tucmRyYS11OHJ6akMtMHF4a2RNbWRQOWJ3R015S0V2OUNB?oc=5",
+     "title": "OJK Terbitkan POJK Nomor 21 Tahun 2026 tentang Penilaian Tingkat Kesehatan PVML"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T14:46:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcXRMc2dpS2lGNndCV1BFM3k2X0UycVZqeDllenRERERzR0hxWnl2bktjaFZfc09hWFBMajEwcTZOTzFmV1AtR2ZvLUhtLWIwejdZU3B2X3lTd05aUWl6SGRLX3YyYS1SUDQwMURfQ2VFUkx6YWZUbC1wMWRvdWNQeVJ5VHV2ajBpWE55THFvYndyNjNSM1VqMzdoV1NLeXg2U3Y2ZDBkOHVQR0s2ZHQzR0wwVnI?oc=5",
+     "title": "OJK Terbitkan POJK Nomor 21 Tahun 2026 tentang Penilaian Tingkat Kesehatan PVML"
+    }
+   ]
+  },
+  {
    "id": "41ceb84e891c",
    "title": "OJK Gandeng Perusahaan Efek dan Bank Kustodian Perbarui Data UBO",
    "category": "Regulasi",
@@ -2121,22 +2149,6 @@
      "time": "2026-12-10T14:55:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMVF2UEk5clJpaGVRSzEyX19MZlN0OE1uc3loTzBqOW10T2txeFRLYWRXMlBzdWd2NGRQaC1YV2hXVmQzY2RFVG8yQW5hc0JJeldWaWI2OGNNM2ItMkphLXpQUjA4Sy1tMGhPc055YjNiTjBlbFNyUXQzYjE2YmFGWUplSF9CcDFfS2xiSkU1ckdMQk9GV2V3azN5T0gyZHV2WHZ0elUtTV9NanAxRkxUSGQ0OHg?oc=5",
      "title": "Digitalisasi Makin Pesat, OJK Ingatkan Ancaman Serangan Siber"
-    }
-   ]
-  },
-  {
-   "id": "e4206b02ee64",
-   "title": "OJK Terbitkan POJK Nomor 21 Tahun 2026 tentang Penilaian Tingkat Kesehatan PVML",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T14:46:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcXRMc2dpS2lGNndCV1BFM3k2X0UycVZqeDllenRERERzR0hxWnl2bktjaFZfc09hWFBMajEwcTZOTzFmV1AtR2ZvLUhtLWIwejdZU3B2X3lTd05aUWl6SGRLX3YyYS1SUDQwMURfQ2VFUkx6YWZUbC1wMWRvdWNQeVJ5VHV2ajBpWE55THFvYndyNjNSM1VqMzdoV1NLeXg2U3Y2ZDBkOHVQR0s2ZHQzR0wwVnLSAa4BQVVfeXFMT2Zrcko3Wmkyb1B1OVJKakczUUNyb0tMQURhVF9LOUFqMVh5RkJRNlllNTlVT3ZiX0RkSXRQMXQwZ25XVUNLOWRSMWtodFBnVmcxVGx4RzE2RTN2NExjbzk3cjhhRl9vbHpyVFdSb1p5aUFUcTRVcXMyZXc0LUxfbkZwdDJLMlhnRWVkM0tucmRyYS11OHJ6akMtMHF4a2RNbWRQOWJ3R015S0V2OUNB?oc=5",
-     "title": "OJK Terbitkan POJK Nomor 21 Tahun 2026 tentang Penilaian Tingkat Kesehatan PVML"
     }
    ]
   },
