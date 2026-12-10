@@ -1257,6 +1257,8 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
 .km-stat b { font-size: 15px; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
 .km-state { padding: 20px; color: var(--text); display: grid; gap: 12px; justify-items: start; }
 .km-skrow { padding: 12px; display: grid; gap: 8px; }
+.km-src { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.km-src a { color: var(--accent-blue); text-decoration: underline; text-underline-offset: 2px; }
 .km-note { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
 @media (max-width: 599px) {
   .km-row { grid-template-columns: minmax(0, 1fr) 52px auto; gap: 8px; padding: 8px 10px; }
@@ -4054,7 +4056,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       '<div class="km-pxrow"><span class="km-big">' + kmMoney(it.price, it) + "</span>" + kmPct(it.changePct, "km-badge") + '<span class="km-vs">vs previous close</span></div>' +
       '<div class="mc-seg km-rng" role="group" aria-label="Chart period">' + KM_RNG.map(([k, a]) => '<button type="button" data-km-rng="' + k + '" aria-pressed="' + (km.range === k) + '" aria-label="' + a + '">' + k + "</button>").join("") + "</div>" +
       '<div class="km-chart" id="km-chart">' + (h ? "" : '<span class="sk" aria-label="Loading chart"></span>') + "</div>" +
-      '<div class="km-stats">' + stat("High " + kmRngLabel(), vals.length ? kmMoney(Math.max(...vals), it) : "–") + stat("Low " + kmRngLabel(), vals.length ? kmMoney(Math.min(...vals), it) : "–") + stat("Unit", esc(kmUnit(it))) + "</div>";
+      '<div class="km-stats">' + stat("High " + kmRngLabel(), vals.length ? kmMoney(Math.max(...vals), it) : "–") + stat("Low " + kmRngLabel(), vals.length ? kmMoney(Math.min(...vals), it) : "–") + stat("Unit", esc(kmUnit(it))) + "</div>" +
+      (/^https:\/\/tradingeconomics\.com\//.test(it.url || "") ? '<p class="km-src">Source: <a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Trading Economics · ' + esc(it.name) + " ↗</a></p>" : "");
     if (h) kmDraw();
   }
   // Grafik garis: satu sumbu Y, gridline horizontal tipis, area fill 10%, tooltip.
