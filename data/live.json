@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T16:24:52+07:00",
+ "updated": "2026-12-10T16:27:53+07:00",
  "window": {
-  "start": "2026-12-09T16:24:52+07:00",
-  "end": "2026-12-10T16:24:52+07:00",
+  "start": "2026-12-09T16:27:53+07:00",
+  "end": "2026-12-10T16:27:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 251
+   "items": 250
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 85
+   "items": 86
   },
   "IDX Channel": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 111
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -2587,24 +2590,6 @@
    ]
   },
   {
-   "id": "09b8402d6806",
-   "title": "OJK Serahkan Tiga Tersangka Manipulasi Perdagangan Saham ARTI ke Kejari",
-   "category": "Regulasi",
-   "tickers": [
-    "ARTI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T16:26:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRjZDbXF0ckluN3FsQ3NCMXhaV3RKeUJSc0RSeGJFeXNWTjc0MEU3ZjY0N2dhdjlmZUE4clhsSGZOb3V4V2lPQVFVRTlOS0lKbTZuYnNReEhnV3poTVFYYUxTb3ZXYzF4UXNJV1ZyLXNUVVVyaGVKemhBZFFsX1Y4cUZ2c0hFVmljcEt1Z2x2d012bXNrOXpDYkhYY0N1d3NNNFBsa1RuazUyUdIBowFBVV95cUxPNVEyNUN1aHQ5YUlTa3A5dDlPTFM0X29KMV9yd0JaVHl6b3VNQ0ppb0QwdmI4dlBTN3hwaFBnOFdjUGd6cWhxOEt3ckpTNEg1NzY5dE4tbE9LRE44a1JDdktySzdGWVFmSU16UTRsV0xGMVhId2hLcXVIbTFqMTllT2hONzBMMHJ3VVVBRVY4cTB5eXJuQXIzamhJRFdGRlhfdFJ3?oc=5",
-     "title": "OJK Serahkan Tiga Tersangka Manipulasi Perdagangan Saham ARTI ke Kejari"
-    }
-   ]
-  },
-  {
    "id": "3c74e130046d",
    "title": "Krakatau Steel Bidik Produksi Baja 103.000 Ton per Bulan pada 2027",
    "category": "Kinerja",
@@ -4246,6 +4231,26 @@
      "time": "2026-12-09T19:05:47+07:00",
      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUjlDWU1HN0xlNUhPb2ZESGFIRzU1QlRxdHdvcjRsODZpc3BaSTdJaGJoVTVXcWFxZUtrLTFtOE96QUpoeVRtSGZVWnl6dXhPdW9PY2xZRjdCR294bEFoRWdUVmJWMmhjenNGQUtlVTFjWUpSLUVzQnQ3NW1PSHZTR9IBekFVX3lxTE5KbkQ5dm1HaVdPRl9iMGdVZW15Q0cybVZ4WUE0dlR1Wnl2cmdGUDRlUEVVbEU5Mzk0MUtkUUZPWkU2bURFMEVoamdOVks1ckNTelNFVk5qZVdYbFdSdDJRNHVwc2RtT2NEUnFrSXV1SThfeEhDdDkzaGFn?oc=5",
      "title": "Bank Mandiri Soroti Tantangan Likuiditas"
+    }
+   ]
+  },
+  {
+   "id": "f517cbabe7f3",
+   "title": "Impor Batubara China Anjlok, Begini Dampaknya Bagi Saham GEMS, BYAN hingga ITMG",
+   "category": "Makro",
+   "tickers": [
+    "GEMS",
+    "BYAN",
+    "ITMG"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T18:55:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeVFkSDNvbVJIZ3JMMmNpODhpMGdKbVE2YXJWMDhjeVd3WEJVWVRUMXlSUGFNNjRqNVR3NVhweGdfM3VXMW1JNUNJMm4zTW5nOENKeVFVZVEwWFhnc1U1dzNHbEVjTXQ0a0xSOUs5dTE3MmY5YVoxb2c5bE9xaHlldDRyaTBGVGp2aUY1NjZiOTRWbXA0WHdLUXhucDhXVjhwRzRodV9NWEJZdlBOdEdtcDQtQdIBqwFBVV95cUxNS1hLc3JLMnVaRWhjRkF2YV9EVDJma2JNOXJlTWtVc3gtSzZKbXVQaUpkb09Nd3NTeVoyd2VUNElDQVlPWFdmV3FuYVZONUJtMHMzZWRVVzZNLXJSbXB6RF9nNHVOa3otQlh3NkQxVDlubmpKemVCOVhpajNCMlFzVW53RFVZeVYyWFRrcFVRYS1OTDhjQk0yOGRTZ0dnck9Ld0RVOGk1ekJHMGM?oc=5",
+     "title": "Impor Batubara China Anjlok, Begini Dampaknya Bagi Saham GEMS, BYAN hingga ITMG"
     }
    ]
   }
