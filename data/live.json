@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T05:56:15+07:00",
+ "updated": "2026-12-11T06:02:16+07:00",
  "window": {
-  "start": "2026-12-10T05:56:15+07:00",
-  "end": "2026-12-11T05:56:15+07:00",
+  "start": "2026-12-10T06:02:16+07:00",
+  "end": "2026-12-11T06:02:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 268
+   "items": 79,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +58,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
-   "items": 161
+   "items": 157
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -311,6 +316,12 @@
      "title": "Kenaikan Suku Bunga The Fed Menguji Daya Tarik SBN"
     },
     {
+     "media": "Kontan",
+     "time": "2026-12-10T14:37:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWEZCbDJhaTNjcl9jcnB5bUxGalRZTVFlUDgyaTBMQVJOTjdSTFRsZ1pXNXoyYlpRSDBTQlAxQS1sMnZBbzFNSEhYc2pWUXVrcDlEdWg5c0phRWhwMlZmVDNXWFlBa0hJSDljVlVSa3hHM3ZfSjY2S0FmUzhzMFFXbFhiWV9ndGxUQ01BTlhDckpkSEQzMjZPdUFWM0ppcEh2SUlRcjd2dU5wcEwwR1lYMUtR0gGqAUFVX3lxTFBPZ1BMWTd1THZHSzNPSmJkYkdaVk5sNGZ3bFpkN0pKR3oteGNmbHhBWWUyQkJsMEZlVF9wODBnYlJTTlltTDkyOVNHM0VkTjZLVFp3eFVOM19yeldQemNlNk12RW5jVFA2VjhlY19uRk1JSVNrRndZNlRWdkF6TVEwTENvdmEtcm4xUzVJNUcyTTNZNkphUFdURVZHUUhYbVpxN1VldlgwZ3NR?oc=5",
+     "title": "The Fed Diproyeksi Naikkan Bunga 50 Bps pada 2027, Ini Risiko bagi Ekonomi RI"
+    },
+    {
      "media": "CNBC Indonesia",
      "time": "2026-12-10T15:15:54+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261210135738-19-792917/ikuti-the-fed-bank-sentral-uea-naikkan-suku-bunga-acuan-25-bps",
@@ -327,40 +338,6 @@
      "time": "2026-12-10T17:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWjRLV2RJcjRjLThFYnh6clZ6cU9LRzZtRUhweEhmZDYxcGRMbW9EckllNFg1U3JLbS1EZFgtUWVQbFNhaHVXYkFwMlh4VE1jS05wS29iVmotdEFicHlZcVNkR3dkN2NNbHR4RGw0bjFtaTZDeEZKMFFkSnpSTmRJOVF5aVo2UktDTkVGMENQZ29RdWFPRzgyZ3RDQ0VULXE2M1I2bVBtNkJ4QdIBrwFBVV95cUxNMDUyU0drd09XTzd4bl9ONGllNzJfUjBzcVpSdzdFckpYX0VlMU80WHZxUDdyX1hQOGZ1TkY2MV9uelA5RlhFWjQyRWtfZ21NNDh0dkYtRk9vZ2V5eDJKbUEtM2YtbjBiRmEzcjJGUWRKUnI1aWowdWlhNktxQXRSQkRUU1BodEVxUTVwdFN2ZG9RQjBud1FvNDJONnJEOEtZUUh3Vm9IN2xGSmQwVllj?oc=5",
      "title": "Kemenkeu Sebut Naiknya Suku Bunga The Fed 25 Bps Sudah Diantisipasi"
-    }
-   ]
-  },
-  {
-   "id": "d3906edbc1db",
-   "title": "The Fed Naikkan Bunga jadi 4,25%, Sinyal Apa bagi Ekonomi AS?",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bank sentral AS, The Fed, pada Rabu (9/12) waktu setempat memutuskan untuk menaikkan suku bunga AS sebesar +25 bps ke kisaran 4–4,25%, sesuai ekspektasi konsensus.",
-   "summaryFrom": "Stockbit Snips",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T06:00:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONmx0TEJudmZ0ZGhSdk1xUzBBQ0FIMDNtTXVFaFBhNVJ6V3VYVVlTOEdBbmtPZXVidG5yYy0xY0p2X1VUeWVFZEVqSmVhVmQ3Vk0tbWNGbTBLbmVYRkViZncydmNsSFVFMWFqZmUtWS1kanBGSFJJYnEtYXZaSU52dlhSZmhiUnk1cV9jSXNoX3lhV0FIN29PbkpfNjZUOU90cTdrcEs0enl2d29QR1RF?oc=5",
-     "title": "The Fed Naikkan Bunga jadi 4,25%, Sinyal Apa bagi Ekonomi AS?"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T06:00:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYnUxN0ZfY2twcGNFYmc1LW9faDhLNEZqWE1BYTVneW5ZLUR2ZnppMGQxRUhXS3ZaT0UxNUpKTkdQNlJlMU83X3dZT0pOMHY1VnYtdjdnM2dJOGFDM0V3NkdpeURuSjlKcFppUDZ1TnRMYTU3T0JVVnN3QThjcDMyUGo1aHNHVVc1Ujdjckt5YUhKeUlUME9Zc3VxRUk5M0ZMTkdEUS1oN0tJWnJOeGc?oc=5",
-     "title": "Bunga The Fed Naik ke 4,25 Persen, Ini Proyeksi Ekonomi AS"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T07:15:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNDNTU2xud2tkbmkzVFpIQlUwNzBEOVF1TlptVmNiY0ZJWm1XdGI2RV9MOUw4TVU2enU4ZGdQMjlwTmtZdjVlSEg2MktfYzVrR3hKWUhnRldKZTl1eE9qZ0Q0Zy1IamFPMFI5R3ZpRGY2MnRWM2ZTVE4wVFF4RVBuNWJybEN6dEtrVnRqeUVTMjZEQndxV3liZGFJMm9Ma2JmcGZ0bUxYNDJaOTUzNkhsUFhkdGJaWTN1d21yOExubw?oc=5",
-     "title": "Proyeksi Gubernur BI soal Bunga The Fed Mulai Terbukti, Cek Perkiraannya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T14:37:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWEZCbDJhaTNjcl9jcnB5bUxGalRZTVFlUDgyaTBMQVJOTjdSTFRsZ1pXNXoyYlpRSDBTQlAxQS1sMnZBbzFNSEhYc2pWUXVrcDlEdWg5c0phRWhwMlZmVDNXWFlBa0hJSDljVlVSa3hHM3ZfSjY2S0FmUzhzMFFXbFhiWV9ndGxUQ01BTlhDckpkSEQzMjZPdUFWM0ppcEh2SUlRcjd2dU5wcEwwR1lYMUtR0gGqAUFVX3lxTFBPZ1BMWTd1THZHSzNPSmJkYkdaVk5sNGZ3bFpkN0pKR3oteGNmbHhBWWUyQkJsMEZlVF9wODBnYlJTTlltTDkyOVNHM0VkTjZLVFp3eFVOM19yeldQemNlNk12RW5jVFA2VjhlY19uRk1JSVNrRndZNlRWdkF6TVEwTENvdmEtcm4xUzVJNUcyTTNZNkphUFdURVZHUUhYbVpxN1VldlgwZ3NR?oc=5",
-     "title": "The Fed Diproyeksi Naikkan Bunga 50 Bps pada 2027, Ini Risiko bagi Ekonomi RI"
     },
     {
      "media": "Stockbit Snips",
@@ -1305,30 +1282,6 @@
    ]
   },
   {
-   "id": "55f131b9c8c6",
-   "title": "Pengumuman Penting ADRO",
-   "category": "Kinerja",
-   "tickers": [
-    "ADRO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE02SHlsVDBuLTZqQXl1WkJGLTFNMjFPWnVibElLdmFZdHVMeVBQVEVjcmdKd2NVbVpNZnRJS1p5VW94RGp0RDNwY1diQ0RNVHcwTWRFaUQ5RzVCTWk2b0pqbEJnS3RmUm5f?oc=5",
-     "title": "Pengumuman Penting ADRO"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T05:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaS1qbkZFSVFyOERLY1UzbWVNNmZHSFltUTUxZWhVNVE0NVRIcmNVakhzeWZRd1haNnh3NV9CZjV6eFZ4OVpMa1dqUmEtTlNudDhEWmIxQ3VoZjRmQ1ZzLTFlbmpDVzhkLW9TM2FfaUJFWktSQkI5TVRMMktqejgzMGUwLVctSG9hRzZxYVEwbGhnbGw1b3VkRC1xbHBqaU5oTzd6Y3VB?oc=5",
-     "title": "BERITA POPULER: Kabar Penting ADRO hingga Andry Hakim Serok Saham IDEA"
-    }
-   ]
-  },
-  {
    "id": "cd6541e1b3e6",
    "title": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026",
    "category": "Kinerja",
@@ -1975,28 +1928,6 @@
      "time": "2026-12-10T06:31:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaEtMR3pJZDQ2TjhaT3BWaGFEQXpiZXpuUDdZM3puZ0hpZTdHNHkzZnh3aTFLSUVob0RqRFF3bENOak1pZFFlRFVCZ0NVUkhMYUlfZEozUTg4OHFnamVaWmw2azhlV1dXaVZrZG1MSlRQWGFiR083c1lnckFzZ2JKRVFjNDhnNnVXWGpkZlJteHZFZngyeUJLRWx4WVV2V1VwTlZBbHpWeExmaHMtUnVTSDZWVzNYZw?oc=5",
      "title": "Lo Kheng Hong Tambah Koleksi Saham ABMM Saat Harga Batubara Menguat, Ini Prospeknya"
-    }
-   ]
-  },
-  {
-   "id": "e9df455b0f97",
-   "title": "Tak Terima Email Desakan Trump, Warsh Pastikan The Fed Independen",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Gubernur Federal Reserve (The Fed) Kevin Warsh mengatakan dirinya tidak menerima pesan dari Presiden Amerika Serikat (AS) Donald Trump.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-10T06:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130229/tak-terima-email-desakan-trump-warsh-pastikan-the-fed-independen",
-     "title": "Tak Terima Email Desakan Trump, Warsh Pastikan The Fed Independen"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-10T06:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130229/tak-dapat-email-desakan-trump-warsh-pastikan-the-fed-independen",
-     "title": "Tak Dapat Email Desakan Trump, Warsh Pastikan The Fed Independen"
     }
    ]
   },
@@ -2733,6 +2664,24 @@
      "time": "2026-12-11T05:05:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWkhQNnh5SE5xcmNqWEpmUkFHNlBLYVlVUlNtZy0wZjlqY2xLTzVsYzVteU0tSDNVOC0zUFlFUXNjOFYxeE9UajlmYTl3cFV1enhrd0JoMUhmYzYtZ1g3akNJTU9CenNzY0toM3FTa2xKTzlIRHNSQTJkclVkYjN5NTVDU1pGelRCYUpSWmdjcHFtdmxkNWQ3eHRPLWZXTXMtVGfSAZsBQVVfeXFMT0N0Wms3cG9MSWo0QnNSZjI2ZlN2R1NJbm55Y0pneDgyUklYc2xIVFBuc010aDMtbnFMMWJ1bV84TldpMUJubW1HMWk2RHZ0QkFVWWxrbWhndjdXZ1Fnb2NuR3hfNHNWbWRwdXQxdGRnYU44OFpFMm1DU0ZIYi1ydG1fQW9fVWRJMEFHTmVIeEhMZXV5cDZRRVdIOTA?oc=5",
      "title": "QRIS Antarnegara Makin Ramai, Ini Peluang Bank Menggaet Dana Murah"
+    }
+   ]
+  },
+  {
+   "id": "7722a14f5ca1",
+   "title": "BERITA POPULER: Kabar Penting ADRO hingga Andry Hakim Serok Saham IDEA",
+   "category": "Kinerja",
+   "tickers": [
+    "ADRO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T05:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaS1qbkZFSVFyOERLY1UzbWVNNmZHSFltUTUxZWhVNVE0NVRIcmNVakhzeWZRd1haNnh3NV9CZjV6eFZ4OVpMa1dqUmEtTlNudDhEWmIxQ3VoZjRmQ1ZzLTFlbmpDVzhkLW9TM2FfaUJFWktSQkI5TVRMMktqejgzMGUwLVctSG9hRzZxYVEwbGhnbGw1b3VkRC1xbHBqaU5oTzd6Y3VB?oc=5",
+     "title": "BERITA POPULER: Kabar Penting ADRO hingga Andry Hakim Serok Saham IDEA"
     }
    ]
   },
@@ -4197,6 +4146,38 @@
      "time": "2026-12-10T11:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNW9WdDdmcHNzU3AxaG9vTnJ5YkQySHNWdUUzQmQ2V3M4bzJnX3l6MG1TeUxaOS1sTDRtalhERC1BS0ozcTk1N3k5THFQcVBUT2dVVXNvTE4xMlowZm1VYTZ3RVFwcEl1ZXBMa19hREFyOC1haEI3b01qNURHRUUyZEJ3cG04TzhfcXIxZFFPVklWa1gyd3VFRGFuaTVkVDBrVHZ2QWJiVFpiX0hQNXo0NG9FWXNUVTNyd3c?oc=5",
      "title": "The Fed Naikkan Bunga, Cost of Fund RI Dibayangi Tekanan hingga 2027"
+    }
+   ]
+  },
+  {
+   "id": "ca71848d5ae9",
+   "title": "Daftar Bunga Bank Digital Terbaru Desember 2026, Tertinggi 10%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank digital tawarkan suku bunga deposito tinggi, bahkan di atas LPS. Temukan bank dengan bunga tertinggi untuk investasi yang menguntungkan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-10T11:01:43+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261210104915-17-792841/daftar-bunga-bank-digital-terbaru-desember-2026-tertinggi-10",
+     "title": "Daftar Bunga Bank Digital Terbaru Desember 2026, Tertinggi 10%"
+    }
+   ]
+  },
+  {
+   "id": "646a6529e160",
+   "title": "Suku Bunga The Fed Naik, Biaya Pendanaan Perusahaan Semakin Mahal",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kenaikan suku bunga acuan The Fed (Fed Rate) sudah tercermin (priced in) dari pergerakan IHSG belakangan ini.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T11:01:34+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130269/suku-bunga-the-fed-naik-biaya-pendanaan-perusahaan-semakin-mahal",
+     "title": "Suku Bunga The Fed Naik, Biaya Pendanaan Perusahaan Semakin Mahal"
     }
    ]
   }
