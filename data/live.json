@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T13:13:55+07:00",
+ "updated": "2026-12-10T13:19:54+07:00",
  "window": {
-  "start": "2026-12-09T13:13:55+07:00",
-  "end": "2026-12-10T13:13:55+07:00",
+  "start": "2026-12-09T13:19:54+07:00",
+  "end": "2026-12-10T13:19:54+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 253
+   "items": 252
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 105
+   "items": 83,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -861,28 +864,6 @@
      "time": "2026-12-09T20:11:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBnM3g5T1g5XzdldnVCUkE0TjA0N1hRbE9xMzNKbHdpQ3RmTVhCN1daQm9oQ1lfVkhpXzJBTENIbHFnNE96VDFKSnN1YWdhVVRxSGV6VmpHTllYckRKRnNPMmlGb0I3Ung2UTRMVFZWUVgzUmZ0SkFPNg?oc=5",
      "title": "Arkora Hydro (ARKO) Tersengat El Nino"
-    }
-   ]
-  },
-  {
-   "id": "2d229e8bd6b5",
-   "title": "Prabowo Sebut Penjualan Motor-Mobil Meningkat Luar Biasa: Artinya Rakyat Punya Uang",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Prabowo Sebut Penjualan Motor-Mobil Meningkat Luar Biasa: Artinya Rakyat Punya Uang (FOTO:iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T13:17:00+07:00",
-     "url": "https://www.idxchannel.com/news/prabowo-sebut-penjualan-motor-mobil-meningkat-luar-biasa-artinya-rakyat-punya-uang",
-     "title": "Prabowo Sebut Penjualan Motor-Mobil Meningkat Luar Biasa: Artinya Rakyat Punya Uang"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T14:13:42+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMElTX0NicjUxWkwxLTlhZVcyU0xMNWN2SHJMUUZtcF94T1dWNEZ5QmhYNU9GSk9KcjA4RDc3QUs2UzhXQy1Ia0V2ZXR1dThVbS1zYmlFVWkwSlNwX1NDZ1pvSmNFVXFTVi15SHVTbXE0RmlCN3FOcEprdmhyTlBQRkYxVEtCVlFKc2VvS0ViVGI1NW9iTk15LVpaUUdwTW92d2JKNlBLd9IBoAFBVV95cUxPMndCWlZlaTNmb1BFZUhfcGFkZUJHeHhXYlBjTzRhVkJkWkpDQ1BpemhDZ1ZTQk5NUm15UDJrc1M5STRhUVlEUzVzSmExbTRsX1dSMkVva0xjRXBucGFxdnBMV1d3OUNYTUZrU2pOUnlHX1NaV0tDbEZPYXliMDU0ZG1HYUY2bjZiZTBPOXBvalVLNHdZak84bVZDanRoeld1?oc=5",
-     "title": "Prabowo: Penjualan Motor dan Mobil Meningkat, Berarti Rakyat Punya Uang"
     }
    ]
   },
@@ -2259,22 +2240,6 @@
    ]
   },
   {
-   "id": "70a01adc12f6",
-   "title": "Ini Alasan Bank Ina Tetap Eksekusi Private Placement Meski Free Float Terancam Susut",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T13:18:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbHdvQjVJNEUwalhNTVJiSVVES2tfcGNuMmp4S3pLUWtxMTZ3ZFVoVXh5V1lnOWxTQjNqLWQ4SkdpTGdMRnJGTVhFdUlXZ2Z1MzUwVHo5dmdTdVFlQnBkWDVnbEdJOS1QMXpHOUMxMFMzQXNVYVF3WGp3Y1JBUFAzVWowNXdkN3NfQnU0ei1iTTdZWHduOFgwemsyYVp1eDMwR0RIZllMZktmSGZtczRiNDJ6MnhFcGtBbU1N0gG0AUFVX3lxTE9YUVRXVnkzYlBud0hfSE55YVF5cWs4UUJFSklSSm9iUTRORjYwVHpJbUZvcHp0YlpnZUlEWDZtZUdZSTkxeThxbktMREktNVJFVjF1S0lOcmtQNUMyanloRUxOMFpHR3BZaWM0dzB5S211dWx5bnFLMm5uMV8zYXBULXh4QjZ3R3NlTFNhekx0UFlWa1dBajU4M3I0MjNjR05FcHcxZWlxamJrY0sxZTdlSUhVWA?oc=5",
-     "title": "Ini Alasan Bank Ina Tetap Eksekusi Private Placement Meski Free Float Terancam Susut"
-    }
-   ]
-  },
-  {
    "id": "1428a0b1e690",
    "title": "OJK: 32 Asuransi Belum Penuhi Ekuitas Minimum",
    "category": "Regulasi",
@@ -3254,6 +3219,22 @@
    ]
   },
   {
+   "id": "945033508324",
+   "title": "Prabowo: Penjualan Motor dan Mobil Meningkat, Berarti Rakyat Punya Uang",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T14:13:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMElTX0NicjUxWkwxLTlhZVcyU0xMNWN2SHJMUUZtcF94T1dWNEZ5QmhYNU9GSk9KcjA4RDc3QUs2UzhXQy1Ia0V2ZXR1dThVbS1zYmlFVWkwSlNwX1NDZ1pvSmNFVXFTVi15SHVTbXE0RmlCN3FOcEprdmhyTlBQRkYxVEtCVlFKc2VvS0ViVGI1NW9iTk15LVpaUUdwTW92d2JKNlBLd9IBoAFBVV95cUxPMndCWlZlaTNmb1BFZUhfcGFkZUJHeHhXYlBjTzRhVkJkWkpDQ1BpemhDZ1ZTQk5NUm15UDJrc1M5STRhUVlEUzVzSmExbTRsX1dSMkVva0xjRXBucGFxdnBMV1d3OUNYTUZrU2pOUnlHX1NaV0tDbEZPYXliMDU0ZG1HYUY2bjZiZTBPOXBvalVLNHdZak84bVZDanRoeld1?oc=5",
+     "title": "Prabowo: Penjualan Motor dan Mobil Meningkat, Berarti Rakyat Punya Uang"
+    }
+   ]
+  },
+  {
    "id": "56c397cf784e",
    "title": "Premi Unit Link Naik 7,8% di Q3-2026, Salip Asuransi Tradisional",
    "category": "Makro",
@@ -4154,6 +4135,22 @@
      "time": "2026-12-09T16:48:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNHBubXh5c2tDT082elhPYVV4bU8zMmJFM05uTklreWxmeE5ZZ0R4US1TYzlwQnRDTEJDQlA4ZmFBYW02SXIxMUQwYWRMbFZCN24wWjJZaV9QaFBGTXdZekZhYkctbUVXOHRZOUg0OGV3M3RqU19XT3E4YnR5aUZpQkFmVVpjbG5qWGN2RkJn?oc=5",
      "title": "J Trusk Bank Pacu Kontribusi di Sektor Pendidikan"
+    }
+   ]
+  },
+  {
+   "id": "e9eba30cbb20",
+   "title": "Mendag Ungkap Ekspor RI ke Timur Tengah Turun 7% Imbas Konflik",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-09T16:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPalFMbkNlYmJVY1Ewd1JIMGs3QUVRSkhJeVlGVzRoc2pNeXhVbU9FUXJrVFpRV0c5ci1nMXJURk91NDJLcEJDM1dSN0Rzd2xHVXdFYmxlcDZWTWQ5WVFRS0FvOFF2VWQtQkV2QkJTanJMckFDV3FXNzczVEdROFdYeHYyNUVkaURGY2JZMWVZT1dvWWJOUnV1aGtQOHJFc3M1SlRIQ0xLWERVMEJVeWlCU0Q0NA?oc=5",
+     "title": "Mendag Ungkap Ekspor RI ke Timur Tengah Turun 7% Imbas Konflik"
     }
    ]
   }
