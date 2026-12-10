@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T20:55:11+07:00",
+ "updated": "2026-12-10T21:01:11+07:00",
  "window": {
-  "start": "2026-12-09T20:55:11+07:00",
-  "end": "2026-12-10T20:55:11+07:00",
+  "start": "2026-12-09T21:01:11+07:00",
+  "end": "2026-12-10T21:01:11+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 252
+   "items": 204,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 85
+   "items": 83
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +56,19 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 116
+   "items": 76,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
-   "via": "google",
-   "items": 163
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -487,54 +498,6 @@
    ]
   },
   {
-   "id": "73474cb63f80",
-   "title": "Golden Energy (GEMS) Tebar Dividen Interim Kedua USD100 Juta, Cair Akhir Desember",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "GEMS"
-   ],
-   "summary": "Golden Energy (GEMS) Tebar Dividen Interim Kedua USD100 Juta, Cair Akhir Desember (Foto: dok GEMS)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T21:01:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/golden-energy-gems-tebar-dividen-interim-kedua-usd100-juta-cair-akhir-desember",
-     "title": "Golden Energy (GEMS) Tebar Dividen Interim Kedua USD100 Juta, Cair Akhir Desember"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T21:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeUx1RFpVS1ZwZlROQnEzSFE3TWd0R2JWbHlscmJEMHhyd2ZNVVhVU3c4RjVXRDRyMldyUWZkWDVxc1NFLUJyWm1DSU8zd2RCcTE5RF9KR2Utd2ZvMUZRLXMxZTNzbzBIX0NRWHg1dEY4LWxBeG85OXAyZHRGZ0lUSC1KRXg3RmZIRkwtNklXb29VVnNBSHZEOURzQVVzSTNVQ3hnOVFyUnB4ZEZuaUJOOHVVWWVrWVlU0gG-AUFVX3lxTE5xajlCZjZtUk1SaGl3MVFuZk50eDNNRDJCSWgyRnRpVl9mdWNvRElDUkc2cE5CbEpLa21HRXhkQ2w4UG5ZX2VTSVdiY1ZfQ2xHMm5HS2ItNktkcEpiNnhabzEzcmh2TUZtSzJDaWtrWFhEXzR1UUxfckM0UHZRbVpGNEt3MkVHaFlCVHlzWmlvXzVrS1JzbmpnT3VxbjlWRGl1Wmc2c1I0R0tuOFJpOW5EZE9DcFdFcjlmRTM2Y1E?oc=5",
-     "title": "Golden Energy (GEMS) Tebar Dividen Interim Kedua USD100 Juta, Cair Akhir Desember"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T06:47:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSHRzYjBTc1FBb1NCWk5qS0JmeERyRDZ0ZGlsUDNEUHFkMU1qZm1oSThET3l0bnFrRmlMaUk4a0tKdW9YbUtiSW5oQ29nRUZzZ1RwS0FHUlBscFZQMHZWRVRVOGh6UFhYSkVXX3JsWUN6TjhUTWYwRWNJODJYOW5YTVpvNHZKYVVBcVVrNHRxZjJkNlVxdll3SU1aNGlxN1NpVUJQRmtNQ0Z6ODlsV0c2SG1n?oc=5",
-     "title": "Grup Sinarmas (GEMS) Tebar Dividen Interim Kedua Rp1,84 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T13:02:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbEhDcTZBclVteEFyaTlNUXY0em1UMHVPT0FnUGJJeGpTNnlwaU9KMnprMW1ZODZWcUVxVnpUU1BPbmpOMEpUODBEX3psRktBQ2FUX1g0amgzd3QtUGJ6MmZHLU1mTE5NMjRhTFNvWmx2ZF9zU2VxbnNmMGlSa051aFVrT1paWkh5Q1h0MndDdjREOWlKdWpwTGRZSVpMeWMtTGpyU0h3czVoTkdCUzhWcDJXRXJ6Nzl0OUHSAbIBQVVfeXFMTTFiTFZFZGE3VzkzRl90MEVfdVBoX0hYSmRINFQ2eHpjSDZUdWZaRGZNMElyTnRrYVozZzV3blhLcmlxcmptUDAzRndCLXZaZjF1WVlGZDhKR2RrWGVHdW5mbjVqU1hpc0RuR0xCdEVKbUtRR3RRU0tUZ2FPejBxRVExalNxTVJXaVBfLUhtWGRWUlk5cWQ4MzNZaEsxdDVnb01RNXJsRG9XODFFZlhnOTJuUQ?oc=5",
-     "title": "Bagikan Dividen Interim Kedua 2026, Cek Profil GEMS, Lini Bisnis, dan Kinerja Terbaru"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T16:23:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWHhBbks5cEk4S0VPYUMzVVpPekVFS3R3aHhEemhEdGdMZUkxdDhOZ0RqNDk4SXRFT01qLU5IQkRBdS1SVDI0cjFhRU5YdzBRbkNIVE5vRzlaRm5kSmZYMXpOVnpfSFlFeXp5RjVEZFcxdzJtUUhybmtETmNUYUluOFVUb0NGM2gxRGlEMWpTT3NnV3A1bWtybGNwNmtJWDZvSUtWQjVCODU5NzBI0gGkAUFVX3lxTE4xMDc1LTF2ZHFNUWJhaFB2dE5fRUxDUTJ3QWZVQjM4MXc4cnhOd0lsd193emxtbHJkb05hNnNJRHVfT0VCOVM2QWt4TUp5UkdXSlR6U09pcElBNm9qakVuNjVsbjRfYUk5c3hmWHFvT0lLNkNsejRyanNCV2VjZlZmalFzMDdWdGFOT1BuWmhjXzJWVUJTck1OcjJ6a25QeXVDR21H?oc=5",
-     "title": "Laba Bersih Golden Energy Mines (GEMS) Melonjak 62,37% hingga September 2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T17:53:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNkpfazFGRzYzandZNVJRMlNPWV9Zc2piODI5b3QxSGZ0VWY4SDNOZEJ1Y0prTE1xUHpHZmQ4cTRyemhfVnpfZXNXSGw3M2Y4djZBakpZQjUtTDk1TVBkeVlDSEduZ1BqcUlmR1NnQ2FJUVFSSDE3WnVRV3MyeURzOE1CbHhFUGtVWlBUVTlqLXZYNU5GX1Y3NWVzZlE1cVhvc1hTYU1aS0hHSmPSAaMBQVVfeXFMTzFsd3FRY0JtTXZqQWNwZGl1YV9QQmwteTQxNzNpTm9mU3NKR1E0NG5USHlHdm9XS2ViYlhpbVkzUEM1RnFxNjJxRldHVzNEamRCV25WWHAwaUVoRjZFN25WMEFhYS1QWm1lRjFfMFZROUpzVjRGZmVGSGZzZU1aaldwRl9pZ0RiOUpYMm5Vc0x0MzlDNzE5V0VjOW55TWlxV3FPaw?oc=5",
-     "title": "Golden Energy Mines (GEMS) Tambah Modal dan Kegiatan Usaha Anak Usaha GEI"
-    }
-   ]
-  },
-  {
    "id": "59a8c4547658",
    "title": "Tugu Insurance Catat Pertumbuhan Laba 17,4%, Perkuat Fondasi Bisnis Berkelanjutan",
    "category": "Kinerja",
@@ -633,6 +596,42 @@
      "time": "2026-12-10T08:32:11+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbFJrMGtGRkpTM1hiMUwwY0RDVE5rOXRId3FWc0FIRG9uYldfSmw2dkZqQkU4RkZVME1qLWd3NmVHVHd6Q3U1MVJLaXJtX3BUSlcxT0RwanZGSEZydnZ1Y1VySnlRMlpXN0RKdU5WUFhvc19CdDJZVVJleGJtSXVmbHZmWEJZN0kzVTR6N2ZHTEpJMFd0YlVOcWtB0gGSAUFVX3lxTE5fUzQ1bVJUNGFnV0tmOGZCY1dGUnFzUHNFRzFqV0o0bGU5R19UM2FWRl95YXFXaC1lYzBKdXcyQ0luRjVOa1JYQ1lORkxCbFFzWjlqU0ZDUmVYNy1NcmVuYkRKTy1YSXJOYk5ZXzltdmgtUjZQa3JmVGl1SVhNQWVKenZXdVh1YUoxSkNRbDJIamJB?oc=5",
      "title": "Bursa Asia Kompak Menguat Pada Perdagangan Kamis (10/12) Pagi"
+    }
+   ]
+  },
+  {
+   "id": "8f8c15164fa4",
+   "title": "Grup Sinarmas (GEMS) Tebar Dividen Interim Kedua Rp1,84 Triliun",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "GEMS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T06:47:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSHRzYjBTc1FBb1NCWk5qS0JmeERyRDZ0ZGlsUDNEUHFkMU1qZm1oSThET3l0bnFrRmlMaUk4a0tKdW9YbUtiSW5oQ29nRUZzZ1RwS0FHUlBscFZQMHZWRVRVOGh6UFhYSkVXX3JsWUN6TjhUTWYwRWNJODJYOW5YTVpvNHZKYVVBcVVrNHRxZjJkNlVxdll3SU1aNGlxN1NpVUJQRmtNQ0Z6ODlsV0c2SG1n?oc=5",
+     "title": "Grup Sinarmas (GEMS) Tebar Dividen Interim Kedua Rp1,84 Triliun"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T13:02:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbEhDcTZBclVteEFyaTlNUXY0em1UMHVPT0FnUGJJeGpTNnlwaU9KMnprMW1ZODZWcUVxVnpUU1BPbmpOMEpUODBEX3psRktBQ2FUX1g0amgzd3QtUGJ6MmZHLU1mTE5NMjRhTFNvWmx2ZF9zU2VxbnNmMGlSa051aFVrT1paWkh5Q1h0MndDdjREOWlKdWpwTGRZSVpMeWMtTGpyU0h3czVoTkdCUzhWcDJXRXJ6Nzl0OUHSAbIBQVVfeXFMTTFiTFZFZGE3VzkzRl90MEVfdVBoX0hYSmRINFQ2eHpjSDZUdWZaRGZNMElyTnRrYVozZzV3blhLcmlxcmptUDAzRndCLXZaZjF1WVlGZDhKR2RrWGVHdW5mbjVqU1hpc0RuR0xCdEVKbUtRR3RRU0tUZ2FPejBxRVExalNxTVJXaVBfLUhtWGRWUlk5cWQ4MzNZaEsxdDVnb01RNXJsRG9XODFFZlhnOTJuUQ?oc=5",
+     "title": "Bagikan Dividen Interim Kedua 2026, Cek Profil GEMS, Lini Bisnis, dan Kinerja Terbaru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T16:23:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWHhBbks5cEk4S0VPYUMzVVpPekVFS3R3aHhEemhEdGdMZUkxdDhOZ0RqNDk4SXRFT01qLU5IQkRBdS1SVDI0cjFhRU5YdzBRbkNIVE5vRzlaRm5kSmZYMXpOVnpfSFlFeXp5RjVEZFcxdzJtUUhybmtETmNUYUluOFVUb0NGM2gxRGlEMWpTT3NnV3A1bWtybGNwNmtJWDZvSUtWQjVCODU5NzBI0gGkAUFVX3lxTE4xMDc1LTF2ZHFNUWJhaFB2dE5fRUxDUTJ3QWZVQjM4MXc4cnhOd0lsd193emxtbHJkb05hNnNJRHVfT0VCOVM2QWt4TUp5UkdXSlR6U09pcElBNm9qakVuNjVsbjRfYUk5c3hmWHFvT0lLNkNsejRyanNCV2VjZlZmalFzMDdWdGFOT1BuWmhjXzJWVUJTck1OcjJ6a25QeXVDR21H?oc=5",
+     "title": "Laba Bersih Golden Energy Mines (GEMS) Melonjak 62,37% hingga September 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T17:53:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNkpfazFGRzYzandZNVJRMlNPWV9Zc2piODI5b3QxSGZ0VWY4SDNOZEJ1Y0prTE1xUHpHZmQ4cTRyemhfVnpfZXNXSGw3M2Y4djZBakpZQjUtTDk1TVBkeVlDSEduZ1BqcUlmR1NnQ2FJUVFSSDE3WnVRV3MyeURzOE1CbHhFUGtVWlBUVTlqLXZYNU5GX1Y3NWVzZlE1cVhvc1hTYU1aS0hHSmPSAaMBQVVfeXFMTzFsd3FRY0JtTXZqQWNwZGl1YV9QQmwteTQxNzNpTm9mU3NKR1E0NG5USHlHdm9XS2ViYlhpbVkzUEM1RnFxNjJxRldHVzNEamRCV25WWHAwaUVoRjZFN25WMEFhYS1QWm1lRjFfMFZROUpzVjRGZmVGSGZzZU1aaldwRl9pZ0RiOUpYMm5Vc0x0MzlDNzE5V0VjOW55TWlxV3FPaw?oc=5",
+     "title": "Golden Energy Mines (GEMS) Tambah Modal dan Kegiatan Usaha Anak Usaha GEI"
     }
    ]
   },
@@ -2229,6 +2228,22 @@
      "time": "2026-12-10T00:30:34+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOc1hIUGVIbHJlSTlKN2Raa1FxTllaOW5mUXhKSkZuV2dNUUQ1U3hTdlVwRVFaSVJlM2UweGJVbVMwVFdyaG9NMlA1YU1CVndZZ1lVXzBQLVhTRkswY19oVk00ZHdySTQwZUV5bUYzYmFHZlBHMVBJbDVORWh4ZHFmengtSDhDTy1TLU0yOEFxbzRkZTh6SFdCVHZkWG4tMzl0RFJ5WDZCSzVhb1QzeU90Wlo5aw?oc=5",
      "title": "MNC Sekuritas Incar Boyong 4 Perusahaan Go Public IPO pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "381429fbaec5",
+   "title": "Transaksi Harian Loyo, Bos BEI Buka Suara",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Bursa Efek Indonesia (BEI) buka suara terkait dengan rata-rata nilai transaksi harian yang terus menyusut dalam beberapa hari terakhir yang memiliki r",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T21:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130359/transaksi-harian-loyo-bos-bei-buka-suara",
+     "title": "Transaksi Harian Loyo, Bos BEI Buka Suara"
     }
    ]
   },
@@ -4163,22 +4178,6 @@
      "time": "2026-12-10T09:10:00+07:00",
      "url": "https://www.idxchannel.com/technology/nvidia-pangkas-gaji-jensen-huang-jadi-usd1-tak-terima-insentif-saham-dan-bonus-hingga-2028",
      "title": "Nvidia Pangkas Gaji Jensen Huang Jadi USD1, Tak Terima Insentif Saham dan Bonus Hingga 2028"
-    }
-   ]
-  },
-  {
-   "id": "0b585d99fabe",
-   "title": "Lion Parcel Pacu Pasar Ekspor Brand Lokal hingga Perkuat Operasional Peak Season",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T09:01:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOM0VsRVlCaVctVWlXbXpWTmc3OURzcGVnSFh1TzdGOHdkTnJGMEdONU10TnBYTXpyT25sd2JHVnNxWF96aHBteGhnNEd2dlpuMUMxcW5weDhoa1hyM1RDZ09BUVdCMXExNGJOTzczLUxfb3hDMlV0dURlLXBZdnJIWUF1QWwxcmZPQUdLMWtsSVl6X0VCVVE5R3FUVXg1ODAtdVlHY2Y5c0U3dFRyWlpVVU9IRWZ5Vlk?oc=5",
-     "title": "Lion Parcel Pacu Pasar Ekspor Brand Lokal hingga Perkuat Operasional Peak Season"
     }
    ]
   }
