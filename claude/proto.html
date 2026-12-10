@@ -1779,6 +1779,20 @@ button.ow-tk { cursor: pointer; }
 .ow-ctl { background: color-mix(in srgb, var(--accent-blue) 15%, transparent); color: color-mix(in srgb, var(--accent-blue) 60%, var(--navy)); }
 .ow-pc { display: flex; align-items: center; gap: 10px; min-width: 190px; }
 .ow-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--ow-track); overflow: hidden; min-width: 56px; }
+.ow-la-sw { display: flex; gap: 4px; margin: 0 0 12px; }
+.ow-la-sw button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text); background: var(--ow-div); }
+.ow-la-sw button[aria-pressed="true"] { background: var(--ow-grad); color: var(--surface); }
+.ow-la-st { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: var(--ow-track); margin: 4px 0 8px; }
+.ow-la-st i { display: block; height: 100%; }
+.ow-la-st .a, .ow-la-lg .a { background: var(--accent-blue); } .ow-la-st .l, .ow-la-lg .l { background: var(--accent-green); }
+.ow-la-lg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin: 0 0 14px; } .ow-la-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.ow-la-lg em { width: 10px; height: 10px; border-radius: 2px; background: var(--ow-track); }
+.ow-la-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.ow-la-b { border: 1px solid var(--ow-line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.ow-la-b h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--navy); }
+.ow-la-r { display: grid; grid-template-columns: minmax(0, 1fr) 70px 54px; gap: 8px; align-items: center; font-size: 12.5px; padding: 3px 0; }
+.ow-la-r > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ow-la-r b { text-align: right; } .ow-la-r small { text-align: right; color: var(--text-2, inherit); opacity: .75; }
+.ow-la-b.a .ow-bar i { background: var(--accent-blue); } .ow-la-b.l .ow-bar i { background: var(--accent-green); }
 .ow-bar i { display: block; height: 100%; min-width: 3px; border-radius: inherit; background: var(--ow-grad-soft); }
 .ow-pc .pv { text-align: right; min-width: 64px; }
 .ow-pc .pv b { font: 700 13.5px var(--font-kpi); font-variant-numeric: tabular-nums; }
@@ -4211,7 +4225,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   // File saat ini berisi DATA CONTOH fiktif (sample: true). Impor CSV/JSON hanya berlaku di browser pengguna.
   const OW_T = { "Private Equity": "pe", "Individual": "ind", "Sovereign Wealth": "swf", "Institusi": "ins", "Pemerintah": "gov" };
   const OW_TABS = ["ringkasan", "investor", "grup", "perubahan", "metrik"];
-  const ow = { foto: new Map(), lib: [], cq: "", cs: "", src: "server", st: "idle", D: null, tab: "ringkasan", q: "", ff: 100, sector: "", sort: "mcap", open: new Set(), sel: null, focus: null, cmp: [], cmpOpen: false, th: "", lim: 40, zoom: 1, pan: [0, 0], G: null, gKey: "", bound: false };
+  const ow = { foto: new Map(), lib: [], cq: "", cs: "", src: "server", st: "idle", D: null, tab: "ringkasan", q: "", ff: 100, sector: "", sort: "mcap", open: new Set(), sel: null, focus: null, cmp: [], cmpOpen: false, sub: new Map(), laOpen: false, th: "", lim: 40, zoom: 1, pan: [0, 0], G: null, gKey: "", bound: false };
   try { const t = localStorage.getItem("destranomic.ownTab"); if (OW_TABS.includes(t)) ow.tab = t; } catch (e) {}
   const owN = (v, d = 0) => Number(v || 0).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
   const owP = (v, d = 2) => owN(v, d) + "%";
@@ -4304,13 +4318,37 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       '<td class="num" data-l="Lembar">' + owShort(e.m.lembarB * e.m.ff / 100) + '</td><td class="wide" data-l="% Kepemilikan">' + owPc(e.m.ff, ffD) + "</td></tr>";
     return note + '<div class="ow-tw"><table class="ow-tbl"><caption class="sr-only">Pemegang saham ≥1% ' + esc(e.ticker) + '</caption><thead><tr><th scope="col">Pemegang saham</th><th scope="col">Tipe</th><th scope="col" class="num">Lembar</th><th scope="col">% Kepemilikan</th></tr></thead><tbody>' + rows + pub + "</tbody></table></div>";
   }
+  // Lokal vs asing: dijabarkan dari pemegang ≥1% (kolom LOCAL_FOREIGN KSEI). Pemegang <1% tidak dirinci KSEI.
+  function owLA(H) {
+    const g = { Asing: { t: 0, n: 0, tp: new Map(), ng: new Map() }, Lokal: { t: 0, n: 0, tp: new Map(), ng: new Map() } };
+    H.forEach((p) => { const x = g[p.lokal_asing === "Asing" ? "Asing" : "Lokal"]; x.t += p.persen; x.n++; x.tp.set(p.tipe, (x.tp.get(p.tipe) || 0) + p.persen); const k = p.lokal_asing === "Asing" ? (p.negara || "Tidak diketahui") : "Indonesia"; x.ng.set(k, (x.ng.get(k) || 0) + p.persen); });
+    return g;
+  }
+  function owLAView(H, tot, lab, nE) {
+    const g = owLA(H), A = g.Asing, Lk = g.Lokal, rest = Math.max(0, tot - A.t - Lk.t), fmt = (v) => owP(v);
+    const rows = (m, sum, cls) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => '<div class="ow-la-r"><span title="' + esc(k) + '">' + esc(k) + '</span><span class="ow-bar" aria-hidden="true"><i style="width:' + (sum ? v / sum * 100 : 0).toFixed(1) + '%"></i></span><b>' + fmt(v) + "</b></div>").join("") || '<p class="ow-eff">Tidak ada pemegang.</p>';
+    const box = (x, nm, cls) => '<div class="ow-la-b ' + cls + '"><h4>' + nm + " · " + fmt(x.t) + " · " + owN(x.n) + " pemegang</h4><p class=\"ow-lab\">Per tipe investor</p>" + rows(x.tp, x.t) + (cls === "a" ? '<p class="ow-lab" style="margin-top:8px">Per negara asal</p>' + rows(x.ng, x.t) : "") + "</div>";
+    const hl = H.slice().sort((a, b) => b.persen - a.persen).map((p) => '<tr><td class="wide" data-l="Pemegang">' + (nE ? "" : '<button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">') + esc(p.nama) + (nE ? "" : "</button>") + '</td><td data-l="Status"><span class="ow-badge">' + esc(p.lokal_asing) + '</span></td><td data-l="Asal">' + esc(p.lokal_asing === "Asing" ? p.negara || "–" : "Indonesia") + '</td><td data-l="Tipe">' + esc(p.tipe) + '</td><td class="num" data-l="%">' + fmt(p.persen) + "</td></tr>").join("");
+    return '<div class="ow-la-st" role="img" aria-label="Asing ' + fmt(A.t) + ", lokal " + fmt(Lk.t) + '"><i class="a" style="width:' + Math.min(100, A.t / tot * 100).toFixed(2) + '%"></i><i class="l" style="width:' + Math.min(100, Lk.t / tot * 100).toFixed(2) + '%"></i></div>' +
+      '<div class="ow-la-lg"><span><em class="a"></em>Asing ' + fmt(A.t / tot * 100) + "</span><span><em class=\"l\"></em>Lokal " + fmt(Lk.t / tot * 100) + "</span>" + (rest > 0.005 ? "<span><em></em>" + lab + " " + fmt(rest / tot * 100) + " (tidak dirinci)</span>" : "") + "</div>" +
+      '<div class="ow-la-g">' + box(A, "Asing", "a") + box(Lk, "Lokal", "l") + "</div>" +
+      (nE ? "" : '<p class="ow-lab">Pemegang saham</p><div class="ow-tw"><table class="ow-tbl"><thead><tr><th scope="col">Pemegang</th><th scope="col">Status</th><th scope="col">Asal</th><th scope="col">Tipe</th><th scope="col" class="num">%</th></tr></thead><tbody>' + hl + "</tbody></table></div>") +
+      '<p class="ow-eff">Dihitung dari pemegang ≥1% (kolom Local/Foreign KSEI). Pemegang &lt;1% tidak dirinci menjadi lokal atau asing.</p>';
+  }
+  function owLAAll(L) {
+    if (!L.length) return "";
+    const H = [], wt = L.reduce((s, e) => s + (e.m.mcap || 0), 0), useM = wt > 0;
+    L.forEach((e) => e.pemegang.forEach((p) => H.push(Object.assign({}, p, { persen: useM ? p.persen * (e.m.mcap || 0) / wt : p.persen / L.length }))));
+    return '<section class="ow-panel glass" aria-label="Lokal vs asing semua emiten"><button class="ow-link" type="button" data-ow-laall aria-expanded="' + ow.laOpen + '"><b>Lokal vs Asing · ' + owN(L.length) + " emiten</b> " + (ow.laOpen ? "▲" : "▼") + "</button>" +
+      (ow.laOpen ? '<p class="ow-sec-t" style="margin:8px 0">' + (useM ? "Dibobot market cap" : "Rata-rata sederhana antaremiten") + ".</p>" + owLAView(H, 100, "Pemegang &lt;1%", true) : "") + "</section>";
+  }
   function owCard(e) {
     const open = ow.open.has(e.ticker), sel = ow.sel === e.ticker, inC = ow.cmp.includes(e.ticker);
     return '<article class="ow-card glass' + (sel ? " sel" : "") + '" data-ow-card="' + esc(e.ticker) + '"><div class="ow-card-h">' +
       '<button class="ow-acc" type="button" aria-expanded="' + open + '" aria-controls="ow-b-' + esc(e.ticker) + '" data-ow-acc="' + esc(e.ticker) + '"><span class="ow-tk">' + esc(e.ticker) + '</span><span class="ow-nm"><b>' + esc(e.nama_emiten) + '</b><span class="ow-tags">' + (e.sektor ? '<span class="ow-tag">' + esc(e.sektor) + "</span>" : "") +
       (e.papan ? '<span class="ow-tag">Papan ' + esc(e.papan) + "</span>" : "") + (e.grup ? '<span class="ow-tag grp">' + esc(e.grup) + "</span>" : "") + "</span></span>" + owDonut(e.m.conc) + OW_CHEV + "</button>" +
       '<label class="ow-chk"><input type="checkbox" data-ow-cmp="' + esc(e.ticker) + '"' + (inC ? " checked" : "") + ' aria-label="Bandingkan ' + esc(e.ticker) + '"><span>Bandingkan</span></label></div>' +
-      '<div class="ow-body" id="ow-b-' + esc(e.ticker) + '"' + (open ? "" : " hidden") + ">" + (open ? owHolders(e) + (ow.D.hasUbo ? owChain(e) : "") : "") + "</div></article>";
+      '<div class="ow-body" id="ow-b-' + esc(e.ticker) + '"' + (open ? "" : " hidden") + ">" + (open ? (function () { const la = ow.sub.get(e.ticker) === "la"; return '<div class="ow-la-sw" role="group" aria-label="Tampilan"><button type="button" data-ow-sub="' + esc(e.ticker) + '" data-v="" aria-pressed="' + !la + '">Pemegang</button><button type="button" data-ow-sub="' + esc(e.ticker) + '" data-v="la" aria-pressed="' + la + '">Lokal vs Asing</button></div>' + (la ? owLAView(e.pemegang, 100, "Publik / free float", false) : owHolders(e) + (ow.D.hasUbo ? owChain(e) : "")); })() : "") + "</div></article>";
   }
   function owKpi(e) {
     const m = e.m, k = (lab, val, sub) => '<div class="ow-kpi glass"><p class="ow-lab">' + lab + '</p><p class="ow-val">' + val + '</p><p class="ow-sub">' + sub + "</p></div>";
@@ -4335,7 +4373,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   }
 
   // ---------- Isi per tab ----------
-  function owTabRingkasan(L) { return owCmp() + '<p class="ow-sec-t">' + owN(L.length) + " emiten" + (ow.q || ow.sector || ow.th || ow.ff < 100 ? " cocok dengan filter" : "") + ".</p>" + L.slice(0, ow.lim).map(owCard).join("") + owMore(ow.lim, L.length); }
+  function owTabRingkasan(L) { return owCmp() + owLAAll(L) + '<p class="ow-sec-t">' + owN(L.length) + " emiten" + (ow.q || ow.sector || ow.th || ow.ff < 100 ? " cocok dengan filter" : "") + ".</p>" + L.slice(0, ow.lim).map(owCard).join("") + owMore(ow.lim, L.length); }
   function owTabInvestor(L) {
     const q = ow.q.trim().toLowerCase(), tks = new Set(L.map((e) => e.ticker));
     let I = [...ow.D.inv.values()];
@@ -4953,6 +4991,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     });
     const root = $("ow-root");
     root.addEventListener("click", (e) => {
+      const sb = e.target.closest("[data-ow-sub]");
+      if (sb) { const t = sb.dataset.owSub; if (sb.dataset.v) ow.sub.set(t, "la"); else ow.sub.delete(t); owRender(); return; }
+      if (e.target.closest("[data-ow-laall]")) { ow.laOpen = !ow.laOpen; owRender(); return; }
       const acc = e.target.closest("[data-ow-acc]");
       if (acc) { const t = acc.dataset.owAcc; if (ow.open.has(t) && ow.sel === t) ow.open.delete(t); else { ow.open.add(t); } ow.sel = t; ow.focus = { k: "e", id: t }; owRender(); const b = document.querySelector('[data-ow-acc="' + CSS.escape(t) + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       const go = e.target.closest("[data-ow-go]"); if (go) { owGo(go.dataset.owGo, go.dataset.id, go.closest(".ow-graph") ? "graph" : ""); return; }
@@ -7149,7 +7190,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     ["Tampilan kepemilikan", "Ownership view"], ["Jaringan dan perubahan", "Network and changes"], ["Jaringan kepemilikan", "Ownership network"], ["Graf jaringan kepemilikan", "Ownership network graph"], ["Zoom graf", "Graph zoom"], ["Perbesar", "Zoom in"], ["Perkecil", "Zoom out"], ["Paskan ke layar", "Fit to screen"], ["Keterangan warna", "Colour legend"], ["Navigasi utama", "Main navigation"],
     ["Perubahan terbaru", "Latest changes"], ["vs periode lalu", "vs previous period"], ["Pemegang saham", "Shareholders"], ["Pemegang ≥5%", "Holders ≥5%"], ["Pemegang <5%", "Holders <5%"], ["Publik", "Public"], ["Publik / free float", "Public / free float"], ["Free float", "Free float"], ["Terkonsentrasi", "Concentrated"], ["terkonsentrasi", "concentrated"], ["% Terkonsentrasi", "% Concentrated"],
     ["Saham beredar (est.)", "Shares outstanding (est.)"], ["dihitung dari pemegang terbesar", "estimated from the largest holder"], ["Asing", "Foreign"], ["Lokal", "Local"], ["Emiten", "Issuer"], ["emiten", "issuers"], ["Investor", "Investor"], ["Institusi", "Institution"], ["Pemerintah", "Government"], ["Individual", "Individual"], ["Sovereign Wealth", "Sovereign Wealth"], ["Private Equity", "Private Equity"],
-    ["Tipe", "Type"], ["Lembar", "Shares"], ["Δ Lembar", "Δ Shares"], ["Nilai", "Value"], ["% Kepemilikan", "% Ownership"], ["% Sebelum", "% Before"], ["% Sesudah", "% After"], ["Terbesar", "Largest"], ["Pengendali", "Controller"], ["Baru", "New"], ["Keluar", "Exited"], ["Dibuang", "Removed"], ["Naik", "Up"], ["Turun", "Down"], ["Tokoh", "Figure"], ["Konglomerasi", "Conglomerate"], ["Sumber", "Source"], ["Ringkasan", "Summary"],
+    ["Tipe", "Type"], ["Lembar", "Shares"], ["Δ Lembar", "Δ Shares"], ["Nilai", "Value"], ["Lokal vs Asing", "Local vs Foreign"], ["Per tipe investor", "By investor type"], ["Per negara asal", "By country of origin"], ["Status", "Status"], ["Asal", "Origin"], ["% Kepemilikan", "% Ownership"], ["% Sebelum", "% Before"], ["% Sesudah", "% After"], ["Terbesar", "Largest"], ["Pengendali", "Controller"], ["Baru", "New"], ["Keluar", "Exited"], ["Dibuang", "Removed"], ["Naik", "Up"], ["Turun", "Down"], ["Tokoh", "Figure"], ["Konglomerasi", "Conglomerate"], ["Sumber", "Source"], ["Ringkasan", "Summary"],
     ["Fokus emiten", "Focused issuer"], ["Grup", "Group"], ["Lihat jaringan grup", "View group network"], ["Tampil di graf jaringan", "Shown in network graph"], ["Pilih grup konglomerasi…", "Choose a conglomerate group…"], ["Rantai UBO belum tersedia", "UBO chain not available"], ["Rantai kepemilikan hingga UBO", "Ownership chain to UBO"], ["Rantai UBO belum tersedia untuk emiten ini.", "UBO chain is not available for this issuer."],
     ["Belum ada perubahan pada emiten yang tampil.", "No changes for the issuers shown."], ["Tidak ada emiten yang cocok dengan pencarian atau filter.", "No issuers match the search or filters."], ["Tidak ada perubahan kepemilikan pada periode ini.", "No ownership changes in this period."],
     ["Data kepemilikan gagal dimuat", "Ownership data failed to load"], ["Periksa koneksi lalu coba lagi.", "Check your connection and try again."], ["Data grup konglomerasi belum tersedia", "Conglomerate group data is not available"], ["File data/grup.json belum dimuat.", "The data/grup.json file has not been loaded."],
