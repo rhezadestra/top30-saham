@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T19:02:52+07:00",
+ "updated": "2026-12-10T19:11:53+07:00",
  "window": {
-  "start": "2026-12-09T19:02:52+07:00",
-  "end": "2026-12-10T19:02:52+07:00",
+  "start": "2026-12-09T19:11:53+07:00",
+  "end": "2026-12-10T19:11:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 247
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 90
+   "items": 89
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 119
+   "items": 118
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 67,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -667,34 +670,6 @@
    ]
   },
   {
-   "id": "0a864ae25cae",
-   "title": "Bos IBC: BESS Produksi Pabrik Baterai CATIB Tembus Pasar Global",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "BESS yang diproduksi pabrik PT Contemporary Amperex Technology Indonesia Battery (CATIB) di Karawang telah menembus pasar global, yakni India.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T19:10:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130220/bos-ibc-bess-produksi-pabrik-baterai-catib-tembus-pasar-global",
-     "title": "Bos IBC: BESS Produksi Pabrik Baterai CATIB Tembus Pasar Global"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T22:28:00+07:00",
-     "url": "https://www.idxchannel.com/economics/tak-hanya-mobil-listrik-pabrik-catib-produksi-baterai-untuk-motor-hingga-kapal",
-     "title": "Tak Hanya Mobil Listrik, Pabrik CATIB Produksi Baterai untuk Motor hingga Kapal"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T22:28:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVk1xN0ZQeWt5M2NrUEdXSzhVYlgyTTFXcDNyQXpmSU9SQlh3dEE1NVZKc3ZRLTBjNjdxbThTT3NadHRjbFhXZVdwX3p0aXhiODA1dGU1Y0pjOEFTNHp5TnB4S3VTYXlIUjZ3eHo1U3Rxa0o0Mmt5YUhxVHd1RjFJbHZPWF9wMEhVZUJDQUJTaGlLMWJ4S2tvbi1QOHhNQkhzaXd2MlJvTE5YUnN3a3MxeXlKNjNLQdIBuwFBVV95cUxQSGgtNG54aXFLWWx3ZnBOSTZWdzN4OWlaNlE5ZDRpdGtoTFpwWEZROWRYN0I0anJRbjdxMmVvclN5Sk1mcF9nNUEwRmk4ZWk2QldCSGNER3Vla2I5OUxtVkFNOEhnMGxjdGNnZEpQeDktTnRtNlRqZWluTFN6enBaQUk4dTdTSmlpVW5wUk1pdU1jdmtIQUlnUmw3VWVLYzg5RXd0NHFRd3piMHkxNVBtb0tBQXBjSVFEbzFj?oc=5",
-     "title": "Tak Hanya Mobil Listrik, Pabrik CATIB Produksi Baterai untuk Motor hingga Kapal"
-    }
-   ]
-  },
-  {
    "id": "1851cf77a252",
    "title": "Krakatau Steel (KRAS) Dapat Diskon Utang US$ 128 Juta",
    "category": "Kinerja",
@@ -931,30 +906,6 @@
    ]
   },
   {
-   "id": "77a873dad859",
-   "title": "Kredit Bank Mandiri (BMRI) Tumbuh 16,5%, Lampaui Industri",
-   "category": "Kinerja",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T19:10:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNb2RMcEhZRzVtVk92dkVmVHp3X2ZBMVJrbWV2aWlLNVlRREtUSUZpSHFpcTVvYTZYa1VybGNxaW1uUkZzbnVTZVRkYTQxYl9fa3JmTHZic2o5TDdUN3M5WlFiY0Y2RzRWMWRnWG9RcEdyOG5RQXFRNW9rXzJtNnljTHV3a0FNYmxFRUNqazAwZVZBT3habVVhRWRneGp5WGFrbVhUcXVGTUtUQQ?oc=5",
-     "title": "Kredit Bank Mandiri (BMRI) Tumbuh 16,5%, Lampaui Industri"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T11:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVm5vb1BKcXplVHZJTEYyNi1UVzVLdkxDT2tMN2UxQ3ZvRWQ3M0VkYWVQM2F2anFtNXo1QjJQQVZGeVVjYS05OG42Um03aTRXZHgwTlltV0JPRmlHME50dzRpczk0MmNuRTI2MlBUUFpjMy1EckNPcDhwX3U5RG5iag?oc=5",
-     "title": "Bank Mandiri (BMRI) Raup Laba Rp51 Triliun"
-    }
-   ]
-  },
-  {
    "id": "9b46db54c268",
    "title": "Bank Raya Raih Digital Banking Awards 2026, Perkuat Transformasi Digital",
    "category": "Makro",
@@ -1153,6 +1104,28 @@
      "time": "2026-12-10T05:05:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVlBMXzVCdHhaMEhJb1dSSy1Xb25UQzF3eTRQSGZydFNYWkhHa0NCaUI1ajMwLVdPenJtd0JmSHNqTjdhUUZHMHI0TzIyTnN2Q19zZ0VGZlo5MjFndlRBaDlQRkUwckNIQU1jVHJCU0diQWNLbFpacVg0SEZuN3Z5cy1ueDBadVRZUFdnX2VBZU01M18tUEJvdWo4bzdGbDJBZk5BY1EyWkoxTzg?oc=5",
      "title": "Hentikan Program Obligasi dan Sukuk I, MBMA Himpun Dana Rp18,1 Triliun"
+    }
+   ]
+  },
+  {
+   "id": "1a3d11c01d7a",
+   "title": "Tak Hanya Mobil Listrik, Pabrik CATIB Produksi Baterai untuk Motor hingga Kapal",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Tak Hanya Mobil Listrik, Pabrik CATIB Produksi Baterai untuk Motor hingga Kapal (FOTO:iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T22:28:00+07:00",
+     "url": "https://www.idxchannel.com/economics/tak-hanya-mobil-listrik-pabrik-catib-produksi-baterai-untuk-motor-hingga-kapal",
+     "title": "Tak Hanya Mobil Listrik, Pabrik CATIB Produksi Baterai untuk Motor hingga Kapal"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-09T22:28:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVk1xN0ZQeWt5M2NrUEdXSzhVYlgyTTFXcDNyQXpmSU9SQlh3dEE1NVZKc3ZRLTBjNjdxbThTT3NadHRjbFhXZVdwX3p0aXhiODA1dGU1Y0pjOEFTNHp5TnB4S3VTYXlIUjZ3eHo1U3Rxa0o0Mmt5YUhxVHd1RjFJbHZPWF9wMEhVZUJDQUJTaGlLMWJ4S2tvbi1QOHhNQkhzaXd2MlJvTE5YUnN3a3MxeXlKNjNLQdIBuwFBVV95cUxQSGgtNG54aXFLWWx3ZnBOSTZWdzN4OWlaNlE5ZDRpdGtoTFpwWEZROWRYN0I0anJRbjdxMmVvclN5Sk1mcF9nNUEwRmk4ZWk2QldCSGNER3Vla2I5OUxtVkFNOEhnMGxjdGNnZEpQeDktTnRtNlRqZWluTFN6enBaQUk4dTdTSmlpVW5wUk1pdU1jdmtIQUlnUmw3VWVLYzg5RXd0NHFRd3piMHkxNVBtb0tBQXBjSVFEbzFj?oc=5",
+     "title": "Tak Hanya Mobil Listrik, Pabrik CATIB Produksi Baterai untuk Motor hingga Kapal"
     }
    ]
   },
@@ -2827,6 +2800,24 @@
      "time": "2026-12-10T11:56:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGJYdERqRmFvLXlWRjhud0ViRS1oZVExOFpVRzM3VDhGQ2hQVkFjZ0ozbG1CMlpIcXpHWVI5a3FzTUNjT0U4ZUJ2UEdMcGFhSlR1anYySHQxdTZOREhSNnRvd2x0enBjMkZzRnF0Ry1QbnhGQTM2emF2ai1iVjRGZEhoTGtodmswTUtyVzFCSDU1bXFGOUVQYV9oMVZsdENkc0hWbDVzc0RFQdIBogFBVV95cUxOclFXd2tFNGZaQ2M1SS1QSEhNekNiUzZzbGtaTHpWQ285OFAxR3VYdjNOV1pERmtoRElOTldNMTBjUkN3Z1pIMUNILVI5MWMwampYbG9PZGF6WmlZbmhzQk4wZVFFeWpGSlRyaHhvT2lFT1g4cktsWXZVbVBpWHRQQVh4UU1JUWRkMHFSZ2FsaTk1Z0FpaWFyY1VMemZKMU04aVE?oc=5",
      "title": "Garap Tambang Bawah Tanah, Merdeka Copper Gold (MDKA) Gandeng JCHX Mining"
+    }
+   ]
+  },
+  {
+   "id": "61c7ac2e2005",
+   "title": "Bank Mandiri (BMRI) Raup Laba Rp51 Triliun",
+   "category": "Kinerja",
+   "tickers": [
+    "BMRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T11:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVm5vb1BKcXplVHZJTEYyNi1UVzVLdkxDT2tMN2UxQ3ZvRWQ3M0VkYWVQM2F2anFtNXo1QjJQQVZGeVVjYS05OG42Um03aTRXZHgwTlltV0JPRmlHME50dzRpczk0MmNuRTI2MlBUUFpjMy1EckNPcDhwX3U5RG5iag?oc=5",
+     "title": "Bank Mandiri (BMRI) Raup Laba Rp51 Triliun"
     }
    ]
   },
