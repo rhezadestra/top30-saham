@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T08:09:58+07:00",
+ "updated": "2026-12-10T08:15:58+07:00",
  "window": {
-  "start": "2026-12-09T08:09:58+07:00",
-  "end": "2026-12-10T08:09:58+07:00",
+  "start": "2026-12-09T08:15:58+07:00",
+  "end": "2026-12-10T08:15:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 245
+   "items": 244
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +49,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 117
+   "items": 83,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -2071,6 +2074,22 @@
      "time": "2026-12-09T09:02:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNYjYtT2JZaEtBRjN2bVdEUjdwV2ZJc2ctRm5kUGJGVHdzNXJidGcxZGkzZXFGQ2ZBUGZ0Mjg4YW01MDRfdHZUNG1LMGkxUndva2RrQko4Y3Jic0E0a3hfTzRtTElqZ0JxWVZhZEpvb0NVU0lvV0hGcXdnRjhQd09abjVBcjJnc3luMTE4eEo5QUpwN2tvalpQY1JVd1hwQ1hFRjczRWJZaS1OZ0wtdjVTOWFscGNsMnZxcGEweHJ2THI5YzlYczlzN05pdnl1d9IBqwFBVV95cUxORVJMeGJHUGRERmRWNENYR2xCN2x5OUUxb2h4VXdqX092V3RkaUVCVTNpSHhZdjhzOFhESUlxbE91QmcyZWRCQ3VISkJlbk1XVWFZYjVpV3M0MDdRdFBSZnBaUVduWWtBTFZocmsyZkRoRzRBalRiVVBxQkhnaEU2YUp3LTN4LUQ2OXZOd3RmWjVxdE5HX0VzRU1SU3plZXF4S1lwQmVWUWZ0OGM?oc=5",
      "title": "Dolar AS Bertahan di Level Tertinggi 21 Bulan, Pasar Menanti Keputusan The Fed"
+    }
+   ]
+  },
+  {
+   "id": "b020c1da6d90",
+   "title": "Harga Naik 354%, Saham Jasa Migas & Batubara Ini Akan Stock Split 1:10",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T08:08:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQ0lJb2FHYk9ZOHU0R05Femw2b3NGQzRiUzZ4V3RIeTJZRWw2S09mQjRPaFV0UnlXT29lX1pfMkNUdnEyYTVsc3d0Uk1oczVtYjJMcDhPSnh4OEVzcmpVYm9Ub3dDNDJFSXowSGFVbmNvN20xWGZZeHczTm0tdU9FeE9ick5HUWM4a0JjRVBudUtDTzMxRmpKUzFldmEtRHFSWUF30gGbAUFVX3lxTE9LOHRTVTFPSm1IQ3RwNmF2SFVMNFhVQTZoWnJnRDgtbjVPZTd3ME1LcE1jOGdhd2NsNXQwRDdqQTFmNE5PMER0NWhGLWNDVk92U09DOUkwX19Udmdrci1EeG9mbHFMM1hQSjJfVEtHWDlaNnFVS0E1aV9VQ3NkMUVScU5NbVBtSE5FVG9KUXNVZkJPZkJxeGxVWWhz?oc=5",
+     "title": "Harga Naik 354%, Saham Jasa Migas & Batubara Ini Akan Stock Split 1:10"
     }
    ]
   },
@@ -4290,22 +4309,6 @@
      "time": "2026-12-09T09:49:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYVJua3ZWSmJEM1dPb2xrWHBOZFhpN1F2MFNZcGtRVm1wcjhPMTFyeGNDWlYtdHpFTFNRVU5Ud2dwTWc1RXFnRHBESzcxREo3YndPNmxRZ0RZWGVQRTJyZzhQMXF2Z2pPVDhUcmFyV0ptSHk2SVk5THh5NnRqcjBPTEdWaUE1Y1RTVFZWQ2N3MG9LTlpyeXYtNnNEQlkzUlpuSzBGMTB0cW41Sy1yN3h4R3dOb2I2ZmFHSlHSAbMBQVVfeXFMTVZrMDl4ajlldWhtUm5ybmxodWFubHFKYzJYemRIak1jRFItM2hEaUlMakVJZGxaN0NPZk1rSU8wNlNxMy0tdGV3SGMtSGQ1NUhwU256ck5fNUhtWHF1WkFZeGUtb041c3IyOUh4aHdJVm5IQzJreVI3WVpoUHBMcDdjRTA0QmNwVDVGdkxXT1ZXSW91M2ljcGtvZVk4bG5jdTlWOFU2QUtTRGlfX3FQUkJScjQ?oc=5",
      "title": "Transaksi Pajak Kendaraan di Bank Jakarta Tembus Rp 8,28 Triliun hingga Oktober 2026"
-    }
-   ]
-  },
-  {
-   "id": "c9378f111593",
-   "title": "Bursa Asia Melemah Rabu (9/12), Saham Teknologi Tertekan Ketidakpastian Nvidia",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T09:39:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRHA3Y1I5bzR5cWx3cl9tcUN1THlScDlydFVfdjVaU2haWk9OUTh3bVp3bEFUaUdtZ2w2MHZwSllrRjNaMXkybEJ3M05TNDhWeHNiTWdJakRxWmFGVUZiSWRqWmtCR2tXTkJ0QTk2aEVZOVhzSmU4T1JrMjVYXzN0dy1jWmQweG4wcW5iU0dmWEMxd2FoMDZPV0NjZ3VjU0NVdkNENXBWcFA5blhfRlJF0gGnAUFVX3lxTE5ibnFubkdTN0hNVHE1TzU4UXRWUzRNZWZ1SkVSQ2drWDNuUFkta0piMGJ5U2l6X2NickRVVWl0NGJjcHFrLU5jTVYtY0xhMmZPcFBGMHpBeHRhN1RsZ3ZGNHAyM3BoUFYxSHhHZkhJVi1DWHpGeWNyVFhRN0R1UEFSXzl1SkIyU1hsZF9Ea0hiVm1jSm5tYWwwNnlZbmd6OWM3R0M4ZC1r?oc=5",
-     "title": "Bursa Asia Melemah Rabu (9/12), Saham Teknologi Tertekan Ketidakpastian Nvidia"
     }
    ]
   }
