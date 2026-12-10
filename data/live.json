@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T12:55:15+07:00",
+ "updated": "2026-12-10T12:58:16+07:00",
  "window": {
-  "start": "2026-12-09T12:55:15+07:00",
-  "end": "2026-12-10T12:55:15+07:00",
+  "start": "2026-12-09T12:58:16+07:00",
+  "end": "2026-12-10T12:58:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,11 +37,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 169,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 73
+   "items": 74
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3254,6 +3257,38 @@
    ]
   },
   {
+   "id": "56c397cf784e",
+   "title": "Premi Unit Link Naik 7,8% di Q3-2026, Salip Asuransi Tradisional",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bisnis asuransi jiwa unit link tumbuh 7,8% hingga kuartal III-2026, mencapai Rp53,10 triliun.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-10T12:55:38+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261210123037-17-792888/premi-unit-link-naik-78-di-q3-2026-salip-asuransi-tradisional",
+     "title": "Premi Unit Link Naik 7,8% di Q3-2026, Salip Asuransi Tradisional"
+    }
+   ]
+  },
+  {
+   "id": "ef4b42bb074a",
+   "title": "Ada Window Dressing, Saham Big Banks Berpeluang Menguat 5% hingga Akhir Tahun 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T12:48:44+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUzRvOHNULThaUkF5bUVNMFM5QXNHOHhBSmpBN1B5WmxTcURjbGNCcGlON01EaVl2TXRnLUhHUXd6LVF4aUxEWTc1RUt5ZGg5bHFrdEZlQkFhaDBJYU5EN0owMW9ZYWNDaEplMXdWQ1ZlMVFhcXc0bGpuWHB3a0dickotaThaQzNkNUtDM0E4UThaSXNsY0lRTF9XcFBEVU9QTGRJTHZmc2lyWENYaGpnck9JZ0dyUdIBrwFBVV95cUxONGdaellCaGY4ZHBZMlBoU18yeWx2a0hKS3FSakV4aEt2YUVmN0gtdTkxNDctazh2N0lkQWs0ZkpxSDQxUnA5d0dhZ1VYQUlhNzFzM1JHSm5USFg5UG9NTy1tdF9ZeWl6MHRET2xCaXJrWU5jbHNjbWxVWVN5cXpOLUxhN3J0T2d5Z002NmtucU93QXZRaXFkTWtMaFBkeDBJSnprS0xuTGZnOHFmSC1V?oc=5",
+     "title": "Ada Window Dressing, Saham Big Banks Berpeluang Menguat 5% hingga Akhir Tahun 2026"
+    }
+   ]
+  },
+  {
    "id": "e740a7e03d3e",
    "title": "Saham Big Banks Bergerak Variatif Usai The Fed Kerek Suku Bunga",
    "category": "Makro",
@@ -4122,38 +4157,6 @@
      "time": "2026-12-09T16:48:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNHBubXh5c2tDT082elhPYVV4bU8zMmJFM05uTklreWxmeE5ZZ0R4US1TYzlwQnRDTEJDQlA4ZmFBYW02SXIxMUQwYWRMbFZCN24wWjJZaV9QaFBGTXdZekZhYkctbUVXOHRZOUg0OGV3M3RqU19XT3E4YnR5aUZpQkFmVVpjbG5qWGN2RkJn?oc=5",
      "title": "J Trusk Bank Pacu Kontribusi di Sektor Pendidikan"
-    }
-   ]
-  },
-  {
-   "id": "e9eba30cbb20",
-   "title": "Mendag Ungkap Ekspor RI ke Timur Tengah Turun 7% Imbas Konflik",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T16:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPalFMbkNlYmJVY1Ewd1JIMGs3QUVRSkhJeVlGVzRoc2pNeXhVbU9FUXJrVFpRV0c5ci1nMXJURk91NDJLcEJDM1dSN0Rzd2xHVXdFYmxlcDZWTWQ5WVFRS0FvOFF2VWQtQkV2QkJTanJMckFDV3FXNzczVEdROFdYeHYyNUVkaURGY2JZMWVZT1dvWWJOUnV1aGtQOHJFc3M1SlRIQ0xLWERVMEJVeWlCU0Q0NA?oc=5",
-     "title": "Mendag Ungkap Ekspor RI ke Timur Tengah Turun 7% Imbas Konflik"
-    }
-   ]
-  },
-  {
-   "id": "daf64f09296e",
-   "title": "Bank Indonesia Berpeluang Naikkan BI-Rate 25 bps Pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T16:06:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeXhFZlM4N2tFamNkcFpSamVUZDQ2Wkc3Um5WV3QzbkM3U2FNRS03cFpNRzY4T3dvRHU3aDNJam9aNHZXWVdKX05SY0Y5VWsyX0ZYbWQwbEw4emNDWVRyOXdjMkdmX1dhYUl5R2JRYlNlT1lkTmdlN3RBVzNUdU9SYWtzd2ZpbFdaVW5rNkJPWklrWGJ0emxRMdIBkgFBVV95cUxNTmhMdzRmWE5xNmsyQllFZ2JDVmlHYy1sSU9pX1lkZEk3WGNhaFRZbWp3NGlvSS10SExDRmhnc0FSbklJbmRsR2J5OUI5NnBUWkZ6cFhXS2NQVzZPclNyTGpVWVVfV2V3SDRoV2FCQUNrc3JSVGV1MS1vcENMS0licWhzb1daYVAtcmt3ZFB4XzBDdw?oc=5",
-     "title": "Bank Indonesia Berpeluang Naikkan BI-Rate 25 bps Pada 2027"
     }
    ]
   }
