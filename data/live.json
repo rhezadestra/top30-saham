@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T20:43:11+07:00",
+ "updated": "2026-12-10T20:46:10+07:00",
  "window": {
-  "start": "2026-12-09T20:43:11+07:00",
-  "end": "2026-12-10T20:43:11+07:00",
+  "start": "2026-12-09T20:46:10+07:00",
+  "end": "2026-12-10T20:46:10+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 254
+   "items": 205,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,10 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 61,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 115
   },
   "Investor.id": {
    "via": "google",
@@ -1180,28 +1180,6 @@
      "time": "2026-12-10T06:45:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQTJzdFdMYV9PTV9oelhOa1ByMXZ3aUhSY1FzaGVfdDQ2NWhBaTRqcWp4SkhrY19UZVhGaThvRjFaV0wxN1VaYXdpeGtPWEFIbHZVM0hqTnZ1ckZjVk5tSnJLcURNNnhjbXpEcTdKRkFNSHpvTFNHSGIwOXY3ZGx1VjBqcnF4WnQ2QWRDMFlFbXdyMUctbXl4eDZOX2lISTJsR1BmWUZ4bjI5RmY2TFJXaEZicjJmZw?oc=5",
      "title": "Penyidik OJK Selesaikan 196 Perkara di Sektor Jasa keuangan hingga November 2026"
-    }
-   ]
-  },
-  {
-   "id": "e707158e640c",
-   "title": "Nilai Transaksi di BEI Hanya Rp 6 T, Likuiditas Berpotensi Seret hingga Tutup 2026",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T20:44:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVEtaM0tJS0FGMEZUb2JqeEswS0l6LWlOYXFRaGFfYkhJWHlNTGFLdUkxbGRLNzFHOHJWRWxWM0tyNVZTZnFVdVVVeVR3NUFob09sQVFNVzhsRVBzN3ZLLXh0Q1diZFpjN0NRSlBDeFAzeFJDT202UUF3WW5NdHBpSVZTSTN5aGh3VXZRNzliUHFNMUhPTlRheko3M181SjV4NzV5V0hPSUQzR1hXREN0SWRUcGZzZDJ60gGwAUFVX3lxTE9JeVZfSml4OWphTTVpWmpaUW1IVjB4NXdNeWJoRG5zaVhZLWg2NDZfUmc4dGlEcXZtTmRzblk0VVJmQ19meGdHdGI1XzV5ejl1aHphVVNCYng3X1FqRkk0R19lZ3hZTzVhQmlvaFpxZzNuRDRnNE1NRl9wUXJTUDdGanJWeWUzSDJDYm1UR21fbU5iWXRWaU8tUWpHcWZRekFvb3REcjJJTWVnX3M2WGgx?oc=5",
-     "title": "Nilai Transaksi di BEI Hanya Rp 6 T, Likuiditas Berpotensi Seret hingga Tutup 2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T20:44:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaF9xUS1CTG9RYWFRbFZZMnltdHlZYkdOWDRfSlUtOWk1WHVFU0dQc3E2LW5TM3BMQXNjd0lLcmJPWEo5ODBmLUJFc2VkUnFkS0ZRczNqOENGSHRKaG1zT0FhRGxjazVJTk1RRFJHdmhuZV9KcktIX1lEX2JYRTZiY3R3OXIyOWNVeFlrZk5Ra2N4RWNobzZNQk5uRVlQWm1WMkZTbENBVks0TG9UNWE2aV94Tmd1RVJDUzlkSTdtZ0pGQVlscUJCRXZwYVVSZi11WnVpbA?oc=5",
-     "title": "Nilai Transaksi di BEI Hanya Rp 6 T, Likuiditas Berpotensi Seret hingga Tutup 2026"
     }
    ]
   },
@@ -4200,6 +4178,22 @@
      "time": "2026-12-10T09:10:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQ2pOR1k3Q0k2VW5CWVlJN09NcFFGZ3N0MkN5T1RGWldLa2hzT1kzSXFFaDZ4SnFpeGk1Vk1VUzFUTUZFSHZCSi02WVkzQ0NwcjRpZWI3NGdOQUlBWWFnU19TLUt1cVdDZkx1QVBxZVBoY2Jlck15RUFjR1ZxMms5c0hGMnZ2TWg5WmtaQS1FdVpVMXlDakRNM2phRHZIRGc2N21GQjVaMkxvLU5aOTF6NUJoVzBIMVJ5ZTVB?oc=5",
      "title": "MPR Dorong Pemerintah Segera Bentuk NEPIO untuk Tarik Investor PLTN"
+    }
+   ]
+  },
+  {
+   "id": "4590308765fd",
+   "title": "Nvidia Pangkas Gaji Jensen Huang Jadi USD1, Tak Terima Insentif Saham dan Bonus Hingga 2028",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Nvidia Pangkas Gaji Jensen Huang Jadi USD1, Tak Terima Insentif Saham dan Bonus Hingga 2028 (foto: Reuters)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T09:10:00+07:00",
+     "url": "https://www.idxchannel.com/technology/nvidia-pangkas-gaji-jensen-huang-jadi-usd1-tak-terima-insentif-saham-dan-bonus-hingga-2028",
+     "title": "Nvidia Pangkas Gaji Jensen Huang Jadi USD1, Tak Terima Insentif Saham dan Bonus Hingga 2028"
     }
    ]
   }
