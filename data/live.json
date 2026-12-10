@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T18:05:13+07:00",
+ "updated": "2026-12-10T18:08:12+07:00",
  "window": {
-  "start": "2026-12-09T18:05:13+07:00",
-  "end": "2026-12-10T18:05:13+07:00",
+  "start": "2026-12-09T18:08:12+07:00",
+  "end": "2026-12-10T18:08:12+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,10 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 183,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 253
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -52,11 +49,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 117
+   "items": 79,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 169
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -546,42 +546,6 @@
    ]
   },
   {
-   "id": "c8c7c401c3d6",
-   "title": "AAJI Catat Premi Asuransi Jiwa Rp141,93 Triliun hingga Kuartal III/2026",
-   "category": "Kinerja",
-   "tickers": [
-    "AAJI"
-   ],
-   "summary": "Premi Asuransi Jiwa Tumbuh 6,5 Persen Jadi Rp141,93 Triliun hingga Kuartal III-2026. (Foto: MNC Media)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-09T18:06:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNd3JHSXdaRnFkZ3VtWlBCTGlJTGNIU3l1cTBWZkVLTEtySFlUbS1aYWdBSmM4M2dXaWVWNm4zRWFiaTcweDhZdkJwZjNFNDRYajZkVW5pY29GXzJ1Y0ZvQUdPWHJoeVpyelJESGcyckRvMW1fT3FlbUE4Y3hRUFN3T3RaWWdhcjlGaHdheEtkNU01ZGpqb2dSQnM3aW8xakgyYkoxbFZfQk1LcmxEeHdiWFIxMzdEXy1IMjk2N0hkMWVuQQ?oc=5",
-     "title": "AAJI Catat Premi Asuransi Jiwa Rp141,93 Triliun hingga Kuartal III/2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-09T19:40:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZXdaVkNuTXBWOGRCS1l4ZnFUTVB1bXctWWxJZGh6TzQ4VGFFdGVNNmZjbGlBazJMVFNpTXZuRHYzdktDSWJwcGVVcHprSFg2Sl9ZOUZTdjRTOUw5bmVicl9zUG50bXdxQ0RJQkt3X2hsSUlCbktSbjVoSkppS1FsM0p1MU90X19fNFkteWpHejVXcHowTGtCZ05aMjV4T09mb3NON0VNV29QNnc5anNn0gGoAUFVX3lxTE1oV1VwSnRQMF9WMEtQZHc2dk94LVU1YTJJMl9IVDJvRnZOU0J5Vi1sYnNlamZwcFZjd2FmeW5JRWdObXFEbUhqVXJGSFhMQVctbjV3cEY0LS1SaEJIeUJRMW1DSmdZQ0RpS0hibjFRRzUtbjBqY29yTTJ1SVVTZlhvTTh2dlBsblF1VkJnc0tyaGxRS01NR1NmNTNEMlJSMFItYmcwNld5eQ?oc=5",
-     "title": "Premi Asuransi Jiwa Tumbuh 6,5% Jadi Rp 141,93 Triliun hingga Kuartal III-2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T09:53:00+07:00",
-     "url": "https://www.idxchannel.com/economics/premi-asuransi-jiwa-tumbuh-65-persen-jadi-rp14193-triliun-hingga-kuartal-iii-2026",
-     "title": "Premi Asuransi Jiwa Tumbuh 6,5 Persen Jadi Rp141,93 Triliun hingga Kuartal III-2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T09:53:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcy02dUtab2NJTnVWdFpoUy1oanlMc0d3RGhSSHFKOFhrYm8talRQM1hCWjFOd0hRSG9sM2JzUmZzSGJta1ZvRjFHQ2ZCTzlmY3ppcFNPdlhtZmdMRE1mVXpPVUdhdXIyTzlYNGtSMmFJWklLclE5S3hka0hjU1h2TmtVUmI1VE4xMWtyZTd0ZzhDc1ViRVQ4NjhxT1I4NlJFZ3RhendwTld5VE1tNHdhNndRZDl1Z0xtdFHSAb8BQVVfeXFMUFk0LVRYZExwVmZkVFRuNjBDSDFISnVTMHZzanFQYXdfd3hzZDNSd2xqWlA3ejYtbHZHbnl2cE9ncFlCMkJuT1VoekJ1cGJzWFNZak8zTjZvOFJrcW9xazNvVnFrLVc2XzhYTjE2aWJFRFVnUGtYYjM2ZGZzaG5kU08tZ3drSHRYXzlzUmg2ZzRBZGRaTmJ2OEhOY0ZGRGNmcDM3dUhOUFcxTmI1dDViQS0yLV95dHEyczJab0pGQmM?oc=5",
-     "title": "Premi Asuransi Jiwa Tumbuh 6,5 Persen Jadi Rp141,93 Triliun hingga Kuartal III-2026"
-    }
-   ]
-  },
-  {
    "id": "e375b64e2d3f",
    "title": "Sentimen Bursa Asia Menguat usai The Fed Kerek Suku Bunga Acuan",
    "category": "Makro",
@@ -728,6 +692,34 @@
      "time": "2026-12-10T13:37:07+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPc0hONmJyVGFWY2V0MEFvZmJUMXNyRlptbFdHYlNHM1ZjNlZWbzFNMmtuc3d1ZXkyeWI1TXNZY2pVOF90dGNZWXZObmVkUi1oaXJhMnptS3FQUUlzYTVnZk51dG1UenVuM3BZQmRQd2x3M2NGeTNMaXA5SER3dW5HZmQyNURXbExNS29wT0VRS2NzMkItTUNYMGZoc3hJcTdfQXZXWWI1VlZPQzBFWnlvNWdoMXY4MzjSAbABQVVfeXFMT0RVN2FMbWFhQ3JqcFcxSmp4QzgwT2hzU25lWEJKOWdPNDVJRFdHdU5hR2pJZDkwUGxYb25tSVpiZ0dHZVcweEwtZ0pFSEw2Zzk0YjExZFlnT1RXc0FpSEFTeUc5VUwxZVNTazd3UDB3Q2tkd2J4S2NWNjhObFJuM2tVbjRpcE5nSFhwX0lPMGEySE51NnZ5SmRNV1VJY2Z1a2NmcUJzNnBsc1A1Q2xYUkU?oc=5",
      "title": "Bali Towerindo (BALI) Kantongi Fasilitas Kredit dari Bank Mandiri Senilai Rp414,85 M"
+    }
+   ]
+  },
+  {
+   "id": "7eae2ab00bc6",
+   "title": "Premi Asuransi Jiwa Tumbuh 6,5% Jadi Rp 141,93 Triliun hingga Kuartal III-2026",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Premi Asuransi Jiwa Tumbuh 6,5 Persen Jadi Rp141,93 Triliun hingga Kuartal III-2026. (Foto: MNC Media)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-09T19:40:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZXdaVkNuTXBWOGRCS1l4ZnFUTVB1bXctWWxJZGh6TzQ4VGFFdGVNNmZjbGlBazJMVFNpTXZuRHYzdktDSWJwcGVVcHprSFg2Sl9ZOUZTdjRTOUw5bmVicl9zUG50bXdxQ0RJQkt3X2hsSUlCbktSbjVoSkppS1FsM0p1MU90X19fNFkteWpHejVXcHowTGtCZ05aMjV4T09mb3NON0VNV29QNnc5anNn0gGoAUFVX3lxTE1oV1VwSnRQMF9WMEtQZHc2dk94LVU1YTJJMl9IVDJvRnZOU0J5Vi1sYnNlamZwcFZjd2FmeW5JRWdObXFEbUhqVXJGSFhMQVctbjV3cEY0LS1SaEJIeUJRMW1DSmdZQ0RpS0hibjFRRzUtbjBqY29yTTJ1SVVTZlhvTTh2dlBsblF1VkJnc0tyaGxRS01NR1NmNTNEMlJSMFItYmcwNld5eQ?oc=5",
+     "title": "Premi Asuransi Jiwa Tumbuh 6,5% Jadi Rp 141,93 Triliun hingga Kuartal III-2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T09:53:00+07:00",
+     "url": "https://www.idxchannel.com/economics/premi-asuransi-jiwa-tumbuh-65-persen-jadi-rp14193-triliun-hingga-kuartal-iii-2026",
+     "title": "Premi Asuransi Jiwa Tumbuh 6,5 Persen Jadi Rp141,93 Triliun hingga Kuartal III-2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T09:53:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcy02dUtab2NJTnVWdFpoUy1oanlMc0d3RGhSSHFKOFhrYm8talRQM1hCWjFOd0hRSG9sM2JzUmZzSGJta1ZvRjFHQ2ZCTzlmY3ppcFNPdlhtZmdMRE1mVXpPVUdhdXIyTzlYNGtSMmFJWklLclE5S3hka0hjU1h2TmtVUmI1VE4xMWtyZTd0ZzhDc1ViRVQ4NjhxT1I4NlJFZ3RhendwTld5VE1tNHdhNndRZDl1Z0xtdFHSAb8BQVVfeXFMUFk0LVRYZExwVmZkVFRuNjBDSDFISnVTMHZzanFQYXdfd3hzZDNSd2xqWlA3ejYtbHZHbnl2cE9ncFlCMkJuT1VoekJ1cGJzWFNZak8zTjZvOFJrcW9xazNvVnFrLVc2XzhYTjE2aWJFRFVnUGtYYjM2ZGZzaG5kU08tZ3drSHRYXzlzUmg2ZzRBZGRaTmJ2OEhOY0ZGRGNmcDM3dUhOUFcxTmI1dDViQS0yLV95dHEyczJab0pGQmM?oc=5",
+     "title": "Premi Asuransi Jiwa Tumbuh 6,5 Persen Jadi Rp141,93 Triliun hingga Kuartal III-2026"
     }
    ]
   },
