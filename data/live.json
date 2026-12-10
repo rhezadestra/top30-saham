@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T21:13:10+07:00",
+ "updated": "2026-12-10T21:19:11+07:00",
  "window": {
-  "start": "2026-12-09T21:13:10+07:00",
-  "end": "2026-12-10T21:13:10+07:00",
+  "start": "2026-12-09T21:19:11+07:00",
+  "end": "2026-12-10T21:19:11+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 251
+   "items": 175,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 116
+   "items": 95,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 165
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2555,18 +2561,20 @@
    ]
   },
   {
-   "id": "e93df97f04c0",
-   "title": "OJK Terbitkan POJK 20/2026 tentang Penetapan Status dan Tindak Lanjut Pengawasan PVML",
-   "category": "Regulasi",
-   "tickers": [],
+   "id": "b4fdc691543a",
+   "title": "VKTR Naik Kelas Jadi Pengembang Ekosistem EV",
+   "category": "Kinerja",
+   "tickers": [
+    "VKTR"
+   ],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-09T21:16:51+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRGk5b0RyZW5ZVU94eDF0UmtIMUlyWGI5TVF1SEhzeE41SC1hWVc1UFd0UWpQNmczS01yZWxhUTdob0hqZ2hmMWR5cmIyOXdzMTlqSjBSTnZ1UUdqVDRUV2hrRUdBZlN0b205VC1SRXR5QmIwaGVqVHVJNk1zZXlkcDhmU3JMLWdGSXc0eFFYUnJZTUlSOGZHR0FYMVdsZFRpdTU0UnJxS3VEUFRWZXhfWF92YlQ1dlpXa1Vz0gG0AUFVX3lxTFBBVWJDNEZhMnA1MGVqY0xSOEhaQ2djRkZDOGdvRVlCSmJsaU1XSG5TWFlOc0c3SVBwd1J4TGl2M1M4Znc1TUJNemhyZGZULWZQRTA5WGhRSVcyRFkzU2RROU1Ga3ZCY1pwTGUyWXV4dDFveDZGeHpmbHlQUjVhYzU3SVl1dnJXREQ1cjEwdXZUcEp3b2E3WVVQSWdIYzZiaFNOTy1fWUdPMnJ4dHdDV3pNNVlIeQ?oc=5",
-     "title": "OJK Terbitkan POJK 20/2026 tentang Penetapan Status dan Tindak Lanjut Pengawasan PVML"
+     "media": "Investor.id",
+     "time": "2026-12-10T21:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQc0YzY1RhTnM0QWY5SG1GMW5TSU9aYlloWk41VlBNbF9DSmlIb1ZRVmVsMDhaTUZsWWI5MGtFVlFRa19EakswR1dTb3FYdUpVZFh0ZHF3YjFVM0JrUnRNN0d1TXYxYXF0MzBiNHBORmFOZHdMd2p5c0NiZnVSeV9vcDVyUEE?oc=5",
+     "title": "VKTR Naik Kelas Jadi Pengembang Ekosistem EV"
     }
    ]
   },
