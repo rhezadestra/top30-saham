@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T05:10:37+07:00",
+ "updated": "2026-12-11T05:16:36+07:00",
  "window": {
-  "start": "2026-12-10T05:10:37+07:00",
-  "end": "2026-12-11T05:10:37+07:00",
+  "start": "2026-12-10T05:16:36+07:00",
+  "end": "2026-12-11T05:16:36+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 262
+   "items": 185,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 155
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -273,48 +276,18 @@
  },
  "topics": [
   {
-   "id": "91f2240fe50f",
-   "title": "The Fed Naikkan Suku Bunga 25 Bps, Sinyal Pengetatan Berlanjut pada 2027",
+   "id": "4722ebf23e31",
+   "title": "Wall Street Melemah usai The Fed Sinyalkan Kenaikan Bunga Lagi",
    "category": "Makro",
    "tickers": [],
-   "summary": "Berikut sejumlah poin utama dari keputusan suku bunga Federal Reserve (The Fed) pada Rabu (9/12).",
+   "summary": "Bursa saham Amerika Serikat (AS) melemah setelah Federal Reserve (The Fed) mengisyaratkan akan terus menaikkan suku bunga untuk menekan inflasi.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Bisnis",
-     "time": "2026-12-10T05:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcGMzUnZ0d21jUU13TjBfLS1HZ2tCeWMxc3VQMjNIbUhaNElFMUF5eURHbTdTMGoyRkxFSHZFZEsxUmU4SEtNZ2JDWmVXbEdTbG90bWZnRWdQNC11Q1R3c2dNYktfbk9CNkdLX3BvRmd2SGN1eXJzeTVfRHBxZkRvSG1sTkJJQWhLVnJ0WnlIVlgwTWc5dEk1MEliNjVaak9zeFhMOTdZVVhVUV9lZVRyTEVMUDlvNTVmLXE4MGtCbTAzdw?oc=5",
-     "title": "The Fed Naikkan Suku Bunga 25 Bps, Sinyal Pengetatan Berlanjut pada 2027"
-    },
-    {
      "media": "Bloomberg Technoz",
-     "time": "2026-12-10T05:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130228/poin-poin-penting-dari-keputusan-the-fed-naikkan-suku-bunga",
-     "title": "Poin-poin Penting dari Keputusan The Fed Naikkan Suku Bunga"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T06:00:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONmx0TEJudmZ0ZGhSdk1xUzBBQ0FIMDNtTXVFaFBhNVJ6V3VYVVlTOEdBbmtPZXVidG5yYy0xY0p2X1VUeWVFZEVqSmVhVmQ3Vk0tbWNGbTBLbmVYRkViZncydmNsSFVFMWFqZmUtWS1kanBGSFJJYnEtYXZaSU52dlhSZmhiUnk1cV9jSXNoX3lhV0FIN29PbkpfNjZUOU90cTdrcEs0enl2d29QR1RF?oc=5",
-     "title": "The Fed Naikkan Bunga jadi 4,25%, Sinyal Apa bagi Ekonomi AS?"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T06:00:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYnUxN0ZfY2twcGNFYmc1LW9faDhLNEZqWE1BYTVneW5ZLUR2ZnppMGQxRUhXS3ZaT0UxNUpKTkdQNlJlMU83X3dZT0pOMHY1VnYtdjdnM2dJOGFDM0V3NkdpeURuSjlKcFppUDZ1TnRMYTU3T0JVVnN3QThjcDMyUGo1aHNHVVc1Ujdjckt5YUhKeUlUME9Zc3VxRUk5M0ZMTkdEUS1oN0tJWnJOeGc?oc=5",
-     "title": "Bunga The Fed Naik ke 4,25 Persen, Ini Proyeksi Ekonomi AS"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T06:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTFdEVktLM0RvbTRzS1BJaW5qcElzUm56cExlQnV3QnRLM2FsNlE4bUhKSkIyWlZQeWYzNlNxNlIzNllEdUFIcy04MUp5WEswQWMtZ2t3SjlieVJKTDB6alZmWGdvY18yUFEtYlNMUlJpQ2ZBU0Nqc3loZXg0S2doOHQteDFfV2Z3Sktfci01SkxDTlozT0MtNS1sSzdMQQ?oc=5",
-     "title": "Trump Kecam Keputusan The Fed Naikkan Suku Bunga"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T06:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbmk5Y1gteHBxUG1FSWRXbElCb3Yxb2VjZTJ5UGVWUHNQNzUwaWV0Y1AwR3FqeHRJWmlmZTRsS2pmU1pCeFpSNWFJb1UxSVZ0TWxjWDM3RkRRQ3VUQkUzX1ZmTGNKaGhfZ0RTb1ByMUZsRWg1c0JRbkZrQUlkRDFCNEJhX2VvVmxObHl3c041NHVNSDJpTS1CYVpVX084XzE1Mmgw?oc=5",
-     "title": "Trump Kecam Keputusan The Fed Naikkan Suku Bunga"
+     "time": "2026-12-10T05:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130227/wall-street-melemah-usai-the-fed-sinyalkan-kenaikan-bunga-lagi",
+     "title": "Wall Street Melemah usai The Fed Sinyalkan Kenaikan Bunga Lagi"
     },
     {
      "media": "IDX Channel",
@@ -323,10 +296,16 @@
      "title": "The Fed Kerek Suku Bunga 25 Bps, Sinyalkan Kenaikan Berlanjut hingga 2027"
     },
     {
-     "media": "Bisnis",
-     "time": "2026-12-10T07:15:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNDNTU2xud2tkbmkzVFpIQlUwNzBEOVF1TlptVmNiY0ZJWm1XdGI2RV9MOUw4TVU2enU4ZGdQMjlwTmtZdjVlSEg2MktfYzVrR3hKWUhnRldKZTl1eE9qZ0Q0Zy1IamFPMFI5R3ZpRGY2MnRWM2ZTVE4wVFF4RVBuNWJybEN6dEtrVnRqeUVTMjZEQndxV3liZGFJMm9Ma2JmcGZ0bUxYNDJaOTUzNkhsUFhkdGJaWTN1d21yOExubw?oc=5",
-     "title": "Proyeksi Gubernur BI soal Bunga The Fed Mulai Terbukti, Cek Perkiraannya"
+     "media": "IDX Channel",
+     "time": "2026-12-10T07:20:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/the-fed-buka-peluang-kenaikan-bunga-di-2027-wall-street-bergerak-variatif",
+     "title": "The Fed Buka Peluang Kenaikan Bunga, di 2027 Wall Street Bergerak Variatif"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T07:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVldtX1JQRHpya09YQUR0SWJkMDVNUXc4cmhZTHJBUVNMOVd2bmZXbEo1NXROblJlTGtSUHBwNjl4OU5Ua3lnMUczaFFrdU9oNFhyb25BV2VLTGtPLWNONHNOQ21fWkFpdndDeklFVU1HSy1sNV9XRVpKalZWdnBaeHBrV29ZN1JfTGZla1ZYV0U0Ukgya19MdDlxWWxEWkktU0ZhanpOQ1VrLTgtYzRXTmQ5SFPSAbcBQVVfeXFMTzk0VVo5WlM0Yk15ZXFhMjk3TXRORFgzMFRsQVpCb1dnTmRucTFqNks4eTlzRjF6TFkyaHRXeWVHSHlqMk9OYTRhcU96em50SzRGeHdNTkJsY3BoRURnV2dBcm1USkFDSlhrNXF3SXgteUV5MXRrYTF2VmRUbElMY3B4SElub2xxZ1BlWXZGSzE1RWt4bV9qR2lkeVNCeUxrbWo4YTRhRUdvQVVkV2NFcWthWTE3WU9F?oc=5",
+     "title": "The Fed Buka Peluang Kenaikan Bunga, di 2027 Wall Street Bergerak Variatif"
     },
     {
      "media": "Bisnis",
@@ -393,6 +372,12 @@
      "time": "2026-12-10T22:00:00+07:00",
      "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
      "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T22:23:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVIxclBvTTQtcWF5WHEtUFJGYVFlSnBGXy1wWFRRN2l4cVhWa1ZSUktiQXlwTDgzMnZPYS1lZ0FpRTMxVW5NYWFMMUpTWXFYT3M1cFZVVFctY0Q1MkttQU16MTA5UnNGTERhcXJWaUFyVkQ1S3VkNUdhVk00dU95b19NTVdzaTF4bW5kQkRXVERMNHJueXNGNUhjamdtemdvNklZVXozUmJrcEhLbm5XMzdn0gGqAUFVX3lxTFB3elI3eG1WcFZvMGZiR2tWMEJiYkh3U2dOR1RhVG5NRzdrWjJzejFWdGl2RXZQTndteE90T1k1Vk00SWJKcEQ5Skd0UEFkUlIway1Na0ZobFhHTTQ2Rnc4Ykhod0NYaW1mM29LdXpOUUp1MzNsVGhjTm9qWWFuYUFSVDhkN3h5Y1BOenh4cFNGdTEzd09SMDdkU2xDaVROd3J5bVBGSXBWQzd3?oc=5",
+     "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%"
     }
    ]
   },
@@ -531,40 +516,6 @@
    ]
   },
   {
-   "id": "4722ebf23e31",
-   "title": "Wall Street Melemah usai The Fed Sinyalkan Kenaikan Bunga Lagi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa saham Amerika Serikat (AS) melemah setelah Federal Reserve (The Fed) mengisyaratkan akan terus menaikkan suku bunga untuk menekan inflasi.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-10T05:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130227/wall-street-melemah-usai-the-fed-sinyalkan-kenaikan-bunga-lagi",
-     "title": "Wall Street Melemah usai The Fed Sinyalkan Kenaikan Bunga Lagi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T07:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/the-fed-buka-peluang-kenaikan-bunga-di-2027-wall-street-bergerak-variatif",
-     "title": "The Fed Buka Peluang Kenaikan Bunga, di 2027 Wall Street Bergerak Variatif"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T07:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVldtX1JQRHpya09YQUR0SWJkMDVNUXc4cmhZTHJBUVNMOVd2bmZXbEo1NXROblJlTGtSUHBwNjl4OU5Ua3lnMUczaFFrdU9oNFhyb25BV2VLTGtPLWNONHNOQ21fWkFpdndDeklFVU1HSy1sNV9XRVpKalZWdnBaeHBrV29ZN1JfTGZla1ZYV0U0Ukgya19MdDlxWWxEWkktU0ZhanpOQ1VrLTgtYzRXTmQ5SFPSAbcBQVVfeXFMTzk0VVo5WlM0Yk15ZXFhMjk3TXRORFgzMFRsQVpCb1dnTmRucTFqNks4eTlzRjF6TFkyaHRXeWVHSHlqMk9OYTRhcU96em50SzRGeHdNTkJsY3BoRURnV2dBcm1USkFDSlhrNXF3SXgteUV5MXRrYTF2VmRUbElMY3B4SElub2xxZ1BlWXZGSzE1RWt4bV9qR2lkeVNCeUxrbWo4YTRhRUdvQVVkV2NFcWthWTE3WU9F?oc=5",
-     "title": "The Fed Buka Peluang Kenaikan Bunga, di 2027 Wall Street Bergerak Variatif"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T22:23:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVIxclBvTTQtcWF5WHEtUFJGYVFlSnBGXy1wWFRRN2l4cVhWa1ZSUktiQXlwTDgzMnZPYS1lZ0FpRTMxVW5NYWFMMUpTWXFYT3M1cFZVVFctY0Q1MkttQU16MTA5UnNGTERhcXJWaUFyVkQ1S3VkNUdhVk00dU95b19NTVdzaTF4bW5kQkRXVERMNHJueXNGNUhjamdtemdvNklZVXozUmJrcEhLbm5XMzdn0gGqAUFVX3lxTFB3elI3eG1WcFZvMGZiR2tWMEJiYkh3U2dOR1RhVG5NRzdrWjJzejFWdGl2RXZQTndteE90T1k1Vk00SWJKcEQ5Skd0UEFkUlIway1Na0ZobFhHTTQ2Rnc4Ykhod0NYaW1mM29LdXpOUUp1MzNsVGhjTm9qWWFuYUFSVDhkN3h5Y1BOenh4cFNGdTEzd09SMDdkU2xDaVROd3J5bVBGSXBWQzd3?oc=5",
-     "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%"
-    }
-   ]
-  },
-  {
    "id": "e375b64e2d3f",
    "title": "Sentimen Bursa Asia Menguat usai The Fed Kerek Suku Bunga Acuan",
    "category": "Makro",
@@ -661,6 +612,34 @@
      "time": "2026-12-10T18:30:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTTI2VDEwbjQ2ZE9TSFBULWxYdW55ZUJtdVNodEFuaWZOaWFBR0VQdVBmNmxkbWJ4UnFNcDdsSzJ4WWFSNGFwSlQzUlROYUNrLWFEUFpqeElnOTlBd3dVNVpodzM1ZjM2NEtHM3ZKTVZYMkdCQUNLXzdTMFNlLWkzVHhCOTUyZkEyWnVPWU1rT0txNVYwTlM1RWh5WkdoZHF1alBZQkNiOG03TFpLbkJCSktTTTZwQQ?oc=5",
      "title": "Krakatau Steel (KRAS) Rampingkan 10 Entitas Bisnis Sepanjang 2026"
+    }
+   ]
+  },
+  {
+   "id": "463c756a958f",
+   "title": "Poin-poin Penting dari Keputusan The Fed Naikkan Suku Bunga",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Berikut sejumlah poin utama dari keputusan suku bunga Federal Reserve (The Fed) pada Rabu (9/12).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T05:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130228/poin-poin-penting-dari-keputusan-the-fed-naikkan-suku-bunga",
+     "title": "Poin-poin Penting dari Keputusan The Fed Naikkan Suku Bunga"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T06:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTFdEVktLM0RvbTRzS1BJaW5qcElzUm56cExlQnV3QnRLM2FsNlE4bUhKSkIyWlZQeWYzNlNxNlIzNllEdUFIcy04MUp5WEswQWMtZ2t3SjlieVJKTDB6alZmWGdvY18yUFEtYlNMUlJpQ2ZBU0Nqc3loZXg0S2doOHQteDFfV2Z3Sktfci01SkxDTlozT0MtNS1sSzdMQQ?oc=5",
+     "title": "Trump Kecam Keputusan The Fed Naikkan Suku Bunga"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T06:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbmk5Y1gteHBxUG1FSWRXbElCb3Yxb2VjZTJ5UGVWUHNQNzUwaWV0Y1AwR3FqeHRJWmlmZTRsS2pmU1pCeFpSNWFJb1UxSVZ0TWxjWDM3RkRRQ3VUQkUzX1ZmTGNKaGhfZ0RTb1ByMUZsRWg1c0JRbkZrQUlkRDFCNEJhX2VvVmxObHl3c041NHVNSDJpTS1CYVpVX084XzE1Mmgw?oc=5",
+     "title": "Trump Kecam Keputusan The Fed Naikkan Suku Bunga"
     }
    ]
   },
@@ -993,6 +972,34 @@
    ]
   },
   {
+   "id": "d3906edbc1db",
+   "title": "The Fed Naikkan Bunga jadi 4,25%, Sinyal Apa bagi Ekonomi AS?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T06:00:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONmx0TEJudmZ0ZGhSdk1xUzBBQ0FIMDNtTXVFaFBhNVJ6V3VYVVlTOEdBbmtPZXVidG5yYy0xY0p2X1VUeWVFZEVqSmVhVmQ3Vk0tbWNGbTBLbmVYRkViZncydmNsSFVFMWFqZmUtWS1kanBGSFJJYnEtYXZaSU52dlhSZmhiUnk1cV9jSXNoX3lhV0FIN29PbkpfNjZUOU90cTdrcEs0enl2d29QR1RF?oc=5",
+     "title": "The Fed Naikkan Bunga jadi 4,25%, Sinyal Apa bagi Ekonomi AS?"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T06:00:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYnUxN0ZfY2twcGNFYmc1LW9faDhLNEZqWE1BYTVneW5ZLUR2ZnppMGQxRUhXS3ZaT0UxNUpKTkdQNlJlMU83X3dZT0pOMHY1VnYtdjdnM2dJOGFDM0V3NkdpeURuSjlKcFppUDZ1TnRMYTU3T0JVVnN3QThjcDMyUGo1aHNHVVc1Ujdjckt5YUhKeUlUME9Zc3VxRUk5M0ZMTkdEUS1oN0tJWnJOeGc?oc=5",
+     "title": "Bunga The Fed Naik ke 4,25 Persen, Ini Proyeksi Ekonomi AS"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T07:15:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNDNTU2xud2tkbmkzVFpIQlUwNzBEOVF1TlptVmNiY0ZJWm1XdGI2RV9MOUw4TVU2enU4ZGdQMjlwTmtZdjVlSEg2MktfYzVrR3hKWUhnRldKZTl1eE9qZ0Q0Zy1IamFPMFI5R3ZpRGY2MnRWM2ZTVE4wVFF4RVBuNWJybEN6dEtrVnRqeUVTMjZEQndxV3liZGFJMm9Ma2JmcGZ0bUxYNDJaOTUzNkhsUFhkdGJaWTN1d21yOExubw?oc=5",
+     "title": "Proyeksi Gubernur BI soal Bunga The Fed Mulai Terbukti, Cek Perkiraannya"
+    }
+   ]
+  },
+  {
    "id": "e3f11c43c2b8",
    "title": "Pasar Saham Makin Sepi Jelang Akhir Tahun",
    "category": "Makro",
@@ -1107,30 +1114,6 @@
      "time": "2026-12-10T08:53:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4yeTlWWFRqMFUyaU5NZUhna2ZMY2JaTG1aSHg4ekFIOVZkWGhIRk1MZUM4RE5Oa2tEUGZuUzlNeGNiOWFScjNJZ3ZORUhHdTBTbGVSaFBoRUNSWDdNcXdZOEdiaFo?oc=5",
      "title": "Resmi IPO, Bumi Atsiri Prima Ingin Perluas Pangsa Pasar"
-    }
-   ]
-  },
-  {
-   "id": "db25d9b7b74e",
-   "title": "Repower Asia (REAL) Perluas Bisnis Anak Usaha ke Teknologi Informasi dan AI",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "REAL"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T05:15:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQjhiNjNZdGZGeHZjb1JIUWE0ZUctdGVRS2pWd1VQUUl3Vm5tQm9MQkxIemk3NDZQRXFDdFUxcHZyYkNMd1RYMVNNaW84U080R1FpOENYYVZQM05sU2lqZzFGbllRNlRHdGhXRWJpY0ZHblAxNFJ3T2NfZ2xMOEN0TUJjOUxNUG1WQzJBcUlzeEFJeF9FZjVTbkV0ak1ON2xYdUlzS2tzdGF3NDg4QVHSAaYBQVVfeXFMTWd3ZkJvTHlSZVlwQm96Q1Y4azJUcVJlYldveUU4OWFlRjZkZjcwQmlDbXZaWlo0dkdQbzRRWUZ6SjVSMGllQmlBa0piNGlCczI0TElHc2N6SkUtQ0JIVTNPMUZFc3BVTzUtSXF3bVRCSTNfVDRpb21Ha1JSTUg1VmdHWHg0NUlsNGtCMk9OQmJYdHZubkxVcktXdFN3NnVCd2xLWlQ4dw?oc=5",
-     "title": "Repower Asia (REAL) Perluas Bisnis Anak Usaha ke Teknologi Informasi dan AI"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T05:15:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQjhiNjNZdGZGeHZjb1JIUWE0ZUctdGVRS2pWd1VQUUl3Vm5tQm9MQkxIemk3NDZQRXFDdFUxcHZyYkNMd1RYMVNNaW84U080R1FpOENYYVZQM05sU2lqZzFGbllRNlRHdGhXRWJpY0ZHblAxNFJ3T2NfZ2xMOEN0TUJjOUxNUG1WQzJBcUlzeEFJeF9FZjVTbkV0ak1ON2xYdUlzS2tzdGF3NDg4QVE?oc=5",
-     "title": "Repower Asia (REAL) Perluas Bisnis Anak Usaha ke Teknologi Informasi dan AI"
     }
    ]
   },
