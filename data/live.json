@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T02:23:36+07:00",
+ "updated": "2026-12-11T02:32:36+07:00",
  "window": {
-  "start": "2026-12-10T02:23:36+07:00",
-  "end": "2026-12-11T02:23:36+07:00",
+  "start": "2026-12-10T02:32:36+07:00",
+  "end": "2026-12-11T02:32:36+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 256
+   "items": 204,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 166
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2703,22 +2706,6 @@
    ]
   },
   {
-   "id": "f82fd7c5146e",
-   "title": "OJK Terima 225 Pengaduan Jasa Keuangan di Gorontalo, Pinjol Paling Banyak",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T02:30:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVlViSDktUGlMLWxOZ0g3YS1pbm44ZENsdGZjMFpvbk9pdkJNQnZ2S1lES2dOVXZBakYtbHk4R2JxUDRSNGs0Yzd0LUhsTy1rcFd1NFlCNERuQ2d3QXM3Mks5N25LM2l1YzBoMzZ5akd1dFFYTmxfV3lKRFJibXl5TGJ4Zmp2NHZ2alo5Z0g2QmF1U181c2NiNEtwejlYaDcxWGxiYzlIQ1hseUNMWXJ6Mk9DaWJWaXRFc09NdUp3OXNVWW1KRUE?oc=5",
-     "title": "OJK Terima 225 Pengaduan Jasa Keuangan di Gorontalo, Pinjol Paling Banyak"
-    }
-   ]
-  },
-  {
    "id": "b4fdc691543a",
    "title": "VKTR Naik Kelas Jadi Pengembang Ekosistem EV",
    "category": "Kinerja",
@@ -4255,6 +4242,24 @@
      "time": "2026-12-10T09:16:53+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261210083326-17-792795/premi-asuransi-jiwa-naik-65-klaim-capai-rp113-t-di-q3-2026",
      "title": "Premi Asuransi Jiwa Naik 6,5%, Klaim Capai Rp113 T di Q3-2026"
+    }
+   ]
+  },
+  {
+   "id": "5dee29a0444f",
+   "title": "MPR Dorong Pemerintah Segera Bentuk NEPIO untuk Tarik Investor PLTN",
+   "category": "Makro",
+   "tickers": [
+    "PLTN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T09:10:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQ2pOR1k3Q0k2VW5CWVlJN09NcFFGZ3N0MkN5T1RGWldLa2hzT1kzSXFFaDZ4SnFpeGk1Vk1VUzFUTUZFSHZCSi02WVkzQ0NwcjRpZWI3NGdOQUlBWWFnU19TLUt1cVdDZkx1QVBxZVBoY2Jlck15RUFjR1ZxMms5c0hGMnZ2TWg5WmtaQS1FdVpVMXlDakRNM2phRHZIRGc2N21GQjVaMkxvLU5aOTF6NUJoVzBIMVJ5ZTVB?oc=5",
+     "title": "MPR Dorong Pemerintah Segera Bentuk NEPIO untuk Tarik Investor PLTN"
     }
    ]
   }
