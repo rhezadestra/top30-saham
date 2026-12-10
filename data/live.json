@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T16:27:53+07:00",
+ "updated": "2026-12-10T16:30:53+07:00",
  "window": {
-  "start": "2026-12-09T16:27:53+07:00",
-  "end": "2026-12-10T16:27:53+07:00",
+  "start": "2026-12-09T16:30:53+07:00",
+  "end": "2026-12-10T16:30:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 214,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,14 +52,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 59,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 112
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 68,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -490,6 +493,12 @@
      "time": "2026-12-10T13:02:37+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbEhDcTZBclVteEFyaTlNUXY0em1UMHVPT0FnUGJJeGpTNnlwaU9KMnprMW1ZODZWcUVxVnpUU1BPbmpOMEpUODBEX3psRktBQ2FUX1g0amgzd3QtUGJ6MmZHLU1mTE5NMjRhTFNvWmx2ZF9zU2VxbnNmMGlSa051aFVrT1paWkh5Q1h0MndDdjREOWlKdWpwTGRZSVpMeWMtTGpyU0h3czVoTkdCUzhWcDJXRXJ6Nzl0OUHSAbIBQVVfeXFMTTFiTFZFZGE3VzkzRl90MEVfdVBoX0hYSmRINFQ2eHpjSDZUdWZaRGZNMElyTnRrYVozZzV3blhLcmlxcmptUDAzRndCLXZaZjF1WVlGZDhKR2RrWGVHdW5mbjVqU1hpc0RuR0xCdEVKbUtRR3RRU0tUZ2FPejBxRVExalNxTVJXaVBfLUhtWGRWUlk5cWQ4MzNZaEsxdDVnb01RNXJsRG9XODFFZlhnOTJuUQ?oc=5",
      "title": "Bagikan Dividen Interim Kedua 2026, Cek Profil GEMS, Lini Bisnis, dan Kinerja Terbaru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T16:23:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWHhBbks5cEk4S0VPYUMzVVpPekVFS3R3aHhEemhEdGdMZUkxdDhOZ0RqNDk4SXRFT01qLU5IQkRBdS1SVDI0cjFhRU5YdzBRbkNIVE5vRzlaRm5kSmZYMXpOVnpfSFlFeXp5RjVEZFcxdzJtUUhybmtETmNUYUluOFVUb0NGM2gxRGlEMWpTT3NnV3A1bWtybGNwNmtJWDZvSUtWQjVCODU5NzBI0gGkAUFVX3lxTE4xMDc1LTF2ZHFNUWJhaFB2dE5fRUxDUTJ3QWZVQjM4MXc4cnhOd0lsd193emxtbHJkb05hNnNJRHVfT0VCOVM2QWt4TUp5UkdXSlR6U09pcElBNm9qakVuNjVsbjRfYUk5c3hmWHFvT0lLNkNsejRyanNCV2VjZlZmalFzMDdWdGFOT1BuWmhjXzJWVUJTck1OcjJ6a25QeXVDR21H?oc=5",
+     "title": "Laba Bersih Golden Energy Mines (GEMS) Melonjak 62,37% hingga September 2026"
     }
    ]
   },
@@ -2348,6 +2357,22 @@
    ]
   },
   {
+   "id": "0ab77b4185b6",
+   "title": "BEI Kebut Reformasi Pasar Modal, Antisipasi Keputusan MSCI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "BEI tengah memacu reformasi pasar modal untuk mengantisipasi kemungkinan keputusan reklasifikasi MSCI lebih cepat.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T16:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130335/bei-kebut-reformasi-pasar-modal-antisipasi-keputusan-msci",
+     "title": "BEI Kebut Reformasi Pasar Modal, Antisipasi Keputusan MSCI"
+    }
+   ]
+  },
+  {
    "id": "0a019dc53b40",
    "title": "OJK Perbarui Data UBO untuk Perkuat Transparansi Transaksi dan Kualitas Free Float",
    "category": "Regulasi",
@@ -3299,22 +3324,6 @@
      "time": "2026-12-09T16:53:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSWptSkhDWjBnUE5RSGFoODh6ZjcyZGxud1NxUDVxWThxWWlEc0F4a1BUMC1DSkRXeXJueUtfUzV6Vmh1aTQwa3BFTUtCYWszZTN4OXFWMW1ZTlByRjlJSTY5ZDRzWUdZVWZZdnlFVWtZdE8xR3VRNm1wSnZHSjh1RjNEeDRZUzBuQldtd0ZINl84TWpSck5KVW93QmJ3c2ZCNmY4RHhuelRiSjNtdWpnSm04RXlwaGJza0xaUmZvZ2thRTFfcDZJaG5rSHAwWE53R1dIWVh3?oc=5",
      "title": "Perusahaan RI Gandeng Rosatom Bangun PLTN, Permintaan Listrik Data Center 600 MW Menanti"
-    }
-   ]
-  },
-  {
-   "id": "76233fc4db26",
-   "title": "Penjualan Motor Listrik Melambat 2026, Insentif jadi Pemicu",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Asosiasi Industri Sepeda Motor Listrik Indonesia (AISMOLI) mencatat penjualan sepeda motor listrik mengalami perlambatan.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T16:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130204/penjualan-motor-listrik-melambat-2026-insentif-jadi-pemicu",
-     "title": "Penjualan Motor Listrik Melambat 2026, Insentif jadi Pemicu"
     }
    ]
   },
