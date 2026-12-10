@@ -2724,10 +2724,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 <script>
 (() => {
   const CATS = {
-    "Aksi korporasi": { cls: "aksi", order: 0 },
-    "Regulasi": { cls: "regulasi", order: 1 },
-    "Kinerja": { cls: "kinerja", order: 2 },
-    "Makro": { cls: "makro", order: 3 }
+    // Prioritas tampilan: 1 earnings, 2 aksi korporasi, 3 makro, 4 regulasi (urutan kunci = urutan chip).
+    "Kinerja": { cls: "kinerja", order: 0 },
+    "Aksi korporasi": { cls: "aksi", order: 1 },
+    "Makro": { cls: "makro", order: 2 },
+    "Regulasi": { cls: "regulasi", order: 3 }
   };
   const SAVED_KEY = "top30.savedItems";
   const SORT_KEY = "top30.sort";
@@ -2804,7 +2805,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       const media = new Set(src.map((s) => s.media));
       rows.push({ ...t, sources: src, media, nMedia: media.size, nArt: src.length, latest: Math.max(...src.map((s) => Date.parse(s.time))), first: Math.min(...t.sources.map((s) => Date.parse(s.time))) });
     }
-    rows.sort((a, b) => b.nMedia - a.nMedia || b.nArt - a.nArt || ord(a.category) - ord(b.category) || b.latest - a.latest);
+    // Skor = jumlah media + bonus prioritas kategori (earnings 1,5 · aksi korporasi 1 · makro 0,5 · regulasi 0), jadi topik prioritas naik tanpa menenggelamkan berita besar.
+    const score = (t) => t.nMedia + (3 - Math.min(3, ord(t.category))) * 0.5;
+    rows.sort((a, b) => score(b) - score(a) || b.nArt - a.nArt || ord(a.category) - ord(b.category) || b.latest - a.latest);
     // Semua topik di rentang, urut populer; peringkat dihitung untuk semuanya.
     return rows.map((t, i) => ({ ...t, rank: i + 1 }));
   }
