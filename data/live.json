@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T07:18:17+07:00",
+ "updated": "2026-12-10T07:21:16+07:00",
  "window": {
-  "start": "2026-12-09T07:18:17+07:00",
-  "end": "2026-12-10T07:18:17+07:00",
+  "start": "2026-12-09T07:21:16+07:00",
+  "end": "2026-12-10T07:21:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 234
+   "items": 196,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,7 +52,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 115
+   "items": 116
   },
   "Investor.id": {
    "via": "google",
@@ -561,6 +564,12 @@
      "time": "2026-12-10T06:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbmk5Y1gteHBxUG1FSWRXbElCb3Yxb2VjZTJ5UGVWUHNQNzUwaWV0Y1AwR3FqeHRJWmlmZTRsS2pmU1pCeFpSNWFJb1UxSVZ0TWxjWDM3RkRRQ3VUQkUzX1ZmTGNKaGhfZ0RTb1ByMUZsRWg1c0JRbkZrQUlkRDFCNEJhX2VvVmxObHl3c041NHVNSDJpTS1CYVpVX084XzE1Mmgw?oc=5",
      "title": "Trump Kecam Keputusan The Fed Naikkan Suku Bunga"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T07:15:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNDNTU2xud2tkbmkzVFpIQlUwNzBEOVF1TlptVmNiY0ZJWm1XdGI2RV9MOUw4TVU2enU4ZGdQMjlwTmtZdjVlSEg2MktfYzVrR3hKWUhnRldKZTl1eE9qZ0Q0Zy1IamFPMFI5R3ZpRGY2MnRWM2ZTVE4wVFF4RVBuNWJybEN6dEtrVnRqeUVTMjZEQndxV3liZGFJMm9Ma2JmcGZ0bUxYNDJaOTUzNkhsUFhkdGJaWTN1d21yOExubw?oc=5",
+     "title": "Proyeksi Gubernur BI soal Bunga The Fed Mulai Terbukti, Cek Perkiraannya"
     }
    ]
   },
