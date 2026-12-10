@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T22:38:32+07:00",
+ "updated": "2026-12-10T22:44:32+07:00",
  "window": {
-  "start": "2026-12-09T22:38:32+07:00",
-  "end": "2026-12-10T22:38:32+07:00",
+  "start": "2026-12-09T22:44:32+07:00",
+  "end": "2026-12-10T22:44:32+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 259
+   "items": 257
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 112
+   "items": 111
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 107,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3791,22 +3794,6 @@
    ]
   },
   {
-   "id": "aa31024e0412",
-   "title": "Kementerian UMKM Soroti Bank Masih Minta Agunan Tambahan untuk KUR di Bawah Rp100 Juta",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T15:13:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObTItTDMyUVRDaHVtNFJhby1La2dUTFJYaV9jZ2FJdTBLaVBnT3pmY19nXzZiX0ZWQXhyb21mU2VkUHp1MGxfR1NORDdFUVBtTEhqSU5CM0hSa0c0X2prMzJ0cWcxN2w4aHppX1RZWWdTd0xzSDhKYlRQcGlsaGdYYXJ4NVFYdGFPMVFrMC1yTzJQQ1VySzI1dDh2M040alZHcWZXT1NjRGZmcWYyRVp6cjNRVWlVc2oxMktCY181WmpaVUNQWk15SmlkaGhsV0F4VnBrdw?oc=5",
-     "title": "Kementerian UMKM Soroti Bank Masih Minta Agunan Tambahan untuk KUR di Bawah Rp100 Juta"
-    }
-   ]
-  },
-  {
    "id": "afc52cea2fd7",
    "title": "Harga CPO Melonjak Lebih dari 2 Persen, Pasar Menanti Data Stok dan Ekspor Malaysia",
    "category": "Makro",
@@ -4235,6 +4222,22 @@
      "time": "2026-12-10T09:58:00+07:00",
      "url": "https://www.idxchannel.com/news/suku-bunga-the-fed-naik-lagi-trump-tuduh-bank-sentral-ingin-matikan-ekonomi-as",
      "title": "Suku Bunga The Fed Naik Lagi, Trump Tuduh Bank Sentral Ingin Matikan Ekonomi AS"
+    }
+   ]
+  },
+  {
+   "id": "2b51692f7cbd",
+   "title": "Layanan Sultan, Ini Saldo Minimal Nasabah Prioritas Mandiri, BRI, BNI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Nasabah dengan simpanan jumbo dapat menikmati layanan eksklusif melalui program prioritas di bank besar Indonesia.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-10T09:50:03+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261210093503-17-792815/layanan-sultan-ini-saldo-minimal-nasabah-prioritas-mandiri-bri-bni",
+     "title": "Layanan Sultan, Ini Saldo Minimal Nasabah Prioritas Mandiri, BRI, BNI"
     }
    ]
   }
