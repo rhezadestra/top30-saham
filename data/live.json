@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-10T08:24:58+07:00",
+ "updated": "2026-12-10T08:30:58+07:00",
  "window": {
-  "start": "2026-12-09T08:24:58+07:00",
-  "end": "2026-12-10T08:24:58+07:00",
+  "start": "2026-12-09T08:30:58+07:00",
+  "end": "2026-12-10T08:30:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -37,7 +37,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 243
+   "items": 247
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -49,11 +49,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 118
+   "items": 90,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 99,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2761,6 +2767,24 @@
    ]
   },
   {
+   "id": "83d3d97437fa",
+   "title": "ARKO Bersiap Realisasikan Pipeline",
+   "category": "Kinerja",
+   "tickers": [
+    "ARKO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T08:26:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBKUHRadGRJekM2UmdHcFlfYlNfZEs4VTVPRnRRckRxU1BXS09JX1YwSTBDLWRtUk1vWWUtTlZaQkdpSzBubk9kc0pwSnBEWGplOTFmdDFWX1VNOEM5ZEZ3THl1NkVJMlpMbXRRV2tRSW02QVNWOC1Z?oc=5",
+     "title": "ARKO Bersiap Realisasikan Pipeline"
+    }
+   ]
+  },
+  {
    "id": "df3ce5bb5eae",
    "title": "Menpar: BINA Great Sale 2026 Bidik Transaksi Rp45 T",
    "category": "Kinerja",
@@ -3396,6 +3420,22 @@
      "time": "2026-12-09T08:47:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNaktRZ25IWU16Y3ljUkM2QlVwN3lhZlN2TEhhMEM5WVA4Z25CWDN3aXl4YTE1ZG1Xc3NfQXhmYm9WZExoWmFuS2QyTXdLSWRaRGNMbzZsVEtvcGtBeHRiME5Wb3FIYmZlOXAyal9jV2tjQmd6cG1jbk52aUZWTnJKUUp5UGhzVWxqVkFzdlBmblpkNkk?oc=5",
      "title": "Harga Perak Antam (ANTM) Terperosok Jatuh ke Zona Tekanan"
+    }
+   ]
+  },
+  {
+   "id": "e1326d4029dc",
+   "title": "Harga Batu Bara Menguat, Persaingan Pasokan ke China Makin Ketat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T08:25:23+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMllveFJVQnBvQU5RcWpyMjUtWDVGdEFoTUprc1VTTHBZa2RYTkQ1TXozV3N0S1F6ejZDY2NmdUd0QlhreG03RFBabjZTV01PZ3B3cGtqLTJpSUhKNTNqcXg5eGxIdGp0SjhmWG82OExXWmNtWGlnUWtRRWs3SDBSaGN6U1ZQaGJyVUJBQXhiZ2FGZGFwNjB5ZTRpYUtkUQ?oc=5",
+     "title": "Harga Batu Bara Menguat, Persaingan Pasokan ke China Makin Ketat"
     }
    ]
   },
@@ -4268,38 +4308,6 @@
      "time": "2026-12-09T11:31:00+07:00",
      "url": "https://www.idxchannel.com/news/pramono-tetapkan-tarif-transum-rp1-di-natal-dan-tahun-baru-masuk-ancol-ragunan-gratis",
      "title": "Pramono Tetapkan Tarif Transum Rp1 di Natal dan Tahun Baru, Masuk Ancol-Ragunan Gratis"
-    }
-   ]
-  },
-  {
-   "id": "803058ffc6f3",
-   "title": "Tarif Tol Diskon 30 Persen di 27 Ruas Saat Nataru, Ini Daftar Lengkapnya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Tarif Tol Diskon 30 Persen di 27 Ruas Saat Nataru, Ini Daftar Lengkapnya. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-09T11:07:00+07:00",
-     "url": "https://www.idxchannel.com/news/tarif-tol-diskon-30-persen-di-27-ruas-saat-nataru-ini-daftar-lengkapnya",
-     "title": "Tarif Tol Diskon 30 Persen di 27 Ruas Saat Nataru, Ini Daftar Lengkapnya"
-    }
-   ]
-  },
-  {
-   "id": "a35455e739ff",
-   "title": "Imbas RKAB 2027, Smelter Mau Impor Nikel Solomon & Kaledonia Baru",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Industri smelter kembali membuka peluang untuk memperluas sumber impor bijih nikel pada 2027, seperti yang dilakukan pada tahun ini.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-09T11:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130145/imbas-rkab-2027-smelter-mau-impor-nikel-solomon-kaledonia-baru",
-     "title": "Imbas RKAB 2027, Smelter Mau Impor Nikel Solomon & Kaledonia Baru"
     }
    ]
   }
