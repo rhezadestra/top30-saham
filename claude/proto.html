@@ -6234,6 +6234,32 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       gwMsg(c === "not_granted" ? "AI access was declined. You can write the description by hand." : c === "rate_limited" ? "AI is busy, try again in a moment." : "AI could not write this one. Try again or write it by hand.", true); gwRender();
     }
   }
+  async function gwUpd(tk) {
+    const note = (t, err) => { gwMsg(t, err); toast(t); };
+    let sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sm = null; }
+    if (!sm) return note("Update works only when this page is opened as the Destranomic artifact in Claude.", true);
+    gw.updBusy = tk; gwMsg(""); gwRender();
+    const done = (t, err) => { gw.updBusy = null; gwRender(); note(t, err); };
+    let ctx = ""; try { ctx = await gwCtx(tk); } catch (e) { ctx = ""; }
+    if (!ctx) return done("No update for " + tk + ": the app has no news about it. The condition stays as it is.");
+    const b = gwBiz(tk), today = new Date().toISOString().slice(0, 10);
+    const prompt = "You update the 'current condition' text of a company card for a beginner investor. Today is " + today + ". Company: " + gwName(tk) + " (IDX ticker " + tk + "). Reply in Indonesian, simple everyday words, and give ONLY a JSON object, no other text: " +
+      '{"changed":true or false,"now":"2 to 3 short sentences on the current condition, or empty if changed is false","what":"one short sentence on what is new, or empty"}. ' +
+      "Rules: set changed to true only when the RECENT NEWS below contains a result, event or direction that is newer than, or different from, the CURRENT TEXT; if the news only repeats what the current text already says, set changed to false. Numbers only if they appear in the news, never invent figures.\n\nCURRENT TEXT" + (b && b.asof ? " (as of " + b.asof + ")" : "") + ": " + ((b && b.now) || "none") + "\n\nRECENT NEWS from the app (newest first):\n" + ctx;
+    try {
+      const r = await sm(prompt, { modelTier: "default" }), t = String(r && r.text || ""), i = t.indexOf("{"), j = t.lastIndexOf("}");
+      if (i < 0 || j < i) throw new Error("bad");
+      const o = JSON.parse(t.slice(i, j + 1)), nw = String(o.now || "").trim().slice(0, 700);
+      if (!o.changed || !nw) return done("No update for " + tk + ": the news in the app has nothing newer than the current condition (" + (b && b.asof ? b.asof : today) + ").");
+      const u = gw.biz[tk] || {};
+      gw.biz[tk] = { what: b.what, earn: b.earn, risks: b.risks, swot: b.swot, ai: !!b.ai, ...u, now: nw, asof: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · from app news" };
+      try { localStorage.setItem(GW_BKEY, JSON.stringify(gw.biz)); } catch (e) {}
+      done(tk + " updated" + (o.what ? ": " + String(o.what).trim().slice(0, 140) : "") + ".");
+    } catch (e) {
+      const c = e && e.code;
+      done(c === "not_granted" ? "AI access was declined, so the update could not run." : c === "rate_limited" ? "AI is busy, try the update again in a moment." : "The update could not be checked. Try again.", true);
+    }
+  }
   function gwCard() {
     const id = gw.sel; if (!id) return '<section class="gp-card gw-sel"><p class="gp-lab">Selected</p><p class="gp-mut">Tap a slot or a bench chip. Tap another one to swap places. Tap an empty slot, then use Add, to put a ticker there.</p></section>';
     const tk = gwGet(id), isB = /^B\d+$/.test(id), lineName = isB ? "Bench" : gwLine(id)[1] + (id === "G" ? "" : " " + id.slice(1));
@@ -6245,7 +6271,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       '<h3>' + esc(tk) + '</h3><p class="gw-fn">' + esc(gwName(tk).replace(/^PT\s+/, "").replace(/\s+Tbk$/, "")) + '</p><p class="gw-fp">' + (q ? "<b>Rp " + gwN(q.last) + "</b> " + pct : '<span class="gw-fm">No price in the app\'s data</span>') + "</p>" +
       (gw.aiBusy === tk ? '<p class="gw-ft gw-fm gw-gen">Writing the description…</p>' : biz ? gwBizHtml(biz) + (biz.ai ? '<p class="gw-aib">AI-written' + (biz.asof ? ' on ' + esc(biz.asof) : '') + '. Double-check before relying on it.</p>' : "") : '<p class="gw-ft gw-fm">No business description for this ticker yet.</p>') +
       '<p class="gw-fs">' + (q ? (q.src === "live" ? "LIVE" : "LAST CLOSE") + (q.asof ? " · " + esc(String(q.asof).slice(0, 10)) : "") : "") + "</p></div></section>" +
-      '<div class="gw-act">' + (isB ? "" : '<button type="button" class="gp-btn sm" data-gw-act="bench">Move to bench</button>') + '<button type="button" class="gp-btn sm ghost" data-gw-act="remove">Remove</button>' + (gw.aiBusy === tk ? '<button type="button" class="gp-btn sm" disabled>Writing…</button>' : biz ? '<button type="button" class="gp-btn sm" data-gw-act="edit">Edit description</button><button type="button" class="gp-btn sm" data-gw-act="ai">Regenerate with AI</button>' : '<button type="button" class="gp-btn sm pri2" data-gw-act="ai">Add description</button><button type="button" class="gp-btn sm ghost" data-gw-act="edit">Write by hand</button>') + '' + (biz && biz.own ? '<button type="button" class="gp-btn sm ghost" data-gw-act="resetbiz">' + (GW_BIZ[tk] ? "Reset to default" : "Delete my text") + "</button>" : "") + '</div><p class="gp-mut gw-nop">Tap another slot or bench chip to swap.</p>';
+      '<div class="gw-act">' + (isB ? "" : '<button type="button" class="gp-btn sm" data-gw-act="bench">Move to bench</button>') + '<button type="button" class="gp-btn sm ghost" data-gw-act="remove">Remove</button>' + (gw.aiBusy === tk ? '<button type="button" class="gp-btn sm" disabled>Writing…</button>' : biz ? '<button type="button" class="gp-btn sm pri2" data-gw-act="upd"' + (gw.updBusy === tk ? " disabled" : "") + ">" + (gw.updBusy === tk ? "Checking…" : "Update condition") + '</button><button type="button" class="gp-btn sm" data-gw-act="edit">Edit description</button><button type="button" class="gp-btn sm" data-gw-act="ai">Regenerate with AI</button>' : '<button type="button" class="gp-btn sm pri2" data-gw-act="ai">Add description</button><button type="button" class="gp-btn sm ghost" data-gw-act="edit">Write by hand</button>') + '' + (biz && biz.own ? '<button type="button" class="gp-btn sm ghost" data-gw-act="resetbiz">' + (GW_BIZ[tk] ? "Reset to default" : "Delete my text") + "</button>" : "") + '</div><p class="gp-mut gw-nop">Tap another slot or bench chip to swap.</p>';
   }
   function gwBench() {
     const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<span class="gw-bw"><button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + '</span></button><button type="button" class="gw-x" data-gw-del="' + i + '" aria-label="Remove ' + esc(tk) + ' from bench">×</button></span>'; }).join("");
@@ -6283,6 +6309,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const a = e.target.closest("[data-gw-act]"); if (a && gw.sel) { const tk = gwGet(gw.sel), ac = a.dataset.gwAct;
         if (ac === "edit" && tk) { gw.editBiz = tk; gwRender(); const f = $("gw-b-what"); if (f) f.focus({ preventScroll: true }); return; }
         if (ac === "ai" && tk) { if (gw.aiBusy) return; gwGen(tk); return; }
+        if (ac === "upd" && tk) { if (gw.aiBusy || gw.updBusy) return; gwUpd(tk); return; }
         if (ac === "cancelbiz") { gw.editBiz = null; gwRender(); return; }
         if (ac === "resetbiz" && tk) { delete gw.biz[tk]; try { localStorage.setItem(GW_BKEY, JSON.stringify(gw.biz)); } catch (er) {} gwMsg("Description reset."); gwRender(); return; } if (a.dataset.gwAct === "remove") { gwPut(gw.sel, null); gw.sel = null; gwMsg((tk || "") + " removed."); } else if (tk) { gwPut(gw.sel, null); gw.bench.push(tk); gw.sel = "B" + (gw.bench.length - 1); } gwSave(); gwRender(); return; }
       const dl = e.target.closest("[data-gw-del]"); if (dl) { const i = +dl.dataset.gwDel, tk = gw.bench[i]; gw.bench.splice(i, 1); gw.sel = null; gw.adding = null; gwSave(); gwMsg((tk || "") + " removed from the bench."); gwRender(); return; }
