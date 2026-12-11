@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T09:28:50+07:00",
+ "updated": "2026-12-11T09:31:50+07:00",
  "window": {
-  "start": "2026-12-10T09:28:50+07:00",
-  "end": "2026-12-11T09:28:50+07:00",
+  "start": "2026-12-10T09:31:50+07:00",
+  "end": "2026-12-11T09:31:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 240
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 103
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -2191,22 +2194,6 @@
    ]
   },
   {
-   "id": "3352ae147ce2",
-   "title": "Gelar IPO, MR DIY Siap Ekspansi Bisnis",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T09:29:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1LLWMtb2djWjBpcXB4cmp4TnFPYUZYSzhCRHRIYmxLUzEwQVNOY2V0Wmc3UFJjUW1JTVNVZWJiWGludTZES2syV2FqSXktd0tmdXRYVnlIbE9xZ3dPeXFqYlBn?oc=5",
-     "title": "Gelar IPO, MR DIY Siap Ekspansi Bisnis"
-    }
-   ]
-  },
-  {
    "id": "3fb72362f8b7",
    "title": "Bos BEI Belum Ikut Jejak Bursa AS Perpanjang Jam Perdagangan",
    "category": "Regulasi",
@@ -3120,105 +3107,18 @@
    ]
   },
   {
-   "id": "bdc7c3854bd3",
-   "title": "Comeback Ace Hardware Ancam Azko? Analis Ungkap Prospek Saham ACES, MDIY, dan MAPI",
-   "category": "Kinerja",
-   "tickers": [
-    "MDIY",
-    "MAPI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T09:29:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE42S2RhZC1oRkNQSllaMWJYdjBjOHE5UFVTNEt0STlEQ05hUW15bGdEVlRGbnJYR2oxR1ZaZVBXRXZOSFhldHg4SjJGUzNBYmgxdzdNOFVrOHd1Qml3SVhqTU1RSQ?oc=5",
-     "title": "Comeback Ace Hardware Ancam Azko? Analis Ungkap Prospek Saham ACES, MDIY, dan MAPI"
-    }
-   ]
-  },
-  {
-   "id": "09143cdd7720",
-   "title": "Catur Sentosa (CSAP) Siap Buka Empat Toko Baru di Tahun 2026",
-   "category": "Kinerja",
-   "tickers": [
-    "CSAP"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T09:29:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5HVV84X2t1ZlFxZzluTVo3TGdtdlRnQ1dBZHZZc2FLdG8yNFFXemdtM1hHZk9HTHRQN3k3djBIRkhJTUx6QWotMDMyWHZTSlZydFhKSjdnY3g1cDNzekRybVJwMA?oc=5",
-     "title": "Catur Sentosa (CSAP) Siap Buka Empat Toko Baru di Tahun 2026"
-    }
-   ]
-  },
-  {
-   "id": "06d45b9b6b90",
-   "title": "Penjualan Sepeda Motor Masih Melaju pada Tahun Ini",
-   "category": "Kinerja",
+   "id": "92a55f693162",
+   "title": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada",
+   "category": "Makro",
    "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "summary": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada. (Foto: Kemendag)",
+   "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-10T09:29:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5dE1CMm1iOWlsUHowQ3I5c2hsOTVnbXZCMHByaDNPV0FIcGE0RmZUOV9ScHVBTFprMlB4QTh3MF9NVEcyNUNtbXlBdVZwNlo5cVhmLWxwRlloNnUtMlZEZHdhc1dpNWl3NXZ1SkdnMk0?oc=5",
-     "title": "Penjualan Sepeda Motor Masih Melaju pada Tahun Ini"
-    }
-   ]
-  },
-  {
-   "id": "ccfdb4fea1c6",
-   "title": "Punya Sejumlah Fasilitas Produksi, INTP Ingin Menadah Lebih Banyak Pasar Luar Jawa",
-   "category": "Kinerja",
-   "tickers": [
-    "INTP"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T09:29:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9Bemw0aXh0S0JQUzJETlZtYlZXUnRiYkZ6M1B5UzMyMGhaVWZzbWdzak9NdklSMlhWdUpxYndFVHFDN2MybnNDWmZ5SWw0T28wakkwa0t5ZGZQQmdybXBQc3R0RWFsVHluZHFWQjlaQQ?oc=5",
-     "title": "Punya Sejumlah Fasilitas Produksi, INTP Ingin Menadah Lebih Banyak Pasar Luar Jawa"
-    }
-   ]
-  },
-  {
-   "id": "e3d7ea098f9b",
-   "title": "penjualan herbal",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T09:29:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43TXEwYVVaYmwwYkFaOUFuWXBLOG5oRVBwMWNaWFZEWGpUVmdtc1dpbWlMTk96a29BaWdjNGZfaEhDRWhjN3VyMjE4OGpEdURIQzJZbXNwSEM2ak5sVTh1T3FnWQ?oc=5",
-     "title": "penjualan herbal"
-    }
-   ]
-  },
-  {
-   "id": "32484751f0e0",
-   "title": "Cetak Lonjakan Pendapatan 205,94% di Semester I, Simak Prospek Saham Milik Hashim ini",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T09:29:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBIUUcyOW9KU2pvRG9uaVNwVjdUZTViMkMxbVhIbzlWeTA3bUFEWXc5WkFzUUMyUzEwbFpEU0ozR2g3d0hNSS1MNGpmZkY3b2hzQTk5N3I2WG9RZzhFcnUzV281UW93bnBBVEE?oc=5",
-     "title": "Cetak Lonjakan Pendapatan 205,94% di Semester I, Simak Prospek Saham Milik Hashim ini"
+     "media": "IDX Channel",
+     "time": "2026-12-11T09:24:00+07:00",
+     "url": "https://www.idxchannel.com/economics/desa-ini-sukses-lepas-ekspor-ikan-hias-senilai-usd524000-ke-mesir-dan-kanada",
+     "title": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada"
     }
    ]
   },
@@ -3315,6 +3215,22 @@
      "time": "2026-12-11T07:55:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNHBhQmd0aDJuamhOeGtmZC1iVXV3RmRfQmtnampFN2VtWHVsSlNzSXQ0eWlvdFVFUmVZcERoOVNYdnZGczJZWWh4X3l6YjhfQTNYZGx4MFF6bU5CdHFwMVo0eWtQazVqOU45ZFkzLVg4RUtjdFB4S2ZtZUhScm1XWFZ2UlByVFQ2UmlLSDVWTQ?oc=5",
      "title": "Permintaan terhadap Saham Tokenisasi Meningkat"
+    }
+   ]
+  },
+  {
+   "id": "1c377c501b83",
+   "title": "penerbitan saham",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T07:46:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB0NzNHdTZrdUhnaW41QnZnZFhrd1NCRktMd1NtNk12QUpRZ19UUmVLajJnZGhfVVZ0MFhZT1AtN0phaS1EQ2tiLXNXaXdtV3NiMWlvUUNZMEFvcHMwVDdNR0ttdw?oc=5",
+     "title": "penerbitan saham"
     }
    ]
   },
@@ -4087,6 +4003,86 @@
      "time": "2026-12-10T13:11:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdHNxVGJlSU4tVnY3eUc3T2VabGFsZVcySlV4akc4cER4V3Q0dnpnTWgzcHplUWJOdDk5VXlnd2VmUTNJRlFGSi1ZR1psYV83dUlWQU5qbWEtdWFkMjFCOXlUWjZ2YXg5UElOM2p2dHl1MnlRaUExWThpTnU1WDVEZDF4TlA3VDdkRnVXN1hQTXE1U2VpWmtnSXlpb1ZqRkJxSEHSAZsBQVVfeXFMUEd5TEQ3bEJGV1BRRWpmTWd6c3pTTWJBemN3eV9lckJ1N19JOFNxdXRxclBoalNVdXNsMlFYRE9UQTNkT05sSUlzanRpUF8wSTNpbWlOZzVFQmFEVFZydDFYcVVxT3lWS2U5a0hQR2lqc0N5M1ZpekdvQlFzS3FKOEZ0RXJQSzJvRy1JV2xlMTlVTXAxZDBtUFNBR3c?oc=5",
      "title": "Ekonom Minta Pemerintah Batasi Prefunding APBN 2027, Ini Alasannya"
+    }
+   ]
+  },
+  {
+   "id": "56c397cf784e",
+   "title": "Premi Unit Link Naik 7,8% di Q3-2026, Salip Asuransi Tradisional",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bisnis asuransi jiwa unit link tumbuh 7,8% hingga kuartal III-2026, mencapai Rp53,10 triliun.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-10T12:55:38+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261210123037-17-792888/premi-unit-link-naik-78-di-q3-2026-salip-asuransi-tradisional",
+     "title": "Premi Unit Link Naik 7,8% di Q3-2026, Salip Asuransi Tradisional"
+    }
+   ]
+  },
+  {
+   "id": "ef4b42bb074a",
+   "title": "Ada Window Dressing, Saham Big Banks Berpeluang Menguat 5% hingga Akhir Tahun 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T12:48:44+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUzRvOHNULThaUkF5bUVNMFM5QXNHOHhBSmpBN1B5WmxTcURjbGNCcGlON01EaVl2TXRnLUhHUXd6LVF4aUxEWTc1RUt5ZGg5bHFrdEZlQkFhaDBJYU5EN0owMW9ZYWNDaEplMXdWQ1ZlMVFhcXc0bGpuWHB3a0dickotaThaQzNkNUtDM0E4UThaSXNsY0lRTF9XcFBEVU9QTGRJTHZmc2lyWENYaGpnck9JZ0dyUdIBrwFBVV95cUxONGdaellCaGY4ZHBZMlBoU18yeWx2a0hKS3FSakV4aEt2YUVmN0gtdTkxNDctazh2N0lkQWs0ZkpxSDQxUnA5d0dhZ1VYQUlhNzFzM1JHSm5USFg5UG9NTy1tdF9ZeWl6MHRET2xCaXJrWU5jbHNjbWxVWVN5cXpOLUxhN3J0T2d5Z002NmtucU93QXZRaXFkTWtMaFBkeDBJSnprS0xuTGZnOHFmSC1V?oc=5",
+     "title": "Ada Window Dressing, Saham Big Banks Berpeluang Menguat 5% hingga Akhir Tahun 2026"
+    }
+   ]
+  },
+  {
+   "id": "e740a7e03d3e",
+   "title": "Saham Big Banks Bergerak Variatif Usai The Fed Kerek Suku Bunga",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T12:43:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZFotal9vTFJuejNMWGxDMHctcXVRTzdrREFvbjNKMUVnSUVrRm9TdlYwcXoxOE5PZkdVcHVWM0NySkFiNnhMNy1SYXVPcXdJUllpZ0U1UDNuQzk5RklzTVdZRGpkdk9ZcXdTTGxTQlFIdWtWRl9fQ1VQXzdVblZ1bWJKQ3dNOVFKTnNzVC1udVRSaUlQblU5ZTgwR2dlcVnSAZgBQVVfeXFMTzBNeURlUGJ1c1FIbGFuODkteWVsejRQTUpBSzh3bk9ZblJkOUE0ZV93YnFDQjdwMTcxTEIxMi16WVZ6ODZEWGVZMXpQaklMVmgza1BXWHFESGw2ejF6SVh1bGltZXBVdHBOSnBFajAtUjF1SDNlWHhtX2g3UVViZUtoZ0NUcG1tV3pXc1NCeWdmeXZrcDAyQ2I?oc=5",
+     "title": "Saham Big Banks Bergerak Variatif Usai The Fed Kerek Suku Bunga"
+    }
+   ]
+  },
+  {
+   "id": "afc994a5d93e",
+   "title": "Harga Tembaga Drop 2% Lebih Usai The Fed Kerek Bunga Acuan AS",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga tembaga turun setelah Federal Reserve (The Fed) menaikkan suku bunga sebesar seperempat poin dan memproyeksi kenaikan lebih lanjut tahun depan.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T12:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130280/harga-tembaga-drop-2-lebih-usai-the-fed-kerek-bunga-acuan-as",
+     "title": "Harga Tembaga Drop 2% Lebih Usai The Fed Kerek Bunga Acuan AS"
+    }
+   ]
+  },
+  {
+   "id": "3388e8f55aa6",
+   "title": "Petunjuk soal Saham Himbara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T12:35:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9TMElMUlNvbGhqbmpXSGcyczJEVno5d0h6N3hPNjNOM2ZqdFZTUElHUXQtQk9sUkNWRDQ1dGVxek5Na1ZQS2x2b0g2eWJJYXVPaWxNRGJPNmFzYVBQYy1MTnN6VGh6UTBuWUlFcVd3?oc=5",
+     "title": "Petunjuk soal Saham Himbara"
     }
    ]
   }
