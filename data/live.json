@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T08:34:09+07:00",
+ "updated": "2026-12-11T08:37:09+07:00",
  "window": {
-  "start": "2026-12-10T08:34:09+07:00",
-  "end": "2026-12-11T08:34:09+07:00",
+  "start": "2026-12-10T08:37:09+07:00",
+  "end": "2026-12-11T08:37:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 257
+   "items": 261
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 104
+   "items": 52,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1265,30 +1268,6 @@
    ]
   },
   {
-   "id": "50a0f22818e0",
-   "title": "Harga Perak Antam (ANTM) Terbang Tinggi, Balik ke Level Rp 32.000",
-   "category": "Kinerja",
-   "tickers": [
-    "ANTM"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T08:37:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPek1NODBvS2ZJblRDT1ZWTF9TbUZHY3NCeG1ORDNzZlJyR0hHSmdsdGVPWG1HVGhxNERTYkVqbzNJalZZTVlOeWVfYW9LbHg5cHNzNmZTc29GeGZvNndrRXphNjBHMExibE1GajdHbW5la2FJQXd1bjhVM09GbXNBalB2LVNDc0E3djZ0S2FaOTJjU09Fc0ZmeU9Wcw?oc=5",
-     "title": "Harga Perak Antam (ANTM) Terbang Tinggi, Balik ke Level Rp 32.000"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T07:44:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWmR6SDBfUG8yTUh3SkdUbWYyd3U0LWhSVHFqVi1MR2JsTUlGaTVaeHYwa3kzbnB1V0ZSdXBYYmNRckdNMU5rNGJUazBDRnpTNEF4WFVhSWNaYnplQ1ROVGtabS1zSXdzM1JNRnhneE9PNExwcFEyQmhrdEh2dUlDQXotYm9xRkNYZFlwU3BmNlZpZHRHOEE?oc=5",
-     "title": "Harga Perak Antam (ANTM) Berubah Arah, Kini Terkoreksi Parah"
-    }
-   ]
-  },
-  {
    "id": "cd6541e1b3e6",
    "title": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026",
    "category": "Kinerja",
@@ -1941,6 +1920,22 @@
      "time": "2026-12-11T07:47:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMkwtNGN0eDlCeWZ1a1JFVUpNTzRpaVVxX1Nzd1NfQnY0b3JIVDBhdVBIOWgtVEdrSXczbk1kMkZSWGFRMWZvN1hKd2pkTms4d3dyM0lvc0hxUnA5Qm0xdDBYQWhpZGhjV0lMN2NHRzV1UUFlemFCdW5WUTE1amJYWVpRdFgtRm5RdW95c0gwOUY5Tmp5RHBDVGozaDlzdFFiQ2hPWWR1MmpieDU5aHU2R3N2RjlLUQ?oc=5",
      "title": "Ekspansi Tambang Tujuh Bukit MDKA: Peluang Cuan Jangka Panjang atau Beban Arus Kas?"
+    }
+   ]
+  },
+  {
+   "id": "de317b085449",
+   "title": "Pengendali Jual 25% Saham DGIK ke Tokyu Construction",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T07:46:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5RbnVOeU9XVk9JcURFNklMN0xpMFdCSjEzbmFKTmdraVNOV2JuZFROdVlXTkdQZmNDdkI4WVM2TGNLNFdIZmdRcEVqZ1JORTNGMGtpWFE2MWNISnlZZXh3NWRJYw?oc=5",
+     "title": "Pengendali Jual 25% Saham DGIK ke Tokyu Construction"
     }
    ]
   },
@@ -2621,24 +2616,6 @@
    ]
   },
   {
-   "id": "910d6726a61f",
-   "title": "Denda Jumbo Kasus DSSA Cs Rp2,1 T Sudah Masuk Rekening OJK",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "OJK memastikan dana sanksi denda lebih dari Rp2 triliun telah diterima dan masuk rekening.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-10T08:35:59+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261210072803-17-792760/denda-jumbo-kasus-dssa-cs-rp21-t-sudah-masuk-rekening-ojk",
-     "title": "Denda Jumbo Kasus DSSA Cs Rp2,1 T Sudah Masuk Rekening OJK"
-    }
-   ]
-  },
-  {
    "id": "b3367d3e9330",
    "title": "VKTR Operasikan Bisnis e-MaaS Awal 2027, Siapkan Modal Rp2 Triliun",
    "category": "Kinerja",
@@ -2653,6 +2630,24 @@
      "time": "2026-12-11T08:30:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTVdLMzJPdmM3TXpzZUVhMXllcVdYRWhEcDQxMFNiX2J4bWVla0xMeWk3RWpsWFl1am93NGh1VmZkUWFleEhPdkR0ODdPalFNSHJ3ODZnY2E1Y3VBZzl6cnhlUFo0M0pudzJBQXo4UXhFSHA0ZkViZzJEc3NTYlhSMXRtbEFkLTU0dXN3RGduRjBCUWttNzBBVlR4WkZNS2RaLTllUHN0dEctamtrOFVEV1gwRF9xMjFT?oc=5",
      "title": "VKTR Operasikan Bisnis e-MaaS Awal 2027, Siapkan Modal Rp2 Triliun"
+    }
+   ]
+  },
+  {
+   "id": "81fa6a0fc458",
+   "title": "Harga Perak Antam (ANTM) Berubah Arah, Kini Terkoreksi Parah",
+   "category": "Kinerja",
+   "tickers": [
+    "ANTM"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T07:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWmR6SDBfUG8yTUh3SkdUbWYyd3U0LWhSVHFqVi1MR2JsTUlGaTVaeHYwa3kzbnB1V0ZSdXBYYmNRckdNMU5rNGJUazBDRnpTNEF4WFVhSWNaYnplQ1ROVGtabS1zSXdzM1JNRnhneE9PNExwcFEyQmhrdEh2dUlDQXotYm9xRkNYZFlwU3BmNlZpZHRHOEE?oc=5",
+     "title": "Harga Perak Antam (ANTM) Berubah Arah, Kini Terkoreksi Parah"
     }
    ]
   },
