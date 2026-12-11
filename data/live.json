@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T20:03:17+07:00",
+ "updated": "2026-12-11T20:09:59+07:00",
  "window": {
-  "start": "2026-12-10T20:03:17+07:00",
-  "end": "2026-12-11T20:03:17+07:00",
+  "start": "2026-12-10T20:09:59+07:00",
+  "end": "2026-12-11T20:09:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 227
+   "items": 225
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 94
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 62,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 97
+   "items": 96
   },
   "Investor.id": {
    "via": "google",
-   "items": 158
+   "items": 157
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -536,6 +539,36 @@
    ]
   },
   {
+   "id": "de2d0e41f7cb",
+   "title": "Menuju Delisting, Organon (SCPI) Buyback Rp100 Ribu per Saham Mulai Pekan Depan",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SCPI"
+   ],
+   "summary": "Menuju Delisting, Organon (SCPI) Buyback Rp100 Ribu per Saham Mulai Pekan Depan (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T17:10:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/menuju-delisting-organon-scpi-buyback-rp100-ribu-per-saham-mulai-pekan-depan",
+     "title": "Menuju Delisting, Organon (SCPI) Buyback Rp100 Ribu per Saham Mulai Pekan Depan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T17:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcDJVblVuWTc2WV8ySGIybU9QcnVjaEdUbFlzaEY2R2RjY1NnRzUtOWdJVVN1Y3V0U3NLdGMzOVBiaExPM0RTaVNuYXU3Z19NU0JQQVlHWldVNGlTYl9DU1ZTYXIzUXNRWDRsU25aTEJNWUNTUVZlTUphZE1MQTRTZU5DaWJid0Z2VzJMMi0zZi1QLXZGcGJXY0M0SmljUWlkQk9nWnhhOVVEU1dhdENQZ1YwMmkxQnVH0gG7AUFVX3lxTE81Y2tuUzlKMmE1a05nOXJ3WDZob3RPTU1veW96c0Zualk4LUgtcUpoX0VRR2dianRwYjJhazZ0cVdlS3NqcUYwam9RMGdxcW1HdmNIdFFOMVVLc1ZwTFdma2Joa1FTZ1ZPZldKWTFKWk5ZQkNfdGVTU2RucV91aUdQUEVvN0RITi1yUXJXa2VITTlOa1ZzOG1od3VHN3JRMmphLTNNNHUwUFlDdGVLWjNGaHdfaGtaTGsweFU?oc=5",
+     "title": "Menuju Delisting, Organon (SCPI) Buyback Rp100 Ribu per Saham Mulai Pekan Depan"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-11T18:09:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZnFhWHdJaF9PZ080WV8ya001MVFhdndmLTdaOC1hYkpoZURxYlNJXy1KSFBDN1ZJRzRYY3Z1NUtHYTM1Q1lvOFMwQnhnSF9MNU5YRUtOU0hwbHRad1hWTlhmdmhnNVRLVmxnTUNoN1hzbUF6cWpfcEVYbmZXQzdvX2UydTN0eVBZV19PRFVwb3Y0cXRKd1FKdVlxVUtUWWQ4VE8yc25hUUNFTmZ5Sl9RZVNnTEVDTkh4eUhkQjM2cw?oc=5",
+     "title": "Delisting Organon Pharma (SCPI) Umumkan Harga Buyback Rp100.000 per Saham"
+    }
+   ]
+  },
+  {
    "id": "bd792d55d0d8",
    "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar",
    "category": "Aksi korporasi",
@@ -642,30 +675,6 @@
      "time": "2026-12-11T19:11:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTG9ma3oxQTNQV0F6R09wNF9kUXFGdkpyS0MwRWNWdlBmeUNEZEt1Y0Z3ZUFRYjJ4MFNYWGtpUGVKSDhrTkdGMEtoNXRsRHlOWXdFUW5yQjNqWVhQTEpERUU3WGlGOFJ3b2Y0X21DWm9IY203azB4cHlrYlBUcW83RTJPcWNFdEtKOFp4ZXBaVmpvZjRxWFVCRDNHaWFlcC1rVTQzMTY2V0s2YWPSAaMBQVVfeXFMTk9rMk1qLWF4d0tLeGthU0xhZmVUaTZVR054eXZvcVkyMkVPTG9teXBpemlmaG1OUDlGVjRoRG9NSzVRZ2ZsR2prWlBQcUtIcUEyTWlFRGlMTHJJZmd2dXhNMGhlUkE0V00xV2xWSkYxNmFuNVpXSlhuUXdLaThXZXVXUGpEbzZydUQ2TkdSMEIxVnJHSGNCYjlxeEhGUEpGTnNzSQ?oc=5",
      "title": "BREN Bidik Kapasitas Panas Bumi 1 GW pada Akhir 2026, Berikut Prospeknya"
-    }
-   ]
-  },
-  {
-   "id": "de2d0e41f7cb",
-   "title": "Menuju Delisting, Organon (SCPI) Buyback Rp100 Ribu per Saham Mulai Pekan Depan",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SCPI"
-   ],
-   "summary": "Menuju Delisting, Organon (SCPI) Buyback Rp100 Ribu per Saham Mulai Pekan Depan (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T17:10:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/menuju-delisting-organon-scpi-buyback-rp100-ribu-per-saham-mulai-pekan-depan",
-     "title": "Menuju Delisting, Organon (SCPI) Buyback Rp100 Ribu per Saham Mulai Pekan Depan"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-11T18:09:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZnFhWHdJaF9PZ080WV8ya001MVFhdndmLTdaOC1hYkpoZURxYlNJXy1KSFBDN1ZJRzRYY3Z1NUtHYTM1Q1lvOFMwQnhnSF9MNU5YRUtOU0hwbHRad1hWTlhmdmhnNVRLVmxnTUNoN1hzbUF6cWpfcEVYbmZXQzdvX2UydTN0eVBZV19PRFVwb3Y0cXRKd1FKdVlxVUtUWWQ4VE8yc25hUUNFTmZ5Sl9RZVNnTEVDTkh4eUhkQjM2cw?oc=5",
-     "title": "Delisting Organon Pharma (SCPI) Umumkan Harga Buyback Rp100.000 per Saham"
     }
    ]
   },
@@ -958,6 +967,86 @@
    ]
   },
   {
+   "id": "95e543d81b5c",
+   "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:16:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/amran-resmi-jadi-wapres-saham-haji-isam-kena-sell-on-news",
+     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYml0VTZPdXFwbmNSNGhybXJpOEI0NnBkRUkwbVIySERjeTRBVXd0RGNjQm1wSnVNb3RHOFdQa3BERE9YWlZEbjlINms4bVQtNjR0UXFOZF9NcGJiU3RMSm5KcmF1b3V0bktrV1I5eWpnRGZucEw3czNNVEw4ZTdRQXM1N2xOSlN6eGVoeEZpR2NOQi1ydzlJRGlTUklzS2M?oc=5",
+     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONHNCMHV0b3RNZnQ2XzFRTm1acXRVbmotd0dDUHpvb3Y3OWNjWkctSG5JVTBwam9kejdiMmctelFLZ1JyUFJfUlJ3Vmt6LTMyaEE3VFF5dzlPSWx0R1ZBZ21wRWl5QXdPdnc2ZDQ2UWNuWHRNY0RtNEhPUlZCYkFkYmhCTzZVanNvYy1OWWpVS2lYMUNzRElQbkY1bWjSAaIBQVVfeXFMT0NIRS05WjV5em81ZGM4WktXWTE1NnRCS093SWRCSlFnY1NvX3UtRDJiYW5ma1Y5X1VzZ2tna1FNVllNYS1Cb0EzTDVKSXZtUnV4bzl1OU9aQmVnNDJBNVNzSkFXTDdMbkNfWWtYZUNpcFF2bFB0U1k1a3JNOWpENmlJd1daNWVWUFdLcTFCSEkzN3A4YmhTMXdDbkFVeU50cEpn?oc=5",
+     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
+    }
+   ]
+  },
+  {
+   "id": "050d28d4b2a3",
+   "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat. (Foto: Dok. SKK Migas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T14:44:00+07:00",
+     "url": "https://www.idxchannel.com/economics/bantu-capai-lifting-skk-migas-catat-tiga-kkks-terima-minyak-dari-sumur-rakyat",
+     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T14:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPczhwWV92Q0wxMHdacEJGZjBKVGtfSFRJc3VlbWtfc3ppUVdFVHc1QnZoOHZWT2NtTGdDbmkzZTlLUUNMTWIzelRseVNhLXdBUlFWWHZwTnVZTjAxbUtmcHNyQjNZTC1Pc0dXSTIyamRWVjR5dGZlV2Vid0RMRnJTcm9FZFlYUkVvalBMNDlsd0dfdUR3ZFZkTG1iNC04R2ZnRmVsRVluOVNfR2tyeDlKX21BbTHSAboBQVVfeXFMTk15Ml9lblNTZnN3cGFVcldBUm5MY0JlR2NOdHBvX2p4bUVDODN3U1NCRVJKUlJKckdQUldBR00yLXdYVTlfWUtnNWpqTWZ1VzlnY1ZlU0NxVTRlREFSWjF0RkpVTkEzUTNWSlB0ZjJOLVlvR0tfZjR3OXpyX2NaUGl2cTNKbUkyOU01ZzZVaXNMSVRJeC1qTUtYMnVrMDQ1TVlVeHB1dWdYTXBQejJTVFVIMThWWnFYdzFB?oc=5",
+     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T14:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWklleVhWNVNISjJLdk9peFZvMUVqVWxCOWRWeDFnZXFSYk8ySV9vQmwtY1dGVjg1eUZCWHFCZXJwdDhqTkp6ZWJUNVd4ejZaQVoxakFidHNWWENVUXNiNjhWaG40T2F3NTEtVmFNajFJYlNmeFdEYlJLR1RrNG5sN2hTdkxVeE5xSXp5WGliak42ajhwdlJobXNLNjY0YUlKTG1HZkhDUTA4QXNHRi1LSnFSTURuMGvSAboBQVVfeXFMTk15Ml9lblNTZnN3cGFVcldBUm5MY0JlR2NOdHBvX2p4bUVDODN3U1NCRVJKUlJKckdQUldBR00yLXdYVTlfWUtnNWpqTWZ1VzlnY1ZlU0NxVTRlREFSWjF0RkpVTkEzUTNWSlB0ZjJOLVlvR0tfZjR3OXpyX2NaUGl2cTNKbUkyOU01ZzZVaXNMSVRJeC1qTUtYMnVrMDQ1TVlVeHB1dWdYTXBQejJTVFVIMThWWnFYdzFB?oc=5",
+     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
+    }
+   ]
+  },
+  {
+   "id": "e1f0a9db17f6",
+   "title": "ACES Berencana Buyback Rp200 Miliar hingga Maret 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ACES"
+   ],
+   "summary": "ACES Berencana Buyback Rp200 Miliar hingga Maret 2027 (Foto: dok AZKO)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T17:51:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/aces-berencana-buyback-rp200-miliar-hingga-maret-2027",
+     "title": "ACES Berencana Buyback Rp200 Miliar hingga Maret 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T17:51:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQnFtd0Z2ZE9XX09ucE5oQkpzbFBIaURIVDhvTGZMN3dTd0UtX1NZVzhTRk05QXM0cERLSTZWV3BFMnFmNDZwS3hKRm82WGVuMVJ1SUFJRjF2RVRLNnh0VmMtYjhvdS01R0xJTmtJTDFBeExrVUpQaUF6SE9xb1FmcUVLaGpzNzVoYTBwTjZ0MjBtd2lxZHFj0gGcAUFVX3lxTE9FTnFqdGtEMWlOcHJEd09IOUxlQUhjeUFkY3pzRVNLWU91QWJJa2xUanhEVmxxMVhxb244QWlhbG14a0hzOW9DTDFIY0lLSkF3UTdTMlhwV2ZkSmp5am9FRmhOaVFNd2FiZGt6eENJWHpfV1BfQTYyNHFpaFB1SUlkZHlRaUc0V0hHeWZGMFNpQmViVkRod2tyQUg2ZA?oc=5",
+     "title": "ACES Berencana Buyback Rp200 Miliar hingga Maret 2027"
+    }
+   ]
+  },
+  {
    "id": "14dbd9cdc83e",
    "title": "Saham Paragon Karya Perkasa (PKPK) Naik 1,53% Usai RUPSLB, Cek Rekomendasinya",
    "category": "Aksi korporasi",
@@ -1186,6 +1275,72 @@
    ]
   },
   {
+   "id": "9a7cc989cd59",
+   "title": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T19:29:00+07:00",
+     "url": "https://www.idxchannel.com/economics/dorong-investasi-skk-migas-soroti-eksplorasi-terbesar-dua-dekade-di-forum-energy-council-london",
+     "title": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T19:29:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOS1Q2R3BkNmgyZnFDV0NTTWhzbEpvRTk4UGNWcjh4d0k2RURjT2hSVDVUX0o2RV9tcjZLTGpzd0RWUl9pbjV0c2xfeEFzOWFJWExzQUNCN3B4Z2Y5X2VJbW1wWXZMWG9XUVVSWFFUazBZbUllOXZsQ1JfM3RRSjc5U2Rqbi1iRngxa1JYbVpZQkZPcjBWNmZiNTZvMV9RX0NRSzdwN2ZPM3JjUUlDM0hLdXR4akN3RlMxd3BlUVh3YTJNc2ZNd0YyX0lMZ2LSAdIBQVVfeXFMUEZSa2R1SDNSMlJlVEV2RDNVNUIxWWNfTW5vTWZCZGhsc1NjOWZ2cFo3YXdrTlBEcHdfY1dFT3ZkUEJ5akZacVlfNWdEMDMzNmZNUXVTajNJeG1raFl1MGRNRDJ6S2FkcUlYOHJxVlczV01Tb2RGbXlwRVNEek9wRm4xcFltSjc2WFZKbTZRQXN0OEh6aF9lRHVDX3NPM0dtZ2c1N0RmLVdqTU5sV3lTZ0pPZjYyZm1QZjI5UUdBRmtseHZHbDZaOFFJTWNrTUhpMUpB?oc=5",
+     "title": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London"
+    }
+   ]
+  },
+  {
+   "id": "11d2f5243ee7",
+   "title": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T18:50:00+07:00",
+     "url": "https://www.idxchannel.com/economics/shopee-kemendag-bantu-digitalisasi-100-umkm-desa-hingga-akses-gratis-ekspor",
+     "title": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T18:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQb1VvX2ZkYm42ZEpzWlhIWjRkRDdZVGxzbnI1RFR6QldUWTVTZGIxM1k2anVfak9KNEFRc3ZHYXNYQ1ZrLVRvYUlUVEU4eEpRQ3NZM0UwUnY2ZVNwR1UyeVNIQi11Y2xrT0p3MnJYQ3llMmRGS3diVkpuY2ttbFJNV2JfRTJwNGdxN2QzYkxiLVZWc295eFNJaFJEcGlYN1REakx1VzVxN3FWQTM2aHZmYkd30gG3AUFVX3lxTE5lTVVfYTN2TTBfZllWOWRtcXVHZGJJYktDVGNvNW9sTmR5SnlKTUp5aXdKMU9pWXRGTHhUcDh4NjRSUENsWHFMbWp2U1VhYXZYY0RkTEFkYkxIZkE4eFM1N0kwc0V1MzgyTkFYT3lhR01reFRMUlYxTUN3bGpSNFVHZDJsVnRnWG1DZWtDel9XUl9vakRrd0lXSm5iUGRhZGM2MU5QMjVfMldzV2ZSWFVOMndXUHJUOA?oc=5",
+     "title": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor"
+    }
+   ]
+  },
+  {
+   "id": "2b7e2510c1bf",
+   "title": "Amran Terpilih Jadi Wapres, Momentum Penting Perkuat Stabilitas Politik dan Kepercayaan Investor",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Amran Terpilih Jadi Wapres, Momentum Penting Perkuat Stabilitas Politik dan Kepercayaan Investor. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T17:10:00+07:00",
+     "url": "https://www.idxchannel.com/economics/amran-terpilih-jadi-wapres-momentum-penting-perkuat-stabilitas-politik-dan-kepercayaan-investor",
+     "title": "Amran Terpilih Jadi Wapres, Momentum Penting Perkuat Stabilitas Politik dan Kepercayaan Investor"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T17:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQckxpa0tEWHQ3MEJuZHBPOER1NkdJM0tRWDJDeWM5X1dOZV9rQ3d5VmF1OVBGVl9pTDFRQTVQLXVpWElacnJQcUR1UHc5WXlIeXJyOHA2S1B0UU9VUndfN0pBc1hpZm1kejR6SHRtcU1aX1E3R05kczhNMVh3OG5KY3ptcTNOVE5lLU1keDgtTHNzcXN2MF90QVZIaFNRVUFlZlhCVXgtYWNjTnpwcVYzSUNpVHh0RGlxMHh3MS13Vmh1dWJSYm5jSzVRTjXSAdIBQVVfeXFMTmI5YnhTdEp6bVJPWXRyRFlHY0kyUjNuN2lRd0FvY2xud0FHdXBCdFUzYk5zOGtuR0QtU3E3Q2YzUWE2QkV0cUdQOVZnRmJmaFhVam5QRjJfU3ZwVDRfajljWGJKT3dLR1YtUDhyc0t3Vk92aktPS0M4cHpQMmUwNVZReWNna21qNzRycE9BVDM2ckdJUDRCUjduajJrNjJ1MEFqcGE3ajIzc2cxUVdmamxSQ1BPd1dwUms0bmNmelBHQXNwSUEzVTdQcFdmS0FrR05B?oc=5",
+     "title": "Amran Terpilih Jadi Wapres, Momentum Penting Perkuat Stabilitas Politik dan Kepercayaan Investor"
+    }
+   ]
+  },
+  {
    "id": "b14feade6e1a",
    "title": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta",
    "category": "Makro",
@@ -1208,28 +1363,6 @@
    ]
   },
   {
-   "id": "95e543d81b5c",
-   "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T15:16:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/amran-resmi-jadi-wapres-saham-haji-isam-kena-sell-on-news",
-     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T15:16:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYml0VTZPdXFwbmNSNGhybXJpOEI0NnBkRUkwbVIySERjeTRBVXd0RGNjQm1wSnVNb3RHOFdQa3BERE9YWlZEbjlINms4bVQtNjR0UXFOZF9NcGJiU3RMSm5KcmF1b3V0bktrV1I5eWpnRGZucEw3czNNVEw4ZTdRQXM1N2xOSlN6eGVoeEZpR2NOQi1ydzlJRGlTUklzS2M?oc=5",
-     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
-    }
-   ]
-  },
-  {
    "id": "ec76e6e71a6c",
    "title": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar",
    "category": "Makro",
@@ -1248,28 +1381,6 @@
      "time": "2026-12-11T14:48:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPd0xZTmc5Z28zb3o1eHNoaEgwYmt6SVBnNGVINm11eV9DeFJGYjUyNTVMeHdYc2JFMnBWRlZwc0dPb0k1UVk3MkdBVVFzTnRQWlhoTmd2RWp1UGxEalZzTUZUTlRWX09RTXNjNFpvY3BNM2V1anRRb0VnY1k4V3RpOXFIcDBhbGl4YXE3ZHZ5NUJYbHJaNXJlNEYtNFQ5b0tMNHlZ0gGoAUFVX3lxTE1sVGQ5cF9CQmJzbzdNbmdZQ3pyQ2dINW42ZUREZEdTdFhBeUdRR285ek92VmUxSjI3M2M0WkV2RURMdXYtdVJYU05hSThtUkhTYTBNdjN6ZUIzSk9hTFJBRlMtMDh5cjZKazhfbjRBOHlhN0VacGdVWlRLS2JOa0NkNk9QY2hMUnB5eFhIb19IS0tUazVlMG1VNVNrUXZ5ZEZvcF9hT0lNaw?oc=5",
      "title": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar"
-    }
-   ]
-  },
-  {
-   "id": "050d28d4b2a3",
-   "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat. (Foto: Dok. SKK Migas)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T14:44:00+07:00",
-     "url": "https://www.idxchannel.com/economics/bantu-capai-lifting-skk-migas-catat-tiga-kkks-terima-minyak-dari-sumur-rakyat",
-     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T14:44:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPczhwWV92Q0wxMHdacEJGZjBKVGtfSFRJc3VlbWtfc3ppUVdFVHc1QnZoOHZWT2NtTGdDbmkzZTlLUUNMTWIzelRseVNhLXdBUlFWWHZwTnVZTjAxbUtmcHNyQjNZTC1Pc0dXSTIyamRWVjR5dGZlV2Vid0RMRnJTcm9FZFlYUkVvalBMNDlsd0dfdUR3ZFZkTG1iNC04R2ZnRmVsRVluOVNfR2tyeDlKX21BbTHSAboBQVVfeXFMTk15Ml9lblNTZnN3cGFVcldBUm5MY0JlR2NOdHBvX2p4bUVDODN3U1NCRVJKUlJKckdQUldBR00yLXdYVTlfWUtnNWpqTWZ1VzlnY1ZlU0NxVTRlREFSWjF0RkpVTkEzUTNWSlB0ZjJOLVlvR0tfZjR3OXpyX2NaUGl2cTNKbUkyOU01ZzZVaXNMSVRJeC1qTUtYMnVrMDQ1TVlVeHB1dWdYTXBQejJTVFVIMThWWnFYdzFB?oc=5",
-     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
     }
    ]
   },
@@ -1586,24 +1697,6 @@
      "time": "2026-12-11T18:13:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMWpuSTdCQzh0OG55T2RlUFVFeVZLeC1ZU2l1eTN4MzZ6a21WcUh3TzhBaGZGM0xKS0lnT2tyMnFZYXBGcW53aHhtQkJxUlhUSWxzYVVpNlowOEdWcVZOZW8xTV9HU1J3ekJoV3liZzNnRW0wRm5PbE5fQS1wWF9Fa1FsUDlBY0dKaGNQcTVnYU9hQ2Q4NWpaNWx2c09GOUhFUzUxNEljQWhKRmNpV3RLZEhrM0FfNXp0YzZyT3ROZ3AwbnNU?oc=5",
      "title": "BREN Komitmen Penuhi Free Float 15%, Koordinasi ke Pemegang Saham Pengendali"
-    }
-   ]
-  },
-  {
-   "id": "e1f0a9db17f6",
-   "title": "ACES Berencana Buyback Rp200 Miliar hingga Maret 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ACES"
-   ],
-   "summary": "ACES Berencana Buyback Rp200 Miliar hingga Maret 2027 (Foto: dok AZKO)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T17:51:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/aces-berencana-buyback-rp200-miliar-hingga-maret-2027",
-     "title": "ACES Berencana Buyback Rp200 Miliar hingga Maret 2027"
     }
    ]
   },
@@ -2206,6 +2299,24 @@
      "time": "2026-12-10T20:19:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVVR0Q3lQZGR6Ri1wWVRlMVVaX2ZaT3VsVGthOF9BOVgwLVhubkN0QjBSQlA5dk12dko3aFBlTTNfM1BqX1hxbDZtZUh4YnczdXdoT2haNjlZOFl2QkFtd2Y0TE4wMGNOVXZGYThsVnVkZkxyalRnWXY3QkRORFZWc1JsQ010NW8xSndIaDMzcDJIY3JmM3Z2X2R3RzVfVXFPbExHZzRKTlV4emdCYTNjVUJsdEF3Z2RNeWZsTkhSUjM?oc=5",
      "title": "BEI Luncurkan Portal Transparansi Pasar, Bisa Akses Data Kepemilikan Saham"
+    }
+   ]
+  },
+  {
+   "id": "d329dc4d6203",
+   "title": "TBS (TOBA) Jaga Tata Kelola dan Integritas Bisnis",
+   "category": "Kinerja",
+   "tickers": [
+    "TOBA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T20:06:31+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTDJMemJ6QXdaQXVrOVowSGNsQVJCT2pXU1A0aS00T0I1TWN5YTNsMWFuU2Z0RmZBMVVlbFJVb291RE9JN1lNQ2haakNSeEZiTFRyY0Q1cTJGck9Ianoxa1Zhb3ZMV3pQTWlCU1RaeEpQVm1EN3VHV3dzRjd0eVlTU2FoemRxb1dfZWFR?oc=5",
+     "title": "TBS (TOBA) Jaga Tata Kelola dan Integritas Bisnis"
     }
    ]
   },
@@ -2851,22 +2962,6 @@
    ]
   },
   {
-   "id": "9a7cc989cd59",
-   "title": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T19:29:00+07:00",
-     "url": "https://www.idxchannel.com/economics/dorong-investasi-skk-migas-soroti-eksplorasi-terbesar-dua-dekade-di-forum-energy-council-london",
-     "title": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London"
-    }
-   ]
-  },
-  {
    "id": "0dff356e618d",
    "title": "Prabowo Klaim Danantara Ungguli Temasek hingga Khazanah Soal Rilis Laporan Keuangan",
    "category": "Makro",
@@ -2943,22 +3038,6 @@
      "time": "2026-12-11T18:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130463/kecemasan-investor-wall-street-terkait-saham-teknologi-surut",
      "title": "Kecemasan Investor Wall Street Terkait Saham Teknologi Surut"
-    }
-   ]
-  },
-  {
-   "id": "11d2f5243ee7",
-   "title": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T18:50:00+07:00",
-     "url": "https://www.idxchannel.com/economics/shopee-kemendag-bantu-digitalisasi-100-umkm-desa-hingga-akses-gratis-ekspor",
-     "title": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor"
     }
    ]
   },
@@ -3153,22 +3232,6 @@
      "time": "2026-12-11T17:10:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130451/esdm-persilakan-smelter-impor-nikel-usai-kuota-rkab-2027-dipotong",
      "title": "ESDM Persilakan Smelter Impor Nikel Usai Kuota RKAB 2027 Dipotong"
-    }
-   ]
-  },
-  {
-   "id": "2b7e2510c1bf",
-   "title": "Amran Terpilih Jadi Wapres, Momentum Penting Perkuat Stabilitas Politik dan Kepercayaan Investor",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Amran Terpilih Jadi Wapres, Momentum Penting Perkuat Stabilitas Politik dan Kepercayaan Investor. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T17:10:00+07:00",
-     "url": "https://www.idxchannel.com/economics/amran-terpilih-jadi-wapres-momentum-penting-perkuat-stabilitas-politik-dan-kepercayaan-investor",
-     "title": "Amran Terpilih Jadi Wapres, Momentum Penting Perkuat Stabilitas Politik dan Kepercayaan Investor"
     }
    ]
   },
@@ -3991,22 +4054,6 @@
      "time": "2026-12-10T21:55:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU25DLVlUbEp2WHYzY2d6MWtxM0xPMEx1OHBWTkp2NlFWTHN6ZjJXZlZ4dE90T2lBa0NUdW5vRGtCQWg4eGJ4YkhYWHNZZEJqc2RNQ3pUdE52UFlwSU5Fby1kMGl2Z1VBQndNdTFKb1NMN3ZtUFVwaTJXSlA2dHpqcU5sS0JtaVhvNWJGam1FekphWHI0UDZIaWMxZVNMaFFqLWJfVGRhZzVXN3h0QlRKekx3RG05WG02d2EzTHl4YzNxWXQtMWdNMmNR0gHPAUFVX3lxTFBhMEVCdk4wTFVidFBQVzBBUnhYcFhzeThMMWlEcGRjTzdqNTA2MmxZcVdwYm1DQmVBTlk2SEE4YXFRVHQ5bjBYOUpmWjU5TldHM2MtN0hDcS05ZGdUSW56S1FySXZJQnduWWtaY29mWDZkN2F3ZF8tdk85eF8xdmxDY1BtdHBNdDNuSHVzRXNkbnJHeEoxZVFzbV92TWZFakd1N21tNlJsUU9XcVo3TDNYbk0zbWVDVlZ5TjIxMER5OEFHUFlPNVQtcUNnMW1kaw?oc=5",
      "title": "Wall Street Dibuka Bervariasi, Kekhawatiran Pendanaan Infrastruktur AI Tekan Saham Teknologi"
-    }
-   ]
-  },
-  {
-   "id": "64a48d0bbe48",
-   "title": "Strategi Bank Jago Cetak SDM Inovatif",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T21:09:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9SdW1FbWJ4TWJNSXNOMERGR3RLMEU3WkNuLW45QU5mUU9sTk1iRjJ5M2pjcm5XQzlGLXp4WmNmNkpDN05NcGp5VndOZjRZSVEyZko4NC1wb3lpQXRKYnlnYWlsSEJJMFdVUHdwLUN0a0RhX0VHR3FOQjctZ0w?oc=5",
-     "title": "Strategi Bank Jago Cetak SDM Inovatif"
     }
    ]
   }
