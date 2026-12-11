@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T16:43:15+07:00",
+ "updated": "2026-12-11T16:46:15+07:00",
  "window": {
-  "start": "2026-12-10T16:43:15+07:00",
-  "end": "2026-12-11T16:43:15+07:00",
+  "start": "2026-12-10T16:46:15+07:00",
+  "end": "2026-12-11T16:46:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 114,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +61,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 162
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1802,6 +1806,22 @@
    ]
   },
   {
+   "id": "f04d2b187c97",
+   "title": "OJK Beri Izin Usaha Asuransi Umum Syariah kepada Asuransi Astra Syariah",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T16:37:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOT2xCcUdXdUhrSEJtVVJTaGxnUDNZNXUyTEplTnJXRWhMR1BxU250YnkxWmRHOTFzNEFFNEgxcm4xNW1ydldieDdXZml6RjZhbThvZTVIOVktZ0x6bDhJYnFmQ3JEaTJiamV2RVZDMjVyQ25iY1pfWHA0bW0xWUxUU0NQR3RuQnc1a1BRQ2Zyd1A2TnlvdmFhOXZpXzFONk1XNENmNk1wRXVwZ9IBowFBVV95cUxOMFh5WFdRV1VlMHN0bFY4blAzanQtYVZPNlJkVV9PdEQ0OTVNZXNtYWZob2tkMUxSWi00TUZiYUtIOUVsbjVpQTBwbVJlbHZGYi1lZ2MwREdxMnZOWnFKTW93ZDNTYTl1MEl3c3hxd2s2Ty02bjczcjJtdG5mVUdhcWMxWGZnc2JWMFJTTDhVelFielA1OUNORkNQZGc3NEVnUlZj?oc=5",
+     "title": "OJK Beri Izin Usaha Asuransi Umum Syariah kepada Asuransi Astra Syariah"
+    }
+   ]
+  },
+  {
    "id": "8aaa4d996993",
    "title": "BEI Berharap Andi Amran Sulaiman Dukung Pengembangan Pasar Modal Indonesia",
    "category": "Regulasi",
@@ -2150,54 +2170,6 @@
      "time": "2026-12-10T16:59:21+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130342/ojk-kembalikan-uang-manipulasi-saham-rp28-8-miliar-ke-investor",
      "title": "OJK Kembalikan Uang Manipulasi Saham Rp28,8 Miliar ke Investor"
-    }
-   ]
-  },
-  {
-   "id": "9d6d5395cd88",
-   "title": "OJK Terima Permohonan Perizinan Pembentukan PT Asuransi Jiwa Syariah Indonesia",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T16:45:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYm9nZEdqbkU1b0ZDQmNiSjVEOWJCSW5hZW9nQ3JLdW5KZWhsZWVTYmhYUHg4bmJoM0VLbW5wZEtybGxnbFZtaVp4UzQtVUx0VkRzYlI3V1picUVsdzYtOEFGUGd5VmZYN2xfd3Q0dmFOVF9KRlllV3VIQmNUcXgwa2FVVGVZbFpWcnMxSDVsc1E5NnlGVElWbTVLTG95T2NMVS1uZ3VlNV9WeU81VHZXTVpyd9IBrAFBVV95cUxNVkxhS2dOMHlLaUZiQ3Fndy1UTEl4SDNKSFhkc1FsTGxWcFFKblZhUkNIS3VISllrb2VfajVkOXk0Tm5lYWdZZDIwOHBXRWs3M1NUTFEtVm9EbE5PWTJmUHhXTTZhRjZPdWNrdlprRUkzdXhjV1lWbVdiN0pLYldEOFlrelhzYXg2alQ1aTVhR2xHX0RSa3VKOWkxVF84UDR1V0ExU2Y5ZzRSSE14?oc=5",
-     "title": "OJK Terima Permohonan Perizinan Pembentukan PT Asuransi Jiwa Syariah Indonesia"
-    }
-   ]
-  },
-  {
-   "id": "00d9a2a90c18",
-   "title": "Demutualisasi BEI Berlanjut",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T16:44:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rLWFIWU1EVHctTEJXSWEwcmlILXlHZXlMQ2tzVUhETzFtSmR1SGw0aG5CbHNCbllJN3M0VWktTEVXVk84ci1SMzdDVzMxSVNwLXdjS0ZENGc5TEw1OXJ4OVZLUExCbzRvRVhZbEZR?oc=5",
-     "title": "Demutualisasi BEI Berlanjut"
-    }
-   ]
-  },
-  {
-   "id": "b198b7ab3d3e",
-   "title": "OJK Siap Salurkan Ganti Rugi Korban Goreng Saham, Tak Perlu Klaim",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK menjelaskan mekanisme pengembalian dana bagi investor korban manipulasi saham. Proses identifikasi dan penghitungan kerugian dilakukan secara individual.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-10T16:44:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261210162432-17-792993/ojk-siap-salurkan-ganti-rugi-korban-goreng-saham-tak-perlu-klaim",
-     "title": "OJK Siap Salurkan Ganti Rugi Korban Goreng Saham, Tak Perlu Klaim"
     }
    ]
   },
@@ -2822,6 +2794,22 @@
      "time": "2026-12-11T16:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130448/esdm-kukuh-rkab-2027-batu-bara-700-juta-ton-meski-ajuan-1-4-m-ton",
      "title": "ESDM Kukuh RKAB 2027 Batu Bara 700 Juta Ton Meski Ajuan 1,4 M Ton"
+    }
+   ]
+  },
+  {
+   "id": "a4efa94e8787",
+   "title": "Hindari Adu Bunga Deposito, Bank Danamon Andalkan Dana Murah demi Redam Biaya Dana",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T16:35:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRUhDT1FlT0ZIbkZWbk9QeU5NMHpaZWlJMEZ5VmF2SVZhaHNVLS1uWDZldlpxdFJDalhfRVUtQjlJOWpSRzhBeVpqUW04OVZuTVhlOG1IeU0zVkN2cDExVlJINFJES0hRUjFTeUgtUmVrWnFvRjNiSHdsVTFiaEdmSnBYV1I0SVl6RU0zWHBWYzBzSUg0WlJCWGhhY1g2Vl9IRTB2SnR0NnZkRXFlYktYYmV1N1VIdDTSAbABQVVfeXFMT1p4aHcwSVVfNkRTcHdpdXczU1lXemN1ems4cEVTb0FHT3BBMDhzZlZfNkZqcy1wSlczWVJHN1czS1ZiU1pKZ1ZJdE9SMGVsSlZRalEwaTN6TS15NUdacFZOU3AwU1F1MEM5Z01TcnR2MVQxWU5ZNkpRS1hhR3pPeVp5ang4VlBDNERGQmVPM0V0SVYwRzJCNzBDOTNXcEhfZjlHdUZ6YzBjcENIc3FKUVc?oc=5",
+     "title": "Hindari Adu Bunga Deposito, Bank Danamon Andalkan Dana Murah demi Redam Biaya Dana"
     }
    ]
   },
@@ -3946,6 +3934,22 @@
      "time": "2026-12-10T17:35:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOS1duX2FzTDJzN2ljNTRzVDhSRkw5TFB4ZTR2U19Cd1FlVVZ3V3l1YlVmTlUxMWNtSWpCM3BENDBVZzQ0YzZfdjRidXpCZHlfcE9kTTZOeE0tc0tpdG5Oek93azQ2WWc0MEVBVDB1SmlHR3VmRUZJckVGWm9wRzZ6U1dsR2tvb2trN1FOY29UZHdtdHp5X25HeFVn0gGTAUFVX3lxTE96T3NFcVRudDQyckhnMjM1andNanZ6RGd0SEFoWW55SG9MbUN3QUxIMFE2QUl4Q2poY1E1TTgzRWhaYlV5UnE0XzVSVC1fa1FwVFd6Rm94bjNSaWVlSlZpQ01oZGtxV05ZSU8tMDljRUpwdFo5UElnbDVrUjFMT3p1WXVwMElBVW1aTXJkNlAzNzkzRQ?oc=5",
      "title": "Dana Pemda di Bank Nagari Tumbuh 32,46%, Tembus Rp 4,37 Triliun"
+    }
+   ]
+  },
+  {
+   "id": "945b2ec29904",
+   "title": "CEO DSI Ungkap Skema Deteksi Underpricing dan Transfer Pricing Ekspor",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T17:31:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQblFlOXM3b2VDRjRsQkx6SEJJRGFhSm1HZEhzY2dqalpBRWdFM0VpME5jNmxMeGxadXItTGdxcjlsOGk1cUZDNExEY0M3Y3hCSnZyQzFBakQtMXk3anlRZklBZGNGOE1ZN2NLWkpTQzBhb2Y4SEJnVWpYdnh0cU1lYlhZUi1vRVIxd0VlczJtQXNJamZmQ3hIWllFb0JONEc1U0tKQ19VSlp3NHh3bWFRdEZvMFpJQVBPcXp4eQ?oc=5",
+     "title": "CEO DSI Ungkap Skema Deteksi Underpricing dan Transfer Pricing Ekspor"
     }
    ]
   }
