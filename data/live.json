@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T13:59:15+07:00",
+ "updated": "2026-12-11T14:02:16+07:00",
  "window": {
-  "start": "2026-12-10T13:59:15+07:00",
-  "end": "2026-12-11T13:59:15+07:00",
+  "start": "2026-12-10T14:02:16+07:00",
+  "end": "2026-12-11T14:02:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 243
+   "items": 114,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +57,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 107
+   "items": 104
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 163
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -273,18 +277,18 @@
  },
  "topics": [
   {
-   "id": "8559ffc9d0b6",
-   "title": "Kenaikan Suku Bunga The Fed Menguji Daya Tarik SBN",
+   "id": "bb4b606870b1",
+   "title": "The Fed Diproyeksi Naikkan Bunga 50 Bps pada 2027, Ini Risiko bagi Ekonomi RI",
    "category": "Makro",
    "tickers": [],
    "summary": "Bank sentral AS, The Fed, pada Rabu (9/12) waktu setempat memutuskan untuk menaikkan suku bunga AS sebesar +25 bps ke kisaran 4–4,25%, sesuai ekspektasi konsensus.",
    "summaryFrom": "Stockbit Snips",
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-10T14:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNGtwbzBiLTRRWG1XMGVOeDBvalgtWVRLZU9UdGh4dW9xMTZGbElnNHFxenhKaHNIM01pak1LUmc5dmlpaENnd05JcXNialROQ1UtdzBGMkFtVFZ4U1Z2UUxtSjlFOVBmVHpRU3diNDVqdE4tMTVxSWhsd3ZfRERXOVJlTFRmaVlwem13ag?oc=5",
-     "title": "Kenaikan Suku Bunga The Fed Menguji Daya Tarik SBN"
+     "media": "Kontan",
+     "time": "2026-12-10T14:37:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWEZCbDJhaTNjcl9jcnB5bUxGalRZTVFlUDgyaTBMQVJOTjdSTFRsZ1pXNXoyYlpRSDBTQlAxQS1sMnZBbzFNSEhYc2pWUXVrcDlEdWg5c0phRWhwMlZmVDNXWFlBa0hJSDljVlVSa3hHM3ZfSjY2S0FmUzhzMFFXbFhiWV9ndGxUQ01BTlhDckpkSEQzMjZPdUFWM0ppcEh2SUlRcjd2dU5wcEwwR1lYMUtR0gGqAUFVX3lxTFBPZ1BMWTd1THZHSzNPSmJkYkdaVk5sNGZ3bFpkN0pKR3oteGNmbHhBWWUyQkJsMEZlVF9wODBnYlJTTlltTDkyOVNHM0VkTjZLVFp3eFVOM19yeldQemNlNk12RW5jVFA2VjhlY19uRk1JSVNrRndZNlRWdkF6TVEwTENvdmEtcm4xUzVJNUcyTTNZNkphUFdURVZHUUhYbVpxN1VldlgwZ3NR?oc=5",
+     "title": "The Fed Diproyeksi Naikkan Bunga 50 Bps pada 2027, Ini Risiko bagi Ekonomi RI"
     },
     {
      "media": "Stockbit Snips",
@@ -303,12 +307,6 @@
      "time": "2026-12-10T22:00:00+07:00",
      "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
      "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-11T07:35:31+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQaklvQkpzNHFqdWJqeWZVT2prVFNmcFV5TTkwOHNuaU1hYW1ES3NsbzJQeFZLQlVSbV9vbHFsV09rMlEzYWU3eTRNcThqdmROOXZGaGVhSnlId1JYSWJSSldPN0xpX1lNUkpjRElmUVkzd0tfS2FXa0ZrclZ3OGt1NXlSTmtSS1VYSHJPUW02QlgwZzc5eVBocUwxTVA5WUtCVHAzX0N3R0dtMjJzN1ZsOVd2YlRrbk9jaHpZTjBDRjJncFRRSEdQQW1uYkpJZw?oc=5",
-     "title": "Bunga The Fed Naik, Begini Jurus Kemenkeu Jaga Daya Tarik SBN dan Tekan Biaya Utang"
     },
     {
      "media": "Investor.id",
@@ -704,40 +702,6 @@
      "time": "2026-12-10T20:38:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNckM4M0FZclAteDFrR0pyTUIxVlEtLVB2X0RUb2lsNW5qcXBSTDQ1TnRzMm0zT3pCeG5oc2hxeTZ0c1FLbklqSHNzSUVaeDJJbWRJWlNRY29RTmgxVDM0cVVqV2JjMzRZSW9nNS1fRmZHMmUydC1wWWlqRVk2THhyZEVVVUZuUnZ4NG9GYUVEWGNOYTNqaWp2dVFhTU5iTG5CYml6UjJXLWgtNUdOM05jZ0JBSGxrZFYwSnljT0hpNU9FUQ?oc=5",
      "title": "Pasar Keuangan Volatil, BRI Tawarkan Investasi Reksa Dana Mulai Rp10.000"
-    }
-   ]
-  },
-  {
-   "id": "41ceb84e891c",
-   "title": "OJK Gandeng Perusahaan Efek dan Bank Kustodian Perbarui Data UBO",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T14:00:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSGZ5ZkxwcDlOMjdpdmlHSlVlOU9zQjJZS0tkZTBQcWhIM0hLRzNIMnd1WXFhd2pZVktnWENiX3ZXUld3N01KdEc0VW1WamFIOTQxRkNPZUczNFJZbEw0d0RFYm5MQ0ZkbklyYkRPOXNVbHdzYUNOVTFMVHlHTXdjYzlBUkF0ejdhYlI2YnVMNWFWMlBsMGxfNEdhS3ZmYkVDdEHSAZoBQVVfeXFMUExLMkoxbEgxOTRzOWpZeWNySkUzQ3EtWWR3Ql8yUHJaOFBWbU13T3NBMVpjOGczb3ZrbTUzWnJwaXQtMTV3UUhCeTVZcWROSkVGN2VhcE5HWGdQQnpaemhZQ3Zrd1o5X1NMTmlLeVNXWlQ2OTd6QjlManhMUl9Ya1BTTHVKbUZqUm1jY01KQy1GLTJaMVM1d19tQQ?oc=5",
-     "title": "OJK Gandeng Perusahaan Efek dan Bank Kustodian Perbarui Data UBO"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T14:00:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSGZ5ZkxwcDlOMjdpdmlHSlVlOU9zQjJZS0tkZTBQcWhIM0hLRzNIMnd1WXFhd2pZVktnWENiX3ZXUld3N01KdEc0VW1WamFIOTQxRkNPZUczNFJZbEw0d0RFYm5MQ0ZkbklyYkRPOXNVbHdzYUNOVTFMVHlHTXdjYzlBUkF0ejdhYlI2YnVMNWFWMlBsMGxfNEdhS3ZmYkVDdEE?oc=5",
-     "title": "OJK Gandeng Perusahaan Efek dan Bank Kustodian Perbarui Data UBO"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T14:00:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYUZRM1UwZzRkcWJUUV9PMFJQQ01jSHdPb2RYUDd3cXlXb1ExQVg1RVhGWkhPSS1EOTFvNTFZWmc4ZlljMkdzbUV2WmFxVnNDeGJmSTkwOUtzVGl5LWtQUTlMU1pkeHVJbElpbGI4Y28xck5yeVNhbVhva054X2wxdDA0aE9LNEE3ejRWRmJpdWI3TTU5ZEJfSVAwMXE0UVhNVXE4dDBRR2xrWEZUZEpEOFNQUlZTT0pBZlcwZNIBmgFBVV95cUxQTEsySjFsSDE5NHM5all5Y3JKRTNDcS1ZZHdCXzJQclo4UFZtTXdPc0ExWmM4ZzNvdmttNTNacnBpdC0xNXdRSEJ5NVlxZE5KRUY3ZWFwTkdYZ1BCelp6aFlDdmt3WjlfU0xOaUt5U1daVDY5N3pCOUxqeExSX1hrUFNMdUptRmpSbWNjTUpDLUYtMloxUzV3X21B?oc=5",
-     "title": "OJK Gandeng Perusahaan Efek dan Bank Kustodian Perbarui Data UBO"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T14:00:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbGEwVTl4TU85ZF9ZOEswTGY0bDcySVI5YlZXOFBfVmd3amVaNXBweDNvQVZpV2hmSy1lMjFyZFdNd3lRMXdvaklXbS1uY0pSbEU1MjNUSDl1SmNPeXFuM3dBeUpFbWVQZHlUbmtUbUNqT1J1ZVV4eWNGejdtd293Uy1nbXU3OXhiUTRRcl8xWXBHTTlHbUxpbDBzZXN6QVVySnBDZXMtOGt2MFVHZFZLYTZ5WXVqOEdBeEpfYjVR0gGaAUFVX3lxTFBMSzJKMWxIMTk0czlqWXljckpFM0NxLVlkd0JfMlByWjhQVm1Nd09zQTFaYzhnM292a201M1pycGl0LTE1d1FIQnk1WXFkTkpFRjdlYXBOR1hnUEJ6WnpoWUN2a3daOV9TTE5pS3lTV1pUNjk3ekI5TGp4TFJfWGtQU0x1Sm1GalJtY2NNSkMtRi0yWjFTNXdfbUE?oc=5",
-     "title": "OJK Gandeng Perusahaan Efek dan Bank Kustodian Perbarui Data UBO"
     }
    ]
   },
@@ -1298,6 +1262,28 @@
    ]
   },
   {
+   "id": "56cc4b2f5a4a",
+   "title": "Permintaan terhadap Saham Tokenisasi Meningkat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T07:55:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMG16QnJCVk5CTkZiWExhM2pURFVaaHdUVGdqd3FHSGlPX25Pc2k3R25mYnphSkVQQ1pQdmlQNHhDcU5BYjVFWnBDRHNMNjBLbDh2VXpiMTVqMGk4RC1XYnZWQndtZEo5UFRTNVJfemhLTVB0cEhWV0pEQnhndERQSkpqT3piaVVvLXhzRjI5Uzg?oc=5",
+     "title": "Permintaan terhadap Saham Tokenisasi Meningkat"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T07:55:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNHBhQmd0aDJuamhOeGtmZC1iVXV3RmRfQmtnampFN2VtWHVsSlNzSXQ0eWlvdFVFUmVZcERoOVNYdnZGczJZWWh4X3l6YjhfQTNYZGx4MFF6bU5CdHFwMVo0eWtQazVqOU45ZFkzLVg4RUtjdFB4S2ZtZUhScm1XWFZ2UlByVFQ2UmlLSDVWTQ?oc=5",
+     "title": "Permintaan terhadap Saham Tokenisasi Meningkat"
+    }
+   ]
+  },
+  {
    "id": "bff2af7530cd",
    "title": "Gandeng UAI, Bank BSN Perkuat Ekosistem Keuangan Syariah",
    "category": "Makro",
@@ -1558,28 +1544,6 @@
      "time": "2026-12-10T14:03:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOX2N6amhGUXJKMXNMMFY5V1AtajlQeGpTVVJyVzZoQnBMQURJM2thRkllaUg0Q3pEcDd2UXNmOUtoLWRFZEFvMWRWNnQxVkVsMTNwVUtsTlZnZ2NDX01nNENBTUd5TnJsaEtaMkVnYlU5T2RiSnRsYkJvODIxLU8xVmhUWXdnRkVwdE1QaC00cjFKd3FXNjdZNU1qcV8wY3FiTjQ2VjlXZVXSAaIBQVVfeXFMT0dZWDEzNmRYUDJET0c4Um5kc3hZNEY5M3V3TkhMMnk2bGFlM3dvYzY2QldRNHJhLUszSTBneUFFNTRibHlJZU51THFvTVVXNVU0aWptRzd4NE5GN3g4N0tmdW5FS3VmNS1RWTBpV1EyNmpsSDJpWkNyVzZla3lzVUhsWkwtanhoN1lZRTh4UFI2TGp3ZWVEN3EzRzh3X3RKaC1B?oc=5",
      "title": "Meski Produksi Pangan Tinggi, Nilai Tambah Ekonomi Daerah Belum Optimal"
-    }
-   ]
-  },
-  {
-   "id": "0245d0f71a23",
-   "title": "Kelas Menengah RI Susut, Bank Dunia Usul Keringanan Beban Pajak",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T14:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYlAxY1hlam1lRkVCLV9mVUVDWFlPM2Z5X0EyeTRFcnlXLUlxdEFlRmpaYUg1SHhINjZWUEZCb1B6ZXNERE1XdVNiMXVwUFdoLXJNVGdnZU5lUnMtWHp3Z3JFSk03RGgxSDhkaHNIU25HWHBiYXZpVWRNeGNsZThWU2VzellKS0pEbFdydUxNaGNMbXAxcC02Y1dsRUZHM0xhLWxqa2FkT1QySDBveVZudGNnZw?oc=5",
-     "title": "Kelas Menengah RI Susut, Bank Dunia Usul Keringanan Beban Pajak"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T14:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOERPbkctNTg5VVhSOFUxOU9URUNydWpfSUJ0WDVNWWlWZ1lyLXdHeWw0bkZ6Ul9ZWjV1WmlFQ0d3bzdvMjVxMFZfMWx3Q0JvLVMxRk9zM19mSWdvWkU0X3F0NmRXallMMzVQRVhtWk5nT0VpYTVQLThPMDAzRzRGNV8xM0xvalc1UHJBb25zZ2lTdzBWS1NLbHNBQm4tZ3RhWTJGOEtfbFh5QzNwNU9QcDRoMDNDZw?oc=5",
-     "title": "Kelas Menengah RI Susut, Bank Dunia Usul Keringanan Beban Pajak"
     }
    ]
   },
@@ -2022,24 +1986,6 @@
      "time": "2026-12-10T14:50:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQU01BSUZBYnBrTDlPWWtTMVNDa3ZfN0FOSElteE96SEN3bnh1bmM0T2tvX3NTSW1RTVhxa1hmdEtkZUFhR21sdlMyLWw0TGtxOWhNSEZieHJOWTdXME1kdFNwMG53bkZjQlppUnlHbzloSVNkcUFsV3BMeWQ2WHNqbUZ1ZHlBMVBmbmpMMnJBLUd0N3NWSS1kUl9ETHlaeF85d0pCY3otYXl2cHM?oc=5",
      "title": "Pasar Obligasi RI Waspadai Dampak Kenaikan Bunga The Fed"
-    }
-   ]
-  },
-  {
-   "id": "d8cd2be2450c",
-   "title": "Punya Bisnis Daging, Gerai Teguk (TGUK) Ancang-ancang Ekspansi Lagi, Ada Menu Burger",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TGUK"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T14:00:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVlNJVzhfbVFPV0tody0wNWppeURDYnp2VFBINlFxRk1HM3cxTnNjVi1NQlh3VDV1SDEtQkoxMV9GaWJscWw5UlBYQS1kQjlsLWN2M2F3VTU4eGRZRy15bTktczBHQUc5MVlFbmhoX0g5am5sU1Q2QTN5QnhjN0cwZkNzeFV5QkttbGJ1OFl0TFpySlowZ3hPTl9qN21yZGhENFZPLThzdW45UEJJRDF4c1p3?oc=5",
-     "title": "Punya Bisnis Daging, Gerai Teguk (TGUK) Ancang-ancang Ekspansi Lagi, Ada Menu Burger"
     }
    ]
   },
@@ -3487,22 +3433,6 @@
    ]
   },
   {
-   "id": "a4ae33deb8d6",
-   "title": "Permintaan terhadap Saham Tokenisasi Meningkat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T07:55:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNHBhQmd0aDJuamhOeGtmZC1iVXV3RmRfQmtnampFN2VtWHVsSlNzSXQ0eWlvdFVFUmVZcERoOVNYdnZGczJZWWh4X3l6YjhfQTNYZGx4MFF6bU5CdHFwMVo0eWtQazVqOU45ZFkzLVg4RUtjdFB4S2ZtZUhScm1XWFZ2UlByVFQ2UmlLSDVWTQ?oc=5",
-     "title": "Permintaan terhadap Saham Tokenisasi Meningkat"
-    }
-   ]
-  },
-  {
    "id": "1c377c501b83",
    "title": "penerbitan saham",
    "category": "Makro",
@@ -3531,6 +3461,22 @@
      "time": "2026-12-11T07:46:24+07:00",
      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1jbTFjaHZSSE9oMDZBOGFKZzY5Ni1uRVdrTXBPS3dmbTZnOHU0Z2NkNjFCTTlxVFY1eDJobTBYMUxRWEdRMFI4VWd3SzhKNVh0VmZIR1BfZjVQSWg0WGl5Nw?oc=5",
      "title": "penyerap saham"
+    }
+   ]
+  },
+  {
+   "id": "8fedd73c6e27",
+   "title": "Bunga The Fed Naik, Begini Jurus Kemenkeu Jaga Daya Tarik SBN dan Tekan Biaya Utang",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-11T07:35:31+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQaklvQkpzNHFqdWJqeWZVT2prVFNmcFV5TTkwOHNuaU1hYW1ES3NsbzJQeFZLQlVSbV9vbHFsV09rMlEzYWU3eTRNcThqdmROOXZGaGVhSnlId1JYSWJSSldPN0xpX1lNUkpjRElmUVkzd0tfS2FXa0ZrclZ3OGt1NXlSTmtSS1VYSHJPUW02QlgwZzc5eVBocUwxTVA5WUtCVHAzX0N3R0dtMjJzN1ZsOVd2YlRrbk9jaHpZTjBDRjJncFRRSEdQQW1uYkpJZw?oc=5",
+     "title": "Bunga The Fed Naik, Begini Jurus Kemenkeu Jaga Daya Tarik SBN dan Tekan Biaya Utang"
     }
    ]
   },
@@ -3999,6 +3945,38 @@
      "time": "2026-12-10T17:13:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPay1WeTBWYU5TLXF2V1Y3SFdiX3RZMXZtWDM5cVppT0hHSENXdV9MQ0NJdnVMV1dtTWZWWUN1TXZ1LUNyRVBPYlNORDZRTTZNYUU0VDdrVVBRUjFhb2lKNS01OTJUYmdnQmRlYW5sQ1FzcmFzWWpFNGpOR1BMWFBDNUlDZFo?oc=5",
      "title": "Duit Hasil Goreng 4 Saham Bakal Dikembalikan"
+    }
+   ]
+  },
+  {
+   "id": "e5dd6ea262e2",
+   "title": "Kredivo Bantu UMKM Tumbuh hingga Sumbang Rp33 Triliun ke PDB",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kredivo Bantu UMKM Tumbuh hingga Sumbang Rp33 Triliun ke PDB (Foto: dok Kredivo)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T17:08:00+07:00",
+     "url": "https://www.idxchannel.com/banking/kredivo-bantu-umkm-tumbuh-hingga-sumbang-rp33-triliun-ke-pdb",
+     "title": "Kredivo Bantu UMKM Tumbuh hingga Sumbang Rp33 Triliun ke PDB"
+    }
+   ]
+  },
+  {
+   "id": "3446c21fb712",
+   "title": "Bank Raya Raih Digital Banking Awards 2026, Perkuat Komitmen Hadirkan Inovasi dan Transformasi",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank Raya Raih Digital Banking Awards 2026, Perkuat Komitmen Hadirkan Inovasi dan Transformasi. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T16:39:00+07:00",
+     "url": "https://www.idxchannel.com/banking/bank-raya-raih-digital-banking-awards-2026-perkuat-komitmen-hadirkan-inovasi-dan-transformasi",
+     "title": "Bank Raya Raih Digital Banking Awards 2026, Perkuat Komitmen Hadirkan Inovasi dan Transformasi"
     }
    ]
   }
