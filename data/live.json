@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T22:17:28+07:00",
+ "updated": "2026-12-11T22:26:27+07:00",
  "window": {
-  "start": "2026-12-10T22:17:28+07:00",
-  "end": "2026-12-11T22:17:28+07:00",
+  "start": "2026-12-10T22:26:27+07:00",
+  "end": "2026-12-11T22:26:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 218
+   "items": 216
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 85
+   "items": 83
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 158
+   "items": 105,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -838,8 +841,8 @@
    ]
   },
   {
-   "id": "3b088d8958d5",
-   "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%",
+   "id": "1d9196d553b7",
+   "title": "Wall Street Anjlok Dipicu Kekhawatiran AI dan Ekspektasi Kenaikan Suku Bunga Lanjutan",
    "category": "Makro",
    "tickers": [],
    "summary": "Wall Street Anjlok, Trump Salahkan Kenaikan Suku Bunga The Fed. (Foto: White House)",
@@ -847,9 +850,9 @@
    "sources": [
     {
      "media": "Kontan",
-     "time": "2026-12-10T22:23:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVIxclBvTTQtcWF5WHEtUFJGYVFlSnBGXy1wWFRRN2l4cVhWa1ZSUktiQXlwTDgzMnZPYS1lZ0FpRTMxVW5NYWFMMUpTWXFYT3M1cFZVVFctY0Q1MkttQU16MTA5UnNGTERhcXJWaUFyVkQ1S3VkNUdhVk00dU95b19NTVdzaTF4bW5kQkRXVERMNHJueXNGNUhjamdtemdvNklZVXozUmJrcEhLbm5XMzdn0gGqAUFVX3lxTFB3elI3eG1WcFZvMGZiR2tWMEJiYkh3U2dOR1RhVG5NRzdrWjJzejFWdGl2RXZQTndteE90T1k1Vk00SWJKcEQ5Skd0UEFkUlIway1Na0ZobFhHTTQ2Rnc4Ykhod0NYaW1mM29LdXpOUUp1MzNsVGhjTm9qWWFuYUFSVDhkN3h5Y1BOenh4cFNGdTEzd09SMDdkU2xDaVROd3J5bVBGSXBWQzd3?oc=5",
-     "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%"
+     "time": "2026-12-11T05:04:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMGRjWkF0U094YkhsaVB6Wk9oU0diRDJCeEozM3c3QjNpYnpmellGdUFLaWJXOWtEN0VpSnNweFNpdEt0QlFLSWdzT05ZekhGaUtJM0J3ckFubVlnQjNtNE1ud0NOZHZwbHNlaE10UE9IeFU5dmw4eUxhb255cmFyUDN0MS12N0RWSXBSemtud3ZTdk15ZGI3MWREZUJVQjBrcUhXbjNKdzlYSXQzdzlfZjdELXVUbm85ZUpLbDZB0gG2AUFVX3lxTE9CVEVMSUlZeXZ6ZlAtV1dHTmtjVkgtWXY4MVpMSXU0NlNheFZyR1JkcGZ4UE5laVVFS1E4dFhaUWw3TllaeE5LV2lwOE9sc216dmRFNEpTODhXdWllREN3OUxRVzV4dzZXTjNkczFSeHNYSUJXVGlhbFdCdUdpVkVNSmN1UWZnbDFySHpYUFVoUzlhNHdUZEE5MTd1bXo0aUhIWnlSenpGLURIN2pwbU1faWhNSkpn?oc=5",
+     "title": "Wall Street Anjlok Dipicu Kekhawatiran AI dan Ekspektasi Kenaikan Suku Bunga Lanjutan"
     },
     {
      "media": "IDX Channel",
@@ -3973,22 +3976,6 @@
      "time": "2026-12-11T05:30:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUFdaWWc4VTk0NkFvZ2p0cVNQaUVfaFhxWnhsdXhoclltcnZKQW0wdXNmWjZFaWlNRF9mak1ZeG13d2VOMV9ySlo4VTRrS2szV3FValhVS044ZVJMeFBqYV9sNTZpWi1HelRjYTZSMm5ZdzY1d0JsT2ZRSXpzUFV6M0Z1V0tKTXZSTXpaTjBwOWVHZzJjdER0YmFsdUZybTJ3dWxLYzdxLXlhNkFnaUt0Y0VkdlDSAa4BQVVfeXFMT3dTVmd6a3VHbDVnYUozaXp2R3dOYndnZzZpNDh3VmRneDhQR2dCa1BvUWNSaFd2ME9TMThwNVpNVDBPY2lHcldUM2g2aGtlQmpPZUZXLXR0bWNESndVcUUtRnE2MTBHcDJPSGFrd2NTVU5xODl2dDBGNFowTzdraXdMNGIxMWxWa09jX2x4eGxiVWlxQVhjTnFTVU41QzdIclJZbUlJRXpLbkl4TEJ3?oc=5",
      "title": "Bank Tawarkan Deposito di Atas Tingkat Bunga Penjaminan LPS, Likuiditas Mengetat?"
-    }
-   ]
-  },
-  {
-   "id": "1d9196d553b7",
-   "title": "Wall Street Anjlok Dipicu Kekhawatiran AI dan Ekspektasi Kenaikan Suku Bunga Lanjutan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T05:04:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMGRjWkF0U094YkhsaVB6Wk9oU0diRDJCeEozM3c3QjNpYnpmellGdUFLaWJXOWtEN0VpSnNweFNpdEt0QlFLSWdzT05ZekhGaUtJM0J3ckFubVlnQjNtNE1ud0NOZHZwbHNlaE10UE9IeFU5dmw4eUxhb255cmFyUDN0MS12N0RWSXBSemtud3ZTdk15ZGI3MWREZUJVQjBrcUhXbjNKdzlYSXQzdzlfZjdELXVUbm85ZUpLbDZB0gG2AUFVX3lxTE9CVEVMSUlZeXZ6ZlAtV1dHTmtjVkgtWXY4MVpMSXU0NlNheFZyR1JkcGZ4UE5laVVFS1E4dFhaUWw3TllaeE5LV2lwOE9sc216dmRFNEpTODhXdWllREN3OUxRVzV4dzZXTjNkczFSeHNYSUJXVGlhbFdCdUdpVkVNSmN1UWZnbDFySHpYUFVoUzlhNHdUZEE5MTd1bXo0aUhIWnlSenpGLURIN2pwbU1faWhNSkpn?oc=5",
-     "title": "Wall Street Anjlok Dipicu Kekhawatiran AI dan Ekspektasi Kenaikan Suku Bunga Lanjutan"
     }
    ]
   },
