@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T14:17:15+07:00",
+ "updated": "2026-12-11T14:20:16+07:00",
  "window": {
-  "start": "2026-12-10T14:17:15+07:00",
-  "end": "2026-12-11T14:17:15+07:00",
+  "start": "2026-12-10T14:20:16+07:00",
+  "end": "2026-12-11T14:20:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 243
+   "items": 244
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 102
+   "items": 33,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 164
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -816,6 +820,34 @@
    ]
   },
   {
+   "id": "812e3ee4f798",
+   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T19:42:31+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1IbDFNT0pJcmVHb2VERGp6YjBrYkFubFAyQWRyVldpek5qclJCd25EX2xaQUM4bFc3c1pnMTlwRmptY0FSdXRQSmVNQ21BSjdPUGg2MUhDZGsyOVFJ?oc=5",
+     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T20:37:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5UdEY4bUNaUlJlYThUa2YwV2tXMUZEbXIzMk0tUTZJWEdLdzcxTzIwU3NKclV0YVBQRmFSZEVPWmlsQndHbjYwY3ZTR25iMzJDMy0yQjFhLXl1WV9OWG5vWGdSd0VXYlk?oc=5",
+     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T13:37:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBiY2FjOXc5VTNZNllFUDRYb0VwaF9Yc0p4MjVVbzRsV1o5YlpfZGJUNnB1RjUtNUstS2pIRzlfcDlEbjNwd2xkbDdsSzVyaE5WWkl1dFhyTVBCZG1QUFJ2bUlxN1pfOVhXMnlXQlJyb25KZw?oc=5",
+     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    }
+   ]
+  },
+  {
    "id": "723e187706c0",
    "title": "RKAB Batu Bara 2027 Ketat, Kontrak & Biaya Tambang Bisa Terancam",
    "category": "Aksi korporasi",
@@ -1370,28 +1402,6 @@
      "time": "2026-12-10T22:21:42+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOc0VRV0gxdXNoRGs3a0NHSWNmSkhmTnJpam9KcEk4QjNhYWlVdldvV1BmSjNXcXVadFBjSUc1Si16eVRnWHFCNENMT2pYcERkNXJnNzRGbE5zVnlGWDlQSF8zcXZfa182MGFZWlV2WUdKSVBFX3RZTjEyVzl1dUdPTkpGZVdweV9JaldxTER3eVpEYXpZNWs0ekZMWWZ3d0lyOW5zdzlVMNIBoAFBVV95cUxNYUJNbnluUGNBM2VBUFZCRmFyV05EaEUzZ3k0OXRQYjdiM1V3TUVYdmZnb0F4aVdZeTdwSUhzV2M1dzV5V2pMSFVfelV1bDlDeDljSnI1cThrUU9HQ3p6QlR0ak4zTE4yeGI1MzBqTExpcHAtWEktQlRETHdzYmY4MVcycEJpZ1RQc0RBbFZ6OHFSSkVIbkliVmxmWjktZzVR?oc=5",
      "title": "Ini Strategi Adira Finance Jaga Pendanaan di Tengah Suku Bunga Tinggi"
-    }
-   ]
-  },
-  {
-   "id": "812e3ee4f798",
-   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T19:42:31+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1IbDFNT0pJcmVHb2VERGp6YjBrYkFubFAyQWRyVldpek5qclJCd25EX2xaQUM4bFc3c1pnMTlwRmptY0FSdXRQSmVNQ21BSjdPUGg2MUhDZGsyOVFJ?oc=5",
-     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T20:37:27+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5UdEY4bUNaUlJlYThUa2YwV2tXMUZEbXIzMk0tUTZJWEdLdzcxTzIwU3NKclV0YVBQRmFSZEVPWmlsQndHbjYwY3ZTR25iMzJDMy0yQjFhLXl1WV9OWG5vWGdSd0VXYlk?oc=5",
-     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
     }
    ]
   },
@@ -2334,22 +2344,6 @@
      "time": "2026-12-10T14:47:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWE1YVXd3MEkyYjRwb1hyN2duRlZfVEkzREZtTXJ4dWkxRnduSkI1Y2U1WXVfZXVDRHpheHNpU2NfRThUVExNMWl3bWdNalc0b05QN3VqQm9pX0pFZGI4M0lGcGg3VngtWXFxY3YybHc0ZlJHNjRzTV9MazdabHM4dng3a0hLN0VTc250Y2ZjWmJkdUVWSkxYWTBCY2QxVmFKXy1Kd0ZZbVM4Tjd2dnlQRmFB0gGrAUFVX3lxTE1yNEg0T3JDZ0sydlZwaHlaZzl0VFlXQ0NWUzZnNndibXZnSy1pb1EtOE1mRnJlRkFFSEZTNDhiM3o0M2NrOHJYUUVrNnJrVnRiU1ZlY0xMSl83aE5wR1dha0VfcWJhdk82U3NvNUxUN2NUM1ZMUVJfbWFROGxIU2VCem93QWQ3SE10WkYyWlB2STlrX0QwaXNOb2lhTWFsbjYzdGlDRjFSTjkxcw?oc=5",
      "title": "32 Perasuransian Belum Penuhi Ekuitas Minimum, OJK Beri Waktu hingga Juni 2027"
-    }
-   ]
-  },
-  {
-   "id": "96750d6ea147",
-   "title": "OJK Bakal Cek Data Pemilik Saham, Bank Kustodian Bisa Hubungi Investor",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK akan memperbarui data pemilik manfaat nasabah di pasar modal. Investor diimbau untuk aktif merespons konfirmasi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-10T14:18:28+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261210134629-17-792923/ojk-bakal-cek-data-pemilik-saham-bank-kustodian-bisa-hubungi-investor",
-     "title": "OJK Bakal Cek Data Pemilik Saham, Bank Kustodian Bisa Hubungi Investor"
     }
    ]
   },
@@ -3973,6 +3967,22 @@
      "time": "2026-12-10T16:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130332/kemenkeu-janji-jaga-defisit-3-di-tengah-kenaikan-bunga-the-fed",
      "title": "Kemenkeu Janji Jaga Defisit 3% di Tengah Kenaikan Bunga The Fed"
+    }
+   ]
+  },
+  {
+   "id": "94c97e196695",
+   "title": "Menteri UMKM Minta Bank Tak Terlalu Ketat Salurkan KUR: NPL Masih Jauh dari 5%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T16:17:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUdnY1RId0RURmNHcXhLejBCaFZTM0pMMG1RR19VUjFueEgyaFM1QlNLbUZqMWVFRUZoUzF4V3ZHTGJRaHhnS0Uwd3ptcU0xNnV0U1g2cUZJVDBpaWwxM1BGcnFXQ1dURHc2OTFFRjZ2NFQtNUFGSTNwWjZEWGUxa2hzaEdvLXp4LVNnb0JQSWJJR1RfTVdnRmtqcTdMa1hBdmdYdzJKZEpuVlFVZE0zUGF3VC1ydHpjalJBdERNSzlGNTdkWUx1RnVn?oc=5",
+     "title": "Menteri UMKM Minta Bank Tak Terlalu Ketat Salurkan KUR: NPL Masih Jauh dari 5%"
     }
    ]
   }
