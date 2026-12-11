@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T16:27:35+07:00",
+ "updated": "2026-12-11T16:31:15+07:00",
  "window": {
-  "start": "2026-12-10T16:27:35+07:00",
-  "end": "2026-12-11T16:27:35+07:00",
+  "start": "2026-12-10T16:31:15+07:00",
+  "end": "2026-12-11T16:31:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 248
+   "items": 181,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 83
+   "items": 84
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 96
+   "items": 62,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 162
+   "items": 163
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -353,42 +359,6 @@
    ]
   },
   {
-   "id": "1851cf77a252",
-   "title": "Krakatau Steel (KRAS) Dapat Diskon Utang US$ 128 Juta",
-   "category": "Kinerja",
-   "tickers": [
-    "KRAS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T16:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONE5qWG5EdUltZzZhaXNpTjRYS0lMTGd5NHV6QjJYcDRocDMtbmRsUUs0LWkxcmRWQnFJT1FfWVhqc3M1aHU2WlZlbF9IS1RpcmJwcnFsWjFYTjItRXJVOFNqOXNERkt3Nm9KTkdiZGFjY18tZW1wT3JnQ2dubURJQUduRmZZY24zblpheg?oc=5",
-     "title": "Krakatau Steel (KRAS) Dapat Diskon Utang US$ 128 Juta"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T17:43:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZjlPTFQzQ3loTjZyMFRmWkdOalRqSm04d1NlYnUxeFc3S3JJMzBOR2ZMNnEtakYxRWZHdVVPT3BQTkJoeVIzTWc2TnA4LUtzMVQ3VGJxOHB5M1g5QnNCSGhGZFFLUkZWTmd6bW9aTV9xUE0tN20tWjJpd3JTbUtoSmY1Ylh2LTFjUE9mSXZOR0daVnNNZUdTaE9MdVJGMmtwbHQyMUpjMHZYNW8ya2lPNDhvSDRNNHBhSllLNA?oc=5",
-     "title": "Laba Krakatau Steel (KRAS) Melonjak 246% Berkat Diskon Utang US$128 Juta"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T18:30:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTTI2VDEwbjQ2ZE9TSFBULWxYdW55ZUJtdVNodEFuaWZOaWFBR0VQdVBmNmxkbWJ4UnFNcDdsSzJ4WWFSNGFwSlQzUlROYUNrLWFEUFpqeElnOTlBd3dVNVpodzM1ZjM2NEtHM3ZKTVZYMkdCQUNLXzdTMFNlLWkzVHhCOTUyZkEyWnVPWU1rT0txNVYwTlM1RWh5WkdoZHF1alBZQkNiOG03TFpLbkJCSktTTTZwQQ?oc=5",
-     "title": "Krakatau Steel (KRAS) Rampingkan 10 Entitas Bisnis Sepanjang 2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T14:31:18+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOb2ZtelRDQjhwLUdkSWtYN2VJWWlTNDZabGVrSmZtXzVCQ3I5dEtyMXJSbnByeXBodEk4WnhLbzQ5b0JkTGJrQTJNdk9iYWlrSkZ2dm9RX01fUmNDeEZ3WUNCMC1McDV2WFBYWGRHa1VLVmZvSzlfckFtcUt4TFktdHp4THpSUUExUVNQbmkwSVpQS3VOZmwyZllUV01BWFlmUnlSc9IBnAFBVV95cUxOczdfLVpjeG1VYXBQYjJmUUlIT0t1OFowQTYxd2lBSGs1SlhQOXFCeG9oaW1wbWJlMEhIOGdNUDBSMHpFeVlLcXhLZWhKM01scV9tdkp6U3loZEs3SFpNZFoyelhVQ21aNzFXdGZzTmR3emhtTlFmdldoUUxQbXpEeXBPQUJNQjdxMFpuMmliY3AxdkdCS2pDczVjY2Q?oc=5",
-     "title": "Krakatau Steel (KRAS) Berkomitmen Terus Perkuat Fundamental Keuangan"
-    }
-   ]
-  },
-  {
    "id": "6de75c0739b0",
    "title": "Emiten Grup Harita (CITA) Tebar Dividen Rp 116 per Saham",
    "category": "Aksi korporasi",
@@ -568,6 +538,36 @@
      "time": "2026-12-11T06:35:38+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYTdlTVBtV1pHeHVIckVBdWdlTFpiczU3YTcxbnFQWV9XbXBZYVYzVG1pZG42RlMtVTgzSTBYM1lhM2NtaUpPSUVzTFBTWlVQRDlLWUVSbkE3VWpwWXZVN1BUTURfZzlWLUhLaW9GVmVSdTZiZTdKN1dxcENRWnBDaXU3UkF0eHZFRGFiRXZPWXIwaUszVlZyaUJmOXQ0TWMxZUdTRVVoOXZYdFFHWmhpeF9ja9IBqwFBVV95cUxQMWVNY3JkeVNqWnduc2dJRkU0elRUck5qazZwZHlOSVdQUVdTaXBGNlJ4RU9HOGw5MzRzc0dYeDdrclZ4VlNkVXpvV2U1WmtGQ1owV3MzUUZwMVBwa2FBTVMwYjRnbWJGRkh5X2VLalhHWEsyeXRZWW05bTBENXQ2WHVOT09waEVPMXJLZ1BUbko0SmFLRDdfLW9RSHZaZnNmaVE1NlRwaXRaZ1E?oc=5",
      "title": "​Tak Hanya Free Float 15%, OJK Bakal Telusuri Pemilik Manfaat Akhir Saham Emiten"
+    }
+   ]
+  },
+  {
+   "id": "b4ab86c98b64",
+   "title": "Laba Krakatau Steel (KRAS) Melonjak 246% Berkat Diskon Utang US$128 Juta",
+   "category": "Kinerja",
+   "tickers": [
+    "KRAS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T17:43:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZjlPTFQzQ3loTjZyMFRmWkdOalRqSm04d1NlYnUxeFc3S3JJMzBOR2ZMNnEtakYxRWZHdVVPT3BQTkJoeVIzTWc2TnA4LUtzMVQ3VGJxOHB5M1g5QnNCSGhGZFFLUkZWTmd6bW9aTV9xUE0tN20tWjJpd3JTbUtoSmY1Ylh2LTFjUE9mSXZOR0daVnNNZUdTaE9MdVJGMmtwbHQyMUpjMHZYNW8ya2lPNDhvSDRNNHBhSllLNA?oc=5",
+     "title": "Laba Krakatau Steel (KRAS) Melonjak 246% Berkat Diskon Utang US$128 Juta"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T18:30:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTTI2VDEwbjQ2ZE9TSFBULWxYdW55ZUJtdVNodEFuaWZOaWFBR0VQdVBmNmxkbWJ4UnFNcDdsSzJ4WWFSNGFwSlQzUlROYUNrLWFEUFpqeElnOTlBd3dVNVpodzM1ZjM2NEtHM3ZKTVZYMkdCQUNLXzdTMFNlLWkzVHhCOTUyZkEyWnVPWU1rT0txNVYwTlM1RWh5WkdoZHF1alBZQkNiOG03TFpLbkJCSktTTTZwQQ?oc=5",
+     "title": "Krakatau Steel (KRAS) Rampingkan 10 Entitas Bisnis Sepanjang 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T14:31:18+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOb2ZtelRDQjhwLUdkSWtYN2VJWWlTNDZabGVrSmZtXzVCQ3I5dEtyMXJSbnByeXBodEk4WnhLbzQ5b0JkTGJrQTJNdk9iYWlrSkZ2dm9RX01fUmNDeEZ3WUNCMC1McDV2WFBYWGRHa1VLVmZvSzlfckFtcUt4TFktdHp4THpSUUExUVNQbmkwSVpQS3VOZmwyZllUV01BWFlmUnlSc9IBnAFBVV95cUxOczdfLVpjeG1VYXBQYjJmUUlIT0t1OFowQTYxd2lBSGs1SlhQOXFCeG9oaW1wbWJlMEhIOGdNUDBSMHpFeVlLcXhLZWhKM01scV9tdkp6U3loZEs3SFpNZFoyelhVQ21aNzFXdGZzTmR3emhtTlFmdldoUUxQbXpEeXBPQUJNQjdxMFpuMmliY3AxdkdCS2pDczVjY2Q?oc=5",
+     "title": "Krakatau Steel (KRAS) Berkomitmen Terus Perkuat Fundamental Keuangan"
     }
    ]
   },
@@ -2170,22 +2170,6 @@
      "time": "2026-12-10T16:43:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWGpGVUZuVDFTTjhULTV1T3B4cFFlU0ZrdGFDZEhrWks4VXVMWXE2bUhnek5YZDF6RXpua1dCS3JfbVVHUnJLajltUWVnRHJnT3ZhajlvNUpIUlczeldfV3BOT0RGenFwdXJCenJ0cG52U1NoS0YyaFFiMlRsdGlGNW9SMVk2d2JvWEVCV1dpQ0NjQ2JtVmhlb2pGSXFkYnRCOXZJQS1GS1_SAa4BQVVfeXFMUEVCQXU0Z3RyOFpwaHF4WTZyQjBGSTZScUpMZGxRZFlKUXNUSWdUQjZvV09IX2xvX2d6TGY2NWs1SF9NMTZZYjBaVGR0Vld6bkM1aklHQ1BaY2NvTDM3Y1NhUzVQeGxhcDNzUnJKZTFIcUQ2cGpQWTQxSUVHSUlfc1ctLTNOSTh1S1dtX1VtSGREbGp3ZEg0Z2h4S1pXcDA2Z0kxaXBxOGlXSTR1Sldn?oc=5",
      "title": "OJK Terbitkan White Paper Reformasi Pasar Modal, Ini Fokus Utamanya"
-    }
-   ]
-  },
-  {
-   "id": "0ab77b4185b6",
-   "title": "BEI Kebut Reformasi Pasar Modal, Antisipasi Keputusan MSCI",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI tengah memacu reformasi pasar modal untuk mengantisipasi kemungkinan keputusan reklasifikasi MSCI lebih cepat.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-10T16:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130335/bei-kebut-reformasi-pasar-modal-antisipasi-keputusan-msci",
-     "title": "BEI Kebut Reformasi Pasar Modal, Antisipasi Keputusan MSCI"
     }
    ]
   },
@@ -3951,6 +3935,22 @@
      "time": "2026-12-10T17:31:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQblFlOXM3b2VDRjRsQkx6SEJJRGFhSm1HZEhzY2dqalpBRWdFM0VpME5jNmxMeGxadXItTGdxcjlsOGk1cUZDNExEY0M3Y3hCSnZyQzFBakQtMXk3anlRZklBZGNGOE1ZN2NLWkpTQzBhb2Y4SEJnVWpYdnh0cU1lYlhZUi1vRVIxd0VlczJtQXNJamZmQ3hIWllFb0JONEc1U0tKQ19VSlp3NHh3bWFRdEZvMFpJQVBPcXp4eQ?oc=5",
      "title": "CEO DSI Ungkap Skema Deteksi Underpricing dan Transfer Pricing Ekspor"
+    }
+   ]
+  },
+  {
+   "id": "49fdafb84ccf",
+   "title": "Eskalasi Serangan di Luar Selat Hormuz Menekan Sektor Migas Teluk",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Iran melancarkan serangan rudal dan pesawat nirawak (drone) hampir setiap hari terhadap kapal-kapal yang melintas di dekat Selat Hormuz.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-10T17:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130340/eskalasi-serangan-di-luar-selat-hormuz-menekan-sektor-migas-teluk",
+     "title": "Eskalasi Serangan di Luar Selat Hormuz Menekan Sektor Migas Teluk"
     }
    ]
   }
