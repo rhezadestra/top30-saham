@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T16:58:15+07:00",
+ "updated": "2026-12-11T17:01:15+07:00",
  "window": {
-  "start": "2026-12-10T16:58:15+07:00",
-  "end": "2026-12-11T16:58:15+07:00",
+  "start": "2026-12-10T17:01:15+07:00",
+  "end": "2026-12-11T17:01:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 249
+   "items": 182,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 162
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -273,52 +276,6 @@
  },
  "topics": [
   {
-   "id": "8ecaf85c9ac4",
-   "title": "Kemenkeu Sebut Naiknya Suku Bunga The Fed 25 Bps Sudah Diantisipasi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kemenkeu Sebut Naiknya Suku Bunga The Fed 25 Bps Sudah Diantisipasi (FOTO:iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T17:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/kemenkeu-sebut-naiknya-suku-bunga-the-fed-25-bps-sudah-diantisipasi",
-     "title": "Kemenkeu Sebut Naiknya Suku Bunga The Fed 25 Bps Sudah Diantisipasi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T17:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWjRLV2RJcjRjLThFYnh6clZ6cU9LRzZtRUhweEhmZDYxcGRMbW9EckllNFg1U3JLbS1EZFgtUWVQbFNhaHVXYkFwMlh4VE1jS05wS29iVmotdEFicHlZcVNkR3dkN2NNbHR4RGw0bjFtaTZDeEZKMFFkSnpSTmRJOVF5aVo2UktDTkVGMENQZ29RdWFPRzgyZ3RDQ0VULXE2M1I2bVBtNkJ4QdIBrwFBVV95cUxNMDUyU0drd09XTzd4bl9ONGllNzJfUjBzcVpSdzdFckpYX0VlMU80WHZxUDdyX1hQOGZ1TkY2MV9uelA5RlhFWjQyRWtfZ21NNDh0dkYtRk9vZ2V5eDJKbUEtM2YtbjBiRmEzcjJGUWRKUnI1aWowdWlhNktxQXRSQkRUU1BodEVxUTVwdFN2ZG9RQjBud1FvNDJONnJEOEtZUUh3Vm9IN2xGSmQwVllj?oc=5",
-     "title": "Kemenkeu Sebut Naiknya Suku Bunga The Fed 25 Bps Sudah Diantisipasi"
-    },
-    {
-     "media": "Stockbit Snips",
-     "time": "2026-12-10T17:26:22+07:00",
-     "url": "https://snips.stockbit.com/snips-terbaru/-the-fed-naikkan-suku-bunga-25-bps-proyeksikan-kenaikan-50-bps-pada-2027",
-     "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T17:52:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
-     "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T22:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
-     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T08:10:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcmZ2dlRna0JGYXlxRWx4Sm9GR2JORVNIYzBGVXJsX29ZZV9TN291aHJyNzZLekZJel83NGNMMVRTbTlpeWZfMlU4bkpZM3NBYmstVE43ZTNZb2doeWhPc056QXk5bFFiTUlHWk1MQkktWXJRTENYakFER1RjVExxQ2RCX2ZQWW41UUlwVFNxYlVBWUtBTmJyd3VncmJJb0ot?oc=5",
-     "title": "The Fed Kerek Bunga, BI Berpotensi Naikkan BI Rate hingga 6,5%"
-    }
-   ]
-  },
-  {
    "id": "68089fc31def",
    "title": "Ada Pemilihan Wapres, Saham-Saham Haji Isam Kompak Menguat",
    "category": "Makro",
@@ -349,6 +306,40 @@
      "time": "2026-12-11T15:27:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNnlFNDVvSHZ5a0ZLaG5ySFpNYmE4Rl9ZZXM3YVpZRnNacjVZdVItSFl6LWM2TVhiWWdlelczd2ZRSm4zU2hCSnFVQmtmaEpQTHhvRlRZeUVzZUh0NkR5bXpqOExyemQydHZOU2dMSndjOVBHVzdDNFl0SjRnZjNpZE1fN2d0SUhrLVgzNWtqMHg5YmxKYktkQVFNRlVFWFQ1bWZYTml2RDU2bkFyM3ZydTcxWHVwNmZXMlc4d3JLNA?oc=5",
      "title": "Amran Terpilih Jadi Wapres, Saham Haji Isam JARR hingga PACK Kompak Hijau"
+    }
+   ]
+  },
+  {
+   "id": "dfc3205793bd",
+   "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank sentral AS, The Fed, pada Rabu (9/12) waktu setempat memutuskan untuk menaikkan suku bunga AS sebesar +25 bps ke kisaran 4–4,25%, sesuai ekspektasi konsensus.",
+   "summaryFrom": "Stockbit Snips",
+   "sources": [
+    {
+     "media": "Stockbit Snips",
+     "time": "2026-12-10T17:26:22+07:00",
+     "url": "https://snips.stockbit.com/snips-terbaru/-the-fed-naikkan-suku-bunga-25-bps-proyeksikan-kenaikan-50-bps-pada-2027",
+     "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T17:52:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
+     "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T22:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
+     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T08:10:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcmZ2dlRna0JGYXlxRWx4Sm9GR2JORVNIYzBGVXJsX29ZZV9TN291aHJyNzZLekZJel83NGNMMVRTbTlpeWZfMlU4bkpZM3NBYmstVE43ZTNZb2doeWhPc056QXk5bFFiTUlHWk1MQkktWXJRTENYakFER1RjVExxQ2RCX2ZQWW41UUlwVFNxYlVBWUtBTmJyd3VncmJJb0ot?oc=5",
+     "title": "The Fed Kerek Bunga, BI Berpotensi Naikkan BI Rate hingga 6,5%"
     }
    ]
   },
@@ -1178,28 +1169,6 @@
      "time": "2026-12-10T20:14:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdlE3NlZZTnkyQjFTU1lmbmZjU3RyMG8tb2Zja0tlNGlISWVzWUsyM2VYTUdzdUpQQzFRNnNhMHBMQXdJYmV5a0YtWWdmX3FXM1A4bXBaZEFRejBkM1Z4cjJIRnl2R3BjWjJpRUVyVXA4UGZQd2NvaV8zWXZnSWxiNktrX0NIUmNzLXRJMGlhSFNUaldoc1lzNC0zZDY5Ml9TQkloSWJn?oc=5",
      "title": "Apa Perbedaan USDT vs USDC? Ini yang Perlu Dipahami Investor Indonesia"
-    }
-   ]
-  },
-  {
-   "id": "cd6541e1b3e6",
-   "title": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T17:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/tumbuh-434-persen-penerimaan-devisa-pariwisata-ri-capai-usd587-miliar-di-kuartal-iii-2026",
-     "title": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T17:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPclBmVDUxTmFJandYdTFmQU9xX18zelFZdW5aQVZFeEhXMGs3cXE4OC1hbFdJNXp4TmtCRV9VUEx1NTZYd2FrcTRTQm5PWnlza3ZGSnZURVg5b0ZfNmVjV2RUNXI5bWdhQjNaS19SeGU5bWFQWWhCb2dsT0daMFp3ckJCaFdrMUZtWmxLX1hwT213NkxaZGhvVG43N0VIN3R6SXROQ2xzVkpOb2gxQmZoWEZyTEtVS3RoWjBjM3RFTXliVm5l?oc=5",
-     "title": "Tumbuh 4,34 Persen, Penerimaan Devisa Pariwisata RI Capai USD5,87 Miliar di Kuartal III-2026"
     }
    ]
   },
@@ -2128,22 +2097,6 @@
      "time": "2026-12-10T17:43:17+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261210173041-17-793026/bei-ungkap-3-emiten-benahi-free-float-ada-yang-turun-tajam",
      "title": "BEI Ungkap 3 Emiten Benahi Free Float, Ada yang Turun Tajam"
-    }
-   ]
-  },
-  {
-   "id": "aeea1d9501a3",
-   "title": "OJK Kembalikan Uang Manipulasi Saham Rp28,8 Miliar ke Investor",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK mengembalikan uang investor yang belakangan rugi imbas praktik manipulasi atau goreng saham.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-10T16:59:21+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130342/ojk-kembalikan-uang-manipulasi-saham-rp28-8-miliar-ke-investor",
-     "title": "OJK Kembalikan Uang Manipulasi Saham Rp28,8 Miliar ke Investor"
     }
    ]
   },
@@ -3938,6 +3891,22 @@
      "time": "2026-12-10T17:13:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPay1WeTBWYU5TLXF2V1Y3SFdiX3RZMXZtWDM5cVppT0hHSENXdV9MQ0NJdnVMV1dtTWZWWUN1TXZ1LUNyRVBPYlNORDZRTTZNYUU0VDdrVVBRUjFhb2lKNS01OTJUYmdnQmRlYW5sQ1FzcmFzWWpFNGpOR1BMWFBDNUlDZFo?oc=5",
      "title": "Duit Hasil Goreng 4 Saham Bakal Dikembalikan"
+    }
+   ]
+  },
+  {
+   "id": "e5dd6ea262e2",
+   "title": "Kredivo Bantu UMKM Tumbuh hingga Sumbang Rp33 Triliun ke PDB",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kredivo Bantu UMKM Tumbuh hingga Sumbang Rp33 Triliun ke PDB (Foto: dok Kredivo)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T17:08:00+07:00",
+     "url": "https://www.idxchannel.com/banking/kredivo-bantu-umkm-tumbuh-hingga-sumbang-rp33-triliun-ke-pdb",
+     "title": "Kredivo Bantu UMKM Tumbuh hingga Sumbang Rp33 Triliun ke PDB"
     }
    ]
   }
