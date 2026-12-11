@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T17:28:54+07:00",
+ "updated": "2026-12-11T17:31:54+07:00",
  "window": {
-  "start": "2026-12-10T17:28:54+07:00",
-  "end": "2026-12-11T17:28:54+07:00",
+  "start": "2026-12-10T17:31:54+07:00",
+  "end": "2026-12-11T17:31:54+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 204,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 93
+   "items": 44,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -338,6 +345,12 @@
      "media": "Kontan",
      "time": "2026-12-11T15:56:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONzhiTTlEMjJlSUFUZTlkbi1lRXR5RTJzRWJVUXdvZ3BnV0NLSlY3WDFZMkFIdmZHaWwyN0NsRmNNRnVtYzRvUUxpM0VjYVlSYlBqMVM3amloVlgyQng1ZEdTVHlHOXZNai1mRmhfT2ZfYWdkd2g4S21rUHk4ajdzbDhCamRMemtqSzhZUXZuRlVmVVg1RUltVG1jWjBEVlptdWpQNlY1anZwRGxfU3Z2S1FUWjBwUdIBrgFBVV95cUxNcG40cUNTemttd25lOGk2eHgwa2Zld05rR3JrVW5wMFNKYjFJaWlxd25yQ2J0M3RhazRiUGV1QVVURE9ab2stUHk4azFMenRWMFdMTm9ibWxKQ2FOU3VFVEwxeDV3TGloaUM1Vm9pYk1PY1RtNGxOQW93MTZvRGZqOElUb3ZoVE1SUUlRSWlqb0ZqZGZadHkyU0hrZHhNOC03Z29vQTl1bnFTN3BvRWc?oc=5",
+     "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T15:56:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdkhfakw0c2w2dWlhZHZBV2VPUjVnMjNwc19ZREtaRWJBYUMwRFNTMXhZQjRNdkVTempmdzBmbWJEMmQ3QzVlZEx2S2o0TlMwbUtOREs4Z2J0TDhJbzdiazI4MWVtaGJ2M3QwaERCbHI1amY2VFA1dUl2NThUVFRuRmZCem4tcklZVk9oSkVuVThuUTB4dFRUd01tV3A1X1dXcEpobEx4N1BzaUFmSC1hNnFJQjl6U2hIX1VGRkQ3WdIBrgFBVV95cUxNcG40cUNTemttd25lOGk2eHgwa2Zld05rR3JrVW5wMFNKYjFJaWlxd25yQ2J0M3RhazRiUGV1QVVURE9ab2stUHk4azFMenRWMFdMTm9ibWxKQ2FOU3VFVEwxeDV3TGloaUM1Vm9pYk1PY1RtNGxOQW93MTZvRGZqOElUb3ZoVE1SUUlRSWlqb0ZqZGZadHkyU0hrZHhNOC03Z29vQTl1bnFTN3BvRWc?oc=5",
      "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap"
     }
    ]
@@ -2942,6 +2955,22 @@
    ]
   },
   {
+   "id": "adc15c1f0c03",
+   "title": "Broker Saham Jepang Minta Maaf, Akui Lalai Jaga Data Nasabah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Hacker berhasil membobol data, broker saham Jepang Rakuten sampai harus bayar US$12 ke 2,7 juta nasabah. Meminta maaf dan akui telah lalai.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-11T17:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130455/broker-saham-jepang-minta-maaf-akui-lalai-jaga-data-nasabah",
+     "title": "Broker Saham Jepang Minta Maaf, Akui Lalai Jaga Data Nasabah"
+    }
+   ]
+  },
+  {
    "id": "8e34a6027dd9",
    "title": "Bank BJB Raih Penghargaan INSTAR 2026 Kategori Committed Company",
    "category": "Makro",
@@ -4014,22 +4043,6 @@
      "time": "2026-12-10T17:52:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
      "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
-    }
-   ]
-  },
-  {
-   "id": "d1c87b6f439a",
-   "title": "Pasar Masih Volatil pada 2027, Simak Sektor Saham yang Prospektif",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T17:49:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQ2lCdjdSaHdqR1o1MExickxxaTJ2STZmRkNrNWNiclNQRi1xemk2dEljc3h4WGxlYkJ4THFVdmFIR09mZE9zOVBYaEFtYzRsWXRWeUZHNEUxYWMxR1FPaHZENmlielJnaUJEbGxlZzRWNm1FREx1dC1fWENXMFdoWUQ5emtLVFhiaFpmUzVRckEyVWdud2tBb1ZZcjlnV2Yta2fSAZoBQVVfeXFMTXlGMExFS3Z2MlhKYURXOFNiZkJQRGRHTnNhVm5TZzZuY255VnVudjNuMk01THJMU0Zmb3I1YVlKbENWQ3IwZVFDaTMwMUR0ckhsTzdhcHZKQ1RUcU1XSUVPTzU2X3BTNE1LYWVXQ3RJZjRQb1UzVmY2OFhHWlBBSVNIcC1WMUJvLUdQcVo5NFA0dldra2RQamxZZw?oc=5",
-     "title": "Pasar Masih Volatil pada 2027, Simak Sektor Saham yang Prospektif"
     }
    ]
   }
