@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T09:19:51+07:00",
+ "updated": "2026-12-11T09:22:50+07:00",
  "window": {
-  "start": "2026-12-10T09:19:51+07:00",
-  "end": "2026-12-11T09:19:51+07:00",
+  "start": "2026-12-10T09:22:50+07:00",
+  "end": "2026-12-11T09:22:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 249
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 101
+   "items": 102
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 66,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2778,6 +2781,24 @@
    ]
   },
   {
+   "id": "32d48fbe25eb",
+   "title": "USDT vs USDC: Apa Bedanya? Ini yang Perlu Dipahami Investor Indonesia",
+   "category": "Kinerja",
+   "tickers": [
+    "USDT"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-10T20:14:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNU29jMTBMMXJxQXRFQjZrakZpRklseV9xbl9YemJCNFNSUkNOdWxkU3VxU0ctVWtlajU5Q0YzdmZhWGJrNU1DbHNPS3JEVy1uVUQ5ZDVyMUpYM3RzMFMyLXFoOE43MXNCOEJMYUxYczFjdnp2WVNLLThsQ1RZT3BwMnEycFhiaWpVQVloS0JmYmtVcFFQWlpfODllTnVVZG5jS3FN?oc=5",
+     "title": "USDT vs USDC: Apa Bedanya? Ini yang Perlu Dipahami Investor Indonesia"
+    }
+   ]
+  },
+  {
    "id": "1ba36cbc99dc",
    "title": "Capaian Besar BTN (BBTN)",
    "category": "Kinerja",
@@ -3207,22 +3228,6 @@
      "time": "2026-12-10T09:29:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBIUUcyOW9KU2pvRG9uaVNwVjdUZTViMkMxbVhIbzlWeTA3bUFEWXc5WkFzUUMyUzEwbFpEU0ozR2g3d0hNSS1MNGpmZkY3b2hzQTk5N3I2WG9RZzhFcnUzV281UW93bnBBVEE?oc=5",
      "title": "Cetak Lonjakan Pendapatan 205,94% di Semester I, Simak Prospek Saham Milik Hashim ini"
-    }
-   ]
-  },
-  {
-   "id": "8371260ed7ec",
-   "title": "Segmen Herbal Pulih, Kinerja SIDO Bisa Lebih Sehat",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T09:21:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWExjTjVjelM3b3JDdld1bFRNNWJsTjByS0N4TU14VVc2d0lUQldFS0JFMXRQQmtPVlVCbXYwOUk5Nkh5YmIyZlhaeHlUVGc3Q09YSzR4Sm5qNm5NbmdEWGZuUDJMSWZOZlhDS1lmX0VpN3lILWpYQzY3WmtwVTlhZzFLU3BXUHZ5TnFv?oc=5",
-     "title": "Segmen Herbal Pulih, Kinerja SIDO Bisa Lebih Sehat"
     }
    ]
   },
