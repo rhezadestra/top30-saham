@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T21:59:27+07:00",
+ "updated": "2026-12-11T22:02:27+07:00",
  "window": {
-  "start": "2026-12-10T21:59:27+07:00",
-  "end": "2026-12-11T21:59:27+07:00",
+  "start": "2026-12-10T22:02:27+07:00",
+  "end": "2026-12-11T22:02:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 217
+   "items": 156,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 157
+   "items": 158
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -604,34 +607,6 @@
      "time": "2026-12-11T10:26:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa0xhUzREZW1ocjcyUUJycGl2SFlkaGxWMmY0U0dOWmRzRHYzQnkwX3VwV1JwQV9CWlV0RkhoTXVTbEx3NlM3Tm5OcFk2dnpuajNiT1pNYlN0bUxMTlVrOGx4MWhTVHVBeVREaHQ2cExRZUh5Nk84OWx6MTRscGs5RXNqWFNULURS?oc=5",
      "title": "BULL Mau Akuisisi Saras Investment FZE Asal UEA"
-    }
-   ]
-  },
-  {
-   "id": "602769eaf346",
-   "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T22:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
-     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T22:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOckRscGJRMXczUmlrUG5JVVhZUWVRcnVRd0R3eWZUWTlpM25SaE5hM2ZvUms1ck5RZGsxWUtnOFV0SHo1Um1TY1ctQlVuNjNIYUVTNzU3bnNySTBEdXR1M3BTRDVCbjlWd1BqbzUzOFVrOHhCRzhPWWFkMFE2RkdyTTREQnRFN1dtRklsamNMSTNUS3MyMEVTMjdXQ3ZVaGVf0gGjAUFVX3lxTE5VX2JaUWtnU1VMUzVicFg3cjlYYjBXNlFtVEJoV3dzTDZkWVZPODJlMlFJNHhITFFUcHZCd09VUWZBcmM0N3hPclEzanNocnZsMWhnVzBrVDhRV0lydjJZZFRsX1lKb1dGeDZPY0NqYWFyaHVOV1RZQVZweGJXMFZSa2VzSnJfaWxPMmlnSm1ydkpUTFI3dWF3b3Ixa1JCb3o5ejQ?oc=5",
-     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T08:10:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcmZ2dlRna0JGYXlxRWx4Sm9GR2JORVNIYzBGVXJsX29ZZV9TN291aHJyNzZLekZJel83NGNMMVRTbTlpeWZfMlU4bkpZM3NBYmstVE43ZTNZb2doeWhPc056QXk5bFFiTUlHWk1MQkktWXJRTENYakFER1RjVExxQ2RCX2ZQWW41UUlwVFNxYlVBWUtBTmJyd3VncmJJb0ot?oc=5",
-     "title": "The Fed Kerek Bunga, BI Berpotensi Naikkan BI Rate hingga 6,5%"
     }
    ]
   },
@@ -3781,6 +3756,22 @@
      "time": "2026-12-11T08:25:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdWE3M3Jrend6WTRpcjA5dXNraGZIUmFfUFp4WWxPTU1QaDR3SnZtTzVfYWRYYlJ2TkpLZFhiUWlBNVRYREhfSFZoY0R5ZmRkcVMzV2lFQ3hLZ1lCbEMwYWRVVE9SWVBVclhhdk9fSUNaYlNUZk1nOVhtX0huSVJhOTJBajEzcTNMbDdMVWFtM1dRMzhLUHVOdS1NQTVUekYyRmtzSHZhemHSAaABQVVfeXFMT096VnhTaTVObVpMVHJ1VGtVR2NqN0xRNzd6WW5KRDRLRjJnb1YzRXBHQVBIQ2ZPbnpIM3UyU2F5bWFHZFQ2a2g3SnplRTRfV250UFBvcjZIcVVoNy03VlNuNkRQS0luMk15WFpBR0ozcW12bHFoeGo4U1VZbTBTMFc4X3RIUm53R2VvZnBjQ0xrMUhlRXBsZm5saElob2NkZA?oc=5",
      "title": "Bursa Asia Anjlok pada Jumat (11/12) Pagi, Terseret Pelemahan Wall Street"
+    }
+   ]
+  },
+  {
+   "id": "cc95c7c271f9",
+   "title": "The Fed Kerek Bunga, BI Berpotensi Naikkan BI Rate hingga 6,5%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T08:10:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcmZ2dlRna0JGYXlxRWx4Sm9GR2JORVNIYzBGVXJsX29ZZV9TN291aHJyNzZLekZJel83NGNMMVRTbTlpeWZfMlU4bkpZM3NBYmstVE43ZTNZb2doeWhPc056QXk5bFFiTUlHWk1MQkktWXJRTENYakFER1RjVExxQ2RCX2ZQWW41UUlwVFNxYlVBWUtBTmJyd3VncmJJb0ot?oc=5",
+     "title": "The Fed Kerek Bunga, BI Berpotensi Naikkan BI Rate hingga 6,5%"
     }
    ]
   },
