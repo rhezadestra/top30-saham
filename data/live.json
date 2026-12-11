@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T08:12:32+07:00",
+ "updated": "2026-12-11T08:16:09+07:00",
  "window": {
-  "start": "2026-12-10T08:12:32+07:00",
-  "end": "2026-12-11T08:12:32+07:00",
+  "start": "2026-12-10T08:16:09+07:00",
+  "end": "2026-12-11T08:16:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 259
+   "items": 181,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 104
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 172
+   "items": 160,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1867,6 +1876,24 @@
      "time": "2026-12-10T08:32:11+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbFJrMGtGRkpTM1hiMUwwY0RDVE5rOXRId3FWc0FIRG9uYldfSmw2dkZqQkU4RkZVME1qLWd3NmVHVHd6Q3U1MVJLaXJtX3BUSlcxT0RwanZGSEZydnZ1Y1VySnlRMlpXN0RKdU5WUFhvc19CdDJZVVJleGJtSXVmbHZmWEJZN0kzVTR6N2ZHTEpJMFd0YlVOcWtB0gGSAUFVX3lxTE5fUzQ1bVJUNGFnV0tmOGZCY1dGUnFzUHNFRzFqV0o0bGU5R19UM2FWRl95YXFXaC1lYzBKdXcyQ0luRjVOa1JYQ1lORkxCbFFzWjlqU0ZDUmVYNy1NcmVuYkRKTy1YSXJOYk5ZXzltdmgtUjZQa3JmVGl1SVhNQWVKenZXdVh1YUoxSkNRbDJIamJB?oc=5",
      "title": "Bursa Asia Kompak Menguat Pada Perdagangan Kamis (10/12) Pagi"
+    }
+   ]
+  },
+  {
+   "id": "1499fe3806cb",
+   "title": "Menakar Cuan INCO di 2027: Antara Ekspansi HPAL Pomalaa dan Risiko Lonjakan Biaya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "INCO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T08:13:01+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPR0VZRnFzbFZEVnVmSWFiUTZfMWYycHR2dXVWTTktb2dsY19USTIyRC1XRU1yT3otMnpUNU13NXJjaTRJZ0UxQWFQaEZuQmdKOXFxT0FpSXNQSHBVbm5NRlpHUVZ3dWhiQVpxY250QTJ5U0dzLUhwZTZzNDJxYnZGM1VoREIxUlhXLWVtTGR2MU0yVV8walNjcE9Vc216eHNSQ09PS2hDYWp1cjN4WkdJX2R1Y0U?oc=5",
+     "title": "Menakar Cuan INCO di 2027: Antara Ekspansi HPAL Pomalaa dan Risiko Lonjakan Biaya"
     }
    ]
   },
@@ -4097,22 +4124,6 @@
      "time": "2026-12-10T12:55:38+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261210123037-17-792888/premi-unit-link-naik-78-di-q3-2026-salip-asuransi-tradisional",
      "title": "Premi Unit Link Naik 7,8% di Q3-2026, Salip Asuransi Tradisional"
-    }
-   ]
-  },
-  {
-   "id": "ef4b42bb074a",
-   "title": "Ada Window Dressing, Saham Big Banks Berpeluang Menguat 5% hingga Akhir Tahun 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T12:48:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUzRvOHNULThaUkF5bUVNMFM5QXNHOHhBSmpBN1B5WmxTcURjbGNCcGlON01EaVl2TXRnLUhHUXd6LVF4aUxEWTc1RUt5ZGg5bHFrdEZlQkFhaDBJYU5EN0owMW9ZYWNDaEplMXdWQ1ZlMVFhcXc0bGpuWHB3a0dickotaThaQzNkNUtDM0E4UThaSXNsY0lRTF9XcFBEVU9QTGRJTHZmc2lyWENYaGpnck9JZ0dyUdIBrwFBVV95cUxONGdaellCaGY4ZHBZMlBoU18yeWx2a0hKS3FSakV4aEt2YUVmN0gtdTkxNDctazh2N0lkQWs0ZkpxSDQxUnA5d0dhZ1VYQUlhNzFzM1JHSm5USFg5UG9NTy1tdF9ZeWl6MHRET2xCaXJrWU5jbHNjbWxVWVN5cXpOLUxhN3J0T2d5Z002NmtucU93QXZRaXFkTWtMaFBkeDBJSnprS0xuTGZnOHFmSC1V?oc=5",
-     "title": "Ada Window Dressing, Saham Big Banks Berpeluang Menguat 5% hingga Akhir Tahun 2026"
     }
    ]
   }
