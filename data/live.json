@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T08:46:09+07:00",
+ "updated": "2026-12-11T08:52:08+07:00",
  "window": {
-  "start": "2026-12-10T08:46:09+07:00",
-  "end": "2026-12-11T08:46:09+07:00",
+  "start": "2026-12-10T08:52:08+07:00",
+  "end": "2026-12-11T08:52:08+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 258
+   "items": 204,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,14 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 85,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 103
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 166
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2258,22 +2258,6 @@
    ]
   },
   {
-   "id": "38706502e680",
-   "title": "Emiten Dicaplok Mau Terjun ke Bisnis Tambang dan Energi, Andry Hakim Masuk",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T08:51:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPRUZGVEJuTDJlcU5RcUtNODZjel9BelJoWTl6VlFlSjg3NVlzU2EwVGdhMnlEOThsNGhGNktTSFFNSFNPdk5iRTdaNnBpODA0cTRIcmFPRFNWN0tuM3hfSFFpWVNzaHc2UjF6YlozNGI3Yk9tRHJjZU85aFFhNlBwX3lrYk1GOF9RMTRrTmhUbExUYzB4U3ExTmRsUXNScDd1WHZEem9HYS1GOTQ?oc=5",
-     "title": "Emiten Dicaplok Mau Terjun ke Bisnis Tambang dan Energi, Andry Hakim Masuk"
-    }
-   ]
-  },
-  {
    "id": "3fb72362f8b7",
    "title": "Bos BEI Belum Ikut Jejak Bursa AS Perpanjang Jam Perdagangan",
    "category": "Regulasi",
@@ -4092,6 +4076,22 @@
      "time": "2026-12-10T13:48:51+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcVFUblBhT3I3UmpFU0tkRmd5NUlQTVFLXzZQWU1EYl96dGFmWUJaNHRhR0NtTGY0MHUyeE9RSkc5dWtMRjVqSHItR3dJQ0YwU2Z0bFkzU1R5dk1rSWhmU3ZFYjZVeVNmcDU1YWhYdXdlQ2RTTzJ0Zm5wSEsyLThCY1ktbTlWOGlRS3hTQXpKLW11UVQ2ZlUwRFNJVHZBb1h1cVFteUw4MGrSAaIBQVVfeXFMTWtIZkZDRGliNUpwUGNlakJEVUU4OE55VEIxUGotMDlmUzVvZnBzMGlrTkNWYmxrQmFxb0tkdnZjYmptaGFCd1FVLXkydkRnUnM0T1ZrVlphSm5SbVBHQUxOZU9EbndkMEJ1ZjM4LUFhb3RGRWJvUjNMZHlzUFpiN3ItbllYZFpYbmhNTWlrNFc3MWxLRG1Md1M4Tk9peU1mUEJn?oc=5",
      "title": "Pefindo Pertahankan Peringkat Bank Jatim di idAA- dengan Outlook Stabil"
+    }
+   ]
+  },
+  {
+   "id": "170801a4bf42",
+   "title": "Volatilitas Pasar Tinggi, Investor Kebingungan Cari Acuan Investasi",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T13:22:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaTVrMm1qSlF3Z3dxb1JhQWVBRFM3WHRZUGRZX1U1bldlaWN6WEJ2T2tUTll2RGpLa2FlaGotRXlpdDVkcnZabGFWd1BuRThMVFVkUFlyTWFOektCeUFtTnZVSUJ2ZzNFUlM2aFd4dExobnFCc2ZwTnBWb2Q0Z21XOFBraDdta1puX1ZLcTRDbVBOV2ZBZjFSb2pHZ3FXRjBfekZoSNIBnAFBVV95cUxOcDdiRC15cTZVR2JYM1lSUmFaWkVQTTNBQ2N1bkdEU3Y5R0pYTlk3QlVHazRRUDF4M2R3MVhMZDNiM3NVdHZvTUZacmZCRFRKMGdRY2dwUjZYVWM2X0N2SVZmT08zSjFaZm55dDZKODFCWGpoSk1Ld1FTTENCTUlOekZrbjdvOUZpcjNLUzZVeG9LY1FhQUdjZHp1REw?oc=5",
+     "title": "Volatilitas Pasar Tinggi, Investor Kebingungan Cari Acuan Investasi"
     }
    ]
   }
