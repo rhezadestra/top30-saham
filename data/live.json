@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T17:10:15+07:00",
+ "updated": "2026-12-11T17:13:16+07:00",
  "window": {
-  "start": "2026-12-10T17:10:15+07:00",
-  "end": "2026-12-11T17:10:15+07:00",
+  "start": "2026-12-10T17:13:16+07:00",
+  "end": "2026-12-11T17:13:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 251
+   "items": 250
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 85
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 56,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 91
+   "items": 93
   },
   "Investor.id": {
    "via": "google",
-   "items": 162
+   "items": 161
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -273,6 +276,46 @@
  },
  "topics": [
   {
+   "id": "dfc3205793bd",
+   "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank sentral AS, The Fed, pada Rabu (9/12) waktu setempat memutuskan untuk menaikkan suku bunga AS sebesar +25 bps ke kisaran 4–4,25%, sesuai ekspektasi konsensus.",
+   "summaryFrom": "Stockbit Snips",
+   "sources": [
+    {
+     "media": "Stockbit Snips",
+     "time": "2026-12-10T17:26:22+07:00",
+     "url": "https://snips.stockbit.com/snips-terbaru/-the-fed-naikkan-suku-bunga-25-bps-proyeksikan-kenaikan-50-bps-pada-2027",
+     "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-10T17:52:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
+     "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T22:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
+     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T22:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOckRscGJRMXczUmlrUG5JVVhZUWVRcnVRd0R3eWZUWTlpM25SaE5hM2ZvUms1ck5RZGsxWUtnOFV0SHo1Um1TY1ctQlVuNjNIYUVTNzU3bnNySTBEdXR1M3BTRDVCbjlWd1BqbzUzOFVrOHhCRzhPWWFkMFE2RkdyTTREQnRFN1dtRklsamNMSTNUS3MyMEVTMjdXQ3ZVaGVf0gGjAUFVX3lxTE5VX2JaUWtnU1VMUzVicFg3cjlYYjBXNlFtVEJoV3dzTDZkWVZPODJlMlFJNHhITFFUcHZCd09VUWZBcmM0N3hPclEzanNocnZsMWhnVzBrVDhRV0lydjJZZFRsX1lKb1dGeDZPY0NqYWFyaHVOV1RZQVZweGJXMFZSa2VzSnJfaWxPMmlnSm1ydkpUTFI3dWF3b3Ixa1JCb3o5ejQ?oc=5",
+     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T08:10:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcmZ2dlRna0JGYXlxRWx4Sm9GR2JORVNIYzBGVXJsX29ZZV9TN291aHJyNzZLekZJel83NGNMMVRTbTlpeWZfMlU4bkpZM3NBYmstVE43ZTNZb2doeWhPc056QXk5bFFiTUlHWk1MQkktWXJRTENYakFER1RjVExxQ2RCX2ZQWW41UUlwVFNxYlVBWUtBTmJyd3VncmJJb0ot?oc=5",
+     "title": "The Fed Kerek Bunga, BI Berpotensi Naikkan BI Rate hingga 6,5%"
+    }
+   ]
+  },
+  {
    "id": "68089fc31def",
    "title": "Ada Pemilihan Wapres, Saham-Saham Haji Isam Kompak Menguat",
    "category": "Makro",
@@ -307,40 +350,6 @@
    ]
   },
   {
-   "id": "dfc3205793bd",
-   "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bank sentral AS, The Fed, pada Rabu (9/12) waktu setempat memutuskan untuk menaikkan suku bunga AS sebesar +25 bps ke kisaran 4–4,25%, sesuai ekspektasi konsensus.",
-   "summaryFrom": "Stockbit Snips",
-   "sources": [
-    {
-     "media": "Stockbit Snips",
-     "time": "2026-12-10T17:26:22+07:00",
-     "url": "https://snips.stockbit.com/snips-terbaru/-the-fed-naikkan-suku-bunga-25-bps-proyeksikan-kenaikan-50-bps-pada-2027",
-     "title": "The Fed Naikkan Suku Bunga 25 Bps, Proyeksikan Kenaikan 50 Bps pada 2027"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T17:52:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeUhmNFV1TjJhRHhIMnlaTmc0Vl9yVWpRMHRyNHBnRWFMSDB2TGUyR0t3NUhrZWFHbEVXNXlTaUNKM2JUSHFtcXlXX0VBRGFRQ3Q5eng3OWxncmlGcnhxRm5VaHhla2tqNWNLTVFoWlRkTC01Ml9EQXlrVFY3eGlJcDZiaUVvRm1PZzZOeVBSWHBoMHZyVnRjN1h3WW9DeXBrY21hQ0ZORk5JdHJCOEQxQlBQRmZXSzlITkdxWk9KQ2ZSYjlrTFNWOWRR?oc=5",
-     "title": "AS Naikkan Suku Bunga, Ekonom Proyeksikan BI Rate Naik sampai 6,75% hingga 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T22:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/the-fed-naikkan-suku-bunga-giliran-bi-rate-diuji-pekan-depan",
-     "title": "The Fed Naikkan Suku Bunga, Giliran BI Rate Diuji Pekan Depan"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T08:10:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcmZ2dlRna0JGYXlxRWx4Sm9GR2JORVNIYzBGVXJsX29ZZV9TN291aHJyNzZLekZJel83NGNMMVRTbTlpeWZfMlU4bkpZM3NBYmstVE43ZTNZb2doeWhPc056QXk5bFFiTUlHWk1MQkktWXJRTENYakFER1RjVExxQ2RCX2ZQWW41UUlwVFNxYlVBWUtBTmJyd3VncmJJb0ot?oc=5",
-     "title": "The Fed Kerek Bunga, BI Berpotensi Naikkan BI Rate hingga 6,5%"
-    }
-   ]
-  },
-  {
    "id": "6de75c0739b0",
    "title": "Emiten Grup Harita (CITA) Tebar Dividen Rp 116 per Saham",
    "category": "Aksi korporasi",
@@ -360,6 +369,12 @@
      "media": "IDX Channel",
      "time": "2026-12-11T05:03:00+07:00",
      "url": "https://www.idxchannel.com/market-news/cita-bagi-dividen-interim-rp459-miliar-akhir-desember",
+     "title": "CITA Bagi Dividen Interim Rp459 Miliar Akhir Desember"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T05:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNWmJuVFZfZG5PblMtYzVNOXRPN3NIY2ZZY2pyazJ4RWFycHN0UlU0dUlNcFNkbUlqQXREaGFoSnI2eTBXT1MwbkZxTzNDUTN1WE5CTDA5Nmc0Tkw0d2xYa0M5UTF6VE4zQUtTRU9reGtsaUNXYnlOckpHS1lmQ3N0YVFKTmpUMzVrSW55Sk5RZG1GejNqV1RF0gGcAUFVX3lxTE5aYVRCR3EwTkIzVk9RWVBQYmlRQVFqb2RueElweG55S2FtUWlVNGFEMFFOVlZKdW1GUE5tckRCakdralBlT2ozVmpNeC1nVE5MalhsbXkzbW05b3hBT2lKS0VRUllqTE5hYmhwTmVHcmhxZEhmSk5BRnpieHp2b1Rsc1pPeVlrTlMxcXp2THhFR1p3MWYxbXIyNUJhTA?oc=5",
      "title": "CITA Bagi Dividen Interim Rp459 Miliar Akhir Desember"
     },
     {
@@ -390,6 +405,12 @@
      "media": "IDX Channel",
      "time": "2026-12-11T15:15:00+07:00",
      "url": "https://www.idxchannel.com/market-news/humi-beli-kapal-tanker-sinar-agra-senilai-rp13138-miliar",
+     "title": "HUMI Beli Kapal Tanker Sinar Agra Senilai Rp131,38 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYWFuc2FLQUcycHdzeDFTU0FSNUVBRjZBRnZuemwwc29vbVdlRHpDVjVnU2E5ZnFUWkxwekJWbWl4OHpZcU9jTmJEUjNoM3FCZUxoVC1RUkVoVTRyNFJyNE5RamNTc1RHcEN3TS01N0NtbjNDSEV1SVQ5eXdJaDlmTjJLcVlHaWNSeFh1dzctcHBMSXV3TEZzd2d2a9IBoAFBVV95cUxNTllQYmk5NnJSRTlDeW5UN29PWXZMWDNDcWxrUXFDSnJ5ck05TXVNQ0dzTmpXcEhvS01zOHZ5eUVRdE05eWhSZnVmWEhKZHRjd2RQc1hDNUJRSE14RkZ1NDVveEpWTHRnb3Z1TDg0VV9kX1JqTUFYeEc5Y1hfMGV3QWRIemdZcUxsMTlMbUw0WUYxVFBmZ2xFM25kTXdtMHZw?oc=5",
      "title": "HUMI Beli Kapal Tanker Sinar Agra Senilai Rp131,38 Miliar"
     },
     {
@@ -454,6 +475,12 @@
      "title": "Danantara Turun Tangan, ADHI Berikan Pinjaman kepada ADCP Rp173 Miliar"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-11T08:56:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORGlfUzhiWlpqZlRsMUgxX2phU0hYRDhaaVVRdjhBNGpudzhnQk1SV2JfeWNCS1NSdm1ERmV5N3JJckVFQU51ajNGZmZxcVJiQkRvdXpWb1ptWEJLajc5emd6M3U2NVhhRUpJMWk4X3VuN0gxLXduODVoSUNNaTRfM2tHdmpaM0RvZFdxVlBXaUEzLXNrdW9hUGR0dW9iM2p1NXhvTXFhUFRhSVZq0gGyAUFVX3lxTE9OX1dFRUMzNTJONWhkeElhS3RjTWtQalhnSGV3QjNndHJ6UVpPQkhlcno2cXBDNmloZHFBUzcwNGRKa3M4dk9DaWZEdE0wUHRpcndjSkZOSWFsOExzNFZCNm9GaTh1Um9UWjExTlV5UGFhTmdsX0QweGJaOWJFRlptVWU2c1NqMVREMUNaelM4dDl3Wk5od3BZYTNlOVJod3ZvdC1sWHdVOUIySGVBYVZfaXc?oc=5",
+     "title": "Danantara Turun Tangan, ADHI Berikan Pinjaman kepada ADCP Rp173 Miliar"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-11T11:31:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWGNmdGxOOVFmZ0tqUDlnX3RqMUVWaFpBb3h1YWxXNTlrVmhUQjdXLWZlV0lOR0lxZ2VWdkx5RkpsVl9TWmhtbEw0RlpfSWFiamREUUZhRGEwMG9tVmZOTHRxYnhiS1lhdEtKZVA2Q1V4SUZTRGtpREV5SkRCaWxUaFdjZTc5SlQ5dGpMeC1ha0lzRWczOG1fNHZOdmVadFdIZVZfWFl30gGeAUFVX3lxTE1qSnBmanRHd1lNd3Zvc0hEUDEtc21wbllfN3MtNTNsQXRlS3lQTmZTUHRuTWlSN01GZmJRSlJ5NXJKNmVwZlMyczBjb05oVmY3aDRGRTZtemJvMFg1eG9hWDc3SzdleUN6dG0ySlRFVjlGbC1rVlI2d29VS1J2TF9nR1lUUDYyUVpoa1JUYjJwLTZpdW1sMFdkaVg4WlFn?oc=5",
@@ -464,6 +491,36 @@
      "time": "2026-12-11T12:39:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObGNkYmdGd1NNOGFSdFJidTljelNYOHRRVVpJVU1TbjRYOVRGT2g3WUtoMWF5TXZGN3ItRzFNYUlwVXRMak5YbzMzUmdhbHM5RDFPN0NKSTVfYlVkWEV3UU5sV3Z6R25BWndGaTVBcWhxRGRhNkNCVWdEWDU2dFcwT0Y3SGxDMS04Z2c1OTNWUm9yeE0zbEtRZ0NyOFJBNUtiMG9PTFlxekZ1bnU5bWRYStIBqAFBVV95cUxOTDU4Z2pXUDhoRTlQbFh1ZTY2MmRlT2RiQzB6ZWJFa3JDMFNDUVAxNzg5Z0NNbWpzQXNjSWVBNnpRNTFMdFdBUHA4Q1JlcDJqYTFHZHZFWUI1cWxxUUs1Q3FKUVFRck96LV8tN2VYQkV5THNqdnY2MFQyb0ZNaHpvR1ZseUtDUHliUGtTY3JaUVdYMHcxNnlPT3IyeXFyQ1BNbFZrZnRmRlk?oc=5",
      "title": "Adhi Commuter (ADCP) Raih Pinjaman Rp 173 Miliar dari Induk, Ini Peruntukannya"
+    }
+   ]
+  },
+  {
+   "id": "bd792d55d0d8",
+   "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BULL"
+   ],
+   "summary": "PT Buana Lintas Lautan Tbk (BULL) mengumumkan rencana pengambilalihan Saras Investment FZE asal Uni Emirat Arab (UEA) dengan nilai USD52,75 juta. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T08:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bull-mau-akuisisi-perusahaan-offshore-uea-senilai-rp969-miliar",
+     "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T08:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTWpTQVV4Sm9rRGN1aHZTWmJlT1NLcy1NOGdIVDlKZmNmaTRFT0NyODlqczZJbUI3OW9oYW9fUXowZlZqR2hSRWJXUG13Uk1SQkNnTlJBYW1HTnc1M1NaQkYyNFVRVDl4V19UUHR2S1pjakptQThNM0NadWVZTmQzbDBsY2ZtRzdzV1dCVkhvcTJjelhmeVVZbmM2Z0dlWmJ5ZjMw0gGoAUFVX3lxTE1vQWFqNm5obWVfcTZleDNvSmxRNFh6LXc2S3ZZVG9sbFFVbE83WE5tMUVLM2ZGZkhvZUF5ZUFBbTgtdU0zeldlNnI3SXpVMnR2M2R5ZE1iUTRUdUNiaDEzbGYzZWpGSnhiaVBZYmVhaUZEUlhzR2JrRkpROHRaVHB4WV9BQ1ZGWHo0bk9UUFBGSjM0d2JveDJCMXBDSEFSbkE4cXVsQjdVTw?oc=5",
+     "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T10:26:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa0xhUzREZW1ocjcyUUJycGl2SFlkaGxWMmY0U0dOWmRzRHYzQnkwX3VwV1JwQV9CWlV0RkhoTXVTbEx3NlM3Tm5OcFk2dnpuajNiT1pNYlN0bUxMTlVrOGx4MWhTVHVBeVREaHQ2cExRZUh5Nk84OWx6MTRscGs5RXNqWFNULURS?oc=5",
+     "title": "BULL Mau Akuisisi Saras Investment FZE Asal UEA"
     }
    ]
   },
@@ -526,6 +583,36 @@
    ]
   },
   {
+   "id": "818af959033b",
+   "title": "ESSA Targetkan Produksi Amonia 792.000 Ton pada 2027, Simak Prospeknya",
+   "category": "Kinerja",
+   "tickers": [
+    "ESSA"
+   ],
+   "summary": "ESSA Bidik Produksi Amonia 792 Ribu Ton di 2027 (Foto: dok ESSA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T19:31:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRC13WnRQNWdUb3VBQ3Frell3ZzFjV0tQY2VMemw1SFVrOEpBYWdWMEQwMnNDLU5fYkc5VnhHZUx0VUlVWWgzWm9fcWJhOUx1VHdfa08teW5RbnNNY0xNRWVkY01qTjk5VTlpS1oxZlBfWnB1a3N5Q01RSmJYZzJOMjZhQlptd2VMbXBucTBveWNDNXhoSG0zUVh4cDZFNXBNejZkWjhIa9IBnwFBVV95cUxNSjgwMnlBR21hWnkzaEhVcnhYb0RXRW5qZGlsc0w2X0U5SFpPMlVCWGdKcjlqMnZZVVQ4SzJRQURsOUxPSkpvNTFyTmVZMThpeEcxY01Idy1wSF9OOG14YjFET1kwYWZxSVZaN3libXcwbnhKU01oVWo4bGhVNklEal9HMHlsT29FeDRnQTBkOXJUdFZOY3BNeWtVamJWd3c?oc=5",
+     "title": "ESSA Targetkan Produksi Amonia 792.000 Ton pada 2027, Simak Prospeknya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T04:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/essa-bidik-produksi-amonia-792-ribu-ton-di-2027",
+     "title": "ESSA Bidik Produksi Amonia 792 Ribu Ton di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T04:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNV1ctZnhjWGdDY3BJMGNheVQyR2lqRHNnQ2xCYW1JQTI3dWJ1bUlRUDZoektQalpPM2tKYkswS0hxS1N4STJGZmJuMTlSZzFJRG9MeXlEcXBSMEF2cDJ0Z1BuWFJkRk9RNzZLbTRxcnZyXzd6dkkxRXowRjNaOTZQd1RkMi0wazMwZTFvX1ZtTdIBlAFBVV95cUxPZTMxUXE5cng3WGcybkJSczh4YjlSVnVCRFNaWXJ6V2pQc2xYdTJIZXozVXR2NmJmM1ZmbXRHTVpTdnlYOGRNd2RCWXNzajlsOE5pSWtYckNHNG8wSExqdUVTM0I5YlJ5SjE0M0xOdVh2UGNLa3B4Z0huM1JmWkpFU0l2NXFQRWJRcEx1SGxIVkZOdjF2?oc=5",
+     "title": "ESSA Bidik Produksi Amonia 792 Ribu Ton di 2027"
+    }
+   ]
+  },
+  {
    "id": "bff2af7530cd",
    "title": "Gandeng UAI, Bank BSN Perkuat Ekosistem Keuangan Syariah",
    "category": "Makro",
@@ -580,30 +667,6 @@
      "time": "2026-12-11T07:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130376/vktr-ungkap-perundingan-terakhir-pendanaan-danantara-rp2-triliun",
      "title": "VKTR Ungkap Perundingan Terakhir Pendanaan Danantara Rp2 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "bd792d55d0d8",
-   "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BULL"
-   ],
-   "summary": "PT Buana Lintas Lautan Tbk (BULL) mengumumkan rencana pengambilalihan Saras Investment FZE asal Uni Emirat Arab (UEA) dengan nilai USD52,75 juta. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T08:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bull-mau-akuisisi-perusahaan-offshore-uea-senilai-rp969-miliar",
-     "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T10:26:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa0xhUzREZW1ocjcyUUJycGl2SFlkaGxWMmY0U0dOWmRzRHYzQnkwX3VwV1JwQV9CWlV0RkhoTXVTbEx3NlM3Tm5OcFk2dnpuajNiT1pNYlN0bUxMTlVrOGx4MWhTVHVBeVREaHQ2cExRZUh5Nk84OWx6MTRscGs5RXNqWFNULURS?oc=5",
-     "title": "BULL Mau Akuisisi Saras Investment FZE Asal UEA"
     }
    ]
   },
@@ -750,30 +813,6 @@
    ]
   },
   {
-   "id": "818af959033b",
-   "title": "ESSA Targetkan Produksi Amonia 792.000 Ton pada 2027, Simak Prospeknya",
-   "category": "Kinerja",
-   "tickers": [
-    "ESSA"
-   ],
-   "summary": "ESSA Bidik Produksi Amonia 792 Ribu Ton di 2027 (Foto: dok ESSA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T19:31:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRC13WnRQNWdUb3VBQ3Frell3ZzFjV0tQY2VMemw1SFVrOEpBYWdWMEQwMnNDLU5fYkc5VnhHZUx0VUlVWWgzWm9fcWJhOUx1VHdfa08teW5RbnNNY0xNRWVkY01qTjk5VTlpS1oxZlBfWnB1a3N5Q01RSmJYZzJOMjZhQlptd2VMbXBucTBveWNDNXhoSG0zUVh4cDZFNXBNejZkWjhIa9IBnwFBVV95cUxNSjgwMnlBR21hWnkzaEhVcnhYb0RXRW5qZGlsc0w2X0U5SFpPMlVCWGdKcjlqMnZZVVQ4SzJRQURsOUxPSkpvNTFyTmVZMThpeEcxY01Idy1wSF9OOG14YjFET1kwYWZxSVZaN3libXcwbnhKU01oVWo4bGhVNklEal9HMHlsT29FeDRnQTBkOXJUdFZOY3BNeWtVamJWd3c?oc=5",
-     "title": "ESSA Targetkan Produksi Amonia 792.000 Ton pada 2027, Simak Prospeknya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T04:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/essa-bidik-produksi-amonia-792-ribu-ton-di-2027",
-     "title": "ESSA Bidik Produksi Amonia 792 Ribu Ton di 2027"
-    }
-   ]
-  },
-  {
    "id": "3b088d8958d5",
    "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%",
    "category": "Makro",
@@ -898,6 +937,28 @@
    ]
   },
   {
+   "id": "2ebe4069483e",
+   "title": "Yield Obligasi Kian Menggoda, Dividen Saham Kehilangan Pesona?",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Yield Obligasi Kian Menggoda, Dividen Saham Kehilangan Pesona? (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T09:26:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/yield-obligasi-kian-menggoda-dividen-saham-kehilangan-pesona",
+     "title": "Yield Obligasi Kian Menggoda, Dividen Saham Kehilangan Pesona?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T09:26:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOT2FfYW9iT3B1N1ZydWgtTlNzX0xDTEZKZ2gtSFVIT05SODFqcUdNQWQ1eTFDdHM1VUttVVhrd0dJaHI0cHVZVzJsOUFuRXRQbEk3bDdzc1FualB2Yk9DdjVLWU5KU3AyQjZJVlNkV2tZT3B3bjJmSEVWVW4wUXl1d0M1MHVDNTExWjBtdGlBNDg3UHFYUlg0TmZ5N3JzOF9j0gGmAUFVX3lxTFBMaGhPbVk3ZW9tdjZrNWdYS3pJVzJ0UXJyaUdKSHpqSlRzN0lxbUZaTmUzSXBjWXBlUHotVVE5ZjJpeUNoYmVKcldyb1lUMUZfanNmVlljU2FWcG1RR1pabml5VGxPRWtXaGR6SWxscU9EUlFzNXpYeWlDYk92TE9pNGxaZVR2aWhoOVFBcWJMcjJ1dUhobjA4bTFMUDJMcndIMmxfdnc?oc=5",
+     "title": "Yield Obligasi Kian Menggoda, Dividen Saham Kehilangan Pesona?"
+    }
+   ]
+  },
+  {
    "id": "fb2450b40ce6",
    "title": "Imbal Hasil Dividen Desember 2026 Lampaui Bunga BI 6%, tapi Cuan bisa Habis Tergerus",
    "category": "Aksi korporasi",
@@ -920,6 +981,30 @@
    ]
   },
   {
+   "id": "82e484d1ee07",
+   "title": "NCKL Tebar Dividen Interim Rp1,8 Triliun, Kapan Cair?",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "NCKL"
+   ],
+   "summary": "NCKL Tebar Dividen Interim Rp1,8 Triliun, Kapan Cair? (Foto: dok Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T05:31:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/nckl-tebar-dividen-interim-rp18-triliun-kapan-cair",
+     "title": "NCKL Tebar Dividen Interim Rp1,8 Triliun, Kapan Cair?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T05:31:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTWkzanQzS0ttNnM0UWU4cVlGeG9vMjdYb0VlRE82ejRsRzRyTFpUT1hvMVBqU0VsLUtDZ29HNzFlTWFYNFZFR2gzTWZpNUtpQ0g5V2k2QTE3ZW1BUjQ1eXVfeXgwTEtZMFhKQmd2dE1zR0tTQm9EMndqQmhlaVN5SGxZM0dQSG84VDFGNjlCazl3NWfSAZgBQVVfeXFMTmFveElUMHgwOW1DNFNNazloOG5Sc3N4OXBpU0gzV0ZoQkZMLVFETXI0eVdoTjlXc1llU0hMUFBfV0xkRk4yRmlIM0lJOE5vZmtIcEJQVU1KdnZSSzB4d2lDLUs4MlBsdEp5WGVQSGdwUzlRZEVIOWdlZnB1V3RyODdEREc0TXUzTVZDeHlwSW9zYmduMGVubkU?oc=5",
+     "title": "NCKL Tebar Dividen Interim Rp1,8 Triliun, Kapan Cair?"
+    }
+   ]
+  },
+  {
    "id": "f04d2b187c97",
    "title": "OJK Beri Izin Usaha Asuransi Umum Syariah kepada Asuransi Astra Syariah",
    "category": "Regulasi",
@@ -938,6 +1023,28 @@
      "time": "2026-12-11T16:37:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOT2xCcUdXdUhrSEJtVVJTaGxnUDNZNXUyTEplTnJXRWhMR1BxU250YnkxWmRHOTFzNEFFNEgxcm4xNW1ydldieDdXZml6RjZhbThvZTVIOVktZ0x6bDhJYnFmQ3JEaTJiamV2RVZDMjVyQ25iY1pfWHA0bW0xWUxUU0NQR3RuQnc1a1BRQ2Zyd1A2TnlvdmFhOXZpXzFONk1XNENmNk1wRXVwZw?oc=5",
      "title": "OJK Beri Izin Usaha Asuransi Umum Syariah kepada Asuransi Astra Syariah"
+    }
+   ]
+  },
+  {
+   "id": "51b2609faf73",
+   "title": "OJK Perkuat Penegakan Hukum Pasar Modal, Pelaku Wajib Ganti Kerugian Investor",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Otoritas Jasa Keuangan (OJK) menerapkan mekanisme baru penegakan hukum di pasar modal melalui prinsip una via. (Foto: Dok. OJK)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T06:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-perkuat-penegakan-hukum-pasar-modal-pelaku-wajib-ganti-kerugian-investor",
+     "title": "OJK Perkuat Penegakan Hukum Pasar Modal, Pelaku Wajib Ganti Kerugian Investor"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T06:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZGhfNFlJVHhYWTJ5VGxWc1dNVUF2ZDR5ZzRXd2NySENEOVpBcVJkTDVKNk5RU0JzOVlkNHRuSmRFX1piZmtWcGlsWEc5Y2lCcXBtdldPMGJNT05ENVVuYVpqT2RsbUlvcGcxdlRHMDJXa1QzWU1mdHd6Nk1vTEJETHVoRnlGTE91TU4td1lySjllLUZSaWxXck5YVmE4dy1VbXJRQ2pyM2hRU3A0NlZNcFctdlhTM2lq0gG7AUFVX3lxTFBiajNpX2MyWi1JaDlManU1MWFSTmMySC1pemNmSTJ5cHdoNU5JR3VOWGhpYmd3UHV3QlRiR2p6N0RzQ0htMUdRRG1EUFExZHo4cllBTjNReXNBY0tyMDF4cnlvMmhvMFplM0hwNmZucUlsM0pqdnNmaEw1ZnFsdmZocnVCQ2c1Yk1GYVZTUmh2WDEzSEphakpydkIxaGhXTzQwalZoRmJNeUo2Q0wzajA4bmpwMWF5M2lkUWM?oc=5",
+     "title": "OJK Perkuat Penegakan Hukum Pasar Modal, Pelaku Wajib Ganti Kerugian Investor"
     }
    ]
   },
@@ -1030,30 +1137,6 @@
    ]
   },
   {
-   "id": "3562222f7e52",
-   "title": "Harita Bauxite (CITA): Kepastian Kebijakan dan RKAB Jadi Kunci Keberlanjutan Hilirisasi",
-   "category": "Regulasi",
-   "tickers": [
-    "CITA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T17:13:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeWhSR09hQ1NlazNPRk1zcnBhNHBNczk0UEtqR3ZLS0dONkJDNjBMaXZNTHdZWFpLWkV2VVdLcHJEcFN0dWJiNjIwQUw0NnB5cF9xcVgzWkRPMUtqODJqcXZKSWxGM1VkSlVab2pYY2hQX3FuLTBIN1pLTzFybllHZTF2S0hWdm90M3AyTzRCMGRhLXNRdkktX2RQOVg1SDFQR2dqaWRHODJlZXpBZ3NFRVpMeFhmVDVkSVJNUw?oc=5",
-     "title": "Harita Bauxite (CITA): Kepastian Kebijakan dan RKAB Jadi Kunci Keberlanjutan Hilirisasi"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T17:13:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdjZCRWJXeEdQU05EcGZYN2ZuT3ptNDNNOHJfS3Q0Z2I2NW5qTE5zRUdqenZ0VVE5ZG1odUtVamEwdGphS3dzODc0Yk1nQmhiU055Wks2R1RzcGQ3dlN4cmxKb3lzcEVxcmJldm16dkdKUGxFaDVDZHI1VnRpdWpkc0hwaG5MODlmS0xXQU9EYjM4Mnh2QXdrWTYxYlNFM0tfNFh3Xy1OR0NpV0xaTDUzU2xLOU0?oc=5",
-     "title": "Harita Bauxite (CITA) Minta Pemerintah Konsisten soal Kebijakan Tambang dan RKAB"
-    }
-   ]
-  },
-  {
    "id": "8503fcd959ae",
    "title": "Energi Mega Persada (ENRG) Siapkan Capex US$ 300 Juta pada 2027",
    "category": "Kinerja",
@@ -1074,6 +1157,28 @@
      "time": "2026-12-11T16:45:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQV3ljSEo4RlFFTGpYcTlyRGhhanBVUFV4YWk5U3EtTHlacXJYUFBLSjZBZkhaZFgxc19XeExDRTNkd2dadzN4d3RSQ2xXZU95VlcwRkNIQm10Um56Q2s0VzNSOGtMcHZuWnNMZ2RRblM1ZmJCUjFTdERBZFBjWUFxaFFha0YyY1FwdkN0eXk5ZTVGdHVETXJ4TVFTVHM5NTRfNXZoV0owRkJDYlpKcXVhYmtwU1NjUQ?oc=5",
      "title": "Energi Mega Persada (ENRG) Targetkan Produksi Gas Gebang 40 MMscfd pada Awal 2027"
+    }
+   ]
+  },
+  {
+   "id": "9e39c9b002e7",
+   "title": "PEP Field Rantau Bangkit usai Terdampak Bencana Banjir, Produksi Kini Capai 2.100 BOPD",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "PEP Field Rantau Bangkit usai Terdampak Bencana Banjir, Produksi Kini Capai 2.100 BOPD. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T16:23:00+07:00",
+     "url": "https://www.idxchannel.com/economics/pep-field-rantau-bangkit-usai-terdampak-bencana-banjir-produksi-kini-capai-2100-bopd",
+     "title": "PEP Field Rantau Bangkit usai Terdampak Bencana Banjir, Produksi Kini Capai 2.100 BOPD"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T16:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOXRYemtBV05Ra2o1blhIMTAtVms3V25wRmNOOEswS0xWYTZZSmRDckRicENvc2tfUjNvbVFsVlVTOHZBXy13Vl9YS2g3YkVYOXRDc0NwQlZBZ2lGUWE2Z1dSWlBDUC00Nk9KZEJuUEhFUHBYSWNscDloT1R0NDNPSVRfZ29PUnpDVDdQUDRRNFY5bjhIODhIekJlM2ZEUmROMjZJVnE1cjFWekZlZHFXUnRmc3NJLXBxSkRLUWlB0gHDAUFVX3lxTFBsX191Y2lnQloySjJLWTdYOXFobjdPOWdnM0hYZmlfcWExNDg2aE5IeWRhcDJEUEs0S2lFVmlZYW1FcUhYY2drdDZVdk1XOWtfU2otZW1CSnBEdWc1REwwak5yN2gtY2g1SDJXNWZ5ZlBWZXo1YmhRbHR4S1h1RUJrUWZ4Skw1YkRBdk5YbUtVa3hYbmx1b1JhamlpWTdLSXNJSU03U3c5cmZoUDZJOURwbjNaelRVVWtLeWhkTkRqb2FNTQ?oc=5",
+     "title": "PEP Field Rantau Bangkit usai Terdampak Bencana Banjir, Produksi Kini Capai 2.100 BOPD"
     }
    ]
   },
@@ -1148,6 +1253,160 @@
    ]
   },
   {
+   "id": "b14feade6e1a",
+   "title": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:34:00+07:00",
+     "url": "https://www.idxchannel.com/economics/djp-berpeluang-dalami-dugaan-profit-shifting-batu-bara-jhonlin-group-senilai-usd390-juta",
+     "title": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:34:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOQUJLWldWY3pxSEhNM01qY3puVFAxbWFabXJ3UExjRS1SWTB4ejFwVlJHbG52S0Z0OE9xeUo5OXo4UkxuSUhnazlfLW5WWTl2b0dHWXhTTVlIRWU1dTBuZzZucDVFUl92TkRjR0hNRmU1cEJkRHdjV1AtNS16V1pfb0lPMlZjLUM2dV9Wd1JyWktTNmxYNktPSm1YNV9lcjhmaUk3MnRzdEN4Q2h0cXNXeVVnaXBaaHZDd25jbk9BeEV0SXfSAcgBQVVfeXFMT1I1YXBISDd1cHpIQWtoNXZwVGJFRVRlTXhMRWl3ZjYxWU11Zllod2dTWERiYmJEOVZyNUdleDFSSVZoTmtRTjVRWFlnb3pSbkhHaERDNUJ6eHM1ZjlQbGVaSDhKQ25VQ0pCeVR1RWFicWRSZEtVRm9RUTdpVW9PNXd4Sk4xZElhOWxfWi1LU1ZMS1B6WTBCYnNKVHpnaVBjZm12SGpBYU9kb3J1cmdGS3YzUENfaTBvWVEzRDNlcENDLTRCMXB1VVk?oc=5",
+     "title": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta"
+    }
+   ]
+  },
+  {
+   "id": "95e543d81b5c",
+   "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:16:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/amran-resmi-jadi-wapres-saham-haji-isam-kena-sell-on-news",
+     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T15:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYml0VTZPdXFwbmNSNGhybXJpOEI0NnBkRUkwbVIySERjeTRBVXd0RGNjQm1wSnVNb3RHOFdQa3BERE9YWlZEbjlINms4bVQtNjR0UXFOZF9NcGJiU3RMSm5KcmF1b3V0bktrV1I5eWpnRGZucEw3czNNVEw4ZTdRQXM1N2xOSlN6eGVoeEZpR2NOQi1ydzlJRGlTUklzS2M?oc=5",
+     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
+    }
+   ]
+  },
+  {
+   "id": "ec76e6e71a6c",
+   "title": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T14:48:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-kekhawatiran-stok-tinggi-tekan-prospek-pasar",
+     "title": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T14:48:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPd0xZTmc5Z28zb3o1eHNoaEgwYmt6SVBnNGVINm11eV9DeFJGYjUyNTVMeHdYc2JFMnBWRlZwc0dPb0k1UVk3MkdBVVFzTnRQWlhoTmd2RWp1UGxEalZzTUZUTlRWX09RTXNjNFpvY3BNM2V1anRRb0VnY1k4V3RpOXFIcDBhbGl4YXE3ZHZ5NUJYbHJaNXJlNEYtNFQ5b0tMNHlZ0gGoAUFVX3lxTE1sVGQ5cF9CQmJzbzdNbmdZQ3pyQ2dINW42ZUREZEdTdFhBeUdRR285ek92VmUxSjI3M2M0WkV2RURMdXYtdVJYU05hSThtUkhTYTBNdjN6ZUIzSk9hTFJBRlMtMDh5cjZKazhfbjRBOHlhN0VacGdVWlRLS2JOa0NkNk9QY2hMUnB5eFhIb19IS0tUazVlMG1VNVNrUXZ5ZEZvcF9hT0lNaw?oc=5",
+     "title": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar"
+    }
+   ]
+  },
+  {
+   "id": "050d28d4b2a3",
+   "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat. (Foto: Dok. SKK Migas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T14:44:00+07:00",
+     "url": "https://www.idxchannel.com/economics/bantu-capai-lifting-skk-migas-catat-tiga-kkks-terima-minyak-dari-sumur-rakyat",
+     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T14:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPczhwWV92Q0wxMHdacEJGZjBKVGtfSFRJc3VlbWtfc3ppUVdFVHc1QnZoOHZWT2NtTGdDbmkzZTlLUUNMTWIzelRseVNhLXdBUlFWWHZwTnVZTjAxbUtmcHNyQjNZTC1Pc0dXSTIyamRWVjR5dGZlV2Vid0RMRnJTcm9FZFlYUkVvalBMNDlsd0dfdUR3ZFZkTG1iNC04R2ZnRmVsRVluOVNfR2tyeDlKX21BbTHSAboBQVVfeXFMTk15Ml9lblNTZnN3cGFVcldBUm5MY0JlR2NOdHBvX2p4bUVDODN3U1NCRVJKUlJKckdQUldBR00yLXdYVTlfWUtnNWpqTWZ1VzlnY1ZlU0NxVTRlREFSWjF0RkpVTkEzUTNWSlB0ZjJOLVlvR0tfZjR3OXpyX2NaUGl2cTNKbUkyOU01ZzZVaXNMSVRJeC1qTUtYMnVrMDQ1TVlVeHB1dWdYTXBQejJTVFVIMThWWnFYdzFB?oc=5",
+     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
+    }
+   ]
+  },
+  {
+   "id": "51313d62a7bf",
+   "title": "Gerak Liar Saham Haji Isam JARR-TEBE Cs Menanti Hasil Pemilihan Wapres",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Gerak Liar Saham Haji Isam JARR-TEBE Cs Menanti Hasil Pemilihan Wapres. (Foto: Setkab RI)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T11:10:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/gerak-liar-saham-haji-isam-jarr-tebe-cs-menanti-hasil-pemilihan-wapres",
+     "title": "Gerak Liar Saham Haji Isam JARR-TEBE Cs Menanti Hasil Pemilihan Wapres"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T11:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZTBMRWJMLVB5dHY5VzcyZjdqNXdia0VDMktLci0wcWlzVEVXM1Y5QWg3VTkzNmtSSjVYLXJaTWh5VFh6UFB0eVRiNDhPMnlMNGtuT2w5SHpUeTdIS2k1UEZfQ1NQS09aaWxPblNSWWF6VlRQQ244clplNTlxQXBGMmQ0eVg1X2tvUGkySXRNdVVRY1oyZkZUc2RSbFhQcXJfeHMxVFh0X2FlMmcySFHSAbMBQVVfeXFMT0Jpb1Nsa29ZdVY2TFRDdlpfRkJIWmtmOTRqb1UyTGxUeG5UcVprSzB6RE5zb2hMSXNjQzZmRDZWQ1B3MGV0bzBZdXdhUFF0MkVodGdHaGxxTnVzejI1b1dkWHhORndIbUQ2Q2hpUHBlM3RSNEZ2OG5EeUJhbS1Ld1gySWcwT096cnJRUEdKR2FKMHN6VjVNYVlZbERGZGY0ZlB2SHRFVzVSTi1HRVV0VFJyVDA?oc=5",
+     "title": "Gerak Liar Saham Haji Isam JARR-TEBE Cs Menanti Hasil Pemilihan Wapres"
+    }
+   ]
+  },
+  {
+   "id": "92a55f693162",
+   "title": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada. (Foto: Kemendag)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T09:24:00+07:00",
+     "url": "https://www.idxchannel.com/economics/desa-ini-sukses-lepas-ekspor-ikan-hias-senilai-usd524000-ke-mesir-dan-kanada",
+     "title": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T09:24:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVC1wczdsOXhUMGRWWFJ4Znd5cENDcWNQelZfVVN2b1FvbGtSbjB1UnlBOW5EXzR5OWxRLVZfMDlMbHdsc19QN2U5RllEU1N1WWpvZWdXbUdhMVVLcDlEb2hvZXdxT2o3cXNXNS1LVmpSZ1VYTV9ZMlB2R3pSQVZZMHBlYTEtS0NPMFBxTGgwN0J3OS1QSDc1bVdwbGM1cUZCWThoOHBncUhiMVZpS1M2VU01Skg2Z9IBuAFBVV95cUxPa0RFYmJRbHFQMjJGdHVpNE5FbEtubEJJVGJINUJTY0dWTlRJZThtbGN6M3NxSHpsVDc0bFZHdmFWTzVjUDNYMTJiRUxiclVNNWdkeHpxWENLYmdGMnBpNU9PZi1wRGV5aG1Fd1k3Q0tZSGdBOEM4OFMtWDhLQ1lXS2djYXV6QjJlZzVKcEhKQ09hdE5uT1FjQ00ycHhhanhzZzBTWmR5UERIRzFsdzl4VXZ5eVA4Z0p4?oc=5",
+     "title": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada"
+    }
+   ]
+  },
+  {
+   "id": "184b888f2975",
+   "title": "Bursa Asia Berguguran, Kekhawatiran Pendanaan AI Picu Aksi Jual Besar-besaran",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa Asia Berguguran, Kekhawatiran Pendanaan AI Picu Aksi Jual Besar-besaran. (Foto: Reuters)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T09:04:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bursa-asia-berguguran-kekhawatiran-pendanaan-ai-picu-aksi-jual-besar-besaran",
+     "title": "Bursa Asia Berguguran, Kekhawatiran Pendanaan AI Picu Aksi Jual Besar-besaran"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T09:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNVpSaV9fVjJLRTMyZEtEMkljUFdkaU9rd1NvWW9iZGp1VVJybGVCWU91NEU4d1psZm0yU1VqM2dWNWdpNW53OFd6R3BtaE15R2NwOEtKeWFRaHhZZ0hsd0ltWUVVTFRtNHl0bWY1M1QxOHAyb1hTOFgzWDU0ZUczd2JybmhpN1g3UWZqTHhHaVN2T0plQl9EUFM5TmJReVc3cm1yNFJTR25jMmc0d3pzb3BXMGZGUdIBuwFBVV95cUxPbGhXU0hnT0ZWZUR0REV5NFpTWXVoR1pkRnQtODVGbjZYWWVKRHM1a216VkhnU3hkYXFTYXBqbHVoWXpVeWdTWWJGUjNwelpER3NGVWUzQmh1Y0M5LUhLV0NZQzR5bGJjaDVXMUY4QVJZc0JQd3c1amluc3RhNHRfZDNCY094ZHhRNXZ6NUtwa3lvSERHckdIdEhfMS1QQkxrZlhtVGxWanZPRXhtRzVtMHJsTGhXQWIycUVR?oc=5",
+     "title": "Bursa Asia Berguguran, Kekhawatiran Pendanaan AI Picu Aksi Jual Besar-besaran"
+    }
+   ]
+  },
+  {
    "id": "09eec73357e8",
    "title": "Exxon Mau Lepas Blok Cepu, Praktisi Soroti Iklim Investasi Hulu Migas RI",
    "category": "Makro",
@@ -1214,6 +1473,28 @@
    ]
   },
   {
+   "id": "2b4c7d2d2cd4",
+   "title": "Mendayung di Tengah Diskon Valuasi dan Badai Pasar Saham",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Mendayung di Tengah Diskon Valuasi dan Badai Pasar Saham. (Foto: MNC Media)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T06:06:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mendayung-di-tengah-diskon-valuasi-dan-badai-pasar-saham",
+     "title": "Mendayung di Tengah Diskon Valuasi dan Badai Pasar Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T06:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZ0EwUzFCOGhhTENIdkk2YWNmMnV5TEpNQWRxbjNJb3JsYWZhbTNlLXJMdTZ5XzZGN0JaUXlTWDhrdVhCM2Vlc0gwT2VNRG1TWXVrczhIMFBpVkQzNHgxTEFfYThNa01CQWJKOTVsQ091U3FqQ2lsek5HWFlKdGpTR0hiLUpBYjVraEU0WElBSnVFU2JPRFFzLVZYYTU2UQ?oc=5",
+     "title": "Mendayung di Tengah Diskon Valuasi dan Badai Pasar Saham"
+    }
+   ]
+  },
+  {
    "id": "f653c126d14a",
    "title": "Bank Rebutan Likuiditas, Bunga Pun Makin Tinggi",
    "category": "Makro",
@@ -1258,6 +1539,28 @@
    ]
   },
   {
+   "id": "245956061bfc",
+   "title": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter (FOTO:iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T23:25:00+07:00",
+     "url": "https://www.idxchannel.com/economics/menperin-dorong-hilirisasi-nikel-tak-boleh-berhenti-di-smelter",
+     "title": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T23:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTmNwZFA2TmY1SzZINUxfUzh3U0NiS1dlazZ3a25xVGRYLWtRdV96elRqdThDaUN3Rkx6RWczMWk2dFZBX3hWN016SVB4LWE5bVpCV3hQLXV3Ny1pSzVxMHhkaWVJaGlTeGRUR3YzalgtcXVkemI3UFV1WnUwcW85ZGlMWm55YXpud3U2VUJqOFBNWndReGprUGZJSUNnMU9W0gGmAUFVX3lxTE15c1NtY2xfSkVDeElWSFA4YkdIY0NESm1jVEdIRHdfN1NXRDVtRHpNN3R5SlgtODlqOXlNZHdrWFNVWmRiX1JabS1MWW9oZ2Q1cl9pTjFvUXhrRTRGS29yYm50QUZ6VS15aUdySGVrZ0RnTlI2NHF0X3JueHBEZFUtcDBwbjNob1lGWWh2UzVtM1VLanpsTEIxMkZkeV9zRzlpMDBETWc?oc=5",
+     "title": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter"
+    }
+   ]
+  },
+  {
    "id": "3b4605d4c52e",
    "title": "Suku Bunga Tinggi, BRI Finance Perkuat Strategi Pendanaan dan Jaga Biaya Dana",
    "category": "Makro",
@@ -1298,6 +1601,24 @@
      "time": "2026-12-10T19:25:32+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPeXhJd2FicHlUbFNnbG9PWkRKUk9Vd2ZvSEZ4d1RlVHZHVnZnbWRqbFNpbC1XSURDbGV0RFZoS2tYOC1xNDZGX0VjMUNCU1VNMlFDaVRhMEliV0pQcDR6SV9zLWtJaS1ZN2JoS0hmLWQ5WVdQaE5zdHVHUGViS05HTDRrWWxlb2xrMVZVaG45dG80WDQ3VGpvdU0wZzZsSlYxTjRmNDdtMzExbVljSWc?oc=5",
      "title": "Tertekan Suku Bunga The Fed dan Tensi AS–Iran, Emas Spot Melemah ke US$ 3.781"
+    }
+   ]
+  },
+  {
+   "id": "b38f58976446",
+   "title": "BREN Siapkan Capex US$150 Juta pada 2027, Bidik Ekspansi Panas Bumi",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BREN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-11T17:09:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcHpiOWlpQmpRUlNrTjk1LWU1R1Vaa2YxWEM3LVVMTEJJaktIZEhFbzlCNUtDS3I5UkhaNkplb21Tbkl6SWZWcm5jVDRoNWVJUC1aZWF0X0dMdTNGVS11ZXdHc0lMNTJkWEpxN3YwRTBfYXZRMGgtSlNqcWJWWE9SYTd1by1OVWZaTHZaaF96Q2VBNEVZQVowZmZuLTBDenh3aGpGakk3bVlpaW1iZ2hlSTR2TGdjLWUt?oc=5",
+     "title": "BREN Siapkan Capex US$150 Juta pada 2027, Bidik Ekspansi Panas Bumi"
     }
    ]
   },
@@ -1414,22 +1735,6 @@
      "time": "2026-12-11T11:45:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR2U4UGFRbVYyUHBYV2ozaW5Za0lyVS1tYVlOTmNqTUg2b1V0NmlaYkdrTFc1VzB4UmpaZ29qc1RNbms5Nm1YbUVocDdVRTc0VDZyZndjWThkMDdsZy1tWjBRRkE1U3ZrcmotWXhncEI3VnRwLUtXRHNFTE8yTUFia0w5T2VMTzNvazVvMm1fdDllSkhpeXpxLU4tdWJTdw?oc=5",
      "title": "Emiten Hapsoro (BUVA) Injeksi Modal ke Anak Usaha Rp 199,25 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "2ebe4069483e",
-   "title": "Yield Obligasi Kian Menggoda, Dividen Saham Kehilangan Pesona?",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Yield Obligasi Kian Menggoda, Dividen Saham Kehilangan Pesona? (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T09:26:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/yield-obligasi-kian-menggoda-dividen-saham-kehilangan-pesona",
-     "title": "Yield Obligasi Kian Menggoda, Dividen Saham Kehilangan Pesona?"
     }
    ]
   },
@@ -1612,24 +1917,6 @@
      "time": "2026-12-11T06:06:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVkM4X2pxbEJaQVE0djdsSkthTkR4SWhUNVc5R1p5cnNNSWszb1RETno3ZHJTTzBGcHpSWl9ZeTBnU3BHWm03LV90Y1pldVhSWGNNdU5VOHpqWTBzWG5YeFM4UDJTLUR3aGo4M3lfLUN2R2hxVjR2cC1sRTF1ZEduRXJMNXFYTUdROUNrRUlYSU1tNXVwYTdZV1phLWc4WlBhTmNQNHNXVXVwWXR4VHg4bTRxV2bSAawBQVVfeXFMTnRQdG9Xc1N3VVAzUDBWUnMwTVNQRmg3VmgwVVdGWVZtdWRLOERlUG03ZF9rZTNjR3ZVaWNaSmlEQmE4bnhYNU80R25BSHFOYzZXVXBSZExodEl2VXd6NkFFZ2FGYUV1YXZGd1g3djE3NWlPaWQ4aDAydUV2eDNTbnNZT1hZa0h6TlhfN1pBdG4xTjhtcWRrWVM0S2pGODBhaDhyRHB2NnA4T3lmeg?oc=5",
      "title": "Buyback Rp 2 Triliun, Apakah Saham Perusahaan Prajogo Pangestu Ini Layak Dibeli?"
-    }
-   ]
-  },
-  {
-   "id": "82e484d1ee07",
-   "title": "NCKL Tebar Dividen Interim Rp1,8 Triliun, Kapan Cair?",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "NCKL"
-   ],
-   "summary": "NCKL Tebar Dividen Interim Rp1,8 Triliun, Kapan Cair? (Foto: dok Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T05:31:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/nckl-tebar-dividen-interim-rp18-triliun-kapan-cair",
-     "title": "NCKL Tebar Dividen Interim Rp1,8 Triliun, Kapan Cair?"
     }
    ]
   },
@@ -1932,22 +2219,6 @@
    ]
   },
   {
-   "id": "51b2609faf73",
-   "title": "OJK Perkuat Penegakan Hukum Pasar Modal, Pelaku Wajib Ganti Kerugian Investor",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Otoritas Jasa Keuangan (OJK) menerapkan mekanisme baru penegakan hukum di pasar modal melalui prinsip una via. (Foto: Dok. OJK)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T06:45:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-perkuat-penegakan-hukum-pasar-modal-pelaku-wajib-ganti-kerugian-investor",
-     "title": "OJK Perkuat Penegakan Hukum Pasar Modal, Pelaku Wajib Ganti Kerugian Investor"
-    }
-   ]
-  },
-  {
    "id": "9d9ea34c5d36",
    "title": "Gandeng World Bank-ADB, Ini Isi Penting White Paper Pasar Modal OJK",
    "category": "Regulasi",
@@ -2092,18 +2363,20 @@
    ]
   },
   {
-   "id": "9e39c9b002e7",
-   "title": "PEP Field Rantau Bangkit usai Terdampak Bencana Banjir, Produksi Kini Capai 2.100 BOPD",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "PEP Field Rantau Bangkit usai Terdampak Bencana Banjir, Produksi Kini Capai 2.100 BOPD. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
+   "id": "34ec475942f1",
+   "title": "Harita Bauxite (CITA) Minta Pemerintah Konsisten soal Kebijakan Tambang dan RKAB",
+   "category": "Regulasi",
+   "tickers": [
+    "CITA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
-     "media": "IDX Channel",
-     "time": "2026-12-11T16:23:00+07:00",
-     "url": "https://www.idxchannel.com/economics/pep-field-rantau-bangkit-usai-terdampak-bencana-banjir-produksi-kini-capai-2100-bopd",
-     "title": "PEP Field Rantau Bangkit usai Terdampak Bencana Banjir, Produksi Kini Capai 2.100 BOPD"
+     "media": "Investor.id",
+     "time": "2026-12-10T17:13:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdjZCRWJXeEdQU05EcGZYN2ZuT3ptNDNNOHJfS3Q0Z2I2NW5qTE5zRUdqenZ0VVE5ZG1odUtVamEwdGphS3dzODc0Yk1nQmhiU055Wks2R1RzcGQ3dlN4cmxKb3lzcEVxcmJldm16dkdKUGxFaDVDZHI1VnRpdWpkc0hwaG5MODlmS0xXQU9EYjM4Mnh2QXdrWTYxYlNFM0tfNFh3Xy1OR0NpV0xaTDUzU2xLOU0?oc=5",
+     "title": "Harita Bauxite (CITA) Minta Pemerintah Konsisten soal Kebijakan Tambang dan RKAB"
     }
    ]
   },
@@ -2762,34 +3035,18 @@
    ]
   },
   {
-   "id": "b14feade6e1a",
-   "title": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta",
+   "id": "0db7036de2dd",
+   "title": "New Asia Forum 2026 Jadikan RI Gerbang Investasi, Tarik Minat Investor pada Proyek USD194 Miliar",
    "category": "Makro",
    "tickers": [],
-   "summary": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-11T15:34:00+07:00",
-     "url": "https://www.idxchannel.com/economics/djp-berpeluang-dalami-dugaan-profit-shifting-batu-bara-jhonlin-group-senilai-usd390-juta",
-     "title": "DJP Berpeluang Dalami Dugaan Profit Shifting Batu Bara Jhonlin Group Senilai USD390 Juta"
-    }
-   ]
-  },
-  {
-   "id": "95e543d81b5c",
-   "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T15:16:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/amran-resmi-jadi-wapres-saham-haji-isam-kena-sell-on-news",
-     "title": "Amran Resmi Jadi Wapres, Saham Haji Isam Kena Sell on News"
+     "time": "2026-12-11T15:52:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbkFXSVl4eDJYa2t0V1FVRUpyY0U3VDVBQmY2ZTh4ZWd3ZFpTSmNfSUhsVThEWGxfTURmTzZscFZVb19SYWZQT093S1hHeWhMeXY4N0N2SHF1UGVvQzNYdWVIa29zUWs0b1NBaFdtSTVYQ0xfTzRQbkVkMEhoa0FJaE1DNXFyQmtseFFBYVFPVWd4UUtBZll0NTlGamh6U3FQVVpOSU5WeS1qQzNWdUpTSjEtdzlEckU1LXN1T0ktLVAzNzlucVpqRTlGblfSAdIBQVVfeXFMTkJPNGE5bGdOdUhWSXdOSDlackxTTy1oS05HREhnRk41TXdtMzNWaW5LSTZna2kyM3Vpa3Z3U3hJLWoyRzZWTDBWb3ZEY0czR0EzQzlUblB3VDladFEzYXJVYTdKLUdXWHhpdzFiNkdDX3ZBM1d2ckV0X2stRGNTMjY3OTNubUZoQ2VYVXhrWEU4VDg4ejRLWVNiWS1UQTBORXpBWWdaMmMwZGRsaVpPZUhWVklGSmE0UTBkMnd6ODRyb0tVS1AzSldXRl9FS3VZbGZB?oc=5",
+     "title": "New Asia Forum 2026 Jadikan RI Gerbang Investasi, Tarik Minat Investor pada Proyek USD194 Miliar"
     }
    ]
   },
@@ -2838,38 +3095,6 @@
      "time": "2026-12-11T14:50:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE91dGtxQ0V2YWVJUnRPX2J6WHRTY0psWXJ1aUlvbEhHNXFQVlFIUlZJTGc2aXNDbWtKakt4UHZfa1Fibjg4SXdnaDB6Uk9KTWRNaDluWWQtTnpNT1BxNlFsWUV4SmFuYWdrTnFCdTNWRFVrQQ?oc=5",
      "title": "Banyak Emiten Cabut dari Bursa"
-    }
-   ]
-  },
-  {
-   "id": "ec76e6e71a6c",
-   "title": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T14:48:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-kekhawatiran-stok-tinggi-tekan-prospek-pasar",
-     "title": "Harga CPO Melemah, Kekhawatiran Stok Tinggi Tekan Prospek Pasar"
-    }
-   ]
-  },
-  {
-   "id": "050d28d4b2a3",
-   "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat. (Foto: Dok. SKK Migas)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T14:44:00+07:00",
-     "url": "https://www.idxchannel.com/economics/bantu-capai-lifting-skk-migas-catat-tiga-kkks-terima-minyak-dari-sumur-rakyat",
-     "title": "Bantu Capai Lifting, SKK Migas Catat Tiga KKKS Terima Minyak dari Sumur Rakyat"
     }
    ]
   },
@@ -3194,22 +3419,6 @@
    ]
   },
   {
-   "id": "51313d62a7bf",
-   "title": "Gerak Liar Saham Haji Isam JARR-TEBE Cs Menanti Hasil Pemilihan Wapres",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Gerak Liar Saham Haji Isam JARR-TEBE Cs Menanti Hasil Pemilihan Wapres. (Foto: Setkab RI)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T11:10:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/gerak-liar-saham-haji-isam-jarr-tebe-cs-menanti-hasil-pemilihan-wapres",
-     "title": "Gerak Liar Saham Haji Isam JARR-TEBE Cs Menanti Hasil Pemilihan Wapres"
-    }
-   ]
-  },
-  {
    "id": "8d7ba8051718",
    "title": "Tunggu RKAB 2027, Penambang Batu Bara Minta Transparansi Kuota",
    "category": "Makro",
@@ -3302,38 +3511,6 @@
      "time": "2026-12-11T09:37:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOVR3ZXpGaEVCVVpXaVcwUnlSUEpsZ2pQZDN2amRzaDhwTlZ6bnRaYzBiZDIyMGEwU0RhVC1XT2FUTUcwT21xOVpIRllwLWNTR0lDUEpTUXNWdEFTQWZDSGxhR1gtbUNkeTU4VXZOUDFkNk02V1VCUjNkNlR0S0NQa21SejBxR1VaNkJUY0ozMU5VOXE2bkVLcjc0NE4tSXNCblVHb2V0MldteXlvazUxVjNn?oc=5",
      "title": "Insentif Perumahan Bagi MBT bisa Bikin Emiten Pengembang Rumah Subsidi Berseri"
-    }
-   ]
-  },
-  {
-   "id": "92a55f693162",
-   "title": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada. (Foto: Kemendag)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T09:24:00+07:00",
-     "url": "https://www.idxchannel.com/economics/desa-ini-sukses-lepas-ekspor-ikan-hias-senilai-usd524000-ke-mesir-dan-kanada",
-     "title": "Desa Ini Sukses Lepas Ekspor Ikan Hias Senilai USD524.000 ke Mesir dan Kanada"
-    }
-   ]
-  },
-  {
-   "id": "184b888f2975",
-   "title": "Bursa Asia Berguguran, Kekhawatiran Pendanaan AI Picu Aksi Jual Besar-besaran",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa Asia Berguguran, Kekhawatiran Pendanaan AI Picu Aksi Jual Besar-besaran. (Foto: Reuters)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T09:04:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bursa-asia-berguguran-kekhawatiran-pendanaan-ai-picu-aksi-jual-besar-besaran",
-     "title": "Bursa Asia Berguguran, Kekhawatiran Pendanaan AI Picu Aksi Jual Besar-besaran"
     }
    ]
   },
@@ -3482,22 +3659,6 @@
    ]
   },
   {
-   "id": "2b4c7d2d2cd4",
-   "title": "Mendayung di Tengah Diskon Valuasi dan Badai Pasar Saham",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Mendayung di Tengah Diskon Valuasi dan Badai Pasar Saham. (Foto: MNC Media)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T06:06:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mendayung-di-tengah-diskon-valuasi-dan-badai-pasar-saham",
-     "title": "Mendayung di Tengah Diskon Valuasi dan Badai Pasar Saham"
-    }
-   ]
-  },
-  {
    "id": "65f42ee9b629",
    "title": "Pemerintah Andalkan Fiskal & Danantara Demi Kejar Status Negara Berpendapatan Tinggi",
    "category": "Makro",
@@ -3630,22 +3791,6 @@
    ]
   },
   {
-   "id": "245956061bfc",
-   "title": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter (FOTO:iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-10T23:25:00+07:00",
-     "url": "https://www.idxchannel.com/economics/menperin-dorong-hilirisasi-nikel-tak-boleh-berhenti-di-smelter",
-     "title": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter"
-    }
-   ]
-  },
-  {
    "id": "020ea01e4f68",
    "title": "Kejaksaan Ungkap Skandal Korupsi Bank Jatim Rp45 Miliar",
    "category": "Makro",
@@ -3658,6 +3803,22 @@
      "time": "2026-12-10T22:05:20+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130361/kejaksaan-ungkap-skandal-korupsi-bank-jatim-rp45-miliar",
      "title": "Kejaksaan Ungkap Skandal Korupsi Bank Jatim Rp45 Miliar"
+    }
+   ]
+  },
+  {
+   "id": "8d490bb7bb5d",
+   "title": "Wall Street Dibuka Bervariasi, Kekhawatiran Pendanaan Infrastruktur AI Tekan Saham Teknologi",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-10T21:55:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU25DLVlUbEp2WHYzY2d6MWtxM0xPMEx1OHBWTkp2NlFWTHN6ZjJXZlZ4dE90T2lBa0NUdW5vRGtCQWg4eGJ4YkhYWHNZZEJqc2RNQ3pUdE52UFlwSU5Fby1kMGl2Z1VBQndNdTFKb1NMN3ZtUFVwaTJXSlA2dHpqcU5sS0JtaVhvNWJGam1FekphWHI0UDZIaWMxZVNMaFFqLWJfVGRhZzVXN3h0QlRKekx3RG05WG02d2EzTHl4YzNxWXQtMWdNMmNR0gHPAUFVX3lxTFBhMEVCdk4wTFVidFBQVzBBUnhYcFhzeThMMWlEcGRjTzdqNTA2MmxZcVdwYm1DQmVBTlk2SEE4YXFRVHQ5bjBYOUpmWjU5TldHM2MtN0hDcS05ZGdUSW56S1FySXZJQnduWWtaY29mWDZkN2F3ZF8tdk85eF8xdmxDY1BtdHBNdDNuSHVzRXNkbnJHeEoxZVFzbV92TWZFakd1N21tNlJsUU9XcVo3TDNYbk0zbWVDVlZ5TjIxMER5OEFHUFlPNVQtcUNnMW1kaw?oc=5",
+     "title": "Wall Street Dibuka Bervariasi, Kekhawatiran Pendanaan Infrastruktur AI Tekan Saham Teknologi"
     }
    ]
   },
@@ -3866,54 +4027,6 @@
      "time": "2026-12-10T17:35:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOS1duX2FzTDJzN2ljNTRzVDhSRkw5TFB4ZTR2U19Cd1FlVVZ3V3l1YlVmTlUxMWNtSWpCM3BENDBVZzQ0YzZfdjRidXpCZHlfcE9kTTZOeE0tc0tpdG5Oek93azQ2WWc0MEVBVDB1SmlHR3VmRUZJckVGWm9wRzZ6U1dsR2tvb2trN1FOY29UZHdtdHp5X25HeFVn0gGTAUFVX3lxTE96T3NFcVRudDQyckhnMjM1andNanZ6RGd0SEFoWW55SG9MbUN3QUxIMFE2QUl4Q2poY1E1TTgzRWhaYlV5UnE0XzVSVC1fa1FwVFd6Rm94bjNSaWVlSlZpQ01oZGtxV05ZSU8tMDljRUpwdFo5UElnbDVrUjFMT3p1WXVwMElBVW1aTXJkNlAzNzkzRQ?oc=5",
      "title": "Dana Pemda di Bank Nagari Tumbuh 32,46%, Tembus Rp 4,37 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "945b2ec29904",
-   "title": "CEO DSI Ungkap Skema Deteksi Underpricing dan Transfer Pricing Ekspor",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-10T17:31:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQblFlOXM3b2VDRjRsQkx6SEJJRGFhSm1HZEhzY2dqalpBRWdFM0VpME5jNmxMeGxadXItTGdxcjlsOGk1cUZDNExEY0M3Y3hCSnZyQzFBakQtMXk3anlRZklBZGNGOE1ZN2NLWkpTQzBhb2Y4SEJnVWpYdnh0cU1lYlhZUi1vRVIxd0VlczJtQXNJamZmQ3hIWllFb0JONEc1U0tKQ19VSlp3NHh3bWFRdEZvMFpJQVBPcXp4eQ?oc=5",
-     "title": "CEO DSI Ungkap Skema Deteksi Underpricing dan Transfer Pricing Ekspor"
-    }
-   ]
-  },
-  {
-   "id": "49fdafb84ccf",
-   "title": "Eskalasi Serangan di Luar Selat Hormuz Menekan Sektor Migas Teluk",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Iran melancarkan serangan rudal dan pesawat nirawak (drone) hampir setiap hari terhadap kapal-kapal yang melintas di dekat Selat Hormuz.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-10T17:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130340/eskalasi-serangan-di-luar-selat-hormuz-menekan-sektor-migas-teluk",
-     "title": "Eskalasi Serangan di Luar Selat Hormuz Menekan Sektor Migas Teluk"
-    }
-   ]
-  },
-  {
-   "id": "7ae3b5150de5",
-   "title": "Duit Hasil Goreng 4 Saham Bakal Dikembalikan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-10T17:13:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPay1WeTBWYU5TLXF2V1Y3SFdiX3RZMXZtWDM5cVppT0hHSENXdV9MQ0NJdnVMV1dtTWZWWUN1TXZ1LUNyRVBPYlNORDZRTTZNYUU0VDdrVVBRUjFhb2lKNS01OTJUYmdnQmRlYW5sQ1FzcmFzWWpFNGpOR1BMWFBDNUlDZFo?oc=5",
-     "title": "Duit Hasil Goreng 4 Saham Bakal Dikembalikan"
     }
    ]
   }
