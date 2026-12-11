@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-11T11:03:15+07:00",
+ "updated": "2026-12-11T11:06:15+07:00",
  "window": {
-  "start": "2026-12-10T11:03:15+07:00",
-  "end": "2026-12-11T11:03:15+07:00",
+  "start": "2026-12-10T11:06:15+07:00",
+  "end": "2026-12-11T11:06:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 258
+   "items": 256
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 61
+   "items": 62
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 67,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -675,6 +678,28 @@
      "time": "2026-12-11T04:03:00+07:00",
      "url": "https://www.idxchannel.com/market-news/essa-bidik-produksi-amonia-792-ribu-ton-di-2027",
      "title": "ESSA Bidik Produksi Amonia 792 Ribu Ton di 2027"
+    }
+   ]
+  },
+  {
+   "id": "3b088d8958d5",
+   "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Wall Street Anjlok, Trump Salahkan Kenaikan Suku Bunga The Fed. (Foto: White House)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-10T22:23:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVIxclBvTTQtcWF5WHEtUFJGYVFlSnBGXy1wWFRRN2l4cVhWa1ZSUktiQXlwTDgzMnZPYS1lZ0FpRTMxVW5NYWFMMUpTWXFYT3M1cFZVVFctY0Q1MkttQU16MTA5UnNGTERhcXJWaUFyVkQ1S3VkNUdhVk00dU95b19NTVdzaTF4bW5kQkRXVERMNHJueXNGNUhjamdtemdvNklZVXozUmJrcEhLbm5XMzdn0gGqAUFVX3lxTFB3elI3eG1WcFZvMGZiR2tWMEJiYkh3U2dOR1RhVG5NRzdrWjJzejFWdGl2RXZQTndteE90T1k1Vk00SWJKcEQ5Skd0UEFkUlIway1Na0ZobFhHTTQ2Rnc4Ykhod0NYaW1mM29LdXpOUUp1MzNsVGhjTm9qWWFuYUFSVDhkN3h5Y1BOenh4cFNGdTEzd09SMDdkU2xDaVROd3J5bVBGSXBWQzd3?oc=5",
+     "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-11T11:03:00+07:00",
+     "url": "https://www.idxchannel.com/news/wall-street-anjlok-trump-salahkan-kenaikan-suku-bunga-the-fed",
+     "title": "Wall Street Anjlok, Trump Salahkan Kenaikan Suku Bunga The Fed"
     }
    ]
   },
@@ -3031,7 +3056,7 @@
   },
   {
    "id": "68089fc31def",
-   "title": "Ada Pemilihan Wapres, Saham-saham Haji Isam Kompak Menguat",
+   "title": "Ada Pemilihan Wapres, Saham-Saham Haji Isam Kompak Menguat",
    "category": "Makro",
    "tickers": [],
    "summary": "Saham terkait Haji Isam menguat di zona hijau pada perdagangan Jumat. JARR melonjak 14,60%, diikuti TEBE dan PACK.",
@@ -3041,7 +3066,7 @@
      "media": "CNBC Indonesia",
      "time": "2026-12-11T10:59:17+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261211105746-17-793203/ada-pemilihan-wapres-saham-saham-haji-isam-kompak-menguat",
-     "title": "Ada Pemilihan Wapres, Saham-saham Haji Isam Kompak Menguat"
+     "title": "Ada Pemilihan Wapres, Saham-Saham Haji Isam Kompak Menguat"
     }
    ]
   },
@@ -3478,22 +3503,6 @@
      "time": "2026-12-10T23:25:00+07:00",
      "url": "https://www.idxchannel.com/economics/menperin-dorong-hilirisasi-nikel-tak-boleh-berhenti-di-smelter",
      "title": "Menperin Dorong Hilirisasi Nikel Tak Boleh Berhenti di Smelter"
-    }
-   ]
-  },
-  {
-   "id": "3b088d8958d5",
-   "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-10T22:23:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVIxclBvTTQtcWF5WHEtUFJGYVFlSnBGXy1wWFRRN2l4cVhWa1ZSUktiQXlwTDgzMnZPYS1lZ0FpRTMxVW5NYWFMMUpTWXFYT3M1cFZVVFctY0Q1MkttQU16MTA5UnNGTERhcXJWaUFyVkQ1S3VkNUdhVk00dU95b19NTVdzaTF4bW5kQkRXVERMNHJueXNGNUhjamdtemdvNklZVXozUmJrcEhLbm5XMzdn0gGqAUFVX3lxTFB3elI3eG1WcFZvMGZiR2tWMEJiYkh3U2dOR1RhVG5NRzdrWjJzejFWdGl2RXZQTndteE90T1k1Vk00SWJKcEQ5Skd0UEFkUlIway1Na0ZobFhHTTQ2Rnc4Ykhod0NYaW1mM29LdXpOUUp1MzNsVGhjTm9qWWFuYUFSVDhkN3h5Y1BOenh4cFNGdTEzd09SMDdkU2xDaVROd3J5bVBGSXBWQzd3?oc=5",
-     "title": "Wall Street Melemah, Peluang Kenaikan Suku Bunga The Fed Januari Naik Jadi 80%"
     }
    ]
   },
