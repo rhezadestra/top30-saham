@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-12T07:57:27+07:00",
+ "updated": "2026-12-12T08:01:05+07:00",
  "window": {
-  "start": "2026-12-11T07:57:27+07:00",
-  "end": "2026-12-12T07:57:27+07:00",
+  "start": "2026-12-11T08:01:05+07:00",
+  "end": "2026-12-12T08:01:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 172
+   "items": 146,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 132
+   "items": 87,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -477,36 +483,6 @@
      "time": "2026-12-11T18:09:34+07:00",
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZnFhWHdJaF9PZ080WV8ya001MVFhdndmLTdaOC1hYkpoZURxYlNJXy1KSFBDN1ZJRzRYY3Z1NUtHYTM1Q1lvOFMwQnhnSF9MNU5YRUtOU0hwbHRad1hWTlhmdmhnNVRLVmxnTUNoN1hzbUF6cWpfcEVYbmZXQzdvX2UydTN0eVBZV19PRFVwb3Y0cXRKd1FKdVlxVUtUWWQ4VE8yc25hUUNFTmZ5Sl9RZVNnTEVDTkh4eUhkQjM2cw?oc=5",
      "title": "Delisting Organon Pharma (SCPI) Umumkan Harga Buyback Rp100.000 per Saham"
-    }
-   ]
-  },
-  {
-   "id": "bd792d55d0d8",
-   "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BULL"
-   ],
-   "summary": "PT Buana Lintas Lautan Tbk (BULL) mengumumkan rencana pengambilalihan Saras Investment FZE asal Uni Emirat Arab (UEA) dengan nilai USD52,75 juta. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T08:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bull-mau-akuisisi-perusahaan-offshore-uea-senilai-rp969-miliar",
-     "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T08:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTWpTQVV4Sm9rRGN1aHZTWmJlT1NLcy1NOGdIVDlKZmNmaTRFT0NyODlqczZJbUI3OW9oYW9fUXowZlZqR2hSRWJXUG13Uk1SQkNnTlJBYW1HTnc1M1NaQkYyNFVRVDl4V19UUHR2S1pjakptQThNM0NadWVZTmQzbDBsY2ZtRzdzV1dCVkhvcTJjelhmeVVZbmM2Z0dlWmJ5ZjMw0gGoAUFVX3lxTE1vQWFqNm5obWVfcTZleDNvSmxRNFh6LXc2S3ZZVG9sbFFVbE83WE5tMUVLM2ZGZkhvZUF5ZUFBbTgtdU0zeldlNnI3SXpVMnR2M2R5ZE1iUTRUdUNiaDEzbGYzZWpGSnhiaVBZYmVhaUZEUlhzR2JrRkpROHRaVHB4WV9BQ1ZGWHo0bk9UUFBGSjM0d2JveDJCMXBDSEFSbkE4cXVsQjdVTw?oc=5",
-     "title": "BULL Mau Akuisisi Perusahaan Offshore UEA Senilai Rp969 Miliar"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T10:26:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa0xhUzREZW1ocjcyUUJycGl2SFlkaGxWMmY0U0dOWmRzRHYzQnkwX3VwV1JwQV9CWlV0RkhoTXVTbEx3NlM3Tm5OcFk2dnpuajNiT1pNYlN0bUxMTlVrOGx4MWhTVHVBeVREaHQ2cExRZUh5Nk84OWx6MTRscGs5RXNqWFNULURS?oc=5",
-     "title": "BULL Mau Akuisisi Saras Investment FZE Asal UEA"
     }
    ]
   },
@@ -1651,6 +1627,24 @@
      "time": "2026-12-11T11:45:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR2U4UGFRbVYyUHBYV2ozaW5Za0lyVS1tYVlOTmNqTUg2b1V0NmlaYkdrTFc1VzB4UmpaZ29qc1RNbms5Nm1YbUVocDdVRTc0VDZyZndjWThkMDdsZy1tWjBRRkE1U3ZrcmotWXhncEI3VnRwLUtXRHNFTE8yTUFia0w5T2VMTzNvazVvMm1fdDllSkhpeXpxLU4tdWJTdw?oc=5",
      "title": "Emiten Hapsoro (BUVA) Injeksi Modal ke Anak Usaha Rp 199,25 Miliar"
+    }
+   ]
+  },
+  {
+   "id": "bfbaeb8f9f12",
+   "title": "BULL Mau Akuisisi Saras Investment FZE Asal UEA",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BULL"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-11T10:26:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa0xhUzREZW1ocjcyUUJycGl2SFlkaGxWMmY0U0dOWmRzRHYzQnkwX3VwV1JwQV9CWlV0RkhoTXVTbEx3NlM3Tm5OcFk2dnpuajNiT1pNYlN0bUxMTlVrOGx4MWhTVHVBeVREaHQ2cExRZUh5Nk84OWx6MTRscGs5RXNqWFNULURS?oc=5",
+     "title": "BULL Mau Akuisisi Saras Investment FZE Asal UEA"
     }
    ]
   },
@@ -3466,22 +3460,6 @@
      "time": "2026-12-11T08:06:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56ZjNCVGdMSTZqbFQyd1o4QXpUVEFMWHBObElTcDFCQUptLUh5TEExUElRNzFRQVRpQ3RQcUFvSDExQXdDZ0w0bUZfZ2hMWjJFRUhhVWtCdWJyQWZQbTZQNTNOZndDMkk?oc=5",
      "title": "Jalan Terjal Indeks Saham Sektoral"
-    }
-   ]
-  },
-  {
-   "id": "157d02d5f232",
-   "title": "Wall Street Ambles, Bursa Asia Ikut Terguncang, Kospi Paling Parah",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa saham Asia melemah pada 11 Desember 2026, dipicu aksi jual di AS dan kekhawatiran sektor AI. Indeks Kospi anjlok 4,19%.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-11T07:59:36+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261211072824-17-793113/wall-street-ambles-bursa-asia-ikut-terguncang-kospi-paling-parah",
-     "title": "Wall Street Ambles, Bursa Asia Ikut Terguncang, Kospi Paling Parah"
     }
    ]
   }
