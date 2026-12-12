@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-12T08:52:05+07:00",
+ "updated": "2026-12-12T08:58:48+07:00",
  "window": {
-  "start": "2026-12-11T08:52:05+07:00",
-  "end": "2026-12-12T08:52:05+07:00",
+  "start": "2026-12-11T08:58:48+07:00",
+  "end": "2026-12-12T08:58:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -57,15 +57,18 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 136
+   "items": 135
   },
   "Bloomberg Technoz": {
    "via": "rss",
    "items": 100
   },
   "Stockbit Snips": {
-   "via": "rss",
-   "items": 1
+   "via": "google",
+   "items": 2,
+   "errors": [
+    "rss: URLError <urlopen error [Errno 104] Connection reset by peer>"
+   ]
   }
  },
  "prevAt": "2026-12-12T08:34:05+07:00",
@@ -369,43 +372,6 @@
    ]
   },
   {
-   "id": "a5efd4b83840",
-   "title": "Danantara Turun Tangan, ADHI Berikan Pinjaman kepada ADCP Rp173 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ADHI",
-    "ADCP"
-   ],
-   "summary": "PT Adhi Karya (Persero) Tbk (ADHI) memberikan pinjaman (shareholder loan) kepada anak perusahaannya, PT Adhi Commuter Properti Tbk (ADCP). (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T08:56:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/danantara-turun-tangan-adhi-berikan-pinjaman-kepada-adcp-rp173-miliar",
-     "title": "Danantara Turun Tangan, ADHI Berikan Pinjaman kepada ADCP Rp173 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T08:56:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORGlfUzhiWlpqZlRsMUgxX2phU0hYRDhaaVVRdjhBNGpudzhnQk1SV2JfeWNCS1NSdm1ERmV5N3JJckVFQU51ajNGZmZxcVJiQkRvdXpWb1ptWEJLajc5emd6M3U2NVhhRUpJMWk4X3VuN0gxLXduODVoSUNNaTRfM2tHdmpaM0RvZFdxVlBXaUEzLXNrdW9hUGR0dW9iM2p1NXhvTXFhUFRhSVZq0gGyAUFVX3lxTE9OX1dFRUMzNTJONWhkeElhS3RjTWtQalhnSGV3QjNndHJ6UVpPQkhlcno2cXBDNmloZHFBUzcwNGRKa3M4dk9DaWZEdE0wUHRpcndjSkZOSWFsOExzNFZCNm9GaTh1Um9UWjExTlV5UGFhTmdsX0QweGJaOWJFRlptVWU2c1NqMVREMUNaelM4dDl3Wk5od3BZYTNlOVJod3ZvdC1sWHdVOUIySGVBYVZfaXc?oc=5",
-     "title": "Danantara Turun Tangan, ADHI Berikan Pinjaman kepada ADCP Rp173 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T11:31:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWGNmdGxOOVFmZ0tqUDlnX3RqMUVWaFpBb3h1YWxXNTlrVmhUQjdXLWZlV0lOR0lxZ2VWdkx5RkpsVl9TWmhtbEw0RlpfSWFiamREUUZhRGEwMG9tVmZOTHRxYnhiS1lhdEtKZVA2Q1V4SUZTRGtpREV5SkRCaWxUaFdjZTc5SlQ5dGpMeC1ha0lzRWczOG1fNHZOdmVadFdIZVZfWFl30gGeAUFVX3lxTE1qSnBmanRHd1lNd3Zvc0hEUDEtc21wbllfN3MtNTNsQXRlS3lQTmZTUHRuTWlSN01GZmJRSlJ5NXJKNmVwZlMyczBjb05oVmY3aDRGRTZtemJvMFg1eG9hWDc3SzdleUN6dG0ySlRFVjlGbC1rVlI2d29VS1J2TF9nR1lUUDYyUVpoa1JUYjJwLTZpdW1sMFdkaVg4WlFn?oc=5",
-     "title": "Adhi Karya (ADHI) Suntik Pinjaman Rp 173 Miliar ke Adhi Commuter (ADCP)"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T12:39:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObGNkYmdGd1NNOGFSdFJidTljelNYOHRRVVpJVU1TbjRYOVRGT2g3WUtoMWF5TXZGN3ItRzFNYUlwVXRMak5YbzMzUmdhbHM5RDFPN0NKSTVfYlVkWEV3UU5sV3Z6R25BWndGaTVBcWhxRGRhNkNCVWdEWDU2dFcwT0Y3SGxDMS04Z2c1OTNWUm9yeE0zbEtRZ0NyOFJBNUtiMG9PTFlxekZ1bnU5bWRYStIBqAFBVV95cUxOTDU4Z2pXUDhoRTlQbFh1ZTY2MmRlT2RiQzB6ZWJFa3JDMFNDUVAxNzg5Z0NNbWpzQXNjSWVBNnpRNTFMdFdBUHA4Q1JlcDJqYTFHZHZFWUI1cWxxUUs1Q3FKUVFRck96LV8tN2VYQkV5THNqdnY2MFQyb0ZNaHpvR1ZseUtDUHliUGtTY3JaUVdYMHcxNnlPT3IyeXFyQ1BNbFZrZnRmRlk?oc=5",
-     "title": "Adhi Commuter (ADCP) Raih Pinjaman Rp 173 Miliar dari Induk, Ini Peruntukannya"
-    }
-   ]
-  },
-  {
    "id": "b38f58976446",
    "title": "BREN Siapkan Capex US$150 Juta pada 2027, Bidik Ekspansi Panas Bumi",
    "category": "Aksi korporasi",
@@ -432,6 +398,34 @@
      "time": "2026-12-12T07:43:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUtySU9ucWhRR2QtYXFOTkNNNUZyTkYxSjJFX3R6UlpSQXVscDlBRUN1Y2dCT3NlOFhlMDhPWGNqNllFdjlsbDRicEpwWG5EU2FZdmdNaThrUEp5ZTN6bmVydjZHQWFZRE1qSEFFSGVUM1VmaUJfUmtGS212eWY3a0ZKel9td2xydlE?oc=5",
      "title": "BREN Makin Dekat Capai Kapasitas Panas Bumi 1 GW"
+    }
+   ]
+  },
+  {
+   "id": "7ce173b40906",
+   "title": "Tujuh Emiten Tebar Dividen Interim Pekan Depan, Cek Jadwal dan Rekomendasi Analis",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Sejumlah emiten telah mengumumkan pembagian dividen interim untuk tahun buku 2026. Stockbit telah merangkum beberapa emiten dengan tanggal cum dividen yang akan berlangsung dalam beberapa hari ke depan.",
+   "summaryFrom": "Stockbit Snips",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T17:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRVZOazBjSzg5MjE1aWVHS1l0d3FtNzhoazFDbGNoVU02b1FOTm9oZVRCNmgyS2l0WXE4NUJrMFFHRkl1X1JnWWU2T2JUdWpjYjE0RVplMmJjdms2d1RaanFnSTN5Qy05X0VxcC15RnBSWHpjSkZhMmNUcGRTVm9TbGJpa2Z3c2huTVMtcC10RGFRS1Y4MzJaVHVjS05ZcHdVZVNLNWkzOXBqRTZUS0dNU0hwRF9LUWvSAa8BQVVfeXFMTlV6aTRzVmZqUzk3U2dwZkhnX09JYkZQeW1xLUpQbFJXNlF0bEZWSWJteDRhYmhXNDBTUkNxeXU0b2xPdGlIQVdsYjN5U3laVEZkVXNMNnV2bjRWVlpyeWdPR3hjdHdUSnJKTTlJQldmZjhKQU9hdGR3Z2NESFN0NUI1aXRzTG9Gd1pjYlBSLVpBLXU5UFg1ZWg1Vm9ldmlsMTBfS2txTkhJTVJnS0Jwbw?oc=5",
+     "title": "Tujuh Emiten Tebar Dividen Interim Pekan Depan, Cek Jadwal dan Rekomendasi Analis"
+    },
+    {
+     "media": "Stockbit Snips",
+     "time": "2026-12-11T18:29:28+07:00",
+     "url": "https://snips.stockbit.com/snips-terbaru/-rekap-dividen-interim-dengan-cum-date-pekan-depan-yield-hingga-10",
+     "title": "Rekap Dividen Interim dengan Cum Date Pekan Depan, Yield hingga 10%"
+    },
+    {
+     "media": "Stockbit Snips",
+     "time": "2026-12-11T18:29:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaXBVdTE2eE9FaWdRY2VPOXhnYlVYYjFQdGtfX1l1TExxMWVIeVBiZnJ0TU9udUtHbGxZa1RaSVNmSnN3blBmQl9wUm03OHVWQ1drbTE5VmRDTG55TVVRblpuWGphb3J3N0Q1dFlLQmh5RGk2dXNzTEs1UElSQVFZUXppRDIzSHhQUzFCTEFtVFp2ckZiQzY0bzdzYVlGYmYybFAxWUU5clh4Y2c?oc=5",
+     "title": "💰 Rekap Dividen Interim dengan Cum Date Pekan Depan, Yield hingga 10%"
     }
    ]
   },
@@ -492,28 +486,6 @@
      "time": "2026-12-12T06:30:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdlBkZlFiWjFmX09RTW0xVEMzeTBKdUFOa3FFLWpwYTlmVnhhWUZYa0F1ZlpqWG9LcUF1RElZZ3Q0NDNtSTAwX1VlZVJ2Wk9hUVFfakRzQkwxUFNkaGNhWVdERzhoRzgwcUl6NTlob2d2YWNYOUU3VVBudUNpeW9GekZQeU0yTkhQN1N3QThzU1FPNURGYl9Od1ZQRmdlOHh4RWtYRi1lVVlKcXozQlEyakpqZlk?oc=5",
      "title": "BREN Tangkap Peluang Data Center, Kapasitas PLTP Tembus 1.000 MW"
-    }
-   ]
-  },
-  {
-   "id": "7ce173b40906",
-   "title": "Tujuh Emiten Tebar Dividen Interim Pekan Depan, Cek Jadwal dan Rekomendasi Analis",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Sejumlah emiten telah mengumumkan pembagian dividen interim untuk tahun buku 2026. Stockbit telah merangkum beberapa emiten dengan tanggal cum dividen yang akan berlangsung dalam beberapa hari ke depan.",
-   "summaryFrom": "Stockbit Snips",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T17:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRVZOazBjSzg5MjE1aWVHS1l0d3FtNzhoazFDbGNoVU02b1FOTm9oZVRCNmgyS2l0WXE4NUJrMFFHRkl1X1JnWWU2T2JUdWpjYjE0RVplMmJjdms2d1RaanFnSTN5Qy05X0VxcC15RnBSWHpjSkZhMmNUcGRTVm9TbGJpa2Z3c2huTVMtcC10RGFRS1Y4MzJaVHVjS05ZcHdVZVNLNWkzOXBqRTZUS0dNU0hwRF9LUWvSAa8BQVVfeXFMTlV6aTRzVmZqUzk3U2dwZkhnX09JYkZQeW1xLUpQbFJXNlF0bEZWSWJteDRhYmhXNDBTUkNxeXU0b2xPdGlIQVdsYjN5U3laVEZkVXNMNnV2bjRWVlpyeWdPR3hjdHdUSnJKTTlJQldmZjhKQU9hdGR3Z2NESFN0NUI1aXRzTG9Gd1pjYlBSLVpBLXU5UFg1ZWg1Vm9ldmlsMTBfS2txTkhJTVJnS0Jwbw?oc=5",
-     "title": "Tujuh Emiten Tebar Dividen Interim Pekan Depan, Cek Jadwal dan Rekomendasi Analis"
-    },
-    {
-     "media": "Stockbit Snips",
-     "time": "2026-12-11T18:29:28+07:00",
-     "url": "https://snips.stockbit.com/snips-terbaru/-rekap-dividen-interim-dengan-cum-date-pekan-depan-yield-hingga-10",
-     "title": "Rekap Dividen Interim dengan Cum Date Pekan Depan, Yield hingga 10%"
     }
    ]
   },
@@ -858,6 +830,31 @@
      "time": "2026-12-11T16:57:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb1BwNkxFT1VZSHB0UGQ0TVZ3UDF2T2RFbDBGMWxiRUVrMjlrZmQzOE9ORExvX3dRYUVYb0tzWVBiYl8xV3NNV3lqT3N4dDZFWHJsR2pTZVJodnlkQi00Zm85SkhuMFZEaXFxMVdfZ2g4cmhiZVFnamlzenEyaVhVMEtRQll0ak5mSS00S0JwanJEQjg4a24zTDdxd0U3T0hMbUZpYkpTWHhfeFdC0gGkAUFVX3lxTE9ZOUNOak1sT21wbk9GcTBQZTRpSlZzenJjZG9vNU1xb1FfbzdieVdVeDhCSGpjVU4xOEltbWZWNU82cGpMd0NIYUJLMTV5ZC04bFRfemc0WHFnNEl0b1VSOFJIT3hvOERzZExiX1B0NUotN0EzYmsyUXV3aFBnSUpOSnJQS0t0R0FPMFRBbXNxTlBwUExfZHc2aHpjV1k1aVd3Szlm?oc=5",
      "title": "Saham Paragon Karya Perkasa (PKPK) Naik 1,53% Usai RUPSLB, Cek Rekomendasinya"
+    }
+   ]
+  },
+  {
+   "id": "1900b81a11b4",
+   "title": "Adhi Karya (ADHI) Suntik Pinjaman Rp 173 Miliar ke Adhi Commuter (ADCP)",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ADHI",
+    "ADCP"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T11:31:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWGNmdGxOOVFmZ0tqUDlnX3RqMUVWaFpBb3h1YWxXNTlrVmhUQjdXLWZlV0lOR0lxZ2VWdkx5RkpsVl9TWmhtbEw0RlpfSWFiamREUUZhRGEwMG9tVmZOTHRxYnhiS1lhdEtKZVA2Q1V4SUZTRGtpREV5SkRCaWxUaFdjZTc5SlQ5dGpMeC1ha0lzRWczOG1fNHZOdmVadFdIZVZfWFl30gGeAUFVX3lxTE1qSnBmanRHd1lNd3Zvc0hEUDEtc21wbllfN3MtNTNsQXRlS3lQTmZTUHRuTWlSN01GZmJRSlJ5NXJKNmVwZlMyczBjb05oVmY3aDRGRTZtemJvMFg1eG9hWDc3SzdleUN6dG0ySlRFVjlGbC1rVlI2d29VS1J2TF9nR1lUUDYyUVpoa1JUYjJwLTZpdW1sMFdkaVg4WlFn?oc=5",
+     "title": "Adhi Karya (ADHI) Suntik Pinjaman Rp 173 Miliar ke Adhi Commuter (ADCP)"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T12:39:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObGNkYmdGd1NNOGFSdFJidTljelNYOHRRVVpJVU1TbjRYOVRGT2g3WUtoMWF5TXZGN3ItRzFNYUlwVXRMak5YbzMzUmdhbHM5RDFPN0NKSTVfYlVkWEV3UU5sV3Z6R25BWndGaTVBcWhxRGRhNkNCVWdEWDU2dFcwT0Y3SGxDMS04Z2c1OTNWUm9yeE0zbEtRZ0NyOFJBNUtiMG9PTFlxekZ1bnU5bWRYStIBqAFBVV95cUxOTDU4Z2pXUDhoRTlQbFh1ZTY2MmRlT2RiQzB6ZWJFa3JDMFNDUVAxNzg5Z0NNbWpzQXNjSWVBNnpRNTFMdFdBUHA4Q1JlcDJqYTFHZHZFWUI1cWxxUUs1Q3FKUVFRck96LV8tN2VYQkV5THNqdnY2MFQyb0ZNaHpvR1ZseUtDUHliUGtTY3JaUVdYMHcxNnlPT3IyeXFyQ1BNbFZrZnRmRlk?oc=5",
+     "title": "Adhi Commuter (ADCP) Raih Pinjaman Rp 173 Miliar dari Induk, Ini Peruntukannya"
     }
    ]
   },
