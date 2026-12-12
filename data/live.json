@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-12T17:22:56+07:00",
+ "updated": "2026-12-12T17:31:56+07:00",
  "window": {
-  "start": "2026-12-11T17:22:56+07:00",
-  "end": "2026-12-12T17:22:56+07:00",
+  "start": "2026-12-11T17:31:56+07:00",
+  "end": "2026-12-12T17:31:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 102
+   "items": 101
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 77
+   "items": 38,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 103
+   "items": 102
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1199,6 +1202,24 @@
    ]
   },
   {
+   "id": "733751659981",
+   "title": "Bocoran Terbaru Proyek DME Bukit Asam (PTBA)",
+   "category": "Kinerja",
+   "tickers": [
+    "PTBA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-12T17:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNTg1Vi02c0g0SE9MVmtrNGZ4NFlyaHk5bmJSSnlvMlhibnk3djVWZXBTbHBmQUthd0hWcWgwbE91RWx6OEdzN2l6S1g5bEo3SW5Bby03MlhkeXh1TWFmQkRmTF9YSkk4b0xDRTFlekZzU2E4ZXVIOC1xTFloUkcyejZR?oc=5",
+     "title": "Bocoran Terbaru Proyek DME Bukit Asam (PTBA)"
+    }
+   ]
+  },
+  {
    "id": "136398c0215c",
    "title": "Telkom (TLKM) Beri Kabar Terbaru Investigasi Komisi Bursa AS",
    "category": "Kinerja",
@@ -2240,22 +2261,6 @@
      "time": "2026-12-11T17:36:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOHEwVUxxaTdCTUlxd05HMWxxSWJWZUFhNjUwaWctYjhkX3B6cDBTVGNyODRhVDlSaFU1N2RHWk1lLVczZkdCMDBGU3VUVE82a3VJcWFveUFNR3JzQy0xcm1obWRHcnBUNnhmREdUbzV2ZmVub2pDS0F3R1dXRWtvZERTa3B5ZXI4UXJQV21FbVYtdzBYMHpVWEhxdzM0ajhaVkNmY2hiTVZRRmk3bVo3MEtoY9IBrAFBVV95cUxOdmN0bnhsN3hRZmpRSkxJVlJFZG9qLXMzQWlyOXc5QXItdXdieXZDSHFsbjlORzZrM1I3VDd5RXBzdzJtYnZEYkk3MEFucmh6dmI0bUMyVVVQS283dDB2RzVXM2xHVGc2aDhnaE5jdFFjZHQ4UVNyQk1GbXRIU2poV0trelRJWkYzR0lxQzAzd0xMR1ZxQVQ3RXJNWVdYaHFQMlFwSnFoRWgyZ2ha?oc=5",
      "title": "Perluas Ekosistem dan Digital, Tabungan Haji Bank Syariah Terus Mendaki di 2026"
-    }
-   ]
-  },
-  {
-   "id": "adc15c1f0c03",
-   "title": "Broker Saham Jepang Minta Maaf, Akui Lalai Jaga Data Nasabah",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Hacker berhasil membobol data, broker saham Jepang Rakuten sampai harus bayar US$12 ke 2,7 juta nasabah. Meminta maaf dan akui telah lalai.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-11T17:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130455/broker-saham-jepang-minta-maaf-akui-lalai-jaga-data-nasabah",
-     "title": "Broker Saham Jepang Minta Maaf, Akui Lalai Jaga Data Nasabah"
     }
    ]
   }
