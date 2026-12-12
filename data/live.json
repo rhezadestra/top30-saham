@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-13T06:24:10+07:00",
+ "updated": "2026-12-13T06:33:10+07:00",
  "window": {
-  "start": "2026-12-12T06:24:10+07:00",
-  "end": "2026-12-13T06:24:10+07:00",
+  "start": "2026-12-12T06:33:10+07:00",
+  "end": "2026-12-13T06:33:10+07:00",
   "hours": 24
  },
  "target": 30,
@@ -48,12 +48,15 @@
    "items": 27
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 24,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 42
+   "items": 41
   },
   "Investor.id": {
    "via": "google",
@@ -65,30 +68,30 @@
   },
   "Stockbit Snips": {
    "via": "rss",
-   "items": 1
+   "items": 0
   }
  },
- "prevAt": "2026-12-13T05:32:28+07:00",
+ "prevAt": "2026-12-13T06:33:10+07:00",
  "prevRanks": {
   "74ab61973510": 1,
   "99666d4d8597": 2,
   "1faa0ae88857": 3,
   "98eeadcd9a0b": 4,
-  "a3a4a2c0f018": 5,
-  "bb61ece5d048": 6,
-  "a9839e86850b": 7,
-  "1ab84cad140c": 8,
-  "7ceee8c263ed": 9,
-  "c1bfe672ef80": 10,
-  "cff6633221f8": 11,
-  "7aa6780ac82b": 12,
-  "a6c8fb77aa06": 13,
-  "fc423efd6315": 14,
-  "477be7767f8d": 15,
-  "078dc09354b7": 16,
-  "47d4ead940b4": 17,
-  "ad6f6ac1f6aa": 18,
-  "c9cb873259c9": 19,
+  "bb61ece5d048": 5,
+  "a9839e86850b": 6,
+  "1ab84cad140c": 7,
+  "7ceee8c263ed": 8,
+  "c1bfe672ef80": 9,
+  "cff6633221f8": 10,
+  "a6c8fb77aa06": 11,
+  "fc423efd6315": 12,
+  "477be7767f8d": 13,
+  "078dc09354b7": 14,
+  "47d4ead940b4": 15,
+  "d1d449f6823c": 16,
+  "ad6f6ac1f6aa": 17,
+  "c9cb873259c9": 18,
+  "d4d7596ca20f": 19,
   "d8cf9c7d2359": 20,
   "1e1fb7dcf060": 21,
   "d93bfb8d7912": 22,
@@ -99,46 +102,44 @@
   "3e6268ce5d64": 27,
   "e5d9eaf83ca7": 28,
   "17ab8286ed52": 29,
-  "367a70defeb8": 30,
-  "67d00d8c498d": 31,
-  "733751659981": 32,
-  "aa94aa039902": 33,
-  "136398c0215c": 34,
-  "56d972b17b0a": 35,
-  "baf076aba168": 36,
-  "21277166f5f1": 37,
-  "14b246fd3652": 38,
-  "f02c4a7eddb4": 39,
-  "47f2fa4a9318": 40,
-  "c972e1661add": 41,
-  "ba0436d40fd7": 42,
-  "b79bd656ca84": 43,
-  "57b20db34201": 44,
-  "0291ee3db130": 45,
-  "5cf504d175d2": 46,
-  "90623dc56669": 47,
-  "9d459a87c2ba": 48,
-  "4d0854d6ba84": 49,
-  "a2f9752c7700": 50,
-  "8e86ad91aa40": 51,
-  "9d2600d382f4": 52,
-  "19d0a89aa133": 53,
-  "255b805af222": 54,
-  "af0ef42e069b": 55,
-  "fc1c12ce4d99": 56,
-  "38bf47b88016": 57,
-  "a404225a3439": 58,
-  "806edc92256a": 59,
-  "cc0f320dd763": 60,
-  "a5eb73c79c31": 61,
-  "653c8c18761d": 62,
-  "b7c9bae62fde": 63,
-  "b2ea3bf87ecb": 64,
-  "bc85d09c6637": 65,
-  "2350dffedacf": 66,
-  "f7fa00cad193": 67,
-  "8c3b6b579021": 68,
-  "5adac3e20d65": 69
+  "67d00d8c498d": 30,
+  "733751659981": 31,
+  "aa94aa039902": 32,
+  "136398c0215c": 33,
+  "56d972b17b0a": 34,
+  "baf076aba168": 35,
+  "21277166f5f1": 36,
+  "14b246fd3652": 37,
+  "f02c4a7eddb4": 38,
+  "47f2fa4a9318": 39,
+  "c972e1661add": 40,
+  "ba0436d40fd7": 41,
+  "b79bd656ca84": 42,
+  "57b20db34201": 43,
+  "0291ee3db130": 44,
+  "666a747be052": 45,
+  "a527b579f5ae": 46,
+  "5cf504d175d2": 47,
+  "90623dc56669": 48,
+  "9d459a87c2ba": 49,
+  "4d0854d6ba84": 50,
+  "a2f9752c7700": 51,
+  "8e86ad91aa40": 52,
+  "9d2600d382f4": 53,
+  "19d0a89aa133": 54,
+  "255b805af222": 55,
+  "af0ef42e069b": 56,
+  "fc1c12ce4d99": 57,
+  "38bf47b88016": 58,
+  "a404225a3439": 59,
+  "806edc92256a": 60,
+  "cc0f320dd763": 61,
+  "a5eb73c79c31": 62,
+  "653c8c18761d": 63,
+  "b7c9bae62fde": 64,
+  "b2ea3bf87ecb": 65,
+  "bc85d09c6637": 66,
+  "2350dffedacf": 67
  },
  "topics": [
   {
@@ -324,6 +325,36 @@
    ]
   },
   {
+   "id": "477be7767f8d",
+   "title": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan",
+   "category": "Kinerja",
+   "tickers": [
+    "RGAS"
+   ],
+   "summary": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan (Foto: dok RGAS)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T12:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/kian-santang-rgas-raih-proyek-jargas-rp164-miliar-di-depok-hingga-pasuruan",
+     "title": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T12:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0IzUUVHRTllRmJZMnlCVHMwT3E5NzNfZ3ptZDNrWW9HSmJuNFFYQUpsSHBFbFFaWGNWdWtJMjhuOXlYbGFDTFhJYzVqYUNCMmVnVmJBNUNnckRBQ2JubTdNZk41czBhS0RHUV9VOFNTZGtQSWNpc1ZTV3pyTmVod01PVUhLYlNLRS1WSFlqRU5SSW1lX2ZFSHptdlRXYlVzQ0FCLW5hRnM1UTlIWC16R2x3Z9IBuAFBVV95cUxPMTk2Y2RnZndDMDFaNkhSY0tzVzQyZy1Cc05aNGdlcFViZWFzSWUzRElBMG9HX3NLTmVoOWNOaWY0U09lSnVpU0pLc01UME5JbncxaUs1blJ3dzdRbHVyMUpiUnpMSXM5bGhTQnJXWXBEaTd5WkRXZFNtYkJiTFZ4Z2FhX0dBeC1oZDRncEhValA4REZOc2VURWtTaTEtQ2l6dEZvOEQ0ZXhsZUtickxGZjl1eG9CR3dI?oc=5",
+     "title": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T12:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0IzUUVHRTllRmJZMnlCVHMwT3E5NzNfZ3ptZDNrWW9HSmJuNFFYQUpsSHBFbFFaWGNWdWtJMjhuOXlYbGFDTFhJYzVqYUNCMmVnVmJBNUNnckRBQ2JubTdNZk41czBhS0RHUV9VOFNTZGtQSWNpc1ZTV3pyTmVod01PVUhLYlNLRS1WSFlqRU5SSW1lX2ZFSHptdlRXYlVzQ0FCLW5hRnM1UTlIWC16R2x3Zw?oc=5",
+     "title": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan"
+    }
+   ]
+  },
+  {
    "id": "1ab84cad140c",
    "title": "Keseimbangan Hidup Bos PT Jasa Armada Indonesia Tbk (IPCM): Olahraga dan Keluarga",
    "category": "Kinerja",
@@ -470,30 +501,6 @@
    ]
   },
   {
-   "id": "477be7767f8d",
-   "title": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan",
-   "category": "Kinerja",
-   "tickers": [
-    "RGAS"
-   ],
-   "summary": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan (Foto: dok RGAS)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-12T12:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/kian-santang-rgas-raih-proyek-jargas-rp164-miliar-di-depok-hingga-pasuruan",
-     "title": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-12T12:03:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0IzUUVHRTllRmJZMnlCVHMwT3E5NzNfZ3ptZDNrWW9HSmJuNFFYQUpsSHBFbFFaWGNWdWtJMjhuOXlYbGFDTFhJYzVqYUNCMmVnVmJBNUNnckRBQ2JubTdNZk41czBhS0RHUV9VOFNTZGtQSWNpc1ZTV3pyTmVod01PVUhLYlNLRS1WSFlqRU5SSW1lX2ZFSHptdlRXYlVzQ0FCLW5hRnM1UTlIWC16R2x3Z9IBuAFBVV95cUxPMTk2Y2RnZndDMDFaNkhSY0tzVzQyZy1Cc05aNGdlcFViZWFzSWUzRElBMG9HX3NLTmVoOWNOaWY0U09lSnVpU0pLc01UME5JbncxaUs1blJ3dzdRbHVyMUpiUnpMSXM5bGhTQnJXWXBEaTd5WkRXZFNtYkJiTFZ4Z2FhX0dBeC1oZDRncEhValA4REZOc2VURWtTaTEtQ2l6dEZvOEQ0ZXhsZUtickxGZjl1eG9CR3dI?oc=5",
-     "title": "Kian Santang (RGAS) Raih Proyek Jargas Rp164 Miliar di Depok hingga Pasuruan"
-    }
-   ]
-  },
-  {
    "id": "078dc09354b7",
    "title": "10 Saham yang Rugi Sepekan, Ada FILM hingga FORU",
    "category": "Kinerja",
@@ -512,6 +519,28 @@
      "time": "2026-12-12T11:33:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaU8yX0hUQzl5cDZ0U19PNkJFcFVBbC1XM1VxblF3NHRHM1o3MzE5MkVJNy1DSzhWM3dLX2o2Q3YzSFJVUEI1X21kazF5cEFrenBBOG5ZT0Q3LWl1SWdEdVBRMlkyOU1iYTBzUWNfVFJNR29SaUFKTlN0R2N1U3JPeTFQLVJ4aUFkWXRsbmFYa9IBlAFBVV95cUxOdkJpbF80N01NcUc2UWd6OWxCQjBWblNuOXJfOUFVbEowdk5jU3dpR21HbEE4Sk9hbjVvTUZzMGlYNlI1aUVhRklQU1RPbEppcFNMbVlEblQ3Q1I1bk5nU21xNHFiRFlHQ1d5Skh0eW9ZdmlWYWxSSjFRdFEybGxuSTVETF9mVHZScUNpNDVnaVhXaUV2?oc=5",
      "title": "10 Saham yang Rugi Sepekan, Ada FILM hingga FORU"
+    }
+   ]
+  },
+  {
+   "id": "5cf504d175d2",
+   "title": "Perkuat Integrasi Ekspor-Impor, Dewan Pengarah INSW Fokus 3 Isu Strategis di 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Perkuat Integrasi Ekspor-Impor, Dewan Pengarah INSW Fokus 3 Isu Strategis di 2027. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-13T04:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/perkuat-integrasi-ekspor-impor-dewan-pengarah-insw-fokus-3-isu-strategis-di-2027",
+     "title": "Perkuat Integrasi Ekspor-Impor, Dewan Pengarah INSW Fokus 3 Isu Strategis di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-13T04:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVWhLX0hjQnVXM3Y3OWNYVFNiNTRYS196TjJpMmZtTHI0Y3RmQWh5MzV6ZjVXVkEtVE4xQ1Q5MkhzbkJfNVRJT1V4akRqM2J4cUo3clJCNUcwbkJBWFpyVzE4OHlBdXU1a0piY1dQSmo1QTdZLUdoU0lQTjNRcGFJLWhCNTQ0Z1pzN05kVmNDN2NlVFNLS2x4WXVIaEd6V01ySXBJWDQzb1F4OTc0LVNTdE8wUmpJUE9f0gG-AUFVX3lxTFAxS1BfQUNkRUM3dmcyYUJUVU96bnpKMktHc3U2Sk9WYXF3SmRxRWtGNEFRUE02WUFDeVFTZ29nVG03cjFWWDYxb2hHUTBFblNDYVBVbWMzREF6cENMQmJUYTYzWHFwNWdKMTJEN01tRlQzbnBLNHlCVEFFb2k3R053U0pyb1M5RzkwVGQ0X3BSbmhNX1M0OENLenliRGRpZlFIZ3ZIV2MyMG52a2dNNWVzdkpTREFMSkpjZnVYOEE?oc=5",
+     "title": "Perkuat Integrasi Ekspor-Impor, Dewan Pengarah INSW Fokus 3 Isu Strategis di 2027"
     }
    ]
   },
@@ -1022,24 +1051,6 @@
    ]
   },
   {
-   "id": "0291ee3db130",
-   "title": "BREN Tangkap Peluang Data Center, Kapasitas PLTP Tembus 1.000 MW",
-   "category": "Kinerja",
-   "tickers": [
-    "BREN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-12T06:30:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdlBkZlFiWjFmX09RTW0xVEMzeTBKdUFOa3FFLWpwYTlmVnhhWUZYa0F1ZlpqWG9LcUF1RElZZ3Q0NDNtSTAwX1VlZVJ2Wk9hUVFfakRzQkwxUFNkaGNhWVdERzhoRzgwcUl6NTlob2d2YWNYOUU3VVBudUNpeW9GekZQeU0yTkhQN1N3QThzU1FPNURGYl9Od1ZQRmdlOHh4RWtYRi1lVVlKcXozQlEyakpqZlk?oc=5",
-     "title": "BREN Tangkap Peluang Data Center, Kapasitas PLTP Tembus 1.000 MW"
-    }
-   ]
-  },
-  {
    "id": "666a747be052",
    "title": "Harga Minyak Diprediksi Bertahan US$ 80 per Barel, APBN 2027 Berpotensi Tertekan",
    "category": "Makro",
@@ -1068,22 +1079,6 @@
      "time": "2026-12-13T05:29:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQM3lSN0hWZFJraEVTbG0zczc4Q1RJeFNnd3UwTlFHTVFISXRfYjJIZXhaRVAxVXBQYjA1bDlMMVlpM1g0cFNhSExGQTZ0ZmdtTHZ0dG9HX0ZIbm51VjByVm1lS0hiUnRrT0pVaV9ZS3pJM1l3OUxoY1B4QVowcllYWnNjb1pBcTFJak9jbU5GOA?oc=5",
      "title": "Danantara Cuma Butuh 21 Bulan, Temasek 30 Tahun"
-    }
-   ]
-  },
-  {
-   "id": "5cf504d175d2",
-   "title": "Perkuat Integrasi Ekspor-Impor, Dewan Pengarah INSW Fokus 3 Isu Strategis di 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Perkuat Integrasi Ekspor-Impor, Dewan Pengarah INSW Fokus 3 Isu Strategis di 2027. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-13T04:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/perkuat-integrasi-ekspor-impor-dewan-pengarah-insw-fokus-3-isu-strategis-di-2027",
-     "title": "Perkuat Integrasi Ekspor-Impor, Dewan Pengarah INSW Fokus 3 Isu Strategis di 2027"
     }
    ]
   },
