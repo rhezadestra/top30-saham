@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-12T18:17:36+07:00",
+ "updated": "2026-12-12T18:20:36+07:00",
  "window": {
-  "start": "2026-12-11T18:17:36+07:00",
-  "end": "2026-12-12T18:17:36+07:00",
+  "start": "2026-12-11T18:20:36+07:00",
+  "end": "2026-12-12T18:20:36+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,19 +41,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 96
+   "items": 94
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 65
+   "items": 64
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 36,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 68
+   "items": 67
   },
   "Investor.id": {
    "via": "google",
@@ -284,6 +287,12 @@
      "time": "2026-12-12T15:10:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORk01WU54a3hsUnVuRTNCZExxTXlQMnR4UDA3bG56emJudTBfUklxVnlqdTF3UEhMUW9mRE1QY0dySk1YZjd1RkNISFF5OW9ZTlhXTHNySDJqcnlBaEVsaUdYMHVvNnVvajR5UUtrdHRoTDhIRHJ5dnVSUFE3RnNqLUZnaDdDS2Y4S2UwUkJUOE9OSFJUQTdmUWpERnJkdG45X2lzUGhiWnktUUNmLWRCLWR4ZjNYbEUxV0R3X3pxR0JMY19jV1F6MVVn0gHPAUFVX3lxTE1sZ0hBdzZUMlloSmlMSjBPekpxVG40UWVqZjN1dUdLWGM1aUhSX3lPQ1FUS2laNjVndDQyX1RTVnJpbnJhVm9aLTdhVEtKTFg0ZnRtUHhiR2tFYjhhYmNNTVREc3ZzdUg0OG5HTFNHV0w4YmtYd1FUcEV1ZENZcW5DWVNlcnI1eC0zY1lvaXdJT1ZkRjBxYUdoLWdycWF4cFAzRUJuZDZFZDB5R1hET1hBV3UzQ1FaZHNvX1g0ODhHSFZOQmRaU2ljM2pHWENHWQ?oc=5",
      "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T15:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNT241eTg5WGQ1ZnRINzhRa2dCQXdRNjZGcDFmMjFaY3RrdU1BSXUzYksxRHJwcHlrNUc1Z3hRVzIzR0UtXzk1Sjg0d0xkUFIyOU5YRXkwMk9zV1VMZWZaaC15eUZPdEpLdjg0VWVVY2Q5dDRkMXBHUHhhUWlJblJ4WnN0WEktWGpILUhPWnVxYzkta05PeEx6dUdyWnFYcEVWS19CV3h5T0tZTnZjRm02X1FpUE9iLUdrbndSR285bF9Ld0FfNWJaaWJKeXjSAc8BQVVfeXFMTWxnSEF3NlQyWWhKaUxKME96SnFUbjRRZWpmM3V1R0tYYzVpSFJfeU9DUVRLaVo2NWd0NDJfVFNWcmlucmFWb1otN2FUS0pMWDRmdG1QeGJHa0ViOGFiY01NVERzdnN1SDQ4bkdMU0dXTDhia1h3UVRwRXVkQ1lxbkNZU2VycjV4LTNjWW9pd0lPVmRGMHFhR2gtZ3JxYXhwUDNFQm5kNkVkMHlHWERPWEFXdTNDUVpkc29fWDQ4OEdIVk5CZFpTaWMzakdYQ0dZ?oc=5",
+     "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
     }
    ]
   },
@@ -448,6 +457,30 @@
      "time": "2026-12-11T18:50:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOb1E4VjNkN2F0MWZGYjh3WG1tNWlzS2NjM05pLWFfbDVRcmZmajM1UVhwQ3RTaGkzNmdrbmRuX0t0cW5HQ3NtaVc0NnVsSzJQbnlYRUFka2pRU19oSnpmd2hEYWYyTDFQeEZBZExkZTRWMmZnRUdxQTAxNS1tWnhocTRkZ3V6M0VqaE5EMzVILXlNXzRYVDRydl9WQlBhYWhYR0J4YWM4NlVBMWk5aVdqVU9BVlrSAbcBQVVfeXFMTmVNVV9hM3ZNMF9mWVY5ZG1xdUdkYkliS0NUY281b2xOZHlKeUpNSnlpd0oxT2lZdEZMeFRwOHg2NFJQQ2xYcUxtanZTVWFhdlhjRGRMQWRiTEhmQTh4UzU3STBzRXUzODJOQVhPeWFHTWt4VExSVjFNQ3dsalI0VUdkMmxWdGdYbUNla0N6X1dSX29qRGt3SVdKbmJQZGFkYzYxTlAyNV8yV3NXZlJYVU4yd1dQclQ4?oc=5",
      "title": "Shopee-Kemendag Bantu Digitalisasi 100 UMKM Desa hingga Akses Gratis Ekspor"
+    }
+   ]
+  },
+  {
+   "id": "7ceee8c263ed",
+   "title": "Investor Malaysia Batal Akuisisi Agro Bahari (UDNG), Ini Alasannya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UDNG"
+   ],
+   "summary": "Investor Malaysia Batal Akuisisi Agro Bahari (UDNG), Ini Alasannya (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T17:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/investor-malaysia-batal-akuisisi-agro-bahari-udng-ini-alasannya",
+     "title": "Investor Malaysia Batal Akuisisi Agro Bahari (UDNG), Ini Alasannya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T17:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSFg5QmhqX2IyNndKejVhU2JfZVFXQUtQMEhqdDR3Z0tiYXBtWHl2QkxXZW5WdE5aNi0zX2ZiNXlEZ01nblRSRDVYRTFocTEwNlZOdU9yTlE3c3ByU2V2YTQtcUx4XzdwSEtuOV9DMDRtM3V4Qm5CclFfdjc5dDRWTllCWjJVWURTQWR1cGgyWE9RR0dXZFRxcnVPLWN6X0JZdjlkSdIBqgFBVV95cUxNWmVpakpaQkRqc0w3bGZFdkdRdDNnc1VwQmV0QUxCS1ZoMW9mUnB0dlAxMzFwb3FRLW1jQmNDR3pnS3NIRWZ4b3VsSkhlY1pUQmNNNk9fajNabjR2aTFocXBvaEUwa0xmOElFYk1tZWk2TXVhUnR3UlNIZzF5WWlaTDZKTnRQSFhqdGE2TG9FTFRwVGtvVDYyeUxIR2l6WjI5MGxqMEdCZEt3Zw?oc=5",
+     "title": "Investor Malaysia Batal Akuisisi Agro Bahari (UDNG), Ini Alasannya"
     }
    ]
   },
@@ -722,46 +755,6 @@
      "time": "2026-12-11T19:29:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOS1Q2R3BkNmgyZnFDV0NTTWhzbEpvRTk4UGNWcjh4d0k2RURjT2hSVDVUX0o2RV9tcjZLTGpzd0RWUl9pbjV0c2xfeEFzOWFJWExzQUNCN3B4Z2Y5X2VJbW1wWXZMWG9XUVVSWFFUazBZbUllOXZsQ1JfM3RRSjc5U2Rqbi1iRngxa1JYbVpZQkZPcjBWNmZiNTZvMV9RX0NRSzdwN2ZPM3JjUUlDM0hLdXR4akN3RlMxd3BlUVh3YTJNc2ZNd0YyX0lMZ2LSAdIBQVVfeXFMUEZSa2R1SDNSMlJlVEV2RDNVNUIxWWNfTW5vTWZCZGhsc1NjOWZ2cFo3YXdrTlBEcHdfY1dFT3ZkUEJ5akZacVlfNWdEMDMzNmZNUXVTajNJeG1raFl1MGRNRDJ6S2FkcUlYOHJxVlczV01Tb2RGbXlwRVNEek9wRm4xcFltSjc2WFZKbTZRQXN0OEh6aF9lRHVDX3NPM0dtZ2c1N0RmLVdqTU5sV3lTZ0pPZjYyZm1QZjI5UUdBRmtseHZHbDZaOFFJTWNrTUhpMUpB?oc=5",
      "title": "Dorong Investasi, SKK Migas Soroti Eksplorasi Terbesar Dua Dekade di Forum Energy Council London"
-    }
-   ]
-  },
-  {
-   "id": "018772378c70",
-   "title": "Tantangan Emiten Semen Masih Berat, Simak Prospeknya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T18:18:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbFZPSHVhTlpEdnNBR0JGT0F5cEVaZXg4cW5ielozUTcxZW12LUdndzNDSDU0U1htT0lMVC1yUTFCWnJZeEFzWnFmNV9PTUpxaTJSbHV6Qmo4bXZWaUNaQTV4ZkxMWVR2VUtXRUd6X0lEWDJNcElUeVFsUDVfcURlWGFwNGZ2TVBIMEZsVTBCNXTSAYgBQVVfeXFMTkJzZVlGWUEzSmxiandIRXRNdDZTdTN5NHcxdFpRb3Vma3VZczg3dHlQTlpmWDdMaF9qclJXZmQwS0dXR1JtbXdnRzJxdnhfcnlQLVV0clNEbk95ZlZxczR2MDdtVk82amlyc3ktZ3JmMGU0TTBDb2VCY1BGemhlcV95RktXNmtyVw?oc=5",
-     "title": "Tantangan Emiten Semen Masih Berat, Simak Prospeknya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T18:18:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTXZuYWVSVmZvWldlV2t3TVNQRnpRWDRIVGZ6ZmhUUzFZTC1RN1hRSm9zR0NBLVBKcWFaaU9QdVBQQkkycF9wUFc5X1NZNnpmbWN2UUZNVGhBb2ZsWElzN2k0eDZiMHFta3JpWmJRbjM2OTZHMDk3X3hJaDFzaURUY0NzSTJTU2llcXVnS3k3b3h2RUVsRUdtd3h3R3J6bUNTemlxaHJISmZFQTA?oc=5",
-     "title": "Tantangan Emiten Semen Masih Berat, Simak Prospeknya"
-    }
-   ]
-  },
-  {
-   "id": "7ceee8c263ed",
-   "title": "Investor Malaysia Batal Akuisisi Agro Bahari (UDNG), Ini Alasannya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UDNG"
-   ],
-   "summary": "Investor Malaysia Batal Akuisisi Agro Bahari (UDNG), Ini Alasannya (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-12T17:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/investor-malaysia-batal-akuisisi-agro-bahari-udng-ini-alasannya",
-     "title": "Investor Malaysia Batal Akuisisi Agro Bahari (UDNG), Ini Alasannya"
     }
    ]
   },
@@ -1134,6 +1127,22 @@
      "time": "2026-12-12T17:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNTg1Vi02c0g0SE9MVmtrNGZ4NFlyaHk5bmJSSnlvMlhibnk3djVWZXBTbHBmQUthd0hWcWgwbE91RWx6OEdzN2l6S1g5bEo3SW5Bby03MlhkeXh1TWFmQkRmTF9YSkk4b0xDRTFlekZzU2E4ZXVIOC1xTFloUkcyejZR?oc=5",
      "title": "Bocoran Terbaru Proyek DME Bukit Asam (PTBA)"
+    }
+   ]
+  },
+  {
+   "id": "aa94aa039902",
+   "title": "Wall Street Pekan Depan: Investor Cermati Kinerja Perusahaan Teknologi hingga Konsumer",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T17:29:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWFYzNHdBa20wTE5EZHJXemNJX3EwcWRzT1ZIbi11QVRlYi1qS2J1bGJVWEhBV3pHbE1yc3VMcUNRcDhKSzlWRFJrenVaRU9XTzF1aGZpcm9SbXM3SzkwWUNGbUEtcUFFV21udklvOUJvRjFnTUpqQXFXMUpwVEJGUFRHMFNIU3JmMVktU2hUaXZGYmExbVVYd1VuelJfUFpLQmNlblhQRElzX1BMU2tDOHJncWx3bHVMelE3TVJMYl9aUdIBxwFBVV95cUxOQWZYSWdITDZQRUtMN1BsRVZsRDlRdTNTeHE5Yzd5VVFVQ2FSTlhJVGRPd2w3TGZqcXBVbnlhdEpFNndQeTF1dzRMdkpiRGFrU2VxRVY3cWdTR0xkNkFVbDJwaVFwRnFZVHlGenllUEZIVHVucllvNXdxcGQ4Slp5TDFnbFpPR3lSbFZhV3ZveTRWNWJ4NGdCd0FIb3VjRHN1dTJtOUstX3g0UDZIc2xmUkZJX1JDOTdBZGQ4NnlMUHNzY190ejk0?oc=5",
+     "title": "Wall Street Pekan Depan: Investor Cermati Kinerja Perusahaan Teknologi hingga Konsumer"
     }
    ]
   },
@@ -2113,22 +2122,6 @@
      "time": "2026-12-11T18:25:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMmxRQ1ZaTkQ5NFU3NkxDdmNtS2RTVGs2MnR3S3dSS2x5RDVYZlREZUZPX0N0c2otcGdSeXFaU05TUHV5Z3NHQ0pTUnMxT283dmJ6a0l3SGM0d3dwamdNeXZHajBqczdRQTlpcmMtNXRFVDdaSWctWWZKREhBWW43S2Nka1lXQ3czUHFaMWdPbld1N2VLYUZCUllBOFIzZng1aDZSeUhYVlB2bzhnZnJGRUlacjdWQQ?oc=5",
      "title": "Impor Bijih Nikel Berpotensi Naik pada 2027, Begini Respons ESDM"
-    }
-   ]
-  },
-  {
-   "id": "9b3445868184",
-   "title": "Kemenhub Gratiskan Tarif Penyeberangan Truk Jawa-Bali saat Nataru",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-11T18:18:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQmhVRkF4WVRtb2NuRDJQaUhLN2RiaTdtbm9xODdkQ1hwM0NzZGZfSmtsVVRFdWh6ZE16bDJ1UzVfajR4Rm5qTC04NFhXU0pNNEQ5eHJmWEp0YUJEQ01QN3htWW45UzJZbXd1RlM4aXdkNGk2VkVTUUotTWNJT1JuYUdvWUtBajVyRVhlQnBBZnhBTWQ3Y0M4dldNTWd2ZFdOVFVURE5xZll1ZzhHcDFLWllOekZkeTl4?oc=5",
-     "title": "Kemenhub Gratiskan Tarif Penyeberangan Truk Jawa-Bali saat Nataru"
     }
    ]
   }
