@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-12T09:59:26+07:00",
+ "updated": "2026-12-12T10:02:26+07:00",
  "window": {
-  "start": "2026-12-11T09:59:26+07:00",
-  "end": "2026-12-12T09:59:26+07:00",
+  "start": "2026-12-11T10:02:26+07:00",
+  "end": "2026-12-12T10:02:26+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 169
+   "items": 142,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 106
+   "items": 107
   },
   "Investor.id": {
    "via": "google",
-   "items": 127
+   "items": 128
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -340,8 +343,8 @@
    "tickers": [
     "BREN"
    ],
-   "summary": "",
-   "summaryFrom": null,
+   "summary": "PT Barito Renewables Energy Tbk. (BREN) tengah memproses pengembangan proyek panas bumi di wilayah kerja Hamiding, Maluku Utara.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
      "media": "Bisnis",
@@ -360,6 +363,46 @@
      "time": "2026-12-12T07:43:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUtySU9ucWhRR2QtYXFOTkNNNUZyTkYxSjJFX3R6UlpSQXVscDlBRUN1Y2dCT3NlOFhlMDhPWGNqNllFdjlsbDRicEpwWG5EU2FZdmdNaThrUEp5ZTN6bmVydjZHQWFZRE1qSEFFSGVUM1VmaUJfUmtGS212eWY3a0ZKel9td2xydlE?oc=5",
      "title": "BREN Makin Dekat Capai Kapasitas Panas Bumi 1 GW"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-12T10:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130479/bren-bicara-soal-ekspansi-usaha-dan-aturan-float-15",
+     "title": "BREN Bicara Soal Ekspansi Usaha dan Aturan Float 15%"
+    }
+   ]
+  },
+  {
+   "id": "0e370d6b9063",
+   "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T15:56:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONzhiTTlEMjJlSUFUZTlkbi1lRXR5RTJzRWJVUXdvZ3BnV0NLSlY3WDFZMkFIdmZHaWwyN0NsRmNNRnVtYzRvUUxpM0VjYVlSYlBqMVM3amloVlgyQng1ZEdTVHlHOXZNai1mRmhfT2ZfYWdkd2g4S21rUHk4ajdzbDhCamRMemtqSzhZUXZuRlVmVVg1RUltVG1jWjBEVlptdWpQNlY1anZwRGxfU3Z2S1FUWjBwUdIBrgFBVV95cUxNcG40cUNTemttd25lOGk2eHgwa2Zld05rR3JrVW5wMFNKYjFJaWlxd25yQ2J0M3RhazRiUGV1QVVURE9ab2stUHk4azFMenRWMFdMTm9ibWxKQ2FOU3VFVEwxeDV3TGloaUM1Vm9pYk1PY1RtNGxOQW93MTZvRGZqOElUb3ZoVE1SUUlRSWlqb0ZqZGZadHkyU0hrZHhNOC03Z29vQTl1bnFTN3BvRWc?oc=5",
+     "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-11T15:56:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdkhfakw0c2w2dWlhZHZBV2VPUjVnMjNwc19ZREtaRWJBYUMwRFNTMXhZQjRNdkVTempmdzBmbWJEMmQ3QzVlZEx2S2o0TlMwbUtOREs4Z2J0TDhJbzdiazI4MWVtaGJ2M3QwaERCbHI1amY2VFA1dUl2NThUVFRuRmZCem4tcklZVk9oSkVuVThuUTB4dFRUd01tV3A1X1dXcEpobEx4N1BzaUFmSC1hNnFJQjl6U2hIX1VGRkQ3WdIBrgFBVV95cUxNcG40cUNTemttd25lOGk2eHgwa2Zld05rR3JrVW5wMFNKYjFJaWlxd25yQ2J0M3RhazRiUGV1QVVURE9ab2stUHk4azFMenRWMFdMTm9ibWxKQ2FOU3VFVEwxeDV3TGloaUM1Vm9pYk1PY1RtNGxOQW93MTZvRGZqOElUb3ZoVE1SUUlRSWlqb0ZqZGZadHkyU0hrZHhNOC03Z29vQTl1bnFTN3BvRWc?oc=5",
+     "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-12T06:00:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcTRsaTVxa2Z1a29FX1BLeTFPUGRhSFFqaGVJY0RTd3k5UllIM1h3UXJnYzZVMnE4dms3cWwtdWloeTRtdjJLMHJVZngtU0JmZ1U4Z1BHeERtMnBCYlpDS0E1ZEFSNWVjZzd1NldMd3VwUkZPNDVWa253WXRDVEl4WmNZeENxY2VoZlBMRy02SjI0Q0JjanY4Uk9hYWUzWGhnYUwwMnhHemg0ak3SAaMBQVVfeXFMTmVOaDk2c0I4aVBUSlFibzVScElLS2E5ZEdzV1RBMVIyc21VbE9lTUxjRk51Q0owbzRJcjgtTFZpd0ZZdkRCWmFxOEFwS0lFVkVWc0lySG12NGxnSlI4LXdvclZHUUVlZUhoRjhWYWdsc0o3N0NfWHpSeHpZVEV2b1Z2djVUYlZ3eERzTnh4MnBmYzVaU09kb3NMWTJHaEdqZXBYVQ?oc=5",
+     "title": "Berburu Dividen Akhir Tahun? Cek Tujuh Saham dengan Cum Date Pekan Depan"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-12T09:56:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPX3k3TWVuUXZuYkVTcUQ1SGpvUWpOWHpON0MyYngzTVoyYm1iVFlsR19ncEZUZmIzdTA2RGFoSUpZdk82M2xXckZqYU9SaEw4TW9vajhRXzBONE5Vb3NOMUt5c053Q0REYkM4Z1hxRlNNQU1sQkY5eFh2WktCRmVZZQ?oc=5",
+     "title": "Siap-siap Cum Dividen 8 Emiten Pekan Depan"
     }
    ]
   },
@@ -662,34 +705,6 @@
      "time": "2026-12-11T17:42:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261211172859-17-793432/ajaib-gandeng-icex-bidik-akses-saham-ri-ke-investor-global",
      "title": "Ajaib Gandeng ICEx, Bidik Akses Saham RI ke Investor Global"
-    }
-   ]
-  },
-  {
-   "id": "0e370d6b9063",
-   "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T15:56:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONzhiTTlEMjJlSUFUZTlkbi1lRXR5RTJzRWJVUXdvZ3BnV0NLSlY3WDFZMkFIdmZHaWwyN0NsRmNNRnVtYzRvUUxpM0VjYVlSYlBqMVM3amloVlgyQng1ZEdTVHlHOXZNai1mRmhfT2ZfYWdkd2g4S21rUHk4ajdzbDhCamRMemtqSzhZUXZuRlVmVVg1RUltVG1jWjBEVlptdWpQNlY1anZwRGxfU3Z2S1FUWjBwUdIBrgFBVV95cUxNcG40cUNTemttd25lOGk2eHgwa2Zld05rR3JrVW5wMFNKYjFJaWlxd25yQ2J0M3RhazRiUGV1QVVURE9ab2stUHk4azFMenRWMFdMTm9ibWxKQ2FOU3VFVEwxeDV3TGloaUM1Vm9pYk1PY1RtNGxOQW93MTZvRGZqOElUb3ZoVE1SUUlRSWlqb0ZqZGZadHkyU0hrZHhNOC03Z29vQTl1bnFTN3BvRWc?oc=5",
-     "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-11T15:56:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdkhfakw0c2w2dWlhZHZBV2VPUjVnMjNwc19ZREtaRWJBYUMwRFNTMXhZQjRNdkVTempmdzBmbWJEMmQ3QzVlZEx2S2o0TlMwbUtOREs4Z2J0TDhJbzdiazI4MWVtaGJ2M3QwaERCbHI1amY2VFA1dUl2NThUVFRuRmZCem4tcklZVk9oSkVuVThuUTB4dFRUd01tV3A1X1dXcEpobEx4N1BzaUFmSC1hNnFJQjl6U2hIX1VGRkQ3WdIBrgFBVV95cUxNcG40cUNTemttd25lOGk2eHgwa2Zld05rR3JrVW5wMFNKYjFJaWlxd25yQ2J0M3RhazRiUGV1QVVURE9ab2stUHk4azFMenRWMFdMTm9ibWxKQ2FOU3VFVEwxeDV3TGloaUM1Vm9pYk1PY1RtNGxOQW93MTZvRGZqOElUb3ZoVE1SUUlRSWlqb0ZqZGZadHkyU0hrZHhNOC03Z29vQTl1bnFTN3BvRWc?oc=5",
-     "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-12T06:00:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcTRsaTVxa2Z1a29FX1BLeTFPUGRhSFFqaGVJY0RTd3k5UllIM1h3UXJnYzZVMnE4dms3cWwtdWloeTRtdjJLMHJVZngtU0JmZ1U4Z1BHeERtMnBCYlpDS0E1ZEFSNWVjZzd1NldMd3VwUkZPNDVWa253WXRDVEl4WmNZeENxY2VoZlBMRy02SjI0Q0JjanY4Uk9hYWUzWGhnYUwwMnhHemg0ak3SAaMBQVVfeXFMTmVOaDk2c0I4aVBUSlFibzVScElLS2E5ZEdzV1RBMVIyc21VbE9lTUxjRk51Q0owbzRJcjgtTFZpd0ZZdkRCWmFxOEFwS0lFVkVWc0lySG12NGxnSlI4LXdvclZHUUVlZUhoRjhWYWdsc0o3N0NfWHpSeHpZVEV2b1Z2djVUYlZ3eERzTnh4MnBmYzVaU09kb3NMWTJHaEdqZXBYVQ?oc=5",
-     "title": "Berburu Dividen Akhir Tahun? Cek Tujuh Saham dengan Cum Date Pekan Depan"
     }
    ]
   },
@@ -3348,22 +3363,6 @@
      "time": "2026-12-11T10:02:49+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261211095716-17-793179/jelang-pemilihan-wapres-saham-milik-amran-sulaiman-terbang",
      "title": "Jelang Pemilihan Wapres, Saham Milik Amran Sulaiman Terbang"
-    }
-   ]
-  },
-  {
-   "id": "d6c4f56d53a4",
-   "title": "Otoritas Pasar Modal Memburu UBO",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-11T10:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ieTktZXAtc0dqTTVQWlJnUUFmMjI5b0pLc3QtZU1lUTh1SFozV3huRzR2b25KMFE5NW1SUE9WS0ZCaW45VWs2bFZZdWU1VjQtOTRUSEswaGlyZ2hURjFLV1d5cEhkLVJiZkswanNyb21vTWZz?oc=5",
-     "title": "Otoritas Pasar Modal Memburu UBO"
     }
    ]
   }
