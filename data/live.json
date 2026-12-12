@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-12T08:13:05+07:00",
+ "updated": "2026-12-12T08:16:05+07:00",
  "window": {
-  "start": "2026-12-11T08:13:05+07:00",
-  "end": "2026-12-12T08:13:05+07:00",
+  "start": "2026-12-11T08:16:05+07:00",
+  "end": "2026-12-12T08:16:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 168
+   "items": 109,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -1633,22 +1637,6 @@
      "time": "2026-12-11T08:30:17+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261211080928-17-793130/delisting-marak-tapi-ipo-makin-langka-di-2026-ada-apa",
      "title": "Delisting Marak, Tapi IPO Makin Langka di 2026, Ada Apa?"
-    }
-   ]
-  },
-  {
-   "id": "2c97d0a81108",
-   "title": "Perkuat Ekspansi Bisnis Donat, FORE Bangun Central Kitchen di BSD",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "PT Fore Kopi Indonesia Tbk (FORE) meresmikan dapur produksi terpusat Fore Donut di Kawasan Industri Taman Tekno BSD City, Tangerang Selatan. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-11T08:15:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-ekspansi-bisnis-donat-fore-bangun-central-kitchen-di-bsd",
-     "title": "Perkuat Ekspansi Bisnis Donat, FORE Bangun Central Kitchen di BSD"
     }
    ]
   },
