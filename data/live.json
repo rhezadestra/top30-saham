@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-12T11:12:08+07:00",
+ "updated": "2026-12-12T11:21:08+07:00",
  "window": {
-  "start": "2026-12-11T11:12:08+07:00",
-  "end": "2026-12-12T11:12:08+07:00",
+  "start": "2026-12-11T11:21:08+07:00",
+  "end": "2026-12-12T11:21:08+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 166
+   "items": 127,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -612,6 +615,28 @@
      "time": "2026-12-11T15:52:59+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261211154931-17-793370/amran-sulaiman-sah-jadi-wapres-saham-bayan--byan--tiba-tiba-anjlok",
      "title": "Amran Sulaiman Sah Jadi Wapres, Saham Bayan (BYAN) Tiba-Tiba Anjlok"
+    }
+   ]
+  },
+  {
+   "id": "1faa0ae88857",
+   "title": "Lewat Mandiri Mikro Fest 2026, Bank Mandiri Dampingi UMKM Naik Kelas di 5 Kota Besar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-12T09:01:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeWVrdi1tSHdEWkpWdzNzMVJ1V3ZZWUdJWUVUMnZ5NDBKNUh5S1B4eDBtLVVOanZrSVFFZHZ3TUxOQ0o0a0VrM0lYYTRHU0pKYkpHeXRwUV96NmRyd1ltelBHMTRUOV8wWU1RemRsc0Q2SWlRb3FNRzNXek1RRzZ3aEd4LWJGUGFZcHNmYlkzY2xNY0RMNURnUmllOEJoa09BUmdWTmdsbHVaUlFGR1k0cjgydE5ZVU5BOUHSAbMBQVVfeXFMTk5HQlVvTXAyZlpVdElPX2psS09UcDVpWVZHcGVhU3ZpX1Z4VnBCay1ySlFhLTBTVGxyazRWcnVJdHE2b0JaMVFnMG1vN0JheW04LVNrTTJSUkZOQ1JFSHF6OUhJSFdSVEQyNXItandHX2hKdXdCdEs5R1NQdURuTDh3MnE5ck82MWlsRmJqb2ZobVloa3dGZ25wVWxyaUh5UlYzTGhpVjEwNjlDWXptWW54UWc?oc=5",
+     "title": "Lewat Mandiri Mikro Fest 2026, Bank Mandiri Dampingi UMKM Naik Kelas di 5 Kota Besar"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-12T10:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOek9vdnRWYkRHeGU2Z1QzSXZhSDRuQUV0eUlkQS02TDRBalo4bVNjUjRzZVFzTkx3aXZLRmxGenhseWtlUzdCTXZBWWRvQ2dSMGEwaXNDaDhJX0NYdC1pRnhWRU0wUFJsd2J2YzRsZTh1OGRCVG5yRk5YSTd3cjdJOGV6WFdXRHRsT1B5UUxrVHQtU2dPVGFiSk05d0FNem5IODdUSF9aUnlFNGFVVHdiZWN4anhuSmM?oc=5",
+     "title": "Lewat Mandiri Mikro Fest 2026, Bank Mandiri Dampingi Pelaku Usaha Mikro Naik Kelas"
     }
    ]
   },
@@ -1681,6 +1706,22 @@
    ]
   },
   {
+   "id": "e5d9eaf83ca7",
+   "title": "Berikut Aplikasi Saham dan Investasi Legal yang Terdaftar di OJK 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-12T11:01:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQd1dJZE9zd0pudnIyVk00QWo2RUY4YTJLWTdrMHFvY25FVXhOUF9IWWJpQzBoOV9nSVF6cWl2MTR6N2pzbG5EM3d3VDBFaTkxVnR6ZVE5OTVqdVYxSThxSm9ydFpCRmRxdXJmckt1bGlrcVl0LVZReVhaTFdXQmx5Mmx5OGl4U3hvMS1BUTZ3Y25FMERzNWdhQ3AtNU5sS3Bad2VqUjJnYlbSAaABQVVfeXFMTkpfU0lKRV9HMHltekNuZjk3THY1clMyXzFtMDdkRWFSZDREa2tidUd5VGxaUi1WdFNkVDFiQkdXRGVacXZMOHlVakxaSkdmakJlTFNQX3Y5R280UWU2V3p0WFlubF9pTXFHYlloYm5iZF9nTFhxUEdXT3JqUlZHMWEwUkRyMFUxZWR1VXY3TkxMUTVoaGRwWEpsUFJJZ2FHNg?oc=5",
+     "title": "Berikut Aplikasi Saham dan Investasi Legal yang Terdaftar di OJK 2026"
+    }
+   ]
+  },
+  {
    "id": "17ab8286ed52",
    "title": "OJK Catat Pembiayaan Perbankan Syariah Tumbuh 11,95 Persen per Oktober 2026",
    "category": "Regulasi",
@@ -1933,6 +1974,24 @@
      "time": "2026-12-11T11:44:05+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPelBMRlZEbVlrMEI2YTA4VVdYNGdvT2pCX1pMN0t1QzA0dVNvTVM5cl9VbzZYYkRqTkJkeElSdW4tOXBieVdNWkZZS2VwbnhYejc2aHdnY2cwYVB6dExYaHVPNlJ5X01acnBBcjIzWTZjVmdUTlBCMC1mSjBPaklnN1NQR1Zqb19xQTNaVmpyWWw2WHpIM1hDYXNEMjFkcXkxR0xZ?oc=5",
      "title": "BEI Suspensi 5 Emiten Imbas Akali Aturan Free Float"
+    }
+   ]
+  },
+  {
+   "id": "baf076aba168",
+   "title": "Penjualan Mobil Astra (ASII) Naik 11,6% per November 2026",
+   "category": "Kinerja",
+   "tickers": [
+    "ASII"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-12T11:18:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcllJbW9LMTlzRlk4c1JFcUpxS0x4dGs4Sk5DaDB1UmY3X21KVzRzZThwTmM2M0hHRlRUTWpWb1JfMVQ4ZTNBUzdCWGFLUC1yRjdpc0p5Q0t3blN4blpzVV9DREdtSlM4aGF2V2lVYUNGTW5GblQ0NkNrUEh2UW9MRVhxSXVpZXBpZzNYYWdub01yUEJmWmhpbkNQdkIyMjZsbkVCYnRoQUo?oc=5",
+     "title": "Penjualan Mobil Astra (ASII) Naik 11,6% per November 2026"
     }
    ]
   },
@@ -2370,22 +2429,6 @@
      "time": "2026-12-12T09:28:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPak1JTU9hYmpiOHpXaEs2Sm0yZ1plZTdiS2lqam5VaHluRGNseFdVNG50LVpLOW1tUmM5MF9IU2QtQ0RWNVRaMTctdWhzLXVNLUFWTGFJRl9BbnpjdE1tNDhGakFkS1FjVUN0V2pkVTU5aFFfdkR5MFk0a3lPZV91X09kM1BfSWdOWFdGMFNPclI2X2NUbTNNTUtITXFSc3pUUkNUSmlPMnItRnpnMkd5U29YV1N6TldXOE1XWExLTWd3UnJlVG5JeVUwZw?oc=5",
      "title": "Pusat Finansial (PFII) di Bali Belum Siap, Pemerintah Lirik Prospek di Batam-Bintan"
-    }
-   ]
-  },
-  {
-   "id": "1faa0ae88857",
-   "title": "Lewat Mandiri Mikro Fest 2026, Bank Mandiri Dampingi UMKM Naik Kelas di 5 Kota Besar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-12T09:01:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeWVrdi1tSHdEWkpWdzNzMVJ1V3ZZWUdJWUVUMnZ5NDBKNUh5S1B4eDBtLVVOanZrSVFFZHZ3TUxOQ0o0a0VrM0lYYTRHU0pKYkpHeXRwUV96NmRyd1ltelBHMTRUOV8wWU1RemRsc0Q2SWlRb3FNRzNXek1RRzZ3aEd4LWJGUGFZcHNmYlkzY2xNY0RMNURnUmllOEJoa09BUmdWTmdsbHVaUlFGR1k0cjgydE5ZVU5BOUHSAbMBQVVfeXFMTk5HQlVvTXAyZlpVdElPX2psS09UcDVpWVZHcGVhU3ZpX1Z4VnBCay1ySlFhLTBTVGxyazRWcnVJdHE2b0JaMVFnMG1vN0JheW04LVNrTTJSUkZOQ1JFSHF6OUhJSFdSVEQyNXItandHX2hKdXdCdEs5R1NQdURuTDh3MnE5ck82MWlsRmJqb2ZobVloa3dGZ25wVWxyaUh5UlYzTGhpVjEwNjlDWXptWW54UWc?oc=5",
-     "title": "Lewat Mandiri Mikro Fest 2026, Bank Mandiri Dampingi UMKM Naik Kelas di 5 Kota Besar"
     }
    ]
   },
