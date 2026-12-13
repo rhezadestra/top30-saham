@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-13T19:17:57+07:00",
+ "updated": "2026-12-13T19:20:56+07:00",
  "window": {
-  "start": "2026-12-12T19:17:57+07:00",
-  "end": "2026-12-13T19:17:57+07:00",
+  "start": "2026-12-12T19:20:56+07:00",
+  "end": "2026-12-13T19:20:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 76
+   "items": 64,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 31
+   "items": 23,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 61
+   "items": 62
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -366,6 +372,24 @@
      "time": "2026-12-13T09:08:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPd2FZOHFzRXd0TFBDdUprMnNRM0dacHBhU01tUHZTMFJXWWkwUDEyd1NvTXNFd240Y2dnRDRhcE02ZGJoRWdLU2lTMFlVR21XbnZJNDQtQjQ2LV9VdmoxTEJjdVBJaFBtbzNNUm9DbUU4STBwVkt2RnQyeFZyZ1VqaExwZDAzZzdDV2VUUEdCWktvWlJ4N3pSVnpkWDRadlJ4VXJuRWpCYXFEZmp4YWxQczhHLTlMY2JVRks3MThGWENUdkNvcXpIMWFzNNIB0AFBVV95cUxORzhkVmhzWEpDQUpsQUhpSDB5UXI3X1lacHRkZlhOVm5oSVh5YlF4NzAtOGpRalhXdm1aYi12UFJKbFVTVC1KNC1vdVZ4MkV2RlB2VnJXSkJpam9GUWY5ajJaZmZWSjJzR3Uwbzc2NEdlRTBybmVtQUQ0Z3JsRUdlNmNUWFM4dVRwWmNpTVI4eXpkdldXRW5DbUhPRTFVeGs0Z0VpUm5pRG0wSW5pNkhEV0RpZFdJNTNoeV85UUlOMGVGWHhTZWlHRzJxZ0FRRE9D?oc=5",
      "title": "MarketVector Depak 6 Saham Indonesia dari Indeks MVIDX, Bobot Saham di GDX dan GDXJ Dipangkas"
+    }
+   ]
+  },
+  {
+   "id": "13b0d4ce70b5",
+   "title": "Giliran BBRI Diserang JP Morgan, padahal Dividennya Gurih",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-13T19:17:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQnhYVWh3VjNiR3FhcHVSLXYxNkZjWkJoLU5TMHczVm1MaGM1YmllYmZEcTVZVjdXQWR0OVR3WnNMQ2ZrWUdhOUxoeFhCWUJyV3RQdE1xTDRZbDNlU1p0SHQ3cUdxVG11MEdHNVU5NEdUSHRBenN4WTJFbi1YWU5sNVUzaklEU1U0UC15bVVtZjB5U3c2eFE?oc=5",
+     "title": "Giliran BBRI Diserang JP Morgan, padahal Dividennya Gurih"
     }
    ]
   },
@@ -1330,22 +1354,6 @@
      "time": "2026-12-12T20:29:56+07:00",
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWW9SU1JUM1ZxOVctUlVwRWhUTGk0R0N6QVVnUTdJLUpfdl9aQllJbU1ITF8wZnlYUXI1c2NaYWRlSi04UUxsRzZhdExZbGMtbGh1bzVPaWUxOGFkalRnb29LRGt4VmdxV3lMVDdRUHZRM1d4Wjd1bmVzdFhIOW5IOVRxVWsybEw4OTlvanVzSVoxSlAyMEdTcjJ5TmdMSnExSUxxQWY3U1BadHhNQ09zcU9pb2kxamlZek5IS1lFQQ?oc=5",
      "title": "Pengusaha Waswas Kenaikan UMP 2027 Picu Inflasi, Jabar dan Bali Disorot"
-    }
-   ]
-  },
-  {
-   "id": "2c4aa5875052",
-   "title": "Batu Bara RI Tak Cuma Dibakar, Pemerintah Bidik Banyak Produk Turunan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-12T19:18:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVHhaWTdTa0RkT2pzZWN3TXU1WWJPVHZ4Z0NLRS1jbDRhNDQ1NFAwNVJzaVB4Rm1ES2s2U2NMdHJCZ2dxYVVWMkY4V2Nzd3hvZmxQRGFkS2N0bk41SmdFNzNORzZCb2tGMHJwZFVlem9QQk1YQ0ppcXJYRHJ6em42OE9WTTdBRTE3bkF4dHhBODFPVkN4VHRaQ1puVGlHWnU3N0N0WW5Zcw?oc=5",
-     "title": "Batu Bara RI Tak Cuma Dibakar, Pemerintah Bidik Banyak Produk Turunan"
     }
    ]
   }
