@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-14T01:55:46+07:00",
+ "updated": "2026-12-14T02:01:47+07:00",
  "window": {
-  "start": "2026-12-13T01:55:46+07:00",
-  "end": "2026-12-14T01:55:46+07:00",
+  "start": "2026-12-13T02:01:47+07:00",
+  "end": "2026-12-14T02:01:47+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 99
+   "items": 83,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,14 +60,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 24,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 47
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 53
+   "items": 52
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -1132,6 +1132,22 @@
      "time": "2026-12-13T07:02:00+07:00",
      "url": "https://www.idxchannel.com/technology/openai-luncurkan-model-ai-gpt-63-astra-di-tengah-lesunya-pendapatan",
      "title": "OpenAI Luncurkan Model AI GPT-6.3 Astra di Tengah Lesunya Pendapatan"
+    }
+   ]
+  },
+  {
+   "id": "9db8d9db0295",
+   "title": "Perang Iran Perparah Krisis Energi di Tengah Klaim AS Hentikan Ekspor Minyak ke China",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Perang Iran Perparah Krisis Energi di Tengah Klaim AS Hentikan Ekspor Minyak ke China. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T02:00:00+07:00",
+     "url": "https://www.idxchannel.com/news/perang-iran-perparah-krisis-energi-di-tengah-klaim-as-hentikan-ekspor-minyak-ke-china",
+     "title": "Perang Iran Perparah Krisis Energi di Tengah Klaim AS Hentikan Ekspor Minyak ke China"
     }
    ]
   },
