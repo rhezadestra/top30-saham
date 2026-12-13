@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-13T21:28:44+07:00",
+ "updated": "2026-12-13T21:31:44+07:00",
  "window": {
-  "start": "2026-12-12T21:28:44+07:00",
-  "end": "2026-12-13T21:28:44+07:00",
+  "start": "2026-12-12T21:31:44+07:00",
+  "end": "2026-12-13T21:31:44+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 89
+   "items": 81,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +56,21 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 33
+   "items": 25,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 57
+   "items": 25,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 63
+   "items": 62
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -755,6 +764,22 @@
      "time": "2026-12-13T21:18:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNeDJvckZGZzBMN0wyNF91RjNkUzNBaGFKYnZtTGxOMHRvck1OWFNZTjZOcTJNeWVsMFJqeGZPMVJYVnMzaGpTNHdIMjRobS01b1R2cFpnZkRHWVYxWHQwbERMUjdfQk5BRm1YU0FJNzJVcmhYWWEyMEJkTzdqUzNNM0E5LU1sWk82V041SnNLLVdLQ0dYeDZkMUxPb2MzVjhXdFpRTnZFRkk4cl8tS0dqcWN5SUZvQVhMVHZz0gG0AUFVX3lxTE5mOVg3Wkd6YktSenYwSlh5UGVnOVBlWTN1YUpTRUhDMUlsdlctR2E4b1BrZE5sNTNlSVJ6d05xRGFUaThvbFhBSWhacUNPV3ZTSnJFbGlsNlRMX1N5T0hjeHViX0hLTmVONzNVaUlid1ViOGk3YjlZY2g4TjQ0ODVRYW5ZQWpNeTI5OFluY01qOUI4Z0VqSEtEc2lGWGJhM2cwdEtEaDFBWEVpeWxuVFhreEphZw?oc=5",
      "title": "Satgas PASTI Hentikan 3 Entitas Keuangan Ilegal yang Berpotensi Merugikan Masyarakat"
+    }
+   ]
+  },
+  {
+   "id": "0b0f91104810",
+   "title": "Saat Penjualan Mobil Naik 21%, Kinerja Asuransi Kendaraan Bermotor Justru Menurun",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-13T21:13:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQU1hjRzNtN2o5cTF0VGU4Q2MtM3dhZkdnazM2S0E1bVY4RnFKVEY1SlJhTGRjU0YyMlIyaExyVmFwSDhrbWFJVTE1cENSN1VvSEJjYl9WT2pTMzA3ZG5CaDhCcXhYTmRMMDBZakdnbEh2dG82RjE5emVlQ2piWjRDcVNxbl8xVEhOLXRtcnI1SEJXU1FZVlNpb1NWSl9TWFM1UFZUUkZqa1JJQ3NSUFZOOHBwV2HSAa4BQVVfeXFMTldwSTlLX3B2ZUpKWXcxQTl1aFlSRkxRNUxDSE5PdnIwUUVxcTQtS0VIM0FCbndMR092cHBfVjhrQTV6Nm5NV1ZfUTQwWFhFOUN0ejJ6WFJ5eElBcEpWbmItRm54STh5aGIxb2w5SmIzOEEyUTEtQmZoenhMWjl3dmdVVU9WYW9MWHdlR2FXdWdyTVBGa19jNWdDS2syNzJHc2FlX2Z6YnJDcGNpMmJB?oc=5",
+     "title": "Saat Penjualan Mobil Naik 21%, Kinerja Asuransi Kendaraan Bermotor Justru Menurun"
     }
    ]
   },
