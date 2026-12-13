@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-13T08:25:25+07:00",
+ "updated": "2026-12-13T08:31:24+07:00",
  "window": {
-  "start": "2026-12-12T08:25:25+07:00",
-  "end": "2026-12-13T08:25:25+07:00",
+  "start": "2026-12-12T08:31:24+07:00",
+  "end": "2026-12-13T08:31:24+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 66
+   "items": 20,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +57,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 29
+   "items": 13,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 76
+   "items": 73
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 41
+   "items": 42
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -1280,38 +1287,6 @@
      "time": "2026-12-12T09:28:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPak1JTU9hYmpiOHpXaEs2Sm0yZ1plZTdiS2lqam5VaHluRGNseFdVNG50LVpLOW1tUmM5MF9IU2QtQ0RWNVRaMTctdWhzLXVNLUFWTGFJRl9BbnpjdE1tNDhGakFkS1FjVUN0V2pkVTU5aFFfdkR5MFk0a3lPZV91X09kM1BfSWdOWFdGMFNPclI2X2NUbTNNTUtITXFSc3pUUkNUSmlPMnItRnpnMkd5U29YV1N6TldXOE1XWExLTWd3UnJlVG5JeVUwZw?oc=5",
      "title": "Pusat Finansial (PFII) di Bali Belum Siap, Pemerintah Lirik Prospek di Batam-Bintan"
-    }
-   ]
-  },
-  {
-   "id": "b7c9bae62fde",
-   "title": "Pramono: Ekonomi DKI Jakarta Tumbuh 5,87%, Inflasi Lebih Rendah",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Gubernur DKI Jakarta Pramono Anung mengungkapkan pertumbuhan ekonomi Jakarta mencapai 5,87%.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-12T08:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130475/pramono-ekonomi-dki-jakarta-tumbuh-5-87-inflasi-lebih-rendah",
-     "title": "Pramono: Ekonomi DKI Jakarta Tumbuh 5,87%, Inflasi Lebih Rendah"
-    }
-   ]
-  },
-  {
-   "id": "b2ea3bf87ecb",
-   "title": "Harga CPO Tak Kompak, Stok Membengkak",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-12T08:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1SYi1sTUtPY3RrMm9GUmlzUjM5aU5lNXgzWkQycjRwcWE1TkVtM2tCN1VJM0dqZk9BUmJwdnBKTDhYRW5JY2MyTG5tRjZuNEllb2Q4NWpiZU1mY1ZRMG9uVW9HVHhjSXg3QTFldmlDTm5lMUFNTElLM2Fn?oc=5",
-     "title": "Harga CPO Tak Kompak, Stok Membengkak"
     }
    ]
   }
