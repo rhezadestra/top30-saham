@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-14T05:58:26+07:00",
+ "updated": "2026-12-14T06:01:25+07:00",
  "window": {
-  "start": "2026-12-13T05:58:26+07:00",
-  "end": "2026-12-14T05:58:26+07:00",
+  "start": "2026-12-13T06:01:25+07:00",
+  "end": "2026-12-14T06:01:25+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,26 +41,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 114
+   "items": 84,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 10
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 19,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
-   "items": 39
+   "items": 38
   },
   "Investor.id": {
    "via": "google",
-   "items": 53
+   "items": 51
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -673,24 +673,6 @@
    ]
   },
   {
-   "id": "d1d449f6823c",
-   "title": "Rangkaian Aksi BUMI ke Depan, Ada Akuisisi di Januari 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUMI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-13T06:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdWhNUTdYMDV3QXFOeGk0MFY4QS1rZi1fUG5ZQk9xWHpBZURBSTkzdHRrOGVHU1N4cUJjTE5uTkFtaUI2NnlDdXVRTHJnWkZ0b1B3Z0R5UlVVbTZpaXgzbm1zbGhranZxUkJVeVg0NkxxbnlNdzlMWTBvb1RlbDN1RzBXRTZfU0xYVlNDNm9UZ0cxT1JoRGc?oc=5",
-     "title": "Rangkaian Aksi BUMI ke Depan, Ada Akuisisi di Januari 2027"
-    }
-   ]
-  },
-  {
    "id": "d880d0276c0e",
    "title": "Sudah Masuk Pasar Modal, Danantara Atur Ulang Portofolio Investasi Pasca Putusan MSCI",
    "category": "Regulasi",
@@ -1237,6 +1219,22 @@
      "time": "2026-12-13T07:02:00+07:00",
      "url": "https://www.idxchannel.com/technology/openai-luncurkan-model-ai-gpt-63-astra-di-tengah-lesunya-pendapatan",
      "title": "OpenAI Luncurkan Model AI GPT-6.3 Astra di Tengah Lesunya Pendapatan"
+    }
+   ]
+  },
+  {
+   "id": "7d95691467f7",
+   "title": "Danantara Talangi Biaya Refund LRT City ADHI-ADCP",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "PT Adhi Karya Tbk (ADHI) menandatangani perjanjian pinjaman bersama Danantara Asset Management (DAM) sebesar Rp723 miliar pada Senin, (7/12/2026).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-14T06:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130545/danantara-talangi-biaya-refund-lrt-city-adhi-adcp",
+     "title": "Danantara Talangi Biaya Refund LRT City ADHI-ADCP"
     }
    ]
   },
