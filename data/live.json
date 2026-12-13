@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-13T07:43:24+07:00",
+ "updated": "2026-12-13T07:46:24+07:00",
  "window": {
-  "start": "2026-12-12T07:43:24+07:00",
-  "end": "2026-12-13T07:43:24+07:00",
+  "start": "2026-12-12T07:46:24+07:00",
+  "end": "2026-12-13T07:46:24+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 70
+   "items": 58,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 33
+   "items": 22,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -172,42 +178,6 @@
    ]
   },
   {
-   "id": "98eeadcd9a0b",
-   "title": "BREN Makin Dekat Capai Kapasitas Panas Bumi 1 GW",
-   "category": "Kinerja",
-   "tickers": [
-    "BREN"
-   ],
-   "summary": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta (foto: inews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-12T07:43:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUtySU9ucWhRR2QtYXFOTkNNNUZyTkYxSjJFX3R6UlpSQXVscDlBRUN1Y2dCT3NlOFhlMDhPWGNqNllFdjlsbDRicEpwWG5EU2FZdmdNaThrUEp5ZTN6bmVydjZHQWFZRE1qSEFFSGVUM1VmaUJfUmtGS212eWY3a0ZKel9td2xydlE?oc=5",
-     "title": "BREN Makin Dekat Capai Kapasitas Panas Bumi 1 GW"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-12T15:10:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tergiur-jadi-pendukung-data-center-bren-genjot-bisnis-panas-bumi-berbekal-capex-usd150-juta",
-     "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-12T15:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORk01WU54a3hsUnVuRTNCZExxTXlQMnR4UDA3bG56emJudTBfUklxVnlqdTF3UEhMUW9mRE1QY0dySk1YZjd1RkNISFF5OW9ZTlhXTHNySDJqcnlBaEVsaUdYMHVvNnVvajR5UUtrdHRoTDhIRHJ5dnVSUFE3RnNqLUZnaDdDS2Y4S2UwUkJUOE9OSFJUQTdmUWpERnJkdG45X2lzUGhiWnktUUNmLWRCLWR4ZjNYbEUxV0R3X3pxR0JMY19jV1F6MVVn0gHPAUFVX3lxTE1sZ0hBdzZUMlloSmlMSjBPekpxVG40UWVqZjN1dUdLWGM1aUhSX3lPQ1FUS2laNjVndDQyX1RTVnJpbnJhVm9aLTdhVEtKTFg0ZnRtUHhiR2tFYjhhYmNNTVREc3ZzdUg0OG5HTFNHV0w4YmtYd1FUcEV1ZENZcW5DWVNlcnI1eC0zY1lvaXdJT1ZkRjBxYUdoLWdycWF4cFAzRUJuZDZFZDB5R1hET1hBV3UzQ1FaZHNvX1g0ODhHSFZOQmRaU2ljM2pHWENHWQ?oc=5",
-     "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-12T15:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNT241eTg5WGQ1ZnRINzhRa2dCQXdRNjZGcDFmMjFaY3RrdU1BSXUzYksxRHJwcHlrNUc1Z3hRVzIzR0UtXzk1Sjg0d0xkUFIyOU5YRXkwMk9zV1VMZWZaaC15eUZPdEpLdjg0VWVVY2Q5dDRkMXBHUHhhUWlJblJ4WnN0WEktWGpILUhPWnVxYzkta05PeEx6dUdyWnFYcEVWS19CV3h5T0tZTnZjRm02X1FpUE9iLUdrbndSR285bF9Ld0FfNWJaaWJKeXjSAc8BQVVfeXFMTWxnSEF3NlQyWWhKaUxKME96SnFUbjRRZWpmM3V1R0tYYzVpSFJfeU9DUVRLaVo2NWd0NDJfVFNWcmlucmFWb1otN2FUS0pMWDRmdG1QeGJHa0ViOGFiY01NVERzdnN1SDQ4bkdMU0dXTDhia1h3UVRwRXVkQ1lxbkNZU2VycjV4LTNjWW9pd0lPVmRGMHFhR2gtZ3JxYXhwUDNFQm5kNkVkMHlHWERPWEFXdTNDUVpkc29fWDQ4OEdIVk5CZFpTaWMzakdYQ0dZ?oc=5",
-     "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
-    }
-   ]
-  },
-  {
    "id": "83f692de72c5",
    "title": "Streamlining, Kunci PT Telkom Indonesia Tbk (TLKM) Menghadapi Persaingan Digital",
    "category": "Kinerja",
@@ -288,6 +258,36 @@
      "time": "2026-12-12T14:04:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOc1RMRU8tbEpLdE9HSWNmZTFsaEtyazZFcjE2cE11QkwzWUVjZlY2Q3JFLS1iV0NrT2haN0NiZEE0WE41NTVqU25fVnhKV1hpRm5yZXlGMm9YdEhEdjhYZGlZUW1TMmEyMkJLVkVuRmc2ZmEtZmRnS1JNNUFSN1ByVk93a2Nyb1BXck50MHp3UlptR0ptcW50Y09qTGdGd9IBoAFBVV95cUxQMUN6WFp5RC1yaUczczdxckVsbS0wODFYb29jS2JSWUJkdVlRaXlLZXJTLXlPQlJRZzVPLWlCX2dwNHd4TU1Hc3BaT1BIRFpXb0dnS1FTRGQyRl9Sd29qeWpHUU56UnRJckFUdzRmcDdJVG81QnpidlZmMndkSXRxQWxfTmFIeFowLS14VVhhM3ZGbVRULUZYQjRsT0Y0c0kx?oc=5",
      "title": "Distributor Coca-Cola (GRPM) Batalkan Kesepakatan Akuisisi"
+    }
+   ]
+  },
+  {
+   "id": "b731a2bd5044",
+   "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta",
+   "category": "Kinerja",
+   "tickers": [
+    "BREN"
+   ],
+   "summary": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta (foto: inews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T15:10:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tergiur-jadi-pendukung-data-center-bren-genjot-bisnis-panas-bumi-berbekal-capex-usd150-juta",
+     "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T15:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORk01WU54a3hsUnVuRTNCZExxTXlQMnR4UDA3bG56emJudTBfUklxVnlqdTF3UEhMUW9mRE1QY0dySk1YZjd1RkNISFF5OW9ZTlhXTHNySDJqcnlBaEVsaUdYMHVvNnVvajR5UUtrdHRoTDhIRHJ5dnVSUFE3RnNqLUZnaDdDS2Y4S2UwUkJUOE9OSFJUQTdmUWpERnJkdG45X2lzUGhiWnktUUNmLWRCLWR4ZjNYbEUxV0R3X3pxR0JMY19jV1F6MVVn0gHPAUFVX3lxTE1sZ0hBdzZUMlloSmlMSjBPekpxVG40UWVqZjN1dUdLWGM1aUhSX3lPQ1FUS2laNjVndDQyX1RTVnJpbnJhVm9aLTdhVEtKTFg0ZnRtUHhiR2tFYjhhYmNNTVREc3ZzdUg0OG5HTFNHV0w4YmtYd1FUcEV1ZENZcW5DWVNlcnI1eC0zY1lvaXdJT1ZkRjBxYUdoLWdycWF4cFAzRUJuZDZFZDB5R1hET1hBV3UzQ1FaZHNvX1g0ODhHSFZOQmRaU2ljM2pHWENHWQ?oc=5",
+     "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-12T15:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNT241eTg5WGQ1ZnRINzhRa2dCQXdRNjZGcDFmMjFaY3RrdU1BSXUzYksxRHJwcHlrNUc1Z3hRVzIzR0UtXzk1Sjg0d0xkUFIyOU5YRXkwMk9zV1VMZWZaaC15eUZPdEpLdjg0VWVVY2Q5dDRkMXBHUHhhUWlJblJ4WnN0WEktWGpILUhPWnVxYzkta05PeEx6dUdyWnFYcEVWS19CV3h5T0tZTnZjRm02X1FpUE9iLUdrbndSR285bF9Ld0FfNWJaaWJKeXjSAc8BQVVfeXFMTWxnSEF3NlQyWWhKaUxKME96SnFUbjRRZWpmM3V1R0tYYzVpSFJfeU9DUVRLaVo2NWd0NDJfVFNWcmlucmFWb1otN2FUS0pMWDRmdG1QeGJHa0ViOGFiY01NVERzdnN1SDQ4bkdMU0dXTDhia1h3UVRwRXVkQ1lxbkNZU2VycjV4LTNjWW9pd0lPVmRGMHFhR2gtZ3JxYXhwUDNFQm5kNkVkMHlHWERPWEFXdTNDUVpkc29fWDQ4OEdIVk5CZFpTaWMzakdYQ0dZ?oc=5",
+     "title": "Tergiur Jadi Pendukung Data Center, BREN Genjot Bisnis Panas Bumi Berbekal Capex USD150 Juta"
     }
    ]
   },
