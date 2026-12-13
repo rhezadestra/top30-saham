@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-13T14:14:58+07:00",
+ "updated": "2026-12-13T14:20:57+07:00",
  "window": {
-  "start": "2026-12-12T14:14:58+07:00",
-  "end": "2026-12-13T14:14:58+07:00",
+  "start": "2026-12-12T14:20:57+07:00",
+  "end": "2026-12-13T14:20:57+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 60
+   "items": 28,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +61,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 73
+   "items": 72
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -463,6 +467,22 @@
    ]
   },
   {
+   "id": "623be933892f",
+   "title": "Window Dressing Berpeluang Terjadi, Pasar Tunggu Putusan BI dan Reformasi BEI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-13T14:08:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUUJWeFdPVkdrblNEMmNuT0x1ZFowclZoRUc2M1dZX0ZtdGtqcEJyYVV1WVZiVWJPUUpnSWgyY2xsQlNpdy1wMUlQb0k5YURSVUNRUlh3bXc4dlB5T3dRLTZoU0JKODVLc2ZjVjBCSFliNFhRMExJUWRObEdaRDRFSHkzZHpyMDJIN1BYZ2FEOFRxUmw0VWUzS2hjQzlmU1NBQmk1akw3eHpXTVphTnQtX0VR0gGqAUFVX3lxTE5MYy1pSGFvTmQ0RlJScVVHSnNLNUdMS0k0WUhXV1c4TS0xZkg1TVZSM2k1NXJtNGpKQXJtS0pwN25qQXlLNTd3M2RlWDJvbTVLcTZac2FJVkZLVGVsOGViYnJqV1hpX21mT0k2dmM3VjlIWTlhanZ2SzAyUG5ocE52a044cEd3aktOOV9RRXVZQkxzeEtsSHBfcXJ0QlJLa1B1ekV2SU9RNmFB?oc=5",
+     "title": "Window Dressing Berpeluang Terjadi, Pasar Tunggu Putusan BI dan Reformasi BEI"
+    }
+   ]
+  },
+  {
    "id": "dc8c89681e85",
    "title": "Prabowo Ungkap Dugaan Manipulasi Ekspor Pulp, Ada Laporan Transfer Pricing",
    "category": "Regulasi",
@@ -693,6 +713,22 @@
      "time": "2026-12-12T17:29:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWFYzNHdBa20wTE5EZHJXemNJX3EwcWRzT1ZIbi11QVRlYi1qS2J1bGJVWEhBV3pHbE1yc3VMcUNRcDhKSzlWRFJrenVaRU9XTzF1aGZpcm9SbXM3SzkwWUNGbUEtcUFFV21udklvOUJvRjFnTUpqQXFXMUpwVEJGUFRHMFNIU3JmMVktU2hUaXZGYmExbVVYd1VuelJfUFpLQmNlblhQRElzX1BMU2tDOHJncWx3bHVMelE3TVJMYl9aUdIBxwFBVV95cUxOQWZYSWdITDZQRUtMN1BsRVZsRDlRdTNTeHE5Yzd5VVFVQ2FSTlhJVGRPd2w3TGZqcXBVbnlhdEpFNndQeTF1dzRMdkpiRGFrU2VxRVY3cWdTR0xkNkFVbDJwaVFwRnFZVHlGenllUEZIVHVucllvNXdxcGQ4Slp5TDFnbFpPR3lSbFZhV3ZveTRWNWJ4NGdCd0FIb3VjRHN1dTJtOUstX3g0UDZIc2xmUkZJX1JDOTdBZGQ4NnlMUHNzY190ejk0?oc=5",
      "title": "Wall Street Pekan Depan: Investor Cermati Kinerja Perusahaan Teknologi hingga Konsumer"
+    }
+   ]
+  },
+  {
+   "id": "11483d13d249",
+   "title": "Valuasi Murah Saham LQ45 Belum Cukup Mendorong Pembalikan Tren Pasar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-13T14:09:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWXhzUUJXX2lKNmJ4emdfTWI5eGNCTk1FR1dWcWZPVXV0dFU3RFBCTUFOeGdMVWZxd3BkZ1FDZ1g3YjlncGdEM1FaaDU4ZlRBUHdBamhyZW5jNFllTGZIMTIyZTE3NWt2cUdtV3BQYlVBUFl2VkNGTmc0T1lrS0tiRnpfOGpNNVo5RHM1cl9pZ3p2NzktMU0xakRZVmc1Y2VQRFlHaW1lc9IBnwFBVV95cUxPWDVfc3ppYmZXSVp6LTJXUk9sNE5RUlFuQlZjdzItdTRvSms0YnY2Rm1yMkJaTzVxeDZIbzFranN3Ykd5MmNNS2F4VjZvWVp3b0dsUlUtckNGNW0zejhqa0pZNTlJbTJieDNWLW5za0hOUFpMaWVjbG83MVJNTkstdWNVTU1FbTc0eTdCdlRaTDBWcXhpODB5cmd4NzFXZDQ?oc=5",
+     "title": "Valuasi Murah Saham LQ45 Belum Cukup Mendorong Pembalikan Tren Pasar"
     }
    ]
   },
@@ -1141,22 +1177,6 @@
      "time": "2026-12-12T14:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130488/prabowo-bakal-tutup-seribu-bumn-430-perusahaan-ditutup",
      "title": "Prabowo Bakal Tutup Seribu BUMN: 430 Perusahaan Ditutup"
-    }
-   ]
-  },
-  {
-   "id": "a404225a3439",
-   "title": "Jangan Simpan Uang Banyak di Bank, Begini Nasihat Ahli Keuangan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Mengelola uang dengan bijak: simpan saldo secukupnya di rekening dan alokasikan ke instrumen berpotensi tinggi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-12T14:20:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261212113513-17-793574/jangan-simpan-uang-banyak-di-bank-begini-nasihat-ahli-keuangan",
-     "title": "Jangan Simpan Uang Banyak di Bank, Begini Nasihat Ahli Keuangan"
     }
    ]
   }
