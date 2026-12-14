@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T00:18:17+07:00",
+ "updated": "2026-12-15T00:27:18+07:00",
  "window": {
-  "start": "2026-12-14T00:18:17+07:00",
-  "end": "2026-12-15T00:18:17+07:00",
+  "start": "2026-12-14T00:27:18+07:00",
+  "end": "2026-12-15T00:27:18+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,29 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 249
+   "items": 186,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 46
+   "items": 45
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 64,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 87
+   "items": 88
   },
   "Investor.id": {
    "via": "google",
-   "items": 156
+   "items": 157
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -618,6 +624,34 @@
    ]
   },
   {
+   "id": "6114f4e2b5d2",
+   "title": "Prabowo Akan Sisakan 70 BUMN di Tahun 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Pemerintah Indonesia akan merampingkan BUMN, menyisakan 70 perusahaan pada 2027. Prabowo dorong sektor swasta untuk lebih terlibat",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-14T13:14:58+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261214131300-17-793969/prabowo-akan-sisakan-70-bumn-di-tahun-2027",
+     "title": "Prabowo Akan Sisakan 70 BUMN di Tahun 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T14:46:00+07:00",
+     "url": "https://www.idxchannel.com/economics/prabowo-targetkan-tutup-1004-bumn-sisakan-70-pada-agustus-2027",
+     "title": "Prabowo Targetkan Tutup 1.004 BUMN, Sisakan 70 pada Agustus 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T14:46:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWGJybjhNdnlfaHVWY3BQZjFMaGtURVVDd0xma21vNlRhTjd5YjJxQWVWQ1c2NFFaOU1fYWhiV1Zqb1BDbkhBcVVLYkxkbjVQZ3RUU0pkTDBDdDdpYXRsQ2hKcHVmMFdQNHQxWnN3YzF0N3MzS3FPc2l3c0dla0FfYk5qVVd5ZVpQVTZUaEpKR3pvZmxuYWhKb3FjUnY5MkIx0gGmAUFVX3lxTFBjT2dsYlRoQnVIYmt6VFRpWmtQcHoyeXJLVGwtdi1tRi12UXRjVGZ5V1BHSHRfeHNCU3dYcDVuWmRzNlNlVXB3Qlh5OWtidks2M3BuNkZ1TU9YREJiamVocnNZN0N2ODJRbV9uNk5UYm1LaUpkWlZsSlQtdUhnUThXeW1WSURXN09xN05hSklHb3VVRmNDZWV4MTdncW9RdEFUQ2xuRXc?oc=5",
+     "title": "Prabowo Targetkan Tutup 1.004 BUMN, Sisakan 70 pada Agustus 2027"
+    }
+   ]
+  },
+  {
    "id": "0cad661a8ad7",
    "title": "Roda Vivatex (RDTX) Bagi Dividen Interim Tahun 2026, Simak Rinciannya",
    "category": "Aksi korporasi",
@@ -686,28 +720,6 @@
      "time": "2026-12-14T11:37:54+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261214113453-17-793916/pendiri-dan-eks-bos-goto-alihkan-saham-ke-andre-soelistyo-ada-apa",
      "title": "Pendiri dan Eks Bos GOTO Alihkan Saham ke Andre Soelistyo, Ada Apa?"
-    }
-   ]
-  },
-  {
-   "id": "6114f4e2b5d2",
-   "title": "Prabowo Akan Sisakan 70 BUMN di Tahun 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pemerintah Indonesia akan merampingkan BUMN, menyisakan 70 perusahaan pada 2027. Prabowo dorong sektor swasta untuk lebih terlibat",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-14T13:14:58+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261214131300-17-793969/prabowo-akan-sisakan-70-bumn-di-tahun-2027",
-     "title": "Prabowo Akan Sisakan 70 BUMN di Tahun 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T14:46:00+07:00",
-     "url": "https://www.idxchannel.com/economics/prabowo-targetkan-tutup-1004-bumn-sisakan-70-pada-agustus-2027",
-     "title": "Prabowo Targetkan Tutup 1.004 BUMN, Sisakan 70 pada Agustus 2027"
     }
    ]
   },
@@ -796,6 +808,36 @@
    ]
   },
   {
+   "id": "a6ec60af6133",
+   "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT",
+   "category": "Kinerja",
+   "tickers": [
+    "PJHB"
+   ],
+   "summary": "PT Pelayaran Jaya Hidup Baru Tbk (PJHB) resmi meluncurkan kapal Landing Craft Tank (LCT) Cipta Jaya Harapan 99 di Samarinda, Kalimantan Timur. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:23:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perkuat-armada-logistik-pjhb-luncurkan-kapal-lct-berkapasitas-2500-dwt",
+     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ2VjaWZHWWJxLXU0djhQMmhESjU4TG9VeFB2dmF0Vkx0ZjhOODdzQ3cxVE8xQ210UnZoSENhcnM3cFY0a00tU29iaVRvQ2tJOFlwM2xJcWM5VUxuVlgzWklUVnA0aWRFUUIydFJmR3d4clZnRjVxN3BxTHM4aC1TeUNfUjBHcGlMaFFaZHd4c0FjX0Vid20ybFZXQkVwN2tCbnpzbENWM0JRckFqY3c?oc=5",
+     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOa1RXeV9hMmNxaEhSVmpxVGVSYzhVZ0FGdTFoNzBXTnFUN3QtbExabzNTTTVfU0dNZENDcTJFcFppclFJbjhEWUNpSjdTS0dxcjRiSnlIYUp4ZlNzMi05R2piVUhJNUVxYXhoZkxWMEdJVWYzN3hrekcwR09XOENUMWlwWVpSM1VMV2E2T2VSTzVxdl9IRTFrWWxzclJzY3l1ZVBRNFpZRXdCQjJNTVdpadIBswFBVV95cUxOUFRTWGJ0NDlVNTk4ZncyRHVURFlsZDBveEpqZW5HSWgxX25DdGc3R1BhU2Fsd19ybENHbWNaRi1CQ3dkMWwtMENvcnJQejRDSWRwZU1ab2JWMWg0NGtXV2hqd1M2SmlraEVQMDdZSmthNlEtSlRKeFJSNVdCeFoyWFZ6ck9tdnd2YkxyVlA4LWs3akJPR1dVbGdNQ0lMV09BSXViaVFuQWRnbm02QzdaUHhNRQ?oc=5",
+     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
+    }
+   ]
+  },
+  {
    "id": "797bff9babdb",
    "title": "Volume Produksi PT Timah Tbk (TINS) pada Tahun Ini Menembus Target",
    "category": "Kinerja",
@@ -826,6 +868,34 @@
    ]
   },
   {
+   "id": "5539de8f0985",
+   "title": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:54:00+07:00",
+     "url": "https://www.idxchannel.com/economics/jumlah-investor-sbn-ritel-melonjak-dalam-dua-dekade-tembus-113-juta-orang",
+     "title": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:54:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSE45bFM5eUhjRFZRRjlGc1N3bl9SRDFRMnZQZWZDRTR3ZUR6cEZGMEoyLWl4dl9iQm04RXM3SDdEelhOUV83ZU9qZUxyRzBxUXVhTzBoU3AxLUtmVllYLWNOUThjVFZ4bmF0QlI1TXVocUwwU3ZseDhWRFpIUTNIVUdybENFcGV1UlZ0ZmpLeF93OW9VbVZkQjRPTG9iRWdKdmZ0dlREUVRtTndXb1Rz0gG0AUFVX3lxTE5senRkMTBqM3Y2N0djczhHcTlheHJSRXlDdUJ0TWxpMWlPbG5BdU1EWldCd1A2LU5lT1c4aTh1UHllVUFaa0ZZZUxRRTdPZFgzUDVzUzl5VlhnT3J1cEZLenl1TTJYTGZnMXd1TER3UHJyZDE1cVdmN0VkY2l0VUlmT01CNS1JV2hpMS1jQ21iZ1EzSjY5b3JoSXN3Yl9iZmxEVlNxNTk0VURROHg0eWZiTklLbw?oc=5",
+     "title": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:54:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONWpzUFJRSlM4NjVmSDFLUXNiMXF1MW42eTgyWXUzUEZKNmFXUjJqX1ZqejFlTDhXTEJDNVlWdVlDQXJwckdINGtDX2dpU2pYR2VmR0ZCeml0QTcyWlFkLUxnYVRFZml3TGxaVEkwaHd2OEVBSGJxcVIwM0phQktTQy1iaU9oZlBCQzNqRXNtSXN6X2E1U3BxeUlwcFVBZXNlTGVzdldGLXpheWp4b0ZWd1pR0gG0AUFVX3lxTE5senRkMTBqM3Y2N0djczhHcTlheHJSRXlDdUJ0TWxpMWlPbG5BdU1EWldCd1A2LU5lT1c4aTh1UHllVUFaa0ZZZUxRRTdPZFgzUDVzUzl5VlhnT3J1cEZLenl1TTJYTGZnMXd1TER3UHJyZDE1cVdmN0VkY2l0VUlmT01CNS1JV2hpMS1jQ21iZ1EzSjY5b3JoSXN3Yl9iZmxEVlNxNTk0VURROHg0eWZiTklLbw?oc=5",
+     "title": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang"
+    }
+   ]
+  },
+  {
    "id": "0778679a1b41",
    "title": "Suplai Bijih Nikel ke Smelter Bisa Defisit Efek RKAB 2027 Ditebas",
    "category": "Makro",
@@ -850,6 +920,34 @@
      "time": "2026-12-14T11:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeUQ2bUNHQWpZcGJncXN6dF9ockZrU0tTSGN2dWZnNGNyUnAxTHJSd3QzNE9Xd2xCdlpVaEVldEM0dlNKWWtFc2VDVkxjaFVVREtlYnNLVllRd3paR1RnNnZwT0ZEZDd5Zk1YLUJYdUFVX3o5X1o4UGxSczBxbWZlREdhdmlkRU80UjVaTk9SSnFvSW56MWZEVi1QMUJmczFrUDY2NVVuYS12S1Qwdlh4ODRzY0szUVpN?oc=5",
      "title": "Suplai Bijih Nikel ke Smelter Bisa Defisit Efek RKAB 2027 Ditebas"
+    }
+   ]
+  },
+  {
+   "id": "878dde8cdf21",
+   "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu. (Foto: Reuters)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T09:13:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bursa-asia-menguat-saham-teknologi-pulih-usai-aksi-jual-pekan-lalu",
+     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T09:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTDFwQldDc0RwYUtKY3I0MFNJWHlPSUdRdHY3T05HMDBDT2JfZ2FsVWdZVE02R1ZrQlNqajBUeUdfWjB0MzFaZW9SZk9qdXdwczVzYW93YS1HM091QjZJcU5tVTFqN1JKam4wN0h4bGs3RXJBUk9mOS1GdzJQSGpDOE10Vm5fMFZYaXZGckY5Y0hETndzYy0zSHk2RTd0UUl6MGUtNUxXMGtuenfSAa4BQVVfeXFMUFFhOUZaSXU0ZTVScGl3cVRUS0szZk16NTVrc3lYMkVTT19qWVBoZ1pZYjBjVi1OU3lxSFVpaW8tVzQ5STFMcWRoZzktQmhkWFI5V3UxWGd4c0g2NDdNV2pXaE5UZkU0YjJ0YUpOWk93cmhfbjktMEpjRkNyRVYxR3YyLUtpemlUdUpYZUNKN2FTRk9ObG0tN0s5U25tUllmd3JsTTZrT3ZHazVsQkN3?oc=5",
+     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T09:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNXzAwcU9QWFd6SlRsXzQ3TFRxbWc1N2dWSm84RXE4SWtaR2VTVDBHeEYydkRnOXVoWEYtNk1na0hKSEdKbGZBdlFSTUtBYmt2QnBIQ2k1SWs5T2xFVi1VcFI4UmxSQkdSc0I1bGJJckhwUS1jOFByc20tYzkybXNRRVIzN3g4RlhNcVRIYmpJMUJhMmJPZkJjZ0tmWk9jNHlvaWRtcW5SR2HSAa4BQVVfeXFMUFFhOUZaSXU0ZTVScGl3cVRUS0szZk16NTVrc3lYMkVTT19qWVBoZ1pZYjBjVi1OU3lxSFVpaW8tVzQ5STFMcWRoZzktQmhkWFI5V3UxWGd4c0g2NDdNV2pXaE5UZkU0YjJ0YUpOWk93cmhfbjktMEpjRkNyRVYxR3YyLUtpemlUdUpYZUNKN2FTRk9ObG0tN0s5U25tUllmd3JsTTZrT3ZHazVsQkN3?oc=5",
+     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
     }
    ]
   },
@@ -996,6 +1094,28 @@
    ]
   },
   {
+   "id": "c04bcc22e427",
+   "title": "Investor RI Diundang Jajaki Pasar AS dalam SelectUSA Investment Summit 2027",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Investor RI Diundang Jajaki Pasar AS dalam SelectUSA Investment Summit 2027. (Foto: State Dept)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T15:29:00+07:00",
+     "url": "https://www.idxchannel.com/economics/investor-ri-diundang-jajaki-pasar-as-dalam-selectusa-investment-summit-2027",
+     "title": "Investor RI Diundang Jajaki Pasar AS dalam SelectUSA Investment Summit 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T15:29:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdVpkTHBwZHJKNWxGMXNyUmJnOU12alJVVGFDZ0VacG9CQTJla1NOeVVOLVFzcUVkMXR6YTZXTTBHLWh0RGlBSzloSXpFckE2Q3pQc2FTZnljZXAxS3UxRTVYRmk5WnBuQV9URlU1OG5PLU02b1A1MXo4VG1ncGNmLWplb0JkWnJxaURtcG1YVndNYmpLd0xhWDE1OUxzY1NaWUZNQUE1R25VUXk3R1FBdHl30gG3AUFVX3lxTFAxaFY4Ti1zTUJZVzdXeXRXemtFYm9DZEtYNE1ERmRFT1Jsd1pHZ0ZTZkxDb0ppWDZiMXVEYzZPWllOWExEV2hGaWJ3TDgtOWg4dUVRTkdhd3R6aXBJSkJ5SlB1Rm9IRXpHeEYyV296ZzRnY2pfY2x5ZGFZbF82SmJ3ZzVVYW1GQTluWEtHald0Y2VDbUJmMjBLazltbm1mQ1E4VWVoZEpHaE43U05nYlQ5c2NTLUtYSQ?oc=5",
+     "title": "Investor RI Diundang Jajaki Pasar AS dalam SelectUSA Investment Summit 2027"
+    }
+   ]
+  },
+  {
    "id": "1b97eeef8e9c",
    "title": "Warga RI Pakai Pindar dan Pay Latter Buat Nataru, Bos OJK Buka Suara",
    "category": "Regulasi",
@@ -1062,6 +1182,50 @@
    ]
   },
   {
+   "id": "7563bf047ea2",
+   "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T19:07:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/anabatic-bukukan-pendapatan-rp760-triliun-hingga-kuartal-iii-2026-bisnis-ai-jadi-target-ke-depan",
+     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T19:07:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWFFpRXBqbDg0N2IycTRRTDU1bVJ3T3A5VjNWYnZJYTV0NGo0WjA2Zlo5ZURmWkpqQng0X01MMWxURkJNOWlLczFiR010OFVVN0tnZERMLXNyRmxMckdERS1rVW1RaWRfTE00MUV2anZ4bk5xVWhpU29JNGpmbW5ibEd4MnVaS0J0UEduVVdTRzdPMUdNNjFvbDBaSDZpSzlQZ1F4VEpoTkRJemg2cUJINWdVdnhPcmdtbTBvbTBjRFc3LWQ1S3diQTdZVUNacGdL0gHWAUFVX3lxTE9PUE9sYUhYV3AxUXVNQll5QVAzZE1mZU5hdEFUalVCZTJ3X0FBbTBRallHN3c5Y0JVZ21QWXhyNnZOQzRMSU94MnFPWU9LNy1LcW52UkhxTWRkWFhQWnhNMEc3S2JCUlZVbDU2cWRRSUt0ZUhvYkk4V3EtY083eEM3eTd4a0NJQ2tzb25QWUVXR0d1STZGTTNBRnkzc28tRjBTOFZXbE1IdF9FeWl2QTJINUZMQ3k5SlBaUlVvUkwzcWt6TTZUdVNrNEFXX3NSdEtZUktJQ3c?oc=5",
+     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+    }
+   ]
+  },
+  {
+   "id": "5722ef4aa0bd",
+   "title": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T17:05:00+07:00",
+     "url": "https://www.idxchannel.com/economics/kapasitas-optimal-donggi-senoro-lng-jaga-produksi-41-kargo-di-2027",
+     "title": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T17:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWVpLb0YxRWtWX21sNWVmMkVOV0hGMnBPT2QyazA5VXdncXQ0YUhjdHByUkZLR0o3RkJDcktVeWoxM0oteERMU0hRMEVVZXZKOW0wOGxXNVZ5Wm1sQkctVzRpUk9JVEN3bXBDVjN6d3ZsQTVtaV9ZOGZxOWRiSXR4ZXZiQUt2eGIzRW1uZGpXNndJN0dCTUluZzZZM1ZoRHI1cFdIc2N0RTM?oc=5",
+     "title": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027"
+    }
+   ]
+  },
+  {
    "id": "593b3ce417e8",
    "title": "Kredit Macet P2P Batumbu 64,37%, Berikut Profil dan Kinerjanya",
    "category": "Kinerja",
@@ -1080,30 +1244,6 @@
      "time": "2026-12-14T14:45:07+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261214132807-17-793985/kredit-macet-selangit-laba-p2p-lending-batumbu-terjun-bebas-9721",
      "title": "Kredit Macet Selangit, Laba P2P Lending Batumbu Terjun Bebas 97,21%"
-    }
-   ]
-  },
-  {
-   "id": "a6ec60af6133",
-   "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT",
-   "category": "Kinerja",
-   "tickers": [
-    "PJHB"
-   ],
-   "summary": "PT Pelayaran Jaya Hidup Baru Tbk (PJHB) resmi meluncurkan kapal Landing Craft Tank (LCT) Cipta Jaya Harapan 99 di Samarinda, Kalimantan Timur. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T13:23:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-armada-logistik-pjhb-luncurkan-kapal-lct-berkapasitas-2500-dwt",
-     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T13:23:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ2VjaWZHWWJxLXU0djhQMmhESjU4TG9VeFB2dmF0Vkx0ZjhOODdzQ3cxVE8xQ210UnZoSENhcnM3cFY0a00tU29iaVRvQ2tJOFlwM2xJcWM5VUxuVlgzWklUVnA0aWRFUUIydFJmR3d4clZnRjVxN3BxTHM4aC1TeUNfUjBHcGlMaFFaZHd4c0FjX0Vid20ybFZXQkVwN2tCbnpzbENWM0JRckFqY3c?oc=5",
-     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
     }
    ]
   },
@@ -1128,6 +1268,28 @@
      "time": "2026-12-14T09:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNb3V1bkZ4ZFVYeUM3NDlHS3A2WXpKRm5XRnNDS0pJQWluTDlUU2Q4SVpYUUQwdnFnQkRIUC0zZmVvYzBRM0prbWtjc0lUQTJXSGJjMDVxRTVlQzNyMDAwRm5OSEk0bzhlMWtod0Q3NG1KVWJCWDZCeEwxQkR6Znc5Ry1IN3lhSE5VTVhwMjFuOGNkWjF5UDIzRU5oc01qLVY4aWfSAacBQVVfeXFMUHRwTWpUcXdHYVp4OGxEWUE2MG5tYXR5TTk1UFB1NEdCTUtuenAwY1lhb2pybVotN3Q5bXVuMkFoVWs2ZUF4cHJkN1JXUHhmYnBKNzhBRS1PTlFKVDZwcFZ1b1lSbzNPZ1Q1ZjlnVVFudkF2M2FTU1dVY0IxSm50Unh3Z2lVcC03MnRaS3pZbVJlWUFfZjhoUWlrTGxLVjJWTHRwMU5kcmc?oc=5",
      "title": "Paradise Indonesia (INPP) Pacu Bisnis Hotel dan Mal saat Nataru"
+    }
+   ]
+  },
+  {
+   "id": "53ff1c62073c",
+   "title": "SKK Migas Tawarkan Peluang Investasi Hulu Migas ke 10 Perusahaan Energi Global",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "SKK Migas Tawarkan Peluang Investasi Hulu Migas ke 10 Perusahaan Energi Global. (Foto: Dok. SKK Migas)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T22:03:00+07:00",
+     "url": "https://www.idxchannel.com/economics/skk-migas-tawarkan-peluang-investasi-hulu-migas-ke-10-perusahaan-energi-global",
+     "title": "SKK Migas Tawarkan Peluang Investasi Hulu Migas ke 10 Perusahaan Energi Global"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T22:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPT2YxeDFrSlZLaF85ODJyM3B3cVQ0ZXI5SzMwVFFFNHlGeDlqemRaWVBzN0ZUWklPa0ppOFYxR2FCM2FmYTIyMUw1R2FiX1ViLU5zdFBqSnN3dHlLREpESzdpYWwxb2t2bTJXSV84emFhN3ZNYUNycjlya3RNVU4xbEVRRlVoVktid1lnZHhpTlduRHRjMTlnMFgzZ19GOXlhVXlnWWVjaXZ6alFmRlVOLTBqQWpzaHVs0gG7AUFVX3lxTFBkdzFQYlhzSmtGckFVMzA3ZVpiU253eXBTalZ6azJYNVRKdzFjZUlNbVdXQ1hxcmpNVlZLRHhqb1ZlV2JyWW96aEdqSXJaMTROVWJQUlRBR2R6LU5kVXJaR3VMTUdoYmFZNHhndk55TTUtSkIxRGZ2aHpPeU42ZkZUVG9UdWt4NEtOWlZxZFNlamd4S2NqVXhqU181TG5IcmpEZFVIQTlfalVsSzJWb3hKcnZJQkFSa3Z4d1U?oc=5",
+     "title": "SKK Migas Tawarkan Peluang Investasi Hulu Migas ke 10 Perusahaan Energi Global"
     }
    ]
   },
@@ -1220,24 +1382,24 @@
    ]
   },
   {
-   "id": "5539de8f0985",
-   "title": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang",
+   "id": "a443d18611cb",
+   "title": "Harga CPO Kembali Menguat di Tengah Perdagangan yang Volatil",
    "category": "Makro",
    "tickers": [],
-   "summary": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang. (Foto: iNews Media Group)",
+   "summary": "Harga CPO Kembali Menguat di Tengah Perdagangan yang Volatil. (Foto: Magnific)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-14T13:54:00+07:00",
-     "url": "https://www.idxchannel.com/economics/jumlah-investor-sbn-ritel-melonjak-dalam-dua-dekade-tembus-113-juta-orang",
-     "title": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang"
+     "time": "2026-12-14T15:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-kembali-menguat-di-tengah-perdagangan-yang-volatil",
+     "title": "Harga CPO Kembali Menguat di Tengah Perdagangan yang Volatil"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-14T13:54:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSE45bFM5eUhjRFZRRjlGc1N3bl9SRDFRMnZQZWZDRTR3ZUR6cEZGMEoyLWl4dl9iQm04RXM3SDdEelhOUV83ZU9qZUxyRzBxUXVhTzBoU3AxLUtmVllYLWNOUThjVFZ4bmF0QlI1TXVocUwwU3ZseDhWRFpIUTNIVUdybENFcGV1UlZ0ZmpLeF93OW9VbVZkQjRPTG9iRWdKdmZ0dlREUVRtTndXb1Rz0gG0AUFVX3lxTE5senRkMTBqM3Y2N0djczhHcTlheHJSRXlDdUJ0TWxpMWlPbG5BdU1EWldCd1A2LU5lT1c4aTh1UHllVUFaa0ZZZUxRRTdPZFgzUDVzUzl5VlhnT3J1cEZLenl1TTJYTGZnMXd1TER3UHJyZDE1cVdmN0VkY2l0VUlmT01CNS1JV2hpMS1jQ21iZ1EzSjY5b3JoSXN3Yl9iZmxEVlNxNTk0VURROHg0eWZiTklLbw?oc=5",
-     "title": "Jumlah Investor SBN Ritel Melonjak dalam Dua Dekade, Tembus 1,13 Juta Orang"
+     "time": "2026-12-14T15:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSjV6Z21ZY1JQTmItWjZNYl9Ja0Qxd2l2NzlWSUJCeUhUYk1KM21XSjBfS1VjRUE1ZkQ1R0wxa1hSRTVUWjZzSVZ2UjZVU0NCU21OdDVCWEw3SzVHS1MzaVF5TUgxSi01QkNWbUY2S0NmT3hVZjRpX3kwLWx0SXMtcWVCSFNVcFFZMUg1TDE3RGpjdlozZjFvTUJSek0xcEE30gGmAUFVX3lxTE1UUUtsX0RjcS1PWjNub25sRnBsdTZQSmUyZWtsaXJRODRNOVRFRGY5Tzh5UXRIbzJJZ2xpX3pMbWVYa2g1aU5Pd2o1aW1ZZG9tRzJ1UVNnNU1sYzNtQjA5LUFsbURudmZfb1FFaUItQ01JVERnaTZIZjBIMDNYZ2dRamY2Z3hVdTU4eWUtNGV4bkpxOE9jR0kzUXRCSHB3OUdoaDZzV2c?oc=5",
+     "title": "Harga CPO Kembali Menguat di Tengah Perdagangan yang Volatil"
     }
    ]
   },
@@ -1348,28 +1510,6 @@
      "time": "2026-12-14T09:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYy1ldEp2NmZnUlVDbmZHTVhwRDZKSlRwTmFJNHlCMDJaWTFFR2pvaWl1aXlZWm9NN09JSHB5R0g0WmNrQmNnWklVT2U1dC14R1JzXzZmXzBDZEdyT09RYmg5NkkwcXBDY09TWUdVTEY1RTF6dGhWTmhic3VqZERRY1cyRkN3aGhLYXNnd0dRR1pSVGZiYXg1SU1sTF9QZ2c0WURUdExZWQ?oc=5",
      "title": "Saham Afiliasi Wapres Amran & Haji Isam Lanjut Menguat"
-    }
-   ]
-  },
-  {
-   "id": "878dde8cdf21",
-   "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu. (Foto: Reuters)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T09:13:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bursa-asia-menguat-saham-teknologi-pulih-usai-aksi-jual-pekan-lalu",
-     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T09:13:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTDFwQldDc0RwYUtKY3I0MFNJWHlPSUdRdHY3T05HMDBDT2JfZ2FsVWdZVE02R1ZrQlNqajBUeUdfWjB0MzFaZW9SZk9qdXdwczVzYW93YS1HM091QjZJcU5tVTFqN1JKam4wN0h4bGs3RXJBUk9mOS1GdzJQSGpDOE10Vm5fMFZYaXZGckY5Y0hETndzYy0zSHk2RTd0UUl6MGUtNUxXMGtuenfSAa4BQVVfeXFMUFFhOUZaSXU0ZTVScGl3cVRUS0szZk16NTVrc3lYMkVTT19qWVBoZ1pZYjBjVi1OU3lxSFVpaW8tVzQ5STFMcWRoZzktQmhkWFI5V3UxWGd4c0g2NDdNV2pXaE5UZkU0YjJ0YUpOWk93cmhfbjktMEpjRkNyRVYxR3YyLUtpemlUdUpYZUNKN2FTRk9ObG0tN0s5U25tUllmd3JsTTZrT3ZHazVsQkN3?oc=5",
-     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
     }
    ]
   },
@@ -2182,22 +2322,6 @@
    ]
   },
   {
-   "id": "c04bcc22e427",
-   "title": "Investor RI Diundang Jajaki Pasar AS dalam SelectUSA Investment Summit 2027",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Investor RI Diundang Jajaki Pasar AS dalam SelectUSA Investment Summit 2027. (Foto: State Dept)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T15:29:00+07:00",
-     "url": "https://www.idxchannel.com/economics/investor-ri-diundang-jajaki-pasar-as-dalam-selectusa-investment-summit-2027",
-     "title": "Investor RI Diundang Jajaki Pasar AS dalam SelectUSA Investment Summit 2027"
-    }
-   ]
-  },
-  {
    "id": "d29e406c4044",
    "title": "Emiten Milik Haji Isam (TEBE) Raih Izin Proyek STS Muara Jawa Usai Bayar PNBP",
    "category": "Regulasi",
@@ -2558,22 +2682,6 @@
    ]
   },
   {
-   "id": "7563bf047ea2",
-   "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T19:07:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/anabatic-bukukan-pendapatan-rp760-triliun-hingga-kuartal-iii-2026-bisnis-ai-jadi-target-ke-depan",
-     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
-    }
-   ]
-  },
-  {
    "id": "ffb32976dca9",
    "title": "Jamkrida Sumbar: Tingginya Rasio Klaim Dapat Berdampak Pada Perolehan Laba",
    "category": "Kinerja",
@@ -2690,22 +2798,6 @@
      "time": "2026-12-14T17:25:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOelFmblJjSVgtZUdSVlNfdFVmazl1UHVQU0dqUFNyN0VGZEp0aG54VWNHV2Nac0Rlb0JvOGxjSDg4YzJFREp6X2N3WjEtUFFacGhRbG5sZzBIeTJxbUVnMzVUcC1valhfRmp3MDBhWG9OYWM2ZVRsTTM2NkhQZGtoaGl2aFItRGZuNVBGVFlnMzd4U2NmQlBmUDdqVm5LLU3SAZgBQVVfeXFMTW5YZkNPZkY5TG9wU0JHdWgwUHdBS1E2STItT2ZmcHNIRnhKb21Nc24yMkJGV3Y3SGR2QzB4d1ZHdHBTZmI1bGc4YkVkcHByV1JkbTFhRWFkNjlZWi16emZYWW5MS3BVR0w2S1Ezbmp5Y3hRSEVqd1p2eExFQ3E5b3BDQU5rRzdVU2J6bzM1OURlRmxob1hGUHE?oc=5",
      "title": "Jelang RDG BI, Saham Big Bank Berguguran, BBCA Turun Paling Dalam"
-    }
-   ]
-  },
-  {
-   "id": "5722ef4aa0bd",
-   "title": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T17:05:00+07:00",
-     "url": "https://www.idxchannel.com/economics/kapasitas-optimal-donggi-senoro-lng-jaga-produksi-41-kargo-di-2027",
-     "title": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027"
     }
    ]
   },
@@ -3164,6 +3256,40 @@
    ]
   },
   {
+   "id": "249dc4e37668",
+   "title": "Intraco Penta (INTA) Perkuat Strategi Bisnis lewat Empat Fokus Utama di 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "INTA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T02:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOakkzWDhkYkNRblAtN2hBbUdlX3VCdE1IMFdCaFFkczNKR054VnBWMjJhTzhhTzAyT05GcDZJd3ZYUVNKbDMzRTZyNzZkb1F0UV80bkdrd2stWEwxUDYzZXpCSmJoa0NqY1VabXhOMUpMb3NaRGlEZGlpRm41ZF80Q2dlRXRvcmFjaER1T3hYRW9vOG5nNUR3ZnMxSjBKSEV5YV9xeEZJNk1rRU9rRVpxNkVBRdIBuAFBVV95cUxQZDJ4bU53dld2WjVUY3QzUi1YNDdMWVpObkpySHNjUFhmVjg3aUZLNnZxQ25LZy1vR1NHWTRKTUVTUS1Xc0tqeV9XOVRyVGhTRWRfUFROV1d5UXdUSno0Q0RSN2FDYm5zRFd6QWh3SmxETDY5S2lFemRWNmF4dFB4X2txRVA0dGluanIxdjFVelM3ajhvcG5BczdSX0JqMmdTVVdZTk5tLV9KWHB1dDh6WmRPZ2NmUE54?oc=5",
+     "title": "Intraco Penta (INTA) Perkuat Strategi Bisnis lewat Empat Fokus Utama di 2027"
+    }
+   ]
+  },
+  {
+   "id": "89796f1d72be",
+   "title": "Trump Sentil The Fed di KTT G20, Desak Pangkas Suku Bunga",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T00:22:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQR1lLaVRVQkxUYm5wLVc4MzR1a1ZoeE5jX3Jqa2hwcTc4ejBmMUtDbDBXYWVHNU9zdzRPOUVMc3A4UWEwZEdCTzk0V1Jwb0ZVb2hsRDk4WGRrVDhGakhYa0VkRUNFSFNwNEw4aERMckJqTk1nRlhuSFNwWUZ3RkxWUmlDZWhKSXN4Q3FxUzFsXzA2Y25WUTU5X1Jqb3NaTXpobHgzbkFZc2NIOTZTUGc?oc=5",
+     "title": "Trump Sentil The Fed di KTT G20, Desak Pangkas Suku Bunga"
+    }
+   ]
+  },
+  {
    "id": "d0b1eb10cd8d",
    "title": "PHE Siagakan 27 Wilayah Kerja Migas Amankan Pasokan Nataru",
    "category": "Makro",
@@ -3212,6 +3338,22 @@
    ]
   },
   {
+   "id": "d7f630cc4d95",
+   "title": "Wall Street Menguat Terbatas, Saham-Saham Terkait AI Fluktuatif",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T22:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbXB6ZjdtSnR2N0dNQUZTTjdTQ1E2RDhEa190ZTh4X1VEOU0tQjAzTkZTS0J0elRzY09CN0psZDZZSEI4OEt1ZU1QQ25EX0duSk5vMHM5Yk1JX3R1MHVPYTBZYkV6LTVUUzZnV0R1TzlMSl9nUzBEMW1EV0FFeWRrTklXaHZMaFd2WkZmVmdwQ2FBeFVldTJmb2FYOVgtcGVKU1NR0gGoAUFVX3lxTFBCOG9NMWxZVW80UE1ocU9aMEg4M2dMRF8tY2prY1dpbmlTSVZhUzRXOUdLdHMyVU02Yzk4WVdQakRiREVtRDdXMzJqUXRBN3JDTGl4YkVDRjJOTThseHQwQzRvSDQycnQ0SVA2Y1hrdFRkRDY1NHVlc0Vzb3Y3LUhuMENURW54QUNXaFNJTTF1Z0N2Y2tkTWV3NlhzMGpzX1ZFVXhEODZfUA?oc=5",
+     "title": "Wall Street Menguat Terbatas, Saham-Saham Terkait AI Fluktuatif"
+    }
+   ]
+  },
+  {
    "id": "77b7f291b044",
    "title": "Pemeriksaan dan Sertifikasi Kereta Api Berbayar, Ini Rincian Tarif Tertingginya",
    "category": "Makro",
@@ -3240,22 +3382,6 @@
      "time": "2026-12-14T22:05:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130657/produksi-minyak-serpih-china-akan-segera-lampaui-10-juta-ton",
      "title": "Produksi Minyak Serpih China Akan Segera Lampaui 10 Juta Ton"
-    }
-   ]
-  },
-  {
-   "id": "53ff1c62073c",
-   "title": "SKK Migas Tawarkan Peluang Investasi Hulu Migas ke 10 Perusahaan Energi Global",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "SKK Migas Tawarkan Peluang Investasi Hulu Migas ke 10 Perusahaan Energi Global. (Foto: Dok. SKK Migas)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T22:03:00+07:00",
-     "url": "https://www.idxchannel.com/economics/skk-migas-tawarkan-peluang-investasi-hulu-migas-ke-10-perusahaan-energi-global",
-     "title": "SKK Migas Tawarkan Peluang Investasi Hulu Migas ke 10 Perusahaan Energi Global"
     }
    ]
   },
@@ -3630,22 +3756,6 @@
    ]
   },
   {
-   "id": "a443d18611cb",
-   "title": "Harga CPO Kembali Menguat di Tengah Perdagangan yang Volatil",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga CPO Kembali Menguat di Tengah Perdagangan yang Volatil. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T15:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-kembali-menguat-di-tengah-perdagangan-yang-volatil",
-     "title": "Harga CPO Kembali Menguat di Tengah Perdagangan yang Volatil"
-    }
-   ]
-  },
-  {
    "id": "1842a4313a4d",
    "title": "BI Rate Naik, Pendanaan Perbankan ke Fintech Lending Tetap Melaju",
    "category": "Makro",
@@ -3674,6 +3784,22 @@
      "time": "2026-12-14T14:55:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOM2Nuc2s4MGhVdDRMRnpxOXo1STZjeEFOREh3RGN4UnhxMzd6bVNCdUY1ODVzdTRBbkpDbHlWVHZOcE5DWlNNRm9MOHdWUW9COHFhYWdOaFYxVmJCZW9JUHYyMTNMLUkyTzY0aUF0R2VwZ3RqNloyNi12Mks0RTVtVmUxZF9DekcydTBwajNMaWNQaXIySVNOVThSTWFvaGVhNjNSOHBkUnBJLVV1QVJZOEZJQXZCa09HUzFlZExvMDBSSTBXaXZF?oc=5",
      "title": "Investor Pasar Modal Terkonsentrasi di Jawa, Ini Tantangan Industri Reksa Dana"
+    }
+   ]
+  },
+  {
+   "id": "965f365caca8",
+   "title": "Modal Asing Masuk RI Capai Rp143,3 Triliun per 10 Desember, Pasar Saham Masih Catat Outflow",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T14:38:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcW14VG5LRkRzeTFjajZ3RFlfVlF5eW5DSi1MV2tfbHdPTmpXd29qQmdBemNMejJHWG5lQUxGMVI0Z3ozay1vRUVMV0Vja2k5endXNnBHaXZpVlNaTktFZ0lPRzR6T1ZSRU5HN1RDN0JURFdienJTTklEbWkwYXN0NmNrdm5pLVVvTGk2UExWdURldTA4QjY4eFhRcVdlZFhVRHdBTDJyaUN0cnZQeFR3ZnBjZmxhZExoVm1oVXlhd1R5cWt20gHKAUFVX3lxTE9QN3hUeU1pcHlZb3V3ajZiX0M2aW1JYURtVlotZWpYdmp2VVgxdGtyakkwbU5oRFNmZllGQlM4VWh2bnFRMEVtazhzZnQxUnM5WVZvZUdybmhENTI2UXV5ZFBaOWhUQldtRmNsa0hjaFNVY1EwLXZ1blBYT1BVY2dUZ3V3QnVoMUptWWp3TWItTHhqa01rd3dmQVcwbWJwOFZjY2VCekJ5NnVPcWhVdFBqZlVCamJoWTNIWHdySHl6RjNlQzdTdzhWZUE?oc=5",
+     "title": "Modal Asing Masuk RI Capai Rp143,3 Triliun per 10 Desember, Pasar Saham Masih Catat Outflow"
     }
    ]
   },
@@ -3994,70 +4120,6 @@
      "time": "2026-12-14T08:33:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUXZsRkhaa2hSSktIUm1QS3pfNHBFcE5aS2NyajYweVhzVGtoMG5sWngtTFcwZVB2QkpTX1YtZjVqZHBraWd1X3lHV3BpbFhFcHRRajlLQkFOTThxZTZubEZGRWpyeDBKOWRWUzFqVDA2SFp2Y1NXMlVsWl96TVh0VWVGMW85c2ZpN1l1WG52MlRmcEstMHhsVl9weHM1eTJHWHhIV1YtSdIBnwFBVV95cUxQT2pSRWw5T3Zuc2Z1MTk4dEJIdm9TbGtPTmdlM05GQkxjSjltLXZ3dDdjeFZBSVNjUkttSUk1ZHpzNmpJQU9RcDBpOEx2NTREMDYzeldIbTF1VGozTjZUa0pjQnNzWElUbVF0dmNlZkIzNlIzeDBLRDNkQ0F6VzJ6azZhSFdDbDdsM25IVHBIbEU5NkxianI4UmlYRXFnODQ?oc=5",
      "title": "Bursa Asia Mayoritas Menguat di Pagi Ini (14/12), Indeks Nikkei Melonjak"
-    }
-   ]
-  },
-  {
-   "id": "9bf22767db81",
-   "title": "Arah Pasar Saham Tergantung BI Rate",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T08:15:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBoUVQ2d3pQdFdFWDQ2X28xazU2MlR0NnV0Y05vZjlZZzA5RVZfTlFlNUFzYm9IZ0ZPdjBNbmVCUjhSb1V0TkV5blphNEhkX3pyR1lmY215MnU1MU5FQ2p1OFQyc1JfYk9kanV2N2ZjSlVGMlhieWpBNA?oc=5",
-     "title": "Arah Pasar Saham Tergantung BI Rate"
-    }
-   ]
-  },
-  {
-   "id": "2799fde728af",
-   "title": "Investor Tetap Selektif Berburu Diskon Saham LQ45",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T08:07:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVjJycjBKX3FDaG9KcTFkUzUyNEtRSTF0eV82bDllbWVCcUlhS0p4Z2VoVlpYRFpZMk81c1l0dG90ZWFSYVVjZHpJNUVyWHZnV1hzNnltNjBUaHVrbk1KSFllT3lCRTF6V1hDM2FtVVVxQ2dKeHZmdU5WTHBLUWhueXFmeTdmb2VjVmdn?oc=5",
-     "title": "Investor Tetap Selektif Berburu Diskon Saham LQ45"
-    }
-   ]
-  },
-  {
-   "id": "11edb2dd80c6",
-   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-14T07:44:18+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5WTVQ0UTRqX2daSzVSXzZDLU9SeUtfd2h0bnNwTVBmYXhHUFhqLTkxTVZ2R0hkdlpCRWhjaTNicUxjM2ViZ1lpNWVFQ0IxamZSS29ONS04Q3VEVF9tT1ozMUI0OGczbDJuWGhQdW9ETTVCeE5mZHpnRDZPMUtMdw?oc=5",
-     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    }
-   ]
-  },
-  {
-   "id": "6eccbe0f5348",
-   "title": "Selain Saldo, Ini 7 Data Rekening Perusahaan Di Bank yang Bisa Diakses DJP",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T06:57:51+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaWV3OE9qejFVd3BHa1dNamxiRkRxZ2RUbGU5cUdNMDY2bmEyV1lzdDZBRWJIOTRPMXp1VkNlS1dkY0phbDE1bFkyc2g5M1ZCNmxQNlcyVGVpekY5UUxuYTItdFNkS295ODE5R3l5NmhQODJDOXRTLUhzWkpNeGx4SHZCVVVPWjItV0tVbHh6WUxUN0dVY3djbWdyN3RoQjZ0YVNnUGd3SU0yeDJT0gGmAUFVX3lxTFBHUUVhdTJQYjdTVExHUFMzRXk0djdMOV8xMXJKRzJLQVhpTjhWNG1tc2pLbkRIY0VMdW8yM3Bjbzh1TUZSOGg3elZUeW9hbWdrZkJZQmNUUHkwTUM5Q3I2YU5CUC1qUWxlRk01WkRkcGN4dUFmcTFIRzF6NjcwWk1TMlNlZDMwRGNFcmU2U3NWcWZOQTFLZW1VaC1WUnVFMEhjakQzUGc?oc=5",
-     "title": "Selain Saldo, Ini 7 Data Rekening Perusahaan Di Bank yang Bisa Diakses DJP"
     }
    ]
   }
