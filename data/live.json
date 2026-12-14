@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T06:22:55+07:00",
+ "updated": "2026-12-15T06:25:55+07:00",
  "window": {
-  "start": "2026-12-14T06:22:55+07:00",
-  "end": "2026-12-15T06:22:55+07:00",
+  "start": "2026-12-14T06:25:55+07:00",
+  "end": "2026-12-15T06:25:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 249
+   "items": 192,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 144
+   "items": 143
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -960,34 +963,6 @@
      "time": "2026-12-14T09:13:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNXzAwcU9QWFd6SlRsXzQ3TFRxbWc1N2dWSm84RXE4SWtaR2VTVDBHeEYydkRnOXVoWEYtNk1na0hKSEdKbGZBdlFSTUtBYmt2QnBIQ2k1SWs5T2xFVi1VcFI4UmxSQkdSc0I1bGJJckhwUS1jOFByc20tYzkybXNRRVIzN3g4RlhNcVRIYmpJMUJhMmJPZkJjZ0tmWk9jNHlvaWRtcW5SR2HSAa4BQVVfeXFMUFFhOUZaSXU0ZTVScGl3cVRUS0szZk16NTVrc3lYMkVTT19qWVBoZ1pZYjBjVi1OU3lxSFVpaW8tVzQ5STFMcWRoZzktQmhkWFI5V3UxWGd4c0g2NDdNV2pXaE5UZkU0YjJ0YUpOWk93cmhfbjktMEpjRkNyRVYxR3YyLUtpemlUdUpYZUNKN2FTRk9ObG0tN0s5U25tUllmd3JsTTZrT3ZHazVsQkN3?oc=5",
      "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
-    }
-   ]
-  },
-  {
-   "id": "ec87c4f6e4db",
-   "title": "Kalender Ekonomi: Geopolitik & Suku Bunga Menguji Pasar Indonesia",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kalender ekonomi. Rupiah akan mendapat ujian berat pekan ini lantaran sejumlah bank sentral kawasan dan bank sentral utama mengerek suku bunga.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T06:23:57+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130546/kalender-ekonomi-geopolitik-suku-bunga-menguji-pasar-indonesia",
-     "title": "Kalender Ekonomi: Geopolitik & Suku Bunga Menguji Pasar Indonesia"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T06:23:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWDY0WUN4OUtsQnFnUldLNW83VE5wQ2FRc0lpOTFvMFRpUThvZjV2aHE0RkFfLUhDYUYwcVRvWjZBR2owdUw5RWR1b3AtNEw2b2dVVHNKZUc1aXQxTE9vQm9tT19iY1VpblJ3RU56eWZVM0RUaU8yN2tJWnJoMkZmVU43QlhzOHlGeVgxUlZKbjVjMHhNYURYZDBXZFJfQUtsdzQ0TnBRZXdZSXR2LUJmdjJlODk?oc=5",
-     "title": "Kalender Ekonomi: Geopolitik & Suku Bunga Menguji Pasar Indonesia - Market"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T06:23:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPT0loN1dvV3JjODhsYkkxeVM3V0Z0a1Bqdm5vcVZZSnBmT3dHdWt6NGcwZGhOdE84UnhHT1ZKUEc2U2pETGFaZ1psTWZObTZzUkJkcnhLRnhtSVlPSHZqM0lLN1R1dXBNMDF4NXFUcXFTWWFvdFJWdmRrVG81UUg3d1JmaVdHVk53LXVzVXlhR0VnRDBwVHh1VFRtWW9MMnhCd1lhT0ptWFJ4dm1NN3BBV0dtTVlIUDQ?oc=5",
-     "title": "Kalender Ekonomi: Geopolitik & Suku Bunga Menguji Pasar Indonesia - Market"
     }
    ]
   },
@@ -4127,6 +4102,22 @@
      "time": "2026-12-14T11:27:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSWV6TnlPZmZ6azZKSE1kbUZ5S29ZMFlCZkZRaXI2cHB4c0hzQzRsRjRpUEk3VWtOU1dHRDRFMmg2MlhkbWFzRFlQNVRrWEZzb2llN3dxYjdfODJnMnBSYnZGdWZBSlFGcFozY0Z3N2FwTnZlY0JCcnFwQ0xzT1JZTTd2dk1UYnFiUWZYSUlKSXM3WUxwb0dXX0haTEEwSVQzVV9LczNHM2J4c3ZiMmJHUVViWTdvN1FiY2kwVG5tdw?oc=5",
      "title": "Belanja APBN 2026 Terserap 88,1% per November 2026, Tersisa Rp558,7 Triliun"
+    }
+   ]
+  },
+  {
+   "id": "c33034bacfeb",
+   "title": "PGN Group Raih 22 Penghargaan Keselamatan Migas",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "PGN sebagai Subholding Gas Pertamina memperkuat budaya keselamatan kerja untuk menjaga keandalan operasional dan penyaluran energi.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-14T11:12:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130566/pgn-group-raih-22-penghargaan-keselamatan-migas",
+     "title": "PGN Group Raih 22 Penghargaan Keselamatan Migas"
     }
    ]
   }
