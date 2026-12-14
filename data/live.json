@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-14T17:28:22+07:00",
+ "updated": "2026-12-14T17:37:22+07:00",
  "window": {
-  "start": "2026-12-13T17:28:22+07:00",
-  "end": "2026-12-14T17:28:22+07:00",
+  "start": "2026-12-13T17:37:22+07:00",
+  "end": "2026-12-14T17:37:22+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 217
+   "items": 219
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 40
+   "items": 41
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 68
+   "items": 41,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 154
+   "items": 158
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2161,6 +2164,24 @@
    ]
   },
   {
+   "id": "eff20a68d2c2",
+   "title": "Jelang RDG BI, Saham Big Bank Berguguran, BBCA Turun Paling Dalam",
+   "category": "Kinerja",
+   "tickers": [
+    "BBCA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T17:25:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOelFmblJjSVgtZUdSVlNfdFVmazl1UHVQU0dqUFNyN0VGZEp0aG54VWNHV2Nac0Rlb0JvOGxjSDg4YzJFREp6X2N3WjEtUFFacGhRbG5sZzBIeTJxbUVnMzVUcC1valhfRmp3MDBhWG9OYWM2ZVRsTTM2NkhQZGtoaGl2aFItRGZuNVBGVFlnMzd4U2NmQlBmUDdqVm5LLU3SAZgBQVVfeXFMTW5YZkNPZkY5TG9wU0JHdWgwUHdBS1E2STItT2ZmcHNIRnhKb21Nc24yMkJGV3Y3SGR2QzB4d1ZHdHBTZmI1bGc4YkVkcHByV1JkbTFhRWFkNjlZWi16emZYWW5MS3BVR0w2S1Ezbmp5Y3hRSEVqd1p2eExFQ3E5b3BDQU5rRzdVU2J6bzM1OURlRmxob1hGUHE?oc=5",
+     "title": "Jelang RDG BI, Saham Big Bank Berguguran, BBCA Turun Paling Dalam"
+    }
+   ]
+  },
+  {
    "id": "5722ef4aa0bd",
    "title": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027",
    "category": "Kinerja",
@@ -2765,20 +2786,18 @@
    ]
   },
   {
-   "id": "e60eaf009cc0",
-   "title": "Asa Bumi Resources (BUMI) di Akhir Tahun",
-   "category": "Kinerja",
-   "tickers": [
-    "BUMI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
+   "id": "c6048a4cad4e",
+   "title": "Jadwal Lelang Surat Utang 2026 Habis, Pemerintah RI Belum Mau Tambah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kementerian Keuangan memastikan tidak ada penerbitan SBN di luar jadwal APBN 2026.",
+   "summaryFrom": "CNBC Indonesia",
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-13T17:35:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBBaVBtdWZvT2FhWktQbGo3ZXRXNkpkenRZX3hSeXZfaXJINGlhQkNfaEdka2NYUkxyck95S2hGbW1UaWdaY295ZnFsUWZhVGJuQjNiTVlZVklLOWFWRG8ydklocjdQNFkxc1U0RFRXMGg5LVpRWjd6NGptWmE?oc=5",
-     "title": "Asa Bumi Resources (BUMI) di Akhir Tahun"
+     "media": "CNBC Indonesia",
+     "time": "2026-12-14T17:35:00+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261214152704-17-794049/jadwal-lelang-surat-utang-2026-habis-pemerintah-ri-belum-mau-tambah",
+     "title": "Jadwal Lelang Surat Utang 2026 Habis, Pemerintah RI Belum Mau Tambah"
     }
    ]
   },
