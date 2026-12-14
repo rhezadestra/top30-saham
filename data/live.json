@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T05:55:17+07:00",
+ "updated": "2026-12-15T06:01:18+07:00",
  "window": {
-  "start": "2026-12-14T05:55:17+07:00",
-  "end": "2026-12-15T05:55:17+07:00",
+  "start": "2026-12-14T06:01:18+07:00",
+  "end": "2026-12-15T06:01:18+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,16 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 244
+   "items": 53,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 44
+   "items": 43
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +58,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 95
+   "items": 86,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 144
+   "items": 6,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1664,28 +1676,6 @@
    ]
   },
   {
-   "id": "7d95691467f7",
-   "title": "Danantara Talangi Biaya Refund LRT City ADHI-ADCP",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PT Adhi Karya Tbk (ADHI) menandatangani perjanjian pinjaman bersama Danantara Asset Management (DAM) sebesar Rp723 miliar pada Senin, (7/12/2026).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T06:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130545/danantara-talangi-biaya-refund-lrt-city-adhi-adcp",
-     "title": "Danantara Talangi Biaya Refund LRT City ADHI-ADCP"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaEdkSWVhM0ZOSkVVLVdKY01HazZrb1ZpenA5OHZNNGFWckFYRGFMNUstU3Rkc3NMS2lvcUw5ZTUxV3paYnB3UG00ZjdEYW1qZmxCR2ZsVHVNYVgtNkprcTZTQUFSVkFrUTR6OTlETTRDLV94VkdJQk9hRTMyaTY0aXZaaVpLSGYxRVVWbTV5Mk9PeVIzR2tKMmNuN0RYYS1Nenlv?oc=5",
-     "title": "Danantara Talangi Biaya Refund LRT City ADHI-ADCP - Market"
-    }
-   ]
-  },
-  {
    "id": "e6e878a39f85",
    "title": "BERITA POPULER: Saham Emiten Grup Djarum (DATA) Terjun Bebas hingga Dividen CFIN",
    "category": "Aksi korporasi",
@@ -2556,22 +2546,6 @@
    ]
   },
   {
-   "id": "10ae073aeb8d",
-   "title": "OJK Bongkar 3 Entitas Ilegal, Ada Tawaran Cuan 35% dalam 15 Hari",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK hentikan tiga entitas keuangan ilegal: KSP Naveed Artha Mulia, NR Investasi, dan Investasi by MK. Masyarakat diimbau waspada.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-14T06:00:15+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261214052615-17-793776/ojk-bongkar-3-entitas-ilegal-ada-tawaran-cuan-35-dalam-15-hari",
-     "title": "OJK Bongkar 3 Entitas Ilegal, Ada Tawaran Cuan 35% dalam 15 Hari"
-    }
-   ]
-  },
-  {
    "id": "f8bea728daee",
    "title": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara",
    "category": "Kinerja",
@@ -3215,22 +3189,6 @@
      "time": "2026-12-14T06:37:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRGlFWkxJaHlvclVnc0dOeFJQbWg5bkJHMTdIb3VyaGNyOVpQMVhWY2JvMUhyTVBpR25ST1NGT3lqZ3U0TmFaYldZVlRCUEtBeEtlYl9DLU9aSU0xdGlWNkNfbVJLTk4zZXR6TnIyd09lTEVva3g5V2xMclo3UnVyVmd6MGYzREhwTDZhX3JBWmx6UmxMVkZybGxkeGVMTVd0UldCS2RveTY2ZS1oTmZOdjR2NzTSAa4BQVVfeXFMTzV3SFc5dnByeWN5MS15d2c1b2lTWEFISHRTZTR4clVLV25DR3lPQkVEcjBaYWVFaDFOOHVtX3ZfYnBocWhkMjFIek5Yajd0ODJROUo2X3N2djB3d1VnUnpuSkpEVVh6Qm5Wb2hqTjRuaG5haGM4RlhCaGt5NjBleWlKYmg4d2oxenlkcGNJcGtOR1pLamJKZEV6OXQtOXkwTXJHNXJTeXBjbGtESWNn?oc=5",
      "title": "Membaik, Hasil Investasi Asuransi Jiwa Capai Rp 9,53 Triliun per Kuartal III-2026"
-    }
-   ]
-  },
-  {
-   "id": "3aa2ca5b11b3",
-   "title": "Tekanan Produksi Jadi Tantangan Emiten Perkebunan Sawit",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T06:00:42+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVnBleG0tcFBpdFZfUjdDaGNLMm93ekFBa0lxMF8wcTFzQXlSandGTm0wWGF0Qm5MQ3lNdGs3TzFQNnFNcmh0eVlzbHA4WVhpdzdLNlZ6eVBOZkllNjN3LXdZQWhiNUpTejhuZ2M2UVpHblZ3elVnT1p2aFFpRnhrWGlPZjdVWEc4Z3R5X05uVHlOb2s?oc=5",
-     "title": "Tekanan Produksi Jadi Tantangan Emiten Perkebunan Sawit"
     }
    ]
   },
@@ -4113,6 +4071,54 @@
      "time": "2026-12-14T08:33:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUXZsRkhaa2hSSktIUm1QS3pfNHBFcE5aS2NyajYweVhzVGtoMG5sWngtTFcwZVB2QkpTX1YtZjVqZHBraWd1X3lHV3BpbFhFcHRRajlLQkFOTThxZTZubEZGRWpyeDBKOWRWUzFqVDA2SFp2Y1NXMlVsWl96TVh0VWVGMW85c2ZpN1l1WG52MlRmcEstMHhsVl9weHM1eTJHWHhIV1YtSdIBnwFBVV95cUxQT2pSRWw5T3Zuc2Z1MTk4dEJIdm9TbGtPTmdlM05GQkxjSjltLXZ3dDdjeFZBSVNjUkttSUk1ZHpzNmpJQU9RcDBpOEx2NTREMDYzeldIbTF1VGozTjZUa0pjQnNzWElUbVF0dmNlZkIzNlIzeDBLRDNkQ0F6VzJ6azZhSFdDbDdsM25IVHBIbEU5NkxianI4UmlYRXFnODQ?oc=5",
      "title": "Bursa Asia Mayoritas Menguat di Pagi Ini (14/12), Indeks Nikkei Melonjak"
+    }
+   ]
+  },
+  {
+   "id": "9bf22767db81",
+   "title": "Arah Pasar Saham Tergantung BI Rate",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T08:15:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBoUVQ2d3pQdFdFWDQ2X28xazU2MlR0NnV0Y05vZjlZZzA5RVZfTlFlNUFzYm9IZ0ZPdjBNbmVCUjhSb1V0TkV5blphNEhkX3pyR1lmY215MnU1MU5FQ2p1OFQyc1JfYk9kanV2N2ZjSlVGMlhieWpBNA?oc=5",
+     "title": "Arah Pasar Saham Tergantung BI Rate"
+    }
+   ]
+  },
+  {
+   "id": "2799fde728af",
+   "title": "Investor Tetap Selektif Berburu Diskon Saham LQ45",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T08:07:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVjJycjBKX3FDaG9KcTFkUzUyNEtRSTF0eV82bDllbWVCcUlhS0p4Z2VoVlpYRFpZMk81c1l0dG90ZWFSYVVjZHpJNUVyWHZnV1hzNnltNjBUaHVrbk1KSFllT3lCRTF6V1hDM2FtVVVxQ2dKeHZmdU5WTHBLUWhueXFmeTdmb2VjVmdn?oc=5",
+     "title": "Investor Tetap Selektif Berburu Diskon Saham LQ45"
+    }
+   ]
+  },
+  {
+   "id": "11edb2dd80c6",
+   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-14T07:44:18+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5WTVQ0UTRqX2daSzVSXzZDLU9SeUtfd2h0bnNwTVBmYXhHUFhqLTkxTVZ2R0hkdlpCRWhjaTNicUxjM2ViZ1lpNWVFQ0IxamZSS29ONS04Q3VEVF9tT1ozMUI0OGczbDJuWGhQdW9ETTVCeE5mZHpnRDZPMUtMdw?oc=5",
+     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
     }
    ]
   }
