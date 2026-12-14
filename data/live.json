@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-14T19:23:42+07:00",
+ "updated": "2026-12-14T19:29:42+07:00",
  "window": {
-  "start": "2026-12-13T19:23:42+07:00",
-  "end": "2026-12-14T19:23:42+07:00",
+  "start": "2026-12-13T19:29:42+07:00",
+  "end": "2026-12-14T19:29:42+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 240
+   "items": 239
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 75
+   "items": 48,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 154
+   "items": 152
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3050,22 +3053,6 @@
    ]
   },
   {
-   "id": "c3914bda4e73",
-   "title": "Mayoritas Pendapatan Premi Great Eastern General Insurance Disumbang Segmen Ritel",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-13T19:26:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWTZVTUpPRWZIdl9GTkpsU29oRVlCVjBqeWxrTGxDTXNqNXhEZnNKZDNOR3cwdHNGdGEyY0tQaFFzTzhuU1VnRm94SUZsS1ZxaFBYQjZ6SzRPMXBjNThFN2RlY1ZlNmQ4d0UyY3E2OFZ1ejByNUdyck1KVTVfTHRqMGRSY1AwcXN2MHlkTFVnb1lRdTVLaXVNOHNVUzlGNjJ5aDhoNHQycjBPbzhnaDJlU2poZGI2Q03SAbABQVVfeXFMTm1iUEhtQ1dORTB3VlpmSzBlcW9MTXA3RXBzVllaZ2hMQzNoT2pjTWFCZ082TkEyNjk2bllBZE95Tk1MdFdWOW5qeWJIMEdZa3Z6bklvejNQQXJpSjMyQ2pNVlRMUm1kWFpTMnJlR2NZYlZ5cEQ4ZHJvalNfaEp1dFc2d3B4M1VrTDRpaXpiZWtrR3VQdmtGWTh4aXNrUTR5VXlkX2g1UmNiN0RhdlVyWGw?oc=5",
-     "title": "Mayoritas Pendapatan Premi Great Eastern General Insurance Disumbang Segmen Ritel"
-    }
-   ]
-  },
-  {
    "id": "f5f76873ba5b",
    "title": "Gapki Minta Pungutan DSI dan BMKS Tak Bebani Eksportir Sawit",
    "category": "Makro",
@@ -3942,6 +3929,22 @@
      "time": "2026-12-14T06:04:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZDkxcXJOUFJOZkhWVDlVMUZNeHlDR1ZKT19UWXFGeEEwWVNJUHo0VmJ2bXNBR2s1NHVBdmpYQnBOWm40eVlMM1J6YTlYVmh4dVJjeWRuaXdRemxKcHRma0dZbEhNeXA2VFRxRGg5SzRzSUpuS0xDQnI5ek42NlJ1RUtDZlRIUzg2d0ZhaFBBNnhNMHBaaUpLcEJLVkNmVU9mNXJJX21xcEdzMVA2ZTAwMUppeUNtQ2pH0gGwAUFVX3lxTFBKNzFtTG5IVnpQNFR2NkhTZjNmQ09pZWRUQmV3bFJJOGdETjNnNHhqbGRjWUxWS2RreU96SWFVQmZwSk84UXNIUFNVYk44VHg0T1V5MUNhQUh4UXEyU0pGcEcycmRuVndQWFBEOWhXc3pFT0hMc0tsbDVURE5fMzBRMVZBQkNDQmpqUDB4ZTVsVlNOeXNKNTFGZWo0WHUtNmFIaVc0UjFfeWZ6QmJ2WnI5?oc=5",
      "title": "​Valuasi 45 Saham LQ45 di Bawah Rata-Rata, Ini Saham Blue Chip Prospektif pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "c2b29b220c72",
+   "title": "Ini Penyebab Investasi Asuransi Jiwa di Pasar Saham Turun 14,9% Hingga September 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T05:54:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUUlYai0tSGo3bEJGWTlGeFRhTkZYbkRRU1VfRUtud2ZfUUlEVU9KVVJwRTg3eWUyTDZReVJDVDdoMWNHWlQ2YlUxWkRKdmtlNFVwWmlEMDNteXl6bzA1R2RUUXZxdk5VLWVlNVpWV1gyR3hFcmRtVnJfSDVGSWpib3Q2aGRQcXNrclBERlFGRHhfc1daaEYyYkRodzdMbWVCbERpR3hMSGxNZmFBN0VHVXZGM2JDQWVPSHfSAbMBQVVfeXFMTzNkZHJnMk13cDdVck12SHB0el9Jb05iUkx4bmFCUnI4bkdHd2VPX2YyejlHNFlldmdLV0dOQTloT082aDlQZHlHd0dDNmEtd1pKVE5RblVOU1U2LUVYZ0dLei04TzZmdWoxalQ4MFAxMlptSU9oZ2dmSnRyQUhvbXJaTmE5TzdXVFV0YU41Ymc5SldWNjZCd2ZFVHpzU19nY1ZSWEhZMHNSbHBGbm5keDZzcU0?oc=5",
+     "title": "Ini Penyebab Investasi Asuransi Jiwa di Pasar Saham Turun 14,9% Hingga September 2026"
     }
    ]
   }
