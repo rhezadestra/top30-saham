@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-14T13:36:47+07:00",
+ "updated": "2026-12-14T13:40:42+07:00",
  "window": {
-  "start": "2026-12-13T13:36:47+07:00",
-  "end": "2026-12-14T13:36:47+07:00",
+  "start": "2026-12-13T13:40:42+07:00",
+  "end": "2026-12-14T13:40:42+07:00",
   "hours": 24
  },
  "target": 30,
@@ -45,11 +45,14 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 32
+   "items": 33
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 42,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,15 +60,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 5,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 122
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 95
+   "items": 96
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -391,36 +390,6 @@
    ]
   },
   {
-   "id": "28d60f6c6532",
-   "title": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya",
-   "category": "Regulasi",
-   "tickers": [
-    "WINR"
-   ],
-   "summary": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya (Foto: dok Winner)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T08:01:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/winr-minta-ojk-hapus-denda-rp650-juta-ini-penyebabnya",
-     "title": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T08:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYk1ZRW1FRkRRa09pQ1J0SUpkMkRlZlhxVENPYmw5SzVrNjFyNldRS3g1Y2ZNX3M2eTBheW1JeGVXclEyemdBTDdqMUcyZlgzSmhGNldNR2hQcTliRFppRGExSnJRNC10ZHozbmpZSV9xcTNfTkRJaGluRlVRUzFjbmJsbWVKd24wTGJTcE9PNUJadWlpQ0w40gGcAUFVX3lxTE53YWlpOEduNU5RSDlHVTlVcVpsdHhUSmhzbkpaYURsX0c3Y1J6a2gwU3R1a05mTmVzTGYtMHNJNjl4TVhCSDBMT1NDUW5IWFlZMHlpNWkyZ2RLMnZjU2h1QjBmbHV2b2ZNc3lGeFpjWFlwQTQ2YTQ1cXFYTW55blplOGxSdlgtV0JVWFNTYm9xeGFZUnRham1KSjk2dg?oc=5",
-     "title": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-14T11:13:54+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261214105517-17-793899/winr-ajukan-penghapusan-denda-ojk-rp650-juta-ini-alasannya",
-     "title": "WINR Ajukan Penghapusan Denda OJK Rp650 Juta, Ini Alasannya"
-    }
-   ]
-  },
-  {
    "id": "77730171e7f5",
    "title": "Defisit APBN November 2026 Capai Rp464,7 Triliun, Setara 1,8 Persen PDB",
    "category": "Makro",
@@ -438,6 +407,12 @@
      "media": "IDX Channel",
      "time": "2026-12-14T10:34:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd21rR2JPTzBnUk1ERUNhT0FELUVfZmdzSWEwZU41SFN2Y2tEYmVmanAzSmRGbUV6WlpDWGxsRW5Ta0F2aGpzQ0NlUVpVMUhraGVudnptTmJHNmpGYkNhdGQzbEZFLTF4aC1yOVBRWWp5ME9ZRlJYQXpoSlJoejdHMzMzVzNPQVl3RlZLNEFLcWJuZ3dYcFZFMjR0SU9wQmpHVXUxNGlnaljSAa4BQVVfeXFMUHgzekdlRnVJaGJSQlItanRQU2cweC13UC1ValpfV3dOTDRnM0hqQjhBd2YxaDRINzFlaDBpSmJfX0t4R295Z0lsUEEwdEh3a3U0UHdQSnI4bFktdkpwOUxZWFNKQmR2eDB6OWtGWTNzc2prZVR5SHhCYXFoc2lGZG5mVGZTbHgtNXRwckx6S0h5TUI0eldOMm9odV9pTVY5Mml0S0hjbFZYR3JYaTl3?oc=5",
+     "title": "Defisit APBN November 2026 Capai Rp464,7 Triliun, Setara 1,8 Persen PDB"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T10:34:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbURBNHZ3N1JUVThoTjNqUWRnbFFyYW5BRnlOaFM4OXBUbGgwVk5jbUdvOHpzcVlwU2ZZX3prTW9GeTZwQmduTUNnaWZ1ZWJ1OWhsNTd0VkFXSlE5V0RPVWFvUVNqZUlnem5hOFBDQ2JNU0lhUDVWTkZWcnhLWlQ5WFNxYmVfTEFLUW5TWFFSamJGeWlDWHhkaTNnZ050bGVQc3YzdTBacjZxaEXSAa4BQVVfeXFMUHgzekdlRnVJaGJSQlItanRQU2cweC13UC1ValpfV3dOTDRnM0hqQjhBd2YxaDRINzFlaDBpSmJfX0t4R295Z0lsUEEwdEh3a3U0UHdQSnI4bFktdkpwOUxZWFNKQmR2eDB6OWtGWTNzc2prZVR5SHhCYXFoc2lGZG5mVGZTbHgtNXRwckx6S0h5TUI0eldOMm9odV9pTVY5Mml0S0hjbFZYR3JYaTl3?oc=5",
      "title": "Defisit APBN November 2026 Capai Rp464,7 Triliun, Setara 1,8 Persen PDB"
     },
     {
@@ -469,6 +444,42 @@
      "time": "2026-12-14T13:13:00+07:00",
      "url": "https://www.idxchannel.com/market-news/fitch-pasang-rating-watch-negative-ke-anak-usaha-doid-ini-penyebabnya",
      "title": "Fitch Pasang Rating Watch Negative ke Anak Usaha DOID, Ini Penyebabnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOa0JLUlRUeGVLVE1WVElkZm9pNHBrengyLTQxVUh4eHlpblI5ZUo0dFI3R1NXaXlMTFlpMzhSaENjNk5BcFVld3VxM19QMU1WRmJOb2tCdW9TM2l6b255OTNZazJUd2pSUUNsM1pMZUUwWEVDOU54QzZoUWFhRjY2Y0RzZTF6Nk1zQk9zTk9YZjd6THc4cExMU29MVExlZ2I1T2xqTUpKQlhHMTND0gGyAUFVX3lxTE5iT01kYTZDQU41Tkw5bEpkMV9wc2FjNm9kYUlJdm9LMUJFTUgwbll1bnk0OEtVQXBLUzJWNEU1UEloY1ZNZ0NJdVRRdEloZHQ2QmdWOHAzMEpWdXdVRnpVaDRPaUpJWnhSd1BGa1FGdmlxOHRjNU5jcWdQeVh4VHlON05tdGZPNWhFNGk1OFdOdkw4VXdiNE9SUmdoZTlIODdxWkhMUVZQd20zcERRam5Ha3c?oc=5",
+     "title": "Fitch Pasang Rating Watch Negative ke Anak Usaha DOID, Ini Penyebabnya"
+    }
+   ]
+  },
+  {
+   "id": "28d60f6c6532",
+   "title": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya",
+   "category": "Regulasi",
+   "tickers": [
+    "WINR"
+   ],
+   "summary": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya (Foto: dok Winner)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T08:01:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/winr-minta-ojk-hapus-denda-rp650-juta-ini-penyebabnya",
+     "title": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T08:01:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYk1ZRW1FRkRRa09pQ1J0SUpkMkRlZlhxVENPYmw5SzVrNjFyNldRS3g1Y2ZNX3M2eTBheW1JeGVXclEyemdBTDdqMUcyZlgzSmhGNldNR2hQcTliRFppRGExSnJRNC10ZHozbmpZSV9xcTNfTkRJaGluRlVRUzFjbmJsbWVKd24wTGJTcE9PNUJadWlpQ0w40gGcAUFVX3lxTE53YWlpOEduNU5RSDlHVTlVcVpsdHhUSmhzbkpaYURsX0c3Y1J6a2gwU3R1a05mTmVzTGYtMHNJNjl4TVhCSDBMT1NDUW5IWFlZMHlpNWkyZ2RLMnZjU2h1QjBmbHV2b2ZNc3lGeFpjWFlwQTQ2YTQ1cXFYTW55blplOGxSdlgtV0JVWFNTYm9xeGFZUnRham1KSjk2dg?oc=5",
+     "title": "WINR Minta OJK Hapus Denda Rp650 Juta, Ini Penyebabnya"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-14T11:13:54+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261214105517-17-793899/winr-ajukan-penghapusan-denda-ojk-rp650-juta-ini-alasannya",
+     "title": "WINR Ajukan Penghapusan Denda OJK Rp650 Juta, Ini Alasannya"
     }
    ]
   },
@@ -789,6 +800,30 @@
      "time": "2026-12-13T15:02:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVHhpWlZFeTRfQmw5TzhvVy12UG9ZOGU0cnVxRWhKSXlfWjZHYjEyS2xJUHFYNXFKTHhXbk01SUo5YVB2RHlwZVd1cXFNcE5hdmE2RDE2T2o0SmlrUjZrY2JtOXlydXhDX3pYRlVnS2tHQVB3UTJwTGRzQzR0Yl9iaHZNUklyVjFuTkw1YWh2RTZhQzNYcFFwa05pWDFoVGEyUkRfdVdIbTc0b05sQlE?oc=5",
      "title": "Asuransi Astra Syariah Resmi Kantongi Izin Usaha dari OJK"
+    }
+   ]
+  },
+  {
+   "id": "a6ec60af6133",
+   "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT",
+   "category": "Kinerja",
+   "tickers": [
+    "PJHB"
+   ],
+   "summary": "PT Pelayaran Jaya Hidup Baru Tbk (PJHB) resmi meluncurkan kapal Landing Craft Tank (LCT) Cipta Jaya Harapan 99 di Samarinda, Kalimantan Timur. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:23:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perkuat-armada-logistik-pjhb-luncurkan-kapal-lct-berkapasitas-2500-dwt",
+     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ2VjaWZHWWJxLXU0djhQMmhESjU4TG9VeFB2dmF0Vkx0ZjhOODdzQ3cxVE8xQ210UnZoSENhcnM3cFY0a00tU29iaVRvQ2tJOFlwM2xJcWM5VUxuVlgzWklUVnA0aWRFUUIydFJmR3d4clZnRjVxN3BxTHM4aC1TeUNfUjBHcGlMaFFaZHd4c0FjX0Vid20ybFZXQkVwN2tCbnpzbENWM0JRckFqY3c?oc=5",
+     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
     }
    ]
   },
@@ -1805,24 +1840,6 @@
      "time": "2026-12-13T14:08:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUUJWeFdPVkdrblNEMmNuT0x1ZFowclZoRUc2M1dZX0ZtdGtqcEJyYVV1WVZiVWJPUUpnSWgyY2xsQlNpdy1wMUlQb0k5YURSVUNRUlh3bXc4dlB5T3dRLTZoU0JKODVLc2ZjVjBCSFliNFhRMExJUWRObEdaRDRFSHkzZHpyMDJIN1BYZ2FEOFRxUmw0VWUzS2hjQzlmU1NBQmk1akw3eHpXTVphTnQtX0VR0gGqAUFVX3lxTE5MYy1pSGFvTmQ0RlJScVVHSnNLNUdMS0k0WUhXV1c4TS0xZkg1TVZSM2k1NXJtNGpKQXJtS0pwN25qQXlLNTd3M2RlWDJvbTVLcTZac2FJVkZLVGVsOGViYnJqV1hpX21mT0k2dmM3VjlIWTlhanZ2SzAyUG5ocE52a044cEd3aktOOV9RRXVZQkxzeEtsSHBfcXJ0QlJLa1B1ekV2SU9RNmFB?oc=5",
      "title": "Window Dressing Berpeluang Terjadi, Pasar Tunggu Putusan BI dan Reformasi BEI"
-    }
-   ]
-  },
-  {
-   "id": "a6ec60af6133",
-   "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT",
-   "category": "Kinerja",
-   "tickers": [
-    "PJHB"
-   ],
-   "summary": "PT Pelayaran Jaya Hidup Baru Tbk (PJHB) resmi meluncurkan kapal Landing Craft Tank (LCT) Cipta Jaya Harapan 99 di Samarinda, Kalimantan Timur. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T13:23:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-armada-logistik-pjhb-luncurkan-kapal-lct-berkapasitas-2500-dwt",
-     "title": "Perkuat Armada Logistik, PJHB Luncurkan Kapal LCT Berkapasitas 2.500 DWT"
     }
    ]
   },
