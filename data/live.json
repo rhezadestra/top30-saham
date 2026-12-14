@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-14T18:07:21+07:00",
+ "updated": "2026-12-14T18:17:04+07:00",
  "window": {
-  "start": "2026-12-13T18:07:21+07:00",
-  "end": "2026-12-14T18:07:21+07:00",
+  "start": "2026-12-13T18:17:04+07:00",
+  "end": "2026-12-14T18:17:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 228
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 69
+   "items": 35,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 159
+   "items": 162
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2191,6 +2194,58 @@
      "time": "2026-12-13T18:22:17+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ0llemtJX0lsaHExRDh4VmNZMVMtaklVdTRJWExZN2ttVG5VOWZ2XzVEVzFoR2dhd1BnSnN2TnVDbDNkM2xQMGlGNER5QlJmM0oyRkNyS3Y4cWFBWEZUS3J0SFBVNllsVGhLQWZUMEYtMUl6YW9JU2dicVV2NUt2bVAxdFl5ZjJMdVdKZG85WHpjWlR4SExvVWtZc0xHNDRacjdJZVBZWGc5RDN2czN1XzliWlBaRVFaQ3fSAbIBQVVfeXFMT3FCYUJkOTlfQXYtZllQc1FBaHZEdEduU256Sm5TbnNmNDg2NmhZMjhUSElYdHl0NUxLZVAzalhRNFFVZ0JmUHRWMUhudzMySVhlWUhubmlUZHdHV2xTbFlzRzhtSE5PbnZvcUkwRHB1Q0lSalRmWlJ6b01vVlVyNC10UFZBZXFtSXVIRThodVZYUUdWQXVMTUl6TEJzSXNyeUt2dUdRQkM4YUN4X2IwX2F4UQ?oc=5",
      "title": "Hadapi Investigasi SEC, Telkom (TLKM) Rekrut Ahli Akuntansi hingga Perkuat Pengawasan"
+    }
+   ]
+  },
+  {
+   "id": "b5044be96452",
+   "title": "Merdeka Copper Gold (MDKA) Andalkan Volume Produksi di Tengah Koreksi Harga Komoditas",
+   "category": "Kinerja",
+   "tickers": [
+    "MDKA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T18:03:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdkFtcWZmcG5IelVwOGRLaGlQMHVjSTRTdWI3eVNZbVdFd3I0QzZHVG9WUVlEZ3R3ajJ3TkJqZmFmYlhURTZaRkk2dlhZbEJ1dE0zNW55VjFweHN0OFZxTkNDcXNZUmF6TFJPbUFIWTQxTENVSE5JblZ2TjBySHFNeTFqRjFtYlF4RTBFeVIxUzRuTjYwMVQ0RE9lSzNzMHExNFg2M3NOeWJkZldkTHVQaXoyVU5zX1RQYmVj0gGzAUFVX3lxTE9VZlVlLUxfSVhlNnRmTVZTWlEtUmRqMjFlUGRsdnM1OWxNNGNCaDlvdHk3MnUxdDZVSlMwdEFuOUJtLUgwSEgtYk1RYWRlV3k2eXRkQmgzbE9DUW9ndGZIQXdmNkNLQ3ZXeXA2VUV4cWxza0lRM1pYZVZscDd0eXFGWTM1UXBoSDBqTXhlU0ROZElYd0ozYjdMdU1yZFJiaU1QU1hvV0FoMEYySTh5YnJaYWcw?oc=5",
+     "title": "Merdeka Copper Gold (MDKA) Andalkan Volume Produksi di Tengah Koreksi Harga Komoditas"
+    }
+   ]
+  },
+  {
+   "id": "ccf8a2271144",
+   "title": "Premi Prudential Indonesia Tumbuh 19% pada Kuartal III-2026",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T18:01:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQUHlTdHc4bDhsQ2c3cGVqRkFlNWFjT2NEQzBZc2swd3h1NW4zWm9IQmlQTC1MZl9vZVZOY2tkNDdGY2RocDVtTmhVWl81SkphLUU2UmF6WVZnQXd0TnJJS203Q05PU2lTaVNfWmRUVXF3UTlTTG9HYnUtTmdoa2NtanhmdkQtS1JxaWdVN1M0ZjFnQUlYei1wUtIBkgFBVV95cUxOeWw3cW90OWdnanBrcmg2UENtZTAwNTRuSWV3YTRiaHBqbzNlUTVFT0hzZV9CdHU2Z1c2VGhTd25Id09ZV3h3QlNidkFGY2FJOUNuYmxKc1dnY0xxdDNuWUpXWkx0aXdmNEFkXzBZNE44czM2TkJ5S3pmUVFXSzdrWkZSRmMxZDVUNndZZUNWTDhTdw?oc=5",
+     "title": "Premi Prudential Indonesia Tumbuh 19% pada Kuartal III-2026"
+    }
+   ]
+  },
+  {
+   "id": "33b64f90e2d9",
+   "title": "Isu Tata Kelola Membayangi Saham RANS, Cermati Rekomendasi Analis",
+   "category": "Kinerja",
+   "tickers": [
+    "RANS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T17:56:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNVGlseTRheEVjNEJRUXRUQlRiTXlOX21NWmQ2cmtxZ3JGc0xYUXJybmRlSk5KOV9RdmdGajhrVmpLMW9yT0pHZURJRmp0QnljX1BlZWRlRTdpNlVnckFTRHhJalRIV0pwN0Q3ZUpRbm11WWRUOEl6S0huczVzcHhxbnNtbFdNQVV5MEUxcFo4RktKX1dnaXVJalJjOERCOFRwOEHSAZoBQVVfeXFMTUNOSk1MUElQY0NmVjFQaTdCRWUyeVpvQ2VsRXo5TVlqVFd5QnB1cmFSUWttUzAtQVlYdmU2UGtpdTlFbzRFTDR0UFdlQklzcnFPdlIxRkthTnY4YlBESjh6MWdmTlNrN2phMlhMUGJRakJxZ3RMSmZwcUtMMVdSWFdWX3FsTjM0bWFDMzFYVFBTRzdFaWZKSk1EQQ?oc=5",
+     "title": "Isu Tata Kelola Membayangi Saham RANS, Cermati Rekomendasi Analis"
     }
    ]
   },
