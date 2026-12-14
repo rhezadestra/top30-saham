@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-14T07:26:44+07:00",
+ "updated": "2026-12-14T07:29:44+07:00",
  "window": {
-  "start": "2026-12-13T07:26:44+07:00",
-  "end": "2026-12-14T07:26:44+07:00",
+  "start": "2026-12-13T07:29:44+07:00",
+  "end": "2026-12-14T07:29:44+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 127
+   "items": 129
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 42
+   "items": 43
   },
   "Investor.id": {
    "via": "google",
-   "items": 65
+   "items": 32,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -285,6 +288,12 @@
      "time": "2026-12-14T06:37:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRGlFWkxJaHlvclVnc0dOeFJQbWg5bkJHMTdIb3VyaGNyOVpQMVhWY2JvMUhyTVBpR25ST1NGT3lqZ3U0TmFaYldZVlRCUEtBeEtlYl9DLU9aSU0xdGlWNkNfbVJLTk4zZXR6TnIyd09lTEVva3g5V2xMclo3UnVyVmd6MGYzREhwTDZhX3JBWmx6UmxMVkZybGxkeGVMTVd0UldCS2RveTY2ZS1oTmZOdjR2NzTSAa4BQVVfeXFMTzV3SFc5dnByeWN5MS15d2c1b2lTWEFISHRTZTR4clVLV25DR3lPQkVEcjBaYWVFaDFOOHVtX3ZfYnBocWhkMjFIek5Yajd0ODJROUo2X3N2djB3d1VnUnpuSkpEVVh6Qm5Wb2hqTjRuaG5haGM4RlhCaGt5NjBleWlKYmg4d2oxenlkcGNJcGtOR1pLamJKZEV6OXQtOXkwTXJHNXJTeXBjbGtESWNn?oc=5",
      "title": "Membaik, Hasil Investasi Asuransi Jiwa Capai Rp 9,53 Triliun per Kuartal III-2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T07:15:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb2ZMbktCRHBlbl9PUGtleXQycnJUZFVqT0tfMDNTUXk2MHo2S3lfU29TbjZkZEVwQ0p1Vy1Eb25Hc1dpdnRwb2kyc2hPV0c0djFiWWZzLWx6X1NOQ2c0T1pwSnItNEg4M1BQRE5lbm8yLXlPNWp0SEEwX0dZekx3dnNWbVFHRXdUWFZOWXVjYWNLNzBXd1VkZ2FOdU5yRi15dFJiMXFibUxOT0nSAaQBQVVfeXFMUGpZbHFDU1dfQXBsempBX0hOeUlJNko3LWd1a3VTT0FkNklRNTBFVlJRT2dncXAzMG9NRTFMZUs5RThLUVM2aTRqSmNEM0FfVlR6Z1pLR0ZCd2NtWkdpdXBTdjhZVkJ5NWxSVXM1NjBOUnB5MnRkQmZvWWhDWTBHS1JEenlNN2NoeXhDRndHMUNySWpUcGdzREZJNnhZTF9QWkYxSXg?oc=5",
+     "title": "Klaim Kesehatan Industri Asuransi Jiwa Meningkat 7,9% per Kuartal III-2026"
     }
    ]
   },
