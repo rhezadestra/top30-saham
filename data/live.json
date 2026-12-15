@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T09:58:34+07:00",
+ "updated": "2026-12-15T10:01:33+07:00",
  "window": {
-  "start": "2026-12-14T09:58:34+07:00",
-  "end": "2026-12-15T09:58:34+07:00",
+  "start": "2026-12-14T10:01:33+07:00",
+  "end": "2026-12-15T10:01:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,16 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 239
+   "items": 54,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 59
+   "items": 60
   },
   "IDX Channel": {
    "via": "rss",
@@ -335,6 +340,12 @@
      "time": "2026-12-15T09:30:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNd1JuenlDVTNXaHFrS3B1cFkzWHJwYldQX1VVaGVDNk56Sng2UlRxN2ZxcDBWOGhWaXdHTTcwWnBTUDh3S0xsVkNacDJGUzh3YnRFYnZwMHJlai01ZFVSN3d4eXRaZlRiTWhJWi1SdHJGVlpVOFpxSUtpNkZHVzhtdzNUYTRBRTJITk0tZ2VkZ1pNMUJoalczS20yUFZFOGM2dnJtaXlRWXhkZXV5WkxaY1FyeXBuVWtl?oc=5",
      "title": "Andalan Artha (ANDA) Resmi Melantai di Bursa, Lepas 1,67 Miliar Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T09:40:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/listing-perdana-saham-andalan-artha-anda-melonjak-3439-persen-ke-rp254",
+     "title": "Listing Perdana, Saham Andalan Artha (ANDA) Melonjak 34,39 Persen ke Rp254"
     }
    ]
   },
@@ -3122,24 +3133,6 @@
    ]
   },
   {
-   "id": "0306156c86e0",
-   "title": "Indosat (ISAT) Gandeng UiPath Latih 100.000 Talenta Digital Lokal",
-   "category": "Kinerja",
-   "tickers": [
-    "ISAT"
-   ],
-   "summary": "PT Indosat Tbk (ISAT) bersama perusahaan teknologi UiPath Inc telah melatih 100.000 talenta digital Indonesia, setahun lebih cepat dari target 2027. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T10:00:00+07:00",
-     "url": "https://www.idxchannel.com/technology/indosat-isat-gandeng-uipath-latih-100000-talenta-digital-lokal",
-     "title": "Indosat (ISAT) Gandeng UiPath Latih 100.000 Talenta Digital Lokal"
-    }
-   ]
-  },
-  {
    "id": "d39085db0de9",
    "title": "Prabowo Ungkap Rencana Tutup 1.000 BUMN di KTT G20",
    "category": "Makro",
@@ -4146,6 +4139,22 @@
      "time": "2026-12-14T11:34:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVV9ic0k2TFE4Mnl6RzFXRkpLeHZ0dzdueTd5OExoWmVWTW1ZZnREV0ZHVV83VEtZaGFTckxENExIY1pheDFVYkRRNm5vZ1d4QnNzay10SDFEeU9tR2VEdnIxRENvVnBWdk1COEFJZlAxRHJtYmVFMWdONDUtX2U0ODlnV1JuM0ZpV0tjSGM3ZXFOX1pkXzIzTmtoQdIBlAFBVV95cUxNSHpQbDJDTllZSWMwZm0zUkpaa1lBbWtIVnVackFvazNoUjFsZzM1SGJhcWF2cEtObnE3Z1d4a0E2Ty01UXBWOW95dEpMOU5aQmZSSG53MTZQWmcyUkFPWVVwLWZJVU9pR0hiNzJsYm1NeGJTVk9zRmNwZGNJOVZabW9nbmVSR0tfSHhaYkdDRnhfRDVm?oc=5",
      "title": "DPK Bank Neo Commerce Capai Rp 11,95 Triliun per Oktober 2026"
+    }
+   ]
+  },
+  {
+   "id": "0dcea31706ff",
+   "title": "Pemerintah Matangkan Sistem Ekspor DSI, Mekanisme Operasional Segera Rampung",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-14T11:33:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcU94QjhsdlI2NVdqNS1LUWhHUlJZMjZrS0ZYN1VIOXgzNmlfRzRRdDh2ZEMxc1A1RkdaaVlqUHFCUHE0eG9OVUN6QldobFg5Q2EtQTNBSWRpZXdUZ0xtZTBlZEVEZElidUJ0SmJkRzdpOVNSemV5WEpSZzNaR0xoQlpGd01uaG5rMjRsU1FIakpBUHR4eG1uNFg3TVBGcXdWMEQ2VVVpenZoM25hcWE1U3B4dFpQRXdRelVfUFJyNGwzNEdnQmc?oc=5",
+     "title": "Pemerintah Matangkan Sistem Ekspor DSI, Mekanisme Operasional Segera Rampung"
     }
    ]
   }
