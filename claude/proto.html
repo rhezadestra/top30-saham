@@ -6399,12 +6399,45 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     t.textContent = pct + "% · " + (el >= GW_EST ? "taking longer than usual" : "est. " + Math.max(1, Math.round((GW_EST - el) / 60000)) + " min left");
   }
   function gwProgSync() { gwProgTick(); if ($("gw-prog-i") && !gwProgT) gwProgT = setInterval(gwProgTick, 1000); }
+  // Tombol "Update data" di Presentations: memicu tugas di komputer pengguna (Chrome → IDX), lalu menunggu data/presentasi.json berpenanda t0 yang sama.
+  const GW_PKEY = "destranomic.gwPres", GW_PTRIG = "trig_01RibZUP95CeMAVDqJhgVLxu", GW_PEST = 6 * 60 * 1000; let gwPBusy = false, gwPProgT = null;
+  const gwPRead = () => { try { return Number(localStorage.getItem(GW_PKEY)) || 0; } catch (e) { return 0; } };
+  const gwPWrite = (v) => { try { v ? localStorage.setItem(GW_PKEY, String(v)) : localStorage.removeItem(GW_PKEY); } catch (e) {} };
+  function gwPProgTick() {
+    const i = $("gw-pprog-i"), t = $("gw-pprog-t");
+    if (!gwPBusy || !i) { clearInterval(gwPProgT); gwPProgT = null; return; }
+    const el = Date.now() - (gwPRead() || Date.now()), pct = Math.max(2, Math.min(95, Math.round(el / GW_PEST * 100)));
+    i.style.width = pct + "%"; i.parentNode.setAttribute("aria-valuenow", String(pct));
+    t.textContent = pct + "% · " + (el >= GW_PEST ? "taking longer than usual" : "est. " + Math.max(1, Math.round((GW_PEST - el) / 60000)) + " min left");
+  }
+  function gwPProgSync() { gwPProgTick(); if ($("gw-pprog-i") && !gwPProgT) gwPProgT = setInterval(gwPProgTick, 1000); }
+  async function gwPPoll(t0) {
+    for (let n = 0; n < 45; n++) {
+      await new Promise((r) => setTimeout(r, n ? 20000 : 15000));
+      if (gwPRead() !== t0) return;
+      try { const d = await getJSON("data/presentasi.json"); if (d && Number(d.t0) === t0) { gwPData = d; gwPBusy = false; gwPWrite(0); gwRender(); return gwNote("Presentation links updated from IDX."); } } catch (e) {}
+    }
+    gwPBusy = false; gwPWrite(0); gwRender();
+    gwNote("The presentation update is taking longer than usual. Make sure Chrome is open on your computer, then press Update data again.", true);
+  }
+  async function gwPUpd() {
+    if (!mcpApi) return gwNote("Update works only in the Claude card with Claude Code Remote connected.", true);
+    const t0 = Date.now(); gwPBusy = true; gwMsg(""); gwRender();
+    try { await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: GW_PTRIG, text: "PRESENTASI #" + t0 }, { cache: false }); }
+    catch (err) {
+      gwPBusy = false; gwRender();
+      return gwNote({ approval_required: "Allow this card to use Claude Code Remote to check IDX.", not_in_manifest: "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu.", server_not_connected: "Claude Code Remote is not connected to your account. Add it in Settings → Connectors.", needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors." }[err && err.code] || "The update was not sent. Try again shortly.", true);
+    }
+    gwPWrite(t0); gwNote("Checking IDX for new public expose filings. Usually a few minutes; Chrome must be open on your computer.");
+    gwPPoll(t0);
+  }
   // Menu Presentations: tautan langsung ke materi public expose / presentasi 12 bulan terakhir dari pengumuman resmi IDX (data/presentasi.json).
   const GW_PBASE = "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/";
   let gwPData = null, gwPWeb = {}, gwPState = "idle";
   function gwPLoad() { if (gwPState !== "idle") return; gwPState = "loading"; Promise.all([getJSON("data/presentasi.json"), getJSON("data/web.json").catch(() => null)]).then(([d, w]) => { gwPData = d; gwPWeb = (w && w.items) || {}; gwPState = "ready"; gwRender(); }).catch(() => { gwPState = "fail"; gwRender(); }); }
   function gwPres() {
     const tk = gw.sel ? gwGet(gw.sel) : null;
+    const pb = '<button type="button" class="gp-btn sm pri2" data-gw-act="pupd"' + (gwPBusy ? " disabled" : "") + ">" + (gwPBusy ? "Checking…" : "Update data") + "</button>";
     const head = '<section class="gp-card gw-pres" aria-label="Presentations"><div class="gw-pres-h"><h3 class="gp-ct">Presentations</h3>';
     if (!tk) return head + '</div><p class="gp-mut">Select a ticker to see links to its presentation materials from the last 12 months (IDX announcements).</p></section>';
     gwPLoad();
@@ -6428,7 +6461,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       ? '<a class="gw-pres-w" href="' + esc("https://" + hp) + '" target="_blank" rel="noopener noreferrer"><b>Official website · Investor Relations ↗</b><span>' + esc(hp.split("/")[0]) + " · open the site, then the Investor Relations section</span></a>"
       : "";
     const upd = gwPData.updated ? "Updated " + esc(fmtDateId(gwPData.updated)) + " · " : "";
-    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span></div>" + site + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Materi dan Laporan Hasil Public Expose) · " + prof + "</p></section>";
+    const prog = gwPBusy ? '<div class="upd-prog" id="gw-pprog"><div class="upd-prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Update progress"><i id="gw-pprog-i"></i></div><span class="upd-prog-t mono" id="gw-pprog-t"></span></div>' : "";
+    if (!gwPBusy && gwPRead() && Date.now() - gwPRead() < GW_PEST * 3) { gwPBusy = true; gwPPoll(gwPRead()); }
+    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span>" + pb + "</div>" + prog + site + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Materi dan Laporan Hasil Public Expose) · " + prof + "</p></section>";
   }
   function gwBench() {
     const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<span class="gw-bw"><button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + '</span></button><button type="button" class="gw-x" data-gw-del="' + i + '" aria-label="Remove ' + esc(tk) + ' from bench">×</button></span>'; }).join("");
@@ -6449,7 +6484,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (!gw.intro && gw.st === "ready") { gw.intro = true; const gb = $("gw-body"); gb.classList.add("gw-intro"); setTimeout(() => gb.classList.remove("gw-intro"), 1800); }
     const nq = gwAll().filter((t) => gwQuote(t)).length;
     $("gw-foot").textContent = total ? "Your watchlist, saved in this browser only. Prices: " + nq + " of " + total + " tickers have data in the app (live Yahoo Finance, delayed ±10 min, or last close from the TradingView market cap file). Not a buy or sell recommendation." : "Nothing is saved until you add a ticker. Your watchlist stays in this browser only.";
-    gwProgSync();
+    gwProgSync(); gwPProgSync();
     if ($("gw-pop-tk")) $("gw-pop-tk").focus({ preventScroll: true });
     requestAnimationFrame(() => { const pz = document.querySelector("#gw-body .gp-pz"); if (pz && pz.scrollWidth > pz.clientWidth) pz.scrollLeft = (pz.scrollWidth - pz.clientWidth) / 2; });
   }
@@ -6467,6 +6502,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const a = e.target.closest("[data-gw-act]"); if (a && gw.sel) { const tk = gwGet(gw.sel), ac = a.dataset.gwAct;
         if (ac === "edit" && tk) { gw.editBiz = tk; gwRender(); const f = $("gw-b-what"); if (f) f.focus({ preventScroll: true }); return; }
         if (ac === "ai" && tk) { if (gw.aiBusy) return; gwGen(tk); return; }
+        if (ac === "pupd") { if (!gwPBusy) gwPUpd(); return; }
         if (ac === "upd" && tk) { if (gw.aiBusy || gw.updBusy) return; gwUpd(tk); return; }
         if (ac === "cancelbiz") { gw.editBiz = null; gwRender(); return; }
         if (ac === "resetbiz" && tk) { delete gw.biz[tk]; try { localStorage.setItem(GW_BKEY, JSON.stringify(gw.biz)); } catch (er) {} gwMsg("Description reset."); gwRender(); return; } if (a.dataset.gwAct === "remove") { gwPut(gw.sel, null); gw.sel = null; gwMsg((tk || "") + " removed."); } else if (tk) { gwPut(gw.sel, null); gw.bench.push(tk); gw.sel = "B" + (gw.bench.length - 1); } gwSave(); gwRender(); return; }
