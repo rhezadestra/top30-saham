@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T13:28:30+07:00",
+ "updated": "2026-12-15T13:31:30+07:00",
  "window": {
-  "start": "2026-12-14T13:28:30+07:00",
-  "end": "2026-12-15T13:28:30+07:00",
+  "start": "2026-12-14T13:31:30+07:00",
+  "end": "2026-12-15T13:31:30+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 247
+   "items": 182,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 171
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -432,6 +435,12 @@
      "time": "2026-12-15T13:02:00+07:00",
      "url": "https://www.idxchannel.com/market-news/bei-ungkap-beragam-penyebab-penurunan-transaksi-harian-di-bursa-1",
      "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-15T13:30:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130713/bei-bertemu-influencer-saat-transaksi-saham-sepi",
+     "title": "BEI Bertemu Influencer Saat Transaksi Saham Sepi"
     }
    ]
   },
@@ -741,6 +750,30 @@
      "time": "2026-12-15T04:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbmpVZDBiOHBJbDdqbnl6QWg3M2R4aTNmaC1HUERPMjB6bGNZMl9xNXJnSy1GZlpsNnM1N1FfckZYRUJoS1g5V0I3aUZDSWNSQkFSUlZoTkpCeERkcG43eFVlZlJvb1U4OWlpOEJUbHNWcnNNOF9jREd4SXJJSDEwbkhxWUZDcGFDOEI3NkdaLUllbUdqQW9QdXVFMWdFeHNOYWxtbFVReERXMTd6X1hIdWhMTDVPRVdNQnFNbDFnd1lzV3hHTGZPQm9jWQ?oc=5",
      "title": "RUPSLB Bank Grup Salim Bank Ina (BINA) Setujui Private Placement 350 Juta Saham"
+    }
+   ]
+  },
+  {
+   "id": "4b6e57dcfa20",
+   "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027",
+   "category": "Regulasi",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T13:21:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPN2RBa0NTazQ3QmhrblFLTk1qQWhNenJhcWRiaXVscERJenMyRndwa082MDJKVENobHJxdTZsSUFGTERsV1JraVpMS2NKei1KNlVWRm4xV3RfN3lWcDRJWkJhaGZTZmZUckhCV3lCRml1SDAtQlEwT3BlcEllblA0UEY0aU93UFk0NzlxdkxQUkpnTWRSWkZ1YlFlVzk3RWp6RlhWWXcxRVNJTHRlR2RuT3Jpb0lsM1k?oc=5",
+     "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T13:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYmlOLU9MZTlxdXBwME5ZVGhtSld2bkVHWXRQZXljaXNzS1FHelNFb0NiYXpmYXJJTkphTDRaelRCcUJfYkdCSGpzaDk3dXMwZzAyaWg3UU5PZTRLSFZRZnNtaE0zeXNKUnpDLVVNWGFiM25XcV8xU3dMLUEwRGtUY0hYdlVqX20xLUNTVk9BRW9hUWNnMFY2NjhTbzRGQQ?oc=5",
+     "title": "Waskita (WSKT) Selangkah Lagi Lepas Suspensi, Target Kuartal I-2027"
     }
    ]
   },
@@ -1519,6 +1552,24 @@
    ]
   },
   {
+   "id": "d661aeb94dcd",
+   "title": "KBank Indonesia (BMAS) Siapkan Divestasi Saham untuk Penuhi Ketentuan Free Float",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BMAS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T13:26:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMkE0blJzRldaNk80bnI5WDlCZ1pTaWhvY05weVlERWRVNk1YRmVHX0RmVDBLMEJ4bk5hNEVFRWNVdzl5NnVjSlZNX0ZEbm02ZUZqOUQyZVZOMG9mUE83b2ZWa1ppYkdPc1p1V0dyaDNVdEh6UDNzaTAtOFF5Zjd4X0c5Tkt5V29rNTFRVl9xdHQ1NkFEUzNLTU9Vcks5aGlWYlEyVktFNno1ak1WQ0k1dWJsZ9IBrAFBVV95cUxNU2dWNGU2Nno2d1VIcTFQNGZLYlpfbFRqakpFUkVVczFFRlF5cUtBUmN0empGdzZ6Z3pnSld4anJHU29wQzlfaXVnSUk4NUVicnQzWlU4LTdLaTNGLWc2ekhWRGNVUHdISTNMZGNNZVQ3Q1U1VkE0X29LcV9MT3hhNHVMVFIxdmN4X01VRjNRRl9QVl92OTYxYk4yczU4V2ZNMGpYUTZlZFU4b3Zv?oc=5",
+     "title": "KBank Indonesia (BMAS) Siapkan Divestasi Saham untuk Penuhi Ketentuan Free Float"
+    }
+   ]
+  },
+  {
    "id": "e382a91e9984",
    "title": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027",
    "category": "Aksi korporasi",
@@ -1865,20 +1916,34 @@
    ]
   },
   {
-   "id": "4b6e57dcfa20",
-   "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027",
+   "id": "04c54f8f20f2",
+   "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI",
    "category": "Regulasi",
-   "tickers": [
-    "WSKT"
-   ],
+   "tickers": [],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
      "media": "Bisnis",
-     "time": "2026-12-15T13:21:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPN2RBa0NTazQ3QmhrblFLTk1qQWhNenJhcWRiaXVscERJenMyRndwa082MDJKVENobHJxdTZsSUFGTERsV1JraVpMS2NKei1KNlVWRm4xV3RfN3lWcDRJWkJhaGZTZmZUckhCV3lCRml1SDAtQlEwT3BlcEllblA0UEY0aU93UFk0NzlxdkxQUkpnTWRSWkZ1YlFlVzk3RWp6RlhWWXcxRVNJTHRlR2RuT3Jpb0lsM1k?oc=5",
-     "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027"
+     "time": "2026-12-15T13:29:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZThEa0NaME1DM2V2em82d0tDTnBvcGczN0dMNmF6NHdaSjY2ZnN6RGVJdnFhLS16TXhCS2IxRzgwVVZFT2IzWjNpbmdxMkFCb3NYaXFNVGtCNXhMazBTNFN3UGpBdHM5ZmdhMDNZZ2Nmbkt2STBhd1JNbXVwcjY5RkRDcTVUWE5XbHplUU9CeWlyV245RTR6UDlOZUJsYXdEaGQ1QmxIVUliS241dFdEMmVRcTFNaWRUS2JOc0xaTUdNYmVibHR2NlRoQ3hLWnM?oc=5",
+     "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI"
+    }
+   ]
+  },
+  {
+   "id": "607eb1838bf6",
+   "title": "BEI Beberkan Sebab Transaksi Saham Lesu",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T13:28:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SajBhMzYybWpzZU1DZUVYT1d4cFdOT1piRXFmeldWSHFseDRCdUFFd0hjZzdRUEFrZTl2YWFLX29XN3lVVVlHMUhrY0pyZEJzRHVDTnFCNURvU0huQzROVng5a2ZHYXctV2lRajZTaGpZcWdiNDdJSkJVRFo0QQ?oc=5",
+     "title": "BEI Beberkan Sebab Transaksi Saham Lesu"
     }
    ]
   },
@@ -2235,6 +2300,22 @@
      "time": "2026-12-14T13:35:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUkM5TmJCbEFqcFdhdGJ5SEZkME1IcUV0SzB5ckQ2bWFPMDNjbUZQSC16ZEFqT2VOVHprN2xwMVhhMmYxOS1Wb2lpMXVya01SWHlpVVpINlN5cjRSakxHREVIN3pqd21kRVBZdWNrd0NlZG41WFdSOXN6ZUZzNjRTWEdOemQyU0RGeHRVTmlySVViLTJlX2ZfSVNBZHYtRjVNRXMxUmRXeWY3blc1?oc=5",
      "title": "18 Pinjol Punya TWP90 di Atas 5%, OJK Beri Lampu Kuning"
+    }
+   ]
+  },
+  {
+   "id": "c144d6e7ce2b",
+   "title": "PMI Manufaktur Naik ke 54,8, Menkeu: Industri Genjot Produksi Jelang Nataru & Ramadan",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T13:22:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQc0JVbzFXV1lnR0tEMk05eXdjTVZlZEhPX21GM0gxLV9XT05kby1VMF82a3p6VlkxYkI4ekx3elFlVXVtZmtaLTJ3ajZTbFZPNHNEYUktdGVQQ3FQOXk3SE5DU3dEbmk3TjJNc1F2M1JJY3NmMklXSnVrS0IxNHpuV2t1d1kwNTZraXRYbjliYTVJYnJhUmt4MTl2MEZ4MXRoclREQVE3UFQ0RnF6SHMwU093UURpUdIBrwFBVV95cUxQZVBsQ2VVLV9HZE9tVG9ieXVZVHdrY2h3VmhGQ09ia3ZQZ1JnSzdqbEZOeWdSZlZ0cU9yN1NtVU9UWElZclU0dlVSWUJxeGZYbDNZYU1tMXUybGFxSG1vRVdOUUhHZU4zNjlsb0NWazhlbGtNU0xEbUUxOEd2clE4YVV6VG52UEhjNFVFSWhNWEdsLVA5MjhTNjRoS0lRRDAwc01LbFg1VE1SeXZCOGRj?oc=5",
+     "title": "PMI Manufaktur Naik ke 54,8, Menkeu: Industri Genjot Produksi Jelang Nataru & Ramadan"
     }
    ]
   },
@@ -2879,6 +2960,38 @@
      "time": "2026-12-14T13:42:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLUDlsMXdEd0JyRXhhczU1Vzh5OFg4bWs4ODNXeHhnNGlfLTdVUGFCY0dEd1JXbVF5Tk5SMFp3VDVXWlVyc1NMVE16dlZYUi1TTUpLNnZsSXRtUVpRLXl1R2hjRXRWRXU4YUFLbl9waWpGRkpnc0M0bm5RVnEwVW8?oc=5",
      "title": "Paket Diskon Saham ANTM, TINS, hingga AMMN"
+    }
+   ]
+  },
+  {
+   "id": "abb06ba084dc",
+   "title": "Menkeu Tak Ingin Danantara Diaudit Sendirian",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T13:25:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQN3poNTZEV3BIVktocnRveHFQT3NrbEtVZFdpTEtGZjdXZjZkZmE1Y0Q0aERxdWI1VlI4bWktVXNKVXp1UTNseVdvWHQ0dWJQUTVfbWQ2RDVCeTZmR1dZZ2dMeHgxOWF0bG9zZWpQdW9mLTgwVFlCUWQ4S2JJOEE4LU0tTTdfT1c4ZVJKaQ?oc=5",
+     "title": "Menkeu Tak Ingin Danantara Diaudit Sendirian"
+    }
+   ]
+  },
+  {
+   "id": "f2060af9653c",
+   "title": "Pemerintah Targetkan Investasi Naik 7% di 2027, APBN dan Danantara Jadi Andalan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T13:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRFZZcS1GQzRnVkRESEkxSHhaRWItZEtJYVBKYm9pU1MxdTJwNlFxQUFmbEhPcEtfVHRCSUdZRGYzeG83R0JDc0RhMUJNdW1USWZRLW5kS3ZfUUhMN1cxbkoxQVUzQkY4MlNIOE1qOWcxUnUzVURKNmVRVlRLeTNWVXdaTC1EYjJQeVQ1Wm9KMW94bXFWblBHQ0hyWEN3V2NFazhCcTNhc09pRmU0OGVIblZR0gGrAUFVX3lxTE42dFU0OVI3U3NBU1NjVms4NjdPR1hZWEEwUlRMMW9acDhPTlhZdjdwcVg5cUp1M3Vsb0FISTVfTmJsRjdDRnBWZ0FMUllmaWQxTFNrOGYyWms4N3RYRWg5dGhha3ZkNWlIX0JGZXFnRnFKYzhaeVlRX29QTGpoQ1hMYlVWOFFORm4xQzBQTkdPc0VuRjNTZkpReGhiQk9FTVVPb0JGQTVrdGZnTQ?oc=5",
+     "title": "Pemerintah Targetkan Investasi Naik 7% di 2027, APBN dan Danantara Jadi Andalan"
     }
    ]
   },
@@ -3985,54 +4098,6 @@
      "time": "2026-12-14T14:38:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcW14VG5LRkRzeTFjajZ3RFlfVlF5eW5DSi1MV2tfbHdPTmpXd29qQmdBemNMejJHWG5lQUxGMVI0Z3ozay1vRUVMV0Vja2k5endXNnBHaXZpVlNaTktFZ0lPRzR6T1ZSRU5HN1RDN0JURFdienJTTklEbWkwYXN0NmNrdm5pLVVvTGk2UExWdURldTA4QjY4eFhRcVdlZFhVRHdBTDJyaUN0cnZQeFR3ZnBjZmxhZExoVm1oVXlhd1R5cWt20gHKAUFVX3lxTE9QN3hUeU1pcHlZb3V3ajZiX0M2aW1JYURtVlotZWpYdmp2VVgxdGtyakkwbU5oRFNmZllGQlM4VWh2bnFRMEVtazhzZnQxUnM5WVZvZUdybmhENTI2UXV5ZFBaOWhUQldtRmNsa0hjaFNVY1EwLXZ1blBYT1BVY2dUZ3V3QnVoMUptWWp3TWItTHhqa01rd3dmQVcwbWJwOFZjY2VCekJ5NnVPcWhVdFBqZlVCamJoWTNIWHdySHl6RjNlQzdTdzhWZUE?oc=5",
      "title": "Modal Asing Masuk RI Capai Rp143,3 Triliun per 10 Desember, Pasar Saham Masih Catat Outflow"
-    }
-   ]
-  },
-  {
-   "id": "4905b9920f7c",
-   "title": "January Effect Berpeluang Angkat Saham Big Banks hingga 7%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T14:34:39+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSjhvVGNCdC0wbVVlLXBhUkJjVDFFUC1yWWl1UldLenJxZHNYSFRacjRBOXNLOXgtR21oaXhCQk9YNW9BcHNCSk1lSVZrS0RrMXJmWmREQkEzeUREQkc4cVM4YmpoMmxWR3lZb3AtZmhwYllKakp5d3J6X3doYjc3b3VXY2NBTHNkRXpHSHFQUGs2VjlpaDRV0gGQAUFVX3lxTE51VFlKeWUtbFNUdk1TWHN6d1hLRC01Tnp4MUdwUFBZRkNkZ0FOSFRfMzRyOVZCblBZckR4Rm56eGp3YVpOc21yNm9MWnVEYkZOakw5MjVIdUdkSGdzYjFEYzVTRzc1WVRtNFdfWUZoMTF1SzBLSzEwMVV5MW9lVV9RdEo5MExNb0M1b0NydUxraQ?oc=5",
-     "title": "January Effect Berpeluang Angkat Saham Big Banks hingga 7%"
-    }
-   ]
-  },
-  {
-   "id": "19229ea6bcf7",
-   "title": "Program Astragraphia Kreatif dan Berbakat (AKRAB) Raih Anugerah CSR IDX Channel 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PT Astra Graphia Tbk (ASGR) meraih apresiasi dalam ajang Anugerah CSR IDX Channel 2026 yang berlangsung di Jakarta, Kamis (10/12/2026). (Foto: IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T14:05:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/program-astragraphia-kreatif-dan-berbakat-akrab-raih-anugerah-csr-idx-channel-2026",
-     "title": "Program Astragraphia Kreatif dan Berbakat (AKRAB) Raih Anugerah CSR IDX Channel 2026"
-    }
-   ]
-  },
-  {
-   "id": "b4fe23631b6a",
-   "title": "Gaji Rp8 Juta Bisa Ambil KPR? Simulasi Cicilan Aman, Syarat, dan Penyebab Ditolak Bank",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-14T13:31:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNbGdrR2JRY09xZG9wb2s0alFabWZFRlF2MFI0LVltaG1jeFl3S0hONUI1b0dDYVNpX3ZyLUpnbW9GRGpWX0wwSGlfUExuS2FtQnVFY3Eyd1UxWEQ1Snk3bFJIQVhKdlFqRVh4cXdETGVXZzRHQXZ5Y1htcHFuVFp1d1ktQkI4VEFvNm1jOF91VzZKUGVTeGZoWnh2bDJkVmpzSnhneDZoZmlrVkRCa2FYQjF4QmhSeU80UnRScG1CZTI3VThKREEyRkY3M0JPXzdfNHJv?oc=5",
-     "title": "Gaji Rp8 Juta Bisa Ambil KPR? Simulasi Cicilan Aman, Syarat, dan Penyebab Ditolak Bank"
     }
    ]
   }
