@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T05:10:14+07:00",
+ "updated": "2026-12-16T05:16:14+07:00",
  "window": {
-  "start": "2026-12-15T05:10:14+07:00",
-  "end": "2026-12-16T05:10:14+07:00",
+  "start": "2026-12-15T05:16:14+07:00",
+  "end": "2026-12-16T05:16:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 214
+   "items": 213
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 132
+   "items": 108,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 152
+   "items": 154
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3774,6 +3777,22 @@
    ]
   },
   {
+   "id": "341fa505f5c4",
+   "title": "Kemenkeu Dorong Laporan Keuangan Danantara Rampung Akhir Februari 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T17:13:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRzBvZXdaTkZPcTVkNUZrekxYSWF4R3hSZmtHaFVYS3hlM0tyN3dsdXJqOHlLNzZYZGZjU3EyQ3dYaHh3YzY5blo2amxVSlRjejdidUxkclF3bUNMdkZrbklhQ1dQUlk2VGs1VzhUWnNCWUZOdUFKLWxWYmpWNVhwMEphYUlmZXgxNU5Waml1SDBHOS10aERvRFhMN0duR19md1lKdVJxOGRLUQ?oc=5",
+     "title": "Kemenkeu Dorong Laporan Keuangan Danantara Rampung Akhir Februari 2027"
+    }
+   ]
+  },
+  {
    "id": "9ffbebb903bc",
    "title": "Penarikan SAL Rp 82,3 Triliun, Perbanas Ingatkan Bank Harus Cari Pendanaan Pengganti",
    "category": "Makro",
@@ -4330,22 +4349,6 @@
      "time": "2026-12-15T10:22:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBwQU05QTN6V3pXbkdFM2ZldEFFQU5xX0pHLUNwNEsyWUZ1U2huSmZzakc5SHZkTWNsMUpxTlFLcFRNWlZ6TEpDOXpGOEJfdEVSRGtoREJLMzVuUmhoNE9rZlR2UnN1ZGlpR2NUR3BtczU?oc=5",
      "title": "Saham Bank Besar Tak Berkutik"
-    }
-   ]
-  },
-  {
-   "id": "5fc8df4e7f8b",
-   "title": "Warga Lokal Didorong Punya Saham Tambang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T10:08:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZnQ5bVpqNnRTYWlTTVBtSWh4dWpDaDBQd291cEJjNmJ2VGV6UXdEMUVtZ0FVVng4aUFpUDFOLWJ1TTh5a1dpdENMVlpIRURmNWoyNlUya0piX3JUN2NvcmxXRERjYUs0ZXdWX2dDVzJiN09zMjF6U0ljUmlJOFNCdQ?oc=5",
-     "title": "Warga Lokal Didorong Punya Saham Tambang"
     }
    ]
   }
