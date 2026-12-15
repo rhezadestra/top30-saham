@@ -137,6 +137,11 @@ button, input, select { font: inherit; color: inherit; }
 .upd-status { margin: 0; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; background: var(--accent-soft); color: var(--ink); }
 .upd-status.ok { background: var(--kinerja-bg); }
 .upd-status.err { background: var(--regulasi-bg); }
+.upd-prog { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; }
+.upd-prog[hidden] { display: none; }
+.upd-prog-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; min-width: 0; }
+.upd-prog-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent-blue); transition: width .6s ease; }
+.upd-prog-t { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
 .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 7px 12px; font-size: 13.5px; }
 .move { display: block; margin-top: 6px; font-family: var(--font-data); font-size: 11px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
 .move.up { color: var(--kinerja); }
@@ -2585,6 +2590,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       <div class="fg-row"><span class="fg-badge" id="fg-badge"><i aria-hidden="true"></i>Loading data…</span>
         <button class="btn" id="fg-upd" type="button" hidden title="Fetch the latest data and refresh the Fear &amp; Greed Index">Update</button></div>
       <p class="upd-status" id="fg-upd-st" role="status" hidden></p>
+      <div class="upd-prog" id="fg-prog" hidden><div class="upd-prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Update progress"><i id="fg-prog-i"></i></div><span class="upd-prog-t mono" id="fg-prog-t"></span></div>
     </header>
     <div id="fg-body"><p class="fg-empty">Loading…</p></div>
   </div>
@@ -3392,7 +3398,27 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function fgMsg(t, k) { const e = $("fg-upd-st"); e.hidden = !t; e.textContent = t || ""; e.className = "upd-status" + (k ? " " + k : ""); }
   function fgUpdSync() {
     const b = $("fg-upd"); if (!b) return; b.hidden = !mcCanFire; const busy = fgBusy(); b.disabled = busy; b.textContent = busy ? "Updating…" : "Update";
-    clearTimeout(fgT); if (busy) fgT = setTimeout(fgUpdSync, 15000);
+    clearTimeout(fgT); if (busy) { fgT = setTimeout(fgUpdSync, 15000); if ($("fg-prog").hidden) { fgProg(true); fgTrack((FNG && FNG.generated_at) || ""); } } else if (!fgProgT) fgProg(false);
+  }
+  // Progres Update: tugas tidak melaporkan kemajuan, jadi persen = waktu berjalan ÷ perkiraan 15 menit (maks 95%) sampai data baru tiba, lalu 100%.
+  const FG_EST = 15 * 60 * 1000; let fgProgT = null;
+  function fgProg(on, done) {
+    const box = $("fg-prog"); if (!box) return; clearInterval(fgProgT);
+    if (!on) { box.hidden = true; return; }
+    const tick = () => {
+      const el = Date.now() - fgFireAt(), pct = done ? 100 : Math.max(2, Math.min(95, Math.round(el / FG_EST * 100)));
+      box.hidden = false; $("fg-prog-i").style.width = pct + "%"; box.firstElementChild.setAttribute("aria-valuenow", String(pct));
+      $("fg-prog-t").textContent = done ? "100% · done" : pct + "% · est. " + Math.max(1, Math.round(Math.max(0, FG_EST - el) / 60000)) + " min left";
+    };
+    tick(); if (!done) fgProgT = setInterval(tick, 1000);
+  }
+  function fgDone() { fgProg(true, true); setTimeout(() => fgProg(false), 4000); }
+  function fgTrack(base) {
+    clearInterval(fgWatch); const until = Date.now() + 25 * 60 * 1000;
+    fgWatch = setInterval(async () => {
+      try { const f = await getJSON("data/fng.json?t=" + Date.now()); if (f.generated_at && f.generated_at !== base) { clearInterval(fgWatch); FNG = f; renderFng(); fgDone(); fgMsg("Updated. Now showing data as of " + fgDate(f.as_of) + ".", "ok"); return; } } catch (e) {}
+      if (Date.now() > until) { clearInterval(fgWatch); fgProg(false); fgMsg("The update was sent, but no new data has arrived yet. Reopen this page in a few minutes.", ""); }
+    }, 20000);
   }
   async function fgUpdate() {
     if (!mcpApi || fgBusy()) return;
@@ -3401,12 +3427,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     try {
       await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: FG_TRIG }, { cache: false });
       try { localStorage.setItem("destranomic.fgFire", String(Date.now())); } catch (e) {}
-      fgMsg("Collecting the latest market data. This page refreshes by itself, usually within 10–20 minutes.", ""); fgUpdSync();
-      clearInterval(fgWatch); const until = Date.now() + 25 * 60 * 1000;
-      fgWatch = setInterval(async () => {
-        try { const f = await getJSON("data/fng.json?t=" + Date.now()); if (f.generated_at && f.generated_at !== base) { clearInterval(fgWatch); FNG = f; renderFng(); fgMsg("Updated. Now showing data as of " + fgDate(f.as_of) + ".", "ok"); return; } } catch (e) {}
-        if (Date.now() > until) { clearInterval(fgWatch); fgMsg("The update was sent, but no new data has arrived yet. Reopen this page in a few minutes.", ""); }
-      }, 20000);
+      fgMsg("Collecting the latest market data. This page refreshes by itself, usually within 10–20 minutes.", ""); fgUpdSync(); fgProg(true);
+      fgTrack(base);
     } catch (err) {
       const m = { approval_required: "Allow this page to use Claude Code Remote so the button can trigger the update.", not_in_manifest: "Claude Code Remote access is off for this page. Turn it on in the page's Permissions menu.", server_not_connected: "Claude Code Remote is not connected." }[err && err.code] || "Could not send the update request. Try again later.";
       fgMsg(m, "err");
