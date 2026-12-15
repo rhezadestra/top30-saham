@@ -6412,22 +6412,23 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (gwPState === "loading" || gwPState === "idle") return head + '<span class="gw-pres-tk">' + esc(tk) + '</span></div><p class="gp-mut">Loading…</p></section>';
     if (gwPState === "fail" || !gwPData) return head + '<span class="gw-pres-tk">' + esc(tk) + '</span></div><p class="gp-mut">Presentation links are not available right now.</p></section>';
     const okP = (u) => typeof u === "string" && /^\d{6}\/[\w\-.]+\.pdf$/i.test(u);
-    const rows = ((gwPData.items || {})[tk] || []).filter((r) => r && Array.isArray(r[2]) && r[2].some(okP));
-    const lbl = (t) => "Public expose materials · " + (String(t).charAt(0) === "I" ? "Incidental" : "Annual") + (String(t).charAt(1) === "1" ? " (revised)" : "");
+    const mat = ((gwPData.items || {})[tk] || []).filter((r) => r && Array.isArray(r[2]) && r[2].some(okP)).map((r) => ({ d: r[0], t: r[1], main: r[2].filter(okP), x: (r[3] || []).filter(okP), rep: false }));
+    const rep = ((gwPData.laporan || {})[tk] || []).filter((r) => r && Array.isArray(r[2]) && r[2].some(okP)).map((r) => ({ d: r[0], t: String(r[1]).slice(1), main: r[2].filter(okP), x: (r[3] || []).filter(okP), rep: true }));
+    const rows = mat.concat(rep).sort((a, b) => String(b.d).localeCompare(String(a.d)));
+    const lbl = (r) => (r.rep ? "Public expose results report · " : "Public expose materials · ") + (String(r.t).charAt(0) === "I" ? "Incidental" : "Annual") + (String(r.t).charAt(1) === "1" ? " (revised)" : "");
     const lnk = (u, txt) => '<a href="' + esc(GW_PBASE + u) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + " ↗</a>";
     const body = rows.length
       ? '<ul class="gw-pres-l">' + rows.map((r) => {
-          const deck = r[2].filter(okP), main = (r[3] || []).filter(okP);
-          const extra = deck.slice(1).map((u, i) => lnk(u, "Part " + (i + 2))).concat(main.map((u) => lnk(u, "Cover letter")));
-          return '<li><a href="' + esc(GW_PBASE + deck[0]) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(lbl(r[1])) + ' ↗</b><span>' + esc(fmtDateId(r[0]) + " · IDX · PDF") + "</span></a>" + (extra.length ? '<div class="gw-pres-x">' + extra.join("") + "</div>" : "") + "</li>";
+          const extra = r.main.slice(1).map((u, i) => lnk(u, "Part " + (i + 2))).concat(r.x.map((u, i) => lnk(u, r.rep ? "Attachment " + (i + 1) : "Cover letter")));
+          return '<li><a href="' + esc(GW_PBASE + r.main[0]) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(lbl(r)) + ' ↗</b><span>' + esc(fmtDateId(r.d) + " · IDX · PDF") + "</span></a>" + (extra.length ? '<div class="gw-pres-x">' + extra.join("") + "</div>" : "") + "</li>";
         }).join("") + "</ul>"
-      : '<p class="gp-mut">' + esc(tk) + " filed no public expose materials on IDX in the last 12 months.</p>";
+      : '<p class="gp-mut">' + esc(tk) + " filed no public expose materials or reports on IDX in the last 12 months.</p>";
     const hp = gwPWeb[tk];
     const site = hp && /^[a-z0-9.\-]+(\/[\w\-./]*)?$/i.test(hp)
       ? '<a class="gw-pres-w" href="' + esc("https://" + hp) + '" target="_blank" rel="noopener noreferrer"><b>Official website · Investor Relations ↗</b><span>' + esc(hp.split("/")[0]) + " · open the site, then the Investor Relations section</span></a>"
       : "";
     const upd = gwPData.updated ? "Updated " + esc(fmtDateId(gwPData.updated)) + " · " : "";
-    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span></div>" + site + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Penyampaian Materi Public Expose) · " + prof + "</p></section>";
+    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span></div>" + site + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Materi dan Laporan Hasil Public Expose) · " + prof + "</p></section>";
   }
   function gwBench() {
     const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<span class="gw-bw"><button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + '</span></button><button type="button" class="gw-x" data-gw-del="' + i + '" aria-label="Remove ' + esc(tk) + ' from bench">×</button></span>'; }).join("");
