@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T12:15:12+07:00",
+ "updated": "2026-12-15T12:21:11+07:00",
  "window": {
-  "start": "2026-12-14T12:15:12+07:00",
-  "end": "2026-12-15T12:15:12+07:00",
+  "start": "2026-12-14T12:21:11+07:00",
+  "end": "2026-12-15T12:21:11+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 249
+   "items": 177,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 111
+   "items": 75,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -954,34 +960,6 @@
    ]
   },
   {
-   "id": "81ecddb0fb04",
-   "title": "Penerimaan Pajak November Rp2.014 T, Baru 85,5% dari Target APBN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kementerian Keuangan melaporkan bahwa realisasi penerimaan pajak tersebut baru mencapai 85,5% dari target APBN 2026 sebesar Rp2.357,7 triliun.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T12:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130583/penerimaan-pajak-november-rp2-014-t-baru-85-5-dari-target-apbn",
-     "title": "Penerimaan Pajak November Rp2.014 T, Baru 85,5% dari Target APBN"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T12:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRWNsZWUzdjVSb0loRVpoSEtSMG1LSHFGMGZ0TGFjQUQzeEhOUkZnR2lwUGY3clRXSWlxcnR0dkVYWlU5U3pDUjNPLW40djh0bXR2M2p4X2ZwZFV2N1ZFOU5oOEhvRFNXaTI3Y041a3k1S3YzQkdIdEc4cjhPLXo1T1BQbTk4X25DdXdOUDRQb0ItczFxeXpkWWNpcWFzY3hQcU9KOXppc19SNHE0eHF5ZUpLajFyS2s?oc=5",
-     "title": "Penerimaan Pajak November Rp2.014 T, Baru 85,5% dari Target APBN - Market"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-14T12:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcDlsWjFueHlPMjltM0VoVDJ6MUYxNG4zUzdEUGVidnJoMV9yTFFMSGRYUmtCVHVHZXkzbUFtUDI0OFFxS3BQa25Bb3h4UDFIWU5EVWJ4UE82WG9pM0tUeGxyd1BxUWlpWTBMVTZ1X1lUWnprVHhLYjNsS1dYV2JLd3EtbXltcnVpQnp3czZ3TW41UUdvLVdPRjl4MEFfbUFtaDE3aWNhb2xQNVhETW5ZU3hXSy0?oc=5",
-     "title": "Penerimaan Pajak November Rp2.014 T, Baru 85,5% dari Target APBN - Market"
-    }
-   ]
-  },
-  {
    "id": "d8f37131e8a2",
    "title": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak",
    "category": "Aksi korporasi",
@@ -1278,28 +1256,6 @@
    ]
   },
   {
-   "id": "593b3ce417e8",
-   "title": "Kredit Macet P2P Batumbu 64,37%, Berikut Profil dan Kinerjanya",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "P2P lending Batumbu alami TWP90 64,37%, jauh di atas batas aman.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-14T12:20:29+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261214112828-17-793910/kredit-macet-p2p-batumbu-6437-berikut-profil-dan-kinerjanya",
-     "title": "Kredit Macet P2P Batumbu 64,37%, Berikut Profil dan Kinerjanya"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-14T14:45:07+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261214132807-17-793985/kredit-macet-selangit-laba-p2p-lending-batumbu-terjun-bebas-9721",
-     "title": "Kredit Macet Selangit, Laba P2P Lending Batumbu Terjun Bebas 97,21%"
-    }
-   ]
-  },
-  {
    "id": "48df818d4a38",
    "title": "​Saham Anjlok, Harta Orang Terkaya: Prajogo-Widjaja-Harton, Susut Ratusan Triliun",
    "category": "Makro",
@@ -1582,28 +1538,6 @@
      "time": "2026-12-14T13:10:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTmV1d01jWURoSDJ0TmpJbmtlZmVKSGdNcklJSEZpUnI2N1FGODZKYTVKNEJ0djFJMmx3b3EwR015LU5NZ1FwOEhSN1Z2b1JyWXpmaUxwWVBLaWZjUEI0RUU5WDVXUHhGdTlodmloTE1LOV95MllYRkVGbmFJM1paU291TVduZ0lkS1kxcV9oTXN5QThndHRJTmw5N0J1bWZvblRHWThjZ2o1c2h2LWctQ1NnQTBtUQ?oc=5",
      "title": "Ledakan Tambang BUMN India Tewaskan 1 Pekerja, 45 Orang Terjebak"
-    }
-   ]
-  },
-  {
-   "id": "d498597118e9",
-   "title": "Tambahan Anggaran Bencana APBN 2026 Capai Rp63,56 Triliun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Tambahan Anggaran Bencana APBN 2026 Capai Rp63,56 Triliun (FOTO:iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T12:20:00+07:00",
-     "url": "https://www.idxchannel.com/economics/tambahan-anggaran-bencana-apbn-2026-capai-rp6356-triliun",
-     "title": "Tambahan Anggaran Bencana APBN 2026 Capai Rp63,56 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T12:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQVhaZ3pES1NkNEVxcl9HdmRCX0FRV1h1WDB1NldmMzZOTWJoRkhVYzRUWjFyZlpHWTlyMlVrc2QzVTY5WVNIV2FlQW55U2JvaE1iSXdHTXk3M3Vlb0JoOWd1d0xGYnI1TkM3VzZ0YWQ0dUdPU3RibzRkMzRiVjMtQWkta1ZMdXBrSzZPZlNCbHBRVWc4TUxvUdIBngFBVV95cUxPa2t3ZVgyMmp1aEk4RzF6TV83RUxDbVhSRUhmd2ZhQ2Q4eWFsZmlFRmpOaWhHWlpBMmtpSmdaVGNLMk1rOEtISEJ1OExiaUxNSzJUNUxxMFU4di1TaVFjYzAyRXBRamZWcUNxRVdQbTYxOE5UZ1MtLXMyVXNsT2JYT1hPeFFZQ1c2TnpHRDVjZ0g4T0pPMlNielVFb2lodw?oc=5",
-     "title": "Tambahan Anggaran Bencana APBN 2026 Capai Rp63,56 Triliun"
     }
    ]
   },
@@ -2914,6 +2848,22 @@
    ]
   },
   {
+   "id": "9c5118e453c2",
+   "title": "Kredit Macet Selangit, Laba P2P Lending Batumbu Terjun Bebas 97,21%",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "PT Berdayakan Usaha Indonesia (Batumbu) alami penurunan laba dan kredit macet mencapai 64,37%.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-14T14:45:07+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261214132807-17-793985/kredit-macet-selangit-laba-p2p-lending-batumbu-terjun-bebas-9721",
+     "title": "Kredit Macet Selangit, Laba P2P Lending Batumbu Terjun Bebas 97,21%"
+    }
+   ]
+  },
+  {
    "id": "2c28862f9915",
    "title": "Paket Diskon Saham ANTM, TINS, hingga AMMN",
    "category": "Kinerja",
@@ -2964,6 +2914,22 @@
      "time": "2026-12-15T11:33:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOV1NDWEVvWEVXZHYxQzZRdElWWDdxWGZMRE9IQmptY2FhUWUwVGgyYVJNT1JDc3VsaE1FNk1pSWJCNjR5UTQxWDAwNDF1aVotTkppOWEtb2ZfeE1yOEw2MnhvZ2xfMVpiWWpfUjh0Q3pmZ0hEbDhENncwYkZFeGtnVXpxWnA3UTRNaXNDVlRfMVEzSC1ZMlNaZG9Keklyb0dNeG1IMDg1SnFkcmZsbWs3cGVWamVrbkd6b3dZdzMxQkF2M0ItMFJSTWhTRTRVWE84WDJMYnVldTFGSzlVNElXbngzMHdhTlE?oc=5",
      "title": "BIG Conference Economic Outlook 2027: APBN dan Danantara Jadi Dua Tangan Negara untuk Dorong Investasi"
+    }
+   ]
+  },
+  {
+   "id": "d108bfe3a3fd",
+   "title": "Emiten Sektor Consumer Goods Menghadapi Tekanan Bertubi-tubi",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T11:33:01+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA0dHVCVXppckdiME84VXRZMWRER1F1Y2I1LTIyUm1FUndCQm1JRnNXbExNUHdnSmtYY0dSdzQ1WURlWnhwZzZrcEN0UUxvcHFYMzJoVTY4a29wLTI4MjFUZzBpRmZHeUJwbXc?oc=5",
+     "title": "Emiten Sektor Consumer Goods Menghadapi Tekanan Bertubi-tubi"
     }
    ]
   },
