@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T06:07:52+07:00",
+ "updated": "2026-12-16T06:10:53+07:00",
  "window": {
-  "start": "2026-12-15T06:07:52+07:00",
-  "end": "2026-12-16T06:07:52+07:00",
+  "start": "2026-12-15T06:10:53+07:00",
+  "end": "2026-12-16T06:10:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 208
+   "items": 205
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 129
+   "items": 24,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 157,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1704,30 +1711,6 @@
    ]
   },
   {
-   "id": "d5fa087f794f",
-   "title": "Mustika Ratu (MRAT) Bidik Peluang Bisnis Beauty dan Wellness di 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "MRAT"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T06:10:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONEVYd2p6elpFODFvVzl3MEtsZ0tMWk1SS3UyVDhMUzVERzd5Nk45aml5dVVpcHJjcThSUi1vbXA5dTlGdVR5Zm9MQ0hFLTFka2RHRk1qN0FseG1kWTkyaElHSFl4NnZ2cjUwMVVJQjRCbHQ4bTBnM3paamVlN3RFSzVIQlpMbDlUdTB5Vjh0eVM4bEJLT29ET05oajEwZE1oOXc?oc=5",
-     "title": "Mustika Ratu (MRAT) Bidik Peluang Bisnis Beauty dan Wellness di 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T06:20:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8zb25jMjFMaFRjcTFHZ2dENEF2RlFNZmN2M08tbXFaSU03bFk2MDIxZ1k3UHJ3ZE03ZGNHMlN1QVY4b3JCLUtzclVjVEprelVZTkhN?oc=5",
-     "title": "Mustika Ratu (MRAT) Bidik Peluang Bisnis Beauty dan Wellness di 2027"
-    }
-   ]
-  },
-  {
    "id": "f68a7644a70e",
    "title": "Bank Perkuat Jaringan Agen Antisipasi Lonjakan Transaksi Akhir Tahun",
    "category": "Makro",
@@ -2392,22 +2375,6 @@
      "time": "2026-12-15T06:30:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZlJSRXltcUdNWUtKY0g0Z3owdkttR2J6VG9DM2c4b09jdF9VYVdIcWFLUE9na09nLVprbGJnQlJpWHhsVFB2cEJ0b3JBZE5zc2lTTXlwY3dVcG5WMmZtTDc4dDNqTVRtN0wzdEl5RzA2REt3LXNjWlRqWl9VcmFPM0Jn?oc=5",
      "title": "PBV 0,2 Kali, Yield Dividen 10%, Awas Hati-hati"
-    }
-   ]
-  },
-  {
-   "id": "7d5deeac6d85",
-   "title": "Waspada! ​Gelombang Delisting Menghantui BEI Di 2027, Bagaimana Nasib Investor Receh?",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T06:08:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWW4wSjhoTVZVYXZDZFNzcktQdVRDa19jYmYydGIxU2Z6ajdfdFJBZU9iSnpNUTRkWG4yTURzMzFpUldPaEZoOTBUTXlsQWNHRm1USGdpRFQtbE9ZSkREZTZyaWk0STU4MlRtelBRcW91TTlGRW90cC1jRkpJR3dQTF9ORDBGOFk0SDYtYXBpbmhpMEdWQTlBdGRndDJ1cXJoR1VqOEN3MzJxNk5yNFliY2h0SGVsaDEw0gGwAUFVX3lxTE5DV3pPOWVUTUxjZFZOaEVHS1VHb0N5Y2NxZTBVYzl2QWRFWWJGNkdmRGxId1VqQnU1c2VQel8tSkJ2bUwySWRqcHlZYkt6enVXSU5FNjR1QzJCQmRqeVFBTkdub0tRUmxKanM0c0s3N01Rd2p2Zi0zd0NkY2hKeFJQZ2p4eTRfME42Y2RXdmlzaWY2akxXQjdmMHdZTi1RZ2hJYndGSmh5Zl96eERMeThm?oc=5",
-     "title": "Waspada! ​Gelombang Delisting Menghantui BEI Di 2027, Bagaimana Nasib Investor Receh?"
     }
    ]
   },
@@ -3481,6 +3448,24 @@
    ]
   },
   {
+   "id": "5074ed927583",
+   "title": "Mustika Ratu (MRAT) Bidik Peluang Bisnis Beauty dan Wellness di 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "MRAT"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T06:20:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8zb25jMjFMaFRjcTFHZ2dENEF2RlFNZmN2M08tbXFaSU03bFk2MDIxZ1k3UHJ3ZE03ZGNHMlN1QVY4b3JCLUtzclVjVEprelVZTkhN?oc=5",
+     "title": "Mustika Ratu (MRAT) Bidik Peluang Bisnis Beauty dan Wellness di 2027"
+    }
+   ]
+  },
+  {
    "id": "b9a8a840fbf8",
    "title": "Grup Bakrie Ancang-ancang demi Proyek Danantara",
    "category": "Makro",
@@ -4343,6 +4328,22 @@
      "time": "2026-12-15T10:53:04+07:00",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSUdPTF9vb1hNeXN6RkEzaTE4dEZVWWpoN2h2YVNobkxqR3gweEtEYmdIWUVTSm1DZUdudGZzODFESWI2SHNHdm9yTVNvek9PSHlqMWlvRHJnVmdIWjFfLWl3UkxteGlwZ0tGcEdSUDlzOU5ZNGtoMmdqblFvNXdZVWFxWGRBcHN4VVFQNDEtMzNJQWFNcFY00gGQAUFVX3lxTE9EeWo5Xy04Umg0bjB4ZkZ4Y2d1azhiaEcxWWVwdDYwaEg0eWtfTVhyaVVkQURrMl9xWmhpR0t6UEtpbVcyRDA5bFRHbnhPU004bjdMUUZ6WFlyVWR5VzdmVUEtR0NEWUZBc19maUZGZnVqRFgtN3MyeTFvbVozMGtiamxWaHZLdU1vMjFPRWdNVw?oc=5",
      "title": "Bank BSN Perluas Ekosistem Syariah Lewat Layanan Inklusif"
+    }
+   ]
+  },
+  {
+   "id": "7957c9ffeae5",
+   "title": "Saham Bank Besar Tak Berkutik",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T10:22:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBwQU05QTN6V3pXbkdFM2ZldEFFQU5xX0pHLUNwNEsyWUZ1U2huSmZzakc5SHZkTWNsMUpxTlFLcFRNWlZ6TEpDOXpGOEJfdEVSRGtoREJLMzVuUmhoNE9rZlR2UnN1ZGlpR2NUR3BtczU?oc=5",
+     "title": "Saham Bank Besar Tak Berkutik"
     }
    ]
   }
