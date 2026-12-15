@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T12:54:51+07:00",
+ "updated": "2026-12-15T13:00:51+07:00",
  "window": {
-  "start": "2026-12-14T12:54:51+07:00",
-  "end": "2026-12-15T12:54:51+07:00",
+  "start": "2026-12-14T13:00:51+07:00",
+  "end": "2026-12-15T13:00:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 250
+   "items": 200,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 74
+   "items": 75
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 113
+   "items": 114
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2886,20 +2892,18 @@
    ]
   },
   {
-   "id": "e4e7b338a565",
-   "title": "Pelayaran Jaya Hidup Baru (PJHB) Genjot Kapasitas",
-   "category": "Kinerja",
-   "tickers": [
-    "PJHB"
-   ],
+   "id": "145829fc9ffc",
+   "title": "Porsi Asing di Saham Besar Ini Mulai Susut",
+   "category": "Makro",
+   "tickers": [],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
      "media": "Investor.id",
-     "time": "2026-12-14T12:58:31+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRWNxbXhoZjNGWnVmVmo1dmRNMjRacHdhS3dENU5LcTdOOHJCeVdtVml5Z19xdzFScmx4VWVrOXJaU3AwNWhwRG1BZDF1Q3JtWU1QcWZrLWNKUkVidU1JcHpKSVJCYkdvMnY4dS14WE1OT01ZT0FBM0pPdVM1a3ptb1I3MUxvdl9Z?oc=5",
-     "title": "Pelayaran Jaya Hidup Baru (PJHB) Genjot Kapasitas"
+     "time": "2026-12-15T12:55:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOVm1QUGZsLVVkenNNX0xCQ0F4ZlJBbDljS2Rkd0xKUzlQZFV5OW54dm16eUU1bUh1VVF6anhDd29oenNMNXlwdkNZYlRmZURURHZ1RWpoOEQxYURmNGMzbjdqWnBIeXpicE9xbG5DRWREcXNmc2FyeTlkcFktbjVtSmFn?oc=5",
+     "title": "Porsi Asing di Saham Besar Ini Mulai Susut"
     }
    ]
   },
