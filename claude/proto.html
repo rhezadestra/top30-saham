@@ -1681,6 +1681,9 @@ a.gp-btn { text-decoration: none; }
 .gw-pres-l a:hover { border-color: var(--gp-blue); }
 .gw-pres-l b { font-size: 14px; line-height: 1.35; }
 .gw-pres-l span { font-size: 12.5px; color: var(--gp-t2, inherit); opacity: .85; }
+.gw-pres-w { display: grid; gap: 2px; padding: 10px 12px; margin: 0 0 8px; border: 1px solid var(--gp-blue); border-radius: 12px; background: var(--gp-in); color: var(--gp-t1); text-decoration: none; }
+.gw-pres-w b { font-size: 14px; line-height: 1.35; }
+.gw-pres-w span { font-size: 12.5px; color: var(--gp-t2, inherit); opacity: .85; }
 .gw-pres-x { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 12px 0; font-size: 12.5px; }
 .gw-pres-l .gw-pres-x a { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: var(--gp-blue); text-decoration: none; font-size: 12.5px; }
 .gw-pres-f { margin: 10px 0 0; font-size: 12.5px; color: var(--gp-t2, inherit); }
@@ -6398,8 +6401,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   function gwProgSync() { gwProgTick(); if ($("gw-prog-i") && !gwProgT) gwProgT = setInterval(gwProgTick, 1000); }
   // Menu Presentations: tautan langsung ke materi public expose / presentasi 12 bulan terakhir dari pengumuman resmi IDX (data/presentasi.json).
   const GW_PBASE = "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/";
-  let gwPData = null, gwPState = "idle";
-  function gwPLoad() { if (gwPState !== "idle") return; gwPState = "loading"; getJSON("data/presentasi.json").then((d) => { gwPData = d; gwPState = "ready"; gwRender(); }).catch(() => { gwPState = "fail"; gwRender(); }); }
+  let gwPData = null, gwPWeb = {}, gwPState = "idle";
+  function gwPLoad() { if (gwPState !== "idle") return; gwPState = "loading"; Promise.all([getJSON("data/presentasi.json"), getJSON("data/web.json").catch(() => null)]).then(([d, w]) => { gwPData = d; gwPWeb = (w && w.items) || {}; gwPState = "ready"; gwRender(); }).catch(() => { gwPState = "fail"; gwRender(); }); }
   function gwPres() {
     const tk = gw.sel ? gwGet(gw.sel) : null;
     const head = '<section class="gp-card gw-pres" aria-label="Presentations"><div class="gw-pres-h"><h3 class="gp-ct">Presentations</h3>';
@@ -6419,8 +6422,12 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
           return '<li><a href="' + esc(GW_PBASE + deck[0]) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(lbl(r[1])) + ' ↗</b><span>' + esc(fmtDateId(r[0]) + " · IDX · PDF") + "</span></a>" + (extra.length ? '<div class="gw-pres-x">' + extra.join("") + "</div>" : "") + "</li>";
         }).join("") + "</ul>"
       : '<p class="gp-mut">' + esc(tk) + " filed no public expose materials on IDX in the last 12 months.</p>";
+    const hp = gwPWeb[tk];
+    const site = hp && /^[a-z0-9.\-]+(\/[\w\-./]*)?$/i.test(hp)
+      ? '<a class="gw-pres-w" href="' + esc("https://" + hp) + '" target="_blank" rel="noopener noreferrer"><b>Official website · Investor Relations ↗</b><span>' + esc(hp.split("/")[0]) + " · open the site, then the Investor Relations section</span></a>"
+      : "";
     const upd = gwPData.updated ? "Updated " + esc(fmtDateId(gwPData.updated)) + " · " : "";
-    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span></div>" + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Penyampaian Materi Public Expose) · " + prof + "</p></section>";
+    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span></div>" + site + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Penyampaian Materi Public Expose) · " + prof + "</p></section>";
   }
   function gwBench() {
     const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<span class="gw-bw"><button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + '</span></button><button type="button" class="gw-x" data-gw-del="' + i + '" aria-label="Remove ' + esc(tk) + ' from bench">×</button></span>'; }).join("");
