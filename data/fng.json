@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-10",
- "generated_at": "2026-12-10T17:44:10+07:00",
+ "as_of": "2026-12-14",
+ "generated_at": "2026-12-15T09:59:33+07:00",
  "composite": {
   "score": 30,
-  "score_raw": 30.12,
+  "score_raw": 30.38,
   "zone": "Takut"
  },
  "weights": {
@@ -20,7 +20,7 @@
      "name": "Net foreign saham ±1 bulan terakhir",
      "value": "−Rp2,76 T (November 2026, sebulan penuh)",
      "score": 40,
-     "reading": "tekanan jual mereda tajam dari net sell Rp16,88 T pada Oktober. Angka rekap OJK; beritanya tidak merinci pasar reguler vs seluruh pasar",
+     "reading": "tekanan jual mereda tajam dari net sell Rp16,88 T pada Oktober, tetapi ini belum mencakup Desember: asing net sell Rp2,85 T pada 11 Des saja dan Rp178,82 miliar pada 14 Des. Angka rekap OJK; beritanya tidak merinci pasar reguler vs seluruh pasar",
      "rule": "net sell < Rp5 T → 40",
      "source": "CNBC Indonesia (data OJK)",
      "url": "https://www.cnbcindonesia.com/market/20261208130513-17-791992/tekanan-mereda-aksi-jual-di-bursa-ri-per-november-2026-susut-rp1412",
@@ -36,53 +36,53 @@
     },
     {
      "name": "Arus asing di SBN",
-     "value": "+Rp26,16 T (November 2026); YTD +Rp63,23 T (per 7 Des)",
+     "value": "+Rp42,5 T (1 Okt–10 Des 2026); akumulasi 2026 +Rp71,3 T",
      "score": 55,
-     "reading": "asing kembali membeli SBN; rata-rata sekitar Rp6–7 T per pekan, masih di bawah ambang Rp10 T per pekan. Data mingguan terbaru tidak ditemukan",
+     "reading": "asing masih membeli SBN; rata-rata sekitar Rp4 T per pekan sejak awal Oktober, di bawah ambang Rp10 T. Angka mingguan terpisah tidak ditemukan",
      "rule": "net buy kecil → 55",
-     "source": "Kumparan (data OJK)",
-     "url": "https://kumparan.com/kumparanbisnis/ojk-catat-investor-asing-borong-sbn-rp-26-16-t-pada-november-2026-28ixl0ToOWs",
-     "data_date": "2026-11-30",
+     "source": "Bisnis.com (data Kemenkeu)",
+     "url": "https://market.bisnis.com/read/20261214/92/2029360/yield-sbn-tembus-803-tertinggi-sejak-pandemi-ini-penjelasan-menkeu",
+     "data_date": "2026-12-10",
      "stale": false,
      "also": [
       {
-       "source": "CNBC Indonesia, YTD 7 Des",
-       "url": "https://cnbcindonesia.com/market/20261207113808-17-791624/yield-sbn-dekati-8-investor-asing-serbu-ri-bawa-duit-rp167-triliun"
-      },
-      {
-       "source": "Kontan, kepemilikan asing akhir Nov",
-       "url": "https://insight.kontan.co.id/news/kepemilikan-asing-di-sbn-tertinggi-dalam-15-bulan-yield-makin-menarik"
+       "source": "Okezone (akumulasi Rp71,3 T)",
+       "url": "https://economy.okezone.com/read/2026/12/14/320/3259829/dana-asing-masuk-rp143-3-triliun-ke-ri-pasar-saham-justru-tekor-rp104-6-triliun"
       }
      ],
      "zone": "Netral"
     },
     {
      "name": "Yield SBN 10 tahun",
-     "value": "7,975% (penutupan 9 Des 2026)",
+     "value": "8,03% (data Kemenkeu per 12 Des 2026)",
      "score": 15,
-     "reading": "tertinggi sejak Mei 2020, tinggal sekitar 2,5 bps di bawah 8%; secara intraday 9 Des sempat menyentuh 8,01% menurut Kontan. Angka penutupan memakai data Refinitiv yang dikutip CNBC Indonesia (Trading Economics: 7,94%)",
+     "reading": "tertinggi sejak Maret 2020. Untuk 14 Des angka tiap sumber berbeda: Bloomberg Technoz 8,11% (siang hari), CNBC Indonesia mencatat 7,976% (data Refinitiv); dipakai angka resmi Kemenkeu",
      "rule": "tertinggi dalam ≥5 tahun → 15",
-     "source": "CNBC Indonesia (data Refinitiv)",
-     "url": "https://www.cnbcindonesia.com/research/20261210095326-128-792822/yield-surat-utang-pemerintah-ri-nyaris-tembus-8-tertinggi-6-tahun",
-     "data_date": "2026-12-09",
+     "source": "Bisnis.com (data Kemenkeu)",
+     "url": "https://market.bisnis.com/read/20261214/92/2029360/yield-sbn-tembus-803-tertinggi-sejak-pandemi-ini-penjelasan-menkeu",
+     "data_date": "2026-12-12",
      "stale": false,
      "also": [
       {
-       "source": "Kontan, 9 Des",
-       "url": "https://investasi.kontan.co.id/news/yield-sbn-bertahan-tinggi-di-area-8-daya-tarik-asing-masih-selektif"
+       "source": "Bloomberg Technoz, 14 Des",
+       "url": "https://www.bloombergtechnoz.com/detail-news/130582/pasar-surat-utang-tertekan-aksi-jual-tenor-10-tahun-sentuh-8-11"
+      },
+      {
+       "source": "CNBC Indonesia, 14 Des",
+       "url": "https://www.cnbcindonesia.com/research/20261214155032-128-794056/apbn-dikebut-dolar-mengamuk-ada-kejutan-apa-dari-as-malam-ini"
       }
      ],
      "zone": "Ketakutan Ekstrem"
     },
     {
      "name": "Spread SBN 10Y vs US Treasury 10Y",
-     "value": "±298 bps (8 Des 2026) vs 281 bps (2 Nov)",
+     "value": "314 bps (per 12 Des 2026) vs 281 bps (2 Nov)",
      "score": 40,
-     "reading": "melebar sekitar 17 bps dalam sebulan lebih, jauh di bawah 100 bps. Pada 9 Des yield UST 10 tahun 4,982% menurut Kontan, sehingga selisihnya tetap di kisaran 3 poin persentase",
+     "reading": "melebar sekitar 33 bps dalam kurang lebih enam pekan, masih di bawah 100 bps; yield UST 10 tahun 4,89% menurut Menkeu",
      "rule": "melebar sedikit → 40",
-     "source": "Kontan & Investing.com",
-     "url": "https://investasi.kontan.co.id/news/yield-sbn-bertahan-tinggi-di-area-8-daya-tarik-asing-masih-selektif",
-     "data_date": "2026-12-08",
+     "source": "Bisnis.com (keterangan Menkeu)",
+     "url": "https://market.bisnis.com/read/20261214/92/2029360/yield-sbn-tembus-803-tertinggi-sejak-pandemi-ini-penjelasan-menkeu",
+     "data_date": "2026-12-12",
      "stale": false,
      "also": [
       {
@@ -94,22 +94,22 @@
     },
     {
      "name": "Tekanan rupiah",
-     "value": "Rp18.389/US$ (10 Des 2026) vs Rp16.682 (31 Des 2025): melemah ±10,2%",
+     "value": "Rp18.433/US$ (14 Des 2026) vs Rp16.682 (31 Des 2025): melemah ±10,5%",
      "score": 20,
-     "reading": "menguat tipis 0,04% hari ini, tetapi masih sangat dekat penutupan terlemah sepanjang sejarah, Rp18.405 pada 3 Des 2026",
+     "reading": "melemah 0,14% dari Rp18.408 pada 11 Des, di sekitar level terlemah sepanjang sejarah. CNBC Indonesia (data Refinitiv) mencatat penutupan berbeda, Rp18.405",
      "rule": "dekat rekor terlemah → 20",
      "source": "Kontan",
-     "url": "https://investasi.kontan.co.id/news/rupiah-ditutup-menguat-tipis-ke-rp-18389-per-dolar-as-hari-ini-1012-asia-mixed",
-     "data_date": "2026-12-10",
+     "url": "https://investasi.kontan.co.id/news/rupiah-spot-ditutup-melemah-014-ke-rp-18433-per-dolar-as-pada-senin-14122026",
+     "data_date": "2026-12-14",
      "stale": false,
      "also": [
       {
-       "source": "CNBC Indonesia, rekor 3 Des",
-       "url": "https://www.cnbcindonesia.com/research/20261203155459-128-790923/empat-badai-dari-as-datang-bersamaan-hari-ini-rupiah-ihsg-terancam"
-      },
-      {
        "source": "KabarBursa, akhir 2025",
        "url": "https://www.kabarbursa.com/market-hari-ini/analis-rupiah-naik-91-poin-tapi-awal-2026-masih-penuh-risiko"
+      },
+      {
+       "source": "CNBC Indonesia, 14 Des",
+       "url": "https://www.cnbcindonesia.com/research/20261214155032-128-794056/apbn-dikebut-dolar-mengamuk-ada-kejutan-apa-dari-as-malam-ini"
       }
      ],
      "zone": "Takut"
@@ -180,26 +180,30 @@
     },
     {
      "name": "Nilai transaksi IHSG (rata-rata harian BEI)",
-     "value": "Rp11,82 T per hari (30 Nov–4 Des 2026); 0,78× rata-rata 3 pekan sebelumnya (Rp15,21 T)",
+     "value": "Rp7,33 T per hari (7–11 Des 2026); 0,65× rata-rata 3 pekan sebelumnya (Rp11,25 T)",
      "score": 35,
-     "reading": "aktivitas naik 23,3% dari pekan sebelumnya (Rp9,59 T), tetapi masih sekitar 22% di bawah rata-rata 3 pekan sebelumnya (Rp23,70 T, Rp12,35 T, Rp9,59 T) saat IHSG sepekan naik 1,35%. Pada 10 Des IHSG naik 0,95% dengan nilai transaksi sekitar Rp7,32 T menurut Bloomberg Technoz (angka tiap sumber berbeda; tidak dipakai untuk skor). Rilis pekan 7–11 Des belum terbit",
+     "reading": "aktivitas turun 38% dari Rp11,82 T dan sekitar 35% di bawah rata-rata 3 pekan sebelumnya (Rp12,35 T, Rp9,59 T, Rp11,82 T), saat IHSG sepekan turun 4%. Rasio di bawah 1,15 sehingga pengecualian jual panik tidak berlaku. Pada 14 Des nilai transaksi sekitar Rp6,18 T menurut Kontan (tidak dipakai skor)",
      "rule": "rasio RNTH pekan terakhir ÷ rata-rata 3 pekan sebelumnya 0,60–0,85 → 35",
-     "source": "Bisnis.com (rilis mingguan BEI)",
-     "url": "https://market.bisnis.com/read/20261205/7/2027015/ihsg-sepekan-menguat-135-nilai-transaksi-harian-naik-jadi-rp1182-triliun",
-     "data_date": "2026-12-04",
+     "source": "CNBC Indonesia (rilis mingguan BEI)",
+     "url": "https://www.cnbcindonesia.com/market/20261212132814-17-793586/ihsg-anjlok-4-sepekan-kapitalisasi-pasar-menguap-rp313-t",
+     "data_date": "2026-12-11",
      "stale": false,
      "also": [
+      {
+       "source": "Investortrust",
+       "url": "https://investortrust.id/market/125471/net-sell-asing-tembus-rp-104-triliun-market-cap-tinggal-us477-miliar"
+      },
       {
        "source": "Pasardana (rilis BEI, pekan 23–27 Nov: Rp9,587 T dari Rp12,35 T)",
        "url": "https://pasardana.id/news/2026/11/28/data-sepekan-perdagangan-bei-kapitalisasi-pasar-tembus-rp8-972-triliun-meningkat-2-83-dibanding-pekan-sebelumnya"
       },
       {
-       "source": "Pasardana (rilis BEI, pekan 16–20 Nov: Rp12,347 T dari Rp23,698 T)",
+       "source": "Pasardana (rilis BEI, pekan 16–20 Nov)",
        "url": "https://pasardana.id/news/2026/11/20/data-sepekan-pedagangan-bei-kapitalisasi-pasar-mencapai-rp8-725-triliun-anjlok-3-56-dibanding-pekan-lalu"
       },
       {
-       "source": "Bloomberg Technoz (nilai transaksi 10 Des)",
-       "url": "https://www.bloombergtechnoz.com/detail-news/130343/ihsg-ditutup-menguat-nyaris-1-kala-bursa-asia-bervariasi"
+       "source": "Kontan, 14 Des",
+       "url": "https://investasi.kontan.co.id/news/ihsg-terkoreksi-046-ke-5170-di-awal-pekan-cek-saham-net-sell-terbesar-asing"
       }
      ],
      "zone": "Takut"
@@ -216,27 +220,27 @@
    "indicators": [
     {
      "name": "Crypto Fear & Greed Index",
-     "value": "5 (Extreme Fear); kemarin 7, sepekan lalu 12, sebulan lalu 29",
-     "score": 5,
-     "reading": "proksi sentimen ritel; indikator global, bukan khusus Indonesia. Halaman tidak mencantumkan tanggal; 9 Des diambil dari waktu salinan halaman (9 Des 19.48 UTC)",
+     "value": "6 (Extreme Fear); kemarin 7, sepekan lalu 6, sebulan lalu 13",
+     "score": 6,
+     "reading": "proksi sentimen ritel; indikator global, bukan khusus Indonesia. Halaman tidak mencantumkan tanggal; 14 Des diambil dari waktu salinan halaman (14 Des 19.59 UTC)",
      "rule": "nilai dipakai langsung",
      "source": "alternative.me",
      "url": "https://alternative.me/crypto/fear-and-greed-index/",
-     "data_date": "2026-12-09",
+     "data_date": "2026-12-14",
      "stale": false,
      "zone": "Ketakutan Ekstrem"
     }
    ],
-   "score_raw": 5.0,
-   "score": 5,
+   "score_raw": 6.0,
+   "score": 6,
    "zone": "Ketakutan Ekstrem",
    "n_used": 1
   }
  ],
  "insight": [
-  "Asing masih takut: rupiah (Rp18.389/US$) tetap dekat rekor terlemah, yield SBN 10 tahun 7,975% (tertinggi sejak Mei 2020) dan selisihnya terhadap US Treasury melebar ke sekitar 298 bps, meski net sell saham menyusut ke Rp2,76 T pada November dan asing membeli SBN Rp26,16 T pada bulan yang sama.",
-  "Domestik lebih berperan sebagai peredam daripada penggerak: bank menambah SBN (+5,27% sejak akhir Oktober), tetapi belum ada data yang menunjukkan institusi domestik aktif menyerap saham big caps, emisi obligasi korporasi Jan–Sep turun 12,75% yoy, dan nilai transaksi harian BEI pekan 30 Nov–4 Des (Rp11,82 T) masih sekitar 22% di bawah rata-rata tiga pekan sebelumnya.",
-  "Ritel & kripto: Crypto Fear & Greed Index di 5 (Ketakutan Ekstrem) per 9 Des 2026, turun dari 7 sehari sebelumnya dan 12 sepekan lalu. Sentimen risiko masih memburuk; indikator ini global, jadi hanya proksi untuk ritel Indonesia."
+  "Asing masih takut: rupiah Rp18.433/US$ di sekitar level terlemah sepanjang sejarah, yield SBN 10 tahun 8,03% (tertinggi sejak Maret 2020) dengan spread 314 bps terhadap US Treasury. Obligasi masih dibeli (SBN +Rp42,5 T sejak 1 Oktober s.d. 10 Desember), sementara saham tetap dilepas (net sell Rp2,76 T pada November dan Rp2,85 T pada 11 Desember saja).",
+  "Domestik belum terlihat menjadi penyangga yang aktif: bank menambah SBN (+5,27% sejak akhir Oktober s.d. 3 Desember), tetapi tidak ada data institusi domestik aktif menyerap saham big caps, emisi obligasi korporasi Jan–Sep turun 12,75% yoy, dan nilai transaksi harian BEI pekan 7–11 Desember (Rp7,33 T) sekitar 35% di bawah rata-rata tiga pekan sebelumnya saat IHSG turun 4%.",
+  "Ritel & kripto: Crypto Fear & Greed Index di 6 (Ketakutan Ekstrem) per 14 Des 2026, turun tipis dari 7 sehari sebelumnya, sama dengan sepekan lalu (6), dan di bawah sebulan lalu (13). Indikator ini global, jadi hanya proksi untuk ritel Indonesia."
  ],
  "excluded": [
   "net foreign saham harian 3 hari",
