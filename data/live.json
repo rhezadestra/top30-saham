@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T20:48:49+07:00",
+ "updated": "2026-12-15T20:51:49+07:00",
  "window": {
-  "start": "2026-12-14T20:48:49+07:00",
-  "end": "2026-12-15T20:48:49+07:00",
+  "start": "2026-12-14T20:51:49+07:00",
+  "end": "2026-12-15T20:51:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 225
+   "items": 160,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 84
+   "items": 82
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 173
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2542,18 +2545,18 @@
    ]
   },
   {
-   "id": "3b536a961389",
-   "title": "Di Tengah Surutnya Transaksi di BEI, Asing Minati Saham Ini",
-   "category": "Regulasi",
+   "id": "3bab6185dfc7",
+   "title": "Laba Pfizer 2027 Diprediksi di Bawah Ekspektasi Wall Street",
+   "category": "Kinerja",
    "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "summary": "Pfizer Inc. memperkirakan laba tahunan yang berada di bawah ekspektasi Wall Street.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-14T20:50:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWi1sS3dNLWNPckVoUlh0UXhEdThMcnlRNVY0T3c3bHFwbDBRUFIyRWFGZXRRclczYURKNnBybGtmTG0tSWtENW1kRmFfTEZjb2lIVkFJeWVXdXJMQkVCUVpJV216ZW1MRE5Pekp4Q3RQVFY2X3RnS0xXZlNjVW5COGZyVndUVzNad2lkdHlhU1BSeEU4RkNv?oc=5",
-     "title": "Di Tengah Surutnya Transaksi di BEI, Asing Minati Saham Ini"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-15T20:50:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130779/laba-pfizer-2027-diprediksi-di-bawah-ekspektasi-wall-street",
+     "title": "Laba Pfizer 2027 Diprediksi di Bawah Ekspektasi Wall Street"
     }
    ]
   },
