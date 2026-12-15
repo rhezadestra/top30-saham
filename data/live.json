@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T17:22:07+07:00",
+ "updated": "2026-12-15T17:25:07+07:00",
  "window": {
-  "start": "2026-12-14T17:22:07+07:00",
-  "end": "2026-12-15T17:22:07+07:00",
+  "start": "2026-12-14T17:25:07+07:00",
+  "end": "2026-12-15T17:25:07+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,29 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 231
+   "items": 167,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 86
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 69,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 133
+   "items": 134
   },
   "Investor.id": {
    "via": "google",
-   "items": 171
+   "items": 167
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -463,6 +469,54 @@
    ]
   },
   {
+   "id": "4b6e57dcfa20",
+   "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027",
+   "category": "Regulasi",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T13:21:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPN2RBa0NTazQ3QmhrblFLTk1qQWhNenJhcWRiaXVscERJenMyRndwa082MDJKVENobHJxdTZsSUFGTERsV1JraVpMS2NKei1KNlVWRm4xV3RfN3lWcDRJWkJhaGZTZmZUckhCV3lCRml1SDAtQlEwT3BlcEllblA0UEY0aU93UFk0NzlxdkxQUkpnTWRSWkZ1YlFlVzk3RWp6RlhWWXcxRVNJTHRlR2RuT3Jpb0lsM1k?oc=5",
+     "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T13:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYmlOLU9MZTlxdXBwME5ZVGhtSld2bkVHWXRQZXljaXNzS1FHelNFb0NiYXpmYXJJTkphTDRaelRCcUJfYkdCSGpzaDk3dXMwZzAyaWg3UU5PZTRLSFZRZnNtaE0zeXNKUnpDLVVNWGFiM25XcV8xU3dMLUEwRGtUY0hYdlVqX20xLUNTVk9BRW9hUWNnMFY2NjhTbzRGQQ?oc=5",
+     "title": "Waskita (WSKT) Selangkah Lagi Lepas Suspensi, Target Kuartal I-2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:04:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/waskita-wskt-targetkan-suspensi-saham-dibuka-pada-kuartal-i-2027",
+     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMS0xdGFwTlM5cS1RdFQxOW9pbWxkaFBkLVhZUG1aVjA1RUJKWk13UzlRMTZoOWFjSnhyOGlCZ0VUZ3k1cXJvVUFpSW5QNjlGRGNlLUw2U0lROUFtcEpJaWtTc0lBTHVycGRGSkRqMFljYng4SkFTMEZVNVZJRnd0T0o5d3VpUXNyLWVWemhiOUdBVjdnWWdfNFlUbzR3SHNDb3F3eFZR0gGrAUFVX3lxTFBJYnhYdWVpVGc2WjNqRVZUNzRkZ3puaTlfN3lSUk5NVWRjTGhNQjRLeTdSSU5VQ0hUenY0VG9LSUpyaWwwSDBrNVRJZHdzNTdCMHRsMzgzUTR3c3NObXU2U1RUUUNNSHp6Y2pSUXNxaWI4RkZKejU0cVgxeXdUZnZUS1R2a0EwcEItTDRGZ1dGZGVNbElubEh5d1paQW5jM0ZNcXVPX0czZE1jWQ?oc=5",
+     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT05KekFBSExxbXd0ZTY0RXBGdGNzN2o3aG04RHFzNVEwU0dXSlJDTFZrVFlteExaVE5BN2NOQmlWd0hMaHJIazRIYXNDUGRQbFY0Z2otRmd2Z0ZEb3p3MXZJWlRuWHY5RG9CMzlGajYxRUZna3pwNENrWmZ1dEg5eGl4QU9jZjhFTTZURzlKNXltUVFzcTdWZVhXYm9IOVpOTzRheFdoVXDSAasBQVVfeXFMUElieFh1ZWlUZzZaM2pFVlQ3NGRnem5pOV83eVJSTk1VZGNMaE1CNEt5N1JJTlVDSFR6djRUb0tJSnJpbDBIMGs1VElkd3M1N0IwdGwzODNRNHdzc05tdTZTVFRRQ01IenpjalJRc3FpYjhGRkp6NTRxWDF5d1RmdlRLVHZrQTBwQi1MNEZnV0ZkZU1sSW5sSHl3WlpBbmMzRk1xdU9fRzNkTWNZ?oc=5",
+     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-15T16:08:36+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130737/waskita-karya-wskt-bidik-suspensi-saham-berakhir-kuartal-i-2027",
+     "title": "Waskita Karya (WSKT) Bidik Suspensi Saham Berakhir Kuartal I-2027"
+    }
+   ]
+  },
+  {
    "id": "64c62939ce8c",
    "title": "Dirut Waskita (WSKT) Ungkap Persiapan Merger BUMN Karya",
    "category": "Aksi korporasi",
@@ -501,48 +555,6 @@
      "time": "2026-12-15T17:10:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130748/waskita-karya-wskt-kejar-divestasi-ruas-tol-baru-tahun-depan",
      "title": "Waskita Karya (WSKT) Kejar Divestasi Ruas Tol Baru Tahun Depan"
-    }
-   ]
-  },
-  {
-   "id": "4b6e57dcfa20",
-   "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027",
-   "category": "Regulasi",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T13:21:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPN2RBa0NTazQ3QmhrblFLTk1qQWhNenJhcWRiaXVscERJenMyRndwa082MDJKVENobHJxdTZsSUFGTERsV1JraVpMS2NKei1KNlVWRm4xV3RfN3lWcDRJWkJhaGZTZmZUckhCV3lCRml1SDAtQlEwT3BlcEllblA0UEY0aU93UFk0NzlxdkxQUkpnTWRSWkZ1YlFlVzk3RWp6RlhWWXcxRVNJTHRlR2RuT3Jpb0lsM1k?oc=5",
-     "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka Kuartal I/2027"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T13:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYmlOLU9MZTlxdXBwME5ZVGhtSld2bkVHWXRQZXljaXNzS1FHelNFb0NiYXpmYXJJTkphTDRaelRCcUJfYkdCSGpzaDk3dXMwZzAyaWg3UU5PZTRLSFZRZnNtaE0zeXNKUnpDLVVNWGFiM25XcV8xU3dMLUEwRGtUY0hYdlVqX20xLUNTVk9BRW9hUWNnMFY2NjhTbzRGQQ?oc=5",
-     "title": "Waskita (WSKT) Selangkah Lagi Lepas Suspensi, Target Kuartal I-2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:04:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/waskita-wskt-targetkan-suspensi-saham-dibuka-pada-kuartal-i-2027",
-     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:04:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMS0xdGFwTlM5cS1RdFQxOW9pbWxkaFBkLVhZUG1aVjA1RUJKWk13UzlRMTZoOWFjSnhyOGlCZ0VUZ3k1cXJvVUFpSW5QNjlGRGNlLUw2U0lROUFtcEpJaWtTc0lBTHVycGRGSkRqMFljYng4SkFTMEZVNVZJRnd0T0o5d3VpUXNyLWVWemhiOUdBVjdnWWdfNFlUbzR3SHNDb3F3eFZR0gGrAUFVX3lxTFBJYnhYdWVpVGc2WjNqRVZUNzRkZ3puaTlfN3lSUk5NVWRjTGhNQjRLeTdSSU5VQ0hUenY0VG9LSUpyaWwwSDBrNVRJZHdzNTdCMHRsMzgzUTR3c3NObXU2U1RUUUNNSHp6Y2pSUXNxaWI4RkZKejU0cVgxeXdUZnZUS1R2a0EwcEItTDRGZ1dGZGVNbElubEh5d1paQW5jM0ZNcXVPX0czZE1jWQ?oc=5",
-     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T16:08:36+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130737/waskita-karya-wskt-bidik-suspensi-saham-berakhir-kuartal-i-2027",
-     "title": "Waskita Karya (WSKT) Bidik Suspensi Saham Berakhir Kuartal I-2027"
     }
    ]
   },
