@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T18:34:53+07:00",
+ "updated": "2026-12-15T18:37:52+07:00",
  "window": {
-  "start": "2026-12-14T18:34:53+07:00",
-  "end": "2026-12-15T18:34:53+07:00",
+  "start": "2026-12-14T18:37:52+07:00",
+  "end": "2026-12-15T18:37:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 233
+   "items": 232
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 88
+   "items": 87
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 140
+   "items": 139
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 101,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1019,36 +1022,6 @@
    ]
   },
   {
-   "id": "cfc47e313c4a",
-   "title": "Buyback Saham Jadi Katalis Positif Bagi Aspirasi Hidup (ACES), Simak Prospeknya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ACES"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T18:37:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUURQY2oyeWdBbGtSbEppTktfUUFEOXloS0VhWEJQN3gwOGtYWTgyaVZQelB3bWY2MlpURkoycDREZFZtWVRTcXdGZ0g2WkRpbjVNT2tIS3NoVkRNbFFLQnpoVnpheElJczVPMTR4UGVPRGpQYW5pcVh1ampkcDFjWTNSMlBMajFqN3pMOTBPeDFPZ3lPZjhrbGFFSnBoMHJ4ajJpaWFTQTU3S1hTSDM0QUNn0gGqAUFVX3lxTE5RX001b0hJMFd4MXg3U2FZbzQ4ZUl0WFNVUm1Pa0pOakdJRzBVbzRvTVZPY1hMMGVOWjBFd1hkd2ZVR3dsTzA1dWtWTGdnZm4xMzBXVmoyNDBLZDlGYWxGcVdMTDdVM1BPSzBFQmhVbTBFNmZnX2I3SXNFNHVZVldxSEZ3anNrdUowT3RERWNhaVdKdWg2NldUX090dXUzUEp6ZmVUTUZzMVFR?oc=5",
-     "title": "Buyback Saham Jadi Katalis Positif Bagi Aspirasi Hidup (ACES), Simak Prospeknya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T06:44:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaW41R3lVcENEcE82ZlVtVXhKWGtLWldMNmpaVk04bTZuMGFsMThhUTdwUWtLdHFBZ0tDektReG5lejBwaXlxWUpoY3dpTUhfeHJsc09kR1Y2c2FHUkFDRW8yTTQwb0ItRVM2aUU0dzBkdC01dXVFTmtXQ1BOLVZFT29WS3VHTmV2bFUtYU05MjMwNmNraE5pcmk1Wl9YSFE4V1ZJb3dEbFItSnV1LWVxdNIBqAFBVV95cUxNUXduYlFUTmMwOGJTSXFVSDZIbVVXUDRic0dldGhYWWI3SHhZc0JnQU0tVnM4dndFZGdmQWVpWU9rUWs3RjRGRGI2T2kyUUhnNWR4dW9UM2Z6T0xZMXllZjluczV2SGpNclJ1dFBDWkJBLWFhZDFXeDVUZ3AzODM4Q0xzVlBDaGl5UGU5OUNpOEVYYUVDYWgzU010ZGFrZklvUE9UNkx4cVA?oc=5",
-     "title": "​Buyback Rp 200 Miliar Bikin Harga Saham ACES Naik 4% Lebih, Saatnya Beli / Jual?"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T08:35:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQLUdHVFlVSFpiWm9DNmFVN0s3b2JOc3NzdFJBMnRvTW1uUThKQTNUU1Zjc1AtZldLQkI4MG93R3ZmMlJiTHIwWm5qTmNmUC1kaHNkSnVOb2FiNUhMcVNKUnJkbThOazRzcnVyT0h6c3FMUk9YWnRINkN0NU9DMVRxU29PU2pXQTJPOXdUaWRlSTBqdw?oc=5",
-     "title": "Buyback Saham Rp 200 Miliar Bisa Menjadi Penopang ACES"
-    }
-   ]
-  },
-  {
    "id": "04c54f8f20f2",
    "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI",
    "category": "Regulasi",
@@ -1173,6 +1146,30 @@
      "time": "2026-12-15T12:51:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONUZNOUtfVGh2b2g5VkdaS0g4MWo1aTc3SVNWMmtIWWdHYzZua3Jpa05sV01PUUlQYktHMjBIeFh3SkppSkFMSGowZjVrNnVVYVVLR2xTMlJLN2dRS1p1NVRNYXhpZGlKMTlLODNUMnJYRUJJS2RQSG9GLUIxYlVrRkk5WFlhUGlhVU84YnV5YjVrWk9RRzlxcG9LWFJIV0lKdVQ1c2gyMzlQM3paMkw4QmZR0gG3AUFVX3lxTE91eDlFT3hJWmlDemNXakYtcGhwTG5yTWNZbV82VWRMRE9RaG9xLUxMNUsxZDY0TVlWXzhKNEUwRmp2dkl3ajRFLVpUZUJXc0Z3aURpZWc1RjJnbFQ2ZnZtNU1yc2dHMGllalhUZTFEcW5FUklTSVlTbVdnaFhmTzZoWXo3Y3RWQTZ4elEyZTU2ZHNfc3J3dVlqdm1STXVUNllFOE54RWpFcjRKQXlmVmN4S0NoWmgxYw?oc=5",
      "title": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027"
+    }
+   ]
+  },
+  {
+   "id": "e91653c5c14c",
+   "title": "​Buyback Rp 200 Miliar Bikin Harga Saham ACES Naik 4% Lebih, Saatnya Beli / Jual?",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ACES"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T06:44:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaW41R3lVcENEcE82ZlVtVXhKWGtLWldMNmpaVk04bTZuMGFsMThhUTdwUWtLdHFBZ0tDektReG5lejBwaXlxWUpoY3dpTUhfeHJsc09kR1Y2c2FHUkFDRW8yTTQwb0ItRVM2aUU0dzBkdC01dXVFTmtXQ1BOLVZFT29WS3VHTmV2bFUtYU05MjMwNmNraE5pcmk1Wl9YSFE4V1ZJb3dEbFItSnV1LWVxdNIBqAFBVV95cUxNUXduYlFUTmMwOGJTSXFVSDZIbVVXUDRic0dldGhYWWI3SHhZc0JnQU0tVnM4dndFZGdmQWVpWU9rUWs3RjRGRGI2T2kyUUhnNWR4dW9UM2Z6T0xZMXllZjluczV2SGpNclJ1dFBDWkJBLWFhZDFXeDVUZ3AzODM4Q0xzVlBDaGl5UGU5OUNpOEVYYUVDYWgzU010ZGFrZklvUE9UNkx4cVA?oc=5",
+     "title": "​Buyback Rp 200 Miliar Bikin Harga Saham ACES Naik 4% Lebih, Saatnya Beli / Jual?"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T08:35:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQLUdHVFlVSFpiWm9DNmFVN0s3b2JOc3NzdFJBMnRvTW1uUThKQTNUU1Zjc1AtZldLQkI4MG93R3ZmMlJiTHIwWm5qTmNmUC1kaHNkSnVOb2FiNUhMcVNKUnJkbThOazRzcnVyT0h6c3FMUk9YWnRINkN0NU9DMVRxU29PU2pXQTJPOXdUaWRlSTBqdw?oc=5",
+     "title": "Buyback Saham Rp 200 Miliar Bisa Menjadi Penopang ACES"
     }
    ]
   },
@@ -1760,28 +1757,6 @@
      "time": "2026-12-15T06:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNckowNm9hU0NVaWJxZkxjLUhRcDdRc1k5M2RpZlZ0VDNSekxhMFhLamkwVG83aEpzazJ1WktjOVdMLUR6NE0xQ1JOX3ZIUlQ3Z01ydjIwMk1RUlh4UVZVbHd5SjA3aXl6Um1sQk1kYlc2eDJKdDJZbXZPWUQxOEhhUTI0NnBFM3BoQnRUR0JxcnlNMHF4NGVPM1FNd1JwV2NWSkJnYmxCbjVNNkJHSlBaQVF3?oc=5",
      "title": "Saham Teknologi Asia Terimbas Oracle yang Lampaui Ekspektasi"
-    }
-   ]
-  },
-  {
-   "id": "3d9939e0f80f",
-   "title": "NIM Perbankan Kian Tertekan, Bank Hadapi Biaya Dana Tinggi hingga 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T18:36:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMkVkU3lEenh1TVlEWkVqSW9UNmphMi1aOUZ3WTZGQXk2bV9iVkU1VWpmSDJBeXBEVTNFaFBPNzlMSnNlalUzUE8wNjdpWlFEMVZtTDlNbVhqbWI0dDBWVVBaQzhqRVhoa3ozTXZBT2Q1UW9jTWdXWkoyemppdjRodXZoU0pOcG16Q2pTSzBvQ3VxUnNDUEhTeklhZnpldWVtdnlDUW9BTdIBoAFBVV95cUxQcjRSMGlnOTc2di0tZXZBNlVDR2dlbjd2eGp2QzA5X3dLa2ZtcVg1NWZySWI2T19KMmV0aHRsamRmWHl5aHFmVHlwN2hEMVpNY1FPVDAyS2duVDBQMXJDX085WDJ5cElOWm0yZ010U1loNVRZeGhhRzdpeFVhc2EySUNsSGgzRkZRQlJQb1BSNGVyUklQNVJWRk53VzVmdmVC?oc=5",
-     "title": "NIM Perbankan Kian Tertekan, Bank Hadapi Biaya Dana Tinggi hingga 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T18:36:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObnRiSmJkMWM4d3ctVlJIcGw4aXBxMHN6bnE1MXFqeW1lT3J4MXBUYXUtUDBYWk9rNkxjU3M0ZzQ5MGZMYUJhODV3SXBlR2xzN1RLZ3JPVWFPV2t1SkF0Nl9Yc1ljRFNvdXgzdHNFdGJMZU53cnpMbnlpdnVUQmNtUUJUVGJmZUFZcWVHcEhSR3A0MWptVW9od3MyRW5WMGhhZjBia2RSRThLeE5FLWc5ZQ?oc=5",
-     "title": "NIM Perbankan Kian Tertekan, Bank Hadapi Biaya Dana Tinggi hingga 2027"
     }
    ]
   },
@@ -4242,6 +4217,22 @@
      "time": "2026-12-15T07:51:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbVhRbGpXZkdGc3pqU3FEcnFZOXltZVZhT1E1VnJkeDdwMWJyMHljdjdBSC1qTGRNQTRqSGxUaHNsVE16cllIQUJxV2pYRktMODU5RWFacy03aVVMMWVUU04yTjJUaFlKMmN3S0xPWG9aVHAxbW5NMFo3ak1Lbm9RNmhGOERrbTlfb3NxMDRBc2JhTk5N?oc=5",
      "title": "Megaproyek Aguan & Salim, Saham Diterpa Dua Gelombang Besar"
+    }
+   ]
+  },
+  {
+   "id": "c61c9170cb3a",
+   "title": "Emiten Logam Hadapi Tekanan Harga Komoditas di 2027, Saham Mana yang Paling Tangguh?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T07:29:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX0pmbWdmeXJUUXRhM3h2QmhMZ2F4cmFWN09CYUc2ZVotWnJnTUNUVERKMDhPbW5PQnhzX2lMOHRlalhna01STDVrM3JVX1VzSHBpdnFzRlMwTmVNaFhQQVF2SGotZkcxd01yX2ZpWXZsaDhfX2VpWW85ODNORk10TGxITEt4cFZTQU9nSTRBMTloVElrcElBNGpKZ0lYSUZ4ZVRoTzUxS2dfTm1jQlJ6b1pXNFZ2bXM?oc=5",
+     "title": "Emiten Logam Hadapi Tekanan Harga Komoditas di 2027, Saham Mana yang Paling Tangguh?"
     }
    ]
   }
