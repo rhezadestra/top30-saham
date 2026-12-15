@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T22:28:35+07:00",
+ "updated": "2026-12-15T22:32:15+07:00",
  "window": {
-  "start": "2026-12-14T22:28:35+07:00",
-  "end": "2026-12-15T22:28:35+07:00",
+  "start": "2026-12-14T22:32:15+07:00",
+  "end": "2026-12-15T22:32:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 181,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 135
+   "items": 134
   },
   "Investor.id": {
    "via": "google",
@@ -1950,6 +1953,24 @@
      "time": "2026-12-15T06:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNckowNm9hU0NVaWJxZkxjLUhRcDdRc1k5M2RpZlZ0VDNSekxhMFhLamkwVG83aEpzazJ1WktjOVdMLUR6NE0xQ1JOX3ZIUlQ3Z01ydjIwMk1RUlh4UVZVbHd5SjA3aXl6Um1sQk1kYlc2eDJKdDJZbXZPWUQxOEhhUTI0NnBFM3BoQnRUR0JxcnlNMHF4NGVPM1FNd1JwV2NWSkJnYmxCbjVNNkJHSlBaQVF3?oc=5",
      "title": "Saham Teknologi Asia Terimbas Oracle yang Lampaui Ekspektasi"
+    }
+   ]
+  },
+  {
+   "id": "28fc1ac2ce3b",
+   "title": "Bakrie&Brothers (BNBR) Siapkan Private Placement 26,33 Miliar Saham,Ini Penggunaannya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BNBR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T22:22:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVlpwbHZ5dzhtUFNFNlJZRUxJYklGY1I3VHVGVHQ2RGFzVlJJeGtUZmhUQXo4NGhKSWw1cGx0aWtvTU1ycGlVQ3ZDWXpRc19lb0d3SmZyeHFqbWJ4MFlYR2E0VnhYWFd2aDRoal9hMC0xVXo2SEJ2TnllYkcxUlBxM3hFSnpqQmpUWURQX0UxSGVQeldMOWFLdmZoUWtKS1VHUU5LdUZLZDFoNEpJQndhVTZ3aU5ScHfSAa8BQVVfeXFMUERKNmM5enE4RXhGS0pQa0JfZFRxUTFmNW5maGZKeWNrZGxsaDBVYl9XdGtwcDBMcndDc0xwNHpGNDFJSDZVVXk3TDlTSUI1aVJ1cUtkZDFOVEhlZ3NDQUx5SE9LaExmZ3JJVUk5M2RBSzU0eHlIWmRKMXd0WDVhY3YyTGJwcmJHVUloNGF3YWk3UVdNMjUzcWgzcktZUDVoanRPdEJBd09iaHZ1VjZFOA?oc=5",
+     "title": "Bakrie&Brothers (BNBR) Siapkan Private Placement 26,33 Miliar Saham,Ini Penggunaannya"
     }
    ]
   },
@@ -4282,22 +4303,6 @@
      "time": "2026-12-15T11:15:17+07:00",
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOVlnSTZ2QnlBbUJkd3podWZBR2NWS1M0ZXhmNzJkUGJzNmJsZ0FkSVhXNDYyVlo5RVJoVVFIdDV1ajJDcTBqclgwU2c2MzRnY3dIZmtwTkg1bFB4M3VlWG9QUmppWmEta2dZM3VtNXVHUWpMNVdOdnlENk13RHQtSW0wbml4R28?oc=5",
      "title": "Praktisi Saham Syariah Ungkap Metode Fatama"
-    }
-   ]
-  },
-  {
-   "id": "46cabdbc0a3c",
-   "title": "Bank BSN Perluas Ekosistem Syariah Lewat Layanan Inklusif",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T10:53:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSUdPTF9vb1hNeXN6RkEzaTE4dEZVWWpoN2h2YVNobkxqR3gweEtEYmdIWUVTSm1DZUdudGZzODFESWI2SHNHdm9yTVNvek9PSHlqMWlvRHJnVmdIWjFfLWl3UkxteGlwZ0tGcEdSUDlzOU5ZNGtoMmdqblFvNXdZVWFxWGRBcHN4VVFQNDEtMzNJQWFNcFY00gGQAUFVX3lxTE9EeWo5Xy04Umg0bjB4ZkZ4Y2d1azhiaEcxWWVwdDYwaEg0eWtfTVhyaVVkQURrMl9xWmhpR0t6UEtpbVcyRDA5bFRHbnhPU004bjdMUUZ6WFlyVWR5VzdmVUEtR0NEWUZBc19maUZGZnVqRFgtN3MyeTFvbVozMGtiamxWaHZLdU1vMjFPRWdNVw?oc=5",
-     "title": "Bank BSN Perluas Ekosistem Syariah Lewat Layanan Inklusif"
     }
    ]
   }
