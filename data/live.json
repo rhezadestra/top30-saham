@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T17:00:28+07:00",
+ "updated": "2026-12-15T17:04:07+07:00",
  "window": {
-  "start": "2026-12-14T17:00:28+07:00",
-  "end": "2026-12-15T17:00:28+07:00",
+  "start": "2026-12-14T17:04:07+07:00",
+  "end": "2026-12-15T17:04:07+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 228
+   "items": 229
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 84
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 69,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 170
+   "items": 172
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -367,6 +370,12 @@
      "title": "ANDA Bidik Ekspansi Bisnis Jasa Pertambangan Usai Raih Dana IPO Rp316,76 Miliar"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-15T10:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM0g1Y1huSDJVN0xVeWk2Mi1FZTM2dEdlaUwyOXJoY09kTXBlbjh1NlhWRkstUGZfVkVkNVN4dXI0eGFSWktlYTRMQWc0WXJFdEFvWFFHRnI4ckZTbThUVk1KSy1GbGFmRTAyc3I0NVBxZEtGNnVNOFdOSmJKZmR2OXh4Y1g1aWR3U2pic3pGU1drQklSVUJ6aVpkd3Z6Mmk5TS1HS3lLVDJHTFZXZmIySGxabGFybFZTYWU40gG-AUFVX3lxTE84SGgyb3B4a05uNG9PVlM2NjAzTGxxZFlBbHNTaGYyUW5LekFremFiOWZudGY4UWQwRTZ1eDNsb3pSSUs5aWhwQVRyUDZKUVpyN2VRRE84M1RGVkdRQzhBcXR2SFZTUzNiY2pTbDFQNzdWYWY3RmxJLVdZYnBLeFRyZTZPUDEtVFZ5NW5xNk9xLTRsZmZsb1lkQ2RVOE9wX2VsQzMtcTZWV1ZfZU92QnNBaTF1TF9NOVhzYW1oWHc?oc=5",
+     "title": "ANDA Bidik Ekspansi Bisnis Jasa Pertambangan Usai Raih Dana IPO Rp316,76 Miliar"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-15T10:06:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRS14ZHJaeW9RazFDeHZDY0ZSZG9RUG1QS09EaG5ORWVVVHlCNUdhX3c1TDM0YnE4M25hUVlBcEtBN2lVaVk3djFiYzRjdUt5WjFoaDNUOFhNLVJHMXEybFY0Z0Y4YXRodFdxV0d4dFpuT2Zjek9LcFp4M3V5ZHhYSlpyV1ZkWnBYanlrc2RNeFMteExObkV4eGNsOGNwWmhaQms0eHp4TThNbEh6dTUw0gGnAUFVX3lxTE11X1o4OG5ndkpra0hRVXlDanR1SFJKTHY1aXp3T0NQellYT2tzWDVzdE1TNkhlcHhnMDM2bkxKczlwTXhtVFNFR1dmYTZHS1llbzR4bVExR3oxR3FMV0tHOHQ0TlNxN2x6enQyeUpvdFNiSS1zZEcxVEVzQVJ1MjZlbkY0SC01V3phNkk2X2RpWlVyN21aVURqX1p2V3ljNmdTVHdNZmtV?oc=5",
@@ -443,6 +452,12 @@
      "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-15T13:02:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGNROW05Sl9WY29zSjhLdUpGeXQxenZUMFlSTUtlUkNDVHlwTG0wajhneDRGNHRWX2kxWWpGSU90U1dMU0NnNEZIVWZXYThvS2kwSmsyRHJGY0dVWnROcF9zSjZrZzV5NFV4NmV1V0RGWEpWRjhCNDJ1S3lSUWxld2JGVEE2SldHN1BXWmVURWR3bHd4MVBnQktQVU5ES1RZdHZ3Vm1BOW1ad9IBrAFBVV95cUxON1pFSm9YU05yLXBSUWlSbXQxZ3ExME1jZDZGV0d1N1V1RHFQVTk4VUxGTVp4MmZKNjFNVl83VG4xZElpajBzZDJxNF9LN0NYd252WFdEMHJSQUlfckF0UXczaGVrY1JDdVVUeGJMQ0l3SXNweF81Y1dxMG9sYXZyQnB3bVhNZmxwbUdnQWF2Q2hkLXBXbm92OG5hQkhXaG45ZXAzZTNIZFhtbmM5?oc=5",
+     "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
+    },
+    {
      "media": "Bloomberg Technoz",
      "time": "2026-12-15T13:30:21+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130713/bei-bertemu-influencer-saat-transaksi-saham-sepi",
@@ -476,6 +491,12 @@
      "media": "IDX Channel",
      "time": "2026-12-15T15:04:00+07:00",
      "url": "https://www.idxchannel.com/market-news/waskita-wskt-targetkan-suspensi-saham-dibuka-pada-kuartal-i-2027",
+     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMS0xdGFwTlM5cS1RdFQxOW9pbWxkaFBkLVhZUG1aVjA1RUJKWk13UzlRMTZoOWFjSnhyOGlCZ0VUZ3k1cXJvVUFpSW5QNjlGRGNlLUw2U0lROUFtcEpJaWtTc0lBTHVycGRGSkRqMFljYng4SkFTMEZVNVZJRnd0T0o5d3VpUXNyLWVWemhiOUdBVjdnWWdfNFlUbzR3SHNDb3F3eFZR0gGrAUFVX3lxTFBJYnhYdWVpVGc2WjNqRVZUNzRkZ3puaTlfN3lSUk5NVWRjTGhNQjRLeTdSSU5VQ0hUenY0VG9LSUpyaWwwSDBrNVRJZHdzNTdCMHRsMzgzUTR3c3NObXU2U1RUUUNNSHp6Y2pSUXNxaWI4RkZKejU0cVgxeXdUZnZUS1R2a0EwcEItTDRGZ1dGZGVNbElubEh5d1paQW5jM0ZNcXVPX0czZE1jWQ?oc=5",
      "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
     },
     {
@@ -531,6 +552,12 @@
      "time": "2026-12-15T11:36:04+07:00",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOX1RzdDVmWTVqazZ2YTIwSWR0Y01CMjhWNVpUSmlpMmYwZ0ZiVkdJN1U0WENrWF9pS0lZRlVUdGJtRnVuOGtZUGJ1QkNiaDJIY3RoRkRxVTVuamJiTElDWXN0TkdVakVyZG5JMFpYOHdaRDVtMXpLdm4zczFjTi1ZcGN5cVBNMXdmdWFsQzktczIwQXZaSEtldWpJYTg0RGNKVUxibF9pbkd0dTFHWUVNTmNkcVhJUEFvTVRwZkdnSXR0aHBySV9ZNTBVUG5EQQ?oc=5",
      "title": "Pabrik CA-EDC Chandra Asri (TPIA) Rp15 Triliun Beroperasi 2027, Segini Kapasitasnya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T16:57:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaDRzT1BEM2FqWGswZjZGc0Nqako2QkRSTmJTYVRBWW4xWllVdW4zaEg4VTR6VGJqcGlDUV9aeXdJRXpacXhnRUE3VmpWcUs5WjZDX2hVaDh5M2JUM1VHc05iaUR0SFo2U05Yc2kwb1FlOTltRlUweEY4S3U3RktZVEo1Wkp5VC1nRDFZaXZnMDA1YmdkX1BURS1rWUNqNl9SOEVkdVRxRWdRVzI4UGNXUUpCczVSSklv0gGwAUFVX3lxTE1OM2FQamp5akJVbWNNaENrMWtLSGdzTGFReWJBNU5razF3S0dxS1B3Tkh3RFQ2ZG9NQ2VKN3lDRzVFYm1NZ2g5TFg3NWFKbGYxa2hEeU1na1JjOGJYU1NIOFRoWEJDZm9xOUxrS2JRLV9qbnZvd0huaG5YRWFtOHA5NC1HOS1jLVR5bE5SU1NqM2ljcVYwTUxQQTFueGdrQWhRcE91VVJKRWVJUkZkTVZI?oc=5",
+     "title": "Pabrik Candra Asri (TPIA) Siap Beroperasi di 2027, Berpotensi Dongkrak Margin EBITDA"
     }
    ]
   },
@@ -566,6 +593,12 @@
      "media": "IDX Channel",
      "time": "2026-12-15T09:13:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQXJMZU9nRGFHeFh6R1FQcGlyVkp2a3VJWE8xbjkxY3JRUVMyMWgyV21JRlVyT01kNzVCeEJpd21rZy1TRDVuWWUxLTZJZWdrV3JoTVZ0Y083d29RY0YzOGM3SFlUczdERFJYd25ueUFrX3dNeUUwdWZLeHVrSy1Hb2ZHRi1BVWxHQkZldkRVX1ZlclZndWfSAZsBQVVfeXFMTnZfQWtWVGU4NjBrU1oyX243dXBLYUlMbWM4QUU1N010ZlVvYXhnT1ZhMHFHLUM2VWh4Q2VzMFNHSEtWQk9KMDR6S0o0ZE9idVhXMmV5RHA1QmdQVGlOaVRMX25nd0ZqTkVUVmxCcktGOHNpZzZHMXpRdnRRM2NoTzI3ekdDMHotRGhQTDZjSF9PSlh0ckNOWjhBeDg?oc=5",
+     "title": "Roda Vivatex (RDTX) Bayarkan Dividen Interim Awal 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T09:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMndmQi1DN0Z1Z3AySDRmNUJHWlRZZ1pBOVViNTYzSm13SU1qeF83ZnRHeWJ4UWZGSTlhTmtTaElUVVBRdHB6OUVDaV9BeTRiWjZjY1k1bnJoVmROVmVtRi1ld2Ytdl94Z1RmY1ZpLXhnMjRxUkF4WVFFRVFlZkVmNDF5eEJBdjZROFc5QzQ0Ti1oR2wxWFRvUNIBmwFBVV95cUxOdl9Ba1ZUZTg2MGtTWjJfbjd1cEthSUxtYzhBRTU3TXRmVW9heGdPVmEwcUctQzZVaHhDZXMwU0dIS1ZCT0owNHpLSjRkT2J1WFcyZXlEcDVCZ1BUaU5pVExfbmd3RmpORVRWbEJyS0Y4c2lnNkcxelF2dFEzY2hPMjd6R0Mwei1EaFBMNmNIX09KWHRyQ05aOEF4OA?oc=5",
      "title": "Roda Vivatex (RDTX) Bayarkan Dividen Interim Awal 2027"
     },
     {
@@ -649,6 +682,66 @@
    ]
   },
   {
+   "id": "bbcdd639b0ce",
+   "title": "Bukaka (BUKK) Peroleh Dividen Jumbo dari Malea Energy",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUKK"
+   ],
+   "summary": "PT Bukaka Teknik Utama Tbk (BUKK) melaporkan perolehan dividen tunai dari PT Malea Energy yang merupakan perusahaan asosiasinya. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bukaka-bukk-peroleh-dividen-jumbo-dari-malea-energy",
+     "title": "Bukaka (BUKK) Peroleh Dividen Jumbo dari Malea Energy"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZmI4VFdKNERzc2t6RnZzOEMtTE9jWWdMbE15RmNpaVl2X1NSYXF2bFhoVjY4dFdLVGc5cExLZlRCVllIbldEYkluMEhrLVNJMHNibU0xeHprWXZvcWs0ODBkdE5CaTFGdHZaaExpUGtWMk1SUnB6Y28zQTJSVGhNOXZ1d2hfZ2JYM1djYjB0UVUybnp00gGaAUFVX3lxTE82WkJrZWFLanM3a2tVUmg3SWhqWHhqaW5ON3YwcDQ3R3pmR0h3VHlaODRxU3M1WUdzYkl0TnNVRGIzSTUtTnZ6UVoxQjM3ZDl6UkhaaU5LR1g0QmVzQW0yMjNxUDhNY2duMWZxZ1ZpQjBaQ1BUOEVhbnM5dUstX0xydjRwNXBlcG56d1RQdHoyQWJ3ZXJfMXdJRGc?oc=5",
+     "title": "Bukaka (BUKK) Peroleh Dividen Jumbo dari Malea Energy"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T15:30:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVXh5emx3bXE0X1hRQTQ2RTR0UGthUkdOS0ZWd1dPV21VV21PblNWQWRRVzNRSG9maVJWQ3Qtd0xGT1FGMjY3Z3RCNUdQc0hwQ2N2YWVvajlOOXRJZ3paMjE1c2ZGa1U0TGZ2SEF1V3V3dkw1dUROQjVuWEFPQnBacHBrcTRNT21pMWVYSnl4U0dYeUE1cWJjbg?oc=5",
+     "title": "Bukaka (BUKK) Dapat Dividen Rp 122,56 Miliar dari Malea Energy"
+    }
+   ]
+  },
+  {
+   "id": "64c62939ce8c",
+   "title": "Dirut Waskita (WSKT) Ungkap Persiapan Merger BUMN Karya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "Percepat Restrukturisasi Utang, Waskita Karya (WSKT) Divestasi Sembilan Ruas Tol hingga 2034. (Foto Iqbal Dwi/IMG)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T14:02:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVGhZaVZoVm5KczVMZURaMDViUkNLNWg4R3lIb3c3clVEdzhFZ245STVVaE9ybmhCOTdmSDU5WS1INDgtQlREbFVHaFBwNUFDUW9lMExKenl0eVA0dVdlSzJ2Y2Vsd0lHbWNlTE5ORXBpWEpnZ25GT0hwZlVtMnAyX3NzQ3dTQUY5am82N21CZDF2WllENkNwTy1IU0JOREhDY3hHN3lEbVM?oc=5",
+     "title": "Dirut Waskita (WSKT) Ungkap Persiapan Merger BUMN Karya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/percepat-restrukturisasi-utang-waskita-karya-wskt-divestasi-sembilan-ruas-tol-hingga-2034",
+     "title": "Percepat Restrukturisasi Utang, Waskita Karya (WSKT) Divestasi Sembilan Ruas Tol hingga 2034"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOb2xxbkxxZjVFbXBsb3A3S3VtbXVodUFDWG5GMHdFSkVmVmQ5MG1oZjF2cUVPbk12SXJraU1YNk0zMU9JZDYxTmd4ZGZVOUZXVHVwd0FOdmFSLUZISDBpMm5jSDRnOFlLb0hYMkYzV1ljejJDLTYwYXJsLWZwMVlQZmVRU1R3cXZLY1k1V2VpWnVZaXJwT05QNUZJMDVMQlFGT2ttYVhmS1E5M21VV3Vpa0o5Yml4SkI5WmFpa2E1a3VZcjJCRE930gHMAUFVX3lxTE9FZVdhTmFuUUo4Tk9pdnFmSENKMTFVM19mS2lISHdnX2x5czZqdEtTakx5WHR0UFk0RFA2QjhNNG9sZW5LT0RKQzZtQllnMWYxbk1BODRsWmRhdURpazFfUVpWVkF6eFJBd2ZzSjk3WDJzTlNCZjBzbno2YmJ0RzVDTzE4VGVvQmdtcUpWS0c0blpuLWR4UE02ZW51NElTSGU1SlFjRl9FMFp0SDVmcEppTXlkZ0tUQ1YzcGJoSTBfbGc4RUJyU1hBMXFraw?oc=5",
+     "title": "Percepat Restrukturisasi Utang, Waskita Karya (WSKT) Divestasi Sembilan Ruas Tol hingga 2034"
+    }
+   ]
+  },
+  {
    "id": "87b1d97f6fa4",
    "title": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float",
    "category": "Regulasi",
@@ -675,6 +768,124 @@
      "time": "2026-12-15T11:07:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUE9GLWZ5UUVBR1lPS2pYYlpCODBmTXdYY3NFT0NXbERBUEp0M0hwX0E2NnZKZVFMdE5VcHNMNEpYUEJfVUxfSkVHNW5zc2taV0c1QmNoQk5qMjg3cVU3bktpNG1PX1VwdzZGajJkMTREYmJEbkZDWC1pTHpnZU5URlhKY0NhWk1jWTlPWVE0ZTVkaUZJ?oc=5",
      "title": "ANJT Siapkan 3 Skenario Guna Penuhi Aturan Free Float 15%"
+    }
+   ]
+  },
+  {
+   "id": "6398e91e4168",
+   "title": "GTS Internasional (GTSI) Siapkan Investasi USD100–150 Juta pada 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "GTSI"
+   ],
+   "summary": "GTS Internasional (GTSI) Siapkan Investasi USD100–150 Juta pada 2027 (FOTO:Dok Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:15:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/gts-internasional-gtsi-siapkan-investasi-usd100150-juta-pada-2027",
+     "title": "GTS Internasional (GTSI) Siapkan Investasi USD100–150 Juta pada 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTXVPY2NuNkQwVmpjU2RiQjg1Qkl2Sml4amV4QXlIVkQteFdFMy1QVkMzR0ZtS0VxcmFJbHg1UkZQSXBnOUlsME1aQjhYSFJkbjFFWi1EVDZka1RETlNHOXU2akdXUzEyczMyWnJ6bEdGQzdkWEd0NkpvUUhTSThzQUpfNnFZZFlWOE40WmhySDhyTklnVE80ZzZjNnJhQ0VKMVZmcHdwRdIBrAFBVV95cUxQdDIxNWx6S1JJM0RIQzlJMzA4QWwyZzYtVnItZExsdEp1YUFqQmdtT3hWQ09OeVZYS0wxeGIxRXdFVkFUNy1zRVJySURaWVZXUm9KN0lKRnlzRW1EX2ktYjdBYUJWU0RxZ05oYVc1SEZueElYWXNCZFB0ZjVjOUxjU3lqLUctY1hKTDNqcXA5R0VLc2NMcy0xYXc5cWh6M01SWTNZYlR2OGNWcnhR?oc=5",
+     "title": "GTS Internasional (GTSI) Siapkan Investasi USD100–150 Juta pada 2027"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T16:23:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNMThFeFp1cmIxeGxPRTR0Y0ZESlB1NGZjUHVkQjFvQllUM05BS0VhS2NKU0drRnVza2MwWlFPelNFXzhoVmFBNjZVLVczeE84bU1NRnNzbHFSa3hNVWQ2ODJFbmNKZXpBbE54MTlwXzdPV1hDdFFDcFZnb3NEOE5FN3NoQXRSVi05TDY2a1l1TG1DajNEY1RqQ2ZrTWNXV2dpNmNUT3YxNmJPS0U3bXZRblUwakQ3Sy1mUExDU2dNcTc?oc=5",
+     "title": "GTSI Target Pendapatan Tumbuh 20% pada 2027, Siapkan Investasi US$150 Juta"
+    }
+   ]
+  },
+  {
+   "id": "c002e43971d5",
+   "title": "Mulai Diversifikasi Bisnis, PART Gandeng BRIN Kembangkan Peralatan Pertanian",
+   "category": "Kinerja",
+   "tickers": [
+    "PART"
+   ],
+   "summary": "Perluas Diversifikasi Bisnis, Cipta Perdana (PART) Gandeng BRIN Garap Alat Pertanian (foto: inews Media Grup)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T17:52:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNY0t4ZHBiNG1iN0FQWkx3WkoxVFNmQnFiQ1d5dGlfSnJ6bjZyUU4taTNUVDFrWmZXSC16dDBGU2xGb1RFMzd4MjUyQmhxVWdLQ2lpS2Q4YkZ0LV9TZGdrZGNKZFhyS1pnN2ZtODBxT3ZEQTRWcFhiSk82Y04way1nUGppREVlZ3NSdVZrTjVRZWI1c1FqMGF3OGFQcEhqdkx6cUtmdWhZQzBreHU1MXJva9IBqAFBVV95cUxNVXl1RjBFWkx6bDNXMWw5eDllT3BoampSSm0waVlzNjBkN3IycFRDOUZPU3RLYTEwTlM0ODByR284RTZQM0Jfa2l4QlcyeE5CbllFRC1Zall4RWtfQWlLVGRkc1VieFFYbXlZR19QWmdnX2YyNHZIeUxjdmFSbHBzRmxMQXN0M1ZzblBLc3JlYVgtRFB0YlVNbk1rVW9pY2lGTUJVamFKWlg?oc=5",
+     "title": "Mulai Diversifikasi Bisnis, PART Gandeng BRIN Kembangkan Peralatan Pertanian"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T13:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perluas-diversifikasi-bisnis-cipta-perdana-part-gandeng-brin-garap-alat-pertanian",
+     "title": "Perluas Diversifikasi Bisnis, Cipta Perdana (PART) Gandeng BRIN Garap Alat Pertanian"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T13:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRkx2anQ3RjJydlFyZ013SmdBTGpvSEFXcHpTcjF2NVJFcTJfNjZLX0VCWUVOY1J1VkFaQi15cEFKTmVrcjhxZk5tcnpweV9WdHF6b3ppdWEwVUtJMmstelJQNXZqcUR5Yi1kanFRVlZqMzJLR2NRWldMWjRUMmpfcW01YmtnSW1mRWdsbjNqck1CMk15c2ZUSWhhZnNSR2t3SFQzVTVVMEV4TkVULUN3RDdXZmJaVUEtbExEQ1ZNUdIBwgFBVV95cUxNckFCSnFUekNRZGkydWh5TGZiWUlJc1RJUmgxR3NzQVcyUWhyWDNKbVp1aGI3UzNZSTkxTTUxQlViQWYxTEpUVkFFN1RRMDMyS2xZT01PZ3JDdVBkQzVic01LSk94UlpGQ0trejI3UFBteFMwZHZHbnR4Nkw0UFlJdW9EZVJxZGstbG9KQ1JjZ19yQjUzLUxMUS0wNWZqWFdJMTNWaloxMVRydWhfTFpZSkZIX1NYRjlMR3cyQmFJZFNEQQ?oc=5",
+     "title": "Perluas Diversifikasi Bisnis, Cipta Perdana (PART) Gandeng BRIN Garap Alat Pertanian"
+    }
+   ]
+  },
+  {
+   "id": "86e8520c4c1f",
+   "title": "Perluas Bisnis Kesehatan, DGNS Bakal Investasi di Jaringan Klinik Kehamilan Sehat",
+   "category": "Kinerja",
+   "tickers": [
+    "DGNS"
+   ],
+   "summary": "PT Diagnos Laboratorium Utama Tbk (DGNS) memperluas bisnis layanan kesehatan melalui rencana investasi Rp10 miliar di PT Nusantara Sehat Senantiasa. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T11:27:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perluas-bisnis-kesehatan-dgns-bakal-investasi-di-jaringan-klinik-kehamilan-sehat",
+     "title": "Perluas Bisnis Kesehatan, DGNS Bakal Investasi di Jaringan Klinik Kehamilan Sehat"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T11:27:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTTRFLXp5MF84VjBrZmktM0hpSEtqcWUyYnQ5X1BPQjF0UE9TQlMtMEhJaDBjbE5tS21SckZXWmp0ZmpURW9hSk4yVTUyZGZIc1JJYlpMNHJrUlRWTkh0QVRZMFJuWUNfeGkxLVM5Y29STGg4RmhsNFM5aTItM3hHTXdfOG9sRUs1MWJGZGVOd2J2WGdMdWRqSHJpLTBMb0J4c2hjQWw0SWRWalI0ZkpDLTdIQkh6U3hXS2N2Q3pB0gHAAUFVX3lxTFBNdlJsb1RWRkVvWmUxck1CMDVGcm12THhwbUtMZWEwVEljN3k2ZG96Snc5QllkMGFVU1VUdjAtMHBBdmFqR0N5eHhKMGJ5enlDOUs0cUhYSGRrcEdoLXQ2UENXT0NTVS1PbHFhQ3E4a2g1TE03S25qdmpPRnBORkw0ckxIU3VaWjVpRDl5Y3ljdlhVMmg5TFNBeC1fN3UzWEJQbkpka0JackcyeDJlTTZSbFlKRmhRUkdZb1BkSTdIcA?oc=5",
+     "title": "Perluas Bisnis Kesehatan, DGNS Bakal Investasi di Jaringan Klinik Kehamilan Sehat"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T11:40:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbkJmSUNDOTVQSmNVTmNqdm50aVNQVldnUnQyc1laOV9YUjJEeWdjaXdWeTUyNUVnTDFGM0NXSWZyaWl0XzJMWjdrSGZkRVI5dVRCMkgwWVh2YkpaZno3TUpzdFdNRE1zbGRwNjBHVFVOM2lnUWNOSEJBWVBCa0tuRE1lVjVwX20xUlBRQm1FVXRFc2ZOOE5xUDBLMzNwLUU2NlhvOV9FbTV4bWZvbkJPWF9JNUN2VXdpTkpaUGxrVFM1NVU?oc=5",
+     "title": "Diagnos Lab (DGNS) Investasi Rp10 Miliar di Jaringan Klinik Kehamilan Sehat"
+    }
+   ]
+  },
+  {
+   "id": "ccf8a2271144",
+   "title": "Premi Prudential Indonesia Tumbuh 19% pada Kuartal III-2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekonomi G20 Tumbuh 3,3 Persen pada Kuartal III-2026, India dan Indonesia Teratas. (Foto: Inews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T18:01:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQUHlTdHc4bDhsQ2c3cGVqRkFlNWFjT2NEQzBZc2swd3h1NW4zWm9IQmlQTC1MZl9vZVZOY2tkNDdGY2RocDVtTmhVWl81SkphLUU2UmF6WVZnQXd0TnJJS203Q05PU2lTaVNfWmRUVXF3UTlTTG9HYnUtTmdoa2NtanhmdkQtS1JxaWdVN1M0ZjFnQUlYei1wUtIBkgFBVV95cUxOeWw3cW90OWdnanBrcmg2UENtZTAwNTRuSWV3YTRiaHBqbzNlUTVFT0hzZV9CdHU2Z1c2VGhTd25Id09ZV3h3QlNidkFGY2FJOUNuYmxKc1dnY0xxdDNuWUpXWkx0aXdmNEFkXzBZNE44czM2TkJ5S3pmUVFXSzdrWkZSRmMxZDVUNndZZUNWTDhTdw?oc=5",
+     "title": "Premi Prudential Indonesia Tumbuh 19% pada Kuartal III-2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T12:23:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ekonomi-g20-tumbuh-33-persen-pada-kuartal-iii-2026-india-dan-indonesia-teratas",
+     "title": "Ekonomi G20 Tumbuh 3,3 Persen pada Kuartal III-2026, India dan Indonesia Teratas"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T12:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUTVnN3dJVGhYWV9XTzhaX1JoSTBkaEZWWGRQNTF4Nk45R19vRVEyMl94NGQ0Ullfd1RNTGRjM0hmX2hJZEkyd2x2UEZRSVZ6ZndEdVkzeV81TUN4c2lEUnBOX09tQ0pSM3RLanpCNTFMNEFOYkpfTmF3XzZObDRXZGZDY21pMnZrcDBaZkJiR052alRGdW9Gc1VGVk0wTmhIWWxLUTJLbGI2MXFDeU04bVhMUEFCd25I0gG7AUFVX3lxTE9KV1AzWWUzQjZMc0JaUFZPSUZ1VVlnenFldlRYeXVfZlF5ZVd1MVhpOUhUd0pCMmJ6VFpFbUVGQklRME9YcDNKakY3R1hsaE5YVVY2Qm81aWZWRTZ0UEhaTnQydHlaY2RTTkFNUGRtT2h2TVV4VEZvUENpbXhrYk4tYVI3Q0ZycmZOdE5iVFhkN2Jldm1XTFdycjV4d0s2Zk42NG4xbmtBWi1hLVRlNmZCV194WDQ1MDlTRkE?oc=5",
+     "title": "Ekonomi G20 Tumbuh 3,3 Persen pada Kuartal III-2026, India dan Indonesia Teratas"
     }
    ]
   },
@@ -707,30 +918,6 @@
    ]
   },
   {
-   "id": "bbcdd639b0ce",
-   "title": "Bukaka (BUKK) Peroleh Dividen Jumbo dari Malea Energy",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUKK"
-   ],
-   "summary": "PT Bukaka Teknik Utama Tbk (BUKK) melaporkan perolehan dividen tunai dari PT Malea Energy yang merupakan perusahaan asosiasinya. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T14:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bukaka-bukk-peroleh-dividen-jumbo-dari-malea-energy",
-     "title": "Bukaka (BUKK) Peroleh Dividen Jumbo dari Malea Energy"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T15:30:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVXh5emx3bXE0X1hRQTQ2RTR0UGthUkdOS0ZWd1dPV21VV21PblNWQWRRVzNRSG9maVJWQ3Qtd0xGT1FGMjY3Z3RCNUdQc0hwQ2N2YWVvajlOOXRJZ3paMjE1c2ZGa1U0TGZ2SEF1V3V3dkw1dUROQjVuWEFPQnBacHBrcTRNT21pMWVYSnl4U0dYeUE1cWJjbg?oc=5",
-     "title": "Bukaka (BUKK) Dapat Dividen Rp 122,56 Miliar dari Malea Energy"
-    }
-   ]
-  },
-  {
    "id": "516db93bbe96",
    "title": "Wamen ESDM Yuliot Borong Saham Bank Mandiri (BMRI) di Harga Rp3.830",
    "category": "Aksi korporasi",
@@ -751,30 +938,6 @@
      "time": "2026-12-15T14:55:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNekdRbU4zMU15OVhfQ3NPTU1Ja1NyYnVaa19zRDZoUzlTUGREOEF2RkZjY3N4NHBTWEsyR0xBYkN5cTdBc2FTcmdPbjhHSkRyUllySHNBd2w0LVhOWmVsMXIzREdQTXlMVHhXWGZmbDRhaXRQQ0JySk9oNjl4Nzl6TFJ0MjBTbkQzSlJNMC01YmNOWWxvbDF2SnZqY1dVTEt5MWJuSzFDZDAxUzDSAaQBQVVfeXFMTkp6RXZYbzB6SWFqMExWZklBQVNEcUFSaWtfN3lmbXRXblZ1QlFxeE9QdDRsT0ZMWE9GRmlCYWNnLWtpSDRNWXlOYWxFX2E3dTVTTlBhXzROQ1p4SllOYWY1MTdDZFRSbnRCa2xMbGdqNzhmLWpIazJiODIxMU1yYmtoR2x6Z3k0MndYcy1vNXV6OHlablZiTHpCczBJRFVMUDBET2k?oc=5",
      "title": "Komisaris Bank Mandiri Borong 15.000 Saham BMRI, Segini Nilai Transaksinya"
-    }
-   ]
-  },
-  {
-   "id": "64c62939ce8c",
-   "title": "Dirut Waskita (WSKT) Ungkap Persiapan Merger BUMN Karya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "Percepat Restrukturisasi Utang, Waskita Karya (WSKT) Divestasi Sembilan Ruas Tol hingga 2034. (Foto Iqbal Dwi/IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T14:02:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVGhZaVZoVm5KczVMZURaMDViUkNLNWg4R3lIb3c3clVEdzhFZ245STVVaE9ybmhCOTdmSDU5WS1INDgtQlREbFVHaFBwNUFDUW9lMExKenl0eVA0dVdlSzJ2Y2Vsd0lHbWNlTE5ORXBpWEpnZ25GT0hwZlVtMnAyX3NzQ3dTQUY5am82N21CZDF2WllENkNwTy1IU0JOREhDY3hHN3lEbVM?oc=5",
-     "title": "Dirut Waskita (WSKT) Ungkap Persiapan Merger BUMN Karya"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T14:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/percepat-restrukturisasi-utang-waskita-karya-wskt-divestasi-sembilan-ruas-tol-hingga-2034",
-     "title": "Percepat Restrukturisasi Utang, Waskita Karya (WSKT) Divestasi Sembilan Ruas Tol hingga 2034"
     }
    ]
   },
@@ -827,54 +990,6 @@
    ]
   },
   {
-   "id": "6398e91e4168",
-   "title": "GTS Internasional (GTSI) Siapkan Investasi USD100–150 Juta pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "GTSI"
-   ],
-   "summary": "GTS Internasional (GTSI) Siapkan Investasi USD100–150 Juta pada 2027 (FOTO:Dok Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:15:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/gts-internasional-gtsi-siapkan-investasi-usd100150-juta-pada-2027",
-     "title": "GTS Internasional (GTSI) Siapkan Investasi USD100–150 Juta pada 2027"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T16:23:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNMThFeFp1cmIxeGxPRTR0Y0ZESlB1NGZjUHVkQjFvQllUM05BS0VhS2NKU0drRnVza2MwWlFPelNFXzhoVmFBNjZVLVczeE84bU1NRnNzbHFSa3hNVWQ2ODJFbmNKZXpBbE54MTlwXzdPV1hDdFFDcFZnb3NEOE5FN3NoQXRSVi05TDY2a1l1TG1DajNEY1RqQ2ZrTWNXV2dpNmNUT3YxNmJPS0U3bXZRblUwakQ3Sy1mUExDU2dNcTc?oc=5",
-     "title": "GTSI Target Pendapatan Tumbuh 20% pada 2027, Siapkan Investasi US$150 Juta"
-    }
-   ]
-  },
-  {
-   "id": "c002e43971d5",
-   "title": "Mulai Diversifikasi Bisnis, PART Gandeng BRIN Kembangkan Peralatan Pertanian",
-   "category": "Kinerja",
-   "tickers": [
-    "PART"
-   ],
-   "summary": "Perluas Diversifikasi Bisnis, Cipta Perdana (PART) Gandeng BRIN Garap Alat Pertanian (foto: inews Media Grup)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T17:52:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNY0t4ZHBiNG1iN0FQWkx3WkoxVFNmQnFiQ1d5dGlfSnJ6bjZyUU4taTNUVDFrWmZXSC16dDBGU2xGb1RFMzd4MjUyQmhxVWdLQ2lpS2Q4YkZ0LV9TZGdrZGNKZFhyS1pnN2ZtODBxT3ZEQTRWcFhiSk82Y04way1nUGppREVlZ3NSdVZrTjVRZWI1c1FqMGF3OGFQcEhqdkx6cUtmdWhZQzBreHU1MXJva9IBqAFBVV95cUxNVXl1RjBFWkx6bDNXMWw5eDllT3BoampSSm0waVlzNjBkN3IycFRDOUZPU3RLYTEwTlM0ODByR284RTZQM0Jfa2l4QlcyeE5CbllFRC1Zall4RWtfQWlLVGRkc1VieFFYbXlZR19QWmdnX2YyNHZIeUxjdmFSbHBzRmxMQXN0M1ZzblBLc3JlYVgtRFB0YlVNbk1rVW9pY2lGTUJVamFKWlg?oc=5",
-     "title": "Mulai Diversifikasi Bisnis, PART Gandeng BRIN Kembangkan Peralatan Pertanian"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T13:45:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perluas-diversifikasi-bisnis-cipta-perdana-part-gandeng-brin-garap-alat-pertanian",
-     "title": "Perluas Diversifikasi Bisnis, Cipta Perdana (PART) Gandeng BRIN Garap Alat Pertanian"
-    }
-   ]
-  },
-  {
    "id": "3846200acfe9",
    "title": "Lapangan Migas Manpatu Berproduksi Lebih Awal",
    "category": "Kinerja",
@@ -897,30 +1012,6 @@
    ]
   },
   {
-   "id": "86e8520c4c1f",
-   "title": "Perluas Bisnis Kesehatan, DGNS Bakal Investasi di Jaringan Klinik Kehamilan Sehat",
-   "category": "Kinerja",
-   "tickers": [
-    "DGNS"
-   ],
-   "summary": "PT Diagnos Laboratorium Utama Tbk (DGNS) memperluas bisnis layanan kesehatan melalui rencana investasi Rp10 miliar di PT Nusantara Sehat Senantiasa. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T11:27:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perluas-bisnis-kesehatan-dgns-bakal-investasi-di-jaringan-klinik-kehamilan-sehat",
-     "title": "Perluas Bisnis Kesehatan, DGNS Bakal Investasi di Jaringan Klinik Kehamilan Sehat"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T11:40:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbkJmSUNDOTVQSmNVTmNqdm50aVNQVldnUnQyc1laOV9YUjJEeWdjaXdWeTUyNUVnTDFGM0NXSWZyaWl0XzJMWjdrSGZkRVI5dVRCMkgwWVh2YkpaZno3TUpzdFdNRE1zbGRwNjBHVFVOM2lnUWNOSEJBWVBCa0tuRE1lVjVwX20xUlBRQm1FVXRFc2ZOOE5xUDBLMzNwLUU2NlhvOV9FbTV4bWZvbkJPWF9JNUN2VXdpTkpaUGxrVFM1NVU?oc=5",
-     "title": "Diagnos Lab (DGNS) Investasi Rp10 Miliar di Jaringan Klinik Kehamilan Sehat"
-    }
-   ]
-  },
-  {
    "id": "d39085db0de9",
    "title": "Prabowo Ungkap Rencana Tutup 1.000 BUMN di KTT G20",
    "category": "Makro",
@@ -939,28 +1030,6 @@
      "time": "2026-12-15T16:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130739/di-ktt-g20-prabowo-ungkap-rencana-tutup-1-000-bumn-pada-2027",
      "title": "Di KTT G20, Prabowo Ungkap Rencana Tutup 1.000 BUMN Pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "ccf8a2271144",
-   "title": "Premi Prudential Indonesia Tumbuh 19% pada Kuartal III-2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Ekonomi G20 Tumbuh 3,3 Persen pada Kuartal III-2026, India dan Indonesia Teratas. (Foto: Inews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T18:01:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQUHlTdHc4bDhsQ2c3cGVqRkFlNWFjT2NEQzBZc2swd3h1NW4zWm9IQmlQTC1MZl9vZVZOY2tkNDdGY2RocDVtTmhVWl81SkphLUU2UmF6WVZnQXd0TnJJS203Q05PU2lTaVNfWmRUVXF3UTlTTG9HYnUtTmdoa2NtanhmdkQtS1JxaWdVN1M0ZjFnQUlYei1wUtIBkgFBVV95cUxOeWw3cW90OWdnanBrcmg2UENtZTAwNTRuSWV3YTRiaHBqbzNlUTVFT0hzZV9CdHU2Z1c2VGhTd25Id09ZV3h3QlNidkFGY2FJOUNuYmxKc1dnY0xxdDNuWUpXWkx0aXdmNEFkXzBZNE44czM2TkJ5S3pmUVFXSzdrWkZSRmMxZDVUNndZZUNWTDhTdw?oc=5",
-     "title": "Premi Prudential Indonesia Tumbuh 19% pada Kuartal III-2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T12:23:00+07:00",
-     "url": "https://www.idxchannel.com/economics/ekonomi-g20-tumbuh-33-persen-pada-kuartal-iii-2026-india-dan-indonesia-teratas",
-     "title": "Ekonomi G20 Tumbuh 3,3 Persen pada Kuartal III-2026, India dan Indonesia Teratas"
     }
    ]
   },
@@ -1099,6 +1168,54 @@
      "time": "2026-12-14T19:07:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPZTRVbmtkdmlObGtyc2VsR2V3bEV1aFVaR1VhVkdTSkh6R2VWazJxbjhtOTYwc0xvZDA0emtBYlJDLTBUSUlxakZELXhDeWtSSGIxcWRUMnZlaW5pcm95OC0waFgxbDQySy1UNXJzTFd1S0k3dTRFUHJuSnRhWWdiVDI3c3ZXWG1SbTlKTzF4R2lMaTliWHJkV1hubE5RS29zNUJEWFlyRnZseXBZeC1mekVjeExHTnp0MXpmcElBZDVmbE81NEJWRUNSSFdCTDdvdExxME5n?oc=5",
      "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+    }
+   ]
+  },
+  {
+   "id": "7b6eefc237bf",
+   "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNTR"
+   ],
+   "summary": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA (Foto: dok UNTR)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:19:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/untr-peroleh-pinjaman-rp5-triliun-dari-anak-usaha-pama",
+     "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:19:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaGxhZWk5SVJHUHZfT0dlS193UE53NWFTZVltV3QxeVMweWZIc0xaTDRXdm1LWk43WG42Tk9RdksycGhVYzVuM1lXZ3pma011WjNtbGtKTUhCZVFWQ1M0aXFSLUpsUHRLdGhZX2ZvZ2xZbVV5NjZwWndNbGZLMHhlY01HZjZlREJtNVlfY0JtSzlBY1dpMkZjddIBngFBVV95cUxQZ2h5eTdDTE96bUgwLUxyNXJ2VHZkTjRSUERSNkgwNzFrRm9UVUx2V2s2Y1NrOVBFbmRld24wcGJxa29tQUxsaWdRLThrZ0Z5Z3gzNGU4UHRFRGdTelZjQ1Qza3VpSm5Gb1p6UXNUNzFmSGU2dlZkYnJfRC02X3RRNzJwTUtzNVowRm4zQW5XbzlaeXZjcnNOWnItRS1MUQ?oc=5",
+     "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA"
+    }
+   ]
+  },
+  {
+   "id": "e382a91e9984",
+   "title": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUDI"
+   ],
+   "summary": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027 (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T12:51:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/emiten-tepung-rose-brand-budi-percepat-jadwal-buyback-berakhir-maret-2027",
+     "title": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T12:51:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONUZNOUtfVGh2b2g5VkdaS0g4MWo1aTc3SVNWMmtIWWdHYzZua3Jpa05sV01PUUlQYktHMjBIeFh3SkppSkFMSGowZjVrNnVVYVVLR2xTMlJLN2dRS1p1NVRNYXhpZGlKMTlLODNUMnJYRUJJS2RQSG9GLUIxYlVrRkk5WFlhUGlhVU84YnV5YjVrWk9RRzlxcG9LWFJIV0lKdVQ1c2gyMzlQM3paMkw4QmZR0gG3AUFVX3lxTE91eDlFT3hJWmlDemNXakYtcGhwTG5yTWNZbV82VWRMRE9RaG9xLUxMNUsxZDY0TVlWXzhKNEUwRmp2dkl3ajRFLVpUZUJXc0Z3aURpZWc1RjJnbFQ2ZnZtNU1yc2dHMGllalhUZTFEcW5FUklTSVlTbVdnaFhmTzZoWXo3Y3RWQTZ4elEyZTU2ZHNfc3J3dVlqdm1STXVUNllFOE54RWpFcjRKQXlmVmN4S0NoWmgxYw?oc=5",
+     "title": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027"
     }
    ]
   },
@@ -1290,6 +1407,52 @@
    ]
   },
   {
+   "id": "28c7b6aeaf35",
+   "title": "Harga CPO Menguat Ditopang Prospek Penurunan Produksi",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Harga CPO Menguat Ditopang Prospek Penurunan Produksi. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:25:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-menguat-ditopang-prospek-penurunan-produksi",
+     "title": "Harga CPO Menguat Ditopang Prospek Penurunan Produksi"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:25:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOHo3RlVvRDN2VG1XVHV2ZzFKekRMZlhWaUp5bUF0ZDEtQnZPdUtwd3EtNG81bHZySk82ekR5dlBqNklDd05LY09IWWthQzNjU2RXREF1NzNaU2pmZlFqX0taOE04V0Q5cHRVbHU0QWZPeTROa1d5MmZfSDl2RzFLeE92OUQxSEk3amtDZDFfT2JSMXc5QVZ30gGcAUFVX3lxTE80dTUzUHRBSmhnak92ZTFRQ1lUdF9EZkYxRTM2eWJiX3o1bW9oeGtYY2VfRTNLTnA4NlBwMjNqTHJQb0Y3d2h4OGlzUndNcnF6dExSMmxjaGhNZVZEYWpEcE85RTJIdmRtQWhSd1RRcEFHaU5SYzJQY1RMNXNhSUVOS2xjT1hKZ2Ffd3ZnSkZhYjZZcVcxY3d3cXFkSQ?oc=5",
+     "title": "Harga CPO Menguat Ditopang Prospek Penurunan Produksi"
+    }
+   ]
+  },
+  {
+   "id": "e4c7843584f5",
+   "title": "Trinland (TRIN) Gandeng MettaDC Kembangkan Bisnis Data Center di Karawang dan Serpong",
+   "category": "Kinerja",
+   "tickers": [
+    "TRIN"
+   ],
+   "summary": "TRINLAND memperluas bisnis ke sektor infrastruktur digital dengan menggandeng MettaDC untuk mengembangkan data center. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/trinland-trin-gandeng-mettadc-kembangkan-bisnis-data-center-di-karawang-dan-serpong",
+     "title": "Trinland (TRIN) Gandeng MettaDC Kembangkan Bisnis Data Center di Karawang dan Serpong"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUllkYmM4ajFmNEVFZWg3MEVnRmI0TEkxRHBXX0ZmaE9VT0F2aUxBWTAxT2JIMExXeEZGNTNyWnBNcl9TbGhNa3g5UFRfZHVLdXlBOEZpWklCamdEc0ptdGhWWFgtcHpCdEtjU2xTaXVCejlGUE43MW8tU1FDQU56bGY5czh1STVtWjVmQzRadnlCUUFrVml1UDNISERiOGNFT2FZMmktZkYwZkdjLWRmU0UtRktBS2hRMDFncDJfc9IBxAFBVV95cUxPZ2cycld0bDl3SWowaXBuT3FMVlQ4YThFMHVDWTE0d0xBY0tmWThhandGNnVvWTk3aU4zX1BONVIxTS0wOWFRLW00cTU3QmVkOVZubDI3dzY0cktHcC0wblZwbzJfZXEtZkxRM19ISVVkSTYzb3ZoalV4b3RUOVVjbmNpZFhkOVY3UlFrRXJFNUJURnZZbmU1clBQUXRPWXltR1JZMkpaRnhGVWQxVjd6SEdNaE1RSGxCdGRrY0lxcEhwNmhh?oc=5",
+     "title": "Trinland (TRIN) Gandeng MettaDC Kembangkan Bisnis Data Center di Karawang dan Serpong"
+    }
+   ]
+  },
+  {
    "id": "fd1dc5aa8d3d",
    "title": "Saham BUMI dan BRMS di Tepi Jurang",
    "category": "Kinerja",
@@ -1403,6 +1566,94 @@
      "time": "2026-12-14T17:05:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWVpLb0YxRWtWX21sNWVmMkVOV0hGMnBPT2QyazA5VXdncXQ0YUhjdHByUkZLR0o3RkJDcktVeWoxM0oteERMU0hRMEVVZXZKOW0wOGxXNVZ5Wm1sQkctVzRpUk9JVEN3bXBDVjN6d3ZsQTVtaV9ZOGZxOWRiSXR4ZXZiQUt2eGIzRW1uZGpXNndJN0dCTUluZzZZM1ZoRHI1cFdIc2N0RTM?oc=5",
      "title": "Kapasitas Optimal, Donggi Senoro LNG Jaga Produksi 41 Kargo di 2027"
+    }
+   ]
+  },
+  {
+   "id": "fa7f8a7b4ccc",
+   "title": "Dibayangi Volatilitas, MNC Asset Management Beberkan Prospek Reksa Dana di 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Dibayangi Volatilitas, MNC Asset Management Beberkan Prospek Reksa Dana di 2027. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:24:00+07:00",
+     "url": "https://www.idxchannel.com/economics/dibayangi-volatilitas-mnc-asset-management-beberkan-prospek-reksa-dana-di-2027",
+     "title": "Dibayangi Volatilitas, MNC Asset Management Beberkan Prospek Reksa Dana di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:24:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNjlEaFJpeV9YNk0tMlhrZ3R6RXpxdGVaYkhJc0FkSFgtM0hCTTNuMHFUQ3NrcHk2Z1Z4RHNsd2t0Qm1OZFpLaDhfM2JadmRfT3J4QXdwRU42bjVoMl83OE5lMzA3dkNVWGtfQ0ZKSGl0RmF3WVdwUS12Y3dvMFdGZ1lDa2RXd3NvdlFBbmkyeFBPYzVxUDFQeXJ0SFpzRWpxbWZycnhaVk9ib0FiOTQ2NjJFTm1Cdw?oc=5",
+     "title": "Dibayangi Volatilitas, MNC Asset Management Beberkan Prospek Reksa Dana di 2027"
+    }
+   ]
+  },
+  {
+   "id": "aad5fa361333",
+   "title": "Ekspor Lotte Chemical Tembus 1 Juta Metrik Ton, Kemenperin Pastikan Kebutuhan Domestik Terjaga",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekspor Lotte Chemical Tembus 1 Juta Metrik Ton, Kemenperin Pastikan Kebutuhan Domestik Terjaga. (Foto: Kemenperin)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:10:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ekspor-lotte-chemical-tembus-1-juta-metrik-ton-kemenperin-pastikan-kebutuhan-domestik-terjaga",
+     "title": "Ekspor Lotte Chemical Tembus 1 Juta Metrik Ton, Kemenperin Pastikan Kebutuhan Domestik Terjaga"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOb2tXSVZvTllTZkVWVjhtNkRmYkNnNzVkMzFpU2Jpblc4alpUTkgtYWozc0hwdmRZZ0VDTm5DbllNNTcySjJVNnRSZzNVc29tUmZYMDdPRllZOE00bnhYeEt4Um5NMWdYbllpSkNxWGNkVDZaZTh5a0V3Rks5UnNibTNZakJHeUk4dS0yZTRuUV80enpXUlRHQTlFeTRqd1ZhMWMxSXZ5eXZtSXdxcWlPb01ubEthTDJmQUVjMDl4dkJkenI4cGs3a1Bn0gHPAUFVX3lxTE9uUjFFbDhkQmpqWVNWNC13eTdWLTVvSnlleU95QmF2enJFajQ3S1h3bTA3RzVPaVdYNHBaMkpqaGJxa0NJQkZkNFRRUE9tN1hFV0ROcW1KNWpvMkFXcFkxdHM0aWRxd0FXTjd5YVFqeUpybDJCRFYya2J4SDJiWE1WaWROQXI2X3RpT1gzV3ZNUnByZDVTWEJ0dm80bkFsSnJ0VTgyVmJqOHdDekZ0Vk1UZzVFZHZaWnJ1M3R6Rm9UeUYxWTVEbW0yZGdIRDhhVQ?oc=5",
+     "title": "Ekspor Lotte Chemical Tembus 1 Juta Metrik Ton, Kemenperin Pastikan Kebutuhan Domestik Terjaga"
+    }
+   ]
+  },
+  {
+   "id": "bd4cb946cbde",
+   "title": "MNC Asset Management Gaet Ayovest untuk Perkuat Bisnis Produk Reksa Dana",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "MNC Asset Management Gaet Ayovest untuk Perkuat Bisnis Produk Reksa Dana. (Foto Rohman/IMG)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:05:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mnc-asset-management-gaet-ayovest-untuk-perkuat-bisnis-produk-reksa-dana",
+     "title": "MNC Asset Management Gaet Ayovest untuk Perkuat Bisnis Produk Reksa Dana"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNR195R3JGd2dTb1F6X0lpTEVIMV9GbGtZVGlQTXNKVUVuTjF1Qks0Zlk0UEF0NThmQld6dC1qT2xKcUZ1TVNuV3FlM3V5UU9qbmF2bXM5ZTFuWlBNS1BXSHNJTVg5S0lLX2dJcnhLZUpsZU5QUmtiaDZ4UFp2aWVxZE1EdHhDVFhuTE55UVo5NjlSXzVfQ3JxTjFMYzZWQjlaQVBLOXFFMFhzYTFmeWxzVtIBtgFBVV95cUxOZktoUElQcGFGaE5ZZmp5SEg3R285SzdQa3NrQnNUYll4cDRPSWZuQ2xpVzNwX2RRNk1NdUNKODdGMzg5SnAzdVhMa2NWNGRHSHZZeGFPdy1sdFZ5R29EaTA5OWxLbnBvUGtaaWZ5M2t6ZXF0V1NpeXpZUlEtbS1TWFVfbG5aYm9xdm1LSlpQcnEydnBBWHVKOFlMQVB0S2FOOTk2LW02M3kweVE1ZHJHdkRxYThPUQ?oc=5",
+     "title": "MNC Asset Management Gaet Ayovest untuk Perkuat Bisnis Produk Reksa Dana"
+    }
+   ]
+  },
+  {
+   "id": "7610056e14b7",
+   "title": "Ekonom Bank Danamon Perkirakan BI Kerek Suku Bunga 25 Bps pada RDG Besok",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekonom Bank Danamon Perkirakan BI Kerek Suku Bunga 25 Bps pada RDG Besok. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:02:00+07:00",
+     "url": "https://www.idxchannel.com/economics/ekonom-bank-danamon-perkirakan-bi-kerek-suku-bunga-25-bps-pada-rdg-besok",
+     "title": "Ekonom Bank Danamon Perkirakan BI Kerek Suku Bunga 25 Bps pada RDG Besok"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T14:02:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNS1B6WW50NXFfMjBGT2hLOEQ3eERod19JT0FTNUxsX2NMcy1UbExZM2lUUnprUGZLTk1jdUZuUk5uTlV1bkV1VTkxaklBekJ1ZmZ2WFFwUVR4S2loZkYxUGV1S1FFcU9NRnRDZWc5VUV5dDA2SjRqUDlyUlhpQjZYVENYeHA2VFFTcHBCc2ZpMlFodm1YLUhXVDZ2bV80Q2dpUmdBUzgzSXdvQlY3Y0HSAbMBQVVfeXFMTVlZYUJFS2Y3ZjVLNmdrckExLVlBakhFbGVIa3dvQ1oyWlgxdzYweXZiaWo3NlFSV0hDQUFOM1BXTmtEb1FiRVNxT1VpaVRrazNLbVAzeGpXdDRCQXhXQjdfUTZ2Y3RQcjNtdV80QjhtODJERHJVS193MnBlLWNRVWVaSkxHWWxKRkdpZ2NKMGJoVi02eUZmendoUXZCQklDakF3eU1EWHRyclNocnAtNTJpdUk?oc=5",
+     "title": "Ekonom Bank Danamon Perkirakan BI Kerek Suku Bunga 25 Bps pada RDG Besok"
     }
    ]
   },
@@ -1661,24 +1912,6 @@
    ]
   },
   {
-   "id": "7b6eefc237bf",
-   "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNTR"
-   ],
-   "summary": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA (Foto: dok UNTR)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:19:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/untr-peroleh-pinjaman-rp5-triliun-dari-anak-usaha-pama",
-     "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA"
-    }
-   ]
-  },
-  {
    "id": "f7b37f2ce1bf",
    "title": "Vastland (VAST) Bagi Dividen, Cek Jadwalnya",
    "category": "Aksi korporasi",
@@ -1747,24 +1980,6 @@
      "time": "2026-12-15T13:26:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMkE0blJzRldaNk80bnI5WDlCZ1pTaWhvY05weVlERWRVNk1YRmVHX0RmVDBLMEJ4bk5hNEVFRWNVdzl5NnVjSlZNX0ZEbm02ZUZqOUQyZVZOMG9mUE83b2ZWa1ppYkdPc1p1V0dyaDNVdEh6UDNzaTAtOFF5Zjd4X0c5Tkt5V29rNTFRVl9xdHQ1NkFEUzNLTU9Vcks5aGlWYlEyVktFNno1ak1WQ0k1dWJsZ9IBrAFBVV95cUxNU2dWNGU2Nno2d1VIcTFQNGZLYlpfbFRqakpFUkVVczFFRlF5cUtBUmN0empGdzZ6Z3pnSld4anJHU29wQzlfaXVnSUk4NUVicnQzWlU4LTdLaTNGLWc2ekhWRGNVUHdISTNMZGNNZVQ3Q1U1VkE0X29LcV9MT3hhNHVMVFIxdmN4X01VRjNRRl9QVl92OTYxYk4yczU4V2ZNMGpYUTZlZFU4b3Zv?oc=5",
      "title": "KBank Indonesia (BMAS) Siapkan Divestasi Saham untuk Penuhi Ketentuan Free Float"
-    }
-   ]
-  },
-  {
-   "id": "e382a91e9984",
-   "title": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUDI"
-   ],
-   "summary": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027 (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T12:51:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/emiten-tepung-rose-brand-budi-percepat-jadwal-buyback-berakhir-maret-2027",
-     "title": "Emiten Tepung Rose Brand (BUDI) Percepat Jadwal Buyback, Berakhir Maret 2027"
     }
    ]
   },
@@ -2373,22 +2588,6 @@
    ]
   },
   {
-   "id": "28c7b6aeaf35",
-   "title": "Harga CPO Menguat Ditopang Prospek Penurunan Produksi",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Harga CPO Menguat Ditopang Prospek Penurunan Produksi. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-menguat-ditopang-prospek-penurunan-produksi",
-     "title": "Harga CPO Menguat Ditopang Prospek Penurunan Produksi"
-    }
-   ]
-  },
-  {
    "id": "48ab35818eb3",
    "title": "Bank BJB Masuk Ekosistem TVRI, Bidik Peluang Kredit dan Transaksi",
    "category": "Kinerja",
@@ -2419,24 +2618,6 @@
      "time": "2026-12-15T15:02:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNckZHWElUc3RkOVFpblVtdTVlcjUyTTVsSXJiQzI0cUNZZUs4QUhrOG9FUXZCZkpfNTI3azZSbThYcV9DR2p6ZWVGbzczSmZFZXpMN3o4b2dyT2p0a0poRS02U1d5VHlkOE9qZVg5eUlrSUdXdGJvN29kOTRjUVNqRzVEOWNZdUEzTFFYYTNfZ0pyWmNfQnMwNUFwZHpiYTEwM18zM2F4aGJLRW9W0gGmAUFVX3lxTE5keFpXek9QdjR3TWFMa3dBMmRUTEd6MHIzLU5FUzFkNmZsUThwWWFiQTVfR0ZMeVRjOFNCVkxsWlFESVZJb19zY0xmeTRWekg4MmtWMENDOEE1NWVyUEVueTNLYnFYT190amsxMGptU2ozSFVDNkdXTVBiLWZVVks3dWczRWYyVTI0eHMwUVRHeGVBZTFXUzdpNzc2MnhnUXoyNnlKS2c?oc=5",
      "title": "Laba BSI Tumbuh 10,1% per Oktober 2026, Saham BRIS Dinilai Masih Undervalued"
-    }
-   ]
-  },
-  {
-   "id": "e4c7843584f5",
-   "title": "Trinland (TRIN) Gandeng MettaDC Kembangkan Bisnis Data Center di Karawang dan Serpong",
-   "category": "Kinerja",
-   "tickers": [
-    "TRIN"
-   ],
-   "summary": "TRINLAND memperluas bisnis ke sektor infrastruktur digital dengan menggandeng MettaDC untuk mengembangkan data center. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/trinland-trin-gandeng-mettadc-kembangkan-bisnis-data-center-di-karawang-dan-serpong",
-     "title": "Trinland (TRIN) Gandeng MettaDC Kembangkan Bisnis Data Center di Karawang dan Serpong"
     }
    ]
   },
@@ -3222,38 +3403,6 @@
    ]
   },
   {
-   "id": "fa7f8a7b4ccc",
-   "title": "Dibayangi Volatilitas, MNC Asset Management Beberkan Prospek Reksa Dana di 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Dibayangi Volatilitas, MNC Asset Management Beberkan Prospek Reksa Dana di 2027. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:24:00+07:00",
-     "url": "https://www.idxchannel.com/economics/dibayangi-volatilitas-mnc-asset-management-beberkan-prospek-reksa-dana-di-2027",
-     "title": "Dibayangi Volatilitas, MNC Asset Management Beberkan Prospek Reksa Dana di 2027"
-    }
-   ]
-  },
-  {
-   "id": "aad5fa361333",
-   "title": "Ekspor Lotte Chemical Tembus 1 Juta Metrik Ton, Kemenperin Pastikan Kebutuhan Domestik Terjaga",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Ekspor Lotte Chemical Tembus 1 Juta Metrik Ton, Kemenperin Pastikan Kebutuhan Domestik Terjaga. (Foto: Kemenperin)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:10:00+07:00",
-     "url": "https://www.idxchannel.com/economics/ekspor-lotte-chemical-tembus-1-juta-metrik-ton-kemenperin-pastikan-kebutuhan-domestik-terjaga",
-     "title": "Ekspor Lotte Chemical Tembus 1 Juta Metrik Ton, Kemenperin Pastikan Kebutuhan Domestik Terjaga"
-    }
-   ]
-  },
-  {
    "id": "6b36ee78b4e0",
    "title": "Saham Grup Salim Disodorkan, Tahan Guncangan, Potensi Cuan Tebal",
    "category": "Makro",
@@ -3318,22 +3467,6 @@
    ]
   },
   {
-   "id": "bd4cb946cbde",
-   "title": "MNC Asset Management Gaet Ayovest untuk Perkuat Bisnis Produk Reksa Dana",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "MNC Asset Management Gaet Ayovest untuk Perkuat Bisnis Produk Reksa Dana. (Foto Rohman/IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T14:05:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mnc-asset-management-gaet-ayovest-untuk-perkuat-bisnis-produk-reksa-dana",
-     "title": "MNC Asset Management Gaet Ayovest untuk Perkuat Bisnis Produk Reksa Dana"
-    }
-   ]
-  },
-  {
    "id": "fd0604a6a64e",
    "title": "Menkeu Ungkap Peran Penting APBN-Danantara untuk Kejar Pertumbuhan Ekonomi 6%",
    "category": "Makro",
@@ -3362,22 +3495,6 @@
      "time": "2026-12-15T14:02:35+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261215140021-17-794365/danantara-kalahkan-temasek-gic-21-bulan-langsung-buka-lapkeu",
      "title": "Danantara Kalahkan Temasek-GIC, 21 Bulan Langsung Buka Lapkeu"
-    }
-   ]
-  },
-  {
-   "id": "7610056e14b7",
-   "title": "Ekonom Bank Danamon Perkirakan BI Kerek Suku Bunga 25 Bps pada RDG Besok",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Ekonom Bank Danamon Perkirakan BI Kerek Suku Bunga 25 Bps pada RDG Besok. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T14:02:00+07:00",
-     "url": "https://www.idxchannel.com/economics/ekonom-bank-danamon-perkirakan-bi-kerek-suku-bunga-25-bps-pada-rdg-besok",
-     "title": "Ekonom Bank Danamon Perkirakan BI Kerek Suku Bunga 25 Bps pada RDG Besok"
     }
    ]
   },
