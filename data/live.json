@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T01:37:12+07:00",
+ "updated": "2026-12-16T01:40:12+07:00",
  "window": {
-  "start": "2026-12-15T01:37:12+07:00",
-  "end": "2026-12-16T01:37:12+07:00",
+  "start": "2026-12-15T01:40:12+07:00",
+  "end": "2026-12-16T01:40:12+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 153,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 64
+   "items": 63
   },
   "IDX Channel": {
    "via": "rss",
@@ -68,7 +71,7 @@
    "items": 2
   }
  },
- "prevAt": "2026-12-16T00:39:34+07:00",
+ "prevAt": "2026-12-16T01:40:12+07:00",
  "prevRanks": {
   "438ba1db8b72": 1,
   "77372e72cf1c": 2,
@@ -82,36 +85,36 @@
   "7b6eefc237bf": 10,
   "bbcdd639b0ce": 11,
   "87b1d97f6fa4": 12,
-  "6398e91e4168": 13,
-  "86e8520c4c1f": 14,
-  "d80a2818ecfe": 15,
-  "9f085b278ace": 16,
-  "516db93bbe96": 17,
-  "4a1e5280bbf5": 18,
-  "3846200acfe9": 19,
-  "8b9e84c9103c": 20,
-  "69a112aeb5a8": 21,
-  "d39085db0de9": 22,
-  "418da973973e": 23,
-  "a78e780dcd15": 24,
-  "04c54f8f20f2": 25,
-  "725d53094df4": 26,
-  "aad5fa361333": 27,
-  "7559729892e7": 28,
-  "f7c324cf08ea": 29,
-  "e382a91e9984": 30,
-  "e91653c5c14c": 31,
-  "d8f37131e8a2": 32,
-  "be90db287b73": 33,
-  "3c0e27500d40": 34,
-  "eecfe79ad48e": 35,
-  "4d4c0b4139b3": 36,
-  "f47b9ab1a541": 37,
-  "3cdc79496949": 38,
-  "9dad8ed0b2ff": 39,
-  "28c7b6aeaf35": 40,
-  "e4c7843584f5": 41,
-  "fcc4d55491ea": 42,
+  "fcc4d55491ea": 13,
+  "6398e91e4168": 14,
+  "86e8520c4c1f": 15,
+  "d80a2818ecfe": 16,
+  "9f085b278ace": 17,
+  "516db93bbe96": 18,
+  "4a1e5280bbf5": 19,
+  "3846200acfe9": 20,
+  "8b9e84c9103c": 21,
+  "69a112aeb5a8": 22,
+  "d39085db0de9": 23,
+  "418da973973e": 24,
+  "a78e780dcd15": 25,
+  "04c54f8f20f2": 26,
+  "725d53094df4": 27,
+  "aad5fa361333": 28,
+  "7559729892e7": 29,
+  "f7c324cf08ea": 30,
+  "e382a91e9984": 31,
+  "e91653c5c14c": 32,
+  "d8f37131e8a2": 33,
+  "be90db287b73": 34,
+  "3c0e27500d40": 35,
+  "eecfe79ad48e": 36,
+  "4d4c0b4139b3": 37,
+  "f47b9ab1a541": 38,
+  "3cdc79496949": 39,
+  "9dad8ed0b2ff": 40,
+  "28c7b6aeaf35": 41,
+  "e4c7843584f5": 42,
   "edd5e93a340d": 43,
   "d5fa087f794f": 44,
   "f8bea728daee": 45,
@@ -216,7 +219,7 @@
   "92c11dbe9be9": 144,
   "1f275fd9c973": 145,
   "0f5643d9f363": 146,
-  "4866a5f27639": 147,
+  "4f3bd65a2b2a": 147,
   "db1dc69312ee": 148,
   "09974d04fcde": 149,
   "ed33d305797c": 150,
@@ -2018,28 +2021,6 @@
      "time": "2026-12-15T06:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNckowNm9hU0NVaWJxZkxjLUhRcDdRc1k5M2RpZlZ0VDNSekxhMFhLamkwVG83aEpzazJ1WktjOVdMLUR6NE0xQ1JOX3ZIUlQ3Z01ydjIwMk1RUlh4UVZVbHd5SjA3aXl6Um1sQk1kYlc2eDJKdDJZbXZPWUQxOEhhUTI0NnBFM3BoQnRUR0JxcnlNMHF4NGVPM1FNd1JwV2NWSkJnYmxCbjVNNkJHSlBaQVF3?oc=5",
      "title": "Saham Teknologi Asia Terimbas Oracle yang Lampaui Ekspektasi"
-    }
-   ]
-  },
-  {
-   "id": "98413a0c930e",
-   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T01:38:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBoX0NadFRGN1FscjZiQ0owQ3lza05fRkl0Z19COWlmLTdEN0k3a09DNnRLRUlsNk1vQ0lRNXc0clUwVnZpWnlYend5V1NhQ00?oc=5",
-     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T01:48:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1UNlotV2lKMzZkNnVLNmdoT1JLeU9mSFhlWDQxUzZPaEJNbmJmRnNidDlCQUVIa2pxQ1JfM1JybzZoWlp6ajdHWDVrSWxLM05mWm55di1DU1dtZHRVSTFQTURmcWtHWV9ySjJCb3ZrUQ?oc=5",
-     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
     }
    ]
   },
@@ -4324,6 +4305,22 @@
      "time": "2026-12-15T11:22:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVjFVZjFhVEhuTUN2dXBwcnhkZnFvVFBDc0d2cTRuMjRFSFBZd0FmRmdUcE41YV9MVXk2Q2MyaXJycHpMOHptUV9PTGdSM2tidE1NMlNEVGRUVnVJNlo5V0hpTGRmRzFzMTlSeDRqUjE3LW9TbU5NaGtpTnZsaTBKMnpWMTlrSjBRMGRiS0ZoaGNOcEhEWXBpLXluS2RaSUZMQzVR?oc=5",
      "title": "Kuota Produksi di RKAB 2027 Masih Ketat, Impor Bijih Nikel Meningkat"
+    }
+   ]
+  },
+  {
+   "id": "5d10d9388f27",
+   "title": "Praktisi Saham Syariah Ungkap Metode Fatama",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T11:15:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOVlnSTZ2QnlBbUJkd3podWZBR2NWS1M0ZXhmNzJkUGJzNmJsZ0FkSVhXNDYyVlo5RVJoVVFIdDV1ajJDcTBqclgwU2c2MzRnY3dIZmtwTkg1bFB4M3VlWG9QUmppWmEta2dZM3VtNXVHUWpMNVdOdnlENk13RHQtSW0wbml4R28?oc=5",
+     "title": "Praktisi Saham Syariah Ungkap Metode Fatama"
     }
    ]
   }
