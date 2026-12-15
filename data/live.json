@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T09:12:56+07:00",
+ "updated": "2026-12-15T09:15:56+07:00",
  "window": {
-  "start": "2026-12-14T09:12:56+07:00",
-  "end": "2026-12-15T09:12:56+07:00",
+  "start": "2026-12-14T09:15:56+07:00",
+  "end": "2026-12-15T09:15:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 245
+   "items": 247
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 101
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 166
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -427,6 +430,42 @@
    ]
   },
   {
+   "id": "0cad661a8ad7",
+   "title": "Roda Vivatex (RDTX) Bagi Dividen Interim Tahun 2026, Simak Rinciannya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "RDTX"
+   ],
+   "summary": "Roda Vivatex (RDTX) Bayarkan Dividen Interim Awal 2027 (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T16:16:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbC1SMElTUzRlcG1oNjJSd1ZCay1kT0EwUFktcnVWUlhyc3FmcEY2WDVZaWd5d2VVLXlGNmZSR1lYdFB4T0N5T1RVQlF4UHBvU2dROEc5NVp1cldqY01ya0FRQ3I4Z2F4WkFXVXUwWmtvSFVNWVREa0loR1NmUDNTVGcxbllDbHIxV0N1X0E0MlppYy1zS0taLWRXRExFYnJsN3d0btIBnAFBVV95cUxOUk5DYTNxRi1DVlZob2JKZlBXY3h0NGdPUnkzRVpQWXl5OVFYMEpDXy1Zb1FHcmZqNnpoV3hPOUlub0FQbHVxandfRDRXWTUyczFhbGlTYW9SRDVKZlZMNXNEQXJvX25qd25oUTFjVFVfNEJHS0VmVkpreDdRUVk2dWNUTXFQRW1YU3hFTk05STRDV1Z1cG9JMXJDd2o?oc=5",
+     "title": "Roda Vivatex (RDTX) Bagi Dividen Interim Tahun 2026, Simak Rinciannya"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-14T23:46:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11bDN5dVJXRXRBbFk3TnJCTXBIQnZvQmRGMHZZV2s2Z1h3dTFMVGh0REo0Ql9oMFI3UV92eDFkbDNuYzV0blRzN1hEdGNzenhMd3E3Q2o4ZzRfREVQUnZQaHVubnQxb3JIV2xSTVBwVlpOcUE4Smc?oc=5",
+     "title": "RDTX Guyur Dividen Rp 61,82 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T07:05:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fR0FPM3BUd2ZfT2ZTZU5oR3F2ZjdqMmY5N2RPUjgyd3hVSXZDX01RcngxMXFTMEdFRzFqZVJyemVOVDBsbDdzU0R6VHVBdU5oc0N4VkF5UnR6RDlhRlBOMWxRZGZoMXFpMDdPNEROX1pfWExCbUVmYldvakt6LVk?oc=5",
+     "title": "RDTX Membagikan Dividen Rp 11,5 per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T09:13:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/roda-vivatex-rdtx-bayarkan-dividen-interim-awal-2027",
+     "title": "Roda Vivatex (RDTX) Bayarkan Dividen Interim Awal 2027"
+    }
+   ]
+  },
+  {
    "id": "ea9c78fd6473",
    "title": "Laba Petrosea (PTRO) Melonjak 997% Jadi Rp3,45 Triliun per Kuartal III/2026",
    "category": "Kinerja",
@@ -613,36 +652,6 @@
      "time": "2026-12-15T07:06:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNb0FNWTdKd3BqSVNGRkpFX0Jnd3VjcXRsU0hWRjJheXRtLXFIa3A3VG43VUNzaVJqQ0I3MFZoa3NENjF2dXN0WkZXNlVFcGdNSEs2WHpDYWsyMmpaeng2a0NiTDV5OU5RdXR5eG8wd0FXaTVlcjF2VjJfOERBbXBKOUg0N2dLTGJYSHlHRg?oc=5",
      "title": "Perkuat Logistik Maritim, PJHB Luncurkan Kapal Baru"
-    }
-   ]
-  },
-  {
-   "id": "0cad661a8ad7",
-   "title": "Roda Vivatex (RDTX) Bagi Dividen Interim Tahun 2026, Simak Rinciannya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "RDTX"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T16:16:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbC1SMElTUzRlcG1oNjJSd1ZCay1kT0EwUFktcnVWUlhyc3FmcEY2WDVZaWd5d2VVLXlGNmZSR1lYdFB4T0N5T1RVQlF4UHBvU2dROEc5NVp1cldqY01ya0FRQ3I4Z2F4WkFXVXUwWmtvSFVNWVREa0loR1NmUDNTVGcxbllDbHIxV0N1X0E0MlppYy1zS0taLWRXRExFYnJsN3d0btIBnAFBVV95cUxOUk5DYTNxRi1DVlZob2JKZlBXY3h0NGdPUnkzRVpQWXl5OVFYMEpDXy1Zb1FHcmZqNnpoV3hPOUlub0FQbHVxandfRDRXWTUyczFhbGlTYW9SRDVKZlZMNXNEQXJvX25qd25oUTFjVFVfNEJHS0VmVkpreDdRUVk2dWNUTXFQRW1YU3hFTk05STRDV1Z1cG9JMXJDd2o?oc=5",
-     "title": "Roda Vivatex (RDTX) Bagi Dividen Interim Tahun 2026, Simak Rinciannya"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-14T23:46:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11bDN5dVJXRXRBbFk3TnJCTXBIQnZvQmRGMHZZV2s2Z1h3dTFMVGh0REo0Ql9oMFI3UV92eDFkbDNuYzV0blRzN1hEdGNzenhMd3E3Q2o4ZzRfREVQUnZQaHVubnQxb3JIV2xSTVBwVlpOcUE4Smc?oc=5",
-     "title": "RDTX Guyur Dividen Rp 61,82 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T07:05:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fR0FPM3BUd2ZfT2ZTZU5oR3F2ZjdqMmY5N2RPUjgyd3hVSXZDX01RcngxMXFTMEdFRzFqZVJyemVOVDBsbDdzU0R6VHVBdU5oc0N4VkF5UnR6RDlhRlBOMWxRZGZoMXFpMDdPNEROX1pfWExCbUVmYldvakt6LVk?oc=5",
-     "title": "RDTX Membagikan Dividen Rp 11,5 per Saham"
     }
    ]
   },
@@ -1060,34 +1069,6 @@
      "time": "2026-12-14T11:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeUQ2bUNHQWpZcGJncXN6dF9ockZrU0tTSGN2dWZnNGNyUnAxTHJSd3QzNE9Xd2xCdlpVaEVldEM0dlNKWWtFc2VDVkxjaFVVREtlYnNLVllRd3paR1RnNnZwT0ZEZDd5Zk1YLUJYdUFVX3o5X1o4UGxSczBxbWZlREdhdmlkRU80UjVaTk9SSnFvSW56MWZEVi1QMUJmczFrUDY2NVVuYS12S1Qwdlh4ODRzY0szUVpN?oc=5",
      "title": "Suplai Bijih Nikel ke Smelter Bisa Defisit Efek RKAB 2027 Ditebas"
-    }
-   ]
-  },
-  {
-   "id": "878dde8cdf21",
-   "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu. (Foto: Reuters)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T09:13:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bursa-asia-menguat-saham-teknologi-pulih-usai-aksi-jual-pekan-lalu",
-     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T09:13:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTDFwQldDc0RwYUtKY3I0MFNJWHlPSUdRdHY3T05HMDBDT2JfZ2FsVWdZVE02R1ZrQlNqajBUeUdfWjB0MzFaZW9SZk9qdXdwczVzYW93YS1HM091QjZJcU5tVTFqN1JKam4wN0h4bGs3RXJBUk9mOS1GdzJQSGpDOE10Vm5fMFZYaXZGckY5Y0hETndzYy0zSHk2RTd0UUl6MGUtNUxXMGtuenfSAa4BQVVfeXFMUFFhOUZaSXU0ZTVScGl3cVRUS0szZk16NTVrc3lYMkVTT19qWVBoZ1pZYjBjVi1OU3lxSFVpaW8tVzQ5STFMcWRoZzktQmhkWFI5V3UxWGd4c0g2NDdNV2pXaE5UZkU0YjJ0YUpOWk93cmhfbjktMEpjRkNyRVYxR3YyLUtpemlUdUpYZUNKN2FTRk9ObG0tN0s5U25tUllmd3JsTTZrT3ZHazVsQkN3?oc=5",
-     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-14T09:13:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNXzAwcU9QWFd6SlRsXzQ3TFRxbWc1N2dWSm84RXE4SWtaR2VTVDBHeEYydkRnOXVoWEYtNk1na0hKSEdKbGZBdlFSTUtBYmt2QnBIQ2k1SWs5T2xFVi1VcFI4UmxSQkdSc0I1bGJJckhwUS1jOFByc20tYzkybXNRRVIzN3g4RlhNcVRIYmpJMUJhMmJPZkJjZ0tmWk9jNHlvaWRtcW5SR2HSAa4BQVVfeXFMUFFhOUZaSXU0ZTVScGl3cVRUS0szZk16NTVrc3lYMkVTT19qWVBoZ1pZYjBjVi1OU3lxSFVpaW8tVzQ5STFMcWRoZzktQmhkWFI5V3UxWGd4c0g2NDdNV2pXaE5UZkU0YjJ0YUpOWk93cmhfbjktMEpjRkNyRVYxR3YyLUtpemlUdUpYZUNKN2FTRk9ObG0tN0s5U25tUllmd3JsTTZrT3ZHazVsQkN3?oc=5",
-     "title": "Bursa Asia Menguat, Saham Teknologi Pulih usai Aksi Jual Pekan Lalu"
     }
    ]
   },
@@ -4174,6 +4155,22 @@
      "time": "2026-12-14T10:40:00+07:00",
      "url": "https://www.idxchannel.com/banking/bni-siapkan-uang-tunai-rp1988-triliun-untuk-kebutuhan-nataru",
      "title": "BNI Siapkan Uang Tunai Rp19,88 Triliun untuk Kebutuhan Nataru"
+    }
+   ]
+  },
+  {
+   "id": "ce9d63cc9110",
+   "title": "Nagita Slavina Tegaskan COO Danantara Dony Oskaria Bukan Paman Kandungnya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-14T09:16:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONU9HSG12REgzeFlOeEJ2T3BucHMzeFE3MF9QbWRoU2I3M3NLOXBqQldZTmJST1Z6MkxxallLSm9rNTcwX01qejhDZVpXWHlja1RYbUFxZ3hWYTZTb3cwRmF0QjgwVHBxb0ppTTZlSU9aYTZjUnZ3UGNPbTNaQmx5VjgtQkxGX25RMWlrY2daamcwaGxQMkpzWjdUMlYwbE80ZlBsVW9JOXlGYkk10gGmAUFVX3lxTFBrQXlIOHRsTFhBQUpOc3h5WmNTSllVUnpDdThxaXdEY29GWU9ITnNleTdIWjkyWVl4RTFEVjFfeHk2SDBCd0NITlpHR0w0SWxJaC1pMFV3NzdDOS1heTdYQkwxV2MxX2xZM1lLeFlaWjBDREp4cHhpcEZzdE1fNlN2X0NtQl8wNmpsblVqbVNXSVNNd1RTcFdCS0xlaWZ0U3hlV2NFX0E?oc=5",
+     "title": "Nagita Slavina Tegaskan COO Danantara Dony Oskaria Bukan Paman Kandungnya"
     }
    ]
   }
