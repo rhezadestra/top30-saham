@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T18:22:53+07:00",
+ "updated": "2026-12-15T18:25:52+07:00",
  "window": {
-  "start": "2026-12-14T18:22:53+07:00",
-  "end": "2026-12-15T18:22:53+07:00",
+  "start": "2026-12-14T18:25:52+07:00",
+  "end": "2026-12-15T18:25:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 231
+   "items": 232
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 139
+   "items": 116,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 170
+   "items": 169
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -947,30 +950,6 @@
    ]
   },
   {
-   "id": "0d299765005c",
-   "title": "Bank Ina (BINA) Tambah Dua Direktur dan Siapkan Private Placement 350 Juta Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BINA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-14T18:25:18+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZk9lak5QXzhzdjl0R0pYSGJaeU9ZeTFrcm9JTEREbExfcThwNzJpdkhiVFBNVWcwVUhiNWdZZG4yUGoxRTNHRHdMeFowUDhuejAwTGo5T0E3U3RFc3VWVGpES2hFUGFJZDdCTndtSkdsWENfZFVxbTZOcW4wMkJIZ1ZSVDJjZXduQ2xlN2w5SGhydlNXRGhjcUl4YnRDT3RhLU1Nd1N0U2ZkZlIzeVNmRnBKRdIBrAFBVV95cUxPcFdwakt5cnJ0bWdNVWVMS29BQUhLdGVqYkZTdVNUSWdncGpTbVlwbkRWc05GSG11eUp1V1BFQTZmRWdFU29EY0ZQWU9Ncmd5Q1NNSUNNUk1qTGJYMEw4dHBTZHFON2Q2SlV3VVR6am1VZmthVGl0emxyNkRwdUZwWlZBSEdJQkI4X1RXZ2dpSDFzbno4LXVreFpvbTB1eWVVX2djTzhEZy0xa1dv?oc=5",
-     "title": "Bank Ina (BINA) Tambah Dua Direktur dan Siapkan Private Placement 350 Juta Saham"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T04:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbmpVZDBiOHBJbDdqbnl6QWg3M2R4aTNmaC1HUERPMjB6bGNZMl9xNXJnSy1GZlpsNnM1N1FfckZYRUJoS1g5V0I3aUZDSWNSQkFSUlZoTkpCeERkcG43eFVlZlJvb1U4OWlpOEJUbHNWcnNNOF9jREd4SXJJSDEwbkhxWUZDcGFDOEI3NkdaLUllbUdqQW9QdXVFMWdFeHNOYWxtbFVReERXMTd6X1hIdWhMTDVPRVdNQnFNbDFnd1lzV3hHTGZPQm9jWQ?oc=5",
-     "title": "RUPSLB Bank Grup Salim Bank Ina (BINA) Setujui Private Placement 350 Juta Saham"
-    }
-   ]
-  },
-  {
    "id": "3846200acfe9",
    "title": "Lapangan Migas Manpatu Berproduksi Lebih Awal",
    "category": "Kinerja",
@@ -1780,6 +1759,40 @@
    ]
   },
   {
+   "id": "f7c324cf08ea",
+   "title": "PT SMF Siap Lunasi Obligasi Jatuh Tempo Senilai Rp 300 Miliar pada Maret 2027",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T18:11:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRGFPVmZmMXpTWlptNXlBeGp1Zkh2VlU4S2tDTUJYVHV2YXd4alFOdTlpQ2FfVHMyVF9KUHFSaHJhWTMySEZUYkpXNUVpOEZzamYxaHV2RnBWRkJjMi1UNlJSMi1IdG9yX3BrdTFLMllqaU52MHJwdnFKQ0xaaXM1Y3NRaVlqSkxKcTdsRmEweWFmQXZVM3M2YkI4aE82b3JkV3VKZHVaMkI0Rkc3cEhkaGpB0gGrAUFVX3lxTE5DdEgxcWk2cWZ1dG96Z1IzUlhIb18zMndHdFYtOWN6cFk3dlVnanlqa2tSLTdoWXJyUzNQNXVMSU03ZV9HVVBteGN5TVJKRThlQ1RfMkdJeVVmSU5mVUc3eE0xR3VsQkFRMHhtMWFFZGgwQXgxVnB0TTZteDFmZ2duVjZSZlE3NGg2YTd5SkFqM19ySzN2Q195MzU3VjRWbGc5NkZqMmJweVh6aw?oc=5",
+     "title": "PT SMF Siap Lunasi Obligasi Jatuh Tempo Senilai Rp 300 Miliar pada Maret 2027"
+    }
+   ]
+  },
+  {
+   "id": "a78e780dcd15",
+   "title": "PGEO Perkuat Ekspansi Energi Panas Bumi, Cermati Prospek dan Rekomendasi Analis",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PGEO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T18:08:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSjV5Y0JNaFRaT1BZQVdtVFlRcFBQR0VsOUw4cGhfMjRNeEg0ZWdZcWdQVVBtR1RTQlBBQmRTa3EtRGpaVHFxUTZIU1pkNnlXcVJ1cTNLZGI5RENpcnpCRWg0bEJsYjl6LWE1MHhINlB0NzJaN0lCcGJnMDFXT19wTTlUWWZWa01OeE52ZzJyQl9SQ051LWEyamhxb3dva0lmNkxMa19YbGhMWm5TWWpSWlBtdzPSAawBQVVfeXFMUFIzZ1YwSU5tMlNWYkZ6dmZDRFZ1V3QxZkxyRko4NkVuYWtxOTRyNWtCTVh1SDBZeUlIcFNFd0pYM2gybjdPTkREb3pfMUs3d2xEdUJHa1NOTlF6ZURBSWF3UjdCcDZoRWZac1RFbnhYYV9TMGZ4bzNldlJYX1BxcGRpMWdvMWdnb3NaTGNPZ09FTnlMUkF0cjd1U0swYzkxN2ZOV29DWWVxUjJPdA?oc=5",
+     "title": "PGEO Perkuat Ekspansi Energi Panas Bumi, Cermati Prospek dan Rekomendasi Analis"
+    }
+   ]
+  },
+  {
    "id": "d80a2818ecfe",
    "title": "Garuda Indonesia (GIAA) Ungkap Progres Merger dengan Pelita Air",
    "category": "Aksi korporasi",
@@ -2134,6 +2147,24 @@
      "time": "2026-12-15T04:59:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNT2xjSVN0SG9UWk54c1A4bG9qUFFuTTNvVzlzYUxYd3RPS3BvS3otM3lUVldhTEdORkJkZjM5XzV0RWxWcjJzMzFYRnplSEJCVmlxYWRmRXZLcVpDblpONUdQY0R6eTlwVzcxdFczZUJpWlJqRWU1VS1TSUhIcTRJR3lwVlA2VnNvME5Ba1ZXWFdEYWp6bXZoejZ4MHZuRGtiaHZBY1dzYjdIazN1dzFlYQ?oc=5",
      "title": "BERITA POPULER: Saham Emiten Grup Djarum (DATA) Terjun Bebas hingga Dividen CFIN"
+    }
+   ]
+  },
+  {
+   "id": "8219daa237ce",
+   "title": "RUPSLB Bank Grup Salim Bank Ina (BINA) Setujui Private Placement 350 Juta Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BINA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T04:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbmpVZDBiOHBJbDdqbnl6QWg3M2R4aTNmaC1HUERPMjB6bGNZMl9xNXJnSy1GZlpsNnM1N1FfckZYRUJoS1g5V0I3aUZDSWNSQkFSUlZoTkpCeERkcG43eFVlZlJvb1U4OWlpOEJUbHNWcnNNOF9jREd4SXJJSDEwbkhxWUZDcGFDOEI3NkdaLUllbUdqQW9QdXVFMWdFeHNOYWxtbFVReERXMTd6X1hIdWhMTDVPRVdNQnFNbDFnd1lzV3hHTGZPQm9jWQ?oc=5",
+     "title": "RUPSLB Bank Grup Salim Bank Ina (BINA) Setujui Private Placement 350 Juta Saham"
     }
    ]
   },
@@ -4200,38 +4231,6 @@
      "time": "2026-12-15T07:51:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbVhRbGpXZkdGc3pqU3FEcnFZOXltZVZhT1E1VnJkeDdwMWJyMHljdjdBSC1qTGRNQTRqSGxUaHNsVE16cllIQUJxV2pYRktMODU5RWFacy03aVVMMWVUU04yTjJUaFlKMmN3S0xPWG9aVHAxbW5NMFo3ak1Lbm9RNmhGOERrbTlfb3NxMDRBc2JhTk5N?oc=5",
      "title": "Megaproyek Aguan & Salim, Saham Diterpa Dua Gelombang Besar"
-    }
-   ]
-  },
-  {
-   "id": "c61c9170cb3a",
-   "title": "Emiten Logam Hadapi Tekanan Harga Komoditas di 2027, Saham Mana yang Paling Tangguh?",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T07:29:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX0pmbWdmeXJUUXRhM3h2QmhMZ2F4cmFWN09CYUc2ZVotWnJnTUNUVERKMDhPbW5PQnhzX2lMOHRlalhna01STDVrM3JVX1VzSHBpdnFzRlMwTmVNaFhQQVF2SGotZkcxd01yX2ZpWXZsaDhfX2VpWW85ODNORk10TGxITEt4cFZTQU9nSTRBMTloVElrcElBNGpKZ0lYSUZ4ZVRoTzUxS2dfTm1jQlJ6b1pXNFZ2bXM?oc=5",
-     "title": "Emiten Logam Hadapi Tekanan Harga Komoditas di 2027, Saham Mana yang Paling Tangguh?"
-    }
-   ]
-  },
-  {
-   "id": "3c2f2984b367",
-   "title": "Pemerintah Suntik Modal ke 4 BUMN Rp11,47 T, Ini Daftar Penerimanya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pemerintah alokasikan tambahan PMN Rp11,47 triliun untuk 4 BUMN, guna mendukung program prioritas nasional dan kedaulatan pangan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-15T06:20:07+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261215055906-17-794154/pemerintah-suntik-modal-ke-4-bumn-rp1147-t-ini-daftar-penerimanya",
-     "title": "Pemerintah Suntik Modal ke 4 BUMN Rp11,47 T, Ini Daftar Penerimanya"
     }
    ]
   }
