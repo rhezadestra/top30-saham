@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T06:10:53+07:00",
+ "updated": "2026-12-16T06:16:53+07:00",
  "window": {
-  "start": "2026-12-15T06:10:53+07:00",
-  "end": "2026-12-16T06:10:53+07:00",
+  "start": "2026-12-15T06:16:53+07:00",
+  "end": "2026-12-16T06:16:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 205
+   "items": 164,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,18 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 24,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 129
   },
   "Investor.id": {
    "via": "google",
-   "items": 157,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 165
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2019,28 +2015,6 @@
    ]
   },
   {
-   "id": "30510dad4699",
-   "title": "Saham Teknologi Asia Terimbas Oracle yang Lampaui Ekspektasi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T06:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130660/saham-teknologi-asia-terimbas-oracle-yang-lampaui-ekspektasi",
-     "title": "Saham Teknologi Asia Terimbas Oracle yang Lampaui Ekspektasi"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T06:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNckowNm9hU0NVaWJxZkxjLUhRcDdRc1k5M2RpZlZ0VDNSekxhMFhLamkwVG83aEpzazJ1WktjOVdMLUR6NE0xQ1JOX3ZIUlQ3Z01ydjIwMk1RUlh4UVZVbHd5SjA3aXl6Um1sQk1kYlc2eDJKdDJZbXZPWUQxOEhhUTI0NnBFM3BoQnRUR0JxcnlNMHF4NGVPM1FNd1JwV2NWSkJnYmxCbjVNNkJHSlBaQVF3?oc=5",
-     "title": "Saham Teknologi Asia Terimbas Oracle yang Lampaui Ekspektasi"
-    }
-   ]
-  },
-  {
    "id": "28fc1ac2ce3b",
    "title": "Bakrie&Brothers (BNBR) Siapkan Private Placement 26,33 Miliar Saham,Ini Penggunaannya",
    "category": "Aksi korporasi",
@@ -3462,6 +3436,22 @@
      "time": "2026-12-15T06:20:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8zb25jMjFMaFRjcTFHZ2dENEF2RlFNZmN2M08tbXFaSU03bFk2MDIxZ1k3UHJ3ZE03ZGNHMlN1QVY4b3JCLUtzclVjVEprelVZTkhN?oc=5",
      "title": "Mustika Ratu (MRAT) Bidik Peluang Bisnis Beauty dan Wellness di 2027"
+    }
+   ]
+  },
+  {
+   "id": "8c3cc51a7d73",
+   "title": "Inflasi IHP AS Naik di November, The Fed Siap Kerek Suku Bunga",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Inflasi IHP Amerika Serikat (AS) menunjukkan kenaikan cukup kuat pada November.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T06:15:08+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130800/inflasi-ihp-as-naik-di-november-the-fed-siap-kerek-suku-bunga",
+     "title": "Inflasi IHP AS Naik di November, The Fed Siap Kerek Suku Bunga"
     }
    ]
   },
