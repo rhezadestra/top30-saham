@@ -1681,6 +1681,8 @@ a.gp-btn { text-decoration: none; }
 .gw-pres-l a:hover { border-color: var(--gp-blue); }
 .gw-pres-l b { font-size: 14px; line-height: 1.35; }
 .gw-pres-l span { font-size: 12.5px; color: var(--gp-t2, inherit); opacity: .85; }
+.gw-pres-x { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 12px 0; font-size: 12.5px; }
+.gw-pres-l .gw-pres-x a { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: var(--gp-blue); text-decoration: none; font-size: 12.5px; }
 .gw-pres-f { margin: 10px 0 0; font-size: 12.5px; color: var(--gp-t2, inherit); }
 .gw-pres-f a { color: var(--gp-blue); }
 .gw-pres .upd-prog { margin: 0 0 10px; }
@@ -6394,20 +6396,31 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     t.textContent = pct + "% · " + (el >= GW_EST ? "taking longer than usual" : "est. " + Math.max(1, Math.round((GW_EST - el) / 60000)) + " min left");
   }
   function gwProgSync() { gwProgTick(); if ($("gw-prog-i") && !gwProgT) gwProgT = setInterval(gwProgTick, 1000); }
-  // Menu Presentations: hanya daftar tautan sumber (IDX dan situs resmi perusahaan), dibuka di tab baru.
+  // Menu Presentations: tautan langsung ke materi public expose / presentasi 12 bulan terakhir dari pengumuman resmi IDX (data/presentasi.json).
+  const GW_PBASE = "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/";
+  let gwPData = null, gwPState = "idle";
+  function gwPLoad() { if (gwPState !== "idle") return; gwPState = "loading"; getJSON("data/presentasi.json").then((d) => { gwPData = d; gwPState = "ready"; gwRender(); }).catch(() => { gwPState = "fail"; gwRender(); }); }
   function gwPres() {
     const tk = gw.sel ? gwGet(gw.sel) : null;
     const head = '<section class="gp-card gw-pres" aria-label="Presentations"><div class="gw-pres-h"><h3 class="gp-ct">Presentations</h3>';
-    if (!tk) return head + '</div><p class="gp-mut">Select a ticker to see links to its company presentations on IDX and the official website.</p></section>';
-    const nm = gwName(tk).replace(/^PT\s+/i, "").replace(/\s+Tbk\.?$/i, "").replace(/\s*\(Persero\)\s*/i, " ").replace(/"/g, "").trim() || tk;
-    const g = (q) => "https://www.google.com/search?q=" + encodeURIComponent(q);
-    const L = [
-      ["IDX · Company profile", "Profile, website and filings of " + tk, "https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/" + tk],
-      ["IDX · Public expose material", "Search idx.co.id for " + tk + " public expose files", g("site:idx.co.id " + tk + " public expose")],
-      ["Official website · Investor presentation", "Search " + nm + " investor presentations", g('"' + nm + '" investor presentation')],
-      ["Official website · Investor relations", "Search " + nm + " investor relations page", g('"' + nm + '" investor relations')]
-    ];
-    return head + '<span class="gw-pres-tk">' + esc(tk) + '</span></div><ul class="gw-pres-l">' + L.map(([t, d, u]) => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(t) + ' ↗</b><span>' + esc(d) + "</span></a></li>").join("") + "</ul></section>";
+    if (!tk) return head + '</div><p class="gp-mut">Select a ticker to see links to its presentation materials from the last 12 months (IDX announcements).</p></section>';
+    gwPLoad();
+    const prof = '<a href="https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/' + esc(tk) + '" target="_blank" rel="noopener noreferrer">Company profile on IDX ↗</a>';
+    if (gwPState === "loading" || gwPState === "idle") return head + '<span class="gw-pres-tk">' + esc(tk) + '</span></div><p class="gp-mut">Loading…</p></section>';
+    if (gwPState === "fail" || !gwPData) return head + '<span class="gw-pres-tk">' + esc(tk) + '</span></div><p class="gp-mut">Presentation links are not available right now.</p></section>';
+    const okP = (u) => typeof u === "string" && /^\d{6}\/[\w\-.]+\.pdf$/i.test(u);
+    const rows = ((gwPData.items || {})[tk] || []).filter((r) => r && Array.isArray(r[2]) && r[2].some(okP));
+    const lbl = (t) => "Public expose materials · " + (String(t).charAt(0) === "I" ? "Incidental" : "Annual") + (String(t).charAt(1) === "1" ? " (revised)" : "");
+    const lnk = (u, txt) => '<a href="' + esc(GW_PBASE + u) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + " ↗</a>";
+    const body = rows.length
+      ? '<ul class="gw-pres-l">' + rows.map((r) => {
+          const deck = r[2].filter(okP), main = (r[3] || []).filter(okP);
+          const extra = deck.slice(1).map((u, i) => lnk(u, "Part " + (i + 2))).concat(main.map((u) => lnk(u, "Cover letter")));
+          return '<li><a href="' + esc(GW_PBASE + deck[0]) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(lbl(r[1])) + ' ↗</b><span>' + esc(fmtDateId(r[0]) + " · IDX · PDF") + "</span></a>" + (extra.length ? '<div class="gw-pres-x">' + extra.join("") + "</div>" : "") + "</li>";
+        }).join("") + "</ul>"
+      : '<p class="gp-mut">' + esc(tk) + " filed no public expose materials on IDX in the last 12 months.</p>";
+    const upd = gwPData.updated ? "Updated " + esc(fmtDateId(gwPData.updated)) + " · " : "";
+    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span></div>" + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Penyampaian Materi Public Expose) · " + prof + "</p></section>";
   }
   function gwBench() {
     const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<span class="gw-bw"><button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + '</span></button><button type="button" class="gw-x" data-gw-del="' + i + '" aria-label="Remove ' + esc(tk) + ' from bench">×</button></span>'; }).join("");
