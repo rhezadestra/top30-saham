@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T13:55:30+07:00",
+ "updated": "2026-12-15T14:01:30+07:00",
  "window": {
-  "start": "2026-12-14T13:55:30+07:00",
-  "end": "2026-12-15T13:55:30+07:00",
+  "start": "2026-12-14T14:01:30+07:00",
+  "end": "2026-12-15T14:01:30+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 254
+   "items": 255
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 116
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 170
+   "items": 105,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1877,22 +1883,6 @@
    ]
   },
   {
-   "id": "164465a2650f",
-   "title": "Gelombang Delisting Menguat di Ujung Tenggat",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-14T14:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQ0hiaUw4VWYxRXRQZEFRMmV2bHVzTEVvbjViMGlVckNzYXhGblVFb1FtaXFyemFJNm01Sk5PUHVMa0YwbFZHTjFHUTlKYjFsZW13cmhmN2x3VC1yV3FrVkt6c0t2Q1h1aTYxcEg1LU4zdDFndnNmbndyM2RSaEFjbzJNTQ?oc=5",
-     "title": "Gelombang Delisting Menguat di Ujung Tenggat"
-    }
-   ]
-  },
-  {
    "id": "04c54f8f20f2",
    "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI",
    "category": "Regulasi",
@@ -2245,6 +2235,24 @@
      "time": "2026-12-14T14:55:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV3lXUlg3c0dYY2FRUjNFa0dHZ0NsOEFacE5HamV0VnhnWVR1LTdETUZncThCOTktZ0lvRlJXVk1QN1ZzS3hoVXNJbks3MTFpRUs2bHMyRHpMbnNCcWNFMUVscTN1LWtyc09neU5nQmQtX1VEMGFTd3N5dmlOYnA2WHhTaVRPVUhNX044U2g4UlJzcnMyaW1JWHNaVFhCcXgwYjhyeU9ZT1VGNmc2Z1ZjZzdSY19XM0JWZkJuTHYtcW5PSmM?oc=5",
      "title": "OJK Pede Modal Ventura Tumbuh Positif di 2027, Intip Sektor Potensialnya"
+    }
+   ]
+  },
+  {
+   "id": "41f2e24bb39a",
+   "title": "Hetzer Medical (MEDS) Raih Fasilitas Kredit Rp 10 Miliar, Ini Rencana Penggunaannya",
+   "category": "Kinerja",
+   "tickers": [
+    "MEDS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T13:52:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcVBPQU9zeEFiVjNyV2NtanppalJvNkVvWDR1eDVhaEVWRUFMNGE5VWNHalEwa2l5SzZqNUI1aVlkLV9JQ3pvRlB5eUFGV2EtbGl6eVJzVFlzaUdEQzNYS0QtTThQeGhVVGJkekgxM0l4bjJCZzFEM3d6T2dUeWdJM2lKWndSblY1SUEyZEtNUEI1UGMzdzc3ZGJPVTk1aUJhVWVqX2E5b1MwVWRzclktT2E0aEdNa0HSAa8BQVVfeXFMUFFHX0N2a204a2FXR2V0elVVeldRa0xsTnNscXFTcHJCcTB4WkF2bENaUEJYUVVYNXYyUVdodDRCVmFVSXlfTnlueU52Zi1iWEhoYk9NanoyTEFvaEswRDRfamJlY2ZCRXFuZUtoc01oWkJqY2VHUlFicG4zY3I1ZUJxN21LeUpyQ00zcHBUdWlrVVRXLUxfRUN3X2FwZ0xJYVNQc3FfNjA2X2dYaGlKSQ?oc=5",
+     "title": "Hetzer Medical (MEDS) Raih Fasilitas Kredit Rp 10 Miliar, Ini Rencana Penggunaannya"
     }
    ]
   },
