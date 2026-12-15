@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-15T11:29:11+07:00",
+ "updated": "2026-12-15T11:32:11+07:00",
  "window": {
-  "start": "2026-12-14T11:29:11+07:00",
-  "end": "2026-12-15T11:29:11+07:00",
+  "start": "2026-12-14T11:32:11+07:00",
+  "end": "2026-12-15T11:32:11+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 251
+   "items": 250
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 65
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 67,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 107
+   "items": 109
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 167
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -301,6 +304,12 @@
      "title": "IPO Andalan Artha Primanusa (ANDA) Oversubscribed 130,48 Kali, Siap Melantai di BEI Hari Ini"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-15T06:06:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZ3AtcXNTZ01KQ1hpVEE5ODE5bVN4Z2xLWENsWDF1SnVhSFotM21rMmhSYVVtSjE0MllXcU9tcXFJWHZQMnBqM0VaLU04eWFyOWxiY24yRUxnNy0wMUU5bFdwNXhCYTVnRE13Y1paRzRQcWpCTndiTzRGdmxUYnU4NERDay1GWDlmb1pGbk1XNHdrTE5HUzNHYXMwMzFLMW1BbWFfQnZqR05LQ1pBSGlaV1FNenA2elFyOE5hdU1LSWZwVVBFN1HSAcsBQVVfeXFMUHRYZ2pLaHpjaVBfRHJ3UURNNjJodlFiX3hOcXBtdkIwLXJIdm5ZdzljZlJDaERUbmJ5NUJVcTVHczlOeVhGeUxJa1pod0JMd2pxc3RUd0owQUNUaW43bV9LdUxrVWVDOFVpUXpnTFB3MmtFRi1qR0x2NVJyc2dtRkFaWlN2R3pLNVdSek4xWWhhRDR2RWRQX0lfVzQzcW9kMmVlQVhTX3JlMmdJU1ZQNG1CXzQ0Ym9TQ3NvajNaWUZyekhhcXUtejE3VGc?oc=5",
+     "title": "IPO Andalan Artha Primanusa (ANDA) Oversubscribed 130,48 Kali, Siap Melantai di BEI Hari Ini"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-15T07:11:32+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYnFNeUViaVIyY1I1dWJxRTRBbVlSMkVmUGRGQ0d1a0kwbGlBY0c1WS15N3RYMVJRQXlMUGJZdGtia3h1ZElOSmN0TWNkM0w0V3pLZmZBQkdBMDBnNDhEaFA2dlh1UGlkOWVicmxQWndWQlc4MlV4dmhia1JVc3d5elFfVnpab1BkejROelVxTjZvenN6SURncWMzc2U4ZS1TaXo1MnRlZkJjWUJsSHEwSFFkTdIBqwFBVV95cUxPVXEwbG5DeUxBWGZLTGFJdkVIS3pocHlCQjVKRG1hZGxPUHhIREpJZWhCRVQxbzBKaFZpZTljc3NHUzlDNFFNM2NzejNkRHlPUEhMRzdEaXN1N0J0cXByUmVQOVRRUXdObF8zUEFMTUtxOGpHYVRyajJwTEM0amluOXlvWjZLclV4c0k4YjhvdWFjTzNKVG96MG5JLUlMNThscEdHUGY0MWprTDA?oc=5",
@@ -344,8 +353,20 @@
     },
     {
      "media": "IDX Channel",
+     "time": "2026-12-15T09:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPekx2VE9JMkFjc3FtY3F3VmxQNTh5QzBZbjBfLURxNTJWS2lzbjZZRWQ5bHhISlcyVnJNNUdpS0JfbGJDU1U3UWhmMEtXLS0xQzZ6M1VsWTJSNVhDWGdTNUhhaV81OGF1eTRYUmJDZ2FLSC1EWVdaM0xUT0RyNFVQQmp5OGVtUEZoNHo4cEU2MUNtRWRFQ0NaM0RQVW9TMXo3ZXlfUVM3TFhfaDJvd1HSAbMBQVVfeXFMUEJqREJkX194T0o2Mk1velJ0cEdQQ0pNcTJhUXRrUnFudjhTck5oVjg3bXpEMVJVVHJvcWVOZVZqX0pwNDJXS3B5ZmZqNkZTSGdZV2h0SW1zUTZzNFBCZW1NZGdBTnprUmJid3pxYkIwbXdVam5RZFJBV2JVQlNFS3ZUdkFzN0NPNWRMTXNoX0s0VmtaOGJLcXBBVnFVM0tIelJrV0dzWEg2bGlyMUszNm1QWjA?oc=5",
+     "title": "Listing Perdana, Saham Andalan Artha (ANDA) Melonjak 34,39 Persen ke Rp254"
+    },
+    {
+     "media": "IDX Channel",
      "time": "2026-12-15T10:05:00+07:00",
      "url": "https://www.idxchannel.com/market-news/anda-bidik-ekspansi-bisnis-jasa-pertambangan-usai-raih-dana-ipo-rp31676-miliar",
+     "title": "ANDA Bidik Ekspansi Bisnis Jasa Pertambangan Usai Raih Dana IPO Rp316,76 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T10:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQTjZ5WHhpMkxnV01TRkJZNWNQM2ZDNks4V2piR0pOZ3dEWlpKdVcwSlUzX25aMVRsZXdVSVdsVjNENXFPZTE2Nmd2Q2xleElGSlJGRGZ5c2M3NE55TDNHS25NQkZTUkl0by1JbklhTVpvQU1xR1NWWmJ3OVhBN3BYdFpoclRiRTA0MkRpOUQyNkhlUzFpM2dDM2JpdzdyN0xhRjZtYWc0dlh6MDF6Z2F1dHRmNjlBZDFB0gG-AUFVX3lxTE84SGgyb3B4a05uNG9PVlM2NjAzTGxxZFlBbHNTaGYyUW5LekFremFiOWZudGY4UWQwRTZ1eDNsb3pSSUs5aWhwQVRyUDZKUVpyN2VRRE84M1RGVkdRQzhBcXR2SFZTUzNiY2pTbDFQNzdWYWY3RmxJLVdZYnBLeFRyZTZPUDEtVFZ5NW5xNk9xLTRsZmZsb1lkQ2RVOE9wX2VsQzMtcTZWV1ZfZU92QnNBaTF1TF9NOVhzYW1oWHc?oc=5",
      "title": "ANDA Bidik Ekspansi Bisnis Jasa Pertambangan Usai Raih Dana IPO Rp316,76 Miliar"
     },
     {
@@ -443,6 +464,12 @@
      "title": "Roda Vivatex (RDTX) Bayarkan Dividen Interim Awal 2027"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-15T09:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQXJMZU9nRGFHeFh6R1FQcGlyVkp2a3VJWE8xbjkxY3JRUVMyMWgyV21JRlVyT01kNzVCeEJpd21rZy1TRDVuWWUxLTZJZWdrV3JoTVZ0Y083d29RY0YzOGM3SFlUczdERFJYd25ueUFrX3dNeUUwdWZLeHVrSy1Hb2ZHRi1BVWxHQkZldkRVX1ZlclZndWfSAZsBQVVfeXFMTnZfQWtWVGU4NjBrU1oyX243dXBLYUlMbWM4QUU1N010ZlVvYXhnT1ZhMHFHLUM2VWh4Q2VzMFNHSEtWQk9KMDR6S0o0ZE9idVhXMmV5RHA1QmdQVGlOaVRMX25nd0ZqTkVUVmxCcktGOHNpZzZHMXpRdnRRM2NoTzI3ekdDMHotRGhQTDZjSF9PSlh0ckNOWjhBeDg?oc=5",
+     "title": "Roda Vivatex (RDTX) Bayarkan Dividen Interim Awal 2027"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-15T10:05:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUXFNcnB1dkl1TWhTSjlFZjhoX0pKekpyRUMwLUlSUnY0S01xemJ6NXYtelFfMHNJd3dZRkpoV3d6TDJVTmlQSkhGN1pJQWJuU094V1hSSFJpRXJTTXZjVEl3dXRja2h3YlVpa3AyeUgzOW41SHNtamVMaGhudHVQQ0U2Zk5GZVE2a2pBRzRuZVdyYWJGZkJrd2pLYUNfczBNM1pCZktSQlo1QVhmc2Jia9IBqAFBVV95cUxQTUhCeVFnTkpRbzhYc25GQVZaLVdYYlJMc1FoeG9jY1RPcUhFQXdGMndKcUtHQ0VRbkM0cjJ1MWc3SlAyb2RyUHpLZVF2NE96Z09wWHJFVUhsUXF5T2FyMUt2bzN5UFd6dU1hRlZvNUtid2dTV3RIMUFHMXF2TGFVdHZiczRSY282NFlUWlV2UGFnRmJRRG01X19kVDI3YzZfMFR2MW5Zb1U?oc=5",
@@ -482,6 +509,12 @@
      "media": "IDX Channel",
      "time": "2026-12-15T10:22:00+07:00",
      "url": "https://www.idxchannel.com/market-news/pemerintah-dukung-investasi-chandra-asri-tpia-rp15-triliun-untuk-hilirisasi-industri-kimia",
+     "title": "Pemerintah Dukung Investasi Chandra Asri (TPIA) Rp15 Triliun untuk Hilirisasi Industri Kimia"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T10:22:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPcjZFYmpRMlBlVHZ4MzZDUVQ4M2JMWlRpXzVvU0dRMHluM2dpZTEzOENkYlJoZFV5ektQNzJrcWplLXJGMTBzTFNaYTRGVkpqRDF4MWQ5ckh2NjZkeVdBTTNuZ2d4eUt4czZrUk5YN2x2dVhyNU9GUHdJaDExb29CekpaYlNXM0V2OGQ2OTV5dlQ5T3AzeUZMNEZvMlY4QjZvNFNESFp6YzNLRDhMSzFJOGpxanNrSmUwNngwdEdYdWFmZHlUdVUwRNIBzgFBVV95cUxPWXhaV29ZLTZqMUNCaWZraU90YkZfLWpmbm9la1VSajhaN2hUQW9hSFVOQ1BKbUExVHdVNXd3dnhPeWtMNUpEUWtyTE0xTEQ4MFdBSGhacFZnNHJ4R3Qzb3hOVGpjLVd5cDNqTVZRM3ZUTmtYb3dqSDN3dV9OOGMzczJWTS1zOTAxcHFmRk9UdXpWQkR1OWw4SnVfTkZjbzhlc3UzWFdNb3ZiUS1JZkJCYWktenlrelNoUU1uc3NGRWoxOUVUdVo3MEtrSVJnZw?oc=5",
      "title": "Pemerintah Dukung Investasi Chandra Asri (TPIA) Rp15 Triliun untuk Hilirisasi Industri Kimia"
     }
    ]
@@ -561,6 +594,12 @@
      "time": "2026-12-14T13:13:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOa0JLUlRUeGVLVE1WVElkZm9pNHBrengyLTQxVUh4eHlpblI5ZUo0dFI3R1NXaXlMTFlpMzhSaENjNk5BcFVld3VxM19QMU1WRmJOb2tCdW9TM2l6b255OTNZazJUd2pSUUNsM1pMZUUwWEVDOU54QzZoUWFhRjY2Y0RzZTF6Nk1zQk9zTk9YZjd6THc4cExMU29MVExlZ2I1T2xqTUpKQlhHMTND0gGyAUFVX3lxTE5iT01kYTZDQU41Tkw5bEpkMV9wc2FjNm9kYUlJdm9LMUJFTUgwbll1bnk0OEtVQXBLUzJWNEU1UEloY1ZNZ0NJdVRRdEloZHQ2QmdWOHAzMEpWdXdVRnpVaDRPaUpJWnhSd1BGa1FGdmlxOHRjNU5jcWdQeVh4VHlON05tdGZPNWhFNGk1OFdOdkw4VXdiNE9SUmdoZTlIODdxWkhMUVZQd20zcERRam5Ha3c?oc=5",
      "title": "Fitch Pasang Rating Watch Negative ke Anak Usaha DOID, Ini Penyebabnya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T13:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOaEVUZ0lXUjRWQnRHSWU5c0JqWlBXQld1MXNBVEtoUnduekI0Tm9WbExhLUFBQ1hYS0VOT1ZQV21BdHZxYTVPaG1leXM2QVJ4aUI3UzJCLVBuYWdkd05RQTNnb0R2YzZVMDczTWpYTTgwYnB2Tnl2N3dtc2N5cTk4S21iNDlfdkhBZ3liZi1QUHg4NndiMExCaDVSUmdlSVpZdDFkYnduME1MaXIzSlJEQ3ln0gGyAUFVX3lxTE5iT01kYTZDQU41Tkw5bEpkMV9wc2FjNm9kYUlJdm9LMUJFTUgwbll1bnk0OEtVQXBLUzJWNEU1UEloY1ZNZ0NJdVRRdEloZHQ2QmdWOHAzMEpWdXdVRnpVaDRPaUpJWnhSd1BGa1FGdmlxOHRjNU5jcWdQeVh4VHlON05tdGZPNWhFNGk1OFdOdkw4VXdiNE9SUmdoZTlIODdxWkhMUVZQd20zcERRam5Ha3c?oc=5",
+     "title": "Fitch Pasang Rating Watch Negative ke Anak Usaha DOID, Ini Penyebabnya"
     }
    ]
   },
@@ -597,6 +636,36 @@
      "time": "2026-12-15T07:06:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNb0FNWTdKd3BqSVNGRkpFX0Jnd3VjcXRsU0hWRjJheXRtLXFIa3A3VG43VUNzaVJqQ0I3MFZoa3NENjF2dXN0WkZXNlVFcGdNSEs2WHpDYWsyMmpaeng2a0NiTDV5OU5RdXR5eG8wd0FXaTVlcjF2VjJfOERBbXBKOUg0N2dLTGJYSHlHRg?oc=5",
      "title": "Perkuat Logistik Maritim, PJHB Luncurkan Kapal Baru"
+    }
+   ]
+  },
+  {
+   "id": "87b1d97f6fa4",
+   "title": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float",
+   "category": "Regulasi",
+   "tickers": [
+    "ANJT"
+   ],
+   "summary": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float (Foto: dok ANJT)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T08:15:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/anjt-siapkan-tiga-skenario-penuhi-aturan-free-float",
+     "title": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T08:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcjlGYVVDVzNKbHVxaFRKNHFpY0VyWmdnYmJ1N2t0TW5PRExlZnNnLVNYUFZITUFqWTVuMjEySWVpbE9FVk1HQ0pYX1JfdU1TY0ViaGpid0Vpbi0wZWstNWZ0OWFzb1FYT3VEaUZ4N080Nzczbl9QeHh0SWJvV3pCaUpFYzlpUUwtZ21oM3RUMTRHQXlH0gGaAUFVX3lxTE1wSHlRejJXcXp5ampYbld1RTlxVXA2by1PU29zMlQzeG9nS3dLU3EyUDZOVUR1Szgxa20xUVZjMUE0QU5CZFI2N3F1SXBPemVSUDk4LUtxb3pDOE4ySVNrOXJwVnJjRml3dHZ1NGdSZk4xS2dLeFlpRDhwNzBXajhtNzdTZzNsZGFfYVkxNkVDaEVDSHdSRkVMWFE?oc=5",
+     "title": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T11:07:18+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUE9GLWZ5UUVBR1lPS2pYYlpCODBmTXdYY3NFT0NXbERBUEp0M0hwX0E2NnZKZVFMdE5VcHNMNEpYUEJfVUxfSkVHNW5zc2taV0c1QmNoQk5qMjg3cVU3bktpNG1PX1VwdzZGajJkMTREYmJEbkZDWC1pTHpnZU5URlhKY0NhWk1jWTlPWVE0ZTVkaUZJ?oc=5",
+     "title": "ANJT Siapkan 3 Skenario Guna Penuhi Aturan Free Float 15%"
     }
    ]
   },
@@ -649,30 +718,6 @@
      "time": "2026-12-15T04:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbmpVZDBiOHBJbDdqbnl6QWg3M2R4aTNmaC1HUERPMjB6bGNZMl9xNXJnSy1GZlpsNnM1N1FfckZYRUJoS1g5V0I3aUZDSWNSQkFSUlZoTkpCeERkcG43eFVlZlJvb1U4OWlpOEJUbHNWcnNNOF9jREd4SXJJSDEwbkhxWUZDcGFDOEI3NkdaLUllbUdqQW9QdXVFMWdFeHNOYWxtbFVReERXMTd6X1hIdWhMTDVPRVdNQnFNbDFnd1lzV3hHTGZPQm9jWQ?oc=5",
      "title": "RUPSLB Bank Grup Salim Bank Ina (BINA) Setujui Private Placement 350 Juta Saham"
-    }
-   ]
-  },
-  {
-   "id": "87b1d97f6fa4",
-   "title": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float",
-   "category": "Regulasi",
-   "tickers": [
-    "ANJT"
-   ],
-   "summary": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float (Foto: dok ANJT)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T08:15:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/anjt-siapkan-tiga-skenario-penuhi-aturan-free-float",
-     "title": "ANJT Siapkan Tiga Skenario Penuhi Aturan Free Float"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T11:07:18+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUE9GLWZ5UUVBR1lPS2pYYlpCODBmTXdYY3NFT0NXbERBUEp0M0hwX0E2NnZKZVFMdE5VcHNMNEpYUEJfVUxfSkVHNW5zc2taV0c1QmNoQk5qMjg3cVU3bktpNG1PX1VwdzZGajJkMTREYmJEbkZDWC1pTHpnZU5URlhKY0NhWk1jWTlPWVE0ZTVkaUZJ?oc=5",
-     "title": "ANJT Siapkan 3 Skenario Guna Penuhi Aturan Free Float 15%"
     }
    ]
   },
@@ -854,6 +899,34 @@
    ]
   },
   {
+   "id": "7563bf047ea2",
+   "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T19:07:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/anabatic-bukukan-pendapatan-rp760-triliun-hingga-kuartal-iii-2026-bisnis-ai-jadi-target-ke-depan",
+     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T19:07:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWFFpRXBqbDg0N2IycTRRTDU1bVJ3T3A5VjNWYnZJYTV0NGo0WjA2Zlo5ZURmWkpqQng0X01MMWxURkJNOWlLczFiR010OFVVN0tnZERMLXNyRmxMckdERS1rVW1RaWRfTE00MUV2anZ4bk5xVWhpU29JNGpmbW5ibEd4MnVaS0J0UEduVVdTRzdPMUdNNjFvbDBaSDZpSzlQZ1F4VEpoTkRJemg2cUJINWdVdnhPcmdtbTBvbTBjRFc3LWQ1S3diQTdZVUNacGdL0gHWAUFVX3lxTE9PUE9sYUhYV3AxUXVNQll5QVAzZE1mZU5hdEFUalVCZTJ3X0FBbTBRallHN3c5Y0JVZ21QWXhyNnZOQzRMSU94MnFPWU9LNy1LcW52UkhxTWRkWFhQWnhNMEc3S2JCUlZVbDU2cWRRSUt0ZUhvYkk4V3EtY083eEM3eTd4a0NJQ2tzb25QWUVXR0d1STZGTTNBRnkzc28tRjBTOFZXbE1IdF9FeWl2QTJINUZMQ3k5SlBaUlVvUkwzcWt6TTZUdVNrNEFXX3NSdEtZUktJQ3c?oc=5",
+     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-14T19:07:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPZTRVbmtkdmlObGtyc2VsR2V3bEV1aFVaR1VhVkdTSkh6R2VWazJxbjhtOTYwc0xvZDA0emtBYlJDLTBUSUlxakZELXhDeWtSSGIxcWRUMnZlaW5pcm95OC0waFgxbDQySy1UNXJzTFd1S0k3dTRFUHJuSnRhWWdiVDI3c3ZXWG1SbTlKTzF4R2lMaTliWHJkV1hubE5RS29zNUJEWFlyRnZseXBZeC1mekVjeExHTnp0MXpmcElBZDVmbE81NEJWRUNSSFdCTDdvdExxME5n?oc=5",
+     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+    }
+   ]
+  },
+  {
    "id": "817996a72c45",
    "title": "Pendapatan Negara Capai Rp2.919 Triliun hingga November, PNBP Lampaui Target",
    "category": "Kinerja",
@@ -934,6 +1007,52 @@
      "time": "2026-12-14T11:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeUQ2bUNHQWpZcGJncXN6dF9ockZrU0tTSGN2dWZnNGNyUnAxTHJSd3QzNE9Xd2xCdlpVaEVldEM0dlNKWWtFc2VDVkxjaFVVREtlYnNLVllRd3paR1RnNnZwT0ZEZDd5Zk1YLUJYdUFVX3o5X1o4UGxSczBxbWZlREdhdmlkRU80UjVaTk9SSnFvSW56MWZEVi1QMUJmczFrUDY2NVVuYS12S1Qwdlh4ODRzY0szUVpN?oc=5",
      "title": "Suplai Bijih Nikel ke Smelter Bisa Defisit Efek RKAB 2027 Ditebas"
+    }
+   ]
+  },
+  {
+   "id": "d8f37131e8a2",
+   "title": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PACK"
+   ],
+   "summary": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak (Foto: Getty Images)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T07:47:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/pack-tambah-kegiatan-perdagangan-nikel-incar-pendapatan-di-luar-dividen-anak",
+     "title": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T07:47:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYkk2Zk9FVTFmU1M2bzFZdnFxdVRwV0dMQmhsUUFEeGVjREF6YzhZc2IwQ0dqQjRaYnBjaEN3bU1fWUFxX2dqcFdKeThDNjJWekFYZ3owUjNONU8wb2Flazg0aHVOM3NPQ0hfVWNUSlFKYTRZb2hqeHk5WHd0U2FMSlV0QS1ydGl3V0E3aUtma1l4UzEzLWw3T0xqcHBZZzNESTgydFVRMUZLNExIS2U2djNMZ2d1UdIBuwFBVV95cUxNeEQ0SDY3Tnlybzd0NUE4OG14US1mTTN1dmtFNDczQXd4bkY3ZTZiRWlKcGJXNnBXcXVJMXBtczRUXzdnczd6bjktSEtxeWhZeTBHcUFIQUhEWGJqR1JCWHdnMklNVERsTkNleDRuNVhvMnlYQ2FkdEttUHlTRlRMSmhRVnNLRU4zQ2Rsd3hxT2liZlhvRmFCSVFCOU1sYWFPa29Dc0ZoejJVWWRPYUxMRkZBekk0bG94c2pN?oc=5",
+     "title": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak"
+    }
+   ]
+  },
+  {
+   "id": "be90db287b73",
+   "title": "Cek Rekening, TOTO-MLBI Cairkan Dividen Interim Hari Ini",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Cek Rekening, TOTO-MLBI Cairkan Dividen Interim Hari Ini (Foto: dok Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T07:16:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/cek-rekening-toto-mlbi-cairkan-dividen-interim-hari-ini",
+     "title": "Cek Rekening, TOTO-MLBI Cairkan Dividen Interim Hari Ini"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T07:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPb0pUa2ZHT2gtazh0Y1M0TFNiQVh6WUZlZXdwY3dTREVZUFBadGZFbFJ6b3hWZXRFUjFKWVRnOVBWYzdDWUxwczBqeU1SREVlbWVpX0oxX3BweWNUWWY3eVdpSzV2SHVDaVBJTmd4YV9xUGhnaDh4SHZ0RmFaTHZfZEhfcVZRT1E4aWpLbzctTl9qTDlDa0dsMGZn0gGfAUFVX3lxTE9EU2RJZ1NwaEZKY1dOSmJTRlNLMGpOVWtQUTVxRnFENEZOVlNnNE14NGR4UDJHam5LdHgtbFFXVVVQd0hXeVA3QU5penFtSmRpTFI0RDluc1lKR2F3ZHQyRDJlb2JkQWpqTXNySEd0SWRnWl83ZXhoR3RMdkNkdGdObzlTTkdRM3o5QVZWeGRSakdKRjQ0Y0lsamFLQV9VWQ?oc=5",
+     "title": "Cek Rekening, TOTO-MLBI Cairkan Dividen Interim Hari Ini"
     }
    ]
   },
@@ -1074,6 +1193,28 @@
    ]
   },
   {
+   "id": "edd5e93a340d",
+   "title": "Harga Tembaga, Nikel, dan Timah Diproyeksi Melemah di 2027, Intip Dampaknya ke Emiten",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Harga Tembaga, Nikel, dan Timah Diproyeksi Melemah di 2027, Intip Dampaknya ke Emiten. (Foto: iStock)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T10:08:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-tembaga-nikel-dan-timah-diproyeksi-melemah-di-2027-intip-dampaknya-ke-emiten",
+     "title": "Harga Tembaga, Nikel, dan Timah Diproyeksi Melemah di 2027, Intip Dampaknya ke Emiten"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T10:08:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUXBCZXVJcHkxWUt0N2ZKVjJtZkFweUtRVE1XbzV1enFwUzNUaTFPUDJSTkhWMUxyeEd4ZTBVenVFVGQ0TG9CejBWX004QU9zb3VuWDhIMnRRdHBEQUUzV3M5YXhpaURQa2RMUzYxNTVDSlAxUTdWY2w3bzJ4LWpOekZNTUJaSlR4MmUyZkVHX0JDcG1ZTmdUZjktMVVFVE91MVVhaFp6QWtDNm1HVTZ5ZWhRZjRmTVdFaGh4OEh30gHDAUFVX3lxTE10MWs3ZFlENzFPTVY1V1ZFQ0hqRW5FcG16d0p3LUUtc0tDV0d4SDBnWXkzOS1remFRME5mRkZ0OHpzM1ZZZ3JtSWtFaXYyVkNVU0d4aFdXNm1KQ0RvRmUzQlJPdEpqLUVFT2Y4NHVZd0dneWkzTHV3czViOUNlWHZ1d1ZFQjdza3NERGhqSkIwWlRfakdIZUYtY1AwNERvaWJYd1BtRmZLWWdDYV9QU2lOSTgzU3M1YW91UVVldkFhaFNkOA?oc=5",
+     "title": "Harga Tembaga, Nikel, dan Timah Diproyeksi Melemah di 2027, Intip Dampaknya ke Emiten"
+    }
+   ]
+  },
+  {
    "id": "d5fa087f794f",
    "title": "Mustika Ratu (MRAT) Bidik Peluang Bisnis Beauty dan Wellness di 2027",
    "category": "Kinerja",
@@ -1098,24 +1239,26 @@
    ]
   },
   {
-   "id": "7563bf047ea2",
-   "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan",
+   "id": "f8bea728daee",
+   "title": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara",
    "category": "Kinerja",
-   "tickers": [],
-   "summary": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan. Foto: iNews Media Group.",
+   "tickers": [
+    "ATIC"
+   ],
+   "summary": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara. (Foto Istimewa)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-14T19:07:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/anabatic-bukukan-pendapatan-rp760-triliun-hingga-kuartal-iii-2026-bisnis-ai-jadi-target-ke-depan",
-     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+     "time": "2026-12-15T05:05:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/anabatic-atic-sebut-serangan-siber-berbasis-ai-kian-berbahaya-tak-kenal-batas-negara",
+     "title": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-14T19:07:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWFFpRXBqbDg0N2IycTRRTDU1bVJ3T3A5VjNWYnZJYTV0NGo0WjA2Zlo5ZURmWkpqQng0X01MMWxURkJNOWlLczFiR010OFVVN0tnZERMLXNyRmxMckdERS1rVW1RaWRfTE00MUV2anZ4bk5xVWhpU29JNGpmbW5ibEd4MnVaS0J0UEduVVdTRzdPMUdNNjFvbDBaSDZpSzlQZ1F4VEpoTkRJemg2cUJINWdVdnhPcmdtbTBvbTBjRFc3LWQ1S3diQTdZVUNacGdL0gHWAUFVX3lxTE9PUE9sYUhYV3AxUXVNQll5QVAzZE1mZU5hdEFUalVCZTJ3X0FBbTBRallHN3c5Y0JVZ21QWXhyNnZOQzRMSU94MnFPWU9LNy1LcW52UkhxTWRkWFhQWnhNMEc3S2JCUlZVbDU2cWRRSUt0ZUhvYkk4V3EtY083eEM3eTd4a0NJQ2tzb25QWUVXR0d1STZGTTNBRnkzc28tRjBTOFZXbE1IdF9FeWl2QTJINUZMQ3k5SlBaUlVvUkwzcWt6TTZUdVNrNEFXX3NSdEtZUktJQ3c?oc=5",
-     "title": "Anabatic Bukukan Pendapatan Rp7,60 Triliun hingga Kuartal III-2026, Bisnis AI Jadi Target ke Depan"
+     "time": "2026-12-15T05:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRzdNRWNYYUtXQ0E1WFdObUVPUGJkbkQtUTNVVURzM1FjeEJQcVphUkdXRlphMmRsb3dGdkctYnR5RTg1eHFnVWdsZzdSNHJxbWgyaWl3Uzk1RVZNNFNnai1DV3ZpVDAtWTcwMVZkSGs0cjBzenF3S0ExSzBPZ0JPSFBCZDlPbGlGamh4TjdIQTk5NGVRU0ZlZ2x6NVpGWW9IbFp5SDZYOVk3bndNT0pURWdlbEJlMjQ2emQ3Mjk2RkTSAcYBQVVfeXFMTzZicW44b1dxRGcxOVdsZU1zSk9xN0F5TjNwLTVncXhoX3BlRWtUbks3U2UtYkVONlpFNHFzcUgwVnJoR0NwaklwV1lEWV9oTFZXc2VEMkx3bGkyWnppQ05GQ2dWZldqRG94SGt6VnVwdmlaaGkxcC1Id2ZLeERGRHhPWXhnVEF0a2xlWHV2WGx6cGFyaXQySXpSOFFUNHN5NmdTeFlsQkFvMHNOYmNpRURUSnd2TXZIM1lpaDFLTVplMHRzNWFB?oc=5",
+     "title": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara"
     }
    ]
   },
@@ -1248,6 +1391,28 @@
      "time": "2026-12-15T06:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZ3JyNFYyWEdDX0l2WFZRZnFnNmF6YkppMGdwQVI5U0U1MENxY1Z3WmxmTmpTZ2VsTDJSdUJFSG5rWmc0STZUODloUlpIN2lRMC0tX0o0anpGaWFHUnAwdlN2aDNraFVCaHRhZWlCS2lMSjNHdG92aC1lUlZFNmxxN0NwdjBfemJramJ1c01PLWtfd1QzSlBYUmRHUXFJcDJ4Z0hvS05hdFdrUGVlWW5rRWszNGhfUFk?oc=5",
      "title": "Trump dan Xi Jinping Adu Argumen soal Tarif di Panggung KTT G-20 - Global"
+    }
+   ]
+  },
+  {
+   "id": "b02ea25a0828",
+   "title": "Mengintip Prospek Saham Nikel di 2027, Pemangkasan Kuota RKAB Jadi Katalis",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Mengintip Prospek Saham Nikel di 2027, Pemangkasan Kuota RKAB Jadi Katalis. (Foto: Shutterstock)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T06:29:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mengintip-prospek-saham-nikel-di-2027-pemangkasan-kuota-rkab-jadi-katalis",
+     "title": "Mengintip Prospek Saham Nikel di 2027, Pemangkasan Kuota RKAB Jadi Katalis"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T06:29:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYXJmTG92Zm5veHVLRVJJRW5uNUp0NlA1RmF0WnFUdzFuVVh1ZXV6cFhJUE9odVpxMS1GREhod0lfN3Z4TjZkSlJvTmk0RFc1ZE9MN0laV3BidWRXUUlUR0VfdG50YklwenN3UkFvVTcyMUJFTS0tZGtUWmg2MXZwQlVHQjB3ckNOTWxCbHY5WXVpVEZ6WHBMdTFibXVBYmxCM0R6OTUyQ3lnRlp2Z3VGNnZR0gG3AUFVX3lxTE5VVzc0M1Q1RFMzSmVSQjVYSHdURVlaZGwzV2ZkVnJUYnFVT1JsMTgtY3JHLTI2VlBMRW1yR2tLa2oweDBXc3FWOHc1Zkh6S0h4amdkSi04LXlxRzVDbzhfSF9nSzVYTmNXWkJLRW8tVVBBQ1R0VklqRDdjTWVLNy1pQ3J2UFMtM2ZRRUkwaHk1NHhQdnZvTEJJbFp4THA3NlBfQXQ0bU5GU2NLT3ozNHlMeGw2cUsxYw?oc=5",
+     "title": "Mengintip Prospek Saham Nikel di 2027, Pemangkasan Kuota RKAB Jadi Katalis"
     }
    ]
   },
@@ -1588,24 +1753,6 @@
    ]
   },
   {
-   "id": "d8f37131e8a2",
-   "title": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PACK"
-   ],
-   "summary": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak (Foto: Getty Images)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T07:47:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/pack-tambah-kegiatan-perdagangan-nikel-incar-pendapatan-di-luar-dividen-anak",
-     "title": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak"
-    }
-   ]
-  },
-  {
    "id": "576a872d89ff",
    "title": "Pinjaman Online Diprediksi Ramai Saat Nataru, OJK Ingatkan Risiko Ini",
    "category": "Aksi korporasi",
@@ -1618,22 +1765,6 @@
      "time": "2026-12-15T07:20:05+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261215064050-17-794162/pinjaman-online-diprediksi-ramai-saat-nataru-ojk-ingatkan-risiko-ini",
      "title": "Pinjaman Online Diprediksi Ramai Saat Nataru, OJK Ingatkan Risiko Ini"
-    }
-   ]
-  },
-  {
-   "id": "be90db287b73",
-   "title": "Cek Rekening, TOTO-MLBI Cairkan Dividen Interim Hari Ini",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Cek Rekening, TOTO-MLBI Cairkan Dividen Interim Hari Ini (Foto: dok Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T07:16:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/cek-rekening-toto-mlbi-cairkan-dividen-interim-hari-ini",
-     "title": "Cek Rekening, TOTO-MLBI Cairkan Dividen Interim Hari Ini"
     }
    ]
   },
@@ -2312,22 +2443,6 @@
    ]
   },
   {
-   "id": "edd5e93a340d",
-   "title": "Harga Tembaga, Nikel, dan Timah Diproyeksi Melemah di 2027, Intip Dampaknya ke Emiten",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Harga Tembaga, Nikel, dan Timah Diproyeksi Melemah di 2027, Intip Dampaknya ke Emiten. (Foto: iStock)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T10:08:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-tembaga-nikel-dan-timah-diproyeksi-melemah-di-2027-intip-dampaknya-ke-emiten",
-     "title": "Harga Tembaga, Nikel, dan Timah Diproyeksi Melemah di 2027, Intip Dampaknya ke Emiten"
-    }
-   ]
-  },
-  {
    "id": "3846200acfe9",
    "title": "Lapangan Migas Manpatu Berproduksi Lebih Awal",
    "category": "Kinerja",
@@ -2548,24 +2663,6 @@
      "time": "2026-12-15T05:20:06+07:00",
      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1TdGQ5WGZ1bEhuRm5mN0hETHdRYTFpUVpZQk9uNWlvVTktQWRIc0pvdjhYSVNHSl9HdjJpYzNiRWFyREozTENJSXNSb3ZzMXdfazlWVUdUUF9Od0ZXX1QzdjlvV0Fra2ZqNmpuV3p3?oc=5",
      "title": "net interest margin bank"
-    }
-   ]
-  },
-  {
-   "id": "f8bea728daee",
-   "title": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara",
-   "category": "Kinerja",
-   "tickers": [
-    "ATIC"
-   ],
-   "summary": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T05:05:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/anabatic-atic-sebut-serangan-siber-berbasis-ai-kian-berbahaya-tak-kenal-batas-negara",
-     "title": "Anabatic (ATIC) Sebut Serangan Siber Berbasis AI Kian Berbahaya, Tak Kenal Batas Negara"
     }
    ]
   },
@@ -3084,6 +3181,22 @@
    ]
   },
   {
+   "id": "ce9262bf698c",
+   "title": "Bursa Asia Melemah, Kekhawatiran AI Bubble Kembali Tekan Saham Teknologi",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T09:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbk9jY0RwQWpCMWVaZDlwUUFidHdCbG1JaDZfLTYwM3RLNm03YlJhUGlqelYyektuSmZPZ0pXRWd3R3Q2cHZwX0hURmxXeDQ1UmwxSmhPeG5YUGdkSGQ5eFFWSFB2c1RyQ3NYNFFGOXRDcjV5bU1qTTN5VlFQakxZa19MazR2TFBBak10S1Yzei1BOGprUVNPcF9CVldyd241bmp6XzFVTTVMZVJ6MllV0gG0AUFVX3lxTE0yMGZuLXl3S3ZhSEs3dDJ3dkd2V2Yxd3JmUGg2eWFJWnhBRFNBaE84OEpPLVBXdTRqT1RPaENwaURRVnBBZHdwY2dqbUpVQjAwNHo4WE43b0p1Q1V0X3Z5b3B5QXdNaDZTbFc4ZmlLTlB2Qk5wOHFHUXZoajdqcnRhaFdBRmxtLTlScWlMbG1IRDc5cWE4cmpmVWYxa1Z3QUpxM0tQSmQ4MklnRTVfSkp0My01RA?oc=5",
+     "title": "Bursa Asia Melemah, Kekhawatiran AI Bubble Kembali Tekan Saham Teknologi"
+    }
+   ]
+  },
+  {
    "id": "fee43720d755",
    "title": "Potensi Rotasi Saham-Saham Penggerak Sektor Infrastruktur",
    "category": "Makro",
@@ -3224,22 +3337,6 @@
      "time": "2026-12-15T07:29:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX0pmbWdmeXJUUXRhM3h2QmhMZ2F4cmFWN09CYUc2ZVotWnJnTUNUVERKMDhPbW5PQnhzX2lMOHRlalhna01STDVrM3JVX1VzSHBpdnFzRlMwTmVNaFhQQVF2SGotZkcxd01yX2ZpWXZsaDhfX2VpWW85ODNORk10TGxITEt4cFZTQU9nSTRBMTloVElrcElBNGpKZ0lYSUZ4ZVRoTzUxS2dfTm1jQlJ6b1pXNFZ2bXM?oc=5",
      "title": "Emiten Logam Hadapi Tekanan Harga Komoditas di 2027, Saham Mana yang Paling Tangguh?"
-    }
-   ]
-  },
-  {
-   "id": "b02ea25a0828",
-   "title": "Mengintip Prospek Saham Nikel di 2027, Pemangkasan Kuota RKAB Jadi Katalis",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Mengintip Prospek Saham Nikel di 2027, Pemangkasan Kuota RKAB Jadi Katalis. (Foto: Shutterstock)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T06:29:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mengintip-prospek-saham-nikel-di-2027-pemangkasan-kuota-rkab-jadi-katalis",
-     "title": "Mengintip Prospek Saham Nikel di 2027, Pemangkasan Kuota RKAB Jadi Katalis"
     }
    ]
   },
@@ -4042,22 +4139,6 @@
      "time": "2026-12-14T11:34:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVV9ic0k2TFE4Mnl6RzFXRkpLeHZ0dzdueTd5OExoWmVWTW1ZZnREV0ZHVV83VEtZaGFTckxENExIY1pheDFVYkRRNm5vZ1d4QnNzay10SDFEeU9tR2VEdnIxRENvVnBWdk1COEFJZlAxRHJtYmVFMWdONDUtX2U0ODlnV1JuM0ZpV0tjSGM3ZXFOX1pkXzIzTmtoQdIBlAFBVV95cUxNSHpQbDJDTllZSWMwZm0zUkpaa1lBbWtIVnVackFvazNoUjFsZzM1SGJhcWF2cEtObnE3Z1d4a0E2Ty01UXBWOW95dEpMOU5aQmZSSG53MTZQWmcyUkFPWVVwLWZJVU9pR0hiNzJsYm1NeGJTVk9zRmNwZGNJOVZabW9nbmVSR0tfSHhaYkdDRnhfRDVm?oc=5",
      "title": "DPK Bank Neo Commerce Capai Rp 11,95 Triliun per Oktober 2026"
-    }
-   ]
-  },
-  {
-   "id": "0dcea31706ff",
-   "title": "Pemerintah Matangkan Sistem Ekspor DSI, Mekanisme Operasional Segera Rampung",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-14T11:33:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcU94QjhsdlI2NVdqNS1LUWhHUlJZMjZrS0ZYN1VIOXgzNmlfRzRRdDh2ZEMxc1A1RkdaaVlqUHFCUHE0eG9OVUN6QldobFg5Q2EtQTNBSWRpZXdUZ0xtZTBlZEVEZElidUJ0SmJkRzdpOVNSemV5WEpSZzNaR0xoQlpGd01uaG5rMjRsU1FIakpBUHR4eG1uNFg3TVBGcXdWMEQ2VVVpenZoM25hcWE1U3B4dFpQRXdRelVfUFJyNGwzNEdnQmc?oc=5",
-     "title": "Pemerintah Matangkan Sistem Ekspor DSI, Mekanisme Operasional Segera Rampung"
     }
    ]
   }
