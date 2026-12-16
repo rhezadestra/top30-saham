@@ -2172,6 +2172,24 @@ button.ow-tk { cursor: pointer; }
 .fd-rv-tbl tr.badr td { background: color-mix(in srgb, var(--badge-down-text) 6%, transparent); }
 .fd-rv-act { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 @media (max-width: 599px) { .fd-rv-in { padding: 16px; } .fd-rv-tbl thead { display: table-header-group; } .fd-rv-tbl, .fd-rv-tbl tbody { display: table-row-group; } .fd-rv-tbl tr { display: table-row !important; } .fd-rv-tbl td { display: table-cell !important; } }
+.fd-nq { display: flex; gap: 8px; padding: 4px 20px 0; }
+.fd-nq input { flex: 1; min-width: 0; font: 600 13px var(--font-body, inherit); color: var(--navy); background: var(--ow-glass); border: 1px solid var(--ow-line); border-radius: 12px; padding: 10px 14px; outline: none; }
+.fd-nq input:focus { border-color: var(--accent-blue); }
+.fd-nqb { all: unset; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--accent-blue); padding: 9px 12px; border-radius: 12px; border: 1px solid var(--ow-line); }
+.fd-nqb:hover { background: var(--ow-glass-h); }
+.fd-note.fd-hide { display: none; }
+.fd-notes.q .fd-note.fd-hide { display: grid; }
+.fd-note.fd-nomatch { display: none !important; }
+.fd-nempty { padding: 6px 24px; color: var(--text); font-size: 13px; }
+.fd-note .v { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.fd-tog { font: 700 11px var(--font-body, inherit); color: var(--accent-blue); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--ow-line); cursor: pointer; transition: background .15s; }
+.fd-tog:hover { background: var(--ow-glass-h); }
+.fd-tog.off { opacity: .65; }
+.fd-pn { display: inline-flex; align-items: center; gap: 8px; }
+.fd-pnb { all: unset; cursor: pointer; width: 28px; height: 28px; border-radius: 9px; border: 1px solid var(--ow-line); display: grid; place-items: center; font-size: 16px; line-height: 1; color: var(--navy); }
+.fd-pnb:hover:not([disabled]) { background: var(--ow-glass-h); border-color: var(--accent-blue); }
+.fd-pnb[disabled] { opacity: .3; cursor: default; }
+.fd-pnb:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .fd-note.sub { margin-left: 26px; padding: 10px 14px; grid-template-columns: 38px minmax(0, 1fr) auto; }
 .fd-note.sub .fd-nn { width: 38px; height: 38px; font-size: 13px; border-radius: 11px; background: var(--ow-div); color: var(--navy); box-shadow: none; }
 button.fd-nt.pol { cursor: pointer; }
@@ -7078,7 +7096,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (fsr.tab === "neraca" || fsr.tab === "lr" || fsr.tab === "ak") return D.st[fsr.tab].rows.length ? fsrTable(D, fsr.tab) + '<p class="fd-tnote">' + esc(fsrL("Sumber") + ": PDF hal. " + D.st[fsr.tab].pages.join(", ") + " · " + fsrL("Klik baris untuk rincian dan CALK.")) + "</p>" : fsrEmpty("Laporan ini tidak ditemukan di PDF.");
     if (fsr.tab === "calk") {
       const ns = Object.values(D.notes).sort((a, b) => a.o - b.o); if (!ns.length) return fsrEmpty("Tidak ada catatan yang terbaca.");
-      return '<p class="fd-sec">' + esc(ns.filter((x) => x.lv === 1).length + " catatan · " + ns.filter((x) => x.lv === 2).length + " subbagian") + '</p><div class="fd-notes">' + ns.map((n) => { const on = fsr.sel && fsr.sel.t === "note" && fsr.sel.n === n.n, m = fsrNoteMatch(D, n.n); return '<button type="button" class="fd-note' + (n.lv === 2 ? " sub" : "") + (on ? " on" : "") + '" data-fd-sel-note="' + esc(n.n) + '"><span class="fd-nn">' + esc(n.n) + "</span><span><b>" + esc(n.title) + "</b><small>" + esc("Hal. " + n.page + " · " + (n.rows.length ? n.rows.length + " baris angka" : "teks") + (m ? " · cocok dengan " + m.row.label : "")) + '</small></span><span class="v">' + (n.total ? fsrNum(n.total.v[0]) : '<span class="fd-mut">–</span>') + "</span></button>"; }).join("") + "</div>";
+      const subs = {}; ns.forEach((x) => { if (x.lv === 2 && x.parent) subs[x.parent] = (subs[x.parent] || 0) + 1; });
+      return '<p class="fd-sec">' + esc(ns.filter((x) => x.lv === 1).length + " catatan · " + ns.filter((x) => x.lv === 2).length + " subbagian") + '</p><div class="fd-nq"><input id="fd-q" type="search" placeholder="Cari nomor atau judul catatan…" value="' + esc(fsr.q || "") + '" autocomplete="off" spellcheck="false" aria-label="Cari catatan"><button type="button" class="fd-nqb" data-fd-allcol="1" title="Lipat semua subbagian">Lipat</button><button type="button" class="fd-nqb" data-fd-allcol="0" title="Buka semua subbagian">Buka</button></div><div class="fd-notes' + (fsr.q ? " q" : "") + '">' + ns.map((n) => { const on = fsr.sel && fsr.sel.t === "note" && fsr.sel.n === n.n, m = fsrNoteMatch(D, n.n), hid = n.lv === 2 && fsr.col && fsr.col.has(n.parent); return '<button type="button" class="fd-note' + (n.lv === 2 ? " sub" : "") + (on ? " on" : "") + (hid ? " fd-hide" : "") + '" data-fd-sel-note="' + esc(n.n) + '"' + (n.lv === 2 ? ' data-fd-par="' + esc(n.parent || "") + '"' : "") + '><span class="fd-nn">' + esc(n.n) + "</span><span><b>" + esc(n.title) + "</b><small>" + esc("Hal. " + n.page + " · " + (n.rows.length ? n.rows.length + " baris angka" : "teks") + (m ? " · cocok dengan " + m.row.label : "")) + '</small></span><span class="v">' + (n.total ? fsrNum(n.total.v[0]) : '<span class="fd-mut">–</span>') + (subs[n.n] ? '<span class="fd-tog' + (fsr.col && fsr.col.has(n.n) ? " off" : "") + '" data-fd-tog="' + esc(n.n) + '" role="button" tabindex="0" aria-label="Lipat atau buka ' + subs[n.n] + ' subbagian" title="' + subs[n.n] + ' subbagian">' + subs[n.n] + " ▾</span>" : "") + "</span></button>"; }).join("") + '</div><p class="fd-nempty" hidden>Tidak ada catatan yang cocok.</p>';
     }
     let g = "", h = "";
     fsrRatios(D).forEach((r) => { if (r.g !== g) { if (g) h += "</div>"; g = r.g; h += '<p class="fd-sec">' + esc(g) + '</p><div class="fd-rat">'; } const on = fsr.sel && fsr.sel.t === "ratio" && fsr.sel.id === r.id; h += '<button type="button" class="fd-rc' + (on ? " on" : "") + '" data-fd-sel-ratio="' + r.id + '"><span class="ow-lab">' + esc(r.l) + '</span><span class="rv">' + r.s + "</span><small>" + esc(fsrL("Pembanding") + ": " + r.sc) + '</small><span class="fd-spark"><i data-w="' + r.w + '"></i></span></button>'; });
@@ -7100,7 +7119,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const N = D.notes[fsr.sel.n]; if (!N) return "";
       const m = fsrNoteMatch(D, N.n), used = [];
       ["neraca", "lr", "ak"].forEach((s) => D.st[s].rows.forEach((r, i) => { if (fsrRefs(r.notes).all.includes(N.n)) used.push({ s, i, r }); }));
-      return '<div class="fd-h"><h2>Catatan ' + esc(N.n) + "</h2><span>Hal. " + N.page + '</span></div><p class="fd-dk">' + esc(N.title) + "</p>" + (N.total ? '<p class="fd-dv">Rp ' + fsrFull(N.total.v[0]) + "</p>" : "") +
+      const nl = Object.values(D.notes).sort((a, b) => a.o - b.o), ni = nl.indexOf(N), pv = nl[ni - 1], nx = nl[ni + 1];
+      return '<div class="fd-h"><h2>Catatan ' + esc(N.n) + '</h2><span class="fd-pn"><button type="button" class="fd-pnb" ' + (pv ? 'data-fd-sel-note="' + esc(pv.n) + '" data-fd-jump="1" title="Catatan ' + esc(pv.n) + '"' : "disabled") + ' aria-label="Catatan sebelumnya">‹</button>Hal. ' + N.page + '<button type="button" class="fd-pnb" ' + (nx ? 'data-fd-sel-note="' + esc(nx.n) + '" data-fd-jump="1" title="Catatan ' + esc(nx.n) + '"' : "disabled") + ' aria-label="Catatan berikutnya">›</button></span></div><p class="fd-dk">' + esc(N.title) + "</p>" + (N.total ? '<p class="fd-dv">Rp ' + fsrFull(N.total.v[0]) + "</p>" : "") +
         (m ? '<p class="fd-okl">✓ ' + esc("Cocok dengan " + m.row.label + " di laporan (" + fsrFull(m.row.v[0]) + ")") + "</p>" : '<p class="fd-dk">' + esc("Tidak ada baris catatan yang sama persis dengan angka laporan. Periksa di PDF.") + "</p>") +
         (N.text ? '<p class="fd-ntx">' + esc(N.text) + (N.text.length >= 890 ? "…" : "") + "</p>" : "") + (N.rows.length ? '<div class="fd-nh"><span></span><b>' + esc(fsrDLabel(D.date)) + '</b><b>Pembanding</b></div>' : "") + '<div class="fd-nrows">' + N.rows.slice(0, 80).map((r) => '<div class="fd-nr' + (/^(total|jumlah|sub-?total)$/i.test(r.label) ? " t" : "") + (m && m.hit === r ? " hit" : "") + '"><span>' + esc(r.label || "–") + "</span><b>" + fsrFull(r.v[0]) + "</b><b class=\"c\">" + fsrFull(r.v[1]) + "</b></div>").join("") + (N.rows.length > 80 ? '<p class="fd-dk">+' + (N.rows.length - 80) + " baris lagi di PDF</p>" : "") + "</div>" +
         (used.length ? '<dl class="fd-dl"><dt>Dirujuk oleh</dt><dd>' + used.map((u) => '<button type="button" class="fd-lnk" data-fd-row="' + u.s + ":" + u.i + '">' + esc(u.r.label) + "</button>").join("") + "</dd></dl>" : "");
@@ -7138,6 +7158,11 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (!D) return "";
     return D.checks.map((c) => '<span class="fd-ck glass ' + (c.ok === true ? "ok" : c.ok === false ? "bad" : "wait") + '"><i>' + (c.ok === true ? "✓" : c.ok === false ? "!" : "") + "</i>" + esc(c.t) + " <small>" + esc(c.note || (c.d != null ? (c.d === 0n ? "selisih 0" : "selisih " + fsrFull(c.d)) : "tidak terbaca")) + "</small></span>").join("");
   }
+  function fsrNoteFilter() {
+    const q = (fsr.q || "").trim().toLowerCase(), box = document.querySelector("#fd-left .fd-notes"); if (!box) return; box.classList.toggle("q", !!q);
+    let n = 0; box.querySelectorAll(".fd-note").forEach((b) => { const hit = !q || b.dataset.fdSelNote.toLowerCase() === q || (b.dataset.fdSelNote + " " + b.textContent).toLowerCase().includes(q); b.classList.toggle("fd-nomatch", !hit); if (hit) n++; });
+    const e = document.querySelector("#fd-left .fd-nempty"); if (e) e.hidden = n > 0;
+  }
   function fsrGrow() { requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#fd-root [data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }))); }
   function fsrRender() {
     const D = fsrD(), ids = Object.values(fsr.lib), tks = [...new Set(ids.map((x) => x.tk))].sort();
@@ -7148,10 +7173,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     $("fd-src").innerHTML = D ? "<span><b>" + esc(D.tk) + "</b></span><span>" + esc(D.name) + "</span><span>" + esc(fsrDLabel(D.date)) + "</span><span>" + esc(D.span) + "</span><span>" + esc(D.cur + (D.unit !== "1" ? " ×" + D.unit : "")) + '</span><span class="fd-tag ok">' + esc("PDF · " + D.pages + " hal.") + '</span><span class="fd-tag mut">' + esc(fsrL("Status audit") + ": " + fsrL(D.audit)) + "</span>" + (D.src === "local" ? '<span class="fd-tag mut">' + esc("Diimpor di browser ini") + '</span><button type="button" class="fd-lnk" data-fd-del>' + esc("Hapus impor") + "</button>" : "") : "";
     $("fd-kpi").innerHTML = D ? '<div class="fd-kpis">' + fsrKpis(D) + "</div>" : "";
     $("fd-checks").innerHTML = fsrChecksHtml(D);
+    const sy = window.scrollY, sc = (sel) => { const e = document.querySelector(sel); return e ? e.scrollTop : 0; }, ls0 = sc("#fd-left .fd-notes"), lt0 = sc("#fd-left .fd-tw"), same = fsr.drawn === fsr.tab + "|" + (D ? D.id : "");
     $("fd-left").innerHTML = fsrLeft(D);
     $("fd-det").innerHTML = fsrDetail(D);
     $("fd-cf").innerHTML = fsrCharts(D);
-    fsrGrow();
+    fsrGrow(); fsr.drawn = fsr.tab + "|" + (D ? D.id : "");
+    if (same) { const a = document.querySelector("#fd-left .fd-notes"), b = document.querySelector("#fd-left .fd-tw"); if (a) a.scrollTop = ls0; if (b) b.scrollTop = lt0; if (window.scrollY !== sy) window.scrollTo(window.scrollX, sy); }
+    if (fsr.q) fsrNoteFilter();
+    if (fsr.jump) { fsr.jump = false; const a = document.querySelector("#fd-left .fd-notes"), o = a && a.querySelector(".fd-note.on"); if (o) { const t = o.offsetTop - a.offsetTop, h = o.offsetHeight; if (t < a.scrollTop) a.scrollTop = t - 8; else if (t + h > a.scrollTop + a.clientHeight) a.scrollTop = t + h - a.clientHeight + 8; } }
   }
   // ---- Impor PDF ----
   const FSR_PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
@@ -7230,10 +7259,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const cp = e.target.closest("[data-fd-copy]"); if (cp) { const t = cp.dataset.fdCopy; if (!t) return; try { navigator.clipboard.writeText(t).then(() => toast("Angka disalin: " + t), () => toast(t)); } catch (er) { toast(t); } return; }
       if (e.target.closest("[data-fd-del]") && D) { if (!fsr.delAsk) { fsr.delAsk = true; toast("Tekan Hapus impor sekali lagi untuk menghapus " + D.tk + " " + fsrDLabel(D.date) + " dari browser ini."); setTimeout(() => { fsr.delAsk = false; }, 5000); return; } fsr.delAsk = false; const loc = fsrLocalRead(); delete loc[D.id]; try { localStorage.setItem(FSR_LIBKEY, JSON.stringify(loc)); } catch (er) {} fsr.st = "idle"; fsr.lib = {}; fsr.id = null; fsrLoad(); return; }
       const sg = e.target.closest("[data-fd-sug]"); if (sg && D && fsr.sel && fsr.sel.t === "row") { const r = D.st[fsr.sel.s].rows[fsr.sel.i]; if (!r) return; const n = r.sug && r.sug.n; fsrSugSet(D, fsr.sel.s, fsr.sel.i, sg.dataset.fdSug === "ok" ? n : "-"); toast(sg.dataset.fdSug === "ok" ? "Tautan ke Catatan " + n + " dikonfirmasi." : "Saran ditolak."); return fsrRender(); }
-      const rn = e.target.closest("[data-fd-sel-note]"); if (rn) { fsr.sel = { t: "note", n: rn.dataset.fdSelNote }; return fsrRender(); }
+      const tg = e.target.closest("[data-fd-tog]"); if (tg) { e.stopPropagation(); fsr.col = fsr.col || new Set(); const k = tg.dataset.fdTog, off = !fsr.col.has(k); off ? fsr.col.add(k) : fsr.col.delete(k); tg.classList.toggle("off", off); document.querySelectorAll('#fd-left [data-fd-par="' + k + '"]').forEach((b) => b.classList.toggle("fd-hide", off)); return; }
+      const ac = e.target.closest("[data-fd-allcol]"); if (ac && D) { fsr.col = new Set(ac.dataset.fdAllcol === "1" ? Object.values(D.notes).filter((x) => x.lv === 2 && x.parent).map((x) => x.parent) : []); return fsrRender(); }
+      const rn = e.target.closest("[data-fd-sel-note]"); if (rn) { fsr.sel = { t: "note", n: rn.dataset.fdSelNote }; fsr.jump = !!rn.dataset.fdJump; return fsrRender(); }
       const rr = e.target.closest("[data-fd-sel-ratio]"); if (rr) { fsr.sel = { t: "ratio", id: rr.dataset.fdSelRatio }; return fsrRender(); }
       const rw = e.target.closest("[data-fd-row]"); if (rw) { const [s, i] = rw.dataset.fdRow.split(":"); if (+i < 0) return; if (fsr.tab !== s) { fsr.tab = s; fsrSave(); } fsr.sel = { t: "row", s, i: +i }; fsrRender(); if (matchMedia("(max-width: 1023px)").matches && !rw.dataset.fdGo) $("fd-det").scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
+    root.addEventListener("input", (e) => { if (e.target.id === "fd-q") { fsr.q = e.target.value; fsrNoteFilter(); } });
+    root.addEventListener("keydown", (e) => { const nb = e.target.closest && e.target.closest(".fd-note"); if (nb && (e.key === "ArrowDown" || e.key === "ArrowUp")) { const all = [...document.querySelectorAll("#fd-left .fd-note")].filter((x) => x.offsetParent), i = all.indexOf(nb), t = all[i + (e.key === "ArrowDown" ? 1 : -1)]; if (t) { e.preventDefault(); t.focus(); } } if (e.target.dataset && e.target.dataset.fdTog !== undefined && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); } });
     root.addEventListener("keydown", (e) => { const r = e.target.closest("tr[data-fd-row], [role=button][data-fd-row]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
     $("fd-tabs").addEventListener("keydown", (e) => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const bs = [...document.querySelectorAll("#fd-tabs [data-fd-tab]")], i = bs.findIndex((b) => b.dataset.fdTab === fsr.tab), n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.click(); n.focus(); });
     $("fd-tk").addEventListener("change", (e) => { const x = Object.values(fsr.lib).filter((d) => d.tk === e.target.value).sort((a, b) => b.date.localeCompare(a.date))[0]; if (x) { fsr.id = x.id; fsrResetSel(); fsrSave(); fsrRender(); } });
