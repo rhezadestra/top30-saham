@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T10:13:26+07:00",
+ "updated": "2026-12-16T10:16:26+07:00",
  "window": {
-  "start": "2026-12-15T10:13:26+07:00",
-  "end": "2026-12-16T10:13:26+07:00",
+  "start": "2026-12-15T10:16:26+07:00",
+  "end": "2026-12-16T10:16:26+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 203
+   "items": 163,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -409,6 +412,52 @@
    ]
   },
   {
+   "id": "6ac39673ea51",
+   "title": "Kasus Manipulasi Saham, OJK Kenakan Sanksi ke LUCY, RONY dan POLL",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK menjatuhkan sanksi terhadap PT LUCY, RONY, dan POLL terkait manipulasi perdagangan saham. Penegakan hukum termasuk pengembalian keuntungan tidak sah.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-16T08:19:20+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261216081739-17-794589/kasus-manipulasi-saham-ojk-kenakan-sanksi-ke-lucy-rony-dan-poll",
+     "title": "Kasus Manipulasi Saham, OJK Kenakan Sanksi ke LUCY, RONY dan POLL"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-16T08:19:20+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261216081739-17-794589/ojk-tetapkan-sanksi-kasus-manipulasi-saham-lucy-rony-dan-poll",
+     "title": "OJK Tetapkan Sanksi Kasus Manipulasi Saham LUCY, RONY dan POLL"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T09:17:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-sanksi-pelaku-manipulasi-saham-lucy-rony-dan-poll-wajib-kembalikan-rp116-miliar",
+     "title": "OJK Sanksi Pelaku Manipulasi Saham LUCY, RONY, dan POLL, Wajib Kembalikan Rp1,16 Miliar"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T09:35:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130828/ojk-temukan-manipulasi-perdagangan-saham-lucy-hingga-poll",
+     "title": "OJK Temukan Manipulasi Perdagangan Saham LUCY hingga POLL"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T09:58:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQamlpbW1ycEFuenU2Znk0cWM5LTMwTElpQmY2bDZ6ZGNzOGhvVldDZlpoZzlQRk5LWjRyczdjSlo2U3IzS2I0TXN0TFRWaHZxQjBmV3EwWWc3ekdHZlloSlc5V1l2VXYyTGsxbllOb21wM0FVdDVYT0s5dy1hSm1xUDFjeTBubGJIb0RTdFR4S1JIUHZZR0V6c2wzY09WWkM0T3FXckY2SkduTUdMWXVXUl93QVBVd2tjbjhQaVJEUVBxMnR4?oc=5",
+     "title": "OJK Cabut Izin Wakil Broker dan Denda Rp1,16 Miliar dari Kasus LUCY, RONY, POLL"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-16T10:11:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVnk5cFZVZHpjeG5ScmRMeExMV0twZG12OWNTOVZFZmJpLVpzYzJyRXJaZUd2YUprTWFTQTNDZVhLQkd0QWdONHF3bFQyNXlHMEJ6Q2JwS0pYVkJnV3hFeFRTd1I1cG1rdEYzdU04bXFYOUFRQm5mbi1oMV9TTmdhWWNBQ0Y4eTFMVkl0dzBtOA?oc=5",
+     "title": "OJK Sikat Pelaku Manipulasi Saham LUCY, RONY, dan POLL"
+    }
+   ]
+  },
+  {
    "id": "64c62939ce8c",
    "title": "Dirut Waskita (WSKT) Ungkap Persiapan Merger BUMN Karya",
    "category": "Aksi korporasi",
@@ -453,46 +502,6 @@
      "time": "2026-12-15T17:10:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130748/waskita-karya-wskt-kejar-divestasi-ruas-tol-baru-tahun-depan",
      "title": "Waskita Karya (WSKT) Kejar Divestasi Ruas Tol Baru Tahun Depan"
-    }
-   ]
-  },
-  {
-   "id": "6ac39673ea51",
-   "title": "Kasus Manipulasi Saham, OJK Kenakan Sanksi ke LUCY, RONY dan POLL",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK menjatuhkan sanksi terhadap PT LUCY, RONY, dan POLL terkait manipulasi perdagangan saham. Penegakan hukum termasuk pengembalian keuntungan tidak sah.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T08:19:20+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216081739-17-794589/kasus-manipulasi-saham-ojk-kenakan-sanksi-ke-lucy-rony-dan-poll",
-     "title": "Kasus Manipulasi Saham, OJK Kenakan Sanksi ke LUCY, RONY dan POLL"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T08:19:20+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216081739-17-794589/ojk-tetapkan-sanksi-kasus-manipulasi-saham-lucy-rony-dan-poll",
-     "title": "OJK Tetapkan Sanksi Kasus Manipulasi Saham LUCY, RONY dan POLL"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T09:17:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-sanksi-pelaku-manipulasi-saham-lucy-rony-dan-poll-wajib-kembalikan-rp116-miliar",
-     "title": "OJK Sanksi Pelaku Manipulasi Saham LUCY, RONY, dan POLL, Wajib Kembalikan Rp1,16 Miliar"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T09:35:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130828/ojk-temukan-manipulasi-perdagangan-saham-lucy-hingga-poll",
-     "title": "OJK Temukan Manipulasi Perdagangan Saham LUCY hingga POLL"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-16T09:58:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQamlpbW1ycEFuenU2Znk0cWM5LTMwTElpQmY2bDZ6ZGNzOGhvVldDZlpoZzlQRk5LWjRyczdjSlo2U3IzS2I0TXN0TFRWaHZxQjBmV3EwWWc3ekdHZlloSlc5V1l2VXYyTGsxbllOb21wM0FVdDVYT0s5dy1hSm1xUDFjeTBubGJIb0RTdFR4S1JIUHZZR0V6c2wzY09WWkM0T3FXckY2SkduTUdMWXVXUl93QVBVd2tjbjhQaVJEUVBxMnR4?oc=5",
-     "title": "OJK Cabut Izin Wakil Broker dan Denda Rp1,16 Miliar dari Kasus LUCY, RONY, POLL"
     }
    ]
   },
@@ -1496,6 +1505,28 @@
    ]
   },
   {
+   "id": "474895986d67",
+   "title": "BEI Berencana Berlakukan Auto Rejection Simetris Mulai 1 Januari 2027",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T14:00:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeGZQUEFBVHczUk1XSDQyUkFlcmk3Vi05TGt6UmZYaVdZa0dySlktS3JwSS1CM2VZak1qUTMwSFV5M0VvLW9ZT2NtdTRPRGRzQ2R0NC1pUVRoNThLSElqZ3N0X2tGWmNNVndWM0xMZ0VIQnpmclZmdW5CTGloOUxvTlVySnd3RGlFTEZyVnEzODlYTW5DbWhFQ1A4OFByVTN0OV9waW9MS3bSAaABQVVfeXFMT0JnYTE1SlEtS3BuVHRzXzlWQ2Q2RWc1UVc3LTRrZWo3Ukpya0FJMnJDVktkdEZUY09YOXduemJVZjRsWS04eDNBWTAtQW1aLVRfSHZkb1RkUFl2YmJmUTVLWVdGSENUalBsOG81WUFobDB4RElQRFZXUnl6U0ROVVVZQk9JNlBFaEREb2FJdVdXTG40azU2dGh3dWU2V052OA?oc=5",
+     "title": "BEI Berencana Berlakukan Auto Rejection Simetris Mulai 1 Januari 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T10:07:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZm5uU1p2dy1tQlNtS3FiX3RLRWhYSWdUY0JrdXRvQ0FMSXhHX3NSb0RiY3F5dmhxWmNpLUtQRWZnMzVIdXNIaVZlU3poWmtIU0l1SUxfWGV2X0NrMERZbE5uOXptRC1TQnQ4N3pQR0tqN3NIYWdyNV93a29JWGIxeFZlNXlKaUhVdkRoR0taSXZXczhnNUl2X3dlVFRXX2doR0xkeXRldWVBaFY0NlprZ01fckJGNV83T2tvNNIBtAFBVV95cUxPVjdsV3hRaXV4WUlCWWlGN29CNklMLWZNOG94bWFoQy1HRGVudUlGS216aEZ4dVU4ZkdTU1cyR2ZUR1dPZ2FWQzd3MXowZFVMMVRwcUxLQXROcjk4U1BRV19PQnBJbFlrajhTYnRSUTB4Y1BCdUFiUF9YeEFobEpuZU9BRjk0YnNIWDN1eEpXRUUtVkxjbFl0MVE0S0dVa09Vcm9qVlIwVU1McEtuaHQzMmRqb0c?oc=5",
+     "title": "BEI Tegaskan Belum Ada Keputusan Auto Rejection Simetris Kembali pada 1 Januari 2027"
+    }
+   ]
+  },
+  {
    "id": "c9f3837546b2",
    "title": "Harga Batubara Tembus US$ 160 per Ton, Ini Prospek Saham AADI, ITMG, PTBA dan BUMI",
    "category": "Kinerja",
@@ -2361,22 +2392,6 @@
      "time": "2026-12-15T14:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130718/bei-ungkap-perundingan-terakhir-dengan-msci-tahun-ini",
      "title": "BEI Ungkap Perundingan Terakhir dengan MSCI Tahun Ini"
-    }
-   ]
-  },
-  {
-   "id": "474895986d67",
-   "title": "BEI Berencana Berlakukan Auto Rejection Simetris Mulai 1 Januari 2027",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T14:00:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeGZQUEFBVHczUk1XSDQyUkFlcmk3Vi05TGt6UmZYaVdZa0dySlktS3JwSS1CM2VZak1qUTMwSFV5M0VvLW9ZT2NtdTRPRGRzQ2R0NC1pUVRoNThLSElqZ3N0X2tGWmNNVndWM0xMZ0VIQnpmclZmdW5CTGloOUxvTlVySnd3RGlFTEZyVnEzODlYTW5DbWhFQ1A4OFByVTN0OV9waW9MS3bSAaABQVVfeXFMT0JnYTE1SlEtS3BuVHRzXzlWQ2Q2RWc1UVc3LTRrZWo3Ukpya0FJMnJDVktkdEZUY09YOXduemJVZjRsWS04eDNBWTAtQW1aLVRfSHZkb1RkUFl2YmJmUTVLWVdGSENUalBsOG81WUFobDB4RElQRFZXUnl6U0ROVVVZQk9JNlBFaEREb2FJdVdXTG40azU2dGh3dWU2V052OA?oc=5",
-     "title": "BEI Berencana Berlakukan Auto Rejection Simetris Mulai 1 Januari 2027"
     }
    ]
   },
