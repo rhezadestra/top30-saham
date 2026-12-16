@@ -99,15 +99,51 @@
     return idx;
   }
   // Isi satu catatan: baris angka + cuplikan teks (dari judul hingga catatan berikutnya, maks 6 halaman)
+  // Tabel multi-kolom (mis. informasi segmen): sel angka berjejer dengan jarak kolom, tanpa teks di antaranya
+  const FSR_FMT = /^\(?-?\d{1,3}(\.\d{3})+(,\d+)?\s*\)?$|^\(?-?\d+,\d+\s*\)?$/;
+  function fsrMatCells(l, p) {
+    const lim = p.w * 0.86, its = l.its.filter((i) => i.x > 150 && i.x + i.w / 2 < lim), isc = (i) => { const z = i.s.trim(); return FSR_NUMRE.test(z) || z === "-" || z === ")"; };
+    const a = its.findIndex(isc); if (a < 0) return null; let b = its.length - 1; while (b > a && !isc(its[b])) b--;
+    const mid = its.slice(a, b + 1); if (mid.some((i) => !isc(i))) return null;
+    const cells = []; mid.forEach((i) => { const z = i.s.trim(); if (z === ")") { if (cells.length) cells[cells.length - 1].s += ")"; return; } cells.push({ s: z, r: i.x + i.w, x: i.x }); });
+    if (cells.length < 3 || !cells.some((c) => FSR_FMT.test(c.s))) return null;
+    return { cells, x0: mid[0].x, x1: mid[mid.length - 1].x + mid[mid.length - 1].w };
+  }
   function fsrNoteRows(pages, idx, n) {
     const h = idx[n]; if (!h) return null;
     const all = Object.values(idx).sort((a, b) => a.o - b.o), nx = all.find((x) => x.o > h.o && (h.lv === 1 ? x.lv === 1 : true));
-    const rows = [], tx = []; let cl = null;
+    const rows = [], tx = [], txk = [], tbs = []; let cl = null;
     for (let pn = h.page; pn <= Math.min(h.page + 5, nx ? nx.page : h.page + 5); pn++) {
       const p = pages[pn - 1]; if (!p || p.kind !== "calk") break;
-      const LS = fsrLines(p.items); let cc = null;
-      LS.forEach((l) => {
+      const LS = fsrLines(p.items); let cc = null, T = null;
+      LS.forEach((l, li) => {
         if (pn === h.page && l.y <= h.y) return; if (nx && pn === nx.page && l.y >= nx.y) return; if (l.y < 125 || l.y > p.h - 60) return;
+        let mc = fsrMatCells(l, p);
+        if (mc && T && l.y - T.last <= 40 && mc.cells.every((c) => T.anc.some((a) => Math.abs(a - c.r) <= 30))) { /* baris lanjutan tabel yang sama */ } else if (mc) {
+          // tabel baru: wajib punya judul kolom di atasnya, jumlah judul = jumlah kolom angka; kalau tidak, biarkan dibaca seperti biasa
+          T = null; const hdr = []; for (let k = li - 1, gy = l.y; k >= 0 && hdr.length < 6; k--) { const q = LS[k]; if (gy - q.y > 24 || q.y < 125 || q.its.some((i) => i.x <= 150 || FSR_FMT.test(i.s.trim()))) break; hdr.unshift(k); gy = q.y; }
+          const capK = hdr.find((k) => /(19|20)\d\d/.test(fsrTxt(LS[k]))), hl = hdr.filter((k) => k !== capK).map((k) => LS[k]), anc = mc.cells.map((c) => c.r);
+          const cols = anc.map((a, k) => { const its = []; hl.forEach((q) => q.its.forEach((i) => { const c = i.x + i.w / 2; if (Math.abs(c - (a - 30)) < 36 && anc.every((b, m) => m === k || Math.abs(c - (a - 30)) <= Math.abs(c - (b - 30)))) its.push({ y: q.y, x: i.x, s: i.s.trim() }); })); const raw = its.sort((x, y) => x.y - y.y || x.x - y.x).map((i) => i.s).join(" ").replace(/\s+/g, " ").trim(); return raw.includes("/") && raw.split("/")[0].trim() ? raw.split("/")[0].trim() : raw; });
+          if (!hl.length || cols.some((c) => !c)) mc = null;
+          else {
+            const capT = capK != null ? fsrTxt(LS[capK]) : "";
+            T = { cap: capT ? capT.split(" / ")[0].replace(/\s+/g, " ").trim() + (/lanjutan/i.test(capT) ? " (lanjutan)" : "") : "", anc, cols, rows: [], last: l.y, page: pn, y: l.y }; tbs.push(T);
+            hdr.forEach((k) => { const z = txk.indexOf(pn + ":" + k); if (z >= 0) { tx.splice(z, 1); txk.splice(z, 1); } });
+          }
+        }
+        if (mc && T) {
+          const vals = T.anc.map(() => null); mc.cells.forEach((c) => { const j = T.anc.reduce((m, a, k) => (Math.abs(a - c.r) < Math.abs(T.anc[m] - c.r) ? k : m), 0); if (Math.abs(T.anc[j] - c.r) <= 30) vals[j] = c.s === "-" ? 0n : fsrNumParse(c.s); });
+          let lb = fsrJoin(l.its.filter((i) => i.x + i.w / 2 < mc.x0 - 4 && i.x < p.w * 0.5)); const pv = T.rows[T.rows.length - 1];
+          if (pv && pv.head && l.y - pv.y < 14 && /^[a-z]/.test(lb)) { lb = pv.label + " " + lb; T.rows.pop(); }
+          T.rows.push({ label: lb, v: vals, page: pn, y: l.y }); T.last = l.y; return;
+        }
+        if (T) {
+          if (l.y - T.last < 22 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && i.x > 150) && (l.its.some((i) => i.x <= 150) || !l.its.some((i) => i.x < p.w * 0.72))) {
+            const tt = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); T.last = l.y; if (!tt) return;
+            const pv = T.rows[T.rows.length - 1]; if (pv && pv.head && l.y - pv.y < 14) pv.label += " " + tt; else T.rows.push({ label: tt, v: [], head: true, page: pn, y: l.y }); T.rows[T.rows.length - 1].y = l.y; return;
+          }
+          T = null;
+        }
         const hd = l.its.filter((i) => i.x > 150 && /(19|20)\d\d\s*\/?\s*$/.test(i.s.trim()) && /\d{1,2}\s+[A-Za-z]+\s+(19|20)\d\d|^(19|20)\d\d/.test(i.s.trim()));
         if (hd.length >= 1 && hd.length <= 4 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && /\./.test(i.s))) { if (!cl) cl = hd.slice().sort((a, b) => a.x - b.x).slice(0, 2).map((i) => i.s.trim().replace(/\s*\/\s*$/, "").replace(/\s+/g, " ")); const xs = hd.map((i) => i.x + i.w / 2).sort((a, b) => a - b); if (!cc || hd.length >= 2 || Math.abs(xs[0] - cc[0]) > 5) cc = xs.slice(0, 2); return; }
         let nm, lb, vals = [];
@@ -123,12 +159,12 @@
           let c = null; nm.concat(idt.filter((i) => i.s.trim() === ")" && i.x > 150)).sort((a, b) => a.x - b.x).forEach((i) => { if (i.s.trim() === ")") { if (c) c.s += ")"; } else { c = { s: i.s.trim() }; vals.push(c); } });
         }
         const t = fsrJoin(lb);
-        if (!vals.length) { const tt = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); if (tt && !/^(\d{1,2}\s+\w+\s+)?(19|20)\d\d/.test(tt) && !/^\(Disajikan/.test(tt) && !/^[A-Z][a-z]+ \d{1,2}, (19|20)\d\d/.test(tt) && tx.join(" ").length < 900) tx.push(tt); return; }
+        if (!vals.length) { const tt = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); if (tt && !/^(\d{1,2}\s+\w+\s+)?(19|20)\d\d/.test(tt) && !/^\(Disajikan/.test(tt) && !/^[A-Z][a-z]+ \d{1,2}, (19|20)\d\d/.test(tt) && tx.join(" ").length < 900 && !(/^\d{1,2}\.\s+[A-Z]/.test(tt) && /lanjutan/i.test(tt))) { tx.push(tt); txk.push(pn + ":" + li); } return; }
         rows.push({ label: t, v: vals.slice(0, 2).map((x) => (x ? fsrNumParse(x.s) : null)), page: pn, y: l.y });
       });
     }
     const tot = rows.filter((r) => /^(total|jumlah|neto|sub-?total)$/i.test(r.label)).pop() || null;
-    return { ...h, rows, total: tot, cl, text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
+    return { ...h, rows, total: tot, cl, tb: tbs.filter((T) => T.rows.some((r) => !r.head)).map((T) => ({ cap: T.cap, cols: T.cols, page: T.page, rows: T.rows })), text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
   }
   function fsrParse(pages, file) {
     pages.forEach((p) => { const head = fsrLines(p.items).filter((l) => l.y < 130).map(fsrTxt).join(" "); p.kind = fsrKind(head); p.empty = !p.items.some((i) => i.s.trim()); });
