@@ -7013,7 +7013,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   function fsrDehydrate(D) {
     const s = (x) => (x == null ? null : String(x));
     const row = (r) => { const o = { l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) }; if (r.parent) o.pa = r.parent; if (r.notes) o.n = r.notes; if (r.inh) o.inh = r.inh; if (r.en) o.en = r.en; if (r.raw && (r.dec || r.bad)) o.raw = r.raw; if (r.dec) o.dec = 1; if (r.bad) o.bad = 1; return o; };
-    return { v: 1, tk: D.tk, name: D.name, date: D.date, span: D.span, cur: D.cur, unit: D.unit, audit: D.audit, file: D.file, pages: D.pages, empty: D.empty,
+    return { v: 2, tk: D.tk, name: D.name, date: D.date, span: D.span, cur: D.cur, unit: D.unit, audit: D.audit, file: D.file, pages: D.pages, empty: D.empty,
       st: Object.fromEntries(Object.entries(D.st).map(([k, x]) => [k, { cols: x.cols, pages: x.pages, rows: x.rows.map(row) }])),
       notes: Object.fromEntries(Object.entries(D.notes).map(([n, x]) => [n, { t: x.title, p: x.page, lv: x.lv, pa: x.parent, o: x.o, tx: x.text, rows: x.rows.map((r) => ({ l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) })) }])) };
   }
@@ -7022,7 +7022,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (fsr.st !== "idle") return; fsr.st = "loading"; fsrRender();
     const lib = {};
     try { const ix = await getJSON("data/fundamental/index.json"); for (const it of (ix && ix.items) || []) { try { const D = fsrHydrate(await getJSON("data/fundamental/" + it.file), "bundle"); lib[D.id] = D; } catch (e) {} } } catch (e) {}
-    Object.values(fsrLocalRead()).forEach((J) => { try { const D = fsrHydrate(J, "local"); lib[D.id] = D; } catch (e) {} });
+    Object.values(fsrLocalRead()).forEach((J) => { try { const D = fsrHydrate(J, "local"); if (lib[D.id] && (J.v || 1) < 2) return; lib[D.id] = D; } catch (e) {} }); // impor lama (pembaca v1) tidak menimpa data bawaan yang lebih baru
     fsr.lib = lib; fsr.st = "ready"; if (!fsr.id || !lib[fsr.id]) fsr.id = Object.keys(lib)[0] || null; fsrResetSel(); fsrRender();
   }
   const fsrD = () => (fsr.id ? fsr.lib[fsr.id] : null);
