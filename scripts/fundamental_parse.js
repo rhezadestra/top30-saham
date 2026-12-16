@@ -223,12 +223,29 @@
           const half = p.w * 0.6, idt = l.its.filter((i) => i.x < half); nm = idt.filter((i) => FSR_NUMRE.test(i.s.trim()) && i.x > 150); lb = idt.filter((i) => !nm.includes(i) && i.s.trim() !== ")" && i.x < 210);
           let c = null; nm.concat(idt.filter((i) => i.s.trim() === ")" && i.x > 150)).sort((a, b) => a.x - b.x).forEach((i) => { if (i.s.trim() === ")") { if (c) c.s += ")"; } else { c = { s: i.s.trim() }; vals.push(c); } });
         }
-        const t = fsrJoin(lb);
+        let t = fsrJoin(lb);
+        if (!vals.length && cc) {
+          // judul kelompok di dalam tabel catatan (mis. "Penjualan Batubara - Pihak Ketiga", "Emas - Pihak Ketiga")
+          const li0 = l.its.filter((i) => i.x < p.w * 0.5), hh = fsrJoin(li0), hx = li0.length ? li0[0].x : 0;
+          if (hh && hh.length <= 70 && !/[.;]$/.test(hh) && !/^\d{1,2}\s+[A-Za-z]+\/?$|^[A-Za-z]+\s+\d{1,2},?\s*((19|20)\d\d)?$|^(19|20)\d\d|^\(?(Disajikan|Dinyatakan|Expressed)|lanjutan|continued/i.test(hh) && hx < p.w * 0.4 && !/^\d{1,2}\.\s/.test(hh)) {
+            const pv = rows[rows.length - 1];
+            if (pv && pv.head && l.y - pv.y < 16 && (/[-\/–]$/.test(pv.label) || /^[a-z(]/.test(hh) || hx > pv.x + 2)) { pv.label = (pv.label + " " + hh).replace(/\s+/g, " "); pv.y = l.y; }
+            else rows.push({ label: hh, v: [], head: true, page: pn, y: l.y, x: hx, li, txn: tx.length });
+            if (!(pv && pv.head && pv.y === l.y)) { /* teks tetap disimpan untuk narasi bila ternyata bukan judul tabel */ }
+            tx.push(hh); txk.push(pn + ":" + li); return;
+          }
+        }
         if (!vals.length) { const tt = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); if (tt && !/^(\d{1,2}\s+\w+\s+)?(19|20)\d\d/.test(tt) && !/^\(Disajikan/.test(tt) && !/^[A-Z][a-z]+ \d{1,2}, (19|20)\d\d/.test(tt) && tx.join(" ").length < 900 && !(/^\d{1,2}\.\s+[A-Z]/.test(tt) && /lanjutan/i.test(tt))) { tx.push(tt); txk.push(pn + ":" + li); } return; }
+        { const pv = rows[rows.length - 1]; if (pv && pv.head && l.y - pv.y < 14 && (/^[a-z(]/.test(t) || !t || /[-\/–]$/.test(pv.label))) { rows.pop(); t = (pv.label + " " + t).trim(); const z = tx.lastIndexOf(pv.label); if (z >= 0) { tx.splice(z, 1); txk.splice(z, 1); } } }
         rows.push({ label: t, v: vals.slice(0, 2).map((x) => (x ? fsrNumParse(x.s) : null)), raw: vals.slice(0, 2).map((x) => (x ? x.s : null)), page: pn, y: l.y });
       });
     }
-    const tot = rows.filter((r) => /^(total|jumlah|neto|sub-?total)$/i.test(r.label)).pop() || null;
+    // judul kelompok hanya dipertahankan bila langsung diikuti baris angka (atau sub-judul) di halaman yang sama, ≤ 40 pt di bawahnya
+    for (let k = rows.length - 1; k >= 0; k--) { const r = rows[k]; if (!r.head) continue; const nx = rows[k + 1]; if (!nx || nx.page !== r.page || nx.y - r.y > 40 || /^(total|jumlah|sub[- ]?(total|jumlah))$/i.test(nx.label)) rows.splice(k, 1); }
+    const keepH = new Set(rows.filter((r) => r.head).map((r) => r.label)); for (let k = tx.length - 1; k >= 0; k--) if (keepH.has(tx[k])) { tx.splice(k, 1); txk.splice(k, 1); }
+    while (rows.length && rows[rows.length - 1].head) rows.pop();
+    for (let k = rows.length - 1; k >= 0; k--) if (rows[k].head && (k === rows.length - 1 || (rows[k + 1].head && rows[k + 1].x <= rows[k].x + 2))) rows.splice(k, 1);
+    const tot = rows.filter((r) => !r.head && /^(total|jumlah|neto|sub-?total)$/i.test(r.label)).pop() || null;
     return { ...h, rows, total: tot, cl, tb: tbs.filter((T) => T.rows.some((r) => !r.head)).map((T) => ({ cap: T.cap, cols: T.cols, page: T.page, rows: T.rows })), text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
   }
   function fsrParse(pages, file) {
