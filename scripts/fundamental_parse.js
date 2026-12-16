@@ -33,6 +33,7 @@
     if (!/\s/.test(prev) && curX > prevX) return true;
     return false;
   }
+  const fsrNJ = (a, b) => (!a ? b : !b ? a : /,$/.test(a) ? a + b : a + "," + b);
   // Satu halaman laporan → baris {label, notes, v:[cur,cmp], page, y}
   function fsrStmtPage(pg, ctx) {
     const L = fsrLines(pg.items);
@@ -52,22 +53,23 @@
       if (!t && !nt && !v1.length && !v2.length) continue;
       const s1 = fsrJoin(v1).replace(/\s+/g, ""), s2 = fsrJoin(v2).replace(/\s+/g, ""), hasV = !!(s1 || s2);
       if (!hasV) {
-        if (t && frag && fsrIsCont(frag.t, t, frag.x, lx)) { frag.t += " " + t; frag.n += nt; }
-        else if (t) { flushFrag(); frag = { t, x: lx, n: nt, y: l.y }; }
-        else if (nt && frag) frag.n += nt;
+        if (t && frag && !frag.t && frag.n) { frag = { t, x: lx, n: fsrNJ(frag.n, nt), y: l.y }; }
+        else if (t && frag && fsrIsCont(frag.t, t, frag.x, lx)) { frag.t += " " + t; frag.n = fsrNJ(frag.n, nt); }
+        else if (t) { let carry = ""; if (frag && /,$/.test(frag.n || "")) { const m = /^(.*?)([^,]*(?:,[^,]*)*,)$/.exec(frag.n); carry = frag.n; frag.n = ""; } flushFrag(); frag = { t, x: lx, n: fsrNJ(carry, nt), y: l.y }; }
+        else if (nt && frag) frag.n = fsrNJ(frag.n, nt);
         else if (nt) { flushFrag(); frag = { t: "", x: 0, n: nt, y: l.y }; }
         continue;
       }
       let label = t, notes = nt, x = lx, y0 = l.y, parent = null;
-      if (frag && (!t || fsrIsCont(frag.t, t, frag.x, lx))) { label = (frag.t + " " + t).trim(); notes = frag.n + nt; x = frag.x; y0 = frag.y; frag = null; }
-      else if (frag && frag.n && !nt && t && lx > frag.x) { notes = frag.n; }
+      if (frag && !frag.t && frag.n) { notes = fsrNJ(frag.n, nt); frag = null; }
+      else if (frag && (!t || fsrIsCont(frag.t, t, frag.x, lx))) { label = (frag.t + " " + t).trim(); notes = fsrNJ(frag.n, nt); x = frag.x; y0 = frag.y; frag = null; }
       flushFrag();
       // induk: fragmen terakhir tanpa angka dengan indentasi lebih kecil
       let pn = ""; for (let j = frags.length - 1; j >= 0; j--) { if (frags[j].x < x - 1 && frags[j].t) { parent = frags[j].t; pn = (frags[j].n || "").replace(/,+$/, ""); break; } if (frags[j].x <= x + 1) break; }
       const n1 = s1 ? fsrNumParse(s1) : null, n2 = s2 ? fsrNumParse(s2) : null;
       const dec = /^\(?\d+,\d+\)?$/.test(s1 || s2 || "");
       const nn = notes.replace(/,+$/, "").replace(/^-+/, "");
-      out.push({ label: label.replace(/\s+/g, " "), parent, notes: nn || pn, inh: !nn && !!pn, v: [n1, n2], raw: [s1, s2], dec, page: pg.n, y: y0, x, en: fsrJoin(en), bad: !dec && ((s1 && n1 === null) || (s2 && n2 === null)) });
+      out.push({ label: label.replace(/\s+/g, " "), parent, notes: [...new Set(fsrNJ(nn, pn).split(",").filter(Boolean))].join(","), inh: pn ? pn.split(",").filter((z) => z && !nn.split(",").includes(z)).join(",") : "", v: [n1, n2], raw: [s1, s2], dec, page: pg.n, y: y0, x, en: fsrJoin(en), bad: !dec && ((s1 && n1 === null) || (s2 && n2 === null)) });
     }
     return { rows: out, cols };
   }
@@ -88,8 +90,11 @@
       let m = /^(\d{1,2})\.\s*([A-Z][^a-z]{3,})$/.exec(t);
       if (m && !/LANJUTAN|CONTINUED/i.test(m[2])) { cur = m[1]; if (!idx[cur]) idx[cur] = { n: cur, title: m[2].replace(/\s*\(.*$/, "").trim(), page: p.n, y: l.y, o: ord++, lv: 1 }; return; }
       if (m) { cur = m[1]; return; }
-      m = /^([a-z])\.\s+([A-Z][^.]{3,80})$/.exec(t);
-      if (m && cur && f.x < 90) { const k = cur + m[1]; if (!idx[k] && !/lanjutan|continued/i.test(m[2])) idx[k] = { n: k, title: m[2].trim(), page: p.n, y: l.y, o: ord++, lv: 2, parent: cur }; }
+      m = /^([a-z])\.\s*([A-Z][^.]{3,80})$/.exec(t);
+      const SW = /^(dan|dengan|di|ke|atas|untuk|yang|dari|terhadap|pada|selaku|atau|dalam|sebagai|oleh)$/;
+      if (m) { const ws = m[2].replace(/\(.*?\)/g, " ").split(/\s+/).filter((w) => w && !SW.test(w)), cap = ws.filter((w) => /^[A-Z0-9“"(]/.test(w)).length; if (ws.length > 9 || cap / Math.max(1, ws.length) < 0.6) m = null; }
+      if (m && /^[iv]$/.test(m[1]) && !idx[cur + String.fromCharCode(m[1].charCodeAt(0) - 1)]) m = null;
+      if (m && cur && f.x < 110) { const k = cur + m[1]; if (!idx[k] && !/lanjutan|continued/i.test(m[2])) idx[k] = { n: k, title: m[2].trim(), page: p.n, y: l.y, o: ord++, lv: 2, parent: cur }; }
     }); });
     return idx;
   }
