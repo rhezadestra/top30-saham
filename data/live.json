@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T20:03:16+07:00",
+ "updated": "2026-12-16T20:06:16+07:00",
  "window": {
-  "start": "2026-12-15T20:03:16+07:00",
-  "end": "2026-12-16T20:03:16+07:00",
+  "start": "2026-12-15T20:06:16+07:00",
+  "end": "2026-12-16T20:06:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 224
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 166,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3347,6 +3350,22 @@
    ]
   },
   {
+   "id": "c148ce5a479f",
+   "title": "Kenaikan BI Rate Ancam Pertumbuhan Kredit Perbankan pada 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T19:52:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWTBUUTc1dHZWYmMtZHRFLWw4UnBhQ3hGUXVuZEpBaDZUUE1OamJJSGhuZVBWblNPMnVLNWRvM2FMUUtOOE1IWXVINC15dVFPTEx6enQ1TjRKZ2Q5ZTQxTmRnSGRsM0ZadXBneXZjUEFhNU5Ja0tYWW9nRFdvSFI1R2pabkVrbWdFdF94TS1nR29EZEJ1TU1TNGx2bWPSAZYBQVVfeXFMTnBKajE4U2tIU2lnUURzUUtMTkJEaE9RUXhJVFFhWERFZGJZLUxpdllvd1dUWVA0SlhncmFBVkxNQW1UN2pQeW4yYXJmVnFzd1QxeHlNb29LZkdXUGN1TVRUVW5XQzc1WGY1SFR2QWx0Mk5sb2lEY0J4TXNIaWtCaXp3Rm1xUVlBY1A5cFkzYjhFZzcwVHJ3?oc=5",
+     "title": "Kenaikan BI Rate Ancam Pertumbuhan Kredit Perbankan pada 2027"
+    }
+   ]
+  },
+  {
    "id": "1c37c3dbefe5",
    "title": "Sandiaga Uno Ingatkan Investor Tak Agresif di Pasar Modal, Ini Alasannya",
    "category": "Makro",
@@ -4195,24 +4214,6 @@
      "time": "2026-12-16T13:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130858/dsi-resmi-buka-registrasi-portal-nadi-buat-ekspor-satu-pintu",
      "title": "DSI Resmi Buka Registrasi Portal NADI Buat Ekspor Satu Pintu"
-    }
-   ]
-  },
-  {
-   "id": "fcc94013984f",
-   "title": "ASDP: Nataru, Diskon 100% Tarif Truk Logistik Golongan 5B dan 6B",
-   "category": "Makro",
-   "tickers": [
-    "ASDP"
-   ],
-   "summary": "Stimulus ini diberikan pada sejumlah lintasan penyeberangan untuk mendukung kelancaran distribusi logistik.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T13:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130855/asdp-nataru-diskon-100-tarif-truk-logistik-golongan-5b-dan-6b",
-     "title": "ASDP: Nataru, Diskon 100% Tarif Truk Logistik Golongan 5B dan 6B"
     }
    ]
   }
