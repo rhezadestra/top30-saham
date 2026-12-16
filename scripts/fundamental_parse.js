@@ -181,7 +181,7 @@
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
     const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 140).map(fsrTxt).join(" ")).join(" ");
     const span = /Sembilan Bulan/i.test(lrHead) ? "9 bulan" : /Enam Bulan/i.test(lrHead) ? "6 bulan" : /Tiga Bulan/i.test(lrHead) ? "3 bulan" : /Tahun/i.test(lrHead) ? "12 bulan" : "";
-    return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file };
+    return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file, eng: (() => { const e = { neraca: [], lr: [], ak: [] }; pages.forEach((p) => { const h = fsrLines(p.items).filter((l) => l.y < 200).map(fsrTxt).join(" ").toUpperCase(); if (/STATEMENTS? OF FINANCIAL POSITION|BALANCE SHEETS?/.test(h)) e.neraca.push(p.n); if (/STATEMENTS? OF (PROFIT OR LOSS|COMPREHENSIVE INCOME|INCOME)/.test(h)) e.lr.push(p.n); if (/STATEMENTS? OF CASH FLOWS?/.test(h)) e.ak.push(p.n); }); return e; })() };
   }
   function fsrKeys(st) {
     const find = (k, re, from) => { const r = ((st[k] ? st[k].rows : []) || []).slice(from || 0).find((x) => re.test(x.label)); return r || null; };

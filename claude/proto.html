@@ -2114,8 +2114,8 @@ button.ow-tk { cursor: pointer; }
 .fd-rgb { all: unset; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--navy); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--ow-line); display: inline-flex; gap: 6px; align-items: center; transition: background .15s, border-color .15s; }
 .fd-rgb b { font-size: 10.5px; color: var(--text); font-weight: 700; }
 .fd-rgb:hover { background: var(--ow-glass-h); }
-.fd-rgb.on { background: var(--ow-grad); color: #fff; border-color: transparent; }
-.fd-rgb.on b { color: #fff; opacity: .85; }
+.fd-rgb.on { background: var(--ow-grad); color: var(--surface); border-color: transparent; }
+.fd-rgb.on b { color: var(--surface); opacity: .85; }
 .fd-rgb:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .fd-px { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 20px 0; }
 .fd-px label { display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--text); }
@@ -2177,6 +2177,17 @@ button.ow-tk { cursor: pointer; }
 .fd-err { margin: 10px 0 0; font-size: 12.5px; color: var(--badge-down-text); }
 .fd-btn.pri { background: var(--ow-grad); color: var(--surface); border-color: transparent; }
 .fd-rv { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.fd-mgb { border: 1px solid var(--ow-line); background: var(--ow-glass); }
+.fd-mgb:hover { background: var(--ow-glass-h); }
+#fd-mg .fd-rv-in { width: min(640px, 100%); }
+.fd-mgl { display: grid; gap: 10px; margin-top: 12px; }
+.fd-mgr { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ow-line); background: var(--ow-glass); }
+.fd-mgi { min-width: 0; flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; }
+.fd-mgi b { font: 800 15px var(--font-kpi); color: var(--navy); }
+.fd-mgi span { font-size: 12.5px; color: var(--navy); overflow-wrap: anywhere; }
+.fd-mgi small { font-size: 11.5px; color: var(--text); overflow-wrap: anywhere; }
+.fd-mga { display: flex; gap: 8px; flex-wrap: wrap; }
+.fd-btn.dng { border-color: var(--badge-down-text); color: var(--badge-down-text); }
 .fd-rv-in { width: min(1100px, 100%); max-height: 100%; overflow: auto; padding: 20px 22px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-hover); box-sizing: border-box; }
 .fd-rv-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
 .fd-rv-meta label { display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--text); }
@@ -2977,6 +2988,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         <label class="fd-pk glass"><span class="fd-pk-l">Emiten</span><select id="fd-tk" aria-label="Pilih emiten"></select></label>
         <label class="fd-pk glass"><span class="fd-pk-l">Periode</span><select id="fd-per" aria-label="Pilih periode"></select></label>
         <label class="ow-imp fd-imp" title="Impor PDF laporan keuangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3.5V9h5.5M12 17.5v-6M9.5 14 12 11.5l2.5 2.5"/></svg><span>Import PDF</span><input type="file" id="fd-file" accept="application/pdf,.pdf" class="sr-only"></label>
+        <button type="button" class="ow-imp fd-mgb glass" data-fd-mg title="Lihat, tambah, dan hapus laporan yang diimpor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c0-1.4 3.6-2.5 8-2.5S20 5.6 20 7s-3.6 2.5-8 2.5S4 8.4 4 7z"/><path d="M4 7v5c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5V7M4 12v5c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-5"/></svg><span>Kelola data</span></button>
       </div>
     </header>
     <div class="fd-bar">
@@ -3003,6 +3015,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     </div>
     <div class="fd-imp-sheet glass" id="fd-imp" hidden role="dialog" aria-modal="false" aria-labelledby="fd-imp-h"></div>
     <div class="fd-rv" id="fd-rv" hidden></div>
+    <div class="fd-rv" id="fd-mg" hidden></div>
     <p class="fd-foot">Angka diambil dari teks PDF dan disimpan sebagai bilangan bulat rupiah (tanpa pembulatan). PDF dibaca di browser Anda dan tidak diunggah. Bahan analisis, bukan rekomendasi investasi.</p>
   </div>
 </main>
@@ -7014,7 +7027,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
     const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 140).map(fsrTxt).join(" ")).join(" ");
     const span = /Sembilan Bulan/i.test(lrHead) ? "9 bulan" : /Enam Bulan/i.test(lrHead) ? "6 bulan" : /Tiga Bulan/i.test(lrHead) ? "3 bulan" : /Tahun/i.test(lrHead) ? "12 bulan" : "";
-    return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file };
+    return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file, eng: (() => { const e = { neraca: [], lr: [], ak: [] }; pages.forEach((p) => { const h = fsrLines(p.items).filter((l) => l.y < 200).map(fsrTxt).join(" ").toUpperCase(); if (/STATEMENTS? OF FINANCIAL POSITION|BALANCE SHEETS?/.test(h)) e.neraca.push(p.n); if (/STATEMENTS? OF (PROFIT OR LOSS|COMPREHENSIVE INCOME|INCOME)/.test(h)) e.lr.push(p.n); if (/STATEMENTS? OF CASH FLOWS?/.test(h)) e.ak.push(p.n); }); return e; })() };
   }
   function fsrKeys(st) {
     const find = (k, re, from) => { const r = ((st[k] ? st[k].rows : []) || []).slice(from || 0).find((x) => re.test(x.label)); return r || null; };
@@ -7097,11 +7110,15 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       st: Object.fromEntries(Object.entries(D.st).map(([k, x]) => [k, { cols: x.cols, pages: x.pages, rows: x.rows.map(row) }])),
       notes: Object.fromEntries(Object.entries(D.notes).map(([n, x]) => [n, { t: x.title, p: x.page, lv: x.lv, pa: x.parent, o: x.o, tx: x.text, cl: x.cl || undefined, tb: fsrTbOut(x.tb, s), rows: x.rows.map((r) => ({ l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) })) }])) };
   }
+  const FSR_HIDEKEY = "destranomic.fdHide";
+  const fsrHideRead = () => { try { const a = JSON.parse(localStorage.getItem(FSR_HIDEKEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const fsrHideWrite = (a) => { try { localStorage.setItem(FSR_HIDEKEY, JSON.stringify(a)); } catch (e) {} };
   const fsrLocalRead = () => { try { return JSON.parse(localStorage.getItem(FSR_LIBKEY) || "{}") || {}; } catch (e) { return {}; } };
   async function fsrLoad() {
     if (fsr.st !== "idle") return; fsr.st = "loading"; fsrRender();
     const lib = {};
     try { const ix = await getJSON("data/fundamental/index.json"); for (const it of (ix && ix.items) || []) { try { const D = fsrHydrate(await getJSON("data/fundamental/" + it.file), "bundle"); lib[D.id] = D; } catch (e) {} } } catch (e) {}
+    fsr.bund = Object.values(lib).map((x) => ({ id: x.id, tk: x.tk, name: x.name, date: x.date, span: x.span, file: x.file })); const hid = fsrHideRead(); Object.keys(lib).forEach((k) => { if (hid.includes(k)) delete lib[k]; });
     try { const mc = await getJSON("data/mcap.json"); fsr.mc = (mc && mc.items) || {}; } catch (e) { fsr.mc = {}; }
     Object.values(fsrLocalRead()).forEach((J) => { try { const D = fsrHydrate(J, "local"); if (lib[D.id] && (J.v || 1) < 3) return; lib[D.id] = D; } catch (e) {} }); // impor lama (pembaca lama) tidak menimpa data bawaan yang lebih baru
     fsr.lib = lib; fsr.st = "ready"; if (!fsr.id || !lib[fsr.id]) fsr.id = Object.keys(lib)[0] || null; fsrResetSel(); fsrRender();
@@ -7362,6 +7379,19 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   }
   const fsrTbOut = (tb, f) => (tb && tb.length ? tb.map((t) => ({ c: t.cap || undefined, k: t.cols, p: t.page, r: t.rows.map((r) => ({ l: r.label, v: (r.v || []).map((z) => (z == null ? null : f ? f(z) : String(z))), p: r.page, y: Math.round(r.y || 0), h: r.head ? 1 : undefined })) })) : undefined);
   const fsrTbHtml = (N) => (N.tb || []).map((t) => '<div class="fd-mxc">' + esc(t.cap || "Tabel") + " <small>· hal. " + t.page + '</small></div><div class="fd-mxw"><table class="fd-mx"><thead><tr><th></th>' + t.cols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" + t.rows.map((r) => (r.head ? '<tr class="h"><td colspan="' + (t.cols.length + 1) + '">' + esc(r.label) + "</td></tr>" : '<tr class="' + (/^(total|jumlah|sub-?total)$/i.test(r.label) ? "t" : "") + '"><td>' + esc(r.label || "–") + "</td>" + t.cols.map((c, k) => "<td>" + (r.v[k] == null ? "" : r.v[k] === 0n ? "-" : fsrFull(r.v[k])) + "</td>").join("") + "</tr>")).join("") + "</tbody></table></div>").join("");
+  function fsrManage() {
+    const box = $("fd-mg"); if (!box) return; if (!fsr.mgOpen) { box.hidden = true; return; }
+    const hid = fsrHideRead(), items = Object.values(fsr.lib).sort((a, b) => a.tk.localeCompare(b.tk) || b.date.localeCompare(a.date)), loc = fsrLocalRead(), nloc = Object.keys(loc).length, ask = fsr.mgAsk;
+    const hiddenB = (fsr.bund || []).filter((b) => hid.includes(b.id));
+    const row = (D) => { const isL = D.src === "local", on = ask === D.id; return '<div class="fd-mgr"><div class="fd-mgi"><b>' + esc(D.tk) + "</b><span>" + esc(D.name + " · " + fsrDLabel(D.date) + " · " + D.span) + "</span><small>" + esc((isL ? "Diimpor di browser ini" : "Data bawaan aplikasi") + " · " + (D.file || "")) + '</small></div><div class="fd-mga">' + (isL ? (on ? '<button type="button" class="fd-btn dng" data-fd-mgdel2="' + esc(D.id) + '">Ya, hapus</button><button type="button" class="fd-btn" data-fd-mgcancel>Batal</button>' : '<button type="button" class="fd-btn" data-fd-mgdel="' + esc(D.id) + '">Hapus</button>') : '<button type="button" class="fd-btn" data-fd-mghide="' + esc(D.id) + '" title="Disembunyikan hanya di browser ini; bisa ditampilkan lagi">Sembunyikan</button>') + "</div></div>"; };
+    box.innerHTML = '<div class="fd-rv-in glass" role="dialog" aria-modal="true" aria-labelledby="fd-mg-h"><div class="fd-h"><h2 id="fd-mg-h">Kelola data</h2><button type="button" class="fd-btn" data-fd-mgx>Tutup</button></div>' +
+      '<p class="fd-dk">Laporan yang Anda impor tersimpan hanya di browser ini. Menghapusnya tidak mengubah file PDF aslinya, dan Anda bisa mengimpor ulang kapan saja.</p>' +
+      '<div class="fd-mgl">' + (items.length ? items.map(row).join("") : '<p class="fd-dk">Belum ada laporan. Tekan Tambah data untuk mengimpor PDF.</p>') + "</div>" +
+      (hiddenB.length ? '<p class="fd-sec" style="margin:14px 0 0">Disembunyikan</p><div class="fd-mgl">' + hiddenB.map((b) => '<div class="fd-mgr"><div class="fd-mgi"><b>' + esc(b.tk) + "</b><span>" + esc(b.name + " · " + fsrDLabel(b.date)) + '</span></div><div class="fd-mga"><button type="button" class="fd-btn" data-fd-mgshow="' + esc(b.id) + '">Tampilkan</button></div></div>').join("") + "</div>" : "") +
+      '<div class="fd-rv-act"><button type="button" class="fd-btn pri" data-fd-mgadd>Tambah data (Import PDF)</button>' + (nloc > 1 ? (ask === "*" ? '<button type="button" class="fd-btn dng" data-fd-mgall2>Ya, hapus semua impor (' + nloc + ")</button>" + '<button type="button" class="fd-btn" data-fd-mgcancel>Batal</button>' : '<button type="button" class="fd-btn" data-fd-mgall>Hapus semua impor (' + nloc + ")</button>") : "") + "</div></div>";
+    box.hidden = false;
+  }
+  async function fsrReload(keep) { fsr.st = "idle"; fsr.lib = {}; if (!keep) fsr.id = null; await fsrLoad(); fsrManage(); }
   function fsrGrow() { requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#fd-root [data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }))); }
   function fsrRender() {
     const D = fsrD(), ids = Object.values(fsr.lib), tks = [...new Set(ids.map((x) => x.tk))].sort();
@@ -7411,7 +7441,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       fsrImpUI(f, 5, "Angka dibaca: titik ribuan, koma desimal, kurung = negatif, “-” = nol"); await new Promise((r) => setTimeout(r, 30));
       const stp = new Set(["neraca", "lr", "ak"].flatMap((k) => R.st[k].pages)), scanned = R.empty.filter((n) => stp.has(n));
       const found = ["neraca", "lr", "ak"].filter((k) => R.st[k].rows.length).length;
-      if (!found) return fsrImpUI(f, 2, "", "Halaman neraca, laba rugi, atau arus kas tidak ditemukan sebagai teks. " + (R.empty.length ? R.empty.length + " halaman tanpa teks (hasil pindai). OCR tidak bisa dijalankan di halaman ini, jadi angka tidak diisi." : ""));
+      if (!found) { const E = R.eng || {}, eg = [].concat(E.neraca || [], E.lr || [], E.ak || []); return fsrImpUI(f, 2, "", eg.length ? "Laporan ini berbahasa Inggris (judul laporan terbaca di hal. " + [...new Set(eg)].slice(0, 6).join(", ") + "). Pembaca saat ini baru mendukung laporan berbahasa Indonesia atau dwibahasa dengan kolom “Catatan”. Angka tidak diisi." : "Judul neraca, laba rugi, atau arus kas (“Laporan Posisi Keuangan”, “Laporan Laba Rugi”, “Laporan Arus Kas”) tidak ditemukan di " + R.nPages + " halaman. " + (R.empty.length === R.nPages ? "Seluruh halaman tanpa teks (hasil pindai); OCR tidak bisa dijalankan di sini." : R.empty.length ? R.empty.length + " halaman tanpa teks (hasil pindai) tidak ikut terbaca." : "") + " Angka tidak diisi."); }
       fsrImpUI(f, 6, R.empty.length ? R.empty.length + " halaman tanpa teks (hal. " + R.empty.slice(0, 8).join(", ") + (R.empty.length > 8 ? ", …" : "") + ")" + (scanned.length ? "; termasuk halaman laporan, isi manual di tinjauan" : "; bukan halaman laporan, dilewati") : "Semua halaman berteks, OCR tidak diperlukan");
       await new Promise((r) => setTimeout(r, 400)); if (!alive()) return;
       const tkGuess = (() => { const em = gw && gw.names ? [...gw.names].find(([, n]) => R.meta.name && n && n.toUpperCase().replace(/^PT\s+/, "").replace(/\s+TBK\.?$/, "") === R.meta.name.toUpperCase().replace(/^PT\s+/, "").replace(/\s+TBK\.?$/, "")) : null; if (em) return { tk: em[0], how: "daftar emiten" }; const m = /(?:^|[\s_\-])([A-Z]{3,4})(?=[\s_\-]|$)/.exec(f.name.replace(/\.pdf$/i, "")); return m && !/^(FS|PDF|TBK|FINAL|LK|AUDIT)$/.test(m[1]) ? { tk: m[1], how: "nama file (saran)" } : { tk: "", how: "" }; })();
@@ -7462,6 +7492,16 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const tg = e.target.closest("[data-fd-tog]"); if (tg) { e.stopPropagation(); fsr.col = fsr.col || new Set(); const k = tg.dataset.fdTog, off = !fsr.col.has(k); off ? fsr.col.add(k) : fsr.col.delete(k); tg.classList.toggle("off", off); document.querySelectorAll('#fd-left [data-fd-par="' + k + '"]').forEach((b) => b.classList.toggle("fd-hide", off)); return; }
       const ac = e.target.closest("[data-fd-allcol]"); if (ac && D) { fsr.col = new Set(ac.dataset.fdAllcol === "1" ? Object.values(D.notes).filter((x) => x.lv === 2 && x.parent).map((x) => x.parent) : []); return fsrRender(); }
       const rn = e.target.closest("[data-fd-sel-note]"); if (rn) { fsr.sel = { t: "note", n: rn.dataset.fdSelNote }; fsr.jump = !!rn.dataset.fdJump; return fsrRender(); }
+      if (e.target.closest("[data-fd-mg]")) { fsr.mgOpen = true; fsr.mgAsk = null; return fsrManage(); }
+      const mgd = e.target.closest("[data-fd-mgdel]"); if (mgd) { fsr.mgAsk = mgd.dataset.fdMgdel; return fsrManage(); }
+      if (e.target.closest("[data-fd-mgall]")) { fsr.mgAsk = "*"; return fsrManage(); }
+      if (e.target.closest("[data-fd-mgcancel]")) { fsr.mgAsk = null; return fsrManage(); }
+      const mgd2 = e.target.closest("[data-fd-mgdel2]"); if (mgd2) { const id = mgd2.dataset.fdMgdel2, loc = fsrLocalRead(); delete loc[id]; try { localStorage.setItem(FSR_LIBKEY, JSON.stringify(loc)); } catch (er) {} fsr.mgAsk = null; toast("Impor dihapus dari browser ini."); return fsrReload(fsr.id !== id).then(() => fsrRender()); }
+      if (e.target.closest("[data-fd-mgall2]")) { try { localStorage.setItem(FSR_LIBKEY, "{}"); } catch (er) {} fsr.mgAsk = null; toast("Semua impor dihapus dari browser ini."); return fsrReload(false).then(() => fsrRender()); }
+      const mgh = e.target.closest("[data-fd-mghide]"); if (mgh) { fsrHideWrite([...new Set(fsrHideRead().concat([mgh.dataset.fdMghide]))]); return fsrReload(fsr.id !== mgh.dataset.fdMghide).then(() => fsrRender()); }
+      const mgs = e.target.closest("[data-fd-mgshow]"); if (mgs) { fsrHideWrite(fsrHideRead().filter((x) => x !== mgs.dataset.fdMgshow)); return fsrReload(true).then(() => fsrRender()); }
+      if (e.target.closest("[data-fd-mgadd]")) { fsr.mgOpen = false; fsrManage(); $("fd-file").click(); return; }
+      if (e.target.closest("[data-fd-mgx]") || e.target.id === "fd-mg") { fsr.mgOpen = false; fsr.mgAsk = null; return fsrManage(); }
       const rg = e.target.closest("[data-fd-rg]"); if (rg) { fsr.rg = rg.dataset.fdRg; return fsrRender(); }
       if (e.target.closest("[data-fd-pxclr]") && D) { const a = fsrPxAll(); delete a[D.id]; try { localStorage.setItem(FSR_PXKEY, JSON.stringify(a)); } catch (er) {} return fsrRender(); }
       const rr = e.target.closest("[data-fd-sel-ratio]"); if (rr) { fsr.sel = { t: "ratio", id: rr.dataset.fdSelRatio }; return fsrRender(); }
