@@ -81,27 +81,48 @@
   const FSR_MON = { januari: 1, februari: 2, maret: 3, april: 4, mei: 5, juni: 6, juli: 7, agustus: 8, september: 9, oktober: 10, november: 11, desember: 12 };
   function fsrDate(s) { const m = /(\d{1,2})\s+([A-Za-z]+)\s+((?:19|20)\d\d)/.exec(s || ""); if (!m || !FSR_MON[m[2].toLowerCase()]) return null; return m[3] + "-" + String(FSR_MON[m[2].toLowerCase()]).padStart(2, "0") + "-" + m[1].padStart(2, "0"); }
   function fsrNoteIndex(pages) {
-    const idx = {};
-    pages.forEach((p) => { if (p.kind !== "calk") return; fsrLines(p.items).forEach((l) => { const f = l.its[0]; if (!f || f.x > 120) return; const t = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); const m = /^(\d{1,2})\.\s+([A-Z][A-Z0-9 ,()&'\/\-.]{3,})$/.exec(t); if (m && !idx[m[1]]) idx[m[1]] = { n: m[1], title: m[2].trim(), page: p.n, y: l.y }; }); });
+    const idx = {}; let cur = null, ord = 0;
+    pages.forEach((p) => { if (p.kind !== "calk") return; fsrLines(p.items).forEach((l) => {
+      const f = l.its[0]; if (!f || f.x > 110) return; const t = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)).replace(/\s+/g, " ");
+      let m = /^(\d{1,2})\.\s*([A-Z][^a-z]{3,})$/.exec(t);
+      if (m && !/LANJUTAN|CONTINUED/i.test(m[2])) { cur = m[1]; if (!idx[cur]) idx[cur] = { n: cur, title: m[2].replace(/\s*\(.*$/, "").trim(), page: p.n, y: l.y, o: ord++, lv: 1 }; return; }
+      if (m) { cur = m[1]; return; }
+      m = /^([a-z])\.\s+([A-Z][^.]{3,80})$/.exec(t);
+      if (m && cur && f.x < 90) { const k = cur + m[1]; if (!idx[k] && !/lanjutan|continued/i.test(m[2])) idx[k] = { n: k, title: m[2].trim(), page: p.n, y: l.y, o: ord++, lv: 2, parent: cur }; }
+    }); });
     return idx;
   }
-  // Baris di dalam satu catatan (dari judul hingga judul catatan berikutnya, maks 4 halaman)
+  // Isi satu catatan: baris angka + cuplikan teks (dari judul hingga catatan berikutnya, maks 6 halaman)
   function fsrNoteRows(pages, idx, n) {
     const h = idx[n]; if (!h) return null;
-    const nums = Object.values(idx).filter((x) => x.page > h.page || (x.page === h.page && x.y > h.y)).sort((a, b) => a.page - b.page || a.y - b.y), nx = nums[0];
-    const rows = [];
-    for (let pn = h.page; pn <= Math.min(h.page + 3, nx ? nx.page : h.page + 3); pn++) {
-      const p = pages[pn - 1]; if (!p) break;
-      fsrLines(p.items).forEach((l) => {
-        if (pn === h.page && l.y <= h.y) return; if (nx && pn === nx.page && l.y >= nx.y) return;
-        const half = p.w * 0.76, idt = l.its.filter((i) => i.x < half), nm = idt.filter((i) => FSR_NUMRE.test(i.s.trim()) && i.x > 150), lb = idt.filter((i) => !nm.includes(i) && i.s.trim() !== ")" && i.x < 200);
-        const vals = []; let cur = null; nm.concat(idt.filter((i) => i.s.trim() === ")" && i.x > 150)).sort((a, b) => a.x - b.x).forEach((i) => { if (i.s.trim() === ")") { if (cur) cur.s += ")"; } else { cur = { s: i.s.trim(), x: i.x }; vals.push(cur); } });
-        if (!vals.length) return; const t = fsrJoin(lb);
-        rows.push({ label: t, v: vals.slice(0, 2).map((x) => fsrNumParse(x.s)), page: pn, y: l.y });
+    const all = Object.values(idx).sort((a, b) => a.o - b.o), nx = all.find((x) => x.o > h.o && (h.lv === 1 ? x.lv === 1 : true));
+    const rows = [], tx = [];
+    for (let pn = h.page; pn <= Math.min(h.page + 5, nx ? nx.page : h.page + 5); pn++) {
+      const p = pages[pn - 1]; if (!p || p.kind !== "calk") break;
+      const LS = fsrLines(p.items); let cc = null;
+      LS.forEach((l) => {
+        if (pn === h.page && l.y <= h.y) return; if (nx && pn === nx.page && l.y >= nx.y) return; if (l.y < 125 || l.y > p.h - 60) return;
+        const hd = l.its.filter((i) => i.x > 150 && /(19|20)\d\d\s*\/?\s*$/.test(i.s.trim()) && /\d{1,2}\s+[A-Za-z]+\s+(19|20)\d\d|^(19|20)\d\d/.test(i.s.trim()));
+        if (hd.length >= 1 && hd.length <= 4 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && /\./.test(i.s))) { const xs = hd.map((i) => i.x + i.w / 2).sort((a, b) => a - b); if (!cc || hd.length >= 2 || Math.abs(xs[0] - cc[0]) > 5) cc = xs.slice(0, 2); return; }
+        let nm, lb, vals = [];
+        if (cc) {
+          const lo = cc[0] - 75, hi = cc[cc.length - 1] + 45; let last = null;
+          nm = l.its.filter((i) => { const z = i.s.trim(), c = i.x + i.w / 2; return c > lo && c < hi && (FSR_NUMRE.test(z) || z === "-" || z === ")"); });
+          nm.forEach((i) => { const z = i.s.trim(), c = i.x + i.w / 2, k = cc.length > 1 && Math.abs(c - cc[1]) < Math.abs(c - cc[0]) ? 1 : 0; if (z === ")") { if (last) last.s += ")"; return; } vals[k] = vals[k] ? { s: vals[k].s + z } : { s: z }; last = vals[k]; });
+          lb = l.its.filter((i) => i.x + i.w / 2 < lo && i.x < p.w * 0.5);
+          vals = [vals[0] || null, vals[1] || null];
+          if (!vals[0] && !vals[1]) vals = [];
+        } else {
+          const half = p.w * 0.6, idt = l.its.filter((i) => i.x < half); nm = idt.filter((i) => FSR_NUMRE.test(i.s.trim()) && i.x > 150); lb = idt.filter((i) => !nm.includes(i) && i.s.trim() !== ")" && i.x < 210);
+          let c = null; nm.concat(idt.filter((i) => i.s.trim() === ")" && i.x > 150)).sort((a, b) => a.x - b.x).forEach((i) => { if (i.s.trim() === ")") { if (c) c.s += ")"; } else { c = { s: i.s.trim() }; vals.push(c); } });
+        }
+        const t = fsrJoin(lb);
+        if (!vals.length) { const tt = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); if (tt && !/^(\d{1,2}\s+\w+\s+)?(19|20)\d\d/.test(tt) && !/^\(Disajikan/.test(tt) && !/^[A-Z][a-z]+ \d{1,2}, (19|20)\d\d/.test(tt) && tx.join(" ").length < 900) tx.push(tt); return; }
+        rows.push({ label: t, v: vals.slice(0, 2).map((x) => (x ? fsrNumParse(x.s) : null)), page: pn, y: l.y });
       });
     }
-    const tot = rows.filter((r) => /^(total|jumlah)$/i.test(r.label)).pop() || null;
-    return { ...h, rows, total: tot };
+    const tot = rows.filter((r) => /^(total|jumlah|neto|sub-?total)$/i.test(r.label)).pop() || null;
+    return { ...h, rows, total: tot, text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
   }
   function fsrParse(pages, file) {
     pages.forEach((p) => { const head = fsrLines(p.items).filter((l) => l.y < 130).map(fsrTxt).join(" "); p.kind = fsrKind(head); p.empty = !p.items.some((i) => i.s.trim()); });
@@ -114,7 +135,7 @@
     });
     const idx = fsrNoteIndex(pages), refs = new Set();
     ["neraca", "lr", "ak"].forEach((k) => st[k].rows.forEach((r) => (r.notes || "").split(",").forEach((t) => { if (/^\d+$/.test(t)) refs.add(t); })));
-    const notes = {}; [...refs].forEach((n) => { const r = fsrNoteRows(pages, idx, n); if (r) notes[n] = r; });
+    const notes = {}; Object.keys(idx).forEach((n) => { const r = fsrNoteRows(pages, idx, n); if (r) notes[n] = r; });
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
     const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 140).map(fsrTxt).join(" ")).join(" ");
     const span = /Sembilan Bulan/i.test(lrHead) ? "9 bulan" : /Enam Bulan/i.test(lrHead) ? "6 bulan" : /Tiga Bulan/i.test(lrHead) ? "3 bulan" : /Tahun/i.test(lrHead) ? "12 bulan" : "";
