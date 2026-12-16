@@ -65,7 +65,7 @@
     const DRE = "\\d{1,2}\\s+[A-Za-z]+\\s+(?:19|20)\\d\\d|[A-Za-z]+\\s+\\d{1,2},\\s*(?:19|20)\\d\\d|(?:19|20)\\d\\d", out = [];
     its.forEach((i) => {
       const z = i.s, nm = /^(Catatan|Notes?)\s+(?=\S)/i.exec(z), re = new RegExp("(" + DRE + ")", "g"), dm = z.match(re) || [];
-      if (!dm.length || (dm.length < 2 && !nm) || z.length > 120 || z.replace(re, "").replace(/^(Catatan|Notes?)/i, "").replace(/(\band\b|\bdan\b|\/|\s)/gi, "")) { out.push(i); return; }
+      if (!dm.length || (dm.length < 2 && !nm) || z.length > 120 || z.replace(re, "").replace(/^(Catatan|Notes?)/i, "").replace(/(\/|\s)/g, "")) { out.push(i); return; }
       const parts = []; let pos = 0; if (nm) { parts.push([0, nm[1].length]); pos = nm[0].length; }
       let m; re.lastIndex = pos; while ((m = re.exec(z))) parts.push([m.index, m.index + m[0].length]);
       const len = z.length; parts.forEach(([a, b]) => out.push({ ...i, s: z.slice(a, b), x: i.x + (i.w * a) / len, w: (i.w * (b - a)) / len }));
@@ -88,7 +88,9 @@
     const dh = dlL.its.filter((i) => YR.test(i.s) && i.x > (cat ? cat.x : pg.w * 0.3));
     if (dh.length < 1) return { rows: [], cols: null };
     // tanggal yang terpotong dua baris ("30 September" / "2026"): sambung bagian atasnya ke tahun
-    if (dl > hi) dh.forEach((y) => { const c = y.x + y.w / 2, up = []; for (let k = hi; k < dl; k++) L[k].its.forEach((i) => { if (i !== cat && Math.abs(i.x + i.w / 2 - c) < 50 && !/^(Catatan|Notes?)/i.test(i.s.trim())) up.push(i.s.trim()); }); if (up.length) y.s = up.join(" ") + " " + y.s.trim(); });
+    // bagian atas tanggal ("30 September" / "31 Desember/") di 1–2 baris di atas baris tahun
+    dh.forEach((y) => { if (!/^(19|20)\d\d\s*\/?$/.test(y.s.trim())) return; const c = y.x + y.w / 2, up = []; for (let k = Math.max(0, dl - 2); k < dl; k++) { if (dl - k > 1 && k < hi) continue; L[k].its.forEach((i) => { const z = i.s.trim(), ic = i.x + i.w / 2; if (Math.abs(ic - c) < 45 && /^\d{1,2}\s+[A-Za-z]+\/?$|^[A-Za-z]+\/?$/.test(z) && !/^(Catatan|Notes?)/i.test(z)) up.push(z.replace(/\/$/, "")); }); } if (up.length) y.s = up[up.length - 1] + " " + y.s.trim(); });
+    if (false) dh.forEach((y) => { const c = y.x + y.w / 2, up = []; for (let k = hi; k < dl; k++) L[k].its.forEach((i) => { if (i !== cat && Math.abs(i.x + i.w / 2 - c) < 50 && !/^(Catatan|Notes?)/i.test(i.s.trim())) up.push(i.s.trim()); }); if (up.length) y.s = up.join(" ") + " " + y.s.trim(); });
     const hdr2 = L[dl + 1] && /(19|20)\d\d/.test(fsrTxt(L[dl + 1])) && !L[dl + 1].its.some((i) => FSR_NUMRE.test(i.s.trim())) && fsrTxt(L[dl + 1]).length < 90;
     const noteX = cat ? cat.x - 16 : dh[0].x - 60, valX = cat ? Math.max(cat.x + cat.w + 12, dh[0].x - 30) : dh[0].x - 30, mid = dh.length > 1 ? (dh[0].x + dh[0].w + dh[1].x) / 2 : 1e9, enX = (dh[dh.length - 1].x + dh[dh.length - 1].w) + 16;
     const cols = dh.map((i) => i.s.replace(/\s*\/\s*$/, "").trim());
@@ -98,7 +100,7 @@
       const l = L[k], lab = [], nts = [], v1 = [], v2 = [], en = [];
       let lastV = null; l.its.forEach((i) => { const c = i.x + i.w / 2, z = i.s.trim(); if (z === ")" && lastV && i.x < enX + 10) { lastV.push(i); return; } if (i.x < noteX) lab.push(i); else if (i.x >= enX) en.push(i); else if (c >= valX && !(/^[0-9a-z,]+$/.test(z) && !/^\d{1,3}$/.test(z) && !i.sw && i.x < dh[0].x)) { lastV = c < mid ? v1 : v2; lastV.push(i); } else nts.push(i); });
       const t = fsrJoin(lab), nt = fsrJoin(nts).replace(/\s+/g, ""), lx = lab.length ? lab[0].x : null;
-      if (/^Lihat Catatan|merupakan bagian|^See accompanying|^Catatan \d+ atas laporan|accompanying notes|integral part of these/i.test(t)) break;
+      if (/^Lihat Catatan|^Catatan atas laporan keuangan|merupakan bagian|^See accompanying|^Catatan \d+ atas laporan|accompanying notes|integral part of these/i.test(t)) break;
       if (!t && !nt && !v1.length && !v2.length) continue;
       const s1 = fsrJoin(v1).replace(/\s+/g, ""), s2 = fsrJoin(v2).replace(/\s+/g, ""), hasV = !!(s1 || s2);
       if (!hasV) {
@@ -109,7 +111,7 @@
         else if (nt) { flushFrag(); frag = { t: "", x: 0, n: nt, y: l.y }; }
         continue;
       }
-      let label = t, notes = nt, x = lx, y0 = l.y, parent = null;
+      let label = t || fsrJoin(en), notes = nt, x = lx, y0 = l.y, parent = null;
       if (frag && !frag.t && frag.n) { notes = fsrNJ(frag.n, nt); frag = null; }
       else if (frag && (!t || fsrIsCont(frag.t, t, frag.x, lx))) { label = (frag.t + " " + t).trim(); notes = fsrNJ(frag.n, nt); x = frag.x; y0 = frag.y; frag = null; }
       flushFrag();
@@ -257,9 +259,9 @@
     return {
       aset: find("neraca", /^(TOTAL|JUMLAH) (ASET|ASSETS)$/i), liab: find("neraca", /^(TOTAL|JUMLAH) (LIABILITAS|LIABILITIES)$/i), ek: find("neraca", /^(TOTAL|JUMLAH) (EKUITAS|(STOCKHOLDERS['’]?|SHAREHOLDERS['’]?|OWNERS['’]? )?EQUITY)$/i), le: find("neraca", /^(TOTAL|JUMLAH) (LIABILITAS DAN EKUITAS|LIABILITIES AND (STOCKHOLDERS['’]? |SHAREHOLDERS['’]? )?EQUITY)$/i),
       kasN: find("neraca", /^(Kas dan setara kas|Cash and cash equivalents)$/i),
-      pend: find("lr", /^PENDAPATAN|^PENJUALAN|^(NET )?(REVENUES?|SALES)\b/i), laba: find("lr", /LABA (NETO|BERSIH) (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^(NET )?(PROFIT|INCOME|EARNINGS)( FOR THE (PERIOD|YEAR))?$/i) || find("lr", /^LABA (NETO|BERSIH)|^(NET )?PROFIT FOR THE (PERIOD|YEAR)/i),
-      kasAw: find("ak", /KAS DAN SETARA KAS AWAL|CASH AND CASH EQUIVALENTS( AT)? (THE )?(BEGINNING|START)/i), kas: find("ak", /KAS DAN SETARA KAS AKHIR|CASH AND CASH EQUIVALENTS( AT)? (THE )?END/i),
-      op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
+      pend: find("lr", /^PENDAPATAN|^PENJUALAN|^(NET )?(REVENUES?|SALES)\b/i), laba: find("lr", /LABA (NETO|BERSIH) (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^LABA (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^(NET )?(PROFIT|INCOME|EARNINGS)( FOR THE (PERIOD|YEAR))?$/i) || find("lr", /^LABA (NETO|BERSIH)|^(NET )?PROFIT FOR THE (PERIOD|YEAR)/i),
+      kasAw: find("ak", /KAS DAN SETARA KAS (PADA )?AWAL|CASH AND CASH EQUIVALENTS( AT)? (THE )?(BEGINNING|START)/i), kas: find("ak", /KAS DAN SETARA KAS (PADA )?AKHIR|CASH AND CASH EQUIVALENTS( AT)? (THE )?END/i),
+      fx: find("ak", /^(efek|pengaruh) (perubahan )?(nilai )?(kurs|selisih kurs)|^effects? of (foreign )?exchange/i), op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
     };
   }
   function fsrChecks(R) {
@@ -269,7 +271,7 @@
     add("Kas akhir arus kas = kas neraca", v(k.kas), v(k.kasN));
     const n = (k.kas && (k.kas.notes || "").split(",").find((x) => /^\d+$/.test(x))) || "4", nt = R.notes[n];
     add("Kas akhir = total Catatan " + n, v(k.kas), nt && nt.total ? nt.total.v[0] : null);
-    if (k.kasAw && k.op && k.inv && k.fin) add("Kas awal + operasi + investasi + pendanaan = kas akhir", v(k.kasAw) + v(k.op) + v(k.inv) + v(k.fin), v(k.kas));
+    if (k.kasAw && k.op && k.inv && k.fin) add("Kas awal + operasi + investasi + pendanaan" + (k.fx ? " + selisih kurs" : "") + " = kas akhir", v(k.kasAw) + v(k.op) + v(k.inv) + v(k.fin) + (k.fx && v(k.fx) != null ? v(k.fx) : 0n), v(k.kas));
     // subtotal: baris "Total ..." = jumlah baris sejak judul/total sebelumnya (neraca), dicek bila cocok
     let sub = 0, subOk = 0; const bad = [];
     const rs = R.st.neraca.rows; let acc = [0n, 0n], cnt = 0;
