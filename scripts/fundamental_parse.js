@@ -6,6 +6,12 @@
     if (!/^\d{1,3}(\.\d{3})*$/.test(s) && !/^\d+$/.test(s)) return null;
     const b = BigInt(s.replace(/\./g, "")); return neg ? -b : b;
   }
+  function fsrDecScale(s, unit) {
+    s = String(s).replace(/\s+/g, ""); const neg = /^\(.*\)$/.test(s) || /^-\d/.test(s); s = s.replace(/[()]/g, "").replace(/^-/, "");
+    const m = /^(\d{1,3}(?:\.\d{3})*|\d+),(\d+)$/.exec(s); if (!m) return null;
+    const d = m[2].length; let sc = 1n; for (let i = 0; i < d; i++) sc *= 10n; if (unit % sc !== 0n) return null;
+    const b = (BigInt(m[1].replace(/\./g, "")) * sc + BigInt(m[2])) * (unit / sc); return neg ? -b : b;
+  }
   const fsrJoin = (its) => { let o = "", last = null; its.sort((a, b) => a.x - b.x).forEach((i) => { if (last && i.x - (last.x + last.w) > 1.2 && !/^[,.)]/.test(i.s) && !/\($/.test(o)) o += " "; o += i.s; last = i; }); return o.replace(/\s+/g, " ").trim(); };
   function fsrLines(items) {
     const its = items.filter((i) => i.s && i.s.trim()).slice().sort((a, b) => a.y - b.y || a.x - b.x), L = [];
@@ -22,34 +28,77 @@
     if (/CATATAN ATAS LAPORAN KEUANGAN/.test(t)) return "calk";
     return null;
   }
+  function fsrKindEn(lines) {
+    for (const l of lines) {
+      const t = fsrTxt(l).toUpperCase().replace(/^(PT\s.*?TBK\s+)?/, "").trim();
+      if (/^(THE )?NOTES TO (THE )?(CONSOLIDATED )?(INTERIM )?(CONDENSED )?FINANCIAL STATEMENTS/.test(t)) return "calk";
+      if (/^(CONSOLIDATED )?(INTERIM )?(CONDENSED )?STATEMENTS? OF CHANGES IN (STOCKHOLDERS['’]?|SHAREHOLDERS['’]?|OWNERS['’]?)? ?EQUITY/.test(t)) return "eq";
+      if (/^(CONSOLIDATED )?(INTERIM )?(CONDENSED )?STATEMENTS? OF CASH FLOWS?/.test(t)) return "ak";
+      if (/^(CONSOLIDATED )?(INTERIM )?(CONDENSED )?(STATEMENTS? OF FINANCIAL (POSITION|CONDITION)|BALANCE SHEETS?)/.test(t)) return "neraca";
+      if (/^(CONSOLIDATED )?(INTERIM )?(CONDENSED )?STATEMENTS? OF (PROFIT OR LOSS|PROFIT AND LOSS|INCOME|COMPREHENSIVE INCOME|OPERATIONS|EARNINGS)/.test(t)) return "lr";
+    }
+    return null;
+  }
+  // Format angka Inggris (1,234.56) → format Indonesia (1.234,56), supaya seluruh pembaca di bawahnya tetap sama
+  function fsrLocale(pages) {
+    let en = 0, id = 0;
+    pages.forEach((p) => p.items.forEach((i) => { const z = i.s.trim(); if (/^\(?-?\d{1,3}(,\d{3})+(\.\d+)?\)?$/.test(z) || /^\(?-?\d+\.\d{1,2}\)?$/.test(z) && !/^\(?-?\d{1,3}\.\d{3}\)?$/.test(z)) en++; else if (/^\(?-?\d{1,3}(\.\d{3})+(,\d+)?\)?$/.test(z) || /^\(?-?\d+,\d{1,2}\)?$/.test(z) && !/^\(?-?\d{1,3},\d{3}\)?$/.test(z)) id++; }));
+    if (en <= id) return "id";
+    pages.forEach((p) => p.items.forEach((i) => { const z = i.s.trim(); if (/^\(?-?\d{1,3}(,\d{3})*(\.\d+)?\)?$|^\(?-?\d+\.\d+\)?$/.test(z)) { i.s = i.s.replace(/[.,]/g, (c) => (c === "," ? "." : ",")); i.sw = 1; } }));
+    return "en";
+  }
   const FSR_CONT_END = /(\-|,|\b(dan|dari|yang|untuk|ke|kepada|dengan|atau|di|pada|atas|dalam|sebagai|tanggal|per|nilai|sebesar))$|\d$|\($/i;
   function fsrIsCont(prev, cur, prevX, curX) {
     if (!prev) return false;
     if (/^[a-z(]/.test(cur)) return true;
     if (FSR_CONT_END.test(prev)) return true;
     const up = (s) => s === s.toUpperCase() && /[A-Z]/.test(s);
-    if (up(prev) && up(cur) && curX >= prevX - 1) return true;
+    if (up(prev) && up(cur) && curX >= prevX - 1 && !/^(ASSETS?|LIABILITIES|EQUITY|ASET|LIABILITAS|EKUITAS)( AND (EQUITY|EKUITAS)| DAN EKUITAS)?$/i.test(prev)) return true;
     if (/^(total|jumlah|kas neto|sub-?total)\b/i.test(prev) && curX > prevX) return true;
-    if (!/\s/.test(prev) && curX > prevX) return true;
+    if (!/\s/.test(prev) && curX > prevX && !/^(ASSETS?|LIABILITIES|EQUITY|ASET|LIABILITAS|EKUITAS|REVENUES?|INCOME|EXPENSES?)$/i.test(prev)) return true;
     return false;
   }
   const fsrNJ = (a, b) => (!a ? b : !b ? a : /,$/.test(a) ? a + b : a + "," + b);
   // Satu halaman laporan → baris {label, notes, v:[cur,cmp], page, y}
+  // Kepala kolom yang tergabung dalam satu item teks ("Notes 30 September 2026 31 December 2025") dipecah per kolom
+  function fsrSplitHdr(its) {
+    const DRE = "\\d{1,2}\\s+[A-Za-z]+\\s+(?:19|20)\\d\\d|[A-Za-z]+\\s+\\d{1,2},\\s*(?:19|20)\\d\\d|(?:19|20)\\d\\d", out = [];
+    its.forEach((i) => {
+      const z = i.s, nm = /^(Catatan|Notes?)\s+(?=\S)/i.exec(z), re = new RegExp("(" + DRE + ")", "g"), dm = z.match(re) || [];
+      if (!dm.length || (dm.length < 2 && !nm) || z.length > 120 || z.replace(re, "").replace(/^(Catatan|Notes?)/i, "").replace(/(\band\b|\bdan\b|\/|\s)/gi, "")) { out.push(i); return; }
+      const parts = []; let pos = 0; if (nm) { parts.push([0, nm[1].length]); pos = nm[0].length; }
+      let m; re.lastIndex = pos; while ((m = re.exec(z))) parts.push([m.index, m.index + m[0].length]);
+      const len = z.length; parts.forEach(([a, b]) => out.push({ ...i, s: z.slice(a, b), x: i.x + (i.w * a) / len, w: (i.w * (b - a)) / len }));
+    });
+    return out;
+  }
   function fsrStmtPage(pg, ctx) {
-    const L = fsrLines(pg.items);
-    let hi = L.findIndex((l) => l.its.some((i) => /^Catatan/i.test(i.s)));
-    if (hi < 0) return { rows: [], cols: null };
-    const hl = L[hi], cat = hl.its.find((i) => /^Catatan/i.test(i.s)), dh = hl.its.filter((i) => /(19|20)\d\d/.test(i.s));
+    const L = fsrLines(pg.items); L.forEach((l, k) => { if (k < 40) l.its = fsrSplitHdr(l.its); });
+    const YR = /(19|20)\d\d/;
+    let hi = L.findIndex((l) => l.its.some((i) => /^Catatan/i.test(i.s))), idHdr = hi >= 0 && L[hi].its.some((i) => YR.test(i.s)), cat = null, noNote = false, dl = null;
+    if (!idHdr) {
+      // laporan berbahasa Inggris / tanpa kolom "Catatan": kolom "Notes" bila ada, kalau tidak, baris dengan ≥2 tanggal
+      hi = L.findIndex((l, k) => k < 40 && l.its.some((i) => /^Notes?$/i.test(i.s.trim())));
+      if (hi >= 0) { dl = [hi, hi + 1, hi + 2].find((k) => L[k] && L[k].its.some((i) => YR.test(i.s) && i.x > pg.w * 0.3)); if (dl == null) hi = -1; else if (dl > hi && L[dl].its.some((i) => FSR_NUMRE.test(i.s.trim()))) hi = -1; }
+      if (hi < 0) { hi = L.findIndex((l, k) => k < 40 && l.its.filter((i) => YR.test(i.s) && i.x > pg.w * 0.3 && (/\d{1,2}\s+[A-Za-z]+\s+(19|20)\d\d|[A-Za-z]+\s+\d{1,2},\s*(19|20)\d\d|^(19|20)\d\d\s*\/?$/.test(i.s.trim()))).length >= 2); noNote = hi >= 0; }
+      if (hi < 0) return { rows: [], cols: null };
+    }
+    if (dl == null) dl = hi;
+    const hl = L[hi], dlL = L[dl]; cat = noNote ? null : hl.its.find((i) => /^(Catatan|Notes?)/i.test(i.s.trim()));
+    const dh = dlL.its.filter((i) => YR.test(i.s) && i.x > (cat ? cat.x : pg.w * 0.3));
     if (dh.length < 1) return { rows: [], cols: null };
-    const noteX = cat.x - 16, valX = Math.max(cat.x + cat.w + 12, dh[0].x - 30), mid = dh.length > 1 ? (dh[0].x + dh[0].w + dh[1].x) / 2 : 1e9, enX = (dh[dh.length - 1].x + dh[dh.length - 1].w) + 16;
+    // tanggal yang terpotong dua baris ("30 September" / "2026"): sambung bagian atasnya ke tahun
+    if (dl > hi) dh.forEach((y) => { const c = y.x + y.w / 2, up = []; for (let k = hi; k < dl; k++) L[k].its.forEach((i) => { if (i !== cat && Math.abs(i.x + i.w / 2 - c) < 50 && !/^(Catatan|Notes?)/i.test(i.s.trim())) up.push(i.s.trim()); }); if (up.length) y.s = up.join(" ") + " " + y.s.trim(); });
+    const hdr2 = L[dl + 1] && /(19|20)\d\d/.test(fsrTxt(L[dl + 1])) && !L[dl + 1].its.some((i) => FSR_NUMRE.test(i.s.trim())) && fsrTxt(L[dl + 1]).length < 90;
+    const noteX = cat ? cat.x - 16 : dh[0].x - 60, valX = cat ? Math.max(cat.x + cat.w + 12, dh[0].x - 30) : dh[0].x - 30, mid = dh.length > 1 ? (dh[0].x + dh[0].w + dh[1].x) / 2 : 1e9, enX = (dh[dh.length - 1].x + dh[dh.length - 1].w) + 16;
     const cols = dh.map((i) => i.s.replace(/\s*\/\s*$/, "").trim());
     const out = []; let frag = null, frags = [];
     const flushFrag = () => { if (frag) { frags.push(frag); frag = null; } };
-    for (let k = hi + 2; k < L.length; k++) {
+    for (let k = dl + (hdr2 ? 2 : 1); k < L.length; k++) {
       const l = L[k], lab = [], nts = [], v1 = [], v2 = [], en = [];
-      let lastV = null; l.its.forEach((i) => { const c = i.x + i.w / 2, z = i.s.trim(); if (z === ")" && lastV && i.x < enX + 10) { lastV.push(i); return; } if (i.x < noteX) lab.push(i); else if (i.x >= enX) en.push(i); else if (c >= valX && !(/^[0-9a-z,]+$/.test(z) && !/^\d{1,3}$/.test(z) && i.x < dh[0].x)) { lastV = c < mid ? v1 : v2; lastV.push(i); } else nts.push(i); });
+      let lastV = null; l.its.forEach((i) => { const c = i.x + i.w / 2, z = i.s.trim(); if (z === ")" && lastV && i.x < enX + 10) { lastV.push(i); return; } if (i.x < noteX) lab.push(i); else if (i.x >= enX) en.push(i); else if (c >= valX && !(/^[0-9a-z,]+$/.test(z) && !/^\d{1,3}$/.test(z) && !i.sw && i.x < dh[0].x)) { lastV = c < mid ? v1 : v2; lastV.push(i); } else nts.push(i); });
       const t = fsrJoin(lab), nt = fsrJoin(nts).replace(/\s+/g, ""), lx = lab.length ? lab[0].x : null;
-      if (/^Lihat Catatan|merupakan bagian|^See accompanying|^Catatan \d+ atas laporan/i.test(t)) break;
+      if (/^Lihat Catatan|merupakan bagian|^See accompanying|^Catatan \d+ atas laporan|accompanying notes|integral part of these/i.test(t)) break;
       if (!t && !nt && !v1.length && !v2.length) continue;
       const s1 = fsrJoin(v1).replace(/\s+/g, ""), s2 = fsrJoin(v2).replace(/\s+/g, ""), hasV = !!(s1 || s2);
       if (!hasV) {
@@ -75,14 +124,19 @@
   }
   function fsrMeta(pages) {
     const txt = pages.slice(0, 15).map((p) => fsrLines(p.items).map(fsrTxt).join("\n")).join("\n");
-    const nm = (txt.match(/PT\s+[A-Z0-9 .&\-]+?\s+Tbk/) || [])[0] || "";
-    const unit = /dalam\s+jutaan\s+rupiah/i.test(txt) ? 1000000n : /dalam\s+ribuan\s+rupiah/i.test(txt) ? 1000n : 1n;
-    const cur = /dolar\s+amerika|US\$|USD/i.test((txt.match(/\(Disajikan dalam[^)]*\)/i) || [""])[0]) ? "USD" : /Rupiah/i.test(txt) ? "IDR" : "?";
+    const nm = (txt.match(/PT\s+[A-Z0-9 .&\-]+?\s+Tbk/) || txt.match(/PT\s+[A-Za-z0-9 .&\-]{3,60}?\s+Tbk/) || txt.match(/(?:^|\n)([A-Z][A-Za-z0-9 .&\-]{2,60}?\s+(?:Tbk|Ltd\.?|Limited|Inc\.?|Corporation|Corp\.?|PLC|Plc))\b/) || [])[0] || "";
+    const decl = (txt.match(/\((?:Disajikan|Dinyatakan|Expressed|Stated|Presented|Amounts?|In)\b[^)]*\)/gi) || []).join(" ");
+    const unit = /dalam\s+jutaan\s+rupiah/i.test(txt) ? 1000000n : /dalam\s+ribuan\s+rupiah/i.test(txt) ? 1000n : /(dalam\s+miliar|in\s+billions?|billions?\s+of)/i.test(decl) ? 1000000000n : /(dalam\s+jutaan|in\s+millions?|millions?\s+of)/i.test(decl) ? 1000000n : /(dalam\s+ribuan|in\s+thousands?|thousands?\s+of)/i.test(decl) ? 1000n : 1n;
+    const cur = /dolar\s+amerika|US\$|USD|U\.?S\.?\s+dollars?|united\s+states\s+dollars?/i.test((txt.match(/\(Disajikan dalam[^)]*\)/i) || [decl])[0]) ? "USD" : /Rupiah|\bIDR\b|\bRp\b/i.test(decl || txt) ? "IDR" : "?";
     const audit = /tidak\s+diaudit|unaudited/i.test(txt) ? "Tidak diaudit" : /laporan\s+auditor\s+independen|independent\s+auditor/i.test(txt) ? "Diaudit" : "Tidak disebutkan";
     return { name: nm.replace(/\s+/g, " ").trim(), unit, cur, audit };
   }
-  const FSR_MON = { januari: 1, februari: 2, maret: 3, april: 4, mei: 5, juni: 6, juli: 7, agustus: 8, september: 9, oktober: 10, november: 11, desember: 12 };
-  function fsrDate(s) { const m = /(\d{1,2})\s+([A-Za-z]+)\s+((?:19|20)\d\d)/.exec(s || ""); if (!m || !FSR_MON[m[2].toLowerCase()]) return null; return m[3] + "-" + String(FSR_MON[m[2].toLowerCase()]).padStart(2, "0") + "-" + m[1].padStart(2, "0"); }
+  const FSR_MON = { januari: 1, februari: 2, maret: 3, april: 4, mei: 5, juni: 6, juli: 7, agustus: 8, september: 9, oktober: 10, november: 11, desember: 12, january: 1, february: 2, march: 3, may: 5, june: 6, july: 7, august: 8, october: 10, december: 12, sept: 9 };
+  function fsrDate(s) {
+    s = s || ""; let m = /(\d{1,2})\s+([A-Za-z]+)\s+((?:19|20)\d\d)/.exec(s), d, mo, y;
+    if (m) { d = m[1]; mo = m[2]; y = m[3]; } else { m = /([A-Za-z]+)\s+(\d{1,2}),?\s+((?:19|20)\d\d)/.exec(s); if (!m) return null; mo = m[1]; d = m[2]; y = m[3]; }
+    if (!FSR_MON[mo.toLowerCase()]) return null; return y + "-" + String(FSR_MON[mo.toLowerCase()]).padStart(2, "0") + "-" + d.padStart(2, "0");
+  }
   function fsrNoteIndex(pages) {
     const idx = {}; let cur = null, ord = 0;
     pages.forEach((p) => { if (p.kind !== "calk") return; fsrLines(p.items).forEach((l) => {
@@ -96,6 +150,15 @@
       if (m && /^[iv]$/.test(m[1]) && !idx[cur + String.fromCharCode(m[1].charCodeAt(0) - 1)]) m = null;
       if (m && cur && f.x < 110) { const k = cur + m[1]; if (!idx[k] && !/lanjutan|continued/i.test(m[2])) idx[k] = { n: k, title: m[2].trim(), page: p.n, y: l.y, o: ord++, lv: 2, parent: cur }; }
     }); });
+    if (Object.keys(idx).length < 5) {
+      // judul catatan huruf biasa ("1. General information"): hanya yang berurutan 1,2,3…
+      let nx = 1;
+      pages.forEach((p) => { if (p.kind !== "calk") return; fsrLines(p.items).forEach((l) => {
+        const f = l.its[0]; if (!f || f.x > 110 || l.y < 60) return; const t = fsrJoin(l.its.filter((i) => i.x < p.w * 0.6)).replace(/\s+/g, " ");
+        const m = /^(\d{1,2})\.\s+([A-Z][A-Za-z0-9,'’&\-\/ ]{3,70})$/.exec(t);
+        if (m && +m[1] === nx && !idx[m[1]]) { idx[m[1]] = { n: m[1], title: m[2].replace(/\s*\(.*$/, "").trim(), page: p.n, y: l.y, o: nx, lv: 1 }; nx++; }
+      }); });
+    }
     return idx;
   }
   // Isi satu catatan: baris angka + cuplikan teks (dari judul hingga catatan berikutnya, maks 6 halaman)
@@ -132,10 +195,10 @@
           }
         }
         if (mc && T) {
-          const vals = T.anc.map(() => null); mc.cells.forEach((c) => { const j = T.anc.reduce((m, a, k) => (Math.abs(a - c.r) < Math.abs(T.anc[m] - c.r) ? k : m), 0); if (Math.abs(T.anc[j] - c.r) <= 30) vals[j] = c.s === "-" ? 0n : fsrNumParse(c.s); });
+          const vals = T.anc.map(() => null), raws = T.anc.map(() => null); mc.cells.forEach((c) => { const j = T.anc.reduce((m, a, k) => (Math.abs(a - c.r) < Math.abs(T.anc[m] - c.r) ? k : m), 0); if (Math.abs(T.anc[j] - c.r) <= 30) { vals[j] = c.s === "-" ? 0n : fsrNumParse(c.s); raws[j] = c.s; } });
           let lb = fsrJoin(l.its.filter((i) => i.x + i.w / 2 < mc.x0 - 4 && i.x < p.w * 0.5)); const pv = T.rows[T.rows.length - 1];
           if (pv && pv.head && l.y - pv.y < 14 && /^[a-z]/.test(lb)) { lb = pv.label + " " + lb; T.rows.pop(); }
-          T.rows.push({ label: lb, v: vals, page: pn, y: l.y }); T.last = l.y; return;
+          T.rows.push({ label: lb, v: vals, raw: raws, page: pn, y: l.y }); T.last = l.y; return;
         }
         if (T) {
           if (l.y - T.last < 22 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && i.x > 150) && (l.its.some((i) => i.x <= 150) || !l.its.some((i) => i.x < p.w * 0.72))) {
@@ -160,37 +223,43 @@
         }
         const t = fsrJoin(lb);
         if (!vals.length) { const tt = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); if (tt && !/^(\d{1,2}\s+\w+\s+)?(19|20)\d\d/.test(tt) && !/^\(Disajikan/.test(tt) && !/^[A-Z][a-z]+ \d{1,2}, (19|20)\d\d/.test(tt) && tx.join(" ").length < 900 && !(/^\d{1,2}\.\s+[A-Z]/.test(tt) && /lanjutan/i.test(tt))) { tx.push(tt); txk.push(pn + ":" + li); } return; }
-        rows.push({ label: t, v: vals.slice(0, 2).map((x) => (x ? fsrNumParse(x.s) : null)), page: pn, y: l.y });
+        rows.push({ label: t, v: vals.slice(0, 2).map((x) => (x ? fsrNumParse(x.s) : null)), raw: vals.slice(0, 2).map((x) => (x ? x.s : null)), page: pn, y: l.y });
       });
     }
     const tot = rows.filter((r) => /^(total|jumlah|neto|sub-?total)$/i.test(r.label)).pop() || null;
     return { ...h, rows, total: tot, cl, tb: tbs.filter((T) => T.rows.some((r) => !r.head)).map((T) => ({ cap: T.cap, cols: T.cols, page: T.page, rows: T.rows })), text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
   }
   function fsrParse(pages, file) {
-    pages.forEach((p) => { const head = fsrLines(p.items).filter((l) => l.y < 130).map(fsrTxt).join(" "); p.kind = fsrKind(head); p.empty = !p.items.some((i) => i.s.trim()); });
-    const meta = fsrMeta(pages), st = {};
+    const loc = fsrLocale(pages);
+    pages.forEach((p) => { const LL = fsrLines(p.items), head = LL.filter((l) => l.y < 130).map(fsrTxt).join(" "); p.kind = fsrKind(head) || fsrKindEn(LL.filter((l) => l.y < 170)); p.empty = !p.items.some((i) => i.s.trim()); });
+    const meta = fsrMeta(pages), st = {}; meta.loc = loc;
     ["neraca", "lr", "ak"].forEach((k) => {
-      const ps = pages.filter((p) => p.kind === k && pages.findIndex((q) => q.kind === "calk") > pages.indexOf(p) - 1); let cols = null, rows = [];
+      const ci = pages.findIndex((q) => q.kind === "calk"), ps = pages.filter((p) => p.kind === k && (ci < 0 || ci > pages.indexOf(p) - 1)); let cols = null, rows = [];
       ps.forEach((p) => { const r = fsrStmtPage(p); if (r.cols && !cols) cols = r.cols; rows = rows.concat(r.rows); });
-      if (meta.unit !== 1n) rows.forEach((r) => { r.v = r.v.map((x) => (x == null ? x : x * meta.unit)); });
+      if (meta.unit !== 1n) rows.forEach((r) => {
+        r.v = r.v.map((x) => (x == null ? x : x * meta.unit));
+        // angka berdesimal pada laporan dalam jutaan/ribuan (mis. 1.234,5): skala eksak, kecuali baris per saham
+        if (!/per saham|per share|earnings per|\bEPS\b/i.test(r.label)) { let ch = false; (r.raw || []).forEach((s, i) => { if (r.v[i] == null && s) { const x = fsrDecScale(s, meta.unit); if (x != null) { r.v[i] = x; ch = true; } } }); if (ch) { r.dec = false; r.bad = (r.raw[0] && r.v[0] == null) || (r.raw[1] && r.v[1] == null); } }
+      });
       st[k] = { cols: cols || [], rows, pages: ps.map((p) => p.n) };
     });
     const idx = fsrNoteIndex(pages), refs = new Set();
     ["neraca", "lr", "ak"].forEach((k) => st[k].rows.forEach((r) => (r.notes || "").split(",").forEach((t) => { if (/^\d+$/.test(t)) refs.add(t); })));
     const notes = {}; Object.keys(idx).forEach((n) => { const r = fsrNoteRows(pages, idx, n); if (r) notes[n] = r; });
+    if (meta.unit !== 1n) Object.values(notes).forEach((n) => { const f = (r) => { if (/per saham|per share/i.test(r.label)) return; r.v = r.v.map((x, i) => (x != null ? x * meta.unit : r.raw && r.raw[i] ? fsrDecScale(r.raw[i], meta.unit) : x)); }; n.rows.forEach(f); (n.tb || []).forEach((T) => T.rows.forEach(f)); });
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
-    const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 140).map(fsrTxt).join(" ")).join(" ");
-    const span = /Sembilan Bulan/i.test(lrHead) ? "9 bulan" : /Enam Bulan/i.test(lrHead) ? "6 bulan" : /Tiga Bulan/i.test(lrHead) ? "3 bulan" : /Tahun/i.test(lrHead) ? "12 bulan" : "";
+    const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 170).map(fsrTxt).join(" ")).join(" ");
+    const span = /Sembilan Bulan|Nine[- ]Months?/i.test(lrHead) ? "9 bulan" : /Enam Bulan|Six[- ]Months?/i.test(lrHead) ? "6 bulan" : /Tiga Bulan|Three[- ]Months?/i.test(lrHead) ? "3 bulan" : /Tahun|Years? Ended|Twelve[- ]Months?/i.test(lrHead) ? "12 bulan" : "";
     return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file, eng: (() => { const e = { neraca: [], lr: [], ak: [] }; pages.forEach((p) => { const h = fsrLines(p.items).filter((l) => l.y < 200).map(fsrTxt).join(" ").toUpperCase(); if (/STATEMENTS? OF FINANCIAL POSITION|BALANCE SHEETS?/.test(h)) e.neraca.push(p.n); if (/STATEMENTS? OF (PROFIT OR LOSS|COMPREHENSIVE INCOME|INCOME)/.test(h)) e.lr.push(p.n); if (/STATEMENTS? OF CASH FLOWS?/.test(h)) e.ak.push(p.n); }); return e; })() };
   }
   function fsrKeys(st) {
     const find = (k, re, from) => { const r = ((st[k] ? st[k].rows : []) || []).slice(from || 0).find((x) => re.test(x.label)); return r || null; };
     return {
-      aset: find("neraca", /^(TOTAL|JUMLAH) ASET$/i), liab: find("neraca", /^(TOTAL|JUMLAH) LIABILITAS$/i), ek: find("neraca", /^(TOTAL|JUMLAH) EKUITAS$/i), le: find("neraca", /^(TOTAL|JUMLAH) LIABILITAS DAN EKUITAS$/i),
-      kasN: find("neraca", /^Kas dan setara kas$/i),
-      pend: find("lr", /^PENDAPATAN|^PENJUALAN/i), laba: find("lr", /LABA (NETO|BERSIH) (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^LABA (NETO|BERSIH)/i),
-      kasAw: find("ak", /KAS DAN SETARA KAS AWAL/i), kas: find("ak", /KAS DAN SETARA KAS AKHIR/i),
-      op: find("ak", /Aktivitas Operasi$/i), inv: find("ak", /Aktivitas Investasi$/i), fin: find("ak", /Aktivitas Pendanaan$/i)
+      aset: find("neraca", /^(TOTAL|JUMLAH) (ASET|ASSETS)$/i), liab: find("neraca", /^(TOTAL|JUMLAH) (LIABILITAS|LIABILITIES)$/i), ek: find("neraca", /^(TOTAL|JUMLAH) (EKUITAS|(STOCKHOLDERS['’]?|SHAREHOLDERS['’]?|OWNERS['’]? )?EQUITY)$/i), le: find("neraca", /^(TOTAL|JUMLAH) (LIABILITAS DAN EKUITAS|LIABILITIES AND (STOCKHOLDERS['’]? |SHAREHOLDERS['’]? )?EQUITY)$/i),
+      kasN: find("neraca", /^(Kas dan setara kas|Cash and cash equivalents)$/i),
+      pend: find("lr", /^PENDAPATAN|^PENJUALAN|^(NET )?(REVENUES?|SALES)\b/i), laba: find("lr", /LABA (NETO|BERSIH) (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^(NET )?(PROFIT|INCOME|EARNINGS)( FOR THE (PERIOD|YEAR))?$/i) || find("lr", /^LABA (NETO|BERSIH)|^(NET )?PROFIT FOR THE (PERIOD|YEAR)/i),
+      kasAw: find("ak", /KAS DAN SETARA KAS AWAL|CASH AND CASH EQUIVALENTS( AT)? (THE )?(BEGINNING|START)/i), kas: find("ak", /KAS DAN SETARA KAS AKHIR|CASH AND CASH EQUIVALENTS( AT)? (THE )?END/i),
+      op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
     };
   }
   function fsrChecks(R) {
@@ -204,7 +273,7 @@
     // subtotal: baris "Total ..." = jumlah baris sejak judul/total sebelumnya (neraca), dicek bila cocok
     let sub = 0, subOk = 0; const bad = [];
     const rs = R.st.neraca.rows; let acc = [0n, 0n], cnt = 0;
-    rs.forEach((r) => { if (/^(total|jumlah|sub-?total)\b/i.test(r.label)) { if (cnt > 1 && !/^(TOTAL|JUMLAH) (ASET|LIABILITAS|EKUITAS|LIABILITAS DAN EKUITAS)$/i.test(r.label)) { sub++; if (r.v[0] === acc[0]) subOk++; else bad.push(r.label); } acc = [0n, 0n]; cnt = 0; } else if (r.v[0] != null) { acc[0] += r.v[0]; cnt++; } });
+    rs.forEach((r) => { if (/^(total|jumlah|sub-?total)\b/i.test(r.label)) { if (cnt > 1 && !/^(TOTAL|JUMLAH) (ASET|ASSETS|LIABILITAS|LIABILITIES|EKUITAS|EQUITY|LIABILITAS DAN EKUITAS|LIABILITIES AND EQUITY)$/i.test(r.label)) { sub++; if (r.v[0] === acc[0]) subOk++; else bad.push(r.label); } acc = [0n, 0n]; cnt = 0; } else if (r.v[0] != null) { acc[0] += r.v[0]; cnt++; } });
     C.push({ t: "Subtotal = jumlah baris (neraca)", ok: sub ? subOk === sub : null, d: null, note: sub ? subOk + " dari " + sub + " cocok" + (bad.length ? " · cek: " + bad.join(", ") : "") : "tidak ada subtotal terbaca" });
     const unread = ["neraca", "lr", "ak"].reduce((a, s) => a + R.st[s].rows.filter((r) => r.bad).length, 0);
     C.push({ t: "Angka gagal dibaca", ok: unread === 0, d: null, note: unread ? unread + " angka ditandai" : "tidak ada" });
