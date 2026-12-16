@@ -1993,6 +1993,155 @@ button.ow-tk { cursor: pointer; }
   --g-ease: cubic-bezier(.2, .7, .2, 1); }
 .is-dark { --g-glass: color-mix(in srgb, var(--navy) 5%, transparent); --g-glass-h: color-mix(in srgb, var(--navy) 8%, transparent);
   --g-line: color-mix(in srgb, var(--navy) 11%, transparent); }
+/* ===== FUNDAMENTAL · Financial Statement Reader (memakai token .ow) ===== */
+.fd-lead { margin: 8px 0 0; max-width: 62ch; font-size: 14px; color: var(--text); }
+.fd .ow-head h1 { text-transform: uppercase; letter-spacing: .02em; }
+.fd-pk { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--navy); }
+.fd-pk-l { font-size: 10.5px; letter-spacing: .8px; text-transform: uppercase; color: var(--text); }
+.fd-pk select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--navy); font: inherit; font-weight: 700; padding: 0 16px 0 0; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 5px center, right 0 center; background-size: 5px 5px; background-repeat: no-repeat; }
+.fd-pk select:focus { outline: none; }
+.fd-pk:focus-within { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-imp { background: var(--ow-grad); color: var(--surface); border: 0; box-shadow: var(--ow-glow); }
+.fd-imp:hover { filter: brightness(1.06); }
+.fd-imp:focus-within { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.fd-units { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; }
+.fd-units button { all: unset; cursor: pointer; min-width: 34px; text-align: center; padding: 6px 10px; border-radius: 999px; font: 700 12.5px var(--font-ui); color: var(--text); transition: background .18s, color .18s; }
+.fd-units button:hover { color: var(--navy); background: var(--ow-div); }
+.fd-units button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent-blue) 18%, transparent); color: var(--navy); }
+.fd-units button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 14px; font-size: 13px; color: var(--text); }
+.fd-src b { color: var(--navy); }
+.fd-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .3px; background: color-mix(in srgb, var(--star) 16%, transparent); color: var(--star); }
+.fd-tag.ok { background: color-mix(in srgb, var(--badge-up-text) 14%, transparent); color: var(--badge-up-text); }
+.fd-tag.mut { background: var(--ow-div); color: var(--text); }
+.fd-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.fd-kpi { all: unset; box-sizing: border-box; display: block; justify-self: stretch; text-align: left; cursor: pointer; position: relative; overflow: hidden; padding: 16px 18px 14px; border-radius: 18px; min-width: 0; }
+.fd-kpi::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ow-grad-soft); opacity: 0; transition: opacity .18s; }
+.fd-kpi:hover::after, .fd-kpi.on::after { opacity: 1; }
+.fd-kpi.on { border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--ow-line)); }
+.fd-kpi:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-kpi .ow-val { font-size: 22px; }
+.fd-kpi .ow-val small { font-size: 13px; font-weight: 700; color: var(--text); margin-right: 3px; }
+.fd-spark { display: block; height: 4px; margin-top: 10px; border-radius: 4px; background: var(--ow-track); overflow: hidden; }
+.fd-spark i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--ow-grad-soft); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
+.fd-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.fd-ck { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px; font-size: 12.5px; color: var(--navy); }
+.fd-ck i { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
+.fd-ck.ok i { background: color-mix(in srgb, var(--badge-up-text) 18%, transparent); color: var(--badge-up-text); }
+.fd-ck.bad i { background: color-mix(in srgb, var(--badge-down-text) 18%, transparent); color: var(--badge-down-text); }
+.fd-ck.wait { color: var(--text); }
+.fd-ck.wait i { border: 1.5px dashed var(--ow-track); }
+.fd-ck small { color: var(--text); font-variant-numeric: tabular-nums; }
+.fd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.fd-left { border-radius: 20px; padding: 6px 0 10px; min-width: 0; overflow: hidden; }
+.fd-right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.fd-card { border-radius: 20px; padding: 18px 20px; min-width: 0; }
+.fd-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.fd-h h2 { margin: 0; font: 700 14px var(--font-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--navy); }
+.fd-h span { font-size: 12px; color: var(--text); }
+.fd-tw { overflow-x: auto; }
+.fd-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.fd-tbl th { padding: 12px 14px 10px; text-align: right; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--text); white-space: nowrap; border-bottom: 1px solid var(--ow-line); }
+.fd-tbl th:first-child, .fd-tbl th:nth-child(2) { text-align: left; }
+.fd-tbl td { padding: 11px 14px; text-align: right; color: var(--navy); border-bottom: 1px solid var(--ow-div); white-space: nowrap; }
+.fd-tbl td:first-child { text-align: left; white-space: normal; min-width: 180px; }
+.fd-tbl td:nth-child(2) { text-align: left; }
+.fd-tbl tr.r { cursor: pointer; transition: background .15s; }
+.fd-tbl tr.r:hover { background: var(--ow-div); }
+.fd-tbl tr.r.on { background: color-mix(in srgb, var(--accent-blue) 10%, transparent); box-shadow: inset 3px 0 0 var(--accent-blue); }
+.fd-tbl tr.r:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
+.fd-tbl tr.g td { padding-top: 16px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-blue); border-bottom: 0; }
+.fd-tbl tr.tot td { font-weight: 800; }
+.fd-tbl tr.tot td:first-child::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--ow-grad-soft); vertical-align: 2px; }
+.fd-tbl tr.sum td { border-top: 1.5px solid var(--ow-track); font-weight: 800; }
+.fd-tbl tr.wt td { color: var(--text); font-style: italic; font-size: 12.5px; }
+.fd-tbl tr.wt td:first-child { padding-left: 28px; }
+.fd-dash { display: inline-block; width: 56px; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--ow-track) 0 6px, transparent 6px 10px); vertical-align: middle; }
+.fd-nt { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font: 700 11.5px var(--font-ui); color: var(--accent-blue); background: color-mix(in srgb, var(--accent-blue) 12%, transparent); transition: background .15s; }
+.fd-nt:hover { background: color-mix(in srgb, var(--accent-blue) 22%, transparent); }
+.fd-nt:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-mut { color: var(--text); }
+.fd-pc { font-weight: 700; }
+.fd-pc.up { color: var(--badge-up-text); }
+.fd-pc.dn { color: var(--badge-down-text); }
+.fd-empty { margin: 6px 20px 4px; padding: 14px 16px; border: 1.5px dashed var(--ow-track); border-radius: 14px; font-size: 13px; color: var(--text); display: flex; gap: 12px; align-items: center; }
+.fd-empty svg { flex: none; width: 22px; height: 22px; color: var(--accent-blue); }
+/* Panel rincian */
+.fd-dv { margin: 2px 0 4px; font: 800 26px/1.15 var(--font-kpi); color: var(--navy); font-variant-numeric: tabular-nums; word-break: break-all; }
+.fd-dk { margin: 0; font-size: 12px; color: var(--text); }
+.fd-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; font-size: 13px; }
+.fd-dl dt { color: var(--text); }
+.fd-dl dd { margin: 0; color: var(--navy); font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.fd-da { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.fd-btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; font: 600 12.5px var(--font-ui); color: var(--navy); border: 1px solid var(--ow-line); background: var(--ow-glass); transition: background .15s, border-color .15s; }
+.fd-btn:hover { background: var(--ow-glass-h); border-color: color-mix(in srgb, var(--accent-blue) 40%, var(--ow-line)); }
+.fd-btn:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-fx { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--ow-div); font: 600 12.5px/1.6 var(--font-ui); color: var(--navy); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* Struktur neraca & arus kas */
+.fd-stack { display: flex; height: 14px; border-radius: 8px; overflow: hidden; background: var(--ow-track); }
+.fd-stack i { display: block; height: 100%; width: 0; transition: width .9s cubic-bezier(.2, .7, .2, 1); }
+.fd-stack .l { background: var(--accent-blue); }
+.fd-stack .e { background: var(--accent-green); }
+.fd-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 18px; font-size: 12.5px; color: var(--text); }
+.fd-leg b { color: var(--navy); font-variant-numeric: tabular-nums; }
+.fd-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.fd-cfr { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 0; font-size: 12.5px; color: var(--text); }
+.fd-cfr b { color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fd-cfb { height: 12px; border-radius: 6px; background: var(--ow-div); overflow: hidden; }
+.fd-cfb i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--ow-grad-soft); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
+.fd-cfb.wt { background: repeating-linear-gradient(90deg, var(--ow-track) 0 6px, transparent 6px 10px); opacity: .7; }
+/* CALK & rasio */
+.fd-notes { display: grid; gap: 12px; padding: 14px 20px 8px; }
+.fd-note { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ow-line); background: var(--ow-glass); transition: border-color .15s, background .15s; }
+.fd-note:hover, .fd-note.on { border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--ow-line)); background: var(--ow-glass-h); }
+.fd-note:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-nn { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font: 800 18px var(--font-kpi); color: var(--surface); background: var(--ow-grad); box-shadow: var(--ow-glow); }
+.fd-note b { display: block; color: var(--navy); font-size: 14px; }
+.fd-note small { display: block; margin-top: 2px; color: var(--text); font-size: 12.5px; }
+.fd-note .v { font: 800 15px var(--font-kpi); color: var(--navy); font-variant-numeric: tabular-nums; text-align: right; }
+.fd-rat { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 14px 20px 8px; }
+.fd-rc { all: unset; box-sizing: border-box; cursor: pointer; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ow-line); background: var(--ow-glass); transition: border-color .15s, background .15s, transform .15s; }
+.fd-rc:hover, .fd-rc.on { border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--ow-line)); background: var(--ow-glass-h); }
+.fd-rc:hover { transform: translateY(-1px); }
+.fd-rc:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-rc .ow-lab { font-size: 10.5px; }
+.fd-rc .rv { display: block; margin: 6px 0 2px; font: 800 24px var(--font-kpi); color: var(--navy); font-variant-numeric: tabular-nums; }
+.fd-rc small { display: block; font-size: 12px; color: var(--text); }
+.fd-rc .fd-spark { margin-top: 12px; }
+.fd-sec { margin: 4px 20px 0; padding-top: 12px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-blue); }
+/* Lembar impor */
+.fd-imp-sheet { position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 32px)); padding: 18px 20px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-hover); }
+.fd-steps { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+.fd-steps li { counter-increment: s; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 13px; color: var(--text); }
+.fd-steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 800 11.5px var(--font-ui); color: var(--text); border: 1.5px dashed var(--ow-track); box-sizing: border-box; }
+.fd-steps li.ok::before { content: "✓"; border: 0; background: color-mix(in srgb, var(--badge-up-text) 18%, transparent); color: var(--badge-up-text); }
+.fd-foot { margin: 22px 0 0; font-size: 12px; color: var(--text); }
+@media (min-width: 1024px) {
+  .fd-grid { grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
+  .fd-right { position: sticky; top: 84px; }
+}
+@media (min-width: 600px) and (max-width: 1199px) { .fd-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .fd-kpis { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 4px; scrollbar-width: none; }
+  .fd-kpis::-webkit-scrollbar { display: none; }
+  .fd-kpi { flex: 0 0 62%; scroll-snap-align: start; }
+  .fd-bar { flex-direction: column; align-items: stretch; }
+  .fd-units { align-self: flex-start; }
+  .fd-tbl thead { display: none; }
+  .fd-tbl, .fd-tbl tbody, .fd-tbl tr { display: block; }
+  .fd-tbl tr.r, .fd-tbl tr.wt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 12px 16px; border-bottom: 1px solid var(--ow-div); }
+  .fd-tbl tr.g { padding: 0 16px; }
+  .fd-tbl td { display: block; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .fd-tbl td:first-child { grid-column: 1 / -1; min-width: 0; font-size: 14px; }
+  .fd-tbl tr.wt td:first-child { padding-left: 0; }
+  .fd-tbl tr.wt td:not(:first-child) { display: none; }
+  .fd-tbl td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--text); font-style: normal; margin-bottom: 2px; }
+  .fd-tbl tr.sum td { border-top: 0; }
+  .fd-cfr { grid-template-columns: 92px minmax(0, 1fr) auto; }
+  .fd-dv { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .fd *, .fd *::before, .fd *::after { transition: none !important; animation: none !important; } }
 body { background: var(--bg); }
 main[id^="view-"]:not(#view-ownership) { position: relative; min-height: 80vh; background:
   radial-gradient(720px 480px at 6% -4%, color-mix(in srgb, var(--accent-blue) 16%, transparent), transparent 70%),
@@ -2705,7 +2854,41 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 </main>
 
 <main id="view-fundamental" hidden>
-  <div class="gutter"><header class="gp-head"><div><p class="gp-eyebrow">Fundamental</p><h1>FUNDAMENTAL</h1></div></header></div>
+  <div class="gutter ow fd" id="fd-root">
+    <header class="ow-head">
+      <div><p class="eyebrow">Fundamental</p><h1>Financial Statement Reader</h1>
+        <p class="fd-lead">Baca neraca, laba rugi, dan arus kas emiten, lengkap dengan tautan ke Catatan atas Laporan Keuangan (CALK).</p></div>
+      <div class="ow-hr">
+        <label class="fd-pk glass"><span class="fd-pk-l">Emiten</span><select id="fd-tk" aria-label="Pilih emiten"></select></label>
+        <label class="fd-pk glass"><span class="fd-pk-l">Periode</span><select id="fd-per" aria-label="Pilih periode"></select></label>
+        <label class="ow-imp fd-imp" title="Impor PDF laporan keuangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3.5V9h5.5M12 17.5v-6M9.5 14 12 11.5l2.5 2.5"/></svg><span>Import PDF</span><input type="file" id="fd-file" accept="application/pdf,.pdf" class="sr-only"></label>
+      </div>
+    </header>
+    <div class="fd-bar">
+      <div class="ow-tabs glass" role="tablist" aria-label="Laporan" id="fd-tabs">
+        <button type="button" role="tab" data-fd-tab="neraca">Neraca</button>
+        <button type="button" role="tab" data-fd-tab="lr">Laba Rugi</button>
+        <button type="button" role="tab" data-fd-tab="ak">Arus Kas</button>
+        <button type="button" role="tab" data-fd-tab="calk">CALK</button>
+        <button type="button" role="tab" data-fd-tab="rasio">Rasio</button>
+      </div>
+      <div class="fd-units glass" role="group" aria-label="Satuan angka" id="fd-units">
+        <button type="button" data-fd-u="R">Rp</button><button type="button" data-fd-u="J">Jt</button><button type="button" data-fd-u="M">M</button><button type="button" data-fd-u="T">T</button>
+      </div>
+    </div>
+    <p class="fd-src" id="fd-src"></p>
+    <div id="fd-kpi"></div>
+    <div class="fd-checks" id="fd-checks" aria-label="Cek otomatis"></div>
+    <div class="fd-grid">
+      <section class="fd-left glass" id="fd-left" role="tabpanel" aria-live="polite"></section>
+      <aside class="fd-right" aria-label="Rincian dan grafik">
+        <section class="fd-card glass" id="fd-det" aria-live="polite"></section>
+        <section class="fd-card glass" id="fd-cf"></section>
+      </aside>
+    </div>
+    <div class="fd-imp-sheet glass" id="fd-imp" hidden role="dialog" aria-modal="false" aria-labelledby="fd-imp-h"></div>
+    <p class="fd-foot">Angka disimpan sebagai bilangan bulat rupiah (tanpa pembulatan). Bahan analisis, bukan rekomendasi investasi.</p>
+  </div>
 </main>
 <main id="view-report" hidden>
   <div class="gutter" style="padding-block:14px 24px">
@@ -2746,8 +2929,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 
   <button class="tb" type="button" data-view="psych"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 20v-2.2a6.5 6.5 0 1 1 4.6-1.9"/><path d="M9.5 20h5M12 6.5v1.8M9.2 9.3l1.4 1.1M14.8 9.3l-1.4 1.1"/></svg>Psychology</button>
   <button class="tb" type="button" data-view="ownership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6 6"/></svg>Ownership</button>
-  <button class="tb" type="button" data-view="gameplan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><rect x="3.5" y="3.5" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="12" y="3.5" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="7.75" y="7.75" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="16.25" y="7.75" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="3.5" y="12" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="12" y="12" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="7.75" y="16.25" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="16.25" y="16.25" width="4.25" height="4.25" fill="currentColor" stroke="none"/></svg>Gameplan</button>
   <button class="tb" type="button" data-view="fundamental"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Fundamental</button>
+  <button class="tb" type="button" data-view="gameplan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><rect x="3.5" y="3.5" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="12" y="3.5" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="7.75" y="7.75" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="16.25" y="7.75" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="3.5" y="12" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="12" y="12" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="7.75" y="16.25" width="4.25" height="4.25" fill="currentColor" stroke="none"/><rect x="16.25" y="16.25" width="4.25" height="4.25" fill="currentColor" stroke="none"/></svg>Gameplan</button>
 </div><div class="mo-ag" id="mo-ag" data-no-i18n hidden aria-live="polite"></div></nav>
 <button class="nav-hot" id="nav-hot" type="button" aria-label="Show toolbar" tabindex="-1"></button>
 
@@ -6529,6 +6712,138 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     }
     gwRender();
   }
+  // ===== FUNDAMENTAL · Financial Statement Reader (Tahap 1: UI) =====
+  // Angka disimpan sebagai BigInt (rupiah penuh). Hanya angka kunci SSD dari kriteria uji; akun lain menunggu impor PDF (tahap 2).
+  const FSR_DATA = {
+    SSD: { name: "SSD", per: { "2026-09-30": { label: "30 Sep 2026", span: "9 bulan", cmpLabel: null,
+      src: "Angka kunci dari kriteria uji (belum dibaca dari PDF)",
+      v: { aset: 23482070099883n, liab: 14324275981683n, ek: 9157794118200n, pend: 2962020574256n, laba: 648417891341n, kas: 7162874201177n, cat4: 7162874201177n } } } }
+  };
+  const FSR_KEY = "destranomic.fsr";
+  const fsr = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(FSR_KEY) || "{}") || {}; } catch (e) {} return { tk: "SSD", per: "2026-09-30", tab: ["neraca", "lr", "ak", "calk", "rasio"].includes(o.tab) ? o.tab : "neraca", u: ["R", "J", "M", "T"].includes(o.u) ? o.u : "T", sel: "aset", bound: false, file: null }; })();
+  const fsrL = (t) => (window.destraLang ? window.destraLang.tr(t) : t);
+  const fsrSave = () => { try { localStorage.setItem(FSR_KEY, JSON.stringify({ tab: fsr.tab, u: fsr.u })); } catch (e) {} };
+  const fsrCur = () => FSR_DATA[fsr.tk].per[fsr.per];
+  const fsrFull = (b) => { const neg = b < 0n, s = (neg ? -b : b).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); return neg ? "(" + s + ")" : s; };
+  const FSR_U = { R: [1, ""], J: [1e6, " jt"], M: [1e9, " M"], T: [1e12, " T"] };
+  const fsrNum = (b, u) => { u = u || fsr.u; if (u === "R") return fsrFull(b); const [d, sfx] = FSR_U[u], n = Number(b) / d; return (n < 0 ? "(" : "") + Math.abs(n).toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (n < 0 ? ")" : "") + sfx; };
+  const fsrPct = (a, b, dp = 2) => (Number(a) / Number(b) * 100).toLocaleString("id-ID", { minimumFractionDigits: dp, maximumFractionDigits: dp }) + "%";
+  const fsrX = (a, b) => (Number(a) / Number(b)).toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x";
+  const FSR_ITEMS = {
+    aset: { l: "Jumlah aset", st: "Neraca", k: "aset" }, liab: { l: "Jumlah liabilitas", st: "Neraca", k: "liab" }, ek: { l: "Jumlah ekuitas", st: "Neraca", k: "ek" },
+    le: { l: "Jumlah liabilitas dan ekuitas", st: "Neraca", calc: (v) => v.liab + v.ek, fx: "Jumlah liabilitas + Jumlah ekuitas" },
+    pend: { l: "Pendapatan neto", st: "Laba Rugi", k: "pend" }, laba: { l: "Laba neto periode berjalan", st: "Laba Rugi", k: "laba" },
+    kas: { l: "Kas dan setara kas akhir periode", st: "Arus Kas", k: "kas", note: "4" },
+    n4: { l: "Catatan 4 · Kas dan setara kas", st: "CALK", k: "cat4", note: "4" }
+  };
+  const fsrVal = (id, v) => { const it = FSR_ITEMS[id]; return it.calc ? it.calc(v) : v[it.k]; };
+  function fsrRatios(v) {
+    return [
+      { id: "npm", g: "Profitabilitas", l: "Margin laba neto", val: fsrPct(v.laba, v.pend), p: Number(v.laba) / Number(v.pend), fx: "Laba neto ÷ Pendapatan neto", a: v.laba, b: v.pend },
+      { id: "roa", g: "Profitabilitas", l: "ROA (9B, tidak disetahunkan)", val: fsrPct(v.laba, v.aset), p: Number(v.laba) / Number(v.aset) * 5, fx: "Laba neto ÷ Jumlah aset", a: v.laba, b: v.aset },
+      { id: "roe", g: "Profitabilitas", l: "ROE (9B, tidak disetahunkan)", val: fsrPct(v.laba, v.ek), p: Number(v.laba) / Number(v.ek) * 4, fx: "Laba neto ÷ Jumlah ekuitas", a: v.laba, b: v.ek },
+      { id: "der", g: "Struktur modal", l: "Liabilitas terhadap ekuitas", val: fsrX(v.liab, v.ek), p: Math.min(1, Number(v.liab) / Number(v.ek) / 3), fx: "Jumlah liabilitas ÷ Jumlah ekuitas", a: v.liab, b: v.ek },
+      { id: "dar", g: "Struktur modal", l: "Liabilitas terhadap aset", val: fsrPct(v.liab, v.aset, 1), p: Number(v.liab) / Number(v.aset), fx: "Jumlah liabilitas ÷ Jumlah aset", a: v.liab, b: v.aset },
+      { id: "kasa", g: "Likuiditas", l: "Kas terhadap aset", val: fsrPct(v.kas, v.aset, 1), p: Number(v.kas) / Number(v.aset), fx: "Kas akhir periode ÷ Jumlah aset", a: v.kas, b: v.aset },
+      { id: "kasl", g: "Likuiditas", l: "Kas terhadap liabilitas", val: fsrPct(v.kas, v.liab, 1), p: Number(v.kas) / Number(v.liab), fx: "Kas akhir periode ÷ Jumlah liabilitas", a: v.kas, b: v.liab }
+    ];
+  }
+  const FSR_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3.5V9h5.5M8.5 13h7M8.5 16.5h5"/></svg>';
+  function fsrRow(id, cls) {
+    const c = fsrCur(), it = FSR_ITEMS[id], v = fsrVal(id, c.v);
+    return '<tr class="r ' + (cls || "tot") + (fsr.sel === id ? " on" : "") + '" tabindex="0" data-fd-sel="' + id + '"><td>' + esc(it.l) + '</td><td data-l="' + fsrL("CALK") + '">' + (it.note ? '<button type="button" class="fd-nt" data-fd-note="' + it.note + '" aria-label="Buka Catatan ' + it.note + '">' + it.note + "</button>" : '<span class="fd-mut">–</span>') +
+      '</td><td data-l="' + esc(c.label) + '">' + fsrNum(v) + '</td><td data-l="' + fsrL("Pembanding") + '"><span class="fd-mut">–</span></td><td data-l="' + fsrL("Perubahan") + '"><span class="fd-mut">–</span></td></tr>';
+  }
+  const fsrWait = (t) => '<tr class="wt"><td>' + esc(t) + '</td><td></td><td><span class="fd-dash"></span></td><td><span class="fd-dash"></span></td><td></td></tr>';
+  const fsrGrp = (t) => '<tr class="g"><td colspan="5">' + esc(t) + "</td></tr>";
+  function fsrTable(rows) {
+    const c = fsrCur();
+    return '<div class="fd-tw"><table class="fd-tbl"><thead><tr><th>Akun</th><th>CALK</th><th>' + esc(c.label) + "</th><th>Pembanding</th><th>Perubahan</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  }
+  const fsrEmpty = (t) => '<div class="fd-empty">' + FSR_DOC + "<span>" + esc(t) + "</span></div>";
+  function fsrLeft() {
+    const c = fsrCur(), v = c.v;
+    if (fsr.tab === "neraca") return fsrTable(fsrGrp("Aset") + fsrWait("Aset lancar dan tidak lancar: menunggu impor PDF") + fsrRow("aset") + fsrGrp("Liabilitas") + fsrWait("Liabilitas jangka pendek dan panjang: menunggu impor PDF") + fsrRow("liab") + fsrGrp("Ekuitas") + fsrWait("Modal, saldo laba, kepentingan nonpengendali: menunggu impor PDF") + fsrRow("ek") + fsrRow("le", "tot sum")) + fsrEmpty("Rincian akun dan periode pembanding terbaca setelah PDF laporan keuangan diimpor.");
+    if (fsr.tab === "lr") return fsrTable(fsrGrp("Laba rugi · " + c.span) + fsrRow("pend") + fsrWait("Beban pokok, beban usaha, pendapatan dan beban lain, pajak: menunggu impor PDF") + fsrRow("laba", "tot sum")) + fsrEmpty("Laba bruto, laba usaha, dan laba per saham terbaca setelah PDF diimpor.");
+    if (fsr.tab === "ak") return fsrTable(fsrGrp("Arus kas · " + c.span) + fsrWait("Arus kas operasi, investasi, dan pendanaan: menunggu impor PDF") + fsrWait("Kas dan setara kas awal periode: menunggu impor PDF") + fsrRow("kas", "tot sum")) + fsrEmpty("Kas akhir periode cocok dengan total Catatan 4. Rincian arus kas terbaca setelah PDF diimpor.");
+    if (fsr.tab === "calk") return '<p class="fd-sec">Catatan atas laporan keuangan</p><div class="fd-notes"><button type="button" class="fd-note' + (fsr.sel === "n4" ? " on" : "") + '" data-fd-sel="n4"><span class="fd-nn">4</span><span><b>Kas dan setara kas</b><small>Total catatan cocok dengan kas akhir periode di laporan arus kas</small></span><span class="v">' + fsrNum(v.cat4) + "</span></button></div>" + fsrEmpty("Daftar catatan lengkap (kebijakan akuntansi, rincian akun, pengungkapan terkait) terbaca setelah PDF diimpor.");
+    const R = fsrRatios(v); let g = "", h = "";
+    R.forEach((r) => { if (r.g !== g) { if (g) h += "</div>"; g = r.g; h += '<p class="fd-sec">' + esc(g) + '</p><div class="fd-rat">'; } h += '<button type="button" class="fd-rc' + (fsr.sel === "r:" + r.id ? " on" : "") + '" data-fd-sel="r:' + r.id + '"><span class="ow-lab">' + esc(r.l) + '</span><span class="rv">' + r.val + "</span><small>" + esc(r.fx) + '</small><span class="fd-spark"><i data-w="' + Math.round(Math.max(0.02, Math.min(1, r.p)) * 100) + '"></i></span></button>'; });
+    return h + "</div>" + fsrEmpty("Rasio dari 6 angka kunci. Pembanding antarperiode dan antaremiten hadir di tahap 4.");
+  }
+  function fsrDetail() {
+    const c = fsrCur(), v = c.v;
+    if (fsr.sel && fsr.sel.startsWith("r:")) {
+      const r = fsrRatios(v).find((x) => "r:" + x.id === fsr.sel); if (!r) return "";
+      return '<div class="fd-h"><h2>Rincian rasio</h2><span>' + esc(r.g) + '</span></div><p class="fd-dk">' + esc(r.l) + '</p><p class="fd-dv">' + r.val + '</p><p class="fd-fx">' + esc(r.fx) + "<br>= " + fsrFull(r.a) + " ÷ " + fsrFull(r.b) + '</p><dl class="fd-dl"><dt>Periode</dt><dd>' + esc(c.label) + " · " + esc(c.span) + "</dd><dt>Sumber</dt><dd>" + esc(c.src) + "</dd></dl>";
+    }
+    const id = FSR_ITEMS[fsr.sel] ? fsr.sel : "aset", it = FSR_ITEMS[id], val = fsrVal(id, v);
+    const nt = it.note ? '<dt>CALK</dt><dd><button type="button" class="fd-nt" data-fd-note="' + it.note + '">Catatan ' + it.note + "</button></dd>" : "<dt>CALK</dt><dd>Referensi catatan terbaca setelah impor PDF</dd>";
+    const ck = id === "le" || id === "aset" ? "<dt>Cek</dt><dd>" + (v.aset === v.liab + v.ek ? "Jumlah aset = liabilitas + ekuitas, selisih 0" : "Selisih " + fsrFull(v.aset - v.liab - v.ek)) + "</dd>" : id === "kas" || id === "n4" ? "<dt>Cek</dt><dd>" + (v.kas === v.cat4 ? "Kas akhir arus kas = total Catatan 4, selisih 0" : "Selisih " + fsrFull(v.kas - v.cat4)) + "</dd>" : "";
+    return '<div class="fd-h"><h2>Rincian</h2><span>' + esc(it.st) + '</span></div><p class="fd-dk">' + esc(it.l) + '</p><p class="fd-dv">Rp ' + fsrFull(val) + "</p>" + (it.fx ? '<p class="fd-fx">' + esc(it.fx) + "<br>= " + fsrFull(v.liab) + " + " + fsrFull(v.ek) + "</p>" : "") +
+      '<dl class="fd-dl"><dt>Periode</dt><dd>' + esc(c.label) + " · " + esc(c.span) + "</dd><dt>Pembanding</dt><dd>Belum ada (menunggu impor PDF)</dd>" + nt + ck + "<dt>Sumber</dt><dd>" + esc(c.src) + "</dd><dt>Halaman PDF</dt><dd>Tersedia setelah impor PDF</dd></dl>" +
+      '<div class="fd-da"><button type="button" class="fd-btn" data-fd-copy="' + val.toString() + '">Salin angka</button></div>';
+  }
+  function fsrCharts() {
+    const v = fsrCur().v, lp = Number(v.liab) / Number(v.aset) * 100, ep = 100 - lp;
+    const cf = (l, val) => '<div class="fd-cfr"><span>' + esc(l) + "</span>" + (val == null ? '<span class="fd-cfb wt"></span><span class="fd-mut">menunggu</span>' : '<span class="fd-cfb"><i data-w="100"></i></span><b>' + fsrNum(val) + "</b>") + "</div>";
+    return '<div class="fd-h"><h2>Struktur pendanaan</h2><span>' + esc(fsrCur().label) + '</span></div><div class="fd-stack" role="img" aria-label="Liabilitas ' + lp.toFixed(1) + "%, ekuitas " + ep.toFixed(1) + '%"><i class="l" data-w="' + lp.toFixed(2) + '"></i><i class="e" data-w="' + ep.toFixed(2) + '"></i></div>' +
+      '<div class="fd-leg"><span><i style="background:var(--accent-blue)"></i>Liabilitas <b>' + fsrNum(v.liab) + "</b> · " + lp.toLocaleString("id-ID", { maximumFractionDigits: 1 }) + '%</span><span><i style="background:var(--accent-green)"></i>Ekuitas <b>' + fsrNum(v.ek) + "</b> · " + ep.toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "%</span></div>" +
+      '<div class="fd-h"><h2>Arus Kas</h2><span>' + esc(fsrCur().span) + "</span></div>" + cf("Kas awal", null) + cf("Operasi", null) + cf("Investasi", null) + cf("Pendanaan", null) + cf("Kas akhir", v.kas);
+  }
+  function fsrKpis() {
+    const c = fsrCur(), v = c.v, k = (id, l, val, sub, w, sel) => '<div role="button" tabindex="0" class="fd-kpi glass' + (fsr.sel === sel ? " on" : "") + '" data-fd-sel="' + sel + '" data-fd-go="' + id + '" aria-pressed="' + (fsr.sel === sel) + '"><p class="ow-lab">' + esc(l) + '</p><p class="ow-val">' + val + '</p><p class="ow-sub">' + sub + '</p><span class="fd-spark"><i data-w="' + w + '"></i></span></div>';
+    const rp = (b) => "<small>Rp</small>" + fsrNum(b), pm = '<span class="fd-mut">Pembanding: –</span>';
+    return k("lr", "Pendapatan", rp(v.pend), pm, Math.round(Number(v.pend) / Number(v.aset) * 100), "pend") +
+      k("lr", "Laba neto", rp(v.laba), "Margin " + fsrPct(v.laba, v.pend, 1), Math.round(Number(v.laba) / Number(v.pend) * 100), "laba") +
+      k("neraca", "Total aset", rp(v.aset), pm, 100, "aset") +
+      k("neraca", "Liabilitas / Ekuitas", fsrX(v.liab, v.ek), fsrNum(v.liab) + " / " + fsrNum(v.ek), Math.round(Number(v.liab) / Number(v.aset) * 100), "le") +
+      k("ak", "Kas akhir periode", rp(v.kas), "= Catatan 4", Math.round(Number(v.kas) / Number(v.aset) * 100), "kas");
+  }
+  function fsrChecks() {
+    const v = fsrCur().v, ck = (st, t, s) => '<span class="fd-ck glass ' + st + '"><i>' + (st === "ok" ? "✓" : st === "bad" ? "!" : "") + "</i>" + esc(t) + (s ? " <small>" + esc(s) + "</small>" : "") + "</span>";
+    const d1 = v.aset - v.liab - v.ek, d2 = v.kas - v.cat4;
+    return ck(d1 === 0n ? "ok" : "bad", "Aset = Liabilitas + Ekuitas", d1 === 0n ? "selisih 0" : "selisih " + fsrFull(d1)) + ck(d2 === 0n ? "ok" : "bad", "Kas akhir = total Catatan 4", d2 === 0n ? "selisih 0" : "selisih " + fsrFull(d2)) + ck("wait", "Subtotal = jumlah baris", "menunggu impor") + ck("wait", "Kas arus kas = kas neraca", "menunggu impor");
+  }
+  function fsrGrow() { requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#fd-root [data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }))); }
+  function fsrRender() {
+    const c = fsrCur();
+    $("fd-tk").innerHTML = Object.keys(FSR_DATA).map((t) => '<option value="' + esc(t) + '"' + (t === fsr.tk ? " selected" : "") + ">" + esc(t) + "</option>").join("");
+    $("fd-per").innerHTML = Object.entries(FSR_DATA[fsr.tk].per).map(([p, o]) => '<option value="' + esc(p) + '"' + (p === fsr.per ? " selected" : "") + ">" + esc(o.label) + "</option>").join("");
+    document.querySelectorAll("#fd-tabs [data-fd-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.fdTab === fsr.tab)));
+    document.querySelectorAll("#fd-units [data-fd-u]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fdU === fsr.u)));
+    $("fd-src").innerHTML = "<span><b>" + esc(FSR_DATA[fsr.tk].name) + "</b></span><span>" + esc(c.label) + "</span><span>" + esc(c.span) + "</span><span>IDR</span>" + '<span class="fd-tag">' + esc(c.src) + '</span><span class="fd-tag mut">Status audit: belum terdeteksi</span>';
+    $("fd-kpi").innerHTML = '<div class="fd-kpis">' + fsrKpis() + "</div>";
+    $("fd-checks").innerHTML = fsrChecks();
+    $("fd-left").innerHTML = fsrLeft();
+    $("fd-det").innerHTML = fsrDetail();
+    $("fd-cf").innerHTML = fsrCharts();
+    fsrGrow();
+  }
+  function fsrImport(f) {
+    const box = $("fd-imp"), st = ["Unggah PDF", "Deteksi emiten, periode, mata uang, satuan, status audit", "Temukan halaman laporan dan CALK", "Pisahkan teks Indonesia dan Inggris", "Baca angka format Indonesia", "OCR untuk halaman tanpa teks", "Tinjau dan koreksi sebelum disimpan"];
+    box.innerHTML = '<div class="fd-h"><h2 id="fd-imp-h">Impor PDF</h2><button type="button" class="fd-btn" data-fd-close>Tutup</button></div><p class="fd-dk"><b>' + esc(f.name) + "</b> · " + (f.size / 1048576).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + ' MB</p><ol class="fd-steps">' + st.map((s, i) => '<li class="' + (i === 0 ? "ok" : "") + '">' + esc(s) + "</li>").join("") + '</ol><p class="fd-dk">Pembacaan PDF dibangun di tahap 2. File ini belum diproses dan tidak disimpan.</p>';
+    box.hidden = false;
+  }
+  function fsrBind() {
+    if (fsr.bound) return; fsr.bound = true;
+    const root = $("fd-root");
+    root.addEventListener("click", (e) => {
+      const tb = e.target.closest("[data-fd-tab]"); if (tb) { fsr.tab = tb.dataset.fdTab; fsr.sel = { neraca: "aset", lr: "pend", ak: "kas", calk: "n4", rasio: "r:npm" }[fsr.tab]; fsrSave(); return fsrRender(); }
+      const ub = e.target.closest("[data-fd-u]"); if (ub) { fsr.u = ub.dataset.fdU; fsrSave(); return fsrRender(); }
+      const nb = e.target.closest("[data-fd-note]"); if (nb) { e.stopPropagation(); fsr.tab = "calk"; fsr.sel = "n4"; fsrSave(); fsrRender(); $("fd-left").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+      const cp = e.target.closest("[data-fd-copy]"); if (cp) { const t = cp.dataset.fdCopy; try { navigator.clipboard.writeText(t).then(() => toast("Angka disalin: " + t), () => toast(t)); } catch (er) { toast(t); } return; }
+      if (e.target.closest("[data-fd-close]")) { $("fd-imp").hidden = true; return; }
+      const s = e.target.closest("[data-fd-sel]"); if (s) { const go = s.dataset.fdGo; if (go && go !== fsr.tab) { fsr.tab = go; fsrSave(); } fsr.sel = s.dataset.fdSel; fsrRender(); if (matchMedia("(max-width: 1023px)").matches && !go) $("fd-det").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    });
+    root.addEventListener("keydown", (e) => { const r = e.target.closest("tr[data-fd-sel], [role=button][data-fd-sel]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
+    $("fd-tabs").addEventListener("keydown", (e) => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const bs = [...document.querySelectorAll("#fd-tabs [data-fd-tab]")], i = bs.findIndex((b) => b.dataset.fdTab === fsr.tab), n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.click(); n.focus(); });
+    $("fd-tk").addEventListener("change", (e) => { fsr.tk = e.target.value; fsr.per = Object.keys(FSR_DATA[fsr.tk].per)[0]; fsrRender(); });
+    $("fd-per").addEventListener("change", (e) => { fsr.per = e.target.value; fsrRender(); });
+    $("fd-file").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) fsrImport(f); e.target.value = ""; });
+  }
+  new MutationObserver(() => { if (fsr.bound && !$("view-fundamental").hidden) fsrRender(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  function fsrShow() { fsrBind(); if (!fsr.sel || (fsr.tab === "rasio") !== String(fsr.sel).startsWith("r:")) fsr.sel = { neraca: "aset", lr: "pend", ak: "kas", calk: "n4", rasio: "r:npm" }[fsr.tab]; fsrRender(); }
   function setView(v) {
     $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-fundamental").hidden = v !== "fundamental"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
@@ -6539,6 +6854,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (v === "macro") showMacro();
     if (v === "ownership") showOwnership();
     if (v === "gameplan") showGameplan();
+    if (v === "fundamental") fsrShow();
     if (v === "office") moShow();
     if (v === "ownership" && MO.D.own) { try { localStorage.setItem("destranomic.moOwnAck", String(MO.D.own.id)); } catch (e) {} moBadgeSync(); }
     AnimationClock.sync();
@@ -7271,6 +7587,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   // [English, Indonesia]. Konten data (judul berita, ringkasan AI, nama emiten/investor) tidak diterjemahkan.
   const P = [
     // Navigasi & umum
+    // Fundamental · Financial Statement Reader
+    ["9 months", "9 bulan"], ["= Note 4", "= Catatan 4"], ["Note 4", "Catatan 4"], ["Total assets", "Jumlah aset"], ["Issuer", "Emiten"], ["Period", "Periode"], ["Import PDF", "Impor PDF"], ["Balance Sheet", "Neraca"], ["Income Statement", "Laba Rugi"], ["Cash Flow", "Arus Kas"], ["Notes", "CALK"], ["Ratios", "Rasio"], ["Read an issuer's balance sheet, income statement and cash flow, linked to the Notes to the Financial Statements (CALK).", "Baca neraca, laba rugi, dan arus kas emiten, lengkap dengan tautan ke Catatan atas Laporan Keuangan (CALK)."], ["Revenue", "Pendapatan"], ["Net income", "Laba neto"], ["Total assets", "Total aset"], ["Liabilities / Equity", "Liabilitas / Ekuitas"], ["Ending cash", "Kas akhir periode"], ["Comparative: –", "Pembanding: –"], ["Account", "Akun"], ["Comparative", "Pembanding"], ["Change", "Perubahan"], ["Assets", "Aset"], ["Liabilities", "Liabilitas"], ["Equity", "Ekuitas"], ["Total liabilities", "Jumlah liabilitas"], ["Total equity", "Jumlah ekuitas"], ["Total liabilities and equity", "Jumlah liabilitas dan ekuitas"], ["Net revenue", "Pendapatan neto"], ["Net income for the period", "Laba neto periode berjalan"], ["Cash and cash equivalents at end of period", "Kas dan setara kas akhir periode"], ["Note 4 · Cash and cash equivalents", "Catatan 4 · Kas dan setara kas"], ["Current and non-current assets: waiting for PDF import", "Aset lancar dan tidak lancar: menunggu impor PDF"], ["Short- and long-term liabilities: waiting for PDF import", "Liabilitas jangka pendek dan panjang: menunggu impor PDF"], ["Capital, retained earnings, non-controlling interests: waiting for PDF import", "Modal, saldo laba, kepentingan nonpengendali: menunggu impor PDF"], ["Cost of revenue, operating expenses, other income and expenses, tax: waiting for PDF import", "Beban pokok, beban usaha, pendapatan dan beban lain, pajak: menunggu impor PDF"], ["Operating, investing and financing cash flows: waiting for PDF import", "Arus kas operasi, investasi, dan pendanaan: menunggu impor PDF"], ["Cash and cash equivalents at beginning of period: waiting for PDF import", "Kas dan setara kas awal periode: menunggu impor PDF"], ["Account details and the comparative period are read once the financial statement PDF is imported.", "Rincian akun dan periode pembanding terbaca setelah PDF laporan keuangan diimpor."], ["Gross profit, operating profit and earnings per share are read once the PDF is imported.", "Laba bruto, laba usaha, dan laba per saham terbaca setelah PDF diimpor."], ["Ending cash matches the Note 4 total. Cash flow details are read once the PDF is imported.", "Kas akhir periode cocok dengan total Catatan 4. Rincian arus kas terbaca setelah PDF diimpor."], ["Notes to the financial statements", "Catatan atas laporan keuangan"], ["Cash and cash equivalents", "Kas dan setara kas"], ["Note total matches ending cash in the cash flow statement", "Total catatan cocok dengan kas akhir periode di laporan arus kas"], ["The full list of notes (accounting policies, account details, related disclosures) is read once the PDF is imported.", "Daftar catatan lengkap (kebijakan akuntansi, rincian akun, pengungkapan terkait) terbaca setelah PDF diimpor."], ["Profitability", "Profitabilitas"], ["Capital structure", "Struktur modal"], ["Liquidity", "Likuiditas"], ["Net profit margin", "Margin laba neto"], ["ROA (9M, not annualised)", "ROA (9B, tidak disetahunkan)"], ["ROE (9M, not annualised)", "ROE (9B, tidak disetahunkan)"], ["Liabilities to equity", "Liabilitas terhadap ekuitas"], ["Liabilities to assets", "Liabilitas terhadap aset"], ["Cash to assets", "Kas terhadap aset"], ["Cash to liabilities", "Kas terhadap liabilitas"], ["Net income ÷ Net revenue", "Laba neto ÷ Pendapatan neto"], ["Net income ÷ Total assets", "Laba neto ÷ Jumlah aset"], ["Net income ÷ Total equity", "Laba neto ÷ Jumlah ekuitas"], ["Total liabilities ÷ Total equity", "Jumlah liabilitas ÷ Jumlah ekuitas"], ["Total liabilities ÷ Total assets", "Jumlah liabilitas ÷ Jumlah aset"], ["Ending cash ÷ Total assets", "Kas akhir periode ÷ Jumlah aset"], ["Ending cash ÷ Total liabilities", "Kas akhir periode ÷ Jumlah liabilitas"], ["Ratios from the 6 key figures. Comparisons across periods and issuers arrive in stage 4.", "Rasio dari 6 angka kunci. Pembanding antarperiode dan antaremiten hadir di tahap 4."], ["Details", "Rincian"], ["Ratio details", "Rincian rasio"], ["Copy figure", "Salin angka"], ["Source", "Sumber"], ["Check", "Cek"], ["PDF page", "Halaman PDF"], ["Available after PDF import", "Tersedia setelah impor PDF"], ["None yet (waiting for PDF import)", "Belum ada (menunggu impor PDF)"], ["Note reference is read after PDF import", "Referensi catatan terbaca setelah impor PDF"], ["Key figures from the test criteria (not yet read from a PDF)", "Angka kunci dari kriteria uji (belum dibaca dari PDF)"], ["Audit status: not detected yet", "Status audit: belum terdeteksi"], ["Funding structure", "Struktur pendanaan"], ["Opening cash", "Kas awal"], ["Operating", "Operasi"], ["Investing", "Investasi"], ["Financing", "Pendanaan"], ["Closing cash", "Kas akhir"], ["waiting", "menunggu"], ["Assets = Liabilities + Equity", "Aset = Liabilitas + Ekuitas"], ["Ending cash = Note 4 total", "Kas akhir = total Catatan 4"], ["Subtotal = sum of rows", "Subtotal = jumlah baris"], ["Cash flow cash = balance sheet cash", "Kas arus kas = kas neraca"], ["difference 0", "selisih 0"], ["waiting for import", "menunggu impor"], ["Total assets = liabilities + equity, difference 0", "Jumlah aset = liabilitas + ekuitas, selisih 0"], ["Cash flow ending cash = Note 4 total, difference 0", "Kas akhir arus kas = total Catatan 4, selisih 0"], ["Total liabilities + Total equity", "Jumlah liabilitas + Jumlah ekuitas"], ["PDF reading is built in stage 2. This file has not been processed or saved.", "Pembacaan PDF dibangun di tahap 2. File ini belum diproses dan tidak disimpan."], ["Upload PDF", "Unggah PDF"], ["Detect issuer, period, currency, unit, audit status", "Deteksi emiten, periode, mata uang, satuan, status audit"], ["Find statement and CALK pages", "Temukan halaman laporan dan CALK"], ["Separate Indonesian and English text", "Pisahkan teks Indonesia dan Inggris"], ["Read Indonesian number format", "Baca angka format Indonesia"], ["OCR for pages without text", "OCR untuk halaman tanpa teks"], ["Review and correct before saving", "Tinjau dan koreksi sebelum disimpan"], ["Close", "Tutup"], ["Figures are stored as whole rupiah integers (no rounding). Analysis material, not investment advice.", "Angka disimpan sebagai bilangan bulat rupiah (tanpa pembulatan). Bahan analisis, bukan rekomendasi investasi."], ["Select issuer", "Pilih emiten"], ["Select period", "Pilih periode"], ["Figure unit", "Satuan angka"], ["Statements", "Laporan"], ["Automatic checks", "Cek otomatis"], ["Details and charts", "Rincian dan grafik"], ["Import a financial statement PDF", "Impor PDF laporan keuangan"],
     ["News", "Berita"], ["Research", "Riset"], ["Macroeconomy", "Makroekonomi"], ["Macro", "Makro"], ["Psychology", "Psikologi"], ["Ownership", "Kepemilikan"],
     ["Menu", "Menu"], ["Desktop view", "Tampilan desktop"], ["Mobile view", "Tampilan HP"], ["Preview mode", "Mode pratinjau"], ["Pin toolbar", "Sematkan bilah menu"], ["Show toolbar", "Tampilkan bilah menu"],
     ["Switch to dark mode", "Ganti ke mode gelap"], ["Switch to light mode", "Ganti ke mode terang"], ["Language", "Bahasa"], ["Live", "Langsung"], ["Delayed", "Tertunda"], ["Sample data", "Data contoh"], ["Loading…", "Memuat…"], ["Loading data…", "Memuat data…"],
