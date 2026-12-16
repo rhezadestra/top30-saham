@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T18:07:59+07:00",
+ "updated": "2026-12-16T18:11:00+07:00",
  "window": {
-  "start": "2026-12-15T18:07:59+07:00",
-  "end": "2026-12-16T18:07:59+07:00",
+  "start": "2026-12-15T18:11:00+07:00",
+  "end": "2026-12-16T18:11:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 221
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 113
+   "items": 49,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1319,42 +1322,6 @@
      "time": "2026-12-16T06:50:24+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNN0tqcmpYQ25XZ1ZRS2RyVGpRSTIyS2VSQXBWVVVxQmNxZUtzUDh1d0hnckUydlozcnVNMU5sb293cWgzWEN2ajlZRGZaMC1hY2t0X0FkWC1nZ3hFLXB4Wi1ja01RNlA0TWVjalRlbnNuUkpXVUNxa2RZUFVMdEtxamN5cjJFZ3Roa0xTOHpIYjY5VFJxNkdrSTBjQ050UQ?oc=5",
      "title": "Efisiensi dan Ekspansi Blok Migas Jadi Katalis Medco Energi (MEDC)"
-    }
-   ]
-  },
-  {
-   "id": "a78e780dcd15",
-   "title": "PGEO Perkuat Ekspansi Energi Panas Bumi, Cermati Prospek dan Rekomendasi Analis",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PGEO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T18:08:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSjV5Y0JNaFRaT1BZQVdtVFlRcFBQR0VsOUw4cGhfMjRNeEg0ZWdZcWdQVVBtR1RTQlBBQmRTa3EtRGpaVHFxUTZIU1pkNnlXcVJ1cTNLZGI5RENpcnpCRWg0bEJsYjl6LWE1MHhINlB0NzJaN0lCcGJnMDFXT19wTTlUWWZWa01OeE52ZzJyQl9SQ051LWEyamhxb3dva0lmNkxMa19YbGhMWm5TWWpSWlBtdzPSAawBQVVfeXFMUFIzZ1YwSU5tMlNWYkZ6dmZDRFZ1V3QxZkxyRko4NkVuYWtxOTRyNWtCTVh1SDBZeUlIcFNFd0pYM2gybjdPTkREb3pfMUs3d2xEdUJHa1NOTlF6ZURBSWF3UjdCcDZoRWZac1RFbnhYYV9TMGZ4bzNldlJYX1BxcGRpMWdvMWdnb3NaTGNPZ09FTnlMUkF0cjd1U0swYzkxN2ZOV29DWWVxUjJPdA?oc=5",
-     "title": "PGEO Perkuat Ekspansi Energi Panas Bumi, Cermati Prospek dan Rekomendasi Analis"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T18:08:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSjV5Y0JNaFRaT1BZQVdtVFlRcFBQR0VsOUw4cGhfMjRNeEg0ZWdZcWdQVVBtR1RTQlBBQmRTa3EtRGpaVHFxUTZIU1pkNnlXcVJ1cTNLZGI5RENpcnpCRWg0bEJsYjl6LWE1MHhINlB0NzJaN0lCcGJnMDFXT19wTTlUWWZWa01OeE52ZzJyQl9SQ051LWEyamhxb3dva0lmNkxMa19YbGhMWm5TWWpSWlBtdzM?oc=5",
-     "title": "PGEO Perkuat Ekspansi Energi Panas Bumi, Cermati Prospek dan Rekomendasi Analis"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T18:08:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcGlzLVpEempoRGhGdzE0cUZxTW9jNlFETHRKdExBaFBEUG9EeU5Wbllwb0JSVnNGU3BsNlZfZFpMSi1jSmpVVEpBa1hwY1RCRkRqcVNiU2pBWmJaLTJoZF9vc0RQVER3dy15V3ZiOWlweGV0U0pSSlYtRTI4Vm84SlNyazJnYzFzME5TSGFJYjFaQV9WZ1AzVDZmX0NMYW9QVUIzb29Udkd2Y0Z3X2M4NUV0eEVvYmNUc09lMlln0gGsAUFVX3lxTFBSM2dWMElObTJTVmJGenZmQ0RWdVd0MWZMckZKODZFbmFrcTk0cjVrQk1YdUgwWXlJSHBTRXdKWDNoMm43T05ERG96XzFLN3dsRHVCR2tTTk5RemVEQUlhd1I3QnA2aEVmWnNURW54WGFfUzBmeG8zZXZSWF9QcXBkaTFnbzFnZ29zWkxjT2dPRU55TFJBdHI3dVNLMGM5MTdmTldvQ1llcVIyT3Q?oc=5",
-     "title": "PGEO Perkuat Ekspansi Energi Panas Bumi, Cermati Prospek dan Rekomendasi Analis"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T05:02:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVmFQZTJlb2VyUmdKQ0R2eEJKZlBHT1dmclAwTTI4ZDBLaEJTaGtJV3h1d2pzTndZYzB6TnpRdmc4ZndpUDJZbjdmR01UNmdjcER2blkySGhpMUNJUkt3TFhwOWRycWV1eG5QT0VHV3pvLWlIN3FHY0NNTkQtQjZnRGtDM0JHcTJpQlZFWnJBOUM?oc=5",
-     "title": "Gaet PLN, Pengembangan Panas Bumi PGEO Terus Berlanjut"
     }
    ]
   },
@@ -3209,6 +3176,24 @@
    ]
   },
   {
+   "id": "5656147ac267",
+   "title": "Gaet PLN, Pengembangan Panas Bumi PGEO Terus Berlanjut",
+   "category": "Kinerja",
+   "tickers": [
+    "PGEO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T05:02:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVmFQZTJlb2VyUmdKQ0R2eEJKZlBHT1dmclAwTTI4ZDBLaEJTaGtJV3h1d2pzTndZYzB6TnpRdmc4ZndpUDJZbjdmR01UNmdjcER2blkySGhpMUNJUkt3TFhwOWRycWV1eG5QT0VHV3pvLWlIN3FHY0NNTkQtQjZnRGtDM0JHcTJpQlZFWnJBOUM?oc=5",
+     "title": "Gaet PLN, Pengembangan Panas Bumi PGEO Terus Berlanjut"
+    }
+   ]
+  },
+  {
    "id": "d4abbd62dd18",
    "title": "Strategi Cipta Perdana Lancar (PART) Cari Cuan Baru di Bisnis Nonotomotif",
    "category": "Kinerja",
@@ -3427,20 +3412,18 @@
    ]
   },
   {
-   "id": "89cbd116f5a7",
-   "title": "Semen Baturaja (SMBR) Targetkan Pasok 550.000 Ton Semen ke Proyek Pemerintah",
-   "category": "Kinerja",
-   "tickers": [
-    "SMBR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
+   "id": "29f1f0818567",
+   "title": "Entitas Qinfa di RI Mau Pasok 10,5 Juta Ton Batu Bara ke Zhejiang",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Perusahaan pertambangan batu bara asal China, China Qinfa Group, akan pasok batu bara dari entitasnya di Indonesia ke Zhejiang Energy Group.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Bisnis",
-     "time": "2026-12-15T18:10:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQeDZ3V1Z3eWVENktaU1l0Sl96Ykc4TGc2ajIxcHhGUnNVT2V2eDhkZjJzZlIwYkFaUHRQVmlheWY2NnVUSVBTbTdGcHRRVUlXSGI2VXl4TS1yaUNUY0VSdExGZFc1aGVvWW5QMmZKblJycWVrNnhPWnFlRjJ4NUxIS3FzcTF6SVF5djJfWXFtc1M2RnNXcl9hb25TNUVrc3F4b19QcGtRQWRDaldlSU5rSXJ6SVc2M0E1dG9MaG5mT0c1aTQ?oc=5",
-     "title": "Semen Baturaja (SMBR) Targetkan Pasok 550.000 Ton Semen ke Proyek Pemerintah"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T18:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130890/entitas-qinfa-di-ri-mau-pasok-10-5-juta-ton-batu-bara-ke-zhejiang",
+     "title": "Entitas Qinfa di RI Mau Pasok 10,5 Juta Ton Batu Bara ke Zhejiang"
     }
    ]
   },
