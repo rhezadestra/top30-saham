@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T13:28:17+07:00",
+ "updated": "2026-12-16T13:31:17+07:00",
  "window": {
-  "start": "2026-12-15T13:28:17+07:00",
-  "end": "2026-12-16T13:28:17+07:00",
+  "start": "2026-12-15T13:31:17+07:00",
+  "end": "2026-12-16T13:31:17+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 206
+   "items": 167,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 119
+   "items": 118
   },
   "Investor.id": {
    "via": "google",
-   "items": 172
+   "items": 107,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -343,72 +349,6 @@
    ]
   },
   {
-   "id": "9ee4cdc53536",
-   "title": "Waskita (WSKT) Selangkah Lagi Lepas Suspensi, Target Kuartal I-2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T13:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYmlOLU9MZTlxdXBwME5ZVGhtSld2bkVHWXRQZXljaXNzS1FHelNFb0NiYXpmYXJJTkphTDRaelRCcUJfYkdCSGpzaDk3dXMwZzAyaWg3UU5PZTRLSFZRZnNtaE0zeXNKUnpDLVVNWGFiM25XcV8xU3dMLUEwRGtUY0hYdlVqX20xLUNTVk9BRW9hUWNnMFY2NjhTbzRGQQ?oc=5",
-     "title": "Waskita (WSKT) Selangkah Lagi Lepas Suspensi, Target Kuartal I-2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:04:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/waskita-wskt-targetkan-suspensi-saham-dibuka-pada-kuartal-i-2027",
-     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:04:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMS0xdGFwTlM5cS1RdFQxOW9pbWxkaFBkLVhZUG1aVjA1RUJKWk13UzlRMTZoOWFjSnhyOGlCZ0VUZ3k1cXJvVUFpSW5QNjlGRGNlLUw2U0lROUFtcEpJaWtTc0lBTHVycGRGSkRqMFljYng4SkFTMEZVNVZJRnd0T0o5d3VpUXNyLWVWemhiOUdBVjdnWWdfNFlUbzR3SHNDb3F3eFZR0gGrAUFVX3lxTFBJYnhYdWVpVGc2WjNqRVZUNzRkZ3puaTlfN3lSUk5NVWRjTGhNQjRLeTdSSU5VQ0hUenY0VG9LSUpyaWwwSDBrNVRJZHdzNTdCMHRsMzgzUTR3c3NObXU2U1RUUUNNSHp6Y2pSUXNxaWI4RkZKejU0cVgxeXdUZnZUS1R2a0EwcEItTDRGZ1dGZGVNbElubEh5d1paQW5jM0ZNcXVPX0czZE1jWQ?oc=5",
-     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:04:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT05KekFBSExxbXd0ZTY0RXBGdGNzN2o3aG04RHFzNVEwU0dXSlJDTFZrVFlteExaVE5BN2NOQmlWd0hMaHJIazRIYXNDUGRQbFY0Z2otRmd2Z0ZEb3p3MXZJWlRuWHY5RG9CMzlGajYxRUZna3pwNENrWmZ1dEg5eGl4QU9jZjhFTTZURzlKNXltUVFzcTdWZVhXYm9IOVpOTzRheFdoVXDSAasBQVVfeXFMUElieFh1ZWlUZzZaM2pFVlQ3NGRnem5pOV83eVJSTk1VZGNMaE1CNEt5N1JJTlVDSFR6djRUb0tJSnJpbDBIMGs1VElkd3M1N0IwdGwzODNRNHdzc05tdTZTVFRRQ01IenpjalJRc3FpYjhGRkp6NTRxWDF5d1RmdlRLVHZrQTBwQi1MNEZnV0ZkZU1sSW5sSHl3WlpBbmMzRk1xdU9fRzNkTWNZ?oc=5",
-     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T16:08:36+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130737/waskita-karya-wskt-bidik-suspensi-saham-berakhir-kuartal-i-2027",
-     "title": "Waskita Karya (WSKT) Bidik Suspensi Saham Berakhir Kuartal I-2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T01:01:00+07:00",
-     "url": "https://www.idxchannel.com/economics/waskita-karya-wskt-targetkan-kontrak-baru-rp145-triliun-di-2027",
-     "title": "Waskita Karya (WSKT) Targetkan Kontrak Baru Rp14,5 Triliun di 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T01:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTdPUUo0R0JFVWVYbGEwcmplLVdCS29tN1JsbnZXaHZaQmxyYnRRME95NG5kcHN3QlZoZnItbU50WE5KVkYzQjhPeUtfQUVvY09nZ1d2eTA4c3A1eWMtTWxVOUYzR1RHZG9YRWgzVjZ0R1h0U0NseFFObVhSQTM2dzAyMEJwa1RPMF9lQzBiZU9IeHlFVzhMWGthb0JMY0pXaXfSAacBQVVfeXFMTndVTEM1VEU0a3ZXSXUyVkhuQ2lnVWoxU09naGFraDg3d21GREN4VG1Lay1iY05xM3NVYzBxUm1zU2NUREZQX1V2WnMxc0JXQkd1cEw1X0pMLUhuUGFWMlcxRDNFX2FMV1dGQWY3REZVN3RZWEpOTXJpVUFZZF9Bc1NBUm1lWTc2Mlctbi1UN2swdEF4eFNSeXpYTi1KZDl6RGxLQXJfSWc?oc=5",
-     "title": "Waskita Karya (WSKT) Targetkan Kontrak Baru Rp14,5 Triliun di 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T08:07:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAydVZUek1nSk5rd2dJeXZsQzlaV2NlSURQYi01TlJUVmIzX2NvcXhBUmxrWEVBN3hZMzJSbXgtN2FpSHlBdjYtall1LXZGWHh6WS1mTWZ4dDFBRVJ1TjNWQkRWUzJHVklGcFExZWtYYURHTXNxd1hHd1YwV1Q?oc=5",
-     "title": "WSKT Bidik Kontrak Baru Rp 14,5 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T09:38:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZUNGZGFoUS1Icms1a2RmMlg0UGlwQjNwdjNyTFJFeWg4ZTFZdzhfVkp5aGh6ZzVhMDk5RHBMQXZQZFZJTU1wNU5KZ3Y3UDNqY2NXTkhaT2lLYlI3RVkyOTNfZ1VleDNkS3Qxa3d4OV85TUdyQThIUmFoZWRXTVVwVGxpV3BYVG1tN1dTaVpCWmpaU3lWSEUwRS03MVBRNXRIUVlxZGtjOGk2Z9IBogFBVV95cUxQMjlaOG9ILU1wVmc1VXhhQUQ5VWxHbVc1Y1Z3T1JjTl9hejdYMDBwSUpjZWQydHpxU3JoOW9nV0JLaHFKTEIyM3hNTkNrRmZycE43VW93Q21YeGRKd3RTOUMzRDhYdGNrOTFtdkFpTGR5UjVaZ3JaYzFlWElIRGt6cXg0ejBhZ19uWGNZekxpd1lXcHhGSFZiT0pvUkpHejZJQVE?oc=5",
-     "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
-    }
-   ]
-  },
-  {
    "id": "64c62939ce8c",
    "title": "Dirut Waskita (WSKT) Ungkap Persiapan Merger BUMN Karya",
    "category": "Aksi korporasi",
@@ -453,6 +393,30 @@
      "time": "2026-12-15T17:10:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130748/waskita-karya-wskt-kejar-divestasi-ruas-tol-baru-tahun-depan",
      "title": "Waskita Karya (WSKT) Kejar Divestasi Ruas Tol Baru Tahun Depan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T01:01:00+07:00",
+     "url": "https://www.idxchannel.com/economics/waskita-karya-wskt-targetkan-kontrak-baru-rp145-triliun-di-2027",
+     "title": "Waskita Karya (WSKT) Targetkan Kontrak Baru Rp14,5 Triliun di 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T01:01:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTdPUUo0R0JFVWVYbGEwcmplLVdCS29tN1JsbnZXaHZaQmxyYnRRME95NG5kcHN3QlZoZnItbU50WE5KVkYzQjhPeUtfQUVvY09nZ1d2eTA4c3A1eWMtTWxVOUYzR1RHZG9YRWgzVjZ0R1h0U0NseFFObVhSQTM2dzAyMEJwa1RPMF9lQzBiZU9IeHlFVzhMWGthb0JMY0pXaXfSAacBQVVfeXFMTndVTEM1VEU0a3ZXSXUyVkhuQ2lnVWoxU09naGFraDg3d21GREN4VG1Lay1iY05xM3NVYzBxUm1zU2NUREZQX1V2WnMxc0JXQkd1cEw1X0pMLUhuUGFWMlcxRDNFX2FMV1dGQWY3REZVN3RZWEpOTXJpVUFZZF9Bc1NBUm1lWTc2Mlctbi1UN2swdEF4eFNSeXpYTi1KZDl6RGxLQXJfSWc?oc=5",
+     "title": "Waskita Karya (WSKT) Targetkan Kontrak Baru Rp14,5 Triliun di 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T08:07:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAydVZUek1nSk5rd2dJeXZsQzlaV2NlSURQYi01TlJUVmIzX2NvcXhBUmxrWEVBN3hZMzJSbXgtN2FpSHlBdjYtall1LXZGWHh6WS1mTWZ4dDFBRVJ1TjNWQkRWUzJHVklGcFExZWtYYURHTXNxd1hHd1YwV1Q?oc=5",
+     "title": "WSKT Bidik Kontrak Baru Rp 14,5 Triliun"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T09:38:44+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZUNGZGFoUS1Icms1a2RmMlg0UGlwQjNwdjNyTFJFeWg4ZTFZdzhfVkp5aGh6ZzVhMDk5RHBMQXZQZFZJTU1wNU5KZ3Y3UDNqY2NXTkhaT2lLYlI3RVkyOTNfZ1VleDNkS3Qxa3d4OV85TUdyQThIUmFoZWRXTVVwVGxpV3BYVG1tN1dTaVpCWmpaU3lWSEUwRS03MVBRNXRIUVlxZGtjOGk2Z9IBogFBVV95cUxQMjlaOG9ILU1wVmc1VXhhQUQ5VWxHbVc1Y1Z3T1JjTl9hejdYMDBwSUpjZWQydHpxU3JoOW9nV0JLaHFKTEIyM3hNTkNrRmZycE43VW93Q21YeGRKd3RTOUMzRDhYdGNrOTFtdkFpTGR5UjVaZ3JaYzFlWElIRGt6cXg0ejBhZ19uWGNZekxpd1lXcHhGSFZiT0pvUkpHejZJQVE?oc=5",
+     "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
     }
    ]
   },
@@ -670,6 +634,42 @@
      "time": "2026-12-16T08:18:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNTBBMXlhaVVuYVpQcXNNQzBZSFdTTGktMll0MUZ2emtOMmswekNjSWR0SWs1STRNVVY3V2tBQzdOVmZvWklPT0lXZmNWVnhIUVF4VmhpNndBY25kUkh1S1JaU2hlY0R4X1ZkWWFYNXZDZF9zcjdXeTdUZEVVR3dDXzFFX3BxR3QxYkI0YW13clhrWVplbXNTVk5sd2M2UHVDQjM0d2hEM25Xb0k?oc=5",
      "title": "Usai IPO, Andalan Artha Primanusa (ANDA) Membidik Sektor Emas Hingga Bauksit"
+    }
+   ]
+  },
+  {
+   "id": "19f7fe1a2e80",
+   "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027",
+   "category": "Regulasi",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:04:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/waskita-wskt-targetkan-suspensi-saham-dibuka-pada-kuartal-i-2027",
+     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMS0xdGFwTlM5cS1RdFQxOW9pbWxkaFBkLVhZUG1aVjA1RUJKWk13UzlRMTZoOWFjSnhyOGlCZ0VUZ3k1cXJvVUFpSW5QNjlGRGNlLUw2U0lROUFtcEpJaWtTc0lBTHVycGRGSkRqMFljYng4SkFTMEZVNVZJRnd0T0o5d3VpUXNyLWVWemhiOUdBVjdnWWdfNFlUbzR3SHNDb3F3eFZR0gGrAUFVX3lxTFBJYnhYdWVpVGc2WjNqRVZUNzRkZ3puaTlfN3lSUk5NVWRjTGhNQjRLeTdSSU5VQ0hUenY0VG9LSUpyaWwwSDBrNVRJZHdzNTdCMHRsMzgzUTR3c3NObXU2U1RUUUNNSHp6Y2pSUXNxaWI4RkZKejU0cVgxeXdUZnZUS1R2a0EwcEItTDRGZ1dGZGVNbElubEh5d1paQW5jM0ZNcXVPX0czZE1jWQ?oc=5",
+     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T15:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT05KekFBSExxbXd0ZTY0RXBGdGNzN2o3aG04RHFzNVEwU0dXSlJDTFZrVFlteExaVE5BN2NOQmlWd0hMaHJIazRIYXNDUGRQbFY0Z2otRmd2Z0ZEb3p3MXZJWlRuWHY5RG9CMzlGajYxRUZna3pwNENrWmZ1dEg5eGl4QU9jZjhFTTZURzlKNXltUVFzcTdWZVhXYm9IOVpOTzRheFdoVXDSAasBQVVfeXFMUElieFh1ZWlUZzZaM2pFVlQ3NGRnem5pOV83eVJSTk1VZGNMaE1CNEt5N1JJTlVDSFR6djRUb0tJSnJpbDBIMGs1VElkd3M1N0IwdGwzODNRNHdzc05tdTZTVFRRQ01IenpjalJRc3FpYjhGRkp6NTRxWDF5d1RmdlRLVHZrQTBwQi1MNEZnV0ZkZU1sSW5sSHl3WlpBbmMzRk1xdU9fRzNkTWNZ?oc=5",
+     "title": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-15T16:08:36+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130737/waskita-karya-wskt-bidik-suspensi-saham-berakhir-kuartal-i-2027",
+     "title": "Waskita Karya (WSKT) Bidik Suspensi Saham Berakhir Kuartal I-2027"
     }
    ]
   },
@@ -1403,34 +1403,6 @@
      "time": "2026-12-16T05:50:02+07:00",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVXM2NFRqN0p6NVJnY19nWUQyR2pLTGQtQU1OYVhnYWpBemtpdHVDMU9xaTdDWnRJLU5hVEk5MjRBSjFlOEc3aTlfaWJ3ZjdFZVNFb0RZdjJlTnJuX3lMUU40djJzVGNYZy1pR1FZdFRwVGZLcDdDODFrTWZPZjBJVHNvNnhHU0hWMlBRVV9sTDhoUjJMZThmM3o5VlVtVTQ?oc=5",
      "title": "Lika-liku Bank Kecil Penuhi Batas Free Float"
-    }
-   ]
-  },
-  {
-   "id": "04c54f8f20f2",
-   "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T13:29:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZThEa0NaME1DM2V2em82d0tDTnBvcGczN0dMNmF6NHdaSjY2ZnN6RGVJdnFhLS16TXhCS2IxRzgwVVZFT2IzWjNpbmdxMkFCb3NYaXFNVGtCNXhMazBTNFN3UGpBdHM5ZmdhMDNZZ2Nmbkt2STBhd1JNbXVwcjY5RkRDcTVUWE5XbHplUU9CeWlyV245RTR6UDlOZUJsYXdEaGQ1QmxIVUliS241dFdEMmVRcTFNaWRUS2JOc0xaTUdNYmVibHR2NlRoQ3hLWnM?oc=5",
-     "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T13:29:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOeG4zY182eDJyYk9Ld2c5aE5lWXA5bmNpNkZWWVR5Yk5VM1R6NEtuczNlRHRtN1R3V0NpaTdLQ0FaV2V0M05UcWdNUkc3WVpPREF2NGFhaGZlVnVjeVg2VkdfTUdTdEw4RU9aU0x2SWljcVVzUXZGcFFieXU5VkNrUE16dTBJM0JfRVJNd2VyeWdhWUszcUMtbURGZ05MX0ZENlFxdFBkY19OMy1MUkpGRTZoSGxuaDRlaFVPdWhPdmFxLVdtWjAtQUp2b1ZRSHB5RWc?oc=5",
-     "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T13:29:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPb1lnNFdUV3o5OEtwbU44Y3h6amxETHVSc3BKaDlXYjgwbGZBNHpJNEFqS0ZtZ0Y4dXFxdUI2cVhlaFhjQktoalVYVXNWRnZmZExSMlp2azFJVjBPTmpVZS14Z1lMYzBTNWRiaGUzUTUwNXZUdnptazRDdXMxSjM2MDZMSGVFZFYybmNYaVdXa3paT0NnSnExVWVWTnRobkJNV2d3LVZpcDUxVHJVOFBwOFBFUEVHeWZ3UDBpZWpVeFh5VTY2U0lTbktmNjRyVWtVMlE?oc=5",
-     "title": "Dari Emerging ke Standalone Market, Ini Daftar Negara yang Pernah Turun Kelas di MSCI"
     }
    ]
   },
@@ -2628,22 +2600,6 @@
    ]
   },
   {
-   "id": "e1da75cfd4c6",
-   "title": "BEI Bertemu Influencer Saat Transaksi Saham Sepi",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI bertemu dengan influencer saham, sekuritas dan pimpinan media massa di tengah sepinya transaksi saham sepanjang tahun ini.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T13:30:21+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130713/bei-bertemu-influencer-saat-transaksi-saham-sepi",
-     "title": "BEI Bertemu Influencer Saat Transaksi Saham Sepi"
-    }
-   ]
-  },
-  {
    "id": "a583e5dedde3",
    "title": "Pollux Hotels (POLI) Lunasi Utang Rp493 Miliar, Bidik EBITDA Tumbuh 12%",
    "category": "Kinerja",
@@ -3496,6 +3452,22 @@
    ]
   },
   {
+   "id": "af29b144f175",
+   "title": "DSI Resmi Buka Registrasi Portal NADI Buat Ekspor Satu Pintu",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Danantara Sumberdaya Indonesia (DSI) resmi membuka portal platform digital National Data Intelligence (NADI) untuk registrasi awal ekspor satu pintu.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T13:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130858/dsi-resmi-buka-registrasi-portal-nadi-buat-ekspor-satu-pintu",
+     "title": "DSI Resmi Buka Registrasi Portal NADI Buat Ekspor Satu Pintu"
+    }
+   ]
+  },
+  {
    "id": "fcc94013984f",
    "title": "ASDP: Nataru, Diskon 100% Tarif Truk Logistik Golongan 5B dan 6B",
    "category": "Makro",
@@ -4332,6 +4304,22 @@
      "time": "2026-12-15T18:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130758/kunjungan-turis-merosot-thailand-tetap-terapkan-tarif-masuk",
      "title": "Kunjungan Turis Merosot, Thailand Tetap Terapkan Tarif Masuk"
+    }
+   ]
+  },
+  {
+   "id": "10599055075a",
+   "title": "HBA Periode Kedua Desember 2026 Naik, Batu Bara Kalori Tinggi Tembus US$136,48",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T17:46:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNd3A0ZEJiQ01yeG0ycS1qQkFwbGE4NnoyS0REb2hwd2ZmVEVPeFdfckkySE1oTHdLdWc1TXhHaV9NNkVHWFZpS050SExPWXhyVnJGUTlPUDh1endRc0ZzRlRwQkdMcHYwV1VTbDNiOXZlQWxsejBuSWQxbFl2eEhiV0hNNjdlZVE1RUU3dVlkQ29pRExPVTdULUQxaDJGV0lQejc5RHI4cnhEamt3bERwTkxQZDF6a01XdWVVRHR5djNDNndwNXc?oc=5",
+     "title": "HBA Periode Kedua Desember 2026 Naik, Batu Bara Kalori Tinggi Tembus US$136,48"
     }
    ]
   }
