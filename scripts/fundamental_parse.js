@@ -63,10 +63,11 @@
       else if (frag && frag.n && !nt && t && lx > frag.x) { notes = frag.n; }
       flushFrag();
       // induk: fragmen terakhir tanpa angka dengan indentasi lebih kecil
-      for (let j = frags.length - 1; j >= 0; j--) { if (frags[j].x < x - 1 && frags[j].t) { parent = frags[j].t; break; } if (frags[j].x <= x + 1) break; }
+      let pn = ""; for (let j = frags.length - 1; j >= 0; j--) { if (frags[j].x < x - 1 && frags[j].t) { parent = frags[j].t; pn = (frags[j].n || "").replace(/,+$/, ""); break; } if (frags[j].x <= x + 1) break; }
       const n1 = s1 ? fsrNumParse(s1) : null, n2 = s2 ? fsrNumParse(s2) : null;
       const dec = /^\(?\d+,\d+\)?$/.test(s1 || s2 || "");
-      out.push({ label: label.replace(/\s+/g, " "), parent, notes: notes.replace(/,+$/, "").replace(/^-+/, ""), v: [n1, n2], raw: [s1, s2], dec, page: pg.n, y: y0, x, en: fsrJoin(en), bad: !dec && ((s1 && n1 === null) || (s2 && n2 === null)) });
+      const nn = notes.replace(/,+$/, "").replace(/^-+/, "");
+      out.push({ label: label.replace(/\s+/g, " "), parent, notes: nn || pn, inh: !nn && !!pn, v: [n1, n2], raw: [s1, s2], dec, page: pg.n, y: y0, x, en: fsrJoin(en), bad: !dec && ((s1 && n1 === null) || (s2 && n2 === null)) });
     }
     return { rows: out, cols };
   }

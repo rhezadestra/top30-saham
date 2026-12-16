@@ -2181,6 +2181,12 @@ button.fd-nt.pol:hover { background: color-mix(in srgb, var(--accent-blue) 16%, 
 .fd-nr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto auto; }
 .fd-nr b.c { color: var(--text); font-weight: 600; }
 .fd-nh b { min-width: 70px; text-align: right; } .fd-nr b { min-width: 70px; text-align: right; }
+.fd-nt.sug { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--accent-blue) 60%, transparent); color: var(--accent-blue); gap: 4px; }
+.fd-nt.sug em { font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--star); }
+.fd-inh { display: inline-block; margin-left: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--text); vertical-align: middle; }
+.fd-sug { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--accent-blue) 50%, transparent); }
+.fd-sug b { color: var(--navy); font-size: 13px; } .fd-sug small { color: var(--text); font-size: 12px; }
+.fd-sug span { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 @media (min-width: 1024px) {
   .fd-grid { grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
   .fd-right { position: sticky; top: 84px; }
@@ -6845,10 +6851,11 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       else if (frag && frag.n && !nt && t && lx > frag.x) { notes = frag.n; }
       flushFrag();
       // induk: fragmen terakhir tanpa angka dengan indentasi lebih kecil
-      for (let j = frags.length - 1; j >= 0; j--) { if (frags[j].x < x - 1 && frags[j].t) { parent = frags[j].t; break; } if (frags[j].x <= x + 1) break; }
+      let pn = ""; for (let j = frags.length - 1; j >= 0; j--) { if (frags[j].x < x - 1 && frags[j].t) { parent = frags[j].t; pn = (frags[j].n || "").replace(/,+$/, ""); break; } if (frags[j].x <= x + 1) break; }
       const n1 = s1 ? fsrNumParse(s1) : null, n2 = s2 ? fsrNumParse(s2) : null;
       const dec = /^\(?\d+,\d+\)?$/.test(s1 || s2 || "");
-      out.push({ label: label.replace(/\s+/g, " "), parent, notes: notes.replace(/,+$/, "").replace(/^-+/, ""), v: [n1, n2], raw: [s1, s2], dec, page: pg.n, y: y0, x, en: fsrJoin(en), bad: !dec && ((s1 && n1 === null) || (s2 && n2 === null)) });
+      const nn = notes.replace(/,+$/, "").replace(/^-+/, "");
+      out.push({ label: label.replace(/\s+/g, " "), parent, notes: nn || pn, inh: !nn && !!pn, v: [n1, n2], raw: [s1, s2], dec, page: pg.n, y: y0, x, en: fsrJoin(en), bad: !dec && ((s1 && n1 === null) || (s2 && n2 === null)) });
     }
     return { rows: out, cols };
   }
@@ -6971,15 +6978,35 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const fsrDLabel = (d) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ""); return m ? +m[3] + " " + FSR_MONS[+m[2] - 1] + " " + m[1] : d || "–"; };
   const fsrBI = (x) => (x == null ? null : BigInt(x));
   function fsrHydrate(J, src) {
-    const row = (r) => ({ label: r.l, parent: r.pa || null, notes: r.n || "", v: (r.v || []).map(fsrBI), page: r.p, y: r.y, en: r.en || "", raw: r.raw || null, dec: !!r.dec, bad: !!r.bad, sug: r.sug || null });
+    const row = (r) => ({ label: r.l, parent: r.pa || null, notes: r.n || "", v: (r.v || []).map(fsrBI), page: r.p, y: r.y, en: r.en || "", raw: r.raw || null, dec: !!r.dec, bad: !!r.bad, inh: !!r.inh, sug: null });
     const st = {}; ["neraca", "lr", "ak"].forEach((k) => { const s = (J.st || {})[k] || { cols: [], rows: [] }; st[k] = { cols: s.cols || [], pages: s.pages || [], rows: (s.rows || []).map(row) }; });
     const notes = {}; Object.entries(J.notes || {}).forEach(([n, x]) => { const rows = (x.rows || []).map((r) => ({ label: r.l, v: (r.v || []).map(fsrBI), page: r.p, y: r.y })); notes[n] = { n, title: x.t, page: x.p, lv: x.lv || 1, parent: x.pa || null, o: x.o == null ? +n || 0 : x.o, text: x.tx || "", rows, total: rows.filter((r) => /^(total|jumlah|neto)$/i.test(r.label)).pop() || null }; });
     const D = { tk: J.tk, name: J.name || J.tk, date: J.date, span: J.span || "", cur: J.cur || "IDR", unit: J.unit || "1", audit: J.audit || "Tidak disebutkan", file: J.file || "", pages: J.pages || 0, empty: J.empty || [], st, notes, src };
-    D.key = fsrKeys(st); D.checks = fsrChecks(D); D.id = D.tk + "|" + D.date; return D;
+    D.id = D.tk + "|" + D.date; fsrSuggest(D); D.key = fsrKeys(st); D.checks = fsrChecks(D); return D;
   }
+  // Saran tautan CALK untuk baris tanpa nomor Catatan: angka sama persis di sebuah catatan, atau judul catatan mirip label. Label "saran" sampai dikonfirmasi.
+  const FSR_SUGKEY = "destranomic.fdSug";
+  const fsrSugRead = () => { try { return JSON.parse(localStorage.getItem(FSR_SUGKEY) || "{}") || {}; } catch (e) { return {}; } };
+  const FSR_STOP = new Set(["dan", "dari", "untuk", "yang", "ke", "kepada", "neto", "net", "lain", "lain-lain", "total", "jumlah", "periode", "berjalan", "kas", "pembayaran", "penerimaan", "pihak", "the", "di"]);
+  const fsrWords = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !FSR_STOP.has(w));
+  function fsrSuggest(D) {
+    const dec = (fsrSugRead()[D.id]) || {}, NS = Object.values(D.notes);
+    ["neraca", "lr", "ak"].forEach((s) => D.st[s].rows.forEach((r, i) => {
+      r.sug = null; r.conf = false; const k = s + ":" + i, d = dec[k];
+      if (d && d !== "-" && !r.notes) { r.notes = d; r.conf = true; return; }
+      if (r.notes || d === "-") return;
+      const v = r.v[0], a = v == null ? null : v < 0n ? -v : v, lw = fsrWords(r.label), bold = /^(total|jumlah|sub-?total|laba|kas neto|kenaikan)/i.test(r.label);
+      let best = null;
+      if (a != null && a >= 1000000n) NS.forEach((n) => { const hit = n.rows.find((x) => x.v[0] != null && (x.v[0] === a || x.v[0] === -a)); if (!hit) return; const tw = fsrWords(n.title), sc = 2 + lw.filter((w) => tw.includes(w) || fsrWords(hit.label).includes(w)).length + (n.lv === 1 ? 0.5 : 0); if (!best || sc > best.sc) best = { n: n.n, sc, why: "angka sama dengan baris “" + (hit.label || "–") + "” di Catatan " + n.n + " (hal. " + hit.page + ")" }; });
+      if (!best && !bold && lw.length) NS.filter((n) => n.lv === 1).forEach((n) => { const tw = fsrWords(n.title), sh = lw.filter((w) => tw.includes(w)).length, sc = sh / Math.max(lw.length, tw.length); if (sh && sc >= 0.5 && (!best || sc > best.sc)) best = { n: n.n, sc, why: "judul catatan mirip: " + n.title }; });
+      if (!best && s === "ak" && !bold) { const cf = NS.find((n) => n.lv === 1 && /ARUS KAS/i.test(n.title)); if (cf) best = { n: cf.n, sc: 0, why: "laporan arus kas merujuk Catatan " + cf.n + " (" + cf.title + ") untuk informasi tambahan" }; }
+      r.sug = best;
+    }));
+  }
+  function fsrSugSet(D, s, i, val) { const all = fsrSugRead(), m = all[D.id] || {}; m[s + ":" + i] = val; all[D.id] = m; try { localStorage.setItem(FSR_SUGKEY, JSON.stringify(all)); } catch (e) {} fsrSuggest(D); D.checks = fsrChecks(D); }
   function fsrDehydrate(D) {
     const s = (x) => (x == null ? null : String(x));
-    const row = (r) => { const o = { l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) }; if (r.parent) o.pa = r.parent; if (r.notes) o.n = r.notes; if (r.en) o.en = r.en; if (r.raw && (r.dec || r.bad)) o.raw = r.raw; if (r.dec) o.dec = 1; if (r.bad) o.bad = 1; return o; };
+    const row = (r) => { const o = { l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) }; if (r.parent) o.pa = r.parent; if (r.notes) o.n = r.notes; if (r.inh) o.inh = 1; if (r.en) o.en = r.en; if (r.raw && (r.dec || r.bad)) o.raw = r.raw; if (r.dec) o.dec = 1; if (r.bad) o.bad = 1; return o; };
     return { v: 1, tk: D.tk, name: D.name, date: D.date, span: D.span, cur: D.cur, unit: D.unit, audit: D.audit, file: D.file, pages: D.pages, empty: D.empty,
       st: Object.fromEntries(Object.entries(D.st).map(([k, x]) => [k, { cols: x.cols, pages: x.pages, rows: x.rows.map(row) }])),
       notes: Object.fromEntries(Object.entries(D.notes).map(([n, x]) => [n, { t: x.title, p: x.page, lv: x.lv, pa: x.parent, o: x.o, tx: x.text, rows: x.rows.map((r) => ({ l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) })) }])) };
@@ -7009,8 +7036,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const t = String(notes || "").split(",").map((x) => x.trim()).filter(Boolean), nums = t.filter((x) => /^\d+$/.test(x));
     return { pol: t.filter((x) => /^\d+[a-z]$/i.test(x)), main: nums[0] || null, rel: nums.slice(1), all: t };
   }
-  function fsrChips(notes, D) {
-    const R = fsrRefs(notes); if (!R.all.length) return '<span class="fd-mut">–</span>';
+  function fsrChips(notes, D, r) {
+    const R = fsrRefs(notes);
+    if (!R.all.length) return r && r.sug ? '<button type="button" class="fd-nt sug" data-fd-note="' + esc(r.sug.n) + '" title="' + esc("Saran: " + r.sug.why) + '">' + esc(r.sug.n) + '<em>saran</em></button>' : FSR_BOLD.test(r ? r.label : "") || /^(total|sub-?total|pengha|selisih kurs)/i.test(r ? r.label : "") || (r && r.label === r.label.toUpperCase()) ? '<span class="fd-nt pol" title="Jumlah atau subtotal dari baris di atasnya; tidak punya catatan sendiri">Σ</span>' : '<span class="fd-mut" title="Tidak ada catatan untuk baris ini">–</span>';
     return R.all.map((x) => D.notes[x] ? '<button type="button" class="fd-nt' + (x === R.main ? " main" : /[a-z]$/i.test(x) ? " pol" : "") + '" data-fd-note="' + esc(x) + '" title="' + esc((x === R.main ? "Rincian utama · " : "Pengungkapan terkait · ") + D.notes[x].title) + '">' + esc(x) + "</button>" : '<span class="fd-nt pol" title="' + esc(/^\d+[a-z]$/i.test(x) ? "Kebijakan akuntansi " + x : "Catatan " + x) + '">' + esc(x) + "</span>").join("");
   }
   const FSR_BOLD = /^(total|jumlah|sub-?total|laba|rugi|kas neto|kenaikan|penurunan|kas dan setara kas (awal|akhir))/i;
@@ -7020,7 +7048,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       let g = ""; if (r.parent && r.parent !== lastP) g = '<tr class="g sub"><td colspan="5">' + esc(r.parent) + "</td></tr>"; lastP = r.parent;
       const on = fsr.sel && fsr.sel.t === "row" && fsr.sel.s === s && fsr.sel.i === i, ch = fsrChg(r.v[0], r.v[1]), tot = FSR_BOLD.test(r.label) || (r.label === r.label.toUpperCase() && /[A-Z]{3}/.test(r.label));
       const val = (j) => (r.dec ? esc(r.raw ? r.raw[j] || "–" : "–") : r.bad && r.v[j] == null && r.raw && r.raw[j] ? '<span class="fd-bad" title="Gagal dibaca">' + esc(r.raw[j]) + "</span>" : fsrNum(r.v[j]));
-      return g + '<tr class="r' + (tot ? " tot" : "") + (r.parent ? " ch" : "") + (on ? " on" : "") + '" tabindex="0" data-fd-row="' + s + ":" + i + '"><td>' + esc(r.label) + '</td><td data-l="' + fsrL("CALK") + '">' + fsrChips(r.notes, D) + '</td><td data-l="' + esc(cols[0]) + '">' + val(0) + '</td><td data-l="' + esc(cols[1] || fsrL("Pembanding")) + '">' + val(1) + '</td><td data-l="' + fsrL("Perubahan") + '"><span class="fd-pc ' + ch.c + '"' + (ch.nm ? ' title="Tidak bermakna: pembanding nol, beda tanda, atau perubahan lebih dari 999%"' : "") + ">" + ch.s + "</span></td></tr>";
+      return g + '<tr class="r' + (tot ? " tot" : "") + (r.parent ? " ch" : "") + (on ? " on" : "") + '" tabindex="0" data-fd-row="' + s + ":" + i + '"><td>' + esc(r.label) + '</td><td data-l="' + fsrL("CALK") + '">' + fsrChips(r.notes, D, r) + (r.inh ? '<span class="fd-inh" title="Nomor catatan dari baris induk">induk</span>' : r.conf ? '<span class="fd-inh" title="Saran yang sudah Anda konfirmasi">dikonfirmasi</span>' : "") + '</td><td data-l="' + esc(cols[0]) + '">' + val(0) + '</td><td data-l="' + esc(cols[1] || fsrL("Pembanding")) + '">' + val(1) + '</td><td data-l="' + fsrL("Perubahan") + '"><span class="fd-pc ' + ch.c + '"' + (ch.nm ? ' title="Tidak bermakna: pembanding nol, beda tanda, atau perubahan lebih dari 999%"' : "") + ">" + ch.s + "</span></td></tr>";
     }).join("");
     return '<div class="fd-tw"><table class="fd-tbl"><thead><tr><th>Akun</th><th>CALK</th><th>' + esc(cols[0]) + "</th><th>" + esc(cols[1] || "Pembanding") + "</th><th>Perubahan</th></tr></thead><tbody>" + body + "</tbody></table></div>";
   }
@@ -7072,7 +7100,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     }
     const S = D.st[fsr.sel.s], r = S && S.rows[fsr.sel.i]; if (!r) return "";
     const R = fsrRefs(r.notes), ch = fsrChg(r.v[0], r.v[1]), N = R.main && D.notes[R.main], m = N && fsrNoteMatch(D, R.main);
-    const nt = R.all.length ? "<dt>Rincian utama</dt><dd>" + (R.main ? (N ? '<button type="button" class="fd-nt main" data-fd-note="' + esc(R.main) + '">' + esc(R.main) + "</button> " + esc(N.title) : esc(R.main)) : "–") + "</dd>" + (R.pol.length ? "<dt>Kebijakan</dt><dd>" + R.pol.map((x) => (D.notes[x] ? '<button type="button" class="fd-nt pol" data-fd-note="' + esc(x) + '" title="' + esc(D.notes[x].title) + '">' + esc(x) + "</button>" : '<span class="fd-nt pol">' + esc(x) + "</span>")).join(" ") + "</dd>" : "") + (R.rel.length ? "<dt>Terkait</dt><dd>" + R.rel.map((x) => (D.notes[x] ? '<button type="button" class="fd-nt" data-fd-note="' + esc(x) + '" title="' + esc(D.notes[x].title) + '">' + esc(x) + "</button>" : '<span class="fd-nt pol">' + esc(x) + "</span>")).join(" ") + "</dd>" : "") : "<dt>CALK</dt><dd>Baris ini tidak merujuk catatan.</dd>";
+    const nt = R.all.length ? "<dt>Rincian utama</dt><dd>" + (R.main ? (N ? '<button type="button" class="fd-nt main" data-fd-note="' + esc(R.main) + '">' + esc(R.main) + "</button> " + esc(N.title) : esc(R.main)) : "–") + "</dd>" + (R.pol.length ? "<dt>Kebijakan</dt><dd>" + R.pol.map((x) => (D.notes[x] ? '<button type="button" class="fd-nt pol" data-fd-note="' + esc(x) + '" title="' + esc(D.notes[x].title) + '">' + esc(x) + "</button>" : '<span class="fd-nt pol">' + esc(x) + "</span>")).join(" ") + "</dd>" : "") + (R.rel.length ? "<dt>Terkait</dt><dd>" + R.rel.map((x) => (D.notes[x] ? '<button type="button" class="fd-nt" data-fd-note="' + esc(x) + '" title="' + esc(D.notes[x].title) + '">' + esc(x) + "</button>" : '<span class="fd-nt pol">' + esc(x) + "</span>")).join(" ") + "</dd>" : "") : r.sug ? "<dt>CALK</dt><dd><div class=\"fd-sug\"><b>Saran tautan: Catatan " + esc(r.sug.n) + (D.notes[r.sug.n] ? " · " + esc(D.notes[r.sug.n].title) : "") + "</b><small>" + esc(r.sug.why) + '</small><span><button type="button" class="fd-btn pri" data-fd-sug="ok">Konfirmasi</button><button type="button" class="fd-btn" data-fd-note="' + esc(r.sug.n) + '">Lihat</button><button type="button" class="fd-btn" data-fd-sug="no">Tolak</button></span></div></dd>' : "<dt>CALK</dt><dd>PDF tidak mencantumkan nomor catatan untuk baris ini, dan tidak ada catatan dengan angka atau judul yang cocok.</dd>";
     return '<div class="fd-h"><h2>Rincian</h2><span>' + esc({ neraca: "Neraca", lr: "Laba Rugi", ak: "Arus Kas" }[fsr.sel.s]) + "</span></div>" + (r.parent ? '<p class="fd-dk">' + esc(r.parent) + "</p>" : "") + '<p class="fd-dk"><b>' + esc(r.label) + "</b>" + (r.en ? " · <i>" + esc(r.en) + "</i>" : "") + '</p><p class="fd-dv">' + (r.dec ? esc(r.raw ? r.raw[0] : "–") : "Rp " + fsrFull(r.v[0])) + "</p>" +
       '<dl class="fd-dl"><dt>' + esc(S.cols[1] || "Pembanding") + "</dt><dd>" + (r.dec ? esc(r.raw ? r.raw[1] || "–" : "–") : fsrFull(r.v[1])) + "</dd><dt>Perubahan</dt><dd>" + (r.v[0] != null && r.v[1] != null && !r.dec ? fsrFull(r.v[0] - r.v[1]) + " · " : "") + '<span class="fd-pc ' + ch.c + '">' + ch.s + "</span></dd>" + nt +
       (m && m.row === r ? "<dt>Cek CALK</dt><dd>✓ Sama dengan baris “" + esc(m.hit.label) + "” di Catatan " + esc(R.main) + "</dd>" : "") + "<dt>Sumber</dt><dd>" + esc("PDF hal. " + r.page + " · posisi y " + Math.round(r.y || 0)) + "</dd></dl>" +
@@ -7194,6 +7222,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const nb = e.target.closest("[data-fd-note]"); if (nb && D) { e.stopPropagation(); fsr.tab = "calk"; fsr.sel = { t: "note", n: nb.dataset.fdNote }; fsrSave(); fsrRender(); if (matchMedia("(max-width: 1023px)").matches) $("fd-det").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
       const cp = e.target.closest("[data-fd-copy]"); if (cp) { const t = cp.dataset.fdCopy; if (!t) return; try { navigator.clipboard.writeText(t).then(() => toast("Angka disalin: " + t), () => toast(t)); } catch (er) { toast(t); } return; }
       if (e.target.closest("[data-fd-del]") && D) { if (!fsr.delAsk) { fsr.delAsk = true; toast("Tekan Hapus impor sekali lagi untuk menghapus " + D.tk + " " + fsrDLabel(D.date) + " dari browser ini."); setTimeout(() => { fsr.delAsk = false; }, 5000); return; } fsr.delAsk = false; const loc = fsrLocalRead(); delete loc[D.id]; try { localStorage.setItem(FSR_LIBKEY, JSON.stringify(loc)); } catch (er) {} fsr.st = "idle"; fsr.lib = {}; fsr.id = null; fsrLoad(); return; }
+      const sg = e.target.closest("[data-fd-sug]"); if (sg && D && fsr.sel && fsr.sel.t === "row") { const r = D.st[fsr.sel.s].rows[fsr.sel.i]; if (!r) return; const n = r.sug && r.sug.n; fsrSugSet(D, fsr.sel.s, fsr.sel.i, sg.dataset.fdSug === "ok" ? n : "-"); toast(sg.dataset.fdSug === "ok" ? "Tautan ke Catatan " + n + " dikonfirmasi." : "Saran ditolak."); return fsrRender(); }
       const rn = e.target.closest("[data-fd-sel-note]"); if (rn) { fsr.sel = { t: "note", n: rn.dataset.fdSelNote }; return fsrRender(); }
       const rr = e.target.closest("[data-fd-sel-ratio]"); if (rr) { fsr.sel = { t: "ratio", id: rr.dataset.fdSelRatio }; return fsrRender(); }
       const rw = e.target.closest("[data-fd-row]"); if (rw) { const [s, i] = rw.dataset.fdRow.split(":"); if (+i < 0) return; if (fsr.tab !== s) { fsr.tab = s; fsrSave(); } fsr.sel = { t: "row", s, i: +i }; fsrRender(); if (matchMedia("(max-width: 1023px)").matches && !rw.dataset.fdGo) $("fd-det").scrollIntoView({ behavior: "smooth", block: "start" }); }
