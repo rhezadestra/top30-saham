@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T15:17:52+07:00",
+ "updated": "2026-12-16T15:20:51+07:00",
  "window": {
-  "start": "2026-12-15T15:17:52+07:00",
-  "end": "2026-12-16T15:17:52+07:00",
+  "start": "2026-12-15T15:20:51+07:00",
+  "end": "2026-12-16T15:20:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 204
+   "items": 205
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 6,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -806,36 +810,6 @@
      "time": "2026-12-16T06:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZWJadmdUZTBVdWlTN0lMM3JFSU5IQzF6dEd3d2k2a3NvNDc2ZzFwcXpONlN1NUtYcUxYWmpkRUtRUW9vb21nNlpPRFg2aHRueFk1Q2FqWTZTdlZTYWhxMEVGMGdCcXpUVFU5ZDVqM3RJSnp0SGZkU0FvcFlFdDJ2dUJ0YnpXNWZ5VW40YkxSSVlOdURrSnU1bjNXSnhkcTh0Zjd1UlVraFBwb1p5TWpOR0tR0gG3AUFVX3lxTFBVdDZaU1hOdXBTRTc0c0QzNkxmOHhyRWRNOEh6aFhYTG1yS2hIalc0bVFpZlRPY0F3SFVkeHd0aFFwMzd0LW5OQVZ3UHJSZGQwVGVHQXZ6bDdKQkJEYm1oUldfODNiN0RhTWI5M0dvdHhqWTRJMjU2U0ZxUjdHTFJFYzV5LWF3cUZwc3NEYmxqUlRJbWp3OEt1TDFVS1hhNnk4QThoeXJiZzRMYlM2UVFNRFl3clJaMA?oc=5",
      "title": "HELI Mau Private Placement, Potensi Dilusi Pemegang Saham Capai 9,09 Persen"
-    }
-   ]
-  },
-  {
-   "id": "7b6eefc237bf",
-   "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNTR"
-   ],
-   "summary": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA (Foto: dok UNTR)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:19:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/untr-peroleh-pinjaman-rp5-triliun-dari-anak-usaha-pama",
-     "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T15:19:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaGxhZWk5SVJHUHZfT0dlS193UE53NWFTZVltV3QxeVMweWZIc0xaTDRXdm1LWk43WG42Tk9RdksycGhVYzVuM1lXZ3pma011WjNtbGtKTUhCZVFWQ1M0aXFSLUpsUHRLdGhZX2ZvZ2xZbVV5NjZwWndNbGZLMHhlY01HZjZlREJtNVlfY0JtSzlBY1dpMkZjddIBngFBVV95cUxQZ2h5eTdDTE96bUgwLUxyNXJ2VHZkTjRSUERSNkgwNzFrRm9UVUx2V2s2Y1NrOVBFbmRld24wcGJxa29tQUxsaWdRLThrZ0Z5Z3gzNGU4UHRFRGdTelZjQ1Qza3VpSm5Gb1p6UXNUNzFmSGU2dlZkYnJfRC02X3RRNzJwTUtzNVowRm4zQW5XbzlaeXZjcnNOWnItRS1MUQ?oc=5",
-     "title": "UNTR Peroleh Pinjaman Rp5 Triliun dari Anak Usaha PAMA"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T19:44:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZG5jeHVCQ1prZ25kdFhKUElZZ0JZUEZ4OVdSNzdVZFpCNEwzM1VKVUttM0J5QnQ1WUZhbzFnamZYemQ5Q2dBeklXdmZ4OHpzb2MxU3VlZmlRVkF0TFJkZkt1TDEtOEVUbkpwUXBzTkI1Zy1JaS00VkVXTjVtYXEzWXBfTHFkLVNXMGI3Slp0VUd3cWxad3B1LUVtLVItNlFKbnBxMUNlTG5jUjY20gGkAUFVX3lxTE9iV2RRZk5vYmk3TzJoMXNELW81N0d1THZHdUpYRHVrQkp3WmZXVVl4bTI0Vk1iQjZTMGlIdHgxUkhFeTdjT3NuQU9EMmU2MXpqSU9HRjJmUGJMd01EaTdQRlhYU09hd1ZOeFNZNDV0dmJBT2hrT2dvdHdFZ1VUZlVTVHdBbUNuQS1qOVk3TUNvdVNtMWNiYTZnU0R1LTFjQmlWVU0z?oc=5",
-     "title": "United Tractors (UNTR) Dapat Pinjaman Rp 5 Triliun dari Anak Usahanya PAMA"
     }
    ]
   },
@@ -2135,6 +2109,24 @@
      "time": "2026-12-15T20:12:23+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMjJpbWtWbFA0bjJvWWhNeS01QkxMVkFHcDdhcmNJSF9yaUcxNE1TQ0FQRlJXLVdqeUtiZkMwaFM0SnVPbi1neE80LW85TnVOa0tHUDFWR1g1alZpd25uMk44d1VMX1FuS0g0V0o2N053bFNxVmdGS2NmdHRfTS1QUjVEUko0MS1ucWZ6TmtWOWY0RTBGcWZoRUJhbFpKRlJDWmNqZ0tMWWxEQm1oRGxzc2k4OGRlaElS?oc=5",
      "title": "HERO Umumkan Transaksi Crossing 63,59% Saham, Pengendali Tak Berubah"
+    }
+   ]
+  },
+  {
+   "id": "50d8f6672ceb",
+   "title": "United Tractors (UNTR) Dapat Pinjaman Rp 5 Triliun dari Anak Usahanya PAMA",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNTR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T19:44:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZG5jeHVCQ1prZ25kdFhKUElZZ0JZUEZ4OVdSNzdVZFpCNEwzM1VKVUttM0J5QnQ1WUZhbzFnamZYemQ5Q2dBeklXdmZ4OHpzb2MxU3VlZmlRVkF0TFJkZkt1TDEtOEVUbkpwUXBzTkI1Zy1JaS00VkVXTjVtYXEzWXBfTHFkLVNXMGI3Slp0VUd3cWxad3B1LUVtLVItNlFKbnBxMUNlTG5jUjY20gGkAUFVX3lxTE9iV2RRZk5vYmk3TzJoMXNELW81N0d1THZHdUpYRHVrQkp3WmZXVVl4bTI0Vk1iQjZTMGlIdHgxUkhFeTdjT3NuQU9EMmU2MXpqSU9HRjJmUGJMd01EaTdQRlhYU09hd1ZOeFNZNDV0dmJBT2hrT2dvdHdFZ1VUZlVTVHdBbUNuQS1qOVk3TUNvdVNtMWNiYTZnU0R1LTFjQmlWVU0z?oc=5",
+     "title": "United Tractors (UNTR) Dapat Pinjaman Rp 5 Triliun dari Anak Usahanya PAMA"
     }
    ]
   },
