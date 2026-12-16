@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T17:37:18+07:00",
+ "updated": "2026-12-16T17:40:59+07:00",
  "window": {
-  "start": "2026-12-15T17:37:18+07:00",
-  "end": "2026-12-16T17:37:18+07:00",
+  "start": "2026-12-15T17:40:59+07:00",
+  "end": "2026-12-16T17:40:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 214
+   "items": 147,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 112
+   "items": 114
   },
   "Investor.id": {
    "via": "google",
-   "items": 172
+   "items": 171
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -951,34 +954,6 @@
    ]
   },
   {
-   "id": "3cdc79496949",
-   "title": "Nataru, Pertamina Kerek Produksi Pertalite 6,92% dan Solar 15,3%",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Produksi BBM jenis Pertalite ditingkatkan sebesar 6,92%, sedangkan produksi Solar dikerek hingga 15,3% untuk mengantisipasi Nataru.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T17:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130740/nataru-pertamina-kerek-produksi-pertalite-6-92-dan-solar-15-3",
-     "title": "Nataru, Pertamina Kerek Produksi Pertalite 6,92% dan Solar 15,3%"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T17:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130740/nataru-pertamina-kerek-produksi-pertalite-9-2-dan-solar-15-3",
-     "title": "Nataru, Pertamina Kerek Produksi Pertalite 9,2% dan Solar 15,3%"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T21:15:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTGIzb0FCcmhNa1hlOTI5ejF5UjR5cXdwbEtUYkFQeVpyOTZUTDdoNTJXS0doQjFveEhNMkxsYzdfd2dELWdQWHB2c3huRDhzSkp1aURzTHFCTmNkQW81eVROR0tna3lwYlpFOU5QVlR3QXJudG4yUlBKaExJVndRS2IyRmhqa2ZKU3V4S0lDREg4VUhGVXc?oc=5",
-     "title": "Produksi Pertalite Pertamina Naik 9,2%, Solar Melonjak 15,3%"
-    }
-   ]
-  },
-  {
    "id": "be8d0576dc64",
    "title": "RDG Terakhir 2026, Bank Indonesia Diproyeksi Tahan Suku Bunga di 6%",
    "category": "Makro",
@@ -1189,6 +1164,28 @@
      "time": "2026-12-16T11:00:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNmh6ajZCWVh5clkwaVNRLUVIbjlKLXZadzlXSU9qV3JpZVhNallOT2FSeGtibHV4cGpVeHFJREd2N1IxVzRINXBFQllTXzREVDNlei1MbWNOTnRxNkNGZ1JKUmJicXlJOGZQU1dEakJ0TF9EMmFRZ2tpdUtjYTU5b19WcGRMQmZFTTJ3aVpuRDVhTEtTcGxTRE0zdlEzdnp2TDFRZzBSNkJUVjFEZnc?oc=5",
      "title": "Ambisi Jababeka (KIJA) Bangun Medical City, Intip Progresnya"
+    }
+   ]
+  },
+  {
+   "id": "f12ac3e32b23",
+   "title": "Bos BI Ramal The Fed Kerek 2 Kali Suku Bunga Awal 2027, BI Rate Ikut?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Gubernur BI Destry Damayanti memprediksi The Fed akan menaikkan suku bunga dua kali lagi pada 2027.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-16T14:49:42+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261216144724-17-794795/bos-bi-ramal-the-fed-kerek-2-kali-suku-bunga-awal-2027-bi-rate-ikut",
+     "title": "Bos BI Ramal The Fed Kerek 2 Kali Suku Bunga Awal 2027, BI Rate Ikut?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T17:37:00+07:00",
+     "url": "https://www.idxchannel.com/banking/the-fed-diproyeksi-naikkan-suku-bunga-2-kali-pada-2027-bagaimana-dengan-bi-rate",
+     "title": "The Fed Diproyeksi Naikkan Suku Bunga 2 Kali pada 2027, Bagaimana dengan BI Rate?"
     }
    ]
   },
@@ -3232,6 +3229,22 @@
    ]
   },
   {
+   "id": "df0e5d5215ac",
+   "title": "Produksi Pertalite Pertamina Naik 9,2%, Solar Melonjak 15,3%",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T21:15:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTGIzb0FCcmhNa1hlOTI5ejF5UjR5cXdwbEtUYkFQeVpyOTZUTDdoNTJXS0doQjFveEhNMkxsYzdfd2dELWdQWHB2c3huRDhzSkp1aURzTHFCTmNkQW81eVROR0tna3lwYlpFOU5QVlR3QXJudG4yUlBKaExJVndRS2IyRmhqa2ZKU3V4S0lDREg4VUhGVXc?oc=5",
+     "title": "Produksi Pertalite Pertamina Naik 9,2%, Solar Melonjak 15,3%"
+    }
+   ]
+  },
+  {
    "id": "66f58591bb48",
    "title": "Produksi Minyak Venezuela Capai 1,3 Juta Bph, Terbesar sejak 2019",
    "category": "Kinerja",
@@ -3738,22 +3751,6 @@
      "time": "2026-12-16T15:06:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbkRJdVcyV2NrcmYzaUJtS1JVRG8wOWVvMzJHQkYwWnduOXhjWHF3alo2NzBJNXczbzI5S1ZCdjJaUF8wVmhjOXNJT1ZPbUZUVV9LZmdyVmNibUdTNGJQSUxHbXlmZFVybzAyd1lJc3dudXVjZjBkUUZWZWVGOWYyYWdmV2VMNDg?oc=5",
      "title": "Peluang Pengembangan Indeks Khusus Saham Hijau"
-    }
-   ]
-  },
-  {
-   "id": "f12ac3e32b23",
-   "title": "Bos BI Ramal The Fed Kerek 2 Kali Suku Bunga Awal 2027, BI Rate Ikut?",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Gubernur BI Destry Damayanti memprediksi The Fed akan menaikkan suku bunga dua kali lagi pada 2027.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T14:49:42+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216144724-17-794795/bos-bi-ramal-the-fed-kerek-2-kali-suku-bunga-awal-2027-bi-rate-ikut",
-     "title": "Bos BI Ramal The Fed Kerek 2 Kali Suku Bunga Awal 2027, BI Rate Ikut?"
     }
    ]
   },
