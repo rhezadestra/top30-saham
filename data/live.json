@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T05:13:05+07:00",
+ "updated": "2026-12-17T05:16:04+07:00",
  "window": {
-  "start": "2026-12-16T05:13:05+07:00",
-  "end": "2026-12-17T05:13:05+07:00",
+  "start": "2026-12-16T05:16:04+07:00",
+  "end": "2026-12-17T05:16:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 231
+   "items": 128,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +57,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 74
+   "items": 40,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 154
+   "items": 77,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2526,22 +2536,6 @@
    ]
   },
   {
-   "id": "4bb49988d417",
-   "title": "OJK Tambah Waktu bagi Asuransi Penuhi Aturan Modal",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T05:15:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQU1VIZTktc3J4WXNTM25QbFY1aEpyY1NGcHNRRmppbWZmSDB1blBSQ3Y2emlKZ1dfV1J1c1NFQkxqR0FwS2lOeHpwenFEN01jdEEydWdDOFc1WlZRenY0UEJWX2JIWGxTd3REQ3NIbk1ickF5X2JuR3RGN2Rwd1V2eXpIUTRibnU2NGxLZw?oc=5",
-     "title": "OJK Tambah Waktu bagi Asuransi Penuhi Aturan Modal"
-    }
-   ]
-  },
-  {
    "id": "77e6c4c3baea",
    "title": "Thomas Oentoro Ingin Garuda (GIAA) Jadi Investable Company",
    "category": "Kinerja",
@@ -4210,6 +4204,22 @@
      "time": "2026-12-16T13:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130855/asdp-nataru-diskon-100-tarif-truk-logistik-golongan-5b-dan-6b",
      "title": "ASDP: Nataru, Diskon 100% Tarif Truk Logistik Golongan 5B dan 6B"
+    }
+   ]
+  },
+  {
+   "id": "7e272d847e04",
+   "title": "Bank Riau Kepri Syariah (BRK) Raih Predikat BPD Terbaik 1 pada BUMD Award 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T13:19:18+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORThQOFVLV0xDdWVrOUxQanRLZ3hocjBRRXFtXzMyMEc4Z3d5SWhCN1NJRjlqbHFVZVA2cjUxODJ6cy1vVDJacjNhR092Tk93dmVyTDdyY3dndzJTLVd4emNKRTlwZzdrWDhORkx1VlcxaDAxNzZsaHdSNlNhQnQycHRxRFRYSTNuMjI4aFpPQVdTcFZBSGVXQXFzc2docDRLcUlma2JTbHVpc19TSVdGQ0pYS2g0UklmdTZEUkpqekJucTVfdkYwRzFB?oc=5",
+     "title": "Bank Riau Kepri Syariah (BRK) Raih Predikat BPD Terbaik 1 pada BUMD Award 2026"
     }
    ]
   }
