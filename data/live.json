@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T11:29:46+07:00",
+ "updated": "2026-12-16T11:38:46+07:00",
  "window": {
-  "start": "2026-12-15T11:29:46+07:00",
-  "end": "2026-12-16T11:29:46+07:00",
+  "start": "2026-12-15T11:38:46+07:00",
+  "end": "2026-12-16T11:38:46+07:00",
   "hours": 24
  },
  "target": 30,
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 108,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1033,30 +1036,6 @@
      "time": "2026-12-15T17:06:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVFpPcDZnLV8zYTFCLXRlWGI5X2M1NXpaYkdrSmRLeE56cE82UFF3WWRUUjNCRGk3RzlfcHNQNmhlVldmMUpLT2xka25ob21OcklaS3FlbEZYVEtZZkVVYThRcTdLbXhxWmlxdkZsTHhjclg1UDBlaWRpNUJ0N1pIZHJPdXJtYWhBWXdvdXE3d0lGN0Q0TktaUW9Eekd0eWtIc09RNtIBnAFBVV95cUxNV0ZSdDZCWHZ0ZVAwWm5BWVlXR2E0d2xXLWNXUlFMcXpGdEtHTU9fQkU4X05LS0pGTXUwZENWT0JIMzFmejVGU2NYMEl4dUtLMDVZUmozdklLdTdicVgyQmNHZHBkYXJUUzJFbW9kbzAtUU56NmxWQ09IREdOV19vNGFJa0piZXhUM1hlZlBPOWZQTmVVLU5qV05CYVU?oc=5",
      "title": "Prospek SBN 2027 Masih Menantang, Yield Obligasi Negara Sulit Turun"
-    }
-   ]
-  },
-  {
-   "id": "f2a125dffc6c",
-   "title": "Pabrik CA-EDC Chandra Asri (TPIA) Rp15 Triliun Beroperasi 2027, Segini Kapasitasnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TPIA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T11:36:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOX1RzdDVmWTVqazZ2YTIwSWR0Y01CMjhWNVpUSmlpMmYwZ0ZiVkdJN1U0WENrWF9pS0lZRlVUdGJtRnVuOGtZUGJ1QkNiaDJIY3RoRkRxVTVuamJiTElDWXN0TkdVakVyZG5JMFpYOHdaRDVtMXpLdm4zczFjTi1ZcGN5cVBNMXdmdWFsQzktczIwQXZaSEtldWpJYTg0RGNKVUxibF9pbkd0dTFHWUVNTmNkcVhJUEFvTVRwZkdnSXR0aHBySV9ZNTBVUG5EQQ?oc=5",
-     "title": "Pabrik CA-EDC Chandra Asri (TPIA) Rp15 Triliun Beroperasi 2027, Segini Kapasitasnya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T16:57:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaDRzT1BEM2FqWGswZjZGc0Nqako2QkRSTmJTYVRBWW4xWllVdW4zaEg4VTR6VGJqcGlDUV9aeXdJRXpacXhnRUE3VmpWcUs5WjZDX2hVaDh5M2JUM1VHc05iaUR0SFo2U05Yc2kwb1FlOTltRlUweEY4S3U3RktZVEo1Wkp5VC1nRDFZaXZnMDA1YmdkX1BURS1rWUNqNl9SOEVkdVRxRWdRVzI4UGNXUUpCczVSSklv0gGwAUFVX3lxTE1OM2FQamp5akJVbWNNaENrMWtLSGdzTGFReWJBNU5razF3S0dxS1B3Tkh3RFQ2ZG9NQ2VKN3lDRzVFYm1NZ2g5TFg3NWFKbGYxa2hEeU1na1JjOGJYU1NIOFRoWEJDZm9xOUxrS2JRLV9qbnZvd0huaG5YRWFtOHA5NC1HOS1jLVR5bE5SU1NqM2ljcVYwTUxQQTFueGdrQWhRcE91VVJKRWVJUkZkTVZI?oc=5",
-     "title": "Pabrik Candra Asri (TPIA) Siap Beroperasi di 2027, Berpotensi Dongkrak Margin EBITDA"
     }
    ]
   },
@@ -2165,6 +2144,24 @@
    ]
   },
   {
+   "id": "88fe6e2ef5aa",
+   "title": "Pabrik Candra Asri (TPIA) Siap Beroperasi di 2027, Berpotensi Dongkrak Margin EBITDA",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "TPIA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T16:57:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaDRzT1BEM2FqWGswZjZGc0Nqako2QkRSTmJTYVRBWW4xWllVdW4zaEg4VTR6VGJqcGlDUV9aeXdJRXpacXhnRUE3VmpWcUs5WjZDX2hVaDh5M2JUM1VHc05iaUR0SFo2U05Yc2kwb1FlOTltRlUweEY4S3U3RktZVEo1Wkp5VC1nRDFZaXZnMDA1YmdkX1BURS1rWUNqNl9SOEVkdVRxRWdRVzI4UGNXUUpCczVSSklv0gGwAUFVX3lxTE1OM2FQamp5akJVbWNNaENrMWtLSGdzTGFReWJBNU5razF3S0dxS1B3Tkh3RFQ2ZG9NQ2VKN3lDRzVFYm1NZ2g5TFg3NWFKbGYxa2hEeU1na1JjOGJYU1NIOFRoWEJDZm9xOUxrS2JRLV9qbnZvd0huaG5YRWFtOHA5NC1HOS1jLVR5bE5SU1NqM2ljcVYwTUxQQTFueGdrQWhRcE91VVJKRWVJUkZkTVZI?oc=5",
+     "title": "Pabrik Candra Asri (TPIA) Siap Beroperasi di 2027, Berpotensi Dongkrak Margin EBITDA"
+    }
+   ]
+  },
+  {
    "id": "e10a4ad5729e",
    "title": "Dua Saham Batu Bara Tahan Banting, Total Cuan dan Dividen di Atas 50%",
    "category": "Aksi korporasi",
@@ -2301,6 +2298,22 @@
      "time": "2026-12-15T11:50:40+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261215110140-17-794264/bursa-buka-peluang-alihkan-sisa-ipo-ke-2027",
      "title": "Bursa Buka Peluang Alihkan Sisa IPO ke 2027"
+    }
+   ]
+  },
+  {
+   "id": "13055925bd53",
+   "title": "Meski Penuhi Aturan AS, Nvidia Tetap Rem Ekspor Chip AI ke China",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-16T11:31:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSEt1UkFESjBzRDIxMHRFcGNFbWV6alotSHZoZXNPUWpVMzJoMF9iNkh2VjJVNUlwM05uNFY2T1VzRnNpRXdTNUpUeFhJai1oWlZCaDhQQjVoTWRuTjRQaWZBZjNmVVp0N0Q3dWFXTDYyc1lmY3FmSTRYc09qNTRiZ3ViNHNINHhLcTU1cF9PdFFTS09XU0tTMGd5V0lZaE9qcUU0SXpRTQ?oc=5",
+     "title": "Meski Penuhi Aturan AS, Nvidia Tetap Rem Ekspor Chip AI ke China"
     }
    ]
   },
@@ -4273,22 +4286,6 @@
      "time": "2026-12-15T16:10:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130733/ekonom-ramal-bi-rate-tetap-6-waspada-kenaikan-tahun-depan",
      "title": "Ekonom Ramal BI Rate Tetap 6%, Waspada Kenaikan Tahun Depan"
-    }
-   ]
-  },
-  {
-   "id": "a17e9b6d2a24",
-   "title": "Ekonom Ungkap Syarat Agar Duit Asing Betah di RI",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kepala Ekonom BSI, Banjaran Indrastomo, menekankan pentingnya daya tarik SBN di tengah suku bunga global tinggi dan perlunya penguatan rupiah.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-15T16:05:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261215131035-17-794338/ekonom-ungkap-syarat-agar-duit-asing-betah-di-ri",
-     "title": "Ekonom Ungkap Syarat Agar Duit Asing Betah di RI"
     }
    ]
   }
