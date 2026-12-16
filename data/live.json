@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T21:49:40+07:00",
+ "updated": "2026-12-16T22:01:40+07:00",
  "window": {
-  "start": "2026-12-15T21:49:40+07:00",
-  "end": "2026-12-16T21:49:40+07:00",
+  "start": "2026-12-15T22:01:40+07:00",
+  "end": "2026-12-16T22:01:40+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,16 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 226
+   "items": 68,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 100
+   "items": 98
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +58,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 104
+   "items": 69,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 75,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -935,34 +946,6 @@
    ]
   },
   {
-   "id": "eecfe79ad48e",
-   "title": "Proyeksi Pendapatan Oracle Redakan Kekhawatiran Investasi AI, Wall Street Menguat",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T21:58:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQmlQUmcwblRNN1hYQ182UGUtQm0wZm1VanVWNlQyQTBVRDdtaHJkMlJKUEpPQzVHTjNJdC1NMVBaRW1Wc2FkTDBMMzMtam5BdEQ3eEhHRTR2RE5QbDJ0QWVCUzZ5LWRFRWhYUW9qX2dUOEpBVy1pTlVNbkY5UWNtUkMyRDR3ZEQtN0lRNGpiT0hHVVBoZlZqTEpuZmhLTHdheVQ0cVg2UEc1aEJ5Z0Y3bWpZT3JBNWPSAa8BQVVfeXFMTm0yZHZDdTh6VVlzSVI1STQ3dF9JRDRxMEpSTXNZbkNRaUNUbFF3ZzBmTEtuaXl5cDhVV1hyZUxJZktyQy1RZkc1RHZ0RDdNeTRIYThRSjNOV0NfbDFIZk41MHdLckdnbUdDUXU2Yy1ERFRrLVdPOTctdGl2elZFT09zd3FyZklSbGtONVZzM3d2cnRaS3RraUFrQ1B4Rk9oTldCaXRINTA2WEo5LVNlcw?oc=5",
-     "title": "Proyeksi Pendapatan Oracle Redakan Kekhawatiran Investasi AI, Wall Street Menguat"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T22:03:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSTFmWHpMdEVtRDV0QW5KQTgzMkJXb29lWDRMSkxQQ3Q0XzExUkNtQXFQbk5BWmVZbWp1cVBnbnJKT2NmaDFwQXZoWGo1WlRKaVhiRkt6SFNPZzBxNVd6RVVPLWlRSzhVcUlnbGFMcWpadndrRkhvZ3JuV213MnVTODJaY2RRUDFZYkRfUVRjYmtOeGFOMkVNQ0gxX1VETklJLWxSYk5SbHNwcjVmS2VQWDVxMWxoWGPSAa8BQVVfeXFMT0Jrb05sRXE2MUZrbjdwVS1NRThsVXVSRnlheFBzTWZ4NUVTN25qTzBUcDJ0MWF3VllQQTg0Rm9VRDZUbmdNTEV5MDVqTVNXZklTWWRUQzV2UXVEdU1nUldmYV9GQnI0Wnp4d3Q4YWRYUVA1MEZEcjFmRW5DN3RoSGJTWEFrVHFGX3I2eUVndEdKZU1Nd0txcC05V1lud25nUldoNXF6VHlETHFsc1FoVQ?oc=5",
-     "title": "Wall Street Menguat, Proyeksi Pendapatan Oracle Redakan Kekhawatiran Investasi AI"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T22:32:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRTRtdmZrTGF1Q2NKaF9hbkFLSjZ2Qzd1SnNoak1GWkN5amxidEQyTzItaHhNVnZhNk5vQzdWeHdnS0VXVHJ3UWRDUUViUGhBNTRfak5SeFVkcjlWV0xsYi02UlIyc3dfd1dTME5VVjRPc3pxM01yb3V4aWNhaVNwb2swbnU4ZmFpR1c1Z0IwVFpkaVlvN01vRlRLR0ZxRWRNd1NXQUVMTEpWN2xUVEl1a1V3bHhPZGhCMHRSXzFLWTlfelRzekh4N0U5a3A?oc=5",
-     "title": "Wall Street Menguat Seiring Hasil Kinerja Oracle yang Kembali Memicu Optimisme pada Sektor AI"
-    }
-   ]
-  },
-  {
    "id": "be8d0576dc64",
    "title": "RDG Terakhir 2026, Bank Indonesia Diproyeksi Tahan Suku Bunga di 6%",
    "category": "Makro",
@@ -1081,30 +1064,6 @@
    ]
   },
   {
-   "id": "0989d33b4c1e",
-   "title": "Garuda (GIAA) Siap Operasikan 7 Pesawat Baru di 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "GIAA"
-   ],
-   "summary": "PT Garuda Indonesia (Persero) Tbk (GIAA) menargetkan jumlah armada laik operasi (serviceable) mencapai 139 pesawat pada September 2027.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T22:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQXY1M2NmTmZ5THJlem1QZWtEb0liN3Bmekt2RnU0Yl82NFAtVTRJTHRVUFZPNjVNRG40Qzg0U0VrZHVBN3ExRVZLYmktTmJQOV9ldXVzRURGcjBUbVE0UzVHS202TXY4NVJES0ljS1FjZUVVeXJrbGxHMW0yQ1FOeWk0SGtXb2pFQld5ZQ?oc=5",
-     "title": "Garuda (GIAA) Siap Operasikan 7 Pesawat Baru di 2027"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T17:55:12+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130900/garuda-indonesia-giaa-bidik-139-pesawat-laik-operasi-pada-2027",
-     "title": "Garuda Indonesia (GIAA) Bidik 139 Pesawat Laik Operasi pada 2027"
-    }
-   ]
-  },
-  {
    "id": "d58892a25a06",
    "title": "Lima Terdakwa Kasus Pengadaan Motor BGN Didakwa Rugikan Negara Rp863 Miliar",
    "category": "Kinerja",
@@ -1195,6 +1154,28 @@
      "time": "2026-12-16T11:00:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNmh6ajZCWVh5clkwaVNRLUVIbjlKLXZadzlXSU9qV3JpZVhNallOT2FSeGtibHV4cGpVeHFJREd2N1IxVzRINXBFQllTXzREVDNlei1MbWNOTnRxNkNGZ1JKUmJicXlJOGZQU1dEakJ0TF9EMmFRZ2tpdUtjYTU5b19WcGRMQmZFTTJ3aVpuRDVhTEtTcGxTRE0zdlEzdnp2TDFRZzBSNkJUVjFEZnc?oc=5",
      "title": "Ambisi Jababeka (KIJA) Bangun Medical City, Intip Progresnya"
+    }
+   ]
+  },
+  {
+   "id": "2fe1dbc42bfe",
+   "title": "Wall Street Menguat, Proyeksi Pendapatan Oracle Redakan Kekhawatiran Investasi AI",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T22:03:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSTFmWHpMdEVtRDV0QW5KQTgzMkJXb29lWDRMSkxQQ3Q0XzExUkNtQXFQbk5BWmVZbWp1cVBnbnJKT2NmaDFwQXZoWGo1WlRKaVhiRkt6SFNPZzBxNVd6RVVPLWlRSzhVcUlnbGFMcWpadndrRkhvZ3JuV213MnVTODJaY2RRUDFZYkRfUVRjYmtOeGFOMkVNQ0gxX1VETklJLWxSYk5SbHNwcjVmS2VQWDVxMWxoWGPSAa8BQVVfeXFMT0Jrb05sRXE2MUZrbjdwVS1NRThsVXVSRnlheFBzTWZ4NUVTN25qTzBUcDJ0MWF3VllQQTg0Rm9VRDZUbmdNTEV5MDVqTVNXZklTWWRUQzV2UXVEdU1nUldmYV9GQnI0Wnp4d3Q4YWRYUVA1MEZEcjFmRW5DN3RoSGJTWEFrVHFGX3I2eUVndEdKZU1Nd0txcC05V1lud25nUldoNXF6VHlETHFsc1FoVQ?oc=5",
+     "title": "Wall Street Menguat, Proyeksi Pendapatan Oracle Redakan Kekhawatiran Investasi AI"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T22:32:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRTRtdmZrTGF1Q2NKaF9hbkFLSjZ2Qzd1SnNoak1GWkN5amxidEQyTzItaHhNVnZhNk5vQzdWeHdnS0VXVHJ3UWRDUUViUGhBNTRfak5SeFVkcjlWV0xsYi02UlIyc3dfd1dTME5VVjRPc3pxM01yb3V4aWNhaVNwb2swbnU4ZmFpR1c1Z0IwVFpkaVlvN01vRlRLR0ZxRWRNd1NXQUVMTEpWN2xUVEl1a1V3bHhPZGhCMHRSXzFLWTlfelRzekh4N0U5a3A?oc=5",
+     "title": "Wall Street Menguat Seiring Hasil Kinerja Oracle yang Kembali Memicu Optimisme pada Sektor AI"
     }
    ]
   },
@@ -2615,6 +2596,24 @@
      "time": "2026-12-16T17:56:38+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdXF6MmJ0WDkwZEpBcFdkakNQaEFBdHBUOGR0akxmRUdOVmdXOU44UEcyYW4weDFCZmtkaW9MSUFHWUxCcERuN0l1ZlR6UEZvWFEtd0liajJ6c0ZTSDRfUktqSXRFUzJBdkhxTHA2Vnc1bzBJbHEzaFJsRHdZLWw5WkZyMUllZTdPd0Z2eHEwLVczZDhIaUNDNkpXaFA4UdIBlwFBVV95cUxPSi1ZSi1mYUNIN3VEc1NoRlcxNEZQZWJRWjFtYTRYZUdGODJGZ09Ibnh5M0x0NDc0QmNEUWJJZHRZYXg4WFZ0b2tWN3U5N19nR0xBdjNRNkhibEY2NlBkTXRZaWdGZ0hyc3NOaGFZWUhGZkNjNkJOWU5DMkI2cFB5UEJGWGhaYzVqMVNhamhBNkU3bEU1Sy1F?oc=5",
      "title": "BI-Rate Diproyeksikan Naik 2 Kali Pada Kuartal I 2027 Jadi 6,75%"
+    }
+   ]
+  },
+  {
+   "id": "062931403b22",
+   "title": "Garuda Indonesia (GIAA) Bidik 139 Pesawat Laik Operasi pada 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "GIAA"
+   ],
+   "summary": "PT Garuda Indonesia (Persero) Tbk (GIAA) menargetkan jumlah armada laik operasi (serviceable) mencapai 139 pesawat pada September 2027.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T17:55:12+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130900/garuda-indonesia-giaa-bidik-139-pesawat-laik-operasi-pada-2027",
+     "title": "Garuda Indonesia (GIAA) Bidik 139 Pesawat Laik Operasi pada 2027"
     }
    ]
   },
