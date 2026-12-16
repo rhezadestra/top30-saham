@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T08:51:46+07:00",
+ "updated": "2026-12-16T08:57:45+07:00",
  "window": {
-  "start": "2026-12-15T08:51:46+07:00",
-  "end": "2026-12-16T08:51:46+07:00",
+  "start": "2026-12-15T08:57:45+07:00",
+  "end": "2026-12-16T08:57:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 200
+   "items": 196
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 60
+   "items": 61
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 126
+   "items": 103,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 167,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3313,6 +3319,22 @@
    ]
   },
   {
+   "id": "8fc05ee78682",
+   "title": "Berbekal Data Internasional, Menkeu Beberkan Bukti-Bukti Baiknya Kinerja Ekonomi RI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T08:55:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNelJUUWhxU1ZuVGxkc25pN2VSbjN3ajlvMWUwaGZvaTlTbWwycWxuRTNEWGRtLUNXRk1razFOYTMyWVM1RnJVME9LZkhEZjIzb3JWU2Jwa2JIdDRJM2VkYzduRGJEdGZuN2Vna211MndpZlA5ek11VXJHeWhFR3JKc0FURk16c2k5TVZOOV9abUpyRFpqV2NhQ3hwQmV1dzdVQjVuVC0yNVJ5R0VOVU5MT0pBTll5cmJmU1drZFRLQ291XzBPNExQQldvNzM3UQ?oc=5",
+     "title": "Berbekal Data Internasional, Menkeu Beberkan Bukti-Bukti Baiknya Kinerja Ekonomi RI"
+    }
+   ]
+  },
+  {
    "id": "89b1d6f21a2b",
    "title": "Bank Kalsel Kena Serangan Siber, Transaksi Digital Dibatasi",
    "category": "Makro",
@@ -4323,22 +4345,6 @@
      "time": "2026-12-15T11:33:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOV1NDWEVvWEVXZHYxQzZRdElWWDdxWGZMRE9IQmptY2FhUWUwVGgyYVJNT1JDc3VsaE1FNk1pSWJCNjR5UTQxWDAwNDF1aVotTkppOWEtb2ZfeE1yOEw2MnhvZ2xfMVpiWWpfUjh0Q3pmZ0hEbDhENncwYkZFeGtnVXpxWnA3UTRNaXNDVlRfMVEzSC1ZMlNaZG9Keklyb0dNeG1IMDg1SnFkcmZsbWs3cGVWamVrbkd6b3dZdzMxQkF2M0ItMFJSTWhTRTRVWE84WDJMYnVldTFGSzlVNElXbngzMHdhTlE?oc=5",
      "title": "BIG Conference Economic Outlook 2027: APBN dan Danantara Jadi Dua Tangan Negara untuk Dorong Investasi"
-    }
-   ]
-  },
-  {
-   "id": "d108bfe3a3fd",
-   "title": "Emiten Sektor Consumer Goods Menghadapi Tekanan Bertubi-tubi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T11:33:01+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA0dHVCVXppckdiME84VXRZMWRER1F1Y2I1LTIyUm1FUndCQm1JRnNXbExNUHdnSmtYY0dSdzQ1WURlWnhwZzZrcEN0UUxvcHFYMzJoVTY4a29wLTI4MjFUZzBpRmZHeUJwbXc?oc=5",
-     "title": "Emiten Sektor Consumer Goods Menghadapi Tekanan Bertubi-tubi"
     }
    ]
   }
