@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T09:09:45+07:00",
+ "updated": "2026-12-16T09:12:45+07:00",
  "window": {
-  "start": "2026-12-15T09:09:45+07:00",
-  "end": "2026-12-16T09:09:45+07:00",
+  "start": "2026-12-15T09:12:45+07:00",
+  "end": "2026-12-16T09:12:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 197
+   "items": 198
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 166,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1855,28 +1858,6 @@
    ]
   },
   {
-   "id": "ce9262bf698c",
-   "title": "Bursa Asia Melemah, Kekhawatiran AI Bubble Kembali Tekan Saham Teknologi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bursa Asia Melemah Lagi, Kekhawatiran Prospek AI Tekan Saham Global. (Foto: Reuters)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T09:12:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbk9jY0RwQWpCMWVaZDlwUUFidHdCbG1JaDZfLTYwM3RLNm03YlJhUGlqelYyektuSmZPZ0pXRWd3R3Q2cHZwX0hURmxXeDQ1UmwxSmhPeG5YUGdkSGQ5eFFWSFB2c1RyQ3NYNFFGOXRDcjV5bU1qTTN5VlFQakxZa19MazR2TFBBak10S1Yzei1BOGprUVNPcF9CVldyd241bmp6XzFVTTVMZVJ6MllV0gG0AUFVX3lxTE0yMGZuLXl3S3ZhSEs3dDJ3dkd2V2Yxd3JmUGg2eWFJWnhBRFNBaE84OEpPLVBXdTRqT1RPaENwaURRVnBBZHdwY2dqbUpVQjAwNHo4WE43b0p1Q1V0X3Z5b3B5QXdNaDZTbFc4ZmlLTlB2Qk5wOHFHUXZoajdqcnRhaFdBRmxtLTlScWlMbG1IRDc5cWE4cmpmVWYxa1Z3QUpxM0tQSmQ4MklnRTVfSkp0My01RA?oc=5",
-     "title": "Bursa Asia Melemah, Kekhawatiran AI Bubble Kembali Tekan Saham Teknologi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T09:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bursa-asia-melemah-lagi-kekhawatiran-prospek-ai-tekan-saham-global",
-     "title": "Bursa Asia Melemah Lagi, Kekhawatiran Prospek AI Tekan Saham Global"
-    }
-   ]
-  },
-  {
    "id": "cae96c3896cd",
    "title": "Peluang Saham IDX30 saat Pasar Lesu",
    "category": "Makro",
@@ -2657,6 +2638,24 @@
    ]
   },
   {
+   "id": "f2c726bc94d2",
+   "title": "RKAB Batu Bara 2027 Dibatasi, Kas Negara Terancam Rugi Berganda",
+   "category": "Kinerja",
+   "tickers": [
+    "RKAB"
+   ],
+   "summary": "Pembatasan kuota produksi batu bara nasional dalam RKAB 2027 di kisaran 650—700 juta metrik ton dinilai menyimpan pertaruhan besar bagi kas negara.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T09:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130818/rkab-batu-bara-2027-dibatasi-kas-negara-terancam-rugi-berganda",
+     "title": "RKAB Batu Bara 2027 Dibatasi, Kas Negara Terancam Rugi Berganda"
+    }
+   ]
+  },
+  {
    "id": "480ea5d1f12c",
    "title": "Jababeka (KIJA) Gandeng GrasiaCare Kembangkan Ekosistem Medical City",
    "category": "Kinerja",
@@ -2707,6 +2706,24 @@
      "time": "2026-12-16T08:42:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZTROZ3FhMVlUUzYzMEl1SW1PT3ZoUDhOeTV5Ry00X1VEalc3czQ2V3RFaWcxeV9PbGtsTDFyb0lKVVRRc0UwNC1nV3M3QmkwMm5GSmpJOEd4cExDNWlKaGFvYTBScTI1b0lqa3p2dHJHR1htT0lxX0R6Xzhsd25vaExHenp6UU1GLVhDaG9R?oc=5",
      "title": "Harga Perak Antam (ANTM) Balik Menguat dengan Perkasa"
+    }
+   ]
+  },
+  {
+   "id": "c1d706ac668c",
+   "title": "MPX Logistics (MPXL) Diversifikasi Bisnis di Tahun Depan",
+   "category": "Kinerja",
+   "tickers": [
+    "MPXL"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T08:32:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1PcjdJMmZ6MTdNTFFkOXBYVW5uSDNBbU11VTVkdmxlTDNMMm5sMnE4NDhXTVpUY3Bkc2ZrSHJzc3ZpUzRKc19PUldKTW5FSzUwdFZ1LXZaN19BcUFvcXZ3T29VQU5keWVBcElhOA?oc=5",
+     "title": "MPX Logistics (MPXL) Diversifikasi Bisnis di Tahun Depan"
     }
    ]
   },
@@ -3365,6 +3382,22 @@
    ]
   },
   {
+   "id": "5651accde3b5",
+   "title": "Bursa Asia Melemah Lagi, Kekhawatiran Prospek AI Tekan Saham Global",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa Asia Melemah Lagi, Kekhawatiran Prospek AI Tekan Saham Global. (Foto: Reuters)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T09:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bursa-asia-melemah-lagi-kekhawatiran-prospek-ai-tekan-saham-global",
+     "title": "Bursa Asia Melemah Lagi, Kekhawatiran Prospek AI Tekan Saham Global"
+    }
+   ]
+  },
+  {
    "id": "9a37df94648e",
    "title": "BI Disarankan Tahan Suku Bunga di Level 6 Persen pada RDG Desember 2026, Siap Naik Awal Tahun Depan",
    "category": "Makro",
@@ -3443,6 +3476,22 @@
      "time": "2026-12-16T08:30:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR2xBNXAtaUdGZjFqbVRZcjJYbUIxcHNvc0dPQ0lhcXY0bVRIRlA2a1pWUUlRQWk5aFEyM2txb0phMTZmMTl4M0kwOVd6V0JyaGdFLWczcVViVld1WnZMSWE0NTR4cnRKa1lubkFURE5DQXRQZ1ZfV2g5ZVMwNmZ5N21JbXp2akdOSE5UaHpFLWtaWnFGMU93SzRBbWpfLVBJTWJzZnRUMk5oNUFHOWdZczZ3?oc=5",
      "title": "Harga Minyak Melandai Diperkirakan Hingga Q1, Simak Prospek Saham MEDC dan ENRG"
+    }
+   ]
+  },
+  {
+   "id": "cdef276adc2c",
+   "title": "Saham Bank Jumbo Masih Menanti Rebound",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T08:30:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1jWmk0cGlOMmNWdmpQSFVUMktSWi1aMlYwdjRZX1RQX0h6eFRXM3ZmQ0RNMjdhSGtLMkdxRGdYRWx3WTkwRjBZMVVKMHVrVDl1UkZNWkNuRXRTblpTdFRJMnRLOA?oc=5",
+     "title": "Saham Bank Jumbo Masih Menanti Rebound"
     }
    ]
   },
@@ -4295,54 +4344,6 @@
      "time": "2026-12-15T13:16:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRFZZcS1GQzRnVkRESEkxSHhaRWItZEtJYVBKYm9pU1MxdTJwNlFxQUFmbEhPcEtfVHRCSUdZRGYzeG83R0JDc0RhMUJNdW1USWZRLW5kS3ZfUUhMN1cxbkoxQVUzQkY4MlNIOE1qOWcxUnUzVURKNmVRVlRLeTNWVXdaTC1EYjJQeVQ1Wm9KMW94bXFWblBHQ0hyWEN3V2NFazhCcTNhc09pRmU0OGVIblZR0gGrAUFVX3lxTE42dFU0OVI3U3NBU1NjVms4NjdPR1hZWEEwUlRMMW9acDhPTlhZdjdwcVg5cUp1M3Vsb0FISTVfTmJsRjdDRnBWZ0FMUllmaWQxTFNrOGYyWms4N3RYRWg5dGhha3ZkNWlIX0JGZXFnRnFKYzhaeVlRX29QTGpoQ1hMYlVWOFFORm4xQzBQTkdPc0VuRjNTZkpReGhiQk9FTVVPb0JGQTVrdGZnTQ?oc=5",
      "title": "Pemerintah Targetkan Investasi Naik 7% di 2027, APBN dan Danantara Jadi Andalan"
-    }
-   ]
-  },
-  {
-   "id": "77a8dc635686",
-   "title": "Ekspor Lotte Chemical Tembus US$954 Juta, Pemerintah Perkuat Proteksi Pasar Domestik",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T13:12:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOOTJ2ZGtpUUFmUVdtYmo5cWJOcTZBdDZxRm53cW9OTTdwVldfNjJESFBBSWV3SHU3cTkzbWNOX0d3WHNWRzhGS3RxS3pmRXhseG96T3ZyNlB5bXdzOXE5eVM3Y3B1SVh6azJPYW90VzlJZGtqQlBnbFNvU2xyMjFOZjdUQURsQ3ZUaEdDSjhMTlp4by1ZdlJIWk9VOFZ6Q052MzFZR1h1X3RJYTNOaWR2STY5ek5qM3U0amRzRHI4dWt5anhQajBndk52Z2JkYUlr?oc=5",
-     "title": "Ekspor Lotte Chemical Tembus US$954 Juta, Pemerintah Perkuat Proteksi Pasar Domestik"
-    }
-   ]
-  },
-  {
-   "id": "030c657710ce",
-   "title": "Menkeu: Bila Menghitung Belanja Perpajakan, Rasio Pajak RI Bisa Capai 12,6% dari PDB",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T13:08:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMzlKVVRuXy0tdExNSFVqanVTa251eFBubTlxdDV2N214OVFFVVBZSzFYVVhfSWo2MWF4X3RzVlIyRGxKVE43elBrWnFrd244Q2FLRk9LWTBKWXpOcnVHWGN1U3JOWXhDaEFQSVBxTUZlRWxOYldDdHdLb3hFU18xbHZ2YXM4N21vb0JkbzJ5QXU4NkJuS3R6aFVxNGdZQW8zVm80TXN2c1FSMjAxZzBvY043aUtsd9IBrwFBVV95cUxQZEVDVG9lWFNYY21vX25iUDd4QkxTM05oZXlXd181eVZpblQ4NHRVZnpZRDExV1dJTVlzR3BoVllQdGRJLVZlSlpXT1FYUDljVUJPNGVfZjd0RHh3ZGVVU0RRQkM3aFJJYmYwbE5GNXBEU002UWRpYWhTSTh4clhpYmdTdU4tdHBSbWlBTTFWX01LWnpvb3dTbVVrVHo2U1hWV21rOVJtNTUwTHdZQkYw?oc=5",
-     "title": "Menkeu: Bila Menghitung Belanja Perpajakan, Rasio Pajak RI Bisa Capai 12,6% dari PDB"
-    }
-   ]
-  },
-  {
-   "id": "9447319054b5",
-   "title": "TC/RC Mahal, Smelter Tembaga China Mau Pangkas Produksi pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Sejumlah pabrik peleburan (smelter) tembaga di China tengah mengupayakan pemangkasan produksi secara terkoordinasi tahun depan.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T12:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130702/tc-rc-mahal-smelter-tembaga-china-mau-pangkas-produksi-pada-2027",
-     "title": "TC/RC Mahal, Smelter Tembaga China Mau Pangkas Produksi pada 2027"
     }
    ]
   }
