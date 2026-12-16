@@ -2110,6 +2110,22 @@ button.ow-tk { cursor: pointer; }
 .fd-rc .rv { display: block; margin: 6px 0 2px; font: 800 24px var(--font-kpi); color: var(--navy); font-variant-numeric: tabular-nums; }
 .fd-rc small { display: block; font-size: 12px; color: var(--text); }
 .fd-rc .fd-spark { margin-top: 12px; }
+.fd-rg { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px 0; }
+.fd-rgb { all: unset; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--navy); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--ow-line); display: inline-flex; gap: 6px; align-items: center; transition: background .15s, border-color .15s; }
+.fd-rgb b { font-size: 10.5px; color: var(--text); font-weight: 700; }
+.fd-rgb:hover { background: var(--ow-glass-h); }
+.fd-rgb.on { background: var(--ow-grad); color: #fff; border-color: transparent; }
+.fd-rgb.on b { color: #fff; opacity: .85; }
+.fd-rgb:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.fd-px { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 20px 0; }
+.fd-px label { display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--text); }
+.fd-px input { width: 150px; font: 700 14px var(--font-body, inherit); color: var(--navy); background: var(--ow-glass); border: 1px solid var(--ow-line); border-radius: 12px; padding: 9px 12px; outline: none; text-transform: none; letter-spacing: 0; }
+.fd-px input:focus { border-color: var(--accent-blue); }
+.fd-px small { flex: 1 1 220px; min-width: 0; font-size: 12px; color: var(--text); }
+.fd-gd { margin: 2px 20px 0; font-size: 12.5px; color: var(--text); }
+.fd-est { font-style: normal; font-weight: 800; color: var(--accent-blue); }
+.fd-rc.na .rv { opacity: .4; }
+.fd-rc small { overflow-wrap: anywhere; }
 .fd-sec { margin: 4px 20px 0; padding-top: 12px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-blue); }
 /* Lembar impor */
 .fd-imp-sheet { position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 32px)); padding: 18px 20px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-hover); }
@@ -7040,6 +7056,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (fsr.st !== "idle") return; fsr.st = "loading"; fsrRender();
     const lib = {};
     try { const ix = await getJSON("data/fundamental/index.json"); for (const it of (ix && ix.items) || []) { try { const D = fsrHydrate(await getJSON("data/fundamental/" + it.file), "bundle"); lib[D.id] = D; } catch (e) {} } } catch (e) {}
+    try { const mc = await getJSON("data/mcap.json"); fsr.mc = (mc && mc.items) || {}; } catch (e) { fsr.mc = {}; }
     Object.values(fsrLocalRead()).forEach((J) => { try { const D = fsrHydrate(J, "local"); if (lib[D.id] && (J.v || 1) < 2) return; lib[D.id] = D; } catch (e) {} }); // impor lama (pembaca v1) tidak menimpa data bawaan yang lebih baru
     fsr.lib = lib; fsr.st = "ready"; if (!fsr.id || !lib[fsr.id]) fsr.id = Object.keys(lib)[0] || null; fsrResetSel(); fsrRender();
   }
@@ -7077,20 +7094,143 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     }).join("");
     return '<div class="fd-tw"><table class="fd-tbl"><thead><tr><th>Akun</th><th>CALK</th><th>' + esc(cols[0]) + "</th><th>" + esc(cols[1] || "Pembanding") + "</th><th>Perubahan</th></tr></thead><tbody>" + body + "</tbody></table></div>";
   }
-  function fsrRatios(D) {
-    const v = (k, i) => fsrKV(D, k, i), R = (a, b, i) => fsrRatio(v(a, i), v(b, i)), sp = D.span || "periode";
-    const mk = (id, g, l, fx, a, b, kind) => ({ id, g, l, fx, a, b, kind, cur: R(a, b, 0), cmp: R(a, b, 1) });
-    return [
-      mk("npm", "Profitabilitas", "Margin laba neto", "Laba neto ÷ Pendapatan neto", "laba", "pend", "pct"),
-      mk("roa", "Profitabilitas", "ROA (" + sp + ", tidak disetahunkan)", "Laba neto ÷ Jumlah aset", "laba", "aset", "pct"),
-      mk("roe", "Profitabilitas", "ROE (" + sp + ", tidak disetahunkan)", "Laba neto ÷ Jumlah ekuitas", "laba", "ek", "pct"),
-      mk("der", "Struktur modal", "Liabilitas terhadap ekuitas", "Jumlah liabilitas ÷ Jumlah ekuitas", "liab", "ek", "x"),
-      mk("dar", "Struktur modal", "Liabilitas terhadap aset", "Jumlah liabilitas ÷ Jumlah aset", "liab", "aset", "pct"),
-      mk("kasa", "Likuiditas", "Kas terhadap aset", "Kas akhir periode ÷ Jumlah aset", "kas", "aset", "pct"),
-      mk("kasl", "Likuiditas", "Kas terhadap liabilitas", "Kas akhir periode ÷ Jumlah liabilitas", "kas", "liab", "pct"),
-      mk("cfo", "Arus kas", "Arus kas operasi terhadap laba neto", "Kas neto operasi ÷ Laba neto", "op", "laba", "x")
-    ].map((r) => ({ ...r, s: r.kind === "x" ? fsrXS(r.cur) : fsrPctS(r.cur), sc: r.kind === "x" ? fsrXS(r.cmp) : fsrPctS(r.cmp), w: r.cur == null ? 0 : Math.round(Math.max(0.02, Math.min(1, r.kind === "x" ? Math.abs(r.cur) / 3 : Math.abs(r.cur))) * 100) }));
+  // ---- Rasio keuangan lengkap (rumus dari dokumen Rasio_Keuangan_Lengkap) ----
+  const FSR_PXKEY = "destranomic.fdPx";
+  const fsrPxAll = () => { try { return JSON.parse(localStorage.getItem(FSR_PXKEY) || "{}") || {}; } catch (e) { return {}; } };
+  function fsrPrice(D) {
+    const u = fsrPxAll()[D.id]; if (u > 0) return { p: u, src: "diisi manual" };
+    const m = fsr.mc && fsr.mc[D.tk]; if (m && m.harga > 0) return { p: m.harga, src: "data/mcap.json (TradingView)" };
+    return null;
   }
+  // Kumpulkan angka dasar dari baris laporan. Baris yang tidak ditemukan = null (tidak ditebak).
+  function fsrFin(D) {
+    const NR = D.st.neraca.rows, LR = D.st.lr.rows, AK = D.st.ak.rows;
+    const ix = (rows, re, a, b) => { for (let i = a || 0; i < (b == null ? rows.length : b); i++) if (re.test(rows[i].label)) return i; return -1; };
+    const pr = (rows, i) => (i < 0 || (rows[i].v[0] == null && rows[i].v[1] == null) ? null : [rows[i].v[0], rows[i].v[1]]);
+    const sum = (list) => { const a = [0n, 0n]; let hit = false; list.forEach((r) => { [0, 1].forEach((k) => { if (r.v[k] != null) { a[k] += r.v[k]; hit = true; } }); }); return hit ? a : null; };
+    const iCA = ix(NR, /^total aset lancar$/i), iTA = ix(NR, /^(total|jumlah) aset$/i), iCL = ix(NR, /^total liabilitas (jangka pendek|lancar)$/i), iNL = ix(NR, /^total liabilitas (jangka panjang|tidak lancar)$/i), iTL = ix(NR, /^(total|jumlah) liabilitas$/i), iTE = ix(NR, /^(total|jumlah) ekuitas$/i);
+    const F = { ca: pr(NR, iCA), ta: pr(NR, iTA), cl: pr(NR, iCL), ncl: pr(NR, iNL), tl: pr(NR, iTL), te: pr(NR, iTE), cash: pr(NR, ix(NR, /^kas dan setara kas$/i)), fa: pr(NR, ix(NR, /^aset tetap/i)) };
+    F.inv = iCA > 0 ? pr(NR, ix(NR, /^persediaan$/i, 0, iCA)) : null; F.pre = iCA > 0 ? pr(NR, ix(NR, /^beban dibayar di muka$/i, 0, iCA)) : null; F.sec = iCA > 0 ? pr(NR, ix(NR, /^(investasi|aset keuangan|surat berharga)/i, 0, iCA)) : null;
+    F.ar = iCA > 0 ? sum(NR.slice(0, iCA).filter((r) => r.v[0] != null && (/^piutang usaha/i.test(r.parent || "") || /^piutang usaha/i.test(r.label)))) : null;
+    F.ap = iCA > 0 && iCL > 0 ? sum(NR.slice(iCA + 1, iCL).filter((r) => r.v[0] != null && (/^utang usaha/i.test(r.parent || "") || /^utang usaha/i.test(r.label)))) : null;
+    F.nci = pr(NR, ix(NR, /^kepentingan non ?pengendali$/i, Math.max(0, iTL)));
+    F.debt = iTA >= 0 && iTL > iTA ? sum(NR.slice(iTA + 1, iTL).filter((r) => r.v[0] != null && /(utang bank|pinjaman|obligasi|sukuk|pembiayaan konsumen|liabilitas sewa)/i.test(r.label) && !/pihak berelasi/i.test(r.label))) : null;
+    F.rev = pr(LR, ix(LR, /^(pendapatan|penjualan)/i)); F.cogs = pr(LR, ix(LR, /^beban pokok/i)); F.gp = pr(LR, ix(LR, /^laba bruto/i)); F.op = pr(LR, ix(LR, /^laba (usaha|operasi)/i));
+    F.fin = pr(LR, ix(LR, /^(biaya|beban) keuangan/i)); F.pbt = pr(LR, ix(LR, /^laba sebelum pajak/i)); F.tax = pr(LR, ix(LR, /^beban pajak/i)); F.ni = D.key && D.key.laba ? [D.key.laba.v[0], D.key.laba.v[1]] : null;
+    const ei = ix(LR, /^(saham dasar|basic)$/i); F.eps = ei >= 0 && LR[ei].raw ? LR[ei].raw.map((s) => { const x = parseFloat(String(s || "").replace(/\./g, "").replace(",", ".")); return isNaN(x) ? null : x; }) : null;
+    F.cfo = D.key && D.key.op ? [D.key.op.v[0], D.key.op.v[1]] : null;
+    F.capex = sum(AK.filter((r) => /^perolehan aset (tetap|takberwujud)/i.test(r.label))); F.divp = pr(AK, ix(AK, /^pembayaran dividen/i)); F.intp = pr(AK, ix(AK, /^pembayaran (biaya keuangan|bunga)/i));
+    const a0 = D.key && D.key.op ? AK.indexOf(D.key.op) : -1, a1 = D.key && D.key.fin ? AK.indexOf(D.key.fin) : -1;
+    F.prin = a0 >= 0 && a1 > a0 ? [0, 1].map((k) => AK.slice(a0 + 1, a1).reduce((s, r) => (r.v[k] != null && r.v[k] < 0n && /(utang|obligasi|sukuk|pinjaman|sewa|pembiayaan)/i.test(r.label) && !/(biaya|emisi|dividen)/i.test(r.label) ? s + r.v[k] : s), 0n)) : null;
+    const dp = [0n, 0n]; let dh = false; Object.values(D.notes).forEach((n) => { if (n.lv === 1 && /^(BEBAN POKOK|BEBAN UMUM|BEBAN USAHA|BEBAN PENJUALAN)/i.test(n.title)) n.rows.forEach((r) => { if (/^penyusutan/i.test(r.label)) { [0, 1].forEach((k) => { if (r.v[k] != null) { dp[k] += r.v[k] < 0n ? -r.v[k] : r.v[k]; dh = true; } }); } }); });
+    F.dep = dh ? dp : null;
+    const sh = (NR.map((r) => /([\d.]{9,})\s+lembar\s+saham/i.exec(r.label)).find(Boolean) || [])[1]; F.sh = sh ? Number(sh.replace(/\./g, "")) : null;
+    const m = /(\d+)\s*(bulan|months?)/i.exec(D.span || ""), mo = m ? +m[1] : 12, ed = /^(\d{4})-(\d\d)-(\d\d)$/.exec(D.date || "");
+    F.m = mo; F.ann = 12 / mo; F.days = ed && +ed[2] === mo ? Math.round((Date.UTC(+ed[1], +ed[2] - 1, +ed[3]) - Date.UTC(+ed[1], 0, 1)) / 864e5) + 1 : Math.round((365 * mo) / 12);
+    return F;
+  }
+  const FSR_RG = [
+    ["Likuiditas", "Kemampuan membayar kewajiban jangka pendek."], ["Solvabilitas", "Ketergantungan pada utang dan kemampuan memenuhi kewajiban jangka panjang."], ["Aktivitas", "Seberapa efektif aset digunakan."],
+    ["Profitabilitas", "Kemampuan menghasilkan laba."], ["Pasar", "Penilaian pasar terhadap saham. Butuh harga saham."], ["Arus kas", "Kualitas dan kecukupan kas dari kegiatan usaha."], ["Pertumbuhan", "Perubahan dibanding periode pembanding."], ["DuPont", "ROE = Net Profit Margin × Perputaran Total Aset × Equity Multiplier. Menunjukkan apakah ROE berasal dari margin, efisiensi, atau utang."], ["Tambahan", "Rasio bawaan pembaca."]
+  ];
+  function fsrRatios(D) {
+    const F = fsrFin(D), px = fsrPrice(D), pxv = px ? px.p : null, out = [];
+    const V = (p, i) => (p && p[i] != null ? Number(p[i]) : null), AB = (x) => (x == null ? null : Math.abs(x)), avg = (p) => (p && p[0] != null && p[1] != null ? (Number(p[0]) + Number(p[1])) / 2 : null);
+    const dv = (a, b) => (a == null || b == null || b === 0 ? null : a / b), sp = D.span || "periode";
+    const def = (id, g, l, fx, ar, kind, calc, o) => {
+      o = o || {}; const rec = [], miss = [];
+      const u = (lab, val, fm) => { rec.push([lab, val, fm || "rp"]); if (val == null) miss.push(lab); return val; };
+      let cur = null; try { cur = calc(0, u); } catch (e) { cur = null; }
+      let cmp = null; if (o.cm) { try { cmp = calc(1, (lab, val) => val); } catch (e) { cmp = null; } }
+      out.push({ id, g, l, fx, ar, kind, cur, cmp, inputs: rec, miss, est: !!o.est, note: o.note || "", cm: o.cm || null, s: fsrRS(kind, cur), sc: fsrRS(kind, cmp), w: fsrRW(kind, cur) });
+    };
+    const Z = (p, i) => (p ? V(p, i) : 0);
+    const ebit = (i) => { const pbt = V(F.pbt, i), fn = AB(V(F.fin, i)); return pbt == null || fn == null ? null : pbt + fn; };
+    const ebitda = (i, u) => { const op = u("Laba usaha", V(F.op, i)), dp = u("Penyusutan (Catatan beban)", V(F.dep, i)); return op == null || dp == null ? null : op + dp; };
+    const bal = "bal", flow = "flow";
+    // Likuiditas
+    def("cr", "Likuiditas", "Current Ratio", "Aset lancar ÷ Liabilitas lancar", "Kemampuan aset lancar menutup utang lancar", "x", (i, u) => dv(u("Aset lancar", V(F.ca, i)), u("Liabilitas lancar", V(F.cl, i))), { cm: bal });
+    def("qr", "Likuiditas", "Quick Ratio", "(Aset lancar − Persediaan − Beban dibayar di muka) ÷ Liabilitas lancar", "Likuiditas tanpa aset yang sulit dicairkan", "x", (i, u) => { const ca = u("Aset lancar", V(F.ca, i)), iv = u("Persediaan", Z(F.inv, i)), pe = u("Beban dibayar di muka (lancar)", Z(F.pre, i)); return dv(ca == null ? null : ca - iv - pe, u("Liabilitas lancar", V(F.cl, i))); }, { cm: bal });
+    def("cashr", "Likuiditas", "Cash Ratio", "(Kas + Setara kas + Surat berharga) ÷ Liabilitas lancar", "Kemampuan bayar dengan kas dan setaranya", "x", (i, u) => { const k = u("Kas dan setara kas", V(F.cash, i)), s = u("Surat berharga", Z(F.sec, i)); return dv(k == null ? null : k + s, u("Liabilitas lancar", V(F.cl, i))); }, { cm: bal, note: F.sec ? "" : "Laporan tidak memuat baris surat berharga lancar, jadi dihitung 0." });
+    def("wcr", "Likuiditas", "Rasio Modal Kerja", "(Aset lancar − Liabilitas lancar) ÷ Total aset", "Porsi modal kerja bersih terhadap aset", "pct", (i, u) => { const a = u("Aset lancar", V(F.ca, i)), l = u("Liabilitas lancar", V(F.cl, i)); return dv(a == null || l == null ? null : a - l, u("Total aset", V(F.ta, i))); }, { cm: bal });
+    def("ocfr", "Likuiditas", "Rasio Arus Kas Operasi", "Arus kas operasi ÷ Liabilitas lancar", "Kemampuan kas operasional membayar utang lancar", "x", (i, u) => dv(u("Arus kas operasi", V(F.cfo, i)), u("Liabilitas lancar", V(F.cl, i))), { note: "Arus kas " + sp + ", tidak disetahunkan." });
+    // Solvabilitas
+    def("dar", "Solvabilitas", "Debt to Asset (DAR)", "Total liabilitas ÷ Total aset", "Porsi aset yang dibiayai utang", "pct", (i, u) => dv(u("Total liabilitas", V(F.tl, i)), u("Total aset", V(F.ta, i))), { cm: bal });
+    def("der", "Solvabilitas", "Debt to Equity (DER)", "Total liabilitas ÷ Total ekuitas", "Perbandingan utang dengan modal sendiri", "x", (i, u) => dv(u("Total liabilitas", V(F.tl, i)), u("Total ekuitas", V(F.te, i))), { cm: bal });
+    def("ltde", "Solvabilitas", "Long-Term Debt to Equity", "Utang jangka panjang ÷ Total ekuitas", "Beban utang jangka panjang terhadap modal", "x", (i, u) => dv(u("Total liabilitas jangka panjang", V(F.ncl, i)), u("Total ekuitas", V(F.te, i))), { cm: bal, note: "Utang jangka panjang = Total liabilitas jangka panjang di neraca (termasuk liabilitas non-bunga)." });
+    def("em", "Solvabilitas", "Equity Multiplier", "Total aset ÷ Total ekuitas", "Besarnya aset per rupiah modal", "x", (i, u) => dv(u("Total aset", V(F.ta, i)), u("Total ekuitas", V(F.te, i))), { cm: bal });
+    def("icr", "Solvabilitas", "Interest Coverage", "EBIT ÷ Beban bunga", "Kemampuan membayar bunga", "x", (i, u) => { const e = ebit(i); u("EBIT (laba sebelum pajak + biaya keuangan)", e); return dv(e, u("Biaya keuangan", AB(V(F.fin, i)))); }, { cm: flow, note: "Beban bunga = Biaya keuangan di laba rugi (Catatan 34), bisa memuat biaya non-bunga." });
+    def("dscr", "Solvabilitas", "Debt Service Coverage (DSCR)", "Laba operasi bersih ÷ (Pokok + Bunga)", "Kemampuan membayar cicilan dan bunga", "x", (i, u) => { const op = u("Laba usaha", V(F.op, i)), pk = F.prin ? Math.abs(Number(F.prin[i])) : null, bg = AB(V(F.intp, i)); u("Pembayaran pokok utang (arus kas pendanaan)", pk); u("Pembayaran biaya keuangan (arus kas)", bg); return pk == null || bg == null ? null : dv(op, pk + bg); }, { cm: flow, est: true, note: "Pokok = baris pembayaran utang, obligasi, sukuk, pinjaman, dan sewa di arus kas pendanaan; bunga = pembayaran biaya keuangan. Laba operasi bersih = Laba usaha." });
+    def("dte", "Solvabilitas", "Debt to EBITDA", "Utang berbunga ÷ EBITDA", "Perkiraan tahun untuk melunasi utang", "x", (i, u) => { const e = ebitda(i, u); return dv(u("Utang berbunga (neraca)", V(F.debt, i)), e == null ? null : e * F.ann); }, { est: true, note: "Utang berbunga = utang bank, pinjaman, obligasi, sukuk, utang pembiayaan konsumen, dan liabilitas sewa. EBITDA " + sp + " disetahunkan ×" + F.ann.toLocaleString("id-ID", { maximumFractionDigits: 2 }) + "." });
+    // Aktivitas (rata-rata = rata-rata saldo akhir periode berjalan dan saldo pembanding di neraca)
+    const avN = "Saldo rata-rata = (saldo akhir periode + saldo pembanding neraca) ÷ 2.", dyN = " Hari dihitung dengan " + F.days + " hari periode, bukan 365.";
+    const cg = (i) => AB(V(F.cogs, i));
+    def("invt", "Aktivitas", "Perputaran Persediaan", "HPP ÷ Rata-rata persediaan", "Kecepatan persediaan terjual", "x", (i, u) => dv(u("HPP (beban pokok pendapatan)", cg(0)), u("Rata-rata persediaan", avg(F.inv))), { note: avN + " Tidak disetahunkan." });
+    def("dio", "Aktivitas", "Hari Persediaan (DIO)", "Hari periode ÷ Perputaran persediaan", "Lama barang tersimpan", "days", (i, u) => dv(F.days, dv(u("HPP", cg(0)), u("Rata-rata persediaan", avg(F.inv)))), { note: avN + dyN });
+    def("art", "Aktivitas", "Perputaran Piutang", "Penjualan kredit ÷ Rata-rata piutang", "Kecepatan penagihan", "x", (i, u) => dv(u("Pendapatan neto (dianggap seluruhnya kredit)", V(F.rev, 0)), u("Rata-rata piutang usaha", avg(F.ar))), { est: true, note: "Laporan tidak memisahkan penjualan kredit, jadi dipakai seluruh pendapatan neto. " + avN });
+    def("dso", "Aktivitas", "Hari Piutang (DSO)", "Hari periode ÷ Perputaran piutang", "Lama piutang tertagih", "days", (i, u) => dv(F.days, dv(u("Pendapatan neto", V(F.rev, 0)), u("Rata-rata piutang usaha", avg(F.ar)))), { est: true, note: avN + dyN });
+    const purch = () => { const c = cg(0), a = V(F.inv, 0), b = V(F.inv, 1); return c == null ? null : c + (a == null || b == null ? 0 : a - b); };
+    def("apt", "Aktivitas", "Perputaran Utang Usaha", "Pembelian kredit ÷ Rata-rata utang usaha", "Kecepatan membayar pemasok", "x", (i, u) => dv(u("Pembelian (HPP + kenaikan persediaan)", purch()), u("Rata-rata utang usaha", avg(F.ap))), { est: true, note: "Pembelian tidak ada di laporan; diperkirakan HPP + (persediaan akhir − persediaan awal). HPP juga memuat penyusutan. " + avN });
+    def("dpo", "Aktivitas", "Hari Utang (DPO)", "Hari periode ÷ Perputaran utang usaha", "Lama utang dibayar", "days", (i, u) => dv(F.days, dv(u("Pembelian (perkiraan)", purch()), u("Rata-rata utang usaha", avg(F.ap)))), { est: true, note: avN + dyN });
+    def("ccc", "Aktivitas", "Siklus Konversi Kas", "DIO + DSO − DPO", "Lama kas tertahan dalam operasi", "days", (i, u) => { const a = dv(F.days, dv(cg(0), avg(F.inv))), b = dv(F.days, dv(V(F.rev, 0), avg(F.ar))), c = dv(F.days, dv(purch(), avg(F.ap))); u("DIO", a, "days"); u("DSO", b, "days"); u("DPO", c, "days"); return a == null || b == null || c == null ? null : a + b - c; }, { est: true, note: dyN.trim() });
+    def("wct", "Aktivitas", "Perputaran Modal Kerja", "Penjualan ÷ Rata-rata modal kerja", "Penjualan yang dihasilkan modal kerja", "x", (i, u) => { const a = avg(F.ca), l = avg(F.cl); u("Rata-rata aset lancar", a); u("Rata-rata liabilitas lancar", l); return dv(u("Pendapatan neto", V(F.rev, 0)), a == null || l == null ? null : a - l); }, { note: avN + " Tidak disetahunkan." });
+    def("fat", "Aktivitas", "Perputaran Aset Tetap", "Penjualan ÷ Rata-rata aset tetap", "Produktivitas aset tetap", "x", (i, u) => dv(u("Pendapatan neto", V(F.rev, 0)), u("Rata-rata aset tetap neto", avg(F.fa))), { note: avN + " Tidak disetahunkan." });
+    def("tato", "Aktivitas", "Perputaran Total Aset", "Penjualan ÷ Rata-rata total aset", "Produktivitas seluruh aset", "x", (i, u) => dv(u("Pendapatan neto", V(F.rev, 0)), u("Rata-rata total aset", avg(F.ta))), { note: avN + " Tidak disetahunkan." });
+    // Profitabilitas
+    def("gpm", "Profitabilitas", "Gross Profit Margin", "Laba kotor ÷ Penjualan", "Laba setelah biaya produksi", "pct", (i, u) => dv(u("Laba bruto", V(F.gp, i)), u("Pendapatan neto", V(F.rev, i))), { cm: flow });
+    def("opm", "Profitabilitas", "Operating Profit Margin", "Laba operasi ÷ Penjualan", "Laba dari kegiatan utama", "pct", (i, u) => dv(u("Laba usaha", V(F.op, i)), u("Pendapatan neto", V(F.rev, i))), { cm: flow });
+    def("ebm", "Profitabilitas", "EBITDA Margin", "EBITDA ÷ Penjualan", "Laba operasi sebelum penyusutan dan amortisasi", "pct", (i, u) => { const e = ebitda(i, u); return dv(e, u("Pendapatan neto", V(F.rev, i))); }, { cm: flow, est: true, note: "EBITDA = Laba usaha + penyusutan yang terbaca di Catatan beban pokok dan beban umum. Amortisasi aset takberwujud tidak terbaca terpisah." });
+    def("npm", "Profitabilitas", "Net Profit Margin", "Laba bersih ÷ Penjualan", "Laba akhir per rupiah penjualan", "pct", (i, u) => dv(u("Laba neto", V(F.ni, i)), u("Pendapatan neto", V(F.rev, i))), { cm: flow });
+    def("roa", "Profitabilitas", "Return on Assets (ROA)", "Laba bersih ÷ Rata-rata total aset", "Imbal hasil atas aset", "pct", (i, u) => dv(u("Laba neto", V(F.ni, 0)), u("Rata-rata total aset", avg(F.ta))), { note: "Periode " + sp + ", tidak disetahunkan. " + avN });
+    def("roe", "Profitabilitas", "Return on Equity (ROE)", "Laba bersih ÷ Rata-rata ekuitas", "Imbal hasil bagi pemegang saham", "pct", (i, u) => dv(u("Laba neto", V(F.ni, 0)), u("Rata-rata total ekuitas", avg(F.te))), { note: "Laba neto total dan ekuitas total (termasuk kepentingan nonpengendali). Periode " + sp + ", tidak disetahunkan. " + avN });
+    def("roce", "Profitabilitas", "ROCE", "EBIT ÷ (Total aset − Liabilitas lancar)", "Imbal hasil atas modal yang digunakan", "pct", (i, u) => { const e = ebit(0), ta = u("Total aset", V(F.ta, 0)), cl = u("Liabilitas lancar", V(F.cl, 0)); u("EBIT (laba sebelum pajak + biaya keuangan)", e); return dv(e, ta == null || cl == null ? null : ta - cl); }, { note: "Periode " + sp + ", tidak disetahunkan; saldo akhir periode." });
+    def("roic", "Profitabilitas", "ROIC", "NOPAT ÷ Modal diinvestasikan", "Imbal hasil atas modal investor", "pct", (i, u) => { const e = ebit(0), pbt = V(F.pbt, 0), tx = AB(V(F.tax, 0)), t = dv(tx, pbt), nop = e == null || t == null ? null : e * (1 - t), ic = u("Total ekuitas", V(F.te, 0)), db = u("Utang berbunga", V(F.debt, 0)), ks = u("Kas dan setara kas", V(F.cash, 0)); u("Tarif pajak efektif", t, "pct"); u("NOPAT = EBIT × (1 − tarif pajak efektif)", nop); return dv(nop, ic == null || db == null || ks == null ? null : ic + db - ks); }, { est: true, note: "Modal diinvestasikan = ekuitas + utang berbunga − kas. Periode " + sp + ", tidak disetahunkan." });
+    // Pasar
+    const mcap = pxv != null && F.sh ? pxv * F.sh : null, epsA = F.eps && F.eps[0] != null ? F.eps[0] * F.ann : null, ev = () => { const d = V(F.debt, 0), n = V(F.nci, 0), k = V(F.cash, 0); return mcap == null || d == null || k == null ? null : mcap + d + (n || 0) - k; };
+    const pxu = (u) => u("Harga saham (isi di atas)", pxv, "idr"), annN = " Disetahunkan ×" + F.ann.toLocaleString("id-ID", { maximumFractionDigits: 2 }) + " karena data " + sp + ".";
+    def("eps", "Pasar", "Earnings per Share (EPS)", "(Laba bersih − Dividen preferen) ÷ Rata-rata saham beredar", "Laba per lembar saham", "idr", (i, u) => (F.eps ? u("EPS dasar di laporan", F.eps[i], "idr") : u("EPS dasar di laporan", null, "idr")), { cm: flow, note: "Angka EPS dasar dari laporan laba rugi (sudah memakai rata-rata tertimbang saham). Periode " + sp + "." });
+    def("bvps", "Pasar", "Book Value per Share (BVPS)", "Ekuitas saham biasa ÷ Saham beredar", "Nilai buku per saham", "idr", (i, u) => { const te = V(F.te, i), n = Z(F.nci, i), s = u("Saham ditempatkan (lembar)", F.sh, "n"); u("Ekuitas entitas induk = Total ekuitas − Kepentingan nonpengendali", te == null ? null : te - n); return dv(te == null ? null : te - n, s); }, { cm: bal, note: "Memakai saham ditempatkan dan disetor; saham treasuri tidak terbaca." });
+    def("per", "Pasar", "Price to Earnings (PER)", "Harga saham ÷ EPS", "Harga yang dibayar per rupiah laba", "x", (i, u) => dv(pxu(u), u("EPS disetahunkan", epsA, "idr")), { note: "EPS " + sp + annN });
+    def("pbv", "Pasar", "Price to Book (PBV)", "Harga saham ÷ BVPS", "Harga dibanding nilai buku", "x", (i, u) => { const te = V(F.te, 0), n = Z(F.nci, 0), b = dv(te == null ? null : te - n, F.sh); return dv(pxu(u), u("BVPS", b, "idr")); });
+    def("psr", "Pasar", "Price to Sales (PSR)", "Kapitalisasi pasar ÷ Penjualan", "Harga dibanding pendapatan", "x", (i, u) => { u("Harga saham (isi di atas)", pxv, "idr"); u("Saham ditempatkan (lembar)", F.sh, "n"); const r = V(F.rev, 0); return dv(u("Kapitalisasi pasar", mcap), r == null ? null : r * F.ann); }, { note: "Penjualan " + sp + annN });
+    def("peg", "Pasar", "PEG Ratio", "PER ÷ Pertumbuhan EPS (dalam angka persen)", "PER yang disesuaikan pertumbuhan", "x", (i, u) => { const per = dv(pxu(u), u("EPS disetahunkan", epsA, "idr")), g = F.eps && F.eps[0] != null && F.eps[1] ? (F.eps[0] / F.eps[1] - 1) * 100 : null; u("Pertumbuhan EPS (%)", g, "n"); return per == null || g == null || g <= 0 ? null : per / g; }, { note: "Tidak bermakna (n/m) bila pertumbuhan EPS nol atau negatif." });
+    def("eve", "Pasar", "EV/EBITDA", "Enterprise Value ÷ EBITDA", "Valuasi termasuk utang", "x", (i, u) => { u("Harga saham (isi di atas)", pxv, "idr"); u("Kapitalisasi pasar", mcap); const e = ebitda(0, u); const v = u("Enterprise Value = Kapitalisasi + utang berbunga + kepentingan nonpengendali − kas", ev()); return dv(v, e == null ? null : e * F.ann); }, { est: true, note: "EBITDA " + sp + annN });
+    def("dy", "Pasar", "Dividend Yield", "Dividen per saham ÷ Harga saham", "Imbal hasil dividen", "pct", (i, u) => { const d = AB(V(F.divp, 0)), s = u("Saham ditempatkan (lembar)", F.sh, "n"), dps = u("Dividen per saham (dibayar)", dv(u("Dividen dibayar (arus kas)", d), s), "idr"); return dv(dps, pxu(u)); }, { est: true, note: "Dividen = kas dividen yang dibayar pada " + sp + " (bukan dividen yang diumumkan)." });
+    def("dpr", "Pasar", "Dividend Payout (DPR)", "Dividen ÷ Laba bersih", "Porsi laba yang dibagikan", "pct", (i, u) => dv(u("Dividen dibayar (arus kas)", AB(V(F.divp, i))), u("Laba neto", V(F.ni, i))), { cm: flow, est: true, note: "Dividen = kas dividen yang dibayar pada " + sp + "." });
+    // Arus kas
+    def("fcf", "Arus kas", "Free Cash Flow", "Arus kas operasi − Belanja modal", "Kas yang bebas digunakan (nilai, bukan rasio)", "rp", (i, u) => { const c = u("Arus kas operasi", V(F.cfo, i)), x = u("Belanja modal (aset tetap + takberwujud)", AB(V(F.capex, i))); return c == null || x == null ? null : c - x; }, { cm: flow });
+    def("ocfm", "Arus kas", "Operating Cash Flow Margin", "Arus kas operasi ÷ Penjualan", "Kemampuan mengubah penjualan menjadi kas", "pct", (i, u) => dv(u("Arus kas operasi", V(F.cfo, i)), u("Pendapatan neto", V(F.rev, i))), { cm: flow });
+    def("qol", "Arus kas", "Kualitas Laba", "Arus kas operasi ÷ Laba bersih", "Seberapa besar laba didukung kas", "x", (i, u) => dv(u("Arus kas operasi", V(F.cfo, i)), u("Laba neto", V(F.ni, i))), { cm: flow });
+    def("cfd", "Arus kas", "Cash Flow to Debt", "Arus kas operasi ÷ Total utang", "Kemampuan melunasi utang dari kas operasi", "x", (i, u) => dv(u("Arus kas operasi", V(F.cfo, 0)), u("Total liabilitas (dipakai sebagai total utang)", V(F.tl, 0))), { note: "Arus kas " + sp + ", tidak disetahunkan." });
+    // Pertumbuhan
+    const gr = (p, u, l) => { const a = V(p, 0), b = V(p, 1); u(l + " kini", a); u(l + " pembanding", b); return a == null || b == null || b <= 0 ? null : a / b - 1; };
+    def("gs", "Pertumbuhan", "Pertumbuhan Penjualan", "(Penjualan kini − Penjualan lalu) ÷ Penjualan lalu", "Dibanding periode pembanding laba rugi", "pct", (i, u) => gr(F.rev, u, "Pendapatan neto"), { note: "Dibanding periode yang sama tahun lalu." });
+    def("gni", "Pertumbuhan", "Pertumbuhan Laba", "(Laba kini − Laba lalu) ÷ Laba lalu", "Dibanding periode pembanding laba rugi", "pct", (i, u) => gr(F.ni, u, "Laba neto"), { note: "Dibanding periode yang sama tahun lalu." });
+    def("ga", "Pertumbuhan", "Pertumbuhan Aset", "(Aset kini − Aset lalu) ÷ Aset lalu", "Dibanding neraca pembanding", "pct", (i, u) => gr(F.ta, u, "Total aset"), { note: "Dibanding akhir tahun sebelumnya (neraca pembanding)." });
+    const roeA = () => dv(V(F.ni, 0), avg(F.te)), dprA = () => dv(AB(V(F.divp, 0)), V(F.ni, 0));
+    def("sgr", "Pertumbuhan", "Sustainable Growth Rate", "ROE × (1 − DPR)", "Laju pertumbuhan tanpa tambahan modal luar", "pct", (i, u) => { const r = u("ROE", roeA(), "pct"), d = u("DPR", dprA(), "pct"); return r == null || d == null ? null : r * (1 - d); }, { est: true, note: "ROE " + sp + " tidak disetahunkan; DPR dari dividen kas yang dibayar." });
+    // DuPont
+    const dpN = "Memakai saldo rata-rata aset dan ekuitas total. Periode " + sp + ".";
+    def("dp_npm", "DuPont", "Net Profit Margin", "Laba bersih ÷ Penjualan", "Faktor margin", "pct", (i, u) => dv(u("Laba neto", V(F.ni, 0)), u("Pendapatan neto", V(F.rev, 0))), { note: dpN });
+    def("dp_tato", "DuPont", "Perputaran Total Aset", "Penjualan ÷ Rata-rata total aset", "Faktor efisiensi", "x", (i, u) => dv(u("Pendapatan neto", V(F.rev, 0)), u("Rata-rata total aset", avg(F.ta))), { note: dpN });
+    def("dp_em", "DuPont", "Equity Multiplier", "Rata-rata total aset ÷ Rata-rata ekuitas", "Faktor utang (leverage)", "x", (i, u) => dv(u("Rata-rata total aset", avg(F.ta)), u("Rata-rata total ekuitas", avg(F.te))), { note: dpN });
+    def("dp_roe", "DuPont", "ROE (DuPont)", "Net Profit Margin × Perputaran Total Aset × Equity Multiplier", "Sama dengan ROE; menunjukkan asal ROE", "pct", (i, u) => { const a = u("Net Profit Margin", dv(V(F.ni, 0), V(F.rev, 0)), "pct"), b = u("Perputaran Total Aset", dv(V(F.rev, 0), avg(F.ta)), "x"), c = u("Equity Multiplier", dv(avg(F.ta), avg(F.te)), "x"); return a == null || b == null || c == null ? null : a * b * c; }, { note: dpN + " Hasilnya sama dengan ROE di kelompok Profitabilitas." });
+    // Tambahan
+    def("kasa", "Tambahan", "Kas terhadap aset", "Kas akhir periode ÷ Jumlah aset", "Porsi kas terhadap aset", "pct", (i, u) => dv(u("Kas akhir periode", V(D.key.kas && [D.key.kas.v[0], D.key.kas.v[1]], i)), u("Jumlah aset", V(F.ta, i))), {});
+    def("kasl", "Tambahan", "Kas terhadap liabilitas", "Kas akhir periode ÷ Jumlah liabilitas", "Porsi kas terhadap liabilitas", "pct", (i, u) => dv(u("Kas akhir periode", V(D.key.kas && [D.key.kas.v[0], D.key.kas.v[1]], i)), u("Jumlah liabilitas", V(F.tl, i))), {});
+    return out;
+  }
+  function fsrRS(kind, x) {
+    if (x == null || !isFinite(x)) return "–";
+    if (kind === "x") return fsrXS(x);
+    if (kind === "pct") return fsrPctS(x);
+    if (kind === "days") return x.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " hari";
+    if (kind === "idr") return "Rp " + x.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (kind === "rp") return "<small>Rp</small>" + fsrNum(BigInt(Math.round(x)));
+    return x.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+  }
+  const fsrRW = (kind, x) => (x == null || !isFinite(x) ? 0 : Math.round(Math.max(0.02, Math.min(1, kind === "x" ? Math.abs(x) / 3 : kind === "days" ? Math.abs(x) / 365 : kind === "pct" ? Math.abs(x) : 0)) * (kind === "rp" || kind === "idr" ? 0 : 100)));
+  const fsrInS = (fm, x) => (x == null ? "tidak tersedia" : fm === "rp" ? fsrFull(BigInt(Math.round(x))) : fm === "x" ? fsrXS(x) : fsrRS(fm === "n" ? "n" : fm, x).replace(/<[^>]+>/g, ""));
   function fsrLeft(D) {
     if (!D) return fsrEmpty(fsr.st === "loading" ? "Memuat data…" : "Belum ada laporan keuangan. Tekan Import PDF untuk membaca laporan emiten.");
     if (fsr.tab === "neraca" || fsr.tab === "lr" || fsr.tab === "ak") return D.st[fsr.tab].rows.length ? fsrTable(D, fsr.tab) + '<p class="fd-tnote">' + esc(fsrL("Sumber") + ": PDF hal. " + D.st[fsr.tab].pages.join(", ") + " · " + fsrL("Klik baris untuk rincian dan CALK.")) + "</p>" : fsrEmpty("Laporan ini tidak ditemukan di PDF.");
@@ -7099,9 +7239,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const subs = {}; ns.forEach((x) => { if (x.lv === 2 && x.parent) subs[x.parent] = (subs[x.parent] || 0) + 1; });
       return '<p class="fd-sec">' + esc(ns.filter((x) => x.lv === 1).length + " catatan · " + ns.filter((x) => x.lv === 2).length + " subbagian") + '</p><div class="fd-nq"><input id="fd-q" type="search" placeholder="Cari nomor atau judul catatan…" value="' + esc(fsr.q || "") + '" autocomplete="off" spellcheck="false" aria-label="Cari catatan"><button type="button" class="fd-nqb" data-fd-allcol="1" title="Lipat semua subbagian">Lipat</button><button type="button" class="fd-nqb" data-fd-allcol="0" title="Buka semua subbagian">Buka</button></div><div class="fd-notes' + (fsr.q ? " q" : "") + '">' + ns.map((n) => { const on = fsr.sel && fsr.sel.t === "note" && fsr.sel.n === n.n, m = fsrNoteMatch(D, n.n), hid = n.lv === 2 && fsr.col && fsr.col.has(n.parent); return '<button type="button" class="fd-note' + (n.lv === 2 ? " sub" : "") + (on ? " on" : "") + (hid ? " fd-hide" : "") + '" data-fd-sel-note="' + esc(n.n) + '"' + (n.lv === 2 ? ' data-fd-par="' + esc(n.parent || "") + '"' : "") + '><span class="fd-nn">' + esc(n.n) + "</span><span><b>" + esc(n.title) + "</b><small>" + esc("Hal. " + n.page + " · " + (n.rows.length ? n.rows.length + " baris angka" : "teks") + (m ? " · cocok dengan " + m.row.label : "")) + '</small></span><span class="v">' + (n.total ? fsrNum(n.total.v[0]) : '<span class="fd-mut">–</span>') + (subs[n.n] ? '<span class="fd-tog' + (fsr.col && fsr.col.has(n.n) ? " off" : "") + '" data-fd-tog="' + esc(n.n) + '" role="button" tabindex="0" aria-label="Lipat atau buka ' + subs[n.n] + ' subbagian" title="' + subs[n.n] + ' subbagian">' + subs[n.n] + " ▾</span>" : "") + "</span></button>"; }).join("") + '</div><p class="fd-nempty" hidden>Tidak ada catatan yang cocok.</p>';
     }
-    let g = "", h = "";
-    fsrRatios(D).forEach((r) => { if (r.g !== g) { if (g) h += "</div>"; g = r.g; h += '<p class="fd-sec">' + esc(g) + '</p><div class="fd-rat">'; } const on = fsr.sel && fsr.sel.t === "ratio" && fsr.sel.id === r.id; h += '<button type="button" class="fd-rc' + (on ? " on" : "") + '" data-fd-sel-ratio="' + r.id + '"><span class="ow-lab">' + esc(r.l) + '</span><span class="rv">' + r.s + "</span><small>" + esc(fsrL("Pembanding") + ": " + r.sc) + '</small><span class="fd-spark"><i data-w="' + r.w + '"></i></span></button>'; });
-    return h + "</div>";
+    const all = fsrRatios(D), px = fsrPrice(D), cg = fsr.rg || "all", grs = FSR_RG.filter((x) => all.some((r) => r.g === x[0]));
+    let h = '<div class="fd-rg" role="tablist" aria-label="Kelompok rasio">' + [["all", "Semua", all.length]].concat(grs.map((x) => [x[0], x[0], all.filter((r) => r.g === x[0]).length])).map(([k, l, n]) => '<button type="button" class="fd-rgb' + (cg === k ? " on" : "") + '" data-fd-rg="' + esc(k) + '">' + esc(l) + "<b>" + n + "</b></button>").join("") + "</div>";
+    h += '<div class="fd-px"><label>Harga saham (Rp)<input id="fd-px" type="number" min="0" step="any" inputmode="decimal" value="' + (px ? px.p : "") + '" placeholder="mis. 1500"></label><small>' + esc(px ? "Sumber: " + px.src + ". Dipakai untuk rasio Pasar." : "Belum ada harga untuk " + D.tk + ". Isi harga untuk menghitung PER, PBV, PSR, PEG, EV/EBITDA, dan Dividend Yield.") + "</small>" + (px && px.src === "diisi manual" ? '<button type="button" class="fd-nqb" data-fd-pxclr="1">Hapus</button>' : "") + "</div>";
+    grs.forEach(([g, d]) => {
+      if (cg !== "all" && cg !== g) return;
+      h += '<p class="fd-sec">' + esc(g) + '</p><p class="fd-gd">' + esc(d) + '</p><div class="fd-rat">' + all.filter((r) => r.g === g).map((r) => { const on = fsr.sel && fsr.sel.t === "ratio" && fsr.sel.id === r.id, na = r.cur == null || !isFinite(r.cur); return '<button type="button" class="fd-rc' + (on ? " on" : "") + (na ? " na" : "") + '" data-fd-sel-ratio="' + r.id + '" title="' + esc(r.ar) + '"><span class="ow-lab">' + esc(r.l) + (r.est ? ' <em class="fd-est" title="Perkiraan dari data yang tersedia">≈</em>' : "") + '</span><span class="rv">' + r.s + "</span><small>" + esc(na ? (r.miss.length ? "Butuh: " + r.miss.join(", ") : "Tidak bermakna (n/m)") : r.cm ? fsrL("Pembanding") + ": " + (r.cmp == null ? "–" : r.sc.replace(/<[^>]+>/g, "")) : r.ar) + '</small><span class="fd-spark"><i data-w="' + r.w + '"></i></span></button>'; }).join("") + "</div>";
+    });
+    return h;
   }
   // Catatan: baris di catatan yang nilainya sama dengan angka laporan yang merujuknya
   function fsrNoteMatch(D, n) {
@@ -7113,7 +7258,12 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (!D || !fsr.sel) return '<div class="fd-h"><h2>Rincian</h2></div><p class="fd-dk">Pilih baris, catatan, atau rasio.</p>';
     if (fsr.sel.t === "ratio") {
       const r = fsrRatios(D).find((x) => x.id === fsr.sel.id); if (!r) return "";
-      return '<div class="fd-h"><h2>Rincian rasio</h2><span>' + esc(r.g) + '</span></div><p class="fd-dk">' + esc(r.l) + '</p><p class="fd-dv">' + r.s + '</p><p class="fd-fx">' + esc(r.fx) + "<br>= " + fsrFull(fsrKV(D, r.a)) + " ÷ " + fsrFull(fsrKV(D, r.b)) + '</p><dl class="fd-dl"><dt>Pembanding</dt><dd>' + r.sc + "</dd><dt>Periode</dt><dd>" + esc(fsrDLabel(D.date) + " · " + D.span) + "</dd><dt>Sumber</dt><dd>" + esc("PDF " + D.file) + "</dd></dl>";
+      const na = r.cur == null || !isFinite(r.cur), cl = r.cm === "bal" ? (D.st.neraca.cols[1] || "pembanding") : (D.st.lr.cols[1] || "pembanding");
+      return '<div class="fd-h"><h2>Rincian rasio</h2><span>' + esc(r.g) + '</span></div><p class="fd-dk"><b>' + esc(r.l) + "</b>" + (r.est ? ' <em class="fd-est">perkiraan</em>' : "") + '</p><p class="fd-dv">' + r.s + "</p>" +
+        (na ? '<p class="fd-dk">' + esc(r.miss.length ? "Belum bisa dihitung. Butuh: " + r.miss.join(", ") + "." : "Tidak bermakna (n/m): pembagi nol atau pertumbuhan tidak dapat dihitung.") + "</p>" : "") +
+        '<p class="fd-fx">' + esc(r.fx) + "</p>" + (r.ar ? '<p class="fd-dk">' + esc(r.ar) + "</p>" : "") +
+        (r.inputs.length ? '<dl class="fd-dl">' + r.inputs.map(([l, v, fm]) => "<dt>" + esc(l) + "</dt><dd>" + esc(fsrInS(fm, v)) + "</dd>").join("") + "</dl>" : "") +
+        '<dl class="fd-dl">' + (r.cm ? "<dt>Pembanding (" + esc(cl) + ")</dt><dd>" + (r.cmp == null ? "–" : r.sc) + "</dd>" : "") + "<dt>Periode</dt><dd>" + esc(fsrDLabel(D.date) + " · " + D.span) + "</dd><dt>Sumber</dt><dd>" + esc("PDF " + D.file) + "</dd></dl>" + (r.note ? '<p class="fd-tnote">' + esc(r.note) + "</p>" : "");
     }
     if (fsr.sel.t === "note") {
       const N = D.notes[fsr.sel.n]; if (!N) return "";
@@ -7263,9 +7413,12 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const tg = e.target.closest("[data-fd-tog]"); if (tg) { e.stopPropagation(); fsr.col = fsr.col || new Set(); const k = tg.dataset.fdTog, off = !fsr.col.has(k); off ? fsr.col.add(k) : fsr.col.delete(k); tg.classList.toggle("off", off); document.querySelectorAll('#fd-left [data-fd-par="' + k + '"]').forEach((b) => b.classList.toggle("fd-hide", off)); return; }
       const ac = e.target.closest("[data-fd-allcol]"); if (ac && D) { fsr.col = new Set(ac.dataset.fdAllcol === "1" ? Object.values(D.notes).filter((x) => x.lv === 2 && x.parent).map((x) => x.parent) : []); return fsrRender(); }
       const rn = e.target.closest("[data-fd-sel-note]"); if (rn) { fsr.sel = { t: "note", n: rn.dataset.fdSelNote }; fsr.jump = !!rn.dataset.fdJump; return fsrRender(); }
+      const rg = e.target.closest("[data-fd-rg]"); if (rg) { fsr.rg = rg.dataset.fdRg; return fsrRender(); }
+      if (e.target.closest("[data-fd-pxclr]") && D) { const a = fsrPxAll(); delete a[D.id]; try { localStorage.setItem(FSR_PXKEY, JSON.stringify(a)); } catch (er) {} return fsrRender(); }
       const rr = e.target.closest("[data-fd-sel-ratio]"); if (rr) { fsr.sel = { t: "ratio", id: rr.dataset.fdSelRatio }; return fsrRender(); }
       const rw = e.target.closest("[data-fd-row]"); if (rw) { const [s, i] = rw.dataset.fdRow.split(":"); if (+i < 0) return; if (fsr.tab !== s) { fsr.tab = s; fsrSave(); } fsr.sel = { t: "row", s, i: +i }; fsrRender(); if (matchMedia("(max-width: 1023px)").matches && !rw.dataset.fdGo) $("fd-det").scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
+    root.addEventListener("change", (e) => { if (e.target.id === "fd-px") { const D = fsrD(), v = parseFloat(e.target.value); if (!D) return; const a = fsrPxAll(); if (v > 0) a[D.id] = v; else delete a[D.id]; try { localStorage.setItem(FSR_PXKEY, JSON.stringify(a)); } catch (er) {} fsrRender(); } });
     root.addEventListener("input", (e) => { if (e.target.id === "fd-q") { fsr.q = e.target.value; fsrNoteFilter(); } });
     root.addEventListener("keydown", (e) => { const nb = e.target.closest && e.target.closest(".fd-note"); if (nb && (e.key === "ArrowDown" || e.key === "ArrowUp")) { const all = [...document.querySelectorAll("#fd-left .fd-note")].filter((x) => x.offsetParent), i = all.indexOf(nb), t = all[i + (e.key === "ArrowDown" ? 1 : -1)]; if (t) { e.preventDefault(); t.focus(); } } if (e.target.dataset && e.target.dataset.fdTog !== undefined && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); } });
     root.addEventListener("keydown", (e) => { const r = e.target.closest("tr[data-fd-row], [role=button][data-fd-row]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
