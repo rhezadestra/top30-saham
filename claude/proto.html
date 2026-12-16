@@ -2177,16 +2177,12 @@ button.ow-tk { cursor: pointer; }
 .fd-err { margin: 10px 0 0; font-size: 12.5px; color: var(--badge-down-text); }
 .fd-btn.pri { background: var(--ow-grad); color: var(--surface); border-color: transparent; }
 .fd-rv { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.fd-mgb { border: 1px solid var(--ow-line); background: var(--ow-glass); }
-.fd-mgb:hover { background: var(--ow-glass-h); }
-#fd-mg .fd-rv-in { width: min(640px, 100%); }
-.fd-mgl { display: grid; gap: 10px; margin-top: 12px; }
-.fd-mgr { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ow-line); background: var(--ow-glass); }
-.fd-mgi { min-width: 0; flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; }
-.fd-mgi b { font: 800 15px var(--font-kpi); color: var(--navy); }
-.fd-mgi span { font-size: 12.5px; color: var(--navy); overflow-wrap: anywhere; }
-.fd-mgi small { font-size: 11.5px; color: var(--text); overflow-wrap: anywhere; }
-.fd-mga { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 700px) { .fd-srcw .ow-srcm { right: auto; left: 0; } }
+.fd-sq { display: inline-flex; align-items: center; gap: 4px; flex: none; margin-right: 6px; font-size: 12px; color: var(--navy); }
+.fd-sqb { all: unset; box-sizing: border-box; cursor: pointer; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--ow-line); color: var(--navy); margin-right: 6px; }
+.fd-sqb:hover { background: var(--ow-glass-h); }
+.fd-sqb.y { border-color: var(--badge-down-text); color: var(--badge-down-text); }
+.fd-sqb:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .fd-btn.dng { border-color: var(--badge-down-text); color: var(--badge-down-text); }
 .fd-rv-in { width: min(1100px, 100%); max-height: 100%; overflow: auto; padding: 20px 22px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-hover); box-sizing: border-box; }
 .fd-rv-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
@@ -2987,8 +2983,8 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       <div class="ow-hr">
         <label class="fd-pk glass"><span class="fd-pk-l">Emiten</span><select id="fd-tk" aria-label="Pilih emiten"></select></label>
         <label class="fd-pk glass"><span class="fd-pk-l">Periode</span><select id="fd-per" aria-label="Pilih periode"></select></label>
-        <label class="ow-imp fd-imp" title="Impor PDF laporan keuangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3.5V9h5.5M12 17.5v-6M9.5 14 12 11.5l2.5 2.5"/></svg><span>Import PDF</span><input type="file" id="fd-file" accept="application/pdf,.pdf" class="sr-only"></label>
-        <button type="button" class="ow-imp fd-mgb glass" data-fd-mg title="Lihat, tambah, dan hapus laporan yang diimpor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c0-1.4 3.6-2.5 8-2.5S20 5.6 20 7s-3.6 2.5-8 2.5S4 8.4 4 7z"/><path d="M4 7v5c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5V7M4 12v5c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-5"/></svg><span>Kelola data</span></button>
+        <div class="ow-srcw fd-srcw"><button type="button" class="ow-pill glass" id="fd-srcb" data-fd-mg aria-haspopup="listbox" aria-expanded="false" aria-controls="fd-srcm" title="Pilih sumber data"><i aria-hidden="true"></i><span class="t">Memuat data…</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ow-srcm" id="fd-srcm" role="listbox" aria-label="Sumber data" hidden></div></div>
+        <input type="file" id="fd-file" accept="application/pdf,.pdf" class="sr-only" tabindex="-1">
       </div>
     </header>
     <div class="fd-bar">
@@ -3015,7 +3011,6 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     </div>
     <div class="fd-imp-sheet glass" id="fd-imp" hidden role="dialog" aria-modal="false" aria-labelledby="fd-imp-h"></div>
     <div class="fd-rv" id="fd-rv" hidden></div>
-    <div class="fd-rv" id="fd-mg" hidden></div>
     <p class="fd-foot">Angka diambil dari teks PDF dan disimpan sebagai bilangan bulat rupiah (tanpa pembulatan). PDF dibaca di browser Anda dan tidak diunggah. Bahan analisis, bukan rekomendasi investasi.</p>
   </div>
 </main>
@@ -7450,16 +7445,20 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const fsrTbOut = (tb, f) => (tb && tb.length ? tb.map((t) => ({ c: t.cap || undefined, k: t.cols, p: t.page, r: t.rows.map((r) => ({ l: r.label, v: (r.v || []).map((z) => (z == null ? null : f ? f(z) : String(z))), p: r.page, y: Math.round(r.y || 0), h: r.head ? 1 : undefined })) })) : undefined);
   const fsrTbHtml = (N) => (N.tb || []).map((t) => '<div class="fd-mxc">' + esc(t.cap || "Tabel") + " <small>· hal. " + t.page + '</small></div><div class="fd-mxw"><table class="fd-mx"><thead><tr><th></th>' + t.cols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" + t.rows.map((r) => (r.head ? '<tr class="h"><td colspan="' + (t.cols.length + 1) + '">' + esc(r.label) + "</td></tr>" : '<tr class="' + (/^(total|jumlah|sub-?total)$/i.test(r.label) ? "t" : "") + '"><td>' + esc(r.label || "–") + "</td>" + t.cols.map((c, k) => "<td>" + (r.v[k] == null ? "" : r.v[k] === 0n ? "-" : fsrFull(r.v[k])) + "</td>").join("") + "</tr>")).join("") + "</tbody></table></div>").join("");
   function fsrManage() {
-    const box = $("fd-mg"); if (!box) return; if (!fsr.mgOpen) { box.hidden = true; return; }
-    const hid = fsrHideRead(), items = Object.values(fsr.lib).sort((a, b) => a.tk.localeCompare(b.tk) || b.date.localeCompare(a.date)), loc = fsrLocalRead(), nloc = Object.keys(loc).length, ask = fsr.mgAsk;
-    const hiddenB = (fsr.bund || []).filter((b) => hid.includes(b.id));
-    const row = (D) => { const isL = D.src === "local", on = ask === D.id; return '<div class="fd-mgr"><div class="fd-mgi"><b>' + esc(D.tk) + "</b><span>" + esc(D.name + " · " + fsrDLabel(D.date) + " · " + D.span) + "</span><small>" + esc((isL ? "Diimpor di browser ini" : "Data bawaan aplikasi") + " · " + (D.file || "")) + '</small></div><div class="fd-mga">' + (isL ? (on ? '<button type="button" class="fd-btn dng" data-fd-mgdel2="' + esc(D.id) + '">Ya, hapus</button><button type="button" class="fd-btn" data-fd-mgcancel>Batal</button>' : '<button type="button" class="fd-btn" data-fd-mgdel="' + esc(D.id) + '">Hapus</button>') : '<button type="button" class="fd-btn" data-fd-mghide="' + esc(D.id) + '" title="Disembunyikan hanya di browser ini; bisa ditampilkan lagi">Sembunyikan</button>') + "</div></div>"; };
-    box.innerHTML = '<div class="fd-rv-in glass" role="dialog" aria-modal="true" aria-labelledby="fd-mg-h"><div class="fd-h"><h2 id="fd-mg-h">Kelola data</h2><button type="button" class="fd-btn" data-fd-mgx>Tutup</button></div>' +
-      '<p class="fd-dk">Laporan yang Anda impor tersimpan hanya di browser ini. Menghapusnya tidak mengubah file PDF aslinya, dan Anda bisa mengimpor ulang kapan saja.</p>' +
-      '<div class="fd-mgl">' + (items.length ? items.map(row).join("") : '<p class="fd-dk">Belum ada laporan. Tekan Tambah data untuk mengimpor PDF.</p>') + "</div>" +
-      (hiddenB.length ? '<p class="fd-sec" style="margin:14px 0 0">Disembunyikan</p><div class="fd-mgl">' + hiddenB.map((b) => '<div class="fd-mgr"><div class="fd-mgi"><b>' + esc(b.tk) + "</b><span>" + esc(b.name + " · " + fsrDLabel(b.date)) + '</span></div><div class="fd-mga"><button type="button" class="fd-btn" data-fd-mgshow="' + esc(b.id) + '">Tampilkan</button></div></div>').join("") + "</div>" : "") +
-      '<div class="fd-rv-act"><button type="button" class="fd-btn pri" data-fd-mgadd>Tambah data (Import PDF)</button>' + (nloc > 1 ? (ask === "*" ? '<button type="button" class="fd-btn dng" data-fd-mgall2>Ya, hapus semua impor (' + nloc + ")</button>" + '<button type="button" class="fd-btn" data-fd-mgcancel>Batal</button>' : '<button type="button" class="fd-btn" data-fd-mgall>Hapus semua impor (' + nloc + ")</button>") : "") + "</div></div>";
-    box.hidden = false;
+    const pill = $("fd-srcb"), m = $("fd-srcm"); if (!pill || !m) return;
+    const D = fsrD(), hid = fsrHideRead(), ask = fsr.mgAsk;
+    pill.querySelector(".t").textContent = D ? D.tk + " · " + fsrDLabel(D.date) : "Belum ada data"; pill.setAttribute("aria-expanded", String(!!fsr.mgOpen));
+    if (!fsr.mgOpen) { m.hidden = true; return; }
+    const items = Object.values(fsr.lib).sort((a, b) => a.tk.localeCompare(b.tk) || b.date.localeCompare(a.date)), hiddenB = (fsr.bund || []).filter((x) => hid.includes(x.id));
+    const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    const row = (x) => { const isL = x.src === "local", on = D && x.id === D.id;
+      const act = ask === x.id ? '<span class="fd-sq">Hapus?<button type="button" class="fd-sqb y" data-fd-mgdel2="' + esc(x.id) + '">Ya</button><button type="button" class="fd-sqb" data-fd-mgcancel>Batal</button></span>'
+        : '<button type="button" class="ow-sod" ' + (isL ? 'data-fd-mgdel="' : 'data-fd-mghide="') + esc(x.id) + '" aria-label="' + (isL ? "Hapus laporan ini" : "Sembunyikan laporan ini") + '" title="' + (isL ? "Hapus dari browser ini" : "Sembunyikan (bisa ditampilkan lagi)") + '">' + X + "</button>";
+      return '<div class="ow-so' + (on ? " on" : "") + '" role="option" aria-selected="' + !!on + '"><button type="button" class="ow-sob" data-fd-pick="' + esc(x.id) + '"><span class="ck" aria-hidden="true">' + (on ? "✓" : "") + '</span><span class="tx"><b>' + esc(x.tk + " · " + fsrDLabel(x.date)) + "</b><small>" + esc(x.name + " · " + x.span + " · " + (isL ? (x.file || "Impor") : "Data bawaan")) + "</small></span></button>" + act + "</div>"; };
+    m.innerHTML = '<p class="ow-srct">Sumber data</p>' + (items.length ? items.map(row).join("") : '<p class="fd-dk" style="margin:4px 10px 8px">Belum ada laporan. Impor PDF untuk mulai.</p>') +
+      (hiddenB.length ? '<p class="ow-srct" style="margin-top:8px">Disembunyikan</p>' + hiddenB.map((x) => '<div class="ow-so"><span class="ow-sob" style="cursor:default"><span class="ck"></span><span class="tx"><b>' + esc(x.tk + " · " + fsrDLabel(x.date)) + '</b></span></span><button type="button" class="fd-sqb" data-fd-mgshow="' + esc(x.id) + '">Tampilkan</button></div>').join("") : "") +
+      '<button type="button" class="ow-soi" data-fd-mgadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Impor PDF laporan keuangan…</button>';
+    m.hidden = false;
   }
   async function fsrReload(keep) { fsr.st = "idle"; fsr.lib = {}; if (!keep) fsr.id = null; await fsrLoad(); fsrManage(); }
   function fsrGrow() { requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#fd-root [data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }))); }
@@ -7474,6 +7473,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     document.querySelectorAll("#fd-tabs [data-fd-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.fdTab === fsr.tab)));
     document.querySelectorAll("#fd-units [data-fd-u]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fdU === fsr.u)));
     $("fd-src").innerHTML = D ? "<span><b>" + esc(D.tk) + "</b></span><span>" + esc(D.name) + "</span><span>" + esc(fsrDLabel(D.date)) + "</span><span>" + esc(D.span) + "</span><span>" + esc(D.cur + (D.unit !== "1" ? " ×" + D.unit : "")) + '</span><span class="fd-tag ok">' + esc("PDF · " + D.pages + " hal.") + '</span><span class="fd-tag mut">' + esc(fsrL("Status audit") + ": " + fsrL(D.audit)) + "</span>" + (D.src === "local" ? '<span class="fd-tag mut">' + esc("Diimpor di browser ini") + '</span><button type="button" class="fd-lnk" data-fd-del>' + esc("Hapus impor") + "</button>" : "") : "";
+    fsrManage();
     $("fd-kpi").innerHTML = D ? '<div class="fd-kpis">' + fsrKpis(D) + "</div>" : "";
     $("fd-checks").innerHTML = fsrChecksHtml(D);
     const sy = window.scrollY, sc = (sel) => { const e = document.querySelector(sel); return e ? e.scrollTop : 0; }, ls0 = sc("#fd-left .fd-notes"), lt0 = sc("#fd-left .fd-tw"), same = fsr.drawn === fsr.tab + "|" + (D ? D.id : "");
@@ -7566,16 +7566,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const tg = e.target.closest("[data-fd-tog]"); if (tg) { e.stopPropagation(); fsr.col = fsr.col || new Set(); const k = tg.dataset.fdTog, off = !fsr.col.has(k); off ? fsr.col.add(k) : fsr.col.delete(k); tg.classList.toggle("off", off); document.querySelectorAll('#fd-left [data-fd-par="' + k + '"]').forEach((b) => b.classList.toggle("fd-hide", off)); return; }
       const ac = e.target.closest("[data-fd-allcol]"); if (ac && D) { fsr.col = new Set(ac.dataset.fdAllcol === "1" ? Object.values(D.notes).filter((x) => x.lv === 2 && x.parent).map((x) => x.parent) : []); return fsrRender(); }
       const rn = e.target.closest("[data-fd-sel-note]"); if (rn) { fsr.sel = { t: "note", n: rn.dataset.fdSelNote }; fsr.jump = !!rn.dataset.fdJump; return fsrRender(); }
-      if (e.target.closest("[data-fd-mg]")) { fsr.mgOpen = true; fsr.mgAsk = null; return fsrManage(); }
+      if (e.target.closest("[data-fd-mg]")) { fsr.mgOpen = !fsr.mgOpen; fsr.mgAsk = null; return fsrManage(); }
+      const pk = e.target.closest("[data-fd-pick]"); if (pk) { if (fsr.lib[pk.dataset.fdPick]) { fsr.id = pk.dataset.fdPick; fsrResetSel(); fsrSave(); } fsr.mgOpen = false; fsrRender(); return fsrManage(); }
       const mgd = e.target.closest("[data-fd-mgdel]"); if (mgd) { fsr.mgAsk = mgd.dataset.fdMgdel; return fsrManage(); }
-      if (e.target.closest("[data-fd-mgall]")) { fsr.mgAsk = "*"; return fsrManage(); }
       if (e.target.closest("[data-fd-mgcancel]")) { fsr.mgAsk = null; return fsrManage(); }
       const mgd2 = e.target.closest("[data-fd-mgdel2]"); if (mgd2) { const id = mgd2.dataset.fdMgdel2, loc = fsrLocalRead(); delete loc[id]; try { localStorage.setItem(FSR_LIBKEY, JSON.stringify(loc)); } catch (er) {} fsr.mgAsk = null; toast("Impor dihapus dari browser ini."); return fsrReload(fsr.id !== id).then(() => fsrRender()); }
-      if (e.target.closest("[data-fd-mgall2]")) { try { localStorage.setItem(FSR_LIBKEY, "{}"); } catch (er) {} fsr.mgAsk = null; toast("Semua impor dihapus dari browser ini."); return fsrReload(false).then(() => fsrRender()); }
       const mgh = e.target.closest("[data-fd-mghide]"); if (mgh) { fsrHideWrite([...new Set(fsrHideRead().concat([mgh.dataset.fdMghide]))]); return fsrReload(fsr.id !== mgh.dataset.fdMghide).then(() => fsrRender()); }
       const mgs = e.target.closest("[data-fd-mgshow]"); if (mgs) { fsrHideWrite(fsrHideRead().filter((x) => x !== mgs.dataset.fdMgshow)); return fsrReload(true).then(() => fsrRender()); }
       if (e.target.closest("[data-fd-mgadd]")) { fsr.mgOpen = false; fsrManage(); $("fd-file").click(); return; }
-      if (e.target.closest("[data-fd-mgx]") || e.target.id === "fd-mg") { fsr.mgOpen = false; fsr.mgAsk = null; return fsrManage(); }
       const rg = e.target.closest("[data-fd-rg]"); if (rg) { fsr.rg = rg.dataset.fdRg; return fsrRender(); }
       if (e.target.closest("[data-fd-pxclr]") && D) { const a = fsrPxAll(); delete a[D.id]; try { localStorage.setItem(FSR_PXKEY, JSON.stringify(a)); } catch (er) {} return fsrRender(); }
       const rr = e.target.closest("[data-fd-sel-ratio]"); if (rr) { fsr.sel = { t: "ratio", id: rr.dataset.fdSelRatio }; return fsrRender(); }
@@ -7588,6 +7586,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     $("fd-tabs").addEventListener("keydown", (e) => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const bs = [...document.querySelectorAll("#fd-tabs [data-fd-tab]")], i = bs.findIndex((b) => b.dataset.fdTab === fsr.tab), n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.click(); n.focus(); });
     $("fd-tk").addEventListener("change", (e) => { const x = Object.values(fsr.lib).filter((d) => d.tk === e.target.value).sort((a, b) => b.date.localeCompare(a.date))[0]; if (x) { fsr.id = x.id; fsrResetSel(); fsrSave(); fsrRender(); } });
     $("fd-per").addEventListener("change", (e) => { if (fsr.lib[e.target.value]) { fsr.id = e.target.value; fsrResetSel(); fsrSave(); fsrRender(); } });
+    document.addEventListener("click", (e) => { if (fsr.mgOpen && e.target.isConnected && !e.target.closest(".fd-srcw")) { fsr.mgOpen = false; fsr.mgAsk = null; fsrManage(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fsr.mgOpen) { fsr.mgOpen = false; fsr.mgAsk = null; fsrManage(); const b = $("fd-srcb"); if (b) b.focus(); } });
     $("fd-file").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) fsrImport(f); e.target.value = ""; });
     const rv = $("fd-rv");
     rv.addEventListener("click", (e) => {
