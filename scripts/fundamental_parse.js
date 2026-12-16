@@ -102,14 +102,14 @@
   function fsrNoteRows(pages, idx, n) {
     const h = idx[n]; if (!h) return null;
     const all = Object.values(idx).sort((a, b) => a.o - b.o), nx = all.find((x) => x.o > h.o && (h.lv === 1 ? x.lv === 1 : true));
-    const rows = [], tx = [];
+    const rows = [], tx = []; let cl = null;
     for (let pn = h.page; pn <= Math.min(h.page + 5, nx ? nx.page : h.page + 5); pn++) {
       const p = pages[pn - 1]; if (!p || p.kind !== "calk") break;
       const LS = fsrLines(p.items); let cc = null;
       LS.forEach((l) => {
         if (pn === h.page && l.y <= h.y) return; if (nx && pn === nx.page && l.y >= nx.y) return; if (l.y < 125 || l.y > p.h - 60) return;
         const hd = l.its.filter((i) => i.x > 150 && /(19|20)\d\d\s*\/?\s*$/.test(i.s.trim()) && /\d{1,2}\s+[A-Za-z]+\s+(19|20)\d\d|^(19|20)\d\d/.test(i.s.trim()));
-        if (hd.length >= 1 && hd.length <= 4 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && /\./.test(i.s))) { const xs = hd.map((i) => i.x + i.w / 2).sort((a, b) => a - b); if (!cc || hd.length >= 2 || Math.abs(xs[0] - cc[0]) > 5) cc = xs.slice(0, 2); return; }
+        if (hd.length >= 1 && hd.length <= 4 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && /\./.test(i.s))) { if (!cl) cl = hd.slice().sort((a, b) => a.x - b.x).slice(0, 2).map((i) => i.s.trim().replace(/\s*\/\s*$/, "").replace(/\s+/g, " ")); const xs = hd.map((i) => i.x + i.w / 2).sort((a, b) => a - b); if (!cc || hd.length >= 2 || Math.abs(xs[0] - cc[0]) > 5) cc = xs.slice(0, 2); return; }
         let nm, lb, vals = [];
         if (cc) {
           const lo = cc[0] - 75, hi = cc[cc.length - 1] + 45; let last = null;
@@ -128,7 +128,7 @@
       });
     }
     const tot = rows.filter((r) => /^(total|jumlah|neto|sub-?total)$/i.test(r.label)).pop() || null;
-    return { ...h, rows, total: tot, text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
+    return { ...h, rows, total: tot, cl, text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
   }
   function fsrParse(pages, file) {
     pages.forEach((p) => { const head = fsrLines(p.items).filter((l) => l.y < 130).map(fsrTxt).join(" "); p.kind = fsrKind(head); p.empty = !p.items.some((i) => i.s.trim()); });
