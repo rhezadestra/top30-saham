@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T16:00:36+07:00",
+ "updated": "2026-12-16T16:03:36+07:00",
  "window": {
-  "start": "2026-12-15T16:00:36+07:00",
-  "end": "2026-12-16T16:00:36+07:00",
+  "start": "2026-12-15T16:03:36+07:00",
+  "end": "2026-12-16T16:03:36+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,18 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 159,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 214
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 98
+   "items": 99
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 60,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -658,6 +658,43 @@
    ]
   },
   {
+   "id": "ee37266f8c2b",
+   "title": "Harga Minyak Melandai Diperkirakan Hingga Q1, Simak Prospek Saham MEDC dan ENRG",
+   "category": "Makro",
+   "tickers": [
+    "MEDC",
+    "ADRO"
+   ],
+   "summary": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T08:30:44+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR2xBNXAtaUdGZjFqbVRZcjJYbUIxcHNvc0dPQ0lhcXY0bVRIRlA2a1pWUUlRQWk5aFEyM2txb0phMTZmMTl4M0kwOVd6V0JyaGdFLWczcVViVld1WnZMSWE0NTR4cnRKa1lubkFURE5DQXRQZ1ZfV2g5ZVMwNmZ5N21JbXp2akdOSE5UaHpFLWtaWnFGMU93SzRBbWpfLVBJTWJzZnRUMk5oNUFHOWdZczZ3?oc=5",
+     "title": "Harga Minyak Melandai Diperkirakan Hingga Q1, Simak Prospek Saham MEDC dan ENRG"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-16T13:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWEhfU082NVBTRkNvOGt5Y1pHY0FzQkdaTGtmZDN4aF9qU2dYQTVzaE9UekIxV1laaGN3Wkp4bldIWFliWmlWUXJoZmcxRi13OV8wdzVFMTdnOGxfeVJ6dzhNOUoxcEhNY2FhRG5VWkVZSTZvZDByT2JsU2pvWVpRVTdUck5STkh0?oc=5",
+     "title": "Adu Tahan MEDC, ENRG & ELSA saat Minyak Bergejolak"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mirae-asset-bedah-prospek-medc-enrg-elsa-hingga-adro-di-tengah-penurunan-harga-minyak",
+     "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOREFsdVRZeDhKQzQzMGdkaDBuRjNnTDdXUGFnVWVYS0JIcmM2cnhINXF3ajdYNlZpSDBMOXZkSVRpUTh2b2tzdWN6LVJlNFluUVFTdnIzdXE5cHQwNUp5d3oxVVFaMUZTRkhwOUdGeV8wNmI0WC1melU0NEtCVEljT21zb2Y1aGZQRzZPZFpjNkpBZHMwcndFdUt5eHdTQlh5c2s5aGNELVpEczZLZ2VrdHNkR2hVcnJUa1VYQnpRNkhhd9IBxwFBVV95cUxNdjlmWjN4LU1pRXMtS2l3SlIxVGtMVnNlUnhRb0lYOElSd215NW10NlZQbWw3anJqZ2Jwa1Myc1dUblZ2aEFLdHk2Rm1IWlpNN1drU2RsQzFVWC1sekhNRko3Mkh1a1E2ejltU0JsbEozMkxHOFZjb2RDUXd3U09GUWRra3JOMHJCM1pDa1NidU9Vb0JNdHFaUGMyQU9rc1pvUk9iR0ktaXhSVmVsME1SaFdNd3VFNWdVT1MyU28wcWpaZ09hVHFr?oc=5",
+     "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
+    }
+   ]
+  },
+  {
    "id": "743593a858ea",
    "title": "SMBC Indonesia Gelar RUPSLB Januari 2027, Minta Restu Delisting",
    "category": "Aksi korporasi",
@@ -717,37 +754,6 @@
    ]
   },
   {
-   "id": "ee37266f8c2b",
-   "title": "Harga Minyak Melandai Diperkirakan Hingga Q1, Simak Prospek Saham MEDC dan ENRG",
-   "category": "Makro",
-   "tickers": [
-    "MEDC",
-    "ADRO"
-   ],
-   "summary": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T08:30:44+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR2xBNXAtaUdGZjFqbVRZcjJYbUIxcHNvc0dPQ0lhcXY0bVRIRlA2a1pWUUlRQWk5aFEyM2txb0phMTZmMTl4M0kwOVd6V0JyaGdFLWczcVViVld1WnZMSWE0NTR4cnRKa1lubkFURE5DQXRQZ1ZfV2g5ZVMwNmZ5N21JbXp2akdOSE5UaHpFLWtaWnFGMU93SzRBbWpfLVBJTWJzZnRUMk5oNUFHOWdZczZ3?oc=5",
-     "title": "Harga Minyak Melandai Diperkirakan Hingga Q1, Simak Prospek Saham MEDC dan ENRG"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T13:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWEhfU082NVBTRkNvOGt5Y1pHY0FzQkdaTGtmZDN4aF9qU2dYQTVzaE9UekIxV1laaGN3Wkp4bldIWFliWmlWUXJoZmcxRi13OV8wdzVFMTdnOGxfeVJ6dzhNOUoxcEhNY2FhRG5VWkVZSTZvZDByT2JsU2pvWVpRVTdUck5STkh0?oc=5",
-     "title": "Adu Tahan MEDC, ENRG & ELSA saat Minyak Bergejolak"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T15:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mirae-asset-bedah-prospek-medc-enrg-elsa-hingga-adro-di-tengah-penurunan-harga-minyak",
-     "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
-    }
-   ]
-  },
-  {
    "id": "13219b777a59",
    "title": "Harga Batu Bara Acuan Menguat Jelang Akhir 2026, Naik 35,38 Persen Jadi USD136,48 per Ton",
    "category": "Makro",
@@ -784,6 +790,36 @@
      "time": "2026-12-16T10:23:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTHVfYnlmVk1Nc1o5VThOT3lySXVzbUJTUHY1YzNYQ3BkaXdON0ZpTUtyX1gyajRjMW4xTmRyd1FOVko3aTZCYl96aUxEQzc2SWhhRjZDZk4ySFlGd0VreFFKLW1zMzBHYnZFT0stZTltb0ZTb191T0FRRE9UOGJQajRxa0pxYldIajIyWWM0M2lLNk9tWmxqR3o5N1NZbWZ1aEHSAacBQVVfeXFMTVZVSFZIdHNRMVFkV0VPWGxKeWdBNUVfcFVxaFVDLUVCUkp0TXE3RTI3M2FleDBIaHAtbnJudW4xMXlQdkpwa2haZk9xY2NTaTFza3FYWUViUFc0b0tudlpqYnpUNFYxVHVlRjdUcERvaFlXbG1uSmZpaVA3TVpTNUM0ZE90b044eGVtZjd5ZVRUOUtQdmVxZFVQeUpzVEdkc0kxbW9jQ2c?oc=5",
      "title": "Harga Batu Bara di Kisaran Level Tertinggi Lebih dari 3 Tahun"
+    }
+   ]
+  },
+  {
+   "id": "65a1c026a535",
+   "title": "LPIN Tebar Dividen Interim Jumbo, Yield Tembus 15 Persen",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "LPIN"
+   ],
+   "summary": "PT Multi Prima Sejahtera Tbk (LPIN) berencana membagikan dividen interim jumbo kepada pemegang saham pada akhir tahun. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:22:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/lpin-tebar-dividen-interim-jumbo-yield-tembus-15-persen",
+     "title": "LPIN Tebar Dividen Interim Jumbo, Yield Tembus 15 Persen"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:22:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUzNBNDNxNVJXOGI4ZzJxa1hFRmRDWU90VXRtakZ0Vk1RaXU5UzNYaHFhZi1Eb2ZfSW96eV83RTljVnlYUzRJbTBIT2JwXzlGUThUQ1pmWXRCLXROMXBsVmtRTGQ4YXpSbFhJeWRhd1BFQ2RTZVpITHpxcGtjSkRWQXoxWlZEdGlIT29YU1FzdmpPZldreU9yTFdR0gGfAUFVX3lxTE5rQXNKVkNMU3ZTNGF4cTZxMlVzOHFtRWxGb2VQMDFHWGlkM21fNGRKaWwyQ0RpTVBMLTJaWi1NLTFGY2tTNjhlRkd5QmZrVFZESTFkWk51VWZ0UDc1Zm5LWkFQYXl5elZYOGVhb1Z4ZEZhR1R4eWw1ckRlZ2ctU3laX0R0RDllNnpLQ3NONDJSbnkyRENjaTVHSEFfUmIyWQ?oc=5",
+     "title": "LPIN Tebar Dividen Interim Jumbo, Yield Tembus 15 Persen"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-16T15:49:23+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeWZVUnJ0SWpPdTQ4TDVTNFVXMjZOT2pqOFRZLXBwNVBReldMdFlaWFltWEphVUJXZW0tR1gxazZCQ1p2Zi12T1EwaWlvU3ZOcUYxbXFXNlY2TmRBWHJlelpHa1Exd1BiV0lkVE9YMkxOaG1OUWF1SGg2MkI4aW1vT0FVUVczenUyT1FFdm9YWUFVUGNGam9ob3B3?oc=5",
+     "title": "Emiten Grup Lippo Tebar Dividen Interim, Yield 14%, PBV Cuma 0,5"
     }
    ]
   },
@@ -988,30 +1024,6 @@
      "time": "2026-12-16T14:25:11+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcnhNOHVzZFdyaWxtWTVWZC1qMmtKcW5tRzJ0RmdBcGo1ejAwbjNHXzBXT2FUV1hBX0ZyMHA4MUxRb0VNQlBlTzVjUElWclRjUXNBTUg5RGtrMkpuLU5NZUV6ckxVYXU4WEtjdTRBY0o1STVEU1hXOWVFdGpCaG5QUDFnbEJOMm42ZllWR0ZTNTNnQV9zZndEeDhfaUhlUdIBlwFBVV95cUxQVGxPRXZEUE9nLU4yaC1tc1lBUTVQV2pMWHRvbXpFb0JJVkNIWk95bkJqOVVUcElJMURxdFNnTGtFN19acThVdmxQRHRQc3NuS2FSVGxhVE1ybXd5V2FKbk5oRUFld0VyRWdHRUxoMXRiX1RVN1ppR1hPbExrZFFaeDUxNVJfbWRyZi1YQklLNHNiWHotR3hr?oc=5",
      "title": "Bank Indonesia Naikkan BI-Rate Jadi 6,25% pada RDG Desember 2026"
-    }
-   ]
-  },
-  {
-   "id": "65a1c026a535",
-   "title": "LPIN Tebar Dividen Interim Jumbo, Yield Tembus 15 Persen",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "LPIN"
-   ],
-   "summary": "PT Multi Prima Sejahtera Tbk (LPIN) berencana membagikan dividen interim jumbo kepada pemegang saham pada akhir tahun. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T15:22:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/lpin-tebar-dividen-interim-jumbo-yield-tembus-15-persen",
-     "title": "LPIN Tebar Dividen Interim Jumbo, Yield Tembus 15 Persen"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T15:49:23+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeWZVUnJ0SWpPdTQ4TDVTNFVXMjZOT2pqOFRZLXBwNVBReldMdFlaWFltWEphVUJXZW0tR1gxazZCQ1p2Zi12T1EwaWlvU3ZOcUYxbXFXNlY2TmRBWHJlelpHa1Exd1BiV0lkVE9YMkxOaG1OUWF1SGg2MkI4aW1vT0FVUVczenUyT1FFdm9YWUFVUGNGam9ob3B3?oc=5",
-     "title": "Emiten Grup Lippo Tebar Dividen Interim, Yield 14%, PBV Cuma 0,5"
     }
    ]
   },
@@ -1450,6 +1462,28 @@
    ]
   },
   {
+   "id": "76d150d9d31c",
+   "title": "Imbal Hasil Obligasi Pemerintah Tembus 8,13 Persen, Tertinggi dalam Enam Tahun",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Imbal Hasil Obligasi Pemerintah Tembus 8,13 Persen, Tertinggi dalam Enam Tahun. (Foto:",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:28:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/imbal-hasil-obligasi-pemerintah-tembus-813-persen-tertinggi-dalam-enam-tahun",
+     "title": "Imbal Hasil Obligasi Pemerintah Tembus 8,13 Persen, Tertinggi dalam Enam Tahun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:28:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZFNGaHFoWVhzXzM3TmloQTFvWjRNZGJILWFqNnkzRVFVMEhGMWxibkZDSzcxWjNaTWxFSVhlV3RtNVhqUGVfOGhCWTQxTmpMRENqVEVEMVo3bWhvMkcwS29lY0xZLWNGQ3hFelZwUjdVQVE2Zk5qN1Rwa256RVRrWGU4eDRXZzI3Tlo2RmtsY21IcWR3RWRnM0Z6dkNBemVuUUV2c3d4MXNIbUt3cFRFNlExMnhzd9IBuwFBVV95cUxPTTJHb0E3NGo1U0d6M2RyZzQxWHdYa0xVY05XdnpDbWRRSTVqNm9FSzMzQ1ZKUVlHb3RNZ0twZjlBSW9TREVMSlBYdUIwSXBxdnN6V29VUGVNS0QzQ0cwaTRLTl9DdjV2UHZUQ1RGX29qSFVURXFWdUg5TTMzLWxKVjI2bExqUzlJd0ZNRmxYeWVDQjFCWlVybm9JSUF6bER4VzNDdVVCSFhKaHF1a1V2YW1nSDAyMDF0X3NB?oc=5",
+     "title": "Imbal Hasil Obligasi Pemerintah Tembus 8,13 Persen, Tertinggi dalam Enam Tahun"
+    }
+   ]
+  },
+  {
    "id": "ced4c873f9fa",
    "title": "Express (TAXI) Kantongi Kontrak Sewa Kendaraan hingga 2031",
    "category": "Aksi korporasi",
@@ -1713,28 +1747,6 @@
    ]
   },
   {
-   "id": "e1d56bfce4ee",
-   "title": "Margin Bunga Bank Terancam Susut, Ekonom Proyeksikan NIM Turun ke 4,05%-4,25% di 2027",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T16:01:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdDVGc0EtMERBT0ZhdV9PNkpzSzdmcS1YSnctN2M0Uk5LWXZxdVFJRkVBRWZDcS1rRlIwRlotbGVGS2E4dVJfQTVacmpRWVRNUU5hVkt6d3I5UVVvY1RadEpvS3BUS29Nb0R2TzVha1g1MlM3YUd4bGI3UUY1bWhPZUpqVGRldUc2SHV2Q3MxcUM2empTUXhQRlU3Q3FLNjlrV2t2V0JhZS03WHlTTDQzU05IX0Q2Z9IBrwFBVV95cUxPNFNCR21WZFR6SUI1eUlnVHFxOVRGRGNVcmgtQ1Q5QXpsNnp0ZVdrU0QtbHA0azl2WW5FeWo0YzB0SlNFMVY2ODlGZ1pFakJmWDY2dk1LREtKcFZFZjhBRUJwci1Pd2tEWXBqRjZuZUR4dmhpU2UzUzJSXzJHaFBQZTIxazd1MHV2dkN2ME90YXpPLThLcGhyZU1yT055NlZYY1hGbHJrWmNlUHh2U2pr?oc=5",
-     "title": "Margin Bunga Bank Terancam Susut, Ekonom Proyeksikan NIM Turun ke 4,05%-4,25% di 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T16:01:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdDVGc0EtMERBT0ZhdV9PNkpzSzdmcS1YSnctN2M0Uk5LWXZxdVFJRkVBRWZDcS1rRlIwRlotbGVGS2E4dVJfQTVacmpRWVRNUU5hVkt6d3I5UVVvY1RadEpvS3BUS29Nb0R2TzVha1g1MlM3YUd4bGI3UUY1bWhPZUpqVGRldUc2SHV2Q3MxcUM2empTUXhQRlU3Q3FLNjlrV2t2V0JhZS03WHlTTDQzU05IX0Q2Zw?oc=5",
-     "title": "Margin Bunga Bank Terancam Susut, Ekonom Proyeksikan NIM Turun ke 4,05%-4,25% di 2027"
-    }
-   ]
-  },
-  {
    "id": "ba0764895398",
    "title": "Harga Minyak Turun, Ini Peluang dan Risiko ke Saham Energi dan Komoditas",
    "category": "Makro",
@@ -1945,22 +1957,6 @@
      "time": "2026-12-16T15:55:26+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261216150136-17-794797/bank-putar-otak-lepas-status-hsc-siapkan-divestasi-hingga-konsolidasi",
      "title": "Bank Putar Otak Lepas Status HSC, Siapkan Divestasi hingga Konsolidasi"
-    }
-   ]
-  },
-  {
-   "id": "76d150d9d31c",
-   "title": "Imbal Hasil Obligasi Pemerintah Tembus 8,13 Persen, Tertinggi dalam Enam Tahun",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Imbal Hasil Obligasi Pemerintah Tembus 8,13 Persen, Tertinggi dalam Enam Tahun. (Foto:",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T15:28:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/imbal-hasil-obligasi-pemerintah-tembus-813-persen-tertinggi-dalam-enam-tahun",
-     "title": "Imbal Hasil Obligasi Pemerintah Tembus 8,13 Persen, Tertinggi dalam Enam Tahun"
     }
    ]
   },
@@ -3445,24 +3441,6 @@
    ]
   },
   {
-   "id": "3861c492d134",
-   "title": "BSI (BRIS) Siapkan Kebutuhan Uang Tunai Rp16,9 Triliun",
-   "category": "Kinerja",
-   "tickers": [
-    "BRIS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T16:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR3Ribzl3LVZmTWM2bHVnbVBRczh2MTU2UnVSTzNDeGZTYnNVUlVxdVhGZDdIaEZ6UVl2RUdFR2lRZWYxWUV5ZGUxUmtoSEpJMzFSM0F4M3A4OGR0cHA0dy0xMTZYUUZka05Gc2FaQ2xzaHk3ek45N0xnb1RVRUltaTBBZEJhV1h4bFkySy1xdw?oc=5",
-     "title": "BSI (BRIS) Siapkan Kebutuhan Uang Tunai Rp16,9 Triliun"
-    }
-   ]
-  },
-  {
    "id": "5852df35bfd0",
    "title": "Ekonom: Kenaikan BBM Bisa Hemat APBN Rp100T, Tapi Inflasi Meroket",
    "category": "Makro",
@@ -4295,6 +4273,38 @@
      "time": "2026-12-16T05:54:24+07:00",
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObENkWndUQ0pqR24xNFpuOVAyM1lxYUpvN3gySmlzNjh3SUlzVEo4eUVDRE9QS0EweXR3cGNnNVV6ZS1NenhoVUNtNTFQckd2eWVWTm4yY1NmUUl0Q2NMUnJJd1pSYmJwQVh4dk5zMWt2a1BTYm9jWUhpMmY3MzRnNW9UM2p5OHc?oc=5",
      "title": "Grup Bakrie Ancang-ancang demi Proyek Danantara"
+    }
+   ]
+  },
+  {
+   "id": "93c83001be9f",
+   "title": "Rasio Utang Luar Negeri Bank Dilonggarkan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T05:51:54+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1QWG1xdmdXeG4zSmgxR19VVm94a3hiVF9FLXBBUnh1UDZtTk90NHVhV2lqZUt5NTB6ZWx2QXdfdGZua040a0hBRjhnR3Y0dGY1NWwtYkZSdWRPUEg3YnpyZG84YUxlbEpJRVRuTQ?oc=5",
+     "title": "Rasio Utang Luar Negeri Bank Dilonggarkan"
+    }
+   ]
+  },
+  {
+   "id": "e19d58b190ba",
+   "title": "Bank Optimalkan Agen di Libur Akhir Tahun",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T05:25:59+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd2pud2Q0Sl9FTFVmdk5mdEYyV0wzOF9JSUdSTW0wMGZBY04tdUNwWG1zbG5mQlN6N0ViR2RLcS1QZ0prR2xYa2VfaWhjRlZGaUx3WU1aQ0E2VzJNVG1YOFlhWXhqdzNtajZSWFU1MnRzdmRPSHVVXzIxSWtsZGpOYQ?oc=5",
+     "title": "Bank Optimalkan Agen di Libur Akhir Tahun"
     }
    ]
   }
