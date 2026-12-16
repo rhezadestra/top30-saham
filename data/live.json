@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T17:55:59+07:00",
+ "updated": "2026-12-16T17:58:59+07:00",
  "window": {
-  "start": "2026-12-15T17:55:59+07:00",
-  "end": "2026-12-16T17:55:59+07:00",
+  "start": "2026-12-15T17:58:59+07:00",
+  "end": "2026-12-16T17:58:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 213
+   "items": 158,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 112
+   "items": 114
   },
   "Investor.id": {
    "via": "google",
-   "items": 171
+   "items": 172
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -737,6 +740,42 @@
    ]
   },
   {
+   "id": "5b39ad9c8a1f",
+   "title": "Ekspansi STS Muara Jawa, Emiten Haji Isam (TEBE) Bidik Pendapatan Rp1,3 Triliun",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "TEBE"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T16:35:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdjkzX25lM3M4cUtiQ2hHd3NQdEJUZ2JkNi0wTDVvN0Y1elVtRW55b1A3NzBhSmh3UGxxZ2h3SlU0ck1QZzRsV2RpeVJvU29zelVJWFAtdmhHOHE2SkpaWmZENWdjTkZjR0VId1FMMk90eGhsdFBZbWpXbW5YZXpsWjdqYWNBeFktZEU5YnRlYjhZcS1sbm9FNnUwODJPQnFzbUNrUTZMczZCNFh3MV9sRFhsVVMtOU95S3BJVFRJVEZ2aHVhd2c?oc=5",
+     "title": "Ekspansi STS Muara Jawa, Emiten Haji Isam (TEBE) Bidik Pendapatan Rp1,3 Triliun"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T16:42:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPR2NwZHlvd3dCOXdjZzluQ1ZMNWZzLWs3RE9WWjlLTUVXTl9uYzZYd2R5ZkVEUTQ3V3cwU3ZqaGJOa2dKVm9ZcFpvcTN0aldrdXk0VmpVekRnVy1Sa1NSdkxyZzd1Q0tSX3VCNHRyYnRXUG95cVF1N2ZuUE9aWVJIeEVqVDRVNmE2ZURnRGJjaC1YUzdqUDUtMVhmdV9Zc3lrdFFFcHoyVnhCMWZoaFVwUlctb9IBqwFBVV95cUxQaEprcmdFNFpORGkyZVo4dUR3d0N6MnAwb1g4bUxVYVFORnVMLUh6VlNCOTBvemhaYzNmMVVWQkNKOFJJY3NXMXhna1MxVkJBU2g0RmtJN0J2aUpWTzNHWDZwS2ZCT3p3WkhwaUllWUpnTTUxbm9WM2Z4ZzVtc3ZfZ3dhUEtqNXRnb2kzM3ZYWHRqRWUyLUtnR1htWTVBbnR0NVBSVmptSTRzM0k?oc=5",
+     "title": "Ekspansi, Emiten Afiliasi Haji Isam Ini Incar Pendapatan Rp 1,3 Triliun di 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T16:42:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPR2NwZHlvd3dCOXdjZzluQ1ZMNWZzLWs3RE9WWjlLTUVXTl9uYzZYd2R5ZkVEUTQ3V3cwU3ZqaGJOa2dKVm9ZcFpvcTN0aldrdXk0VmpVekRnVy1Sa1NSdkxyZzd1Q0tSX3VCNHRyYnRXUG95cVF1N2ZuUE9aWVJIeEVqVDRVNmE2ZURnRGJjaC1YUzdqUDUtMVhmdV9Zc3lrdFFFcHoyVnhCMWZoaFVwUlctbw?oc=5",
+     "title": "Ekspansi, Emiten Afiliasi Haji Isam Ini Incar Pendapatan Rp 1,3 Triliun di 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T17:44:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMnp6dVZHQzZVQ1NPaXd3Y2kwdVBwZFpqVWpWNHVaYlhKcXJ1dEEyWGdXTDNuQlJHbjAzVXptR2xORU9kdWFudXRxbC03TkpRRWZEMWloOUp2OFRkZWoxbGlkM1U5VlJlTTlibnVlcFB5Zm9zOTNNbjNoeVctczZJTGVNS3BidXFLd3RyanZadDRDYXhBdFd1N0tCQ3FDVFJLVkROWW1iOGxSeERMaVdWaFZzbnROajVtQnd0VtIBtAFBVV95cUxPbjhJdXRLVXk0LW8zUHFJZjVmbk1KdThyRWE1Zk9XMjFZYUJmMmhUYzY2Ui1UYUlDNGE1YnJ3SHNxSkUxVHJtcTZLelVsQ1RJSkFaQ2NJeHFaM1VLdDN1LXNtSGljT2E4ZnZUZEpoMjBzOFNlSk9DV3ppUzdCU0dZdlpBLUdlRS1CbmVCbjRDcE9UMDZqOVRETE1sZmhiNDhCWGM3YU5Cb2MtR1AwMXlIbnN1Mkw?oc=5",
+     "title": "STS Muara Jawa Ditargetkan Operasi Kuartal II-2027, TEBE Belum Kantongi Kontrak Klien"
+    }
+   ]
+  },
+  {
    "id": "d7474c9f2c8c",
    "title": "Waskita Karya (WSKT) Targetkan Kontrak Baru Rp14,5 Triliun di 2027",
    "category": "Aksi korporasi",
@@ -769,36 +808,6 @@
      "time": "2026-12-16T09:38:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZUNGZGFoUS1Icms1a2RmMlg0UGlwQjNwdjNyTFJFeWg4ZTFZdzhfVkp5aGh6ZzVhMDk5RHBMQXZQZFZJTU1wNU5KZ3Y3UDNqY2NXTkhaT2lLYlI3RVkyOTNfZ1VleDNkS3Qxa3d4OV85TUdyQThIUmFoZWRXTVVwVGxpV3BYVG1tN1dTaVpCWmpaU3lWSEUwRS03MVBRNXRIUVlxZGtjOGk2Z9IBogFBVV95cUxQMjlaOG9ILU1wVmc1VXhhQUQ5VWxHbVc1Y1Z3T1JjTl9hejdYMDBwSUpjZWQydHpxU3JoOW9nV0JLaHFKTEIyM3hNTkNrRmZycE43VW93Q21YeGRKd3RTOUMzRDhYdGNrOTFtdkFpTGR5UjVaZ3JaYzFlWElIRGt6cXg0ejBhZ19uWGNZekxpd1lXcHhGSFZiT0pvUkpHejZJQVE?oc=5",
      "title": "Waskita Karya (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027"
-    }
-   ]
-  },
-  {
-   "id": "5b39ad9c8a1f",
-   "title": "Ekspansi STS Muara Jawa, Emiten Haji Isam (TEBE) Bidik Pendapatan Rp1,3 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TEBE"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-16T16:35:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdjkzX25lM3M4cUtiQ2hHd3NQdEJUZ2JkNi0wTDVvN0Y1elVtRW55b1A3NzBhSmh3UGxxZ2h3SlU0ck1QZzRsV2RpeVJvU29zelVJWFAtdmhHOHE2SkpaWmZENWdjTkZjR0VId1FMMk90eGhsdFBZbWpXbW5YZXpsWjdqYWNBeFktZEU5YnRlYjhZcS1sbm9FNnUwODJPQnFzbUNrUTZMczZCNFh3MV9sRFhsVVMtOU95S3BJVFRJVEZ2aHVhd2c?oc=5",
-     "title": "Ekspansi STS Muara Jawa, Emiten Haji Isam (TEBE) Bidik Pendapatan Rp1,3 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T16:42:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPR2NwZHlvd3dCOXdjZzluQ1ZMNWZzLWs3RE9WWjlLTUVXTl9uYzZYd2R5ZkVEUTQ3V3cwU3ZqaGJOa2dKVm9ZcFpvcTN0aldrdXk0VmpVekRnVy1Sa1NSdkxyZzd1Q0tSX3VCNHRyYnRXUG95cVF1N2ZuUE9aWVJIeEVqVDRVNmE2ZURnRGJjaC1YUzdqUDUtMVhmdV9Zc3lrdFFFcHoyVnhCMWZoaFVwUlctb9IBqwFBVV95cUxQaEprcmdFNFpORGkyZVo4dUR3d0N6MnAwb1g4bUxVYVFORnVMLUh6VlNCOTBvemhaYzNmMVVWQkNKOFJJY3NXMXhna1MxVkJBU2g0RmtJN0J2aUpWTzNHWDZwS2ZCT3p3WkhwaUllWUpnTTUxbm9WM2Z4ZzVtc3ZfZ3dhUEtqNXRnb2kzM3ZYWHRqRWUyLUtnR1htWTVBbnR0NVBSVmptSTRzM0k?oc=5",
-     "title": "Ekspansi, Emiten Afiliasi Haji Isam Ini Incar Pendapatan Rp 1,3 Triliun di 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T16:42:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPR2NwZHlvd3dCOXdjZzluQ1ZMNWZzLWs3RE9WWjlLTUVXTl9uYzZYd2R5ZkVEUTQ3V3cwU3ZqaGJOa2dKVm9ZcFpvcTN0aldrdXk0VmpVekRnVy1Sa1NSdkxyZzd1Q0tSX3VCNHRyYnRXUG95cVF1N2ZuUE9aWVJIeEVqVDRVNmE2ZURnRGJjaC1YUzdqUDUtMVhmdV9Zc3lrdFFFcHoyVnhCMWZoaFVwUlctbw?oc=5",
-     "title": "Ekspansi, Emiten Afiliasi Haji Isam Ini Incar Pendapatan Rp 1,3 Triliun di 2027"
     }
    ]
   },
@@ -2665,6 +2674,22 @@
    ]
   },
   {
+   "id": "b70946645769",
+   "title": "Antisipasi Volatilitas Pasar, MSIG Life Alihkan Aset ke Instrumen Pendapatan Tetap",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T17:34:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNT1J6YmZlT1M2S3FpeDFkX0tzMFFaYkYycWZrZk1IdjF2ZTB5U2Y1TXFWUU9vTi1wTDlHN3Q0RHNpSXdMbUdaeEU3YlUyS1lfbEdPYTh2RWpDa0NZNkxvRFVSYjJsU2R3Z1duZDBRZHpyY0ZOb01VUlhKbDUwcDc0QXR0UWxQTEN0cFRtVUNxRDBXbzN4aU9GcHlYRHpiaTFNdUtjWWpSY19sczE3aWJoLUxmVlY4X2_SAbABQVVfeXFMT1NobWxGaXp4TzIwbnVtYzcyamtROUdva0d4Y3hpZ2FDeURtbTJEaXU4bGJhRTdialA3UjZKekdQUUpuUy1yRVY1YlNsZDhic1BiWkVhV1hGUzVpZnd0M3VKYVdHdkEyYzhMVnJ2cENEVlNDQnRYcXA5NDlONE5WZjRjWGdIT0Mzck1CUTd3NExLMVVBMzF3UEtkY2pxVFFTRzdOakM3TmJOeE1rVjFhX0Y?oc=5",
+     "title": "Antisipasi Volatilitas Pasar, MSIG Life Alihkan Aset ke Instrumen Pendapatan Tetap"
+    }
+   ]
+  },
+  {
    "id": "13d8b79e7498",
    "title": "Kredit Bank Woori Saudara (SDRA) Turun, NPL Melonjak Hampir Dua Kali Lipat",
    "category": "Kinerja",
@@ -3422,6 +3447,38 @@
      "time": "2026-12-15T18:10:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQeDZ3V1Z3eWVENktaU1l0Sl96Ykc4TGc2ajIxcHhGUnNVT2V2eDhkZjJzZlIwYkFaUHRQVmlheWY2NnVUSVBTbTdGcHRRVUlXSGI2VXl4TS1yaUNUY0VSdExGZFc1aGVvWW5QMmZKblJycWVrNnhPWnFlRjJ4NUxIS3FzcTF6SVF5djJfWXFtc1M2RnNXcl9hb25TNUVrc3F4b19QcGtRQWRDaldlSU5rSXJ6SVc2M0E1dG9MaG5mT0c1aTQ?oc=5",
      "title": "Semen Baturaja (SMBR) Targetkan Pasok 550.000 Ton Semen ke Proyek Pemerintah"
+    }
+   ]
+  },
+  {
+   "id": "57d5065420b0",
+   "title": "Bank BJB Raih Penghargaan Tertinggi BUMD Awards 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T17:55:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUGpoUzE0WUNudGtLWFJkbWpMNzlxT0M1RjJZd1lBVEgya2QwNWFaYXVUUkk0MlpNNklnbE5Helg5UVJtbUFSLXF1ZEYwLW1rUHVaakwzY1Jid1FIX2dzNHdWaEk1YndHSFpFWTY5UXFvY2FTWjFDTzBBS3g3S1hyYmdYRTMyd0haODZrS2xvMWdJWDVGX0wwV21iYU9ObWxrNjMydmxtMXVPUQ?oc=5",
+     "title": "Bank BJB Raih Penghargaan Tertinggi BUMD Awards 2026"
+    }
+   ]
+  },
+  {
+   "id": "390c026761b4",
+   "title": "Harga Minyak Bergejolak, Ini Saham Migas yang Relatif Tahan Tekanan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T17:51:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUTZVME5YLS1FV3VKZlRacFlyZnhpTEpmSjhjVi1HSGktX05sWkhfLXc4SERBQTVEWk5tM1lqYnNTUW94ODNSdmg2WkRGOGd5Y0VqaXdiendKX2lyZk1aUnE1NktXLUJZMEdrbndwckhCS2luQXhzanotSDhlQ2RzWFZQSzBqRG9lVkRuQl9WSWRqUm5ubTVtR0lKZ01yRk5EWWtfNtIBnAFBVV95cUxPRkJncGRYelRQOF9MMzV6WGdXOHFXOVpVdm5HbEtlSDRXU0RUT2lSbFc2bVFnSE1RRXBsdTlkbWpUd1o4aHROV0czdFNLRjQ1anZnM0UwS05FM2QwMjVQSExmbWZvSmx4WVdncU5JUnhWQlZEelZVekphUFpvVUdCRmp6QWZKdzdZNEtaclZjY2F3d0d1LXlFZ0NBWEE?oc=5",
+     "title": "Harga Minyak Bergejolak, Ini Saham Migas yang Relatif Tahan Tekanan"
     }
    ]
   },
@@ -4228,54 +4285,6 @@
      "time": "2026-12-16T10:21:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOV21JUVdiRDltVDlHSDZPeHV1MFl2bmgxWHZkSms1Y2VVRVpNeFc4b3hnVnA3NktPb3ZraHprZWRIc25NWWNxZEllUjk3aVFMQWVHcHRqRFk3c1k2aFFPWjJJNTN4RWU2MlJFRU95T1RZUGc3V2hzNmtycEhfWk1Scy05N2JtNjctejVySG1fdGU4RTFlRXFTajcwN09ja1EzdDRuNTVpZVRzV2R4U19CZDRQb0hWX3AtYlRtYmxzcEJ1a21KN3k0dk1EQWk?oc=5",
      "title": "RI Teken Amandemen Perjanjian Dagang dengan AS usai Tarif Diusulkan Tertinggi 18%"
-    }
-   ]
-  },
-  {
-   "id": "d0b04415d856",
-   "title": "Saham-Saham Ini Tahan Banting, Ada FILM dan NETV",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T10:09:27+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPX1BGcWRCT3Y5ZVd2SjdwZDFlTUFKdTUwUU8xS0o0OWVVZHZaNmVhQ1U2NEpEc2tqTlpNS3Z0WDFDMkFNVkJ5VGFyTDhyUHJvUDQyXzZBeU5FT1dqc3hWZ1Rqa29Hd0tIMHlFZG9yQ1NLcjJYcFhuV0paOExZTEwxWlZud24yZDA?oc=5",
-     "title": "Saham-Saham Ini Tahan Banting, Ada FILM dan NETV"
-    }
-   ]
-  },
-  {
-   "id": "619b7e9737b6",
-   "title": "Jelang Pengumuman RDG Desember, Ekonom Sarankan BI Pertahankan BI Rate 6%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T09:35:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNFFrdlJXdTZuR0dfTHZEWVp0N3RaaUxFdWZGRHRWd3otOWotTE5XaXV5QzFqdnozcGJ0anVxNC02VzdVcnRMRzBuTC1fQTNZQ1h6c2liT0tlZGFaWGQ5aXF3R1c0ek02YW1kbmlHX0hnVUd2TVp1UUNfbzlGdDBPMW4xSEZyRDM0RmVkcW1sVFFYajZWNTFHT2lkOG4tazRFZzR2V2Z3eFlVQdIBowFBVV95cUxQQjRRMWNERnQ4VnlYSXBzT2llUVpWWjAtS3NpbzJwX2d6cWxJaVNVTjd0TER0MWFSM3lvSzQyNmM4ZDBHamxTNV9IekozLS05b3ZpQ1pKX2FMTmh2dWh2bEM1NE5ISS1nLVM4c2wxSWdBVGcwWTVIckduUV9LVTZxeUN6UnFlcVVrTDFCTExqWFY2N2QwaWZoUldlT0QwM0VCWHpv?oc=5",
-     "title": "Jelang Pengumuman RDG Desember, Ekonom Sarankan BI Pertahankan BI Rate 6%"
-    }
-   ]
-  },
-  {
-   "id": "f299d1fbe4b2",
-   "title": "Warning! Likuiditas Ketat Ancam Bank di 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kepala Ekonom Bank Syariah Indonesia, Banjaran Indrastomo, memprediksi likuiditas perbankan akan ketat hingga 2027",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T09:30:01+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216085901-17-794612/warning-likuiditas-ketat-ancam-bank-di-2027",
-     "title": "Warning! Likuiditas Ketat Ancam Bank di 2027"
     }
    ]
   }
