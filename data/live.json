@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T04:37:04+07:00",
+ "updated": "2026-12-17T04:40:05+07:00",
  "window": {
-  "start": "2026-12-16T04:37:04+07:00",
-  "end": "2026-12-17T04:37:04+07:00",
+  "start": "2026-12-16T04:40:05+07:00",
+  "end": "2026-12-17T04:40:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -48,8 +48,11 @@
    "items": 75
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 63,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,7 +60,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 157
+   "items": 77,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1287,6 +1293,34 @@
    ]
   },
   {
+   "id": "c7269093c6f4",
+   "title": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027. (Foto: AP)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T16:12:00+07:00",
+     "url": "https://www.idxchannel.com/economics/goldman-sachs-prediksi-the-fed-kembali-naikkan-suku-bunga-pada-januari-2027",
+     "title": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T16:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVnhfUHFUUlppV3kyazNFZEdNZHlURk9tZmYtSi15OUgyb24tRDZwUnFkSWt3c3Rxc3ZsdVc0SzJhM0lQazF6SnM2TlFva0ozUHZkcTZVejZObVpianJQUWx3bjF4ZTRIX1BhN2g2X3lacnRnR2ZkdmpNb21WUmZ5XzNRMHFLc093V0djZGg0YmhsQ2dtS1FMbmZmeWRfclNyYk54blU2bVN0RXN3bGdYOHlB0gG3AUFVX3lxTFBBM0NLNXZNdU9jWFNfdXlSa1NYT21NU2ZyQVBsNTRncTFPc0UtbXAxR3lqUFZ3Z2dTSU1qMnhLTy1JbVBORG4zRWdkTEVsSE9SdFZVbUNHSEpsdjlRcGE5LUM4UFNzcUVzdHBCdEtVUFI5cUJVX0F0V3JVRTBDNzZCRlY2TEx3eVNNQ1F1Skd6QkVqOHVMcUpoTnBvdk1UcFdQdGxydURINTlEN1FZeGNScngxWWJ1SQ?oc=5",
+     "title": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T16:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObUNoQ0o3RnJITjBybkZrWEdFRVVjOGdkYWR1cXFKQkxpRndJcEpMTVdGMldOcklpSkczX0JKemI3bE4wXzBOYlQ4RnVHQ09BYXBvU2lhbHoyX0VpQ2tOQ1doVk9tekVucGwtUzU2R2hyT295TXJpMER2NHhJNWJMdVVabGhhaXVwNkxEM3B6aThxX0lQamhJOXRxU3IwdkVIaFBWVE5wYW1QX181bzh1Q0FMNmXSAbcBQVVfeXFMUEEzQ0s1dk11T2NYU191eVJrU1hPbU1TZnJBUGw1NGdxMU9zRS1tcDFHeWpQVndnZ1NJTWoyeEtPLUltUE5EbjNFZ2RMRWxIT1J0VlVtQ0dISmx2OVFwYTktQzhQU3NxRXN0cEJ0S1VQUjlxQlVfQXRXclVFMEM3NkJGVjZMTHd5U01DUXVKR3pCRWo4dUxxSmhOcG92TVRwV1B0bHJ1REg1OUQ3UVl4Y1JyeDFZYnVJ?oc=5",
+     "title": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027"
+    }
+   ]
+  },
+  {
    "id": "cae96c3896cd",
    "title": "Peluang Saham IDX30 saat Pasar Lesu",
    "category": "Makro",
@@ -1732,28 +1766,6 @@
      "time": "2026-12-16T16:19:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcFI4TzVOdl9BSVBVQlhpaTM2VzJyem9DZUNHV0ZXWU1UUXF5VDFrWDB3TU94dzhhNG1NS1hxMG1VN1lWVW5pTmNpWnNuTjZiZGV2NXhHeHRucHZnMTk1N2JoNFNfdHFxOUZsVGZhYm9nRzFFaXZpTlFWejM3WXFQQklpeHJOc1hnelRBMGVrd2I4S3E0dTFLRXgwTVd0SFlBQ2NYOVlxY180alRROENlcS1GYlE2cFNETzVJd1dRQjJWRVnSAcYBQVVfeXFMUHhrcHpBZ3l3ZlV3cm1NRkhnemtpbHVXY2dnaGxQVTYwNllZTUM3OE1uODV2QXl0U2JIMXhsYUozLVJxUzBVYzVQdi1jUFdxS3ltT3ZZYXBqVEUtZUhTdkxtczBYOXYtVGxTb2IxclZ5QzRlRkJ3WFViMzBaOXJONnBWb09nNlNBSGV1WjRFQW16R25qQkpzYUQtMzVrTjNWLVV3M055N2ctc2hOZTdKRzF3YVJDMXVlbDRDUUlfWEtwMk5aMUt3?oc=5",
      "title": "Pemerintah Kucurkan Rp883,37 Miliar untuk Diskon Tarif Transportasi selama Libur Nataru"
-    }
-   ]
-  },
-  {
-   "id": "c7269093c6f4",
-   "title": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027. (Foto: AP)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T16:12:00+07:00",
-     "url": "https://www.idxchannel.com/economics/goldman-sachs-prediksi-the-fed-kembali-naikkan-suku-bunga-pada-januari-2027",
-     "title": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T16:12:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVnhfUHFUUlppV3kyazNFZEdNZHlURk9tZmYtSi15OUgyb24tRDZwUnFkSWt3c3Rxc3ZsdVc0SzJhM0lQazF6SnM2TlFva0ozUHZkcTZVejZObVpianJQUWx3bjF4ZTRIX1BhN2g2X3lacnRnR2ZkdmpNb21WUmZ5XzNRMHFLc093V0djZGg0YmhsQ2dtS1FMbmZmeWRfclNyYk54blU2bVN0RXN3bGdYOHlB0gG3AUFVX3lxTFBBM0NLNXZNdU9jWFNfdXlSa1NYT21NU2ZyQVBsNTRncTFPc0UtbXAxR3lqUFZ3Z2dTSU1qMnhLTy1JbVBORG4zRWdkTEVsSE9SdFZVbUNHSEpsdjlRcGE5LUM4UFNzcUVzdHBCdEtVUFI5cUJVX0F0V3JVRTBDNzZCRlY2TEx3eVNNQ1F1Skd6QkVqOHVMcUpoTnBvdk1UcFdQdGxydURINTlEN1FZeGNScngxWWJ1SQ?oc=5",
-     "title": "Goldman Sachs Prediksi The Fed Kembali Naikkan Suku Bunga pada Januari 2027"
     }
    ]
   },
