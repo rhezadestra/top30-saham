@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T07:42:08+07:00",
+ "updated": "2026-12-16T07:45:08+07:00",
  "window": {
-  "start": "2026-12-15T07:42:08+07:00",
-  "end": "2026-12-16T07:42:08+07:00",
+  "start": "2026-12-15T07:45:08+07:00",
+  "end": "2026-12-16T07:45:08+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 202
+   "items": 203
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 55
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 68,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 127
+   "items": 126
   },
   "Investor.id": {
    "via": "google",
-   "items": 172
+   "items": 173
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -273,8 +276,66 @@
  },
  "topics": [
   {
-   "id": "22d20ad9fc22",
-   "title": "ANDA Siap Melantai di Bursa Hari Ini",
+   "id": "77372e72cf1c",
+   "title": "Transaksi Bursa Saham Sepi, BEI Kumpulkan Masukan dari Sekuritas hingga Influencer",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Bursa Efek Indonesia (BEI) mencari masukan untuk mengatasi lesunya perdagangan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T11:03:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSmUyT2IxYWp2aG9KS1NueVNSaElZSmp6XzQ3MjBXdmFwUHNuM1hNTWFScmJ1dU5ZY21jSFhiZ2luUDFxWi0yYkdxTkhZNld3VFFCUEl2V2o4empfcGhPWGxGOWtaXzF4OWdZalg2U1JFV191X1pVbmJ5MEhGZUtjTEFsTGVPR1NVbnlCWHFQbHFPT2x1QXplell2MTVWZE00dmtPeW1rTG42SFFsRVVyMkc0Rnl4QWY30gGwAUFVX3lxTFBZcnNmcWlJV0pPb1JzOEJTcmcwNUxvcWtDZUhDZ0lMYl9KbUdQQzZSaWYyckx5ekozcVc2SHFpSHliV0dwWG1BWHJCbXcyd29KMGozQkk1cjd2Z19HQzNVeEl5c1BpWVVWc1YzMVhxd2tYbmxNNF81Y3l6bEVBYWlNTkZhUGhUeTVhTnJHVUxHaUI2Zng0eHpBdWt1TWx1U1pBOVF3Nlh2b0hhcXQ3dUY4?oc=5",
+     "title": "Transaksi Bursa Saham Sepi, BEI Kumpulkan Masukan dari Sekuritas hingga Influencer"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-15T11:58:02+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261215113501-17-794294/transaksi-saham-sepi-bei-minta-masukan-sekuritas-hingga-influencer",
+     "title": "Transaksi Saham Sepi, BEI Minta Masukan Sekuritas hingga Influencer"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-15T11:58:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZUFqS2trcVlQd2RxNGg5X3g2ZlBTN3BxZjdGTDVRMW52bjVSMEtuWF9OUmN2YWJnYnV3LTV4SFVPV0dTWmgxNkFGUVR4ajBDNVRoZllVbDQ4MVp2UEQxS2ptR3Zjb0RHcW43NGJ4eHJVM3plNnIxcVlFaktwZWJpSm9fWE02aFU5eEHSAYIBQVVfeXFMTklhZnlWUTNkYUIydTlES09aLUFJTHBFN0Y4MUdUb3MxZHhzdlY1NVNFUjRvNG5KemVRa3F1eHVaWGhtb1JZY0FhcjllZHNGdy1YcEtBbkVXemRIbi1hajM1NllXOW1pOEdOOTdWMEg1UGZkcWk5SmtLLWdrYWpEUjFfdw?oc=5",
+     "title": "BEI Ungkap Penyebab Transaksi Bursa Saham Sepi"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-15T12:43:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdTFYMVV6X29ZS1MyZlRhakpXX2o4UElia0tLUHJsRTdxMHpJMHBzd0RBQlo1U0J4elpKcnV2RGFmRzlqOFQ0eU1jVkdPVmRxOGJiamVnQ21sWmhBVUhTcG8yR1g1eHB2RXZQOUNYandqVXFycWVzLVRJU2pJdzFuSjZCc1U5UGV4YjRwaHhsaFJPUldQZC1TLTZEOHFHTXk1RFJ6Tzlub3ZxQWdXbWRRVkFEOGYxQQ?oc=5",
+     "title": "Transaksi Saham Sepi, BEI Cari Masukan Sekuritas hingga Influencer"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T13:02:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bei-ungkap-beragam-penyebab-penurunan-transaksi-harian-di-bursa",
+     "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T13:02:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bei-ungkap-beragam-penyebab-penurunan-transaksi-harian-di-bursa-1",
+     "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-15T13:02:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGNROW05Sl9WY29zSjhLdUpGeXQxenZUMFlSTUtlUkNDVHlwTG0wajhneDRGNHRWX2kxWWpGSU90U1dMU0NnNEZIVWZXYThvS2kwSmsyRHJGY0dVWnROcF9zSjZrZzV5NFV4NmV1V0RGWEpWRjhCNDJ1S3lSUWxld2JGVEE2SldHN1BXWmVURWR3bHd4MVBnQktQVU5ES1RZdHZ3Vm1BOW1ad9IBrAFBVV95cUxON1pFSm9YU05yLXBSUWlSbXQxZ3ExME1jZDZGV0d1N1V1RHFQVTk4VUxGTVp4MmZKNjFNVl83VG4xZElpajBzZDJxNF9LN0NYd252WFdEMHJSQUlfckF0UXczaGVrY1JDdVVUeGJMQ0l3SXNweF81Y1dxMG9sYXZyQnB3bVhNZmxwbUdnQWF2Q2hkLXBXbm92OG5hQkhXaG45ZXAzZTNIZFhtbmM5?oc=5",
+     "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-15T13:30:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130713/bei-bertemu-influencer-saat-transaksi-saham-sepi",
+     "title": "BEI Bertemu Influencer Saat Transaksi Saham Sepi"
+    }
+   ]
+  },
+  {
+   "id": "05ca9a6d285c",
+   "title": "Resmi Melantai di Bursa, Saham Andalan Artha (ANDA) Naik 34,39%",
    "category": "Aksi korporasi",
    "tickers": [
     "ANDA"
@@ -282,12 +343,6 @@
    "summary": "PT Andalan Artha Primanusa Tbk (ANDA) resmi melantai di BEI dengan harga saham Rp254, naik 34,39% saat pembukaan.",
    "summaryFrom": "CNBC Indonesia",
    "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T07:44:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5KRUdIQzN4NDdJS1NtM3dIcXRwek80RmhzQU1vN0t2MzFCb1V5OEV1azJUeDdhSmwxeWVoWXVTT2RkNUtNRmtZMU1rYVRsaUFONVpob1R5RFhwOHd6UW9rbldZOWFXU3F1LXhiN2xST0pRcVNaMExnTFdR?oc=5",
-     "title": "ANDA Siap Melantai di Bursa Hari Ini"
-    },
     {
      "media": "CNBC Indonesia",
      "time": "2026-12-15T09:09:38+07:00",
@@ -353,64 +408,6 @@
      "time": "2026-12-15T18:24:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZTk3RlVwemtYcnZaRTNsRUQ5TVJjZFJ6X1ZtaEwyakNsTnNicU1kU01nSk02NHJtN2lHRHMxV0xDV3pkWTJaU18zbDVkNm9vVHNKbl9XaW0tTHFhUHRaQV9LSWZ3eWxhTUxpb1BDdmUwYk9UVG8xaFA0VGNNVndDV1JJc2hDY1ZoYnlseXp0MXo2blhsSWFkemxIMDJNQ1I0QTNmLUFRbmdIUFR0YWkyZFNFNXZZa2x0RW9KM0s2b2VzV3hCaHfSAcsBQVVfeXFMTUVZaUp5ZE1HWHJ5SDIzc25pN0JIZEdnZFRNTHVzeFZaa1JuNlVubzFESDFXcDFleWVSUXd5Rk11Nllpb09kNlBLbFhtZXUzVWpzMmhjcXdESDAtN2FHUUZKblBsOG5uSDlTZW5wd3A4WkFpTnJxdnBwWWZWemdaTkNBNjJKUDl5NkxPMF9DaTYtU2I0RXRFQWNScFZLZ3h4QzRRTm1IVVRDeXZEc1JXRVJXYXBVOEIyU2JGQ2tZaEhsSmhDcFNfMEhfNHc?oc=5",
      "title": "Usai IPO, Andalan Artha (ANDA) Bidik Diversifikasi Komoditas dan Tambah Operasional Tambang"
-    }
-   ]
-  },
-  {
-   "id": "77372e72cf1c",
-   "title": "Transaksi Bursa Saham Sepi, BEI Kumpulkan Masukan dari Sekuritas hingga Influencer",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Bursa Efek Indonesia (BEI) mencari masukan untuk mengatasi lesunya perdagangan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T11:03:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSmUyT2IxYWp2aG9KS1NueVNSaElZSmp6XzQ3MjBXdmFwUHNuM1hNTWFScmJ1dU5ZY21jSFhiZ2luUDFxWi0yYkdxTkhZNld3VFFCUEl2V2o4empfcGhPWGxGOWtaXzF4OWdZalg2U1JFV191X1pVbmJ5MEhGZUtjTEFsTGVPR1NVbnlCWHFQbHFPT2x1QXplell2MTVWZE00dmtPeW1rTG42SFFsRVVyMkc0Rnl4QWY30gGwAUFVX3lxTFBZcnNmcWlJV0pPb1JzOEJTcmcwNUxvcWtDZUhDZ0lMYl9KbUdQQzZSaWYyckx5ekozcVc2SHFpSHliV0dwWG1BWHJCbXcyd29KMGozQkk1cjd2Z19HQzNVeEl5c1BpWVVWc1YzMVhxd2tYbmxNNF81Y3l6bEVBYWlNTkZhUGhUeTVhTnJHVUxHaUI2Zng0eHpBdWt1TWx1U1pBOVF3Nlh2b0hhcXQ3dUY4?oc=5",
-     "title": "Transaksi Bursa Saham Sepi, BEI Kumpulkan Masukan dari Sekuritas hingga Influencer"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-15T11:58:02+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261215113501-17-794294/transaksi-saham-sepi-bei-minta-masukan-sekuritas-hingga-influencer",
-     "title": "Transaksi Saham Sepi, BEI Minta Masukan Sekuritas hingga Influencer"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-15T11:58:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZUFqS2trcVlQd2RxNGg5X3g2ZlBTN3BxZjdGTDVRMW52bjVSMEtuWF9OUmN2YWJnYnV3LTV4SFVPV0dTWmgxNkFGUVR4ajBDNVRoZllVbDQ4MVp2UEQxS2ptR3Zjb0RHcW43NGJ4eHJVM3plNnIxcVlFaktwZWJpSm9fWE02aFU5eEHSAYIBQVVfeXFMTklhZnlWUTNkYUIydTlES09aLUFJTHBFN0Y4MUdUb3MxZHhzdlY1NVNFUjRvNG5KemVRa3F1eHVaWGhtb1JZY0FhcjllZHNGdy1YcEtBbkVXemRIbi1hajM1NllXOW1pOEdOOTdWMEg1UGZkcWk5SmtLLWdrYWpEUjFfdw?oc=5",
-     "title": "BEI Ungkap Penyebab Transaksi Bursa Saham Sepi"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-15T12:43:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdTFYMVV6X29ZS1MyZlRhakpXX2o4UElia0tLUHJsRTdxMHpJMHBzd0RBQlo1U0J4elpKcnV2RGFmRzlqOFQ0eU1jVkdPVmRxOGJiamVnQ21sWmhBVUhTcG8yR1g1eHB2RXZQOUNYandqVXFycWVzLVRJU2pJdzFuSjZCc1U5UGV4YjRwaHhsaFJPUldQZC1TLTZEOHFHTXk1RFJ6Tzlub3ZxQWdXbWRRVkFEOGYxQQ?oc=5",
-     "title": "Transaksi Saham Sepi, BEI Cari Masukan Sekuritas hingga Influencer"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T13:02:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-ungkap-beragam-penyebab-penurunan-transaksi-harian-di-bursa",
-     "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T13:02:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-ungkap-beragam-penyebab-penurunan-transaksi-harian-di-bursa-1",
-     "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T13:02:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGNROW05Sl9WY29zSjhLdUpGeXQxenZUMFlSTUtlUkNDVHlwTG0wajhneDRGNHRWX2kxWWpGSU90U1dMU0NnNEZIVWZXYThvS2kwSmsyRHJGY0dVWnROcF9zSjZrZzV5NFV4NmV1V0RGWEpWRjhCNDJ1S3lSUWxld2JGVEE2SldHN1BXWmVURWR3bHd4MVBnQktQVU5ES1RZdHZ3Vm1BOW1ad9IBrAFBVV95cUxON1pFSm9YU05yLXBSUWlSbXQxZ3ExME1jZDZGV0d1N1V1RHFQVTk4VUxGTVp4MmZKNjFNVl83VG4xZElpajBzZDJxNF9LN0NYd252WFdEMHJSQUlfckF0UXczaGVrY1JDdVVUeGJMQ0l3SXNweF81Y1dxMG9sYXZyQnB3bVhNZmxwbUdnQWF2Q2hkLXBXbm92OG5hQkhXaG45ZXAzZTNIZFhtbmM5?oc=5",
-     "title": "BEI Ungkap Beragam Penyebab Penurunan Transaksi Harian di Bursa"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T13:30:21+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130713/bei-bertemu-influencer-saat-transaksi-saham-sepi",
-     "title": "BEI Bertemu Influencer Saat Transaksi Saham Sepi"
     }
    ]
   },
@@ -1402,6 +1399,30 @@
    ]
   },
   {
+   "id": "ecc658d82915",
+   "title": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBCA"
+   ],
+   "summary": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T07:18:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tiga-emiten-cairkan-dividen-hari-ini-terbesar-bbca-rp35-per-saham",
+     "title": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T07:18:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWjVfTzkzaE40c0ZyeWNjSEYtUC1EOFdRWlV3dnQ1b3cwdmhScnVtdW5pNTF1ck81bVBQamViNndXWnBldDlyOVprdGdiYmUyOVFvbHFpQ01CWXlYRXRBOWwzWGlpRnlkLUg2ZzlGcjh4NlVIcGN0bTFVUTh3MEpvbWtnTUlGSHZ6SlpzWmVNeGhLNkpjOW5FdlBPaEZRWkxDbGVjRmRWa9IBrAFBVV95cUxQTFZZSUJ5b1NONDdBeHpXZUx4c0lXZ3hUSjV4eFg1dnNIaGVNd3AzU0h6ejlMZjkxdEppWktMT1N2cVZTSHg1cVJhcmZLeE1XRFFmdFliaXhzZ1ZIMXc2b0t6R2NXY0RMdFk2MEF3emNEM3Bud2ZYRGlkYzFxTFdKRVlrbko0TjQ4em1LdDhIUl9ibWkwNkdrNm81LXg5UkpGOW1RWWFyVGp2cFlr?oc=5",
+     "title": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham"
+    }
+   ]
+  },
+  {
    "id": "04327d5cfb82",
    "title": "Prodia Widyahusada (PRDA) Eksekusi Stock Split, Ini Jadwal Pelaksanaannya",
    "category": "Aksi korporasi",
@@ -1983,24 +2004,6 @@
      "time": "2026-12-16T07:32:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcnZMWUNENEhHLTlZWFlVNEpUNHhDTEZFQ0xpSkR0NDh2UGZOVmdyT1VnUi1Vc0JOTTNaWXJURmp0cjR2N0R3SGVNaXRUVng3bjQwUzJ0MUVzLW1CU0ktb2NEUENaNmhLVGxmQTV3OXpkRnptWGNGMlk4ZFhIeDNNZmZLQW1ZVXpqRG5wZUd5enh0bFN2Tmh6Nk9wRFY5OGdQ?oc=5",
      "title": "Saham Diskon Emiten Grup Djarum Kasih Dividen, Kesempatan Terakhir"
-    }
-   ]
-  },
-  {
-   "id": "ecc658d82915",
-   "title": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BBCA"
-   ],
-   "summary": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T07:18:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tiga-emiten-cairkan-dividen-hari-ini-terbesar-bbca-rp35-per-saham",
-     "title": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham"
     }
    ]
   },
@@ -3503,6 +3506,22 @@
    ]
   },
   {
+   "id": "3f739ed42905",
+   "title": "Terbongkar Alasan Defisit APBN 2027 Ditetapkan 2,4%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-15T19:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYW16VTl3VW5FZ2xpaDlSamt0QkdWcWJiS2doQWRNd1RpbS10WXIzRGFBSXRJd3ZyUUhfbTZMU3pueW1WWlVHUGNoOFB2Y1RuOE1yanB0V1p0Ymg2UzJBQUE3alFSME1DQmwyNUU2cmowbzdDdkFHd1M4MUNFMHVDSjAwcXY3cnhDX0pYeUVaeEtFNDg?oc=5",
+     "title": "Terbongkar Alasan Defisit APBN 2027 Ditetapkan 2,4%"
+    }
+   ]
+  },
+  {
    "id": "6baa569d70d9",
    "title": "Xi Jinping Akui Perdagangan Global Tak Seimbang, Sebut Tarif Bukan Solusi",
    "category": "Makro",
@@ -4285,22 +4304,6 @@
      "time": "2026-12-15T10:22:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBwQU05QTN6V3pXbkdFM2ZldEFFQU5xX0pHLUNwNEsyWUZ1U2huSmZzakc5SHZkTWNsMUpxTlFLcFRNWlZ6TEpDOXpGOEJfdEVSRGtoREJLMzVuUmhoNE9rZlR2UnN1ZGlpR2NUR3BtczU?oc=5",
      "title": "Saham Bank Besar Tak Berkutik"
-    }
-   ]
-  },
-  {
-   "id": "5fc8df4e7f8b",
-   "title": "Warga Lokal Didorong Punya Saham Tambang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-15T10:08:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZnQ5bVpqNnRTYWlTTVBtSWh4dWpDaDBQd291cEJjNmJ2VGV6UXdEMUVtZ0FVVng4aUFpUDFOLWJ1TTh5a1dpdENMVlpIRURmNWoyNlUya0piX3JUN2NvcmxXRERjYUs0ZXdWX2dDVzJiN09zMjF6U0ljUmlJOFNCdQ?oc=5",
-     "title": "Warga Lokal Didorong Punya Saham Tambang"
     }
    ]
   }
