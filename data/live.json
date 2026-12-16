@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T20:57:54+07:00",
+ "updated": "2026-12-16T21:00:55+07:00",
  "window": {
-  "start": "2026-12-15T20:57:54+07:00",
-  "end": "2026-12-16T20:57:54+07:00",
+  "start": "2026-12-15T21:00:55+07:00",
+  "end": "2026-12-16T21:00:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 225
+   "items": 224
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 111
+   "items": 47,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 68,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1649,28 +1656,6 @@
      "time": "2026-12-16T07:43:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOeHhtZ2xWaHZVam5YWHRCTnIzcy1OYkZ1ZjZfVHlLYTZaTnk3eVRvRC1TV0k1RGtPWmpHaGF1UFpVUXJpU2REU3hXOXhwenFOYnlESWtFeUozbm1WU0l2QU5TOWpwS3ZjQUhzWTl4SnN3MnJLRC1zeW5rNk5jS29OSjdUaHU5REdXUjNnV2FZNlplVWRRM3NsaU5tTEV4c3l4bU9NV0VINzI2dmcyYWVWYXo0YThQRzFmazk4eUVn0gHDAUFVX3lxTE02Skw3WncxdzVQYll4VVdxbFlyX3kxVTNqbjBoT2FLM29MV0d6V1NPaXJfbl8zS2FiNS1KTGZfRUlyX3phcXplc1g0YThXbEFFVjRxYUhwTzdUSk1pdGNGY0FLeU1QbHE2anJMMHJMN0ZPZnhobV81Ulh6LWoxLVpfa2xXZG1UOUg0ZkVKTmxrRURtOHUyTFVzX0pIcE5SNHhoZVd0NzRCVWg4blI2WXM2cVRrRmxRTHF5RS1jMnVFbHJfWQ?oc=5",
      "title": "PGEO dan PLN Dirikan Dua Joint Venture Kembangkan PLTP Ulubelu dan Lahendong 45 MW"
-    }
-   ]
-  },
-  {
-   "id": "4d4c0b4139b3",
-   "title": "Produksi Tembus 2,87 Juta Ton, RI Akhirnya Swasembada Gula Konsumsi",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Produksi Tembus 2,87 Juta Ton, RI Akhirnya Swasembada Gula Konsumsi. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T21:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/produksi-tembus-287-juta-ton-ri-akhirnya-swasembada-gula-konsumsi",
-     "title": "Produksi Tembus 2,87 Juta Ton, RI Akhirnya Swasembada Gula Konsumsi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-15T21:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUGl2QTFVUXpEUGhTSE9maU5YOGhpeEdnUm9LTkFRQ2ppT05kaC1GYjBoUTF5Sm1pZ0pyYS1JWFAwUmQ1YjJyeXJnYklCTDRTbXJFTlQ1bVZwMnFBZHZ3VzN0UVBFMUVRNU9QR2xWZDdQYTJ6ZzVvQVNBX3RMOWhjczFTSkx5b0VmdEw4TUVjdlFueHpxVlRxeEZoMERZb1c3U0Yxd9IBqgFBVV95cUxOSVJ3aERzM19ramFONTZJMWdSLUZPUGR0XzFSX3VPdnVIdjFrZ0syTUg5MERtTnlGN2lMd1RDRUN0Mmk5NzFZTjV4b1hid1NQMHR1WThOYmVUakpTSTlrdGFXd2k0Z3dOWVdfNzg2NWNsVm93eVVFbldLRmRSd1ZxcmZzWG9PUEFPZ2tic0xZWUd5RnVEN0ZvLWdOQ0tRWlJiem1MU2lScGxBUQ?oc=5",
-     "title": "Produksi Tembus 2,87 Juta Ton, RI Akhirnya Swasembada Gula Konsumsi"
     }
    ]
   },
@@ -3289,22 +3274,6 @@
    ]
   },
   {
-   "id": "66f58591bb48",
-   "title": "Produksi Minyak Venezuela Capai 1,3 Juta Bph, Terbesar sejak 2019",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Produksi minyak Venezuela terus meningkat mencapai level yang belum pernah tercatat sejak 2019.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T21:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130782/produksi-minyak-venezuela-capai-1-3-juta-bph-terbesar-sejak-2019",
-     "title": "Produksi Minyak Venezuela Capai 1,3 Juta Bph, Terbesar sejak 2019"
-    }
-   ]
-  },
-  {
    "id": "b33ee9d4cc32",
    "title": "Private Equity China Masuk Erablue (ERAA)",
    "category": "Makro",
@@ -4219,6 +4188,40 @@
      "time": "2026-12-16T13:38:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZEh1X0hnMUU3NUktc3NQQ0NrbDFZWk9ZRmR0c0I0cm5ka2dSRi01ZEpkLV9HY0o1SUdGY1NuUnNSMXRzYmVkYl9QS0FROFRkaUd1OGpGV2s1R2prLXBVNlRfb2F6aVlHLVB4ckNIU0FCR1dLVmwwS1E4ZlFqbWJFLXdzZHdpUEJpbWVyS19FZkx3cUVYdnozdVByN1FJM080SkNuenQ5bjNlMEZ6RE10azkxa9IBrAFBVV95cUxOLVNPR1ZyeHMybWdTWEhGSWZHeFlsaEkxdmw4d3FhYUIzRDlJSmNYMHI4WjJKS3FqU2YyZks2ZE83TFYtblhnY2owTE9OTUVQTmF4dVpsMl9HdVhjcGUwZG1UeVRUT3p5MEVkanI4WEZPUnd1OWVvcTRfd3Y5SFhMMmE0bzROX3RiZjdueDJTWGthOXdNUWl5S2FaT05oOHVCWkpqZDY3QkNQaUdp?oc=5",
      "title": "Kopi Wamena Bidik Potensi Pasar Rp 20 Triliun, BUMN Siapkan Industri Pengolahan"
+    }
+   ]
+  },
+  {
+   "id": "af29b144f175",
+   "title": "DSI Resmi Buka Registrasi Portal NADI Buat Ekspor Satu Pintu",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Danantara Sumberdaya Indonesia (DSI) resmi membuka portal platform digital National Data Intelligence (NADI) untuk registrasi awal ekspor satu pintu.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T13:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130858/dsi-resmi-buka-registrasi-portal-nadi-buat-ekspor-satu-pintu",
+     "title": "DSI Resmi Buka Registrasi Portal NADI Buat Ekspor Satu Pintu"
+    }
+   ]
+  },
+  {
+   "id": "fcc94013984f",
+   "title": "ASDP: Nataru, Diskon 100% Tarif Truk Logistik Golongan 5B dan 6B",
+   "category": "Makro",
+   "tickers": [
+    "ASDP"
+   ],
+   "summary": "Stimulus ini diberikan pada sejumlah lintasan penyeberangan untuk mendukung kelancaran distribusi logistik.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T13:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130855/asdp-nataru-diskon-100-tarif-truk-logistik-golongan-5b-dan-6b",
+     "title": "ASDP: Nataru, Diskon 100% Tarif Truk Logistik Golongan 5B dan 6B"
     }
    ]
   }
