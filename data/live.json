@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-16T19:54:16+07:00",
+ "updated": "2026-12-16T20:00:16+07:00",
  "window": {
-  "start": "2026-12-15T19:54:16+07:00",
-  "end": "2026-12-16T19:54:16+07:00",
+  "start": "2026-12-15T20:00:16+07:00",
+  "end": "2026-12-16T20:00:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 129,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,10 +57,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 75,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 112
   },
   "Investor.id": {
    "via": "google",
@@ -873,36 +874,6 @@
    ]
   },
   {
-   "id": "916543a4c977",
-   "title": "Free Float Baru 7,8%, GIAA Gelar Right Issue",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "GIAA"
-   ],
-   "summary": "Free Float Baru 7,8%, GIAA Gelar Right Issue",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-15T20:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130776/free-float-baru-7-8-giaa-gelar-right-issue",
-     "title": "Free Float Baru 7,8%, GIAA Gelar Right Issue"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T10:15:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/garuda-giaa-gelar-rights-issue-9869-miliar-saham-harga-eksekusi-dipatok-rp63",
-     "title": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T10:15:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNM282dzJ1bTR5ZWwwX3dOYmVzSTdsdVAxb1ZqSmlBaXF1QWI1ZG5xdDRCQ3NGY0lYdlBzd3J6d1UtNW5Cc1ItdUYwTFpfX1h3TWM1Ty1TMmQ5NEI5RUtjcFhyLVd1VWtQMmxWLWhreXdBQTMxbEswYUlnSmFMSkZXZllETi0tdFozRkNIYzRpYnp0dGVtZnNaTE83dUZUaTBqcW1OaUFGOUhreTVVclR2eXhQTTM2UdIBuwFBVV95cUxNQ05WVWpoVUJrZy1UOVQxcXA0LXBJUXJEaEZSM3JFNjlBU3hSLXFmT3plbWVHRDJIZDA5Zlg4S0hGQ0J5ZVJTWHQ0LTV5LTAwa3ZlQ1JtX2t5elZoWjIxOURGQ0NMOWtINHdjZXo1emVqd3pMSExqR0FuMmxkLUF3UThrM1A1bEpqU09QbUNucFhXMDk1LVpzclFrM2hyWThQRTNYQm4ySk16VldBbVJSd0pUZmtNUjAxTWtj?oc=5",
-     "title": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63"
-    }
-   ]
-  },
-  {
    "id": "de7adc353aa7",
    "title": "Garuda (GIAA) Tambah 2,2 Juta Kursi pada Musim Nataru",
    "category": "Kinerja",
@@ -1368,6 +1339,30 @@
      "time": "2026-12-16T11:21:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPS2xUS040QjVUSzlJQzFMNDlNd3d4aDY2dmFYV1I0ZlBIUHhRWUVmaEZvZUNRZVJ5Y3UxMHZxMTM0c1ZVd1hscHJQb25ZM2FoVko5TUVHNkZvWnBmVmtra0paandIUkVPekd4NUNTZHJvbTdaUTF6Q3NoZ0FzMExzTlBUeFdmVDlVWjFfZGdFUUNuTS10bHRmRUd0ONIBoAFBVV95cUxPUjZSeWxOQkZPcUJaS0pZMWZxQTd4Z0ZjblNkdnhnMnpYcGV3SzVVQU1HeDZPb1c1MWd0bXNhZUpJR3dEV0JVOEpWMWZoeXl1bFlWRWhrTFZFVVVKdjFxV0hFVndpNlV1cWdyVWxSbEdwRnpISURTbjZFMUtNdXV0VWpvVl9rdVVzQ0hlSkpqbl9SRnB4MW9ZRWFjOGhRaTY4?oc=5",
      "title": "Express (TAXI) Kantongi Kontrak Sewa Kendaraan hingga 2031"
+    }
+   ]
+  },
+  {
+   "id": "7889f499ad45",
+   "title": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "GIAA"
+   ],
+   "summary": "PT Garuda Indonesia (Persero) Tbk (GIAA) berencana melakukan Penambahan Modal dengan Hak Memesan Efek Terlebih Dahulu (PMHMETD) alias rights issue. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T10:15:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/garuda-giaa-gelar-rights-issue-9869-miliar-saham-harga-eksekusi-dipatok-rp63",
+     "title": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T10:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNM282dzJ1bTR5ZWwwX3dOYmVzSTdsdVAxb1ZqSmlBaXF1QWI1ZG5xdDRCQ3NGY0lYdlBzd3J6d1UtNW5Cc1ItdUYwTFpfX1h3TWM1Ty1TMmQ5NEI5RUtjcFhyLVd1VWtQMmxWLWhreXdBQTMxbEswYUlnSmFMSkZXZllETi0tdFozRkNIYzRpYnp0dGVtZnNaTE83dUZUaTBqcW1OaUFGOUhreTVVclR2eXhQTTM2UdIBuwFBVV95cUxNQ05WVWpoVUJrZy1UOVQxcXA0LXBJUXJEaEZSM3JFNjlBU3hSLXFmT3plbWVHRDJIZDA5Zlg4S0hGQ0J5ZVJTWHQ0LTV5LTAwa3ZlQ1JtX2t5elZoWjIxOURGQ0NMOWtINHdjZXo1emVqd3pMSExqR0FuMmxkLUF3UThrM1A1bEpqU09QbUNucFhXMDk1LVpzclFrM2hyWThQRTNYQm4ySk16VldBbVJSd0pUZmtNUjAxTWtj?oc=5",
+     "title": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63"
     }
    ]
   },
