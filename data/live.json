@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T12:16:59+07:00",
+ "updated": "2026-12-17T12:23:00+07:00",
  "window": {
-  "start": "2026-12-16T12:16:59+07:00",
-  "end": "2026-12-17T12:16:59+07:00",
+  "start": "2026-12-16T12:23:00+07:00",
+  "end": "2026-12-17T12:23:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 243
+   "items": 191,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 89
+   "items": 91
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 102
+   "items": 101
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3009,6 +3012,22 @@
    ]
   },
   {
+   "id": "e55119943e9c",
+   "title": "Bank di Bandung Tutup, LPS Siapkan Pembayaran Klaim Nasabah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "LPS siapkan pembayaran klaim penjaminan untuk nasabah BPR Bara Ujungberung setelah izin dicabut OJK. Proses verifikasi ditargetkan selesai dalam 90 hari.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-17T12:20:08+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261217113007-17-795030/bank-di-bandung-tutup-lps-siapkan-pembayaran-klaim-nasabah",
+     "title": "Bank di Bandung Tutup, LPS Siapkan Pembayaran Klaim Nasabah"
+    }
+   ]
+  },
+  {
    "id": "1bfc8a16389e",
    "title": "Bertambah Lagi! 19 Bank Tutup hingga Desember 2026, Simak Daftarnya",
    "category": "Makro",
@@ -4133,22 +4152,6 @@
      "time": "2026-12-16T16:55:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUmNHQlVkRHM3bDBWTXhiLXBMY0l5ZnRaamlkNDB5ZHdjUFh6dTVtUFVmeXBxdHVXZ2gtTG5JSWU1Ui02UE9NLXRjMDNmZ29Mdm1HZEptTHVnYU1mTnp3MkdQNlNRbXlsUVpoenFBU0N6ZHdPeFF2Znc1QVZtSmhSOEthaEdxQVJsZ01BdjlUUmhjNDNCYS1DYjBTTXM5b3BuM3ZVeXBRY1VoNHNvOWhZTEQ4blZoLXM?oc=5",
      "title": "Tarif AS Diusulkan Maksimal 18%, Kemendag Bidik Peningkatan Ekspor"
-    }
-   ]
-  },
-  {
-   "id": "d19b758322c1",
-   "title": "Ini Alasan BI Naikkan Suku Bunga Acuan Jadi 6,25%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Alasan BI Naikkan Suku Bunga Acuan Jadi 6,25%",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T16:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130887/ini-alasan-bi-naikkan-suku-bunga-acuan-jadi-6-25",
-     "title": "Ini Alasan BI Naikkan Suku Bunga Acuan Jadi 6,25%"
     }
    ]
   }
