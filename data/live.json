@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T05:55:25+07:00",
+ "updated": "2026-12-18T06:01:25+07:00",
  "window": {
-  "start": "2026-12-17T05:55:25+07:00",
-  "end": "2026-12-18T05:55:25+07:00",
+  "start": "2026-12-17T06:01:25+07:00",
+  "end": "2026-12-18T06:01:25+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 221
+   "items": 112,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +57,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 132
+   "items": 32,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 149
+   "items": 150
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -653,36 +661,6 @@
      "time": "2026-12-17T10:31:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQTQ1QVVyWm53XzFKWWlPZFVKTkVOR3N3SVdTN0tabHBudVlSc2hfbW1fYTJlcm9zT2ZRTVpPLU15QnBOTXBZN3dNZ1I0RHdEUkhNb0tfQURhSDAwQWtxcjNPM2lvLXVOSEFTSEFkVXk3Q2RMVndwa1pqeDBGbzdRRGxoVjdwbWp3amxjWFRFWGw5WUZ4Z1IxVUxLcw?oc=5",
      "title": "Pengelola Gokana dan Raa Cha (ENAK) Mau Gelar Private Placement"
-    }
-   ]
-  },
-  {
-   "id": "455e4c2fbadc",
-   "title": "AMAR Sebar Dividen Interim Rp41,07 Miliar, Cair 30 Desember 2026",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "AMAR"
-   ],
-   "summary": "AMAR Sebar Dividen Interim Rp41,07 Miliar, Cair 30 Desember 2026. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T06:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/amar-sebar-dividen-interim-rp4107-miliar-cair-30-desember-2026",
-     "title": "AMAR Sebar Dividen Interim Rp41,07 Miliar, Cair 30 Desember 2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSUwtdFIwOVh3blZQcUE5andxWVJkQXljb0FNbE1scHAydlBuM1J1YlZsamt6alo0WUdDWnQyaW9SeGtOa1BjSXdLTUx1T3htUTVtUHAwSnpFSVg0eU1OZjJVNlFCNUQtSFM0bkZvV2tYNWdSbFQ4Zm9CaXE0dURhQXFZcGxsV1VQSktVdm9ORnF6Mm9HRzZhYjdILUpSMFRsMVRJ0gGoAUFVX3lxTE9UWWQzRzdRSkpyTERVQ1BYS2lqTW1xSjFlVXFWZU95MEM2bTNiOFJuWXJhTjFfZ2gzNUtoMlRrd0VfTWRxX0l1eGhYSGU3UERCaWlEMVlnMV9idmZHLW1qNTcxSmkzODNpRG5NWXdWMkx0cGN5c2p3TDdaR09uUWFHNVlrdDV6a1Uwa1Y0NjN5UVJOWnI3aERfZFEtb1FsdlcxQ0VUWXhUeA?oc=5",
-     "title": "AMAR Sebar Dividen Interim Rp41,07 Miliar, Cair 30 Desember 2026"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-17T09:29:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUjgwMDZBX0N4RWhScWg0Yk5ua3NJZGVZc19OSTZKNF85TU5GVl9YbExRZ2FMNG1TVnBDeTN2aWRQdmZaN2hCSlBzaUNwdzQ5LWJXZEdSYlh0YlBTYzVxU21qV2dIU0Y3aG9iR3Z0d2FNUTZ5ODRQOTlSY0JWYjBvRnRvQmlxV2duZ3pVNE1pM01VS3dpWWc?oc=5",
-     "title": "Bank Amar (AMAR) Tebar Dividen Rp 41,07 Miliar, Cek Jadwalnya"
     }
    ]
   },
@@ -2437,6 +2415,24 @@
    ]
   },
   {
+   "id": "5e25800ddcf5",
+   "title": "Bank Amar (AMAR) Tebar Dividen Rp 41,07 Miliar, Cek Jadwalnya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "AMAR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-17T09:29:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUjgwMDZBX0N4RWhScWg0Yk5ua3NJZGVZc19OSTZKNF85TU5GVl9YbExRZ2FMNG1TVnBDeTN2aWRQdmZaN2hCSlBzaUNwdzQ5LWJXZEdSYlh0YlBTYzVxU21qV2dIU0Y3aG9iR3Z0d2FNUTZ5ODRQOTlSY0JWYjBvRnRvQmlxV2duZ3pVNE1pM01VS3dpWWc?oc=5",
+     "title": "Bank Amar (AMAR) Tebar Dividen Rp 41,07 Miliar, Cek Jadwalnya"
+    }
+   ]
+  },
+  {
    "id": "fdd20947c227",
    "title": "Andalkan Kontrak Jangka Panjang, BYAN Terus Ekspansi dan Kerek Produksi Batubara",
    "category": "Aksi korporasi",
@@ -3444,24 +3440,6 @@
    ]
   },
   {
-   "id": "1a1ffabbd252",
-   "title": "Mitra Keluarga Karyasehat Tbk (MIKA) Fokus Menjaga Kinerja",
-   "category": "Kinerja",
-   "tickers": [
-    "MIKA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T06:00:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWDIzaGYtNFBsZmFoRk95eGE0YzZYYXhGdi1BQjB5azJibGJHZ0xyRG1PYTRvMV8yaVc4bENNQmxTR2pNZmYxSWxfYmRKMHJaa0VvelVWcTdvZlhxZ04tSEdhenBDZm4zVnVDaVBvTDRXTkowQTBGQ25HS3dtZ1A3ZHJ3TlNRMG5qdHdSaURPb2pQaEtT?oc=5",
-     "title": "Mitra Keluarga Karyasehat Tbk (MIKA) Fokus Menjaga Kinerja"
-    }
-   ]
-  },
-  {
    "id": "60905c7154ad",
    "title": "Bukan Cuma Danantara, Swasta Juga Bisa Ajukan Keringanan Pajak",
    "category": "Makro",
@@ -4276,6 +4254,22 @@
      "time": "2026-12-17T10:59:24+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217090518-19-794965/bi-prediksi-the-fed-naikkan-suku-bunga-pada-januari-maret-2027",
      "title": "BI Prediksi The Fed Naikkan Suku Bunga pada Januari dan Maret 2027"
+    }
+   ]
+  },
+  {
+   "id": "dcd5ce0d6bbd",
+   "title": "Bank Kasikorn Indonesia Gandeng Tiga Perusahaan Afiliasi untuk Transformasi TI 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T10:40:54+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOXR1cG91YWxQSDEyakhxUHRMZVlaTm9LeVFJaDJSUzVPTWUwVVlTdW0zSVFTeWg2YmozSk9Dd0JDa3VPUUJUck5hekVFNGdueVpGdWhNMzZrMGpVWWM1ZWY1NHVfRjJxTnFhVTBLSVRKWmUtMHRoV0dva2cxb0NYdkxGWmNVbVhlVnlPVG5uUUtaQ053T1E3WTlRNHhMalRTY0dHMDdETGlFMllBand6MUZNbUtPb0w1WkHSAbMBQVVfeXFMTlpsdFVXcFBLT1V0VVJWQTQyZnh0MlBzbU5talVxeWZrbXdvUmk1eWdkVlY2a1E5dHFsdV92d09CdHVSYWRaeVRJb1hFblpYUFpPa1hXUHhKWmw5VGlFNm5hZ0VwcHQ2Yi1pTlZGb0JIRFlFRl80aC1KSVRON0xGRVpLWjM5UkszUnp1WHdBSXU4a292SnA2ZjJTdWRFa1hpSUdDQ2VwcXB3NTAyN1hSRXZ2dGs?oc=5",
+     "title": "Bank Kasikorn Indonesia Gandeng Tiga Perusahaan Afiliasi untuk Transformasi TI 2027"
     }
    ]
   }
