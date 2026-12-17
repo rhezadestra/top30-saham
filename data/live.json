@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T07:43:46+07:00",
+ "updated": "2026-12-17T07:49:45+07:00",
  "window": {
-  "start": "2026-12-16T07:43:46+07:00",
-  "end": "2026-12-17T07:43:46+07:00",
+  "start": "2026-12-16T07:49:45+07:00",
+  "end": "2026-12-17T07:49:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 218
+   "items": 219
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 94
+   "items": 47,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 174
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1018,28 +1021,6 @@
      "time": "2026-12-16T20:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130909/maman-umkm-dorong-dua-mitra-mbg-untuk-ipo",
      "title": "Maman UMKM Dorong Dua Mitra MBG untuk IPO"
-    }
-   ]
-  },
-  {
-   "id": "ed02ade7bb7f",
-   "title": "Airlangga Teken Amendemen Dagang RI-AS, Beri Kepastian Pasar Ekspor",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Indonesia-Amerika menyepakatai dan menandatangani amendemen kontrak perdagangan diwakili oleh Menko Bidang Ekonomi Airlangga Hartarto.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-16T07:49:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUFFLQ1BZOEo2Y2lDSjh3Rkt3V2FYbnBSSVdaR2xYdXlQbGszTVh1N1V6QUZNZXRpQ3ZqM0lHeHViSW13S1pSN0gyRWM1T3VCSTBWMkZyMWQxU19xNGV6c0JvbVZTeE9oU2RiSXZldzdadUQzYjlac2tLTFlpMEdlOGVZbi14TlFkMkJITWV5Q2hQVWVMTThQbDJHYTNpSUxmQXVBa1BXVHJvUVg3UTA4OURwY01EX25Lb1E?oc=5",
-     "title": "Airlangga Teken Amendemen Dagang RI-AS, Beri Kepastian Pasar Ekspor"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T08:10:51+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130807/beri-kepastian-ekspor-ri-amerika-teken-amandemen-kontrak-dagang",
-     "title": "Beri Kepastian Ekspor, RI-Amerika Teken Amandemen Kontrak Dagang"
     }
    ]
   },
@@ -2012,6 +1993,22 @@
      "time": "2026-12-16T08:25:36+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261216080336-17-794584/anak-usaha-doid-masuk-pengawasan-negatif-fitch-ini-alasannya",
      "title": "Anak Usaha DOID Masuk Pengawasan Negatif Fitch, Ini Alasannya"
+    }
+   ]
+  },
+  {
+   "id": "c1d838a32155",
+   "title": "Beri Kepastian Ekspor, RI-Amerika Teken Amandemen Kontrak Dagang",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Indonesia-Amerika menyepakatai dan menandatangani amendemen kontrak perdagangan diwakili oleh Menko Bidang Ekonomi Airlangga Hartarto.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T08:10:51+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130807/beri-kepastian-ekspor-ri-amerika-teken-amandemen-kontrak-dagang",
+     "title": "Beri Kepastian Ekspor, RI-Amerika Teken Amandemen Kontrak Dagang"
     }
    ]
   },
