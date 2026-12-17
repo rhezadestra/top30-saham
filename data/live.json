@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T17:14:10+07:00",
+ "updated": "2026-12-17T17:20:51+07:00",
  "window": {
-  "start": "2026-12-16T17:14:10+07:00",
-  "end": "2026-12-17T17:14:10+07:00",
+  "start": "2026-12-16T17:20:51+07:00",
+  "end": "2026-12-17T17:20:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 220
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 118
+   "items": 120
   },
   "Investor.id": {
    "via": "google",
-   "items": 173
+   "items": 73,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2167,22 +2170,6 @@
    ]
   },
   {
-   "id": "11ae86115270",
-   "title": "Perwakilan Nasdaq Resmi Berkantor di BEI Sejak Senin",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Tim Nasdaq telah berkantor di Bursa Efek Indonesia (BEI) sejak Senin (14/12/2026).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T17:19:02+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130894/perwakilan-nasdaq-resmi-berkantor-di-bei-sejak-senin",
-     "title": "Perwakilan Nasdaq Resmi Berkantor di BEI Sejak Senin"
-    }
-   ]
-  },
-  {
    "id": "a60d9c85f78b",
    "title": "Unilever (UNVR) Umumkan Perubahan Kepemimpinan, Lanjutkan Momentum Pertumbuhan",
    "category": "Kinerja",
@@ -2938,24 +2925,6 @@
      "time": "2026-12-16T17:34:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNT1J6YmZlT1M2S3FpeDFkX0tzMFFaYkYycWZrZk1IdjF2ZTB5U2Y1TXFWUU9vTi1wTDlHN3Q0RHNpSXdMbUdaeEU3YlUyS1lfbEdPYTh2RWpDa0NZNkxvRFVSYjJsU2R3Z1duZDBRZHpyY0ZOb01VUlhKbDUwcDc0QXR0UWxQTEN0cFRtVUNxRDBXbzN4aU9GcHlYRHpiaTFNdUtjWWpSY19sczE3aWJoLUxmVlY4X2_SAbABQVVfeXFMT1NobWxGaXp4TzIwbnVtYzcyamtROUdva0d4Y3hpZ2FDeURtbTJEaXU4bGJhRTdialA3UjZKekdQUUpuUy1yRVY1YlNsZDhic1BiWkVhV1hGUzVpZnd0M3VKYVdHdkEyYzhMVnJ2cENEVlNDQnRYcXA5NDlONE5WZjRjWGdIT0Mzck1CUTd3NExLMVVBMzF3UEtkY2pxVFFTRzdOakM3TmJOeE1rVjFhX0Y?oc=5",
      "title": "Antisipasi Volatilitas Pasar, MSIG Life Alihkan Aset ke Instrumen Pendapatan Tetap"
-    }
-   ]
-  },
-  {
-   "id": "13d8b79e7498",
-   "title": "Kredit Bank Woori Saudara (SDRA) Turun, NPL Melonjak Hampir Dua Kali Lipat",
-   "category": "Kinerja",
-   "tickers": [
-    "SDRA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T17:19:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUG9kU1NWcnA4Q3pWd3RNV0lGdHIwQUtDSUJ6eXNnNmxvWXlIbEctNk5jcEdYZG55TWpNaEpqckFTT0J4YjhsZTNFeXJYcVVDS19WVjh4dFoyUEJ6SDRxeTZ5dW4xNDZNcUllMEgzMmxfLUpBeUtyLUNmeE9udER2ZmRobk4wVEJJU181NUpsOTY1NndaV3AydGhwNUViNGx2X0NIYnUxU1E5QdIBowFBVV95cUxQbWFWRFdDRl9xZTJ3ZUlrYTFNeVJsZ3BQQ0xfVVowM2JFbnd6ZE5IR2gzRmdHNG9pLTFaOVhiQVU1eEZyb2VxeHQ5cFJYN01MRTNCV1h0aGJlN2Fpd3lrT1AtNWY5aXdGX0hlWG94Tm1kNDhDOVI5Wk44T0dEY19OdWJESjZJaEFLeDdNWWJoazZMNTA2ZGJ1ZXZyMUJObGN3dkdv?oc=5",
-     "title": "Kredit Bank Woori Saudara (SDRA) Turun, NPL Melonjak Hampir Dua Kali Lipat"
     }
    ]
   },
@@ -4000,6 +3969,38 @@
      "time": "2026-12-17T05:34:51+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNFgwT1ltZEFySlcyNUo3T1hUNEJQMjI1V1NRUUJtN28zYXlrM25xUG45TDR6VEU0Z3ZZSzB5cnhyZjRlSTJqUkpBaDJNdW5kRUhhZnI4VWRNN3JKZ0w2dDFOd3ZhU2Y0RURvX1hDR0UzZl9XMGNRckIzcXp1YlhNVTczX21NZmxL?oc=5",
      "title": "Wall Street Melambung, Saham Teknologi Menghijau"
+    }
+   ]
+  },
+  {
+   "id": "117322b0a641",
+   "title": "Dolar AS Capai Level Tertinggi Sejak Pengumuman Tarif Trump 2025",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Mata uang dolar AS semakin kokoh tecermin dari Indeks Bloomberg Dollar Spot yang melonjak hingga 0,63%.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T05:18:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130918/dolar-as-capai-level-tertinggi-sejak-pengumuman-tarif-trump-2025",
+     "title": "Dolar AS Capai Level Tertinggi Sejak Pengumuman Tarif Trump 2025"
+    }
+   ]
+  },
+  {
+   "id": "4d7fadd36e18",
+   "title": "Bidik Capital Inflow, BI Permudah Investor Asing Hedging Saham RI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-17T05:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONmRGQ0RNZHNZb2p4WTF4UGtvQlhfUFhMUTBGOUFVZkxfSzY4d2pzT3ZwcXBfY05oYlh3STJRNDJaUG5GQ2ZCM1g1UE8zeXBCUGZCQmpsdElJWmU2cmlYa1JMQ2xTYVBZYXdMTjZiTGVLSGk0WXZXbFVNdGhFNV94Nm9VSGpwcGRwWE5XZFd6RHpnWU1NX2I5aWg2OFNQcFNsQXk2akYwaFBtSEdmRWtTTXRXbl9tUQ?oc=5",
+     "title": "Bidik Capital Inflow, BI Permudah Investor Asing Hedging Saham RI"
     }
    ]
   }
