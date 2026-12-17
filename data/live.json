@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T16:13:34+07:00",
+ "updated": "2026-12-17T16:16:34+07:00",
  "window": {
-  "start": "2026-12-16T16:13:34+07:00",
-  "end": "2026-12-17T16:13:34+07:00",
+  "start": "2026-12-16T16:16:34+07:00",
+  "end": "2026-12-17T16:16:34+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 224
+   "items": 225
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 115
+   "items": 82,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -622,34 +625,6 @@
      "time": "2026-12-17T15:48:28+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUUVua1lXN2tKSlZMU0tfN1hPdURaOTUxOEEzaXRDejJ6ajI5RW5vZDB5OHo1WnJzMVg5dHA2QzMxZUtMSW9ueWxhanZDVEdxaDZ1MnNWT0FJY2hXdmphOEUxOGd4WS1wUDl5c3VfYTBUNmNIcU16bzhxMUdPUXpHM2VURE53M1VGT09KUjQyRnhpUDA2UG9fNDRvWlNZRUR6QV8waUYydldIeURRdFNCRQ?oc=5",
      "title": "BEI Tunda Beri Sanksi 83 Emiten Soal Free Float, Ini Syaratnya"
-    }
-   ]
-  },
-  {
-   "id": "80f9b5131242",
-   "title": "Kredit Bank Tumbuh 13,7%, Segini Porsi BUMN, Swasta dan Asing",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bank Indonesia memperkirakan pertumbuhan kredit perbankan pada 2026 sebesar 8-12%. Pada tahun depan diperkirakan ada peningkatan menjadi 9-13%.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T16:15:30+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216152330-17-794804/kredit-bank-tumbuh-137-segini-porsi-bumn-swasta-asing",
-     "title": "Kredit Bank Tumbuh 13,7%, Segini Porsi BUMN, Swasta dan Asing"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T17:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130889/kredit-bank-tumbuh-13-7-november-2026-bank-asing-tembus-26",
-     "title": "Kredit Bank Tumbuh 13,7% November 2026, Bank Asing Tembus 26%"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T20:30:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUElxSTdvLUVmQXJxR1ZmUm4tVjE0Q3VHZl9YZ29pRmtTQl9HVnB6LWNnVmdMV2J1a1RrZHpiZVpLcll3S3ZGTDhuNFk4TlNtMEo0WjN0ZURjWEgzLXpSdTBHeVpScHh4WVV3QXRJT0xnd2NEanlyVTd4OS1lOGVmWDBfMkF3Z19sdklB?oc=5",
-     "title": "Pertumbuhan Kredit Bank Swasta Lampaui Bank BUMN"
     }
    ]
   },
@@ -2843,6 +2818,22 @@
      "time": "2026-12-16T17:56:38+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdXF6MmJ0WDkwZEpBcFdkakNQaEFBdHBUOGR0akxmRUdOVmdXOU44UEcyYW4weDFCZmtkaW9MSUFHWUxCcERuN0l1ZlR6UEZvWFEtd0liajJ6c0ZTSDRfUktqSXRFUzJBdkhxTHA2Vnc1bzBJbHEzaFJsRHdZLWw5WkZyMUllZTdPd0Z2eHEwLVczZDhIaUNDNkpXaFA4UdIBlwFBVV95cUxPSi1ZSi1mYUNIN3VEc1NoRlcxNEZQZWJRWjFtYTRYZUdGODJGZ09Ibnh5M0x0NDc0QmNEUWJJZHRZYXg4WFZ0b2tWN3U5N19nR0xBdjNRNkhibEY2NlBkTXRZaWdGZ0hyc3NOaGFZWUhGZkNjNkJOWU5DMkI2cFB5UEJGWGhaYzVqMVNhamhBNkU3bEU1Sy1F?oc=5",
      "title": "BI-Rate Diproyeksikan Naik 2 Kali Pada Kuartal I 2027 Jadi 6,75%"
+    }
+   ]
+  },
+  {
+   "id": "695ed43e687e",
+   "title": "Kredit Bank Tumbuh 13,7% November 2026, Bank Asing Tembus 26%",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Kredit Bank Tumbuh 13,79% di November 2026, Investasi Jadi Penopang",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T17:50:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130889/kredit-bank-tumbuh-13-7-november-2026-bank-asing-tembus-26",
+     "title": "Kredit Bank Tumbuh 13,7% November 2026, Bank Asing Tembus 26%"
     }
    ]
   },
