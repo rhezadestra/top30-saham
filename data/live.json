@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T09:33:01+07:00",
+ "updated": "2026-12-17T09:36:00+07:00",
  "window": {
-  "start": "2026-12-16T09:33:01+07:00",
-  "end": "2026-12-17T09:33:01+07:00",
+  "start": "2026-12-16T09:36:00+07:00",
+  "end": "2026-12-17T09:36:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 220
+   "items": 175,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -395,25 +398,13 @@
    ]
   },
   {
-   "id": "9dd54e53e2db",
-   "title": "OJK Temukan Manipulasi Perdagangan Saham LUCY hingga POLL",
+   "id": "3e4b5e17e463",
+   "title": "OJK Cabut Izin Wakil Broker dan Denda Rp1,16 Miliar dari Kasus LUCY, RONY, POLL",
    "category": "Regulasi",
    "tickers": [],
-   "summary": "OJK telah memberikan sanksi ke sejumlah pihak atas manipulasi perdagangan LUCY, RONY, dan POLL, termasuk pengembalian dana.",
+   "summary": "memerintahkan pengembalian keuntungan yang diperoleh secara tidak sah senilai total Rp1.16 miliar terkait kasus manipulasi LUCY, POLL, dan RONY.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T09:35:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130828/ojk-temukan-manipulasi-perdagangan-saham-lucy-hingga-poll",
-     "title": "OJK Temukan Manipulasi Perdagangan Saham LUCY hingga POLL"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T09:35:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130828/ojk-temukan-manipulasi-perdagangan-saham-lucy-rony-poll",
-     "title": "OJK Temukan Manipulasi Perdagangan Saham LUCY, RONY & POLL"
-    },
     {
      "media": "Bisnis",
      "time": "2026-12-16T09:58:05+07:00",
@@ -732,6 +723,37 @@
    ]
   },
   {
+   "id": "492c4cc00821",
+   "title": "Fokus BUVA setelah Kantongi Dana Rights Issue Gede",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PTRO",
+    "GMFI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-16T16:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUWhDZE9aVmNVcFl1aUFVVnJtbjJhTjdLT1hfRWNjbmZaR0g4cE5wLWRKdjRWMkVfeFF0SkZKc2phNnNZVUdJZXJMdjRmU1IyMExnWkt4VFdxZDRHcWUtUlREOHNBNFBmVlNuanl0NDZYTmFuVXY2YnlBQ2IyRk0ybnVWY09UbnVTZ01NMQ?oc=5",
+     "title": "Fokus BUVA setelah Kantongi Dana Rights Issue Gede"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-16T21:57:58+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTZrdXlGdmlTdWdmLXdmamNDV3hSWUllSTd1alllY1MwVEFvd0NnVlBQNlFnUUM3Yl9vMWhYRGhWWTFoLUNGNHNEMW93djJSQ1M1LUtoeGJoSWhzYmxBYnpGc1psOUhuY1VKU2kzV0EzNVJzSWhCamhaRm5yQXRlY0JZeFYzblRiTlF5VjZhcWZoOWotQ3g4ZHFadW0yaTF4LVExWGJwcTNsNEs2Y0HSAaYBQVVfeXFMTU53TXdUb1VSUnJ2Q1lwRHRJaDVaYUpUVDVIdXdWbzZ3M0ZNNy03eXVUVlZ4QTd6djJ3ZTdsSFJvc3pka2JCb3U3ZEJuRmpaRkRHMThmU0ZSWlVXQkZuN3JlS2lzMDBiUzVnM0JSV2trWEtybGlJcmlXbkM2REwzbjRSd3hzSEVFbXZvTkJpODM1ODBHTWFYOHdUbnROeXJ0X2ZCY3N5UQ?oc=5",
+     "title": "Petrosea (PTRO) Rights Issue 168,1 Juta Saham, 96% Dana untuk Kebutuhan Proyek"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T08:31:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1IUW1hRzU5VTZlR201bmxKX0dobV9LNmp2TVR6WGNQcUpPTmh0VnFXc2VEQzFfRVNlRU1INjlCUmNiaHVLYlNhNTVBd1NxMnZZZEc5emlDWkpJd09nU3NydGs1VFlqMUU?oc=5",
+     "title": "GMFI Kantongi Restu untuk Menggelar Rights Issue"
+    }
+   ]
+  },
+  {
    "id": "7889f499ad45",
    "title": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63",
    "category": "Aksi korporasi",
@@ -877,30 +899,6 @@
      "time": "2026-12-16T15:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOREFsdVRZeDhKQzQzMGdkaDBuRjNnTDdXUGFnVWVYS0JIcmM2cnhINXF3ajdYNlZpSDBMOXZkSVRpUTh2b2tzdWN6LVJlNFluUVFTdnIzdXE5cHQwNUp5d3oxVVFaMUZTRkhwOUdGeV8wNmI0WC1melU0NEtCVEljT21zb2Y1aGZQRzZPZFpjNkpBZHMwcndFdUt5eHdTQlh5c2s5aGNELVpEczZLZ2VrdHNkR2hVcnJUa1VYQnpRNkhhd9IBxwFBVV95cUxNdjlmWjN4LU1pRXMtS2l3SlIxVGtMVnNlUnhRb0lYOElSd215NW10NlZQbWw3anJqZ2Jwa1Myc1dUblZ2aEFLdHk2Rm1IWlpNN1drU2RsQzFVWC1sekhNRko3Mkh1a1E2ejltU0JsbEozMkxHOFZjb2RDUXd3U09GUWRra3JOMHJCM1pDa1NidU9Vb0JNdHFaUGMyQU9rc1pvUk9iR0ktaXhSVmVsME1SaFdNd3VFNWdVT1MyU28wcWpaZ09hVHFr?oc=5",
      "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
-    }
-   ]
-  },
-  {
-   "id": "492c4cc00821",
-   "title": "Fokus BUVA setelah Kantongi Dana Rights Issue Gede",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PTRO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T16:43:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUWhDZE9aVmNVcFl1aUFVVnJtbjJhTjdLT1hfRWNjbmZaR0g4cE5wLWRKdjRWMkVfeFF0SkZKc2phNnNZVUdJZXJMdjRmU1IyMExnWkt4VFdxZDRHcWUtUlREOHNBNFBmVlNuanl0NDZYTmFuVXY2YnlBQ2IyRk0ybnVWY09UbnVTZ01NMQ?oc=5",
-     "title": "Fokus BUVA setelah Kantongi Dana Rights Issue Gede"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T21:57:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTZrdXlGdmlTdWdmLXdmamNDV3hSWUllSTd1alllY1MwVEFvd0NnVlBQNlFnUUM3Yl9vMWhYRGhWWTFoLUNGNHNEMW93djJSQ1M1LUtoeGJoSWhzYmxBYnpGc1psOUhuY1VKU2kzV0EzNVJzSWhCamhaRm5yQXRlY0JZeFYzblRiTlF5VjZhcWZoOWotQ3g4ZHFadW0yaTF4LVExWGJwcTNsNEs2Y0HSAaYBQVVfeXFMTU53TXdUb1VSUnJ2Q1lwRHRJaDVaYUpUVDVIdXdWbzZ3M0ZNNy03eXVUVlZ4QTd6djJ3ZTdsSFJvc3pka2JCb3U3ZEJuRmpaRkRHMThmU0ZSWlVXQkZuN3JlS2lzMDBiUzVnM0JSV2trWEtybGlJcmlXbkM2REwzbjRSd3hzSEVFbXZvTkJpODM1ODBHTWFYOHdUbnROeXJ0X2ZCY3N5UQ?oc=5",
-     "title": "Petrosea (PTRO) Rights Issue 168,1 Juta Saham, 96% Dana untuk Kebutuhan Proyek"
     }
    ]
   },
@@ -1270,28 +1268,6 @@
    ]
   },
   {
-   "id": "d834f680c099",
-   "title": "Buntut Manipulasi Saham, Ini Daftar Rekening Investor yang Ditutup OJK",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK tutup 15 rekening efek terkait manipulasi saham 3 emiten. Total keuntungan tidak sah harus dikembalikan mencapai Rp1,16 miliar.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T09:33:01+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216092640-17-794618/buntut-manipulasi-saham-ini-daftar-rekening-investor-yang-ditutup-ojk",
-     "title": "Buntut Manipulasi Saham, Ini Daftar Rekening Investor yang Ditutup OJK"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T11:48:10+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216114057-17-794680/daftar-9-saham-terseret-kasus-manipulasi-yang-diburu-ojk",
-     "title": "Daftar 9 Saham Terseret Kasus Manipulasi yang Diburu OJK"
-    }
-   ]
-  },
-  {
    "id": "592603fe13af",
    "title": "Pertamina: Produksi Pertalite Naik 9,2 Persen",
    "category": "Kinerja",
@@ -1652,6 +1628,22 @@
    ]
   },
   {
+   "id": "ab62749c15b9",
+   "title": "Free Float 15% Jadi Beban Ganda bagi Pengendali Baru, Go Private Makin Menggoda",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T09:30:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUGR1eVdzZmV6YVF4MElzUDJ3eXRuWlRuX0VPLXBta3JPRGFGc1pSNDJ5Y2ZDQ19zamxOSVZOLUMtVEczU2hLVzh3VkFmLXJOV3lUdkRxNC1nZE5YcWs1cUJyWXh2eHAyMng5bUpYY1F6amc0SkxHMXRTa3pqaGVpdjFjT00yWldhTzFlRlBhMnJHaFBYcWY4NWRLekFVeEp4ellKV0pfLTFGVDJqbWlvMQ?oc=5",
+     "title": "Free Float 15% Jadi Beban Ganda bagi Pengendali Baru, Go Private Makin Menggoda"
+    }
+   ]
+  },
+  {
    "id": "b04cd54f46eb",
    "title": "Emiten Royal Dividen, Kali Ini Rp 312 per Saham, Kesempatan Terakhir",
    "category": "Aksi korporasi",
@@ -1880,24 +1872,6 @@
      "time": "2026-12-16T11:05:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdmJPQ2U3NkRVUlhIY0gyVXE2OHRaR0dKX1RsVUo2WUxTYlhIaEUwTWF5VVl2LWRUdzgtRDViLV9BLTE5R0lzM0RXSE9QUEVGaTFsWGpvN1kwUEtYMDVGZ1E2cEwyLWpQRGtSRXVma3VGM2pZQldrc3hlWVlWRnJtajFfWFBhY2hpTjdFRWRrV0RjeWd1eTh1bF9lWEFGTVNEY3YwajNBbHlzMUNJWjlMOFRFd2I5Ukd2TWc?oc=5",
      "title": "OpenAI Bersiap IPO 2027 dengan Valuasi US$ 1,25 Triliun, Simak Panduan bagi Investor"
-    }
-   ]
-  },
-  {
-   "id": "8de3b46e756c",
-   "title": "8 Emiten Gelar RUPS Hari Ini, TOWR Masuki Cum Date Dividen",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TOWR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T09:35:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTXNSWnZHWHdQRTZIdEhsNFc2Q0dOX1NobnVrLW1NVzQ2blo2d0owYmtndF9BS3BlY3d6QXdWMV9FRWVXejVIcU0tQTZsRUFUNzhmVmY4bmRLLW5NcXJwWFU0Ynp1dUhkSlpudFMzQUdVdTMtZER2U0Y5cnl2UTVSeDlJQTBvaVQ3QjJSb3JSNnpzc3BDSmc?oc=5",
-     "title": "8 Emiten Gelar RUPS Hari Ini, TOWR Masuki Cum Date Dividen"
     }
    ]
   },
@@ -2196,6 +2170,22 @@
    ]
   },
   {
+   "id": "57d1d93c2efa",
+   "title": "Daftar 9 Saham Terseret Kasus Manipulasi yang Diburu OJK",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK terus menindak manipulasi saham, memerintahkan pengembalian keuntungan tidak sah hingga Rp30 miliar.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-16T11:48:10+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261216114057-17-794680/daftar-9-saham-terseret-kasus-manipulasi-yang-diburu-ojk",
+     "title": "Daftar 9 Saham Terseret Kasus Manipulasi yang Diburu OJK"
+    }
+   ]
+  },
+  {
    "id": "790063d2cf88",
    "title": "Hacker Makin Ganas, Begini Cara OJK Jaga Bank RI",
    "category": "Regulasi",
@@ -2376,6 +2366,22 @@
      "time": "2026-12-17T08:57:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbUZxOWtVQ19FakN6ZVdSdUt5eHlUVFhoRzdQejZCUHp0SkZPODNMenpGY0NBZW9saW1fVE51MHNwR0tKRHduQ0d5OGEybDVSQU5uSXRRdVBRYllkaTE0TmZsbUtoT0JGdUhReWFOQXJZd2NETTZ5MmNGcGtGSDY4dkdneUNvQmlOdnBiUGt5M2dCVWJSR1hmS0p5Z1psWjVhQUE?oc=5",
      "title": "Harga Perak Antam (ANTM) Lagi-lagi Tergelincir, Ini Rincian Terbarunya"
+    }
+   ]
+  },
+  {
+   "id": "d6f0e016fa1b",
+   "title": "Kinerja Bukalapak Kembali Keok, Penurunan Investasi Menjadi Biang Kerok",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T08:31:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBvY3o2ZjhsVkM1N2JrcGx4WVlrUTFOMmpNSlpoWDhzU3ppODNDdjlDMWFLR0prRXQ2dThqbk1pekNNYWhsT0hlbGptUnZReEZlamxaOG9QS2RYbDNOSGhnUUZReDUzdGZkN0E?oc=5",
+     "title": "Kinerja Bukalapak Kembali Keok, Penurunan Investasi Menjadi Biang Kerok"
     }
    ]
   },
@@ -4116,22 +4122,6 @@
      "time": "2026-12-16T14:37:53+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261216143356-17-794789/wow-turis-hong-kong-uzbekistan-bakal-bisa-pakai-qris-di-ri",
      "title": "Wow! Turis Hong Kong-Uzbekistan Bakal Bisa Pakai QRIS di RI"
-    }
-   ]
-  },
-  {
-   "id": "872d1b2b72da",
-   "title": "BI Rate Naik Lagi Jadi 6,25%, Ini Ternyata Alasannya!",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bank Indonesia (BI) kembali menaikkan suku bunga acuan (BI rate) pada Rapat Dewan Gubernur (RDG) pada 15-16 Desember 2026. BI rate naik 25 bps menjadi 6,25%.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T14:29:23+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216142508-17-794786/bi-rate-naik-lagi-jadi-625-ini-ternyata-alasannya",
-     "title": "BI Rate Naik Lagi Jadi 6,25%, Ini Ternyata Alasannya!"
     }
    ]
   }
