@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T20:57:53+07:00",
+ "updated": "2026-12-17T21:00:52+07:00",
  "window": {
-  "start": "2026-12-16T20:57:53+07:00",
-  "end": "2026-12-17T20:57:53+07:00",
+  "start": "2026-12-16T21:00:52+07:00",
+  "end": "2026-12-17T21:00:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 220
+   "items": 155,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -52,16 +55,27 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 126
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 66,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
-   "via": "rss",
-   "items": 100
+   "via": "google",
+   "items": 102,
+   "errors": [
+    "rss: HTTPError HTTP Error 502: Bad Gateway"
+   ]
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -365,6 +379,12 @@
      "title": "OJK Cabut Izin Usaha Koperasi Jasa BPR Bara Ujungberung"
     },
     {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRUNLTUFnNTdITi0wUlBwVlFTUlZJRUhpaGJkVlcxMFBwakkyVnJIRWttNTN1cllZTzJ6ZHBJQkpPMXlhaGVIOWdUVzJCMXB2NTRCVEt6MTh1aV9lbVZXNm5ZeHRKVTJpXzlnRFdoUFJXUHRTNjljak9KRWR5MTNHVDFyLVp1TmJlQTJIRVRDa1cyVDB0MHk3ZmZraHJiVzNlWGd2eEVCTWNKcFlsekE?oc=5",
+     "title": "“Pencabutan izin usaha Koperasi Jasa Bank Perekonomian Rakyat Bara Ujungberung"
+    },
+    {
      "media": "IDX Channel",
      "time": "2026-12-17T11:33:00+07:00",
      "url": "https://www.idxchannel.com/banking/ojk-cabut-izin-usaha-koperasi-jasa-bank-perekonomian-rakyat-bara-ujungberung",
@@ -509,6 +529,42 @@
    ]
   },
   {
+   "id": "44288d2b6678",
+   "title": "Happy Hapsoro Beli RAJA dan BUVA dari Pemegang Saham Lain, Ini Tujuannya",
+   "category": "Kinerja",
+   "tickers": [
+    "RAJA"
+   ],
+   "summary": "Happy Hapsoro membeli saham RAJA dan BUVA, meningkatkan kepemilikan di masing-masing perusahaan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-17T14:55:45+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261217144344-17-795119/happy-hapsoro-beli-raja-buva-dari-pemegang-saham-lain-ini-tujuannya",
+     "title": "Happy Hapsoro Beli RAJA dan BUVA dari Pemegang Saham Lain, Ini Tujuannya"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T16:05:01+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130990/saham-raja-rp326-miliar-berpindah-tangan-ke-happy-hapsoro",
+     "title": "Saham RAJA Rp326 Miliar Berpindah Tangan ke Happy Hapsoro"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T16:05:01+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQclJDT1ZZTURVWDF1VWNjTW00cUdKazZIOFNWc2d4SmpJM0d1cmk2azVjU3JuQW0zaEdoQ1NVeTVwV0RGNFhyZnBDaWE4ZUV2MVdGeGxIMjducHFTaXV0ZEo4LXd4a0ViRXpPc093Mkdwa0dsOTZIQzN4Nkt2b04zQ0lIS21tSndPTE5XMmVodFVLZUdRSEcwdThkbW5ldDBtMXdEOVhvQW5mTFl6V2c?oc=5",
+     "title": "Saham RAJA Rp326 Miliar Berpindah Tangan ke Happy Hapsoro"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T16:05:01+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTjk1MVRiOVFDWnRkNHlNQ2dsOTl0SWFLREtybUNITEh5Qk5GWHBOSDVva1hmRnloQlcxQndRaEN4RVdDM0haOHNkYVg3ZVpCM3JNbUFucjU0WGNMQmlsejl5TGVhMFlpT3k0UjFJVE1CWjBtMU00ZFVYclYwTEtMQURDeHlaNDV2NXpBYVBFQ3lYZkZPbmNkcXdTVFBkUXdKMmxkbm9FcTdKSzU4UkpyMQ?oc=5",
+     "title": "Saham RAJA Rp326 Miliar Berpindah Tangan ke Happy Hapsoro - Market"
+    }
+   ]
+  },
+  {
    "id": "a60d9c85f78b",
    "title": "Unilever (UNVR) Umumkan Perubahan Kepemimpinan, Lanjutkan Momentum Pertumbuhan",
    "category": "Aksi korporasi",
@@ -626,6 +682,64 @@
      "time": "2026-12-17T18:25:48+07:00",
      "url": "https://snips.stockbit.com/snips-terbaru/-laba-bersih-bank-only-bbca-bbri-melemah-pada-nov26-11m26-tumbuh-46",
      "title": "Laba Bersih Bank Only BBCA & BBRI Melemah pada Nov–26, 11M26 Tumbuh +4–6%"
+    }
+   ]
+  },
+  {
+   "id": "06054771cf84",
+   "title": "Deretan Proyek Strategis yang Diincar Waskita Beton (WSBP) pada 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "WSBP"
+   ],
+   "summary": "PT Waskita Beton Precast Tbk (WSBP) menghadapi kendala penarikan piutang di tengah ketatnya ruang likuiditas perseroan belakangan.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-17T14:45:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU2h2SlE1WWZyUThocFI4RDhhZjhlQVdRMllKWExfaVVhQks1MVNkZTdKdzN6RzBnYmtzd1NsNVRDcXpFVzM5NTQ0SV81OEpSMGpnTlhBTmw3VlBJV1BxUjdXQ0MxeUpoREJDMVp5Y3hLSkV3NGluQ2pfby1jMlpzNUVGTDFIZE9BcUY5N0xMeFhqUS1oN1o3REJpZ3doNEljSUE5bWItWU5HTERWdnVRZFNNNHd3MkFZOWc?oc=5",
+     "title": "Deretan Proyek Strategis yang Diincar Waskita Beton (WSBP) pada 2027"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T17:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130999/waskita-beton-wsbp-kesulitan-tagih-piutang-pelanggan",
+     "title": "Waskita Beton (WSBP) Kesulitan Tagih Piutang Pelanggan"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T17:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb1hkVGxWNTd2MjBfR2ZhMVlYeWprOEYzRTJlNVhKS2F1V2NoQmw2OC1za1JJWjVHSDYyaTEyZVlCNHFvTHhTRUZBd3lrWlVLejI3VEhEOFpXVk9XcTB2Q1kxRElLQW44TVUwelFfMUhxMzZrSmp0RWVUVGVDWHpVVDN1LVBpTzVmVmVMMXZrWjBFbkRmOU1SWC0yQU1hTk5XMFNNbXB1TXhKdw?oc=5",
+     "title": "Waskita Beton (WSBP) Kesulitan Tagih Piutang Pelanggan - Market"
+    }
+   ]
+  },
+  {
+   "id": "c8efb5175d40",
+   "title": "UU APBN 2027 Buka Jalan Join Audit Restitusi Pajak Sektor SDA",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kementerian Keuangan (Kemenkeu) kini memiliki kewenangan untuk melakukan pemeriksaan atau audit khusus dalam rangka pengembalian kelebihan pembayaran",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T15:57:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNaE55RTR6MWswSVNJRnZIOW1NLW5qNFRhcEFrbGJReF9adlVESmFSQ0FjYmE4T05xMmlLSHNudUNHS1drdS0yRWdpRkJ6MHNMUWRNRTM5dElQa0h2S0tnLUhNdnFoOVpUNDVQU2I5VDZiZFFDLXk5bGhwQlp4a09pbFpMVF9JdTZVeWJtbjl1eU4wa1NHUjhQcW9PWFbSAZYBQVVfeXFMTUw4X2hJR3VXZVlTenhPbnFSV3NHajFhOWJ1NGxjWl9OOG00T3pkUFRuR1MwOGttanREeUJoN09nMEU2eWZWR2JONXNlM0thU3JINjhhRnc3NUc2WXhGQXIxMGc4T0xaVVNoTllDOUtYRFBLRGpQNGlQMUEybWJhdVRLQ3dvQ1FtMUR1S0hrT1lqUVVkTjh3?oc=5",
+     "title": "UU APBN 2027 Buka Jalan Join Audit Restitusi Pajak Sektor SDA"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T17:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130989/uu-apbn-2027-menkeu-bisa-audit-restitusi-pajak",
+     "title": "UU APBN 2027: ⁠Menkeu Bisa Audit Restitusi Pajak"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T17:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOV3ozaU11bl9kZzBCQlF4T1NIZ2p1dlNtQzh1MGJWM20yYmZTNjJ3X3g1OWRfdHZ2RjE0c0QwekJfYWctcmVNcGRSOHljM1BJZThFdFJoaTFJbWZ3UHE4N2ZseVVSWjNPbUd5Y3Jvdl9JZ3RHeE9rc0pzQXdlaFFiTDFTNXVHa2IxTERQZm9Va2dybm9aQnktYUtWdkxzX1VfWmc?oc=5",
+     "title": "UU APBN 2027: ⁠Menkeu Bisa Audit Restitusi Pajak - Market"
     }
    ]
   },
@@ -813,54 +927,6 @@
    ]
   },
   {
-   "id": "06054771cf84",
-   "title": "Deretan Proyek Strategis yang Diincar Waskita Beton (WSBP) pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "WSBP"
-   ],
-   "summary": "PT Waskita Beton Precast Tbk (WSBP) menghadapi kendala penarikan piutang di tengah ketatnya ruang likuiditas perseroan belakangan.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T14:45:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU2h2SlE1WWZyUThocFI4RDhhZjhlQVdRMllKWExfaVVhQks1MVNkZTdKdzN6RzBnYmtzd1NsNVRDcXpFVzM5NTQ0SV81OEpSMGpnTlhBTmw3VlBJV1BxUjdXQ0MxeUpoREJDMVp5Y3hLSkV3NGluQ2pfby1jMlpzNUVGTDFIZE9BcUY5N0xMeFhqUS1oN1o3REJpZ3doNEljSUE5bWItWU5HTERWdnVRZFNNNHd3MkFZOWc?oc=5",
-     "title": "Deretan Proyek Strategis yang Diincar Waskita Beton (WSBP) pada 2027"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T17:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130999/waskita-beton-wsbp-kesulitan-tagih-piutang-pelanggan",
-     "title": "Waskita Beton (WSBP) Kesulitan Tagih Piutang Pelanggan"
-    }
-   ]
-  },
-  {
-   "id": "44288d2b6678",
-   "title": "Happy Hapsoro Beli RAJA dan BUVA dari Pemegang Saham Lain, Ini Tujuannya",
-   "category": "Kinerja",
-   "tickers": [
-    "RAJA"
-   ],
-   "summary": "Happy Hapsoro membeli saham RAJA dan BUVA, meningkatkan kepemilikan di masing-masing perusahaan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T14:55:45+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217144344-17-795119/happy-hapsoro-beli-raja-buva-dari-pemegang-saham-lain-ini-tujuannya",
-     "title": "Happy Hapsoro Beli RAJA dan BUVA dari Pemegang Saham Lain, Ini Tujuannya"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T16:05:01+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130990/saham-raja-rp326-miliar-berpindah-tangan-ke-happy-hapsoro",
-     "title": "Saham RAJA Rp326 Miliar Berpindah Tangan ke Happy Hapsoro"
-    }
-   ]
-  },
-  {
    "id": "83351fe941bb",
    "title": "Laba BTN Tumbuh 7% Jadi Rp 3,1 Triliun hingga November 2026",
    "category": "Kinerja",
@@ -907,24 +973,42 @@
    ]
   },
   {
-   "id": "c8efb5175d40",
-   "title": "UU APBN 2027 Buka Jalan Join Audit Restitusi Pajak Sektor SDA",
+   "id": "f31ebb295c3d",
+   "title": "BI Rate Tahun Ini Naik 150 Bps. Tahun Depan?",
    "category": "Makro",
    "tickers": [],
-   "summary": "Kementerian Keuangan (Kemenkeu) kini memiliki kewenangan untuk melakukan pemeriksaan atau audit khusus dalam rangka pengembalian kelebihan pembayaran",
+   "summary": "BI diperkirakan akan mengambil sikap lebih hawkish ke depan untuk meredam volatilitas rupiah.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-17T15:57:42+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNaE55RTR6MWswSVNJRnZIOW1NLW5qNFRhcEFrbGJReF9adlVESmFSQ0FjYmE4T05xMmlLSHNudUNHS1drdS0yRWdpRkJ6MHNMUWRNRTM5dElQa0h2S0tnLUhNdnFoOVpUNDVQU2I5VDZiZFFDLXk5bGhwQlp4a09pbFpMVF9JdTZVeWJtbjl1eU4wa1NHUjhQcW9PWFbSAZYBQVVfeXFMTUw4X2hJR3VXZVlTenhPbnFSV3NHajFhOWJ1NGxjWl9OOG00T3pkUFRuR1MwOGttanREeUJoN09nMEU2eWZWR2JONXNlM0thU3JINjhhRnc3NUc2WXhGQXIxMGc4T0xaVVNoTllDOUtYRFBLRGpQNGlQMUEybWJhdVRLQ3dvQ1FtMUR1S0hrT1lqUVVkTjh3?oc=5",
-     "title": "UU APBN 2027 Buka Jalan Join Audit Restitusi Pajak Sektor SDA"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:36:41+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130959/bi-rate-tahun-ini-naik-150-bps-tahun-depan",
+     "title": "BI Rate Tahun Ini Naik 150 Bps. Tahun Depan?"
     },
     {
      "media": "Bloomberg Technoz",
-     "time": "2026-12-17T17:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130989/uu-apbn-2027-menkeu-bisa-audit-restitusi-pajak",
-     "title": "UU APBN 2027: ⁠Menkeu Bisa Audit Restitusi Pajak"
+     "time": "2026-12-17T13:36:41+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130959/bi-rate-naik-150-bps-tahun-ini-tahun-depan",
+     "title": "BI Rate Naik 150 Bps Tahun Ini, Tahun Depan?"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:36:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQekhrYXRBZ0lrM3RLaWgwVHNGVEFuSlczZk1vb3poSmFJM2ozd0xiMkxpdTdkUWxQcW50UXV2WTA2ZlZtZmVqd3RBSU9Db3RuZUZSSjdDY1ZlV2hPWWNZa0pqWmhfdThxTHlNczhsckZqMjdINEJicjlfdWhzRTQtb3Jkd2t5Wk1UZDB2WFdWRzFwRmkxdkRMaTd3?oc=5",
+     "title": "BI Rate Naik 150 Bps Tahun Ini, Tahun Depan? - Market"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:36:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVDZaZHI3WTcyWC0tVFcyRjl4MzROT1pWZTdSemtqOUk4MzJpRmdTTnlCWW1NOUQ0Nl93bEtLZkZtdkZqdGtwUS1JcW5faDdUQ2RCellNWUxMbGJEcFZhTzdFYzZWWVEwT3prRjNzVmRqVXhseW5qRUkyYUstUDdqSlVzRTF6NTNMNTUwaVJXX0VXTFVTTlgwenJB?oc=5",
+     "title": "BI Rate Tahun Ini Naik 150 Bps. Tahun Depan?"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T14:30:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRXNHbHFqMU5jZ2hOY3BCSmwwcjAxRHNEalFZRHB1MmJTU2VsTnBhbWxGazR0UjIweXdjZVR2VW1WbV9UNV9QZG11LW1mYTViclg5eDBLbGNSZTVISUJlOWJRTGljRXFNSVhoTVpleTJ0UHYyMXRCQ2RyNnZCR1I1bkw4MDZaRWZtanJjNDd3QkRlamlnNnlXVzVWTHo?oc=5",
+     "title": "BI Rate Naik 150 Bps Tahun Ini, Tahun Depan? - Market"
     }
    ]
   },
@@ -987,6 +1071,36 @@
    ]
   },
   {
+   "id": "c4f0837d5977",
+   "title": "Emiten Haji Isam TEBE Menjajaki Bisnis BBM",
+   "category": "Kinerja",
+   "tickers": [
+    "TEBE"
+   ],
+   "summary": "Langkah ini menjadi bagian dari upaya diversifikasi bisnis TEBE di luar layanan infrastruktur pelabuhan konvensional.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T08:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130931/emiten-haji-isam-tebe-menjajaki-bisnis-bbm",
+     "title": "Emiten Haji Isam TEBE Menjajaki Bisnis BBM"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T08:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeHY2MVJXOEZTdGRtYlQxekt5cEhENUhGRWpTaXpFVllqWlF2b1M4VkZYWU5iX2FDSTRTYVpEa3I4UEZERFdEeWZEMTU0R2k5a0pFTExQNnlTYlF4N3UyVGpKMlEybVozUm1SbnNqaDd2TVNCdkxEangxWnkzaXROTUVzNnpCa2lCX1dHYS1zNDU4blhmdU1vbmN3?oc=5",
+     "title": "Emiten Haji Isam TEBE Menjajaki Bisnis BBM - Market"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T08:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeld4T2dZNFR3emxxb3k5SXA1Z0lQdlduc0pmUTNoTms2TklNbmtpbWpSSEJhUEFGanlSb3ZMTGQ5Q1MzM0lpRkRXTzlOeTlpWVRlUHdSQTUyTHN0UFROb0tFbEZrNDNfNUtsSTNOVE0zU2FsRzhfZW1PQjVvRWhxNlFtZGRSNlJ0QVZ4amxqR21Mb1Z0aUFZeHQ3WVE?oc=5",
+     "title": "Emiten Haji Isam TEBE Menjajaki Bisnis BBM"
+    }
+   ]
+  },
+  {
    "id": "970272c5cd3b",
    "title": "Blok Mahato Dapat Tambahan Produksi Minyak, Biaya Pengeboran Lebih Rendah dari Anggaran",
    "category": "Kinerja",
@@ -1043,6 +1157,90 @@
    ]
   },
   {
+   "id": "95add09e5533",
+   "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Pengendali baru Platinum Wahab Nusantara Tbk (TGUK), Visionary Capital Global hanya membeli 22.000 saham dalam tender wajib.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T11:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130955/tender-wajib-saham-tguk-sepi-peminat-hanya-1-investor-terlibat",
+     "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T11:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaWRyaTNaUFBrLTN2dlVLZnpPYkRzT2tMVGFpdXVhZl83UExQelZzd0lRRXc2SDVudDViNTBWS0ZUQzNzaHQ2Q19md2NXWjlPZ0pTdDBTQzlyZEQwWU5yMl95N08zcHVZQ2ZOc2pQbGVlNTlRSzNnREJ4WXJUMXB6YXhWdWlWcUJpamJibTR1d3Nvc19Icl9RUjNZUlBDRG9vSkN0emFUYXhTUS1Vak45Q2Z2SXo?oc=5",
+     "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T11:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQUdYSFRya1gxb1ppaU9vMFB5LWgwZlNVS0RyRUM5dnZiMG01M2dHRE1ZSUQ2UUFlajNtaENXUS1ZSXRVYUJGRko1REg2T2VoNHRsVjBSS0IxbEkwRXZfWncyMW1Rd0VGZFZnaUR1VUVEMHZ4WkZ5MUR0dlVOU1R0WmhMOVJyMHc4YlVxMUM3T3VNZkVUc3UyMnhtbEk1QzF1cVlZY0Z6MXJJbXhMQ2pLQ2hSU0FOZFk?oc=5",
+     "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat - Market"
+    }
+   ]
+  },
+  {
+   "id": "7e1ebf4f6987",
+   "title": "Investor China Suntik Modal ke Bisnis Keluarga Aguan Erablue",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Pengelola dana investasi asal China, CDH Investments menjadi investor baru bisnis ritel Keluarga Aguan, PT Era Blu Elektronik (Erablue).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130950/investor-china-suntik-modal-ke-bisnis-keluarga-aguan-erablue",
+     "title": "Investor China Suntik Modal ke Bisnis Keluarga Aguan Erablue"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRHJNWF9PX0dUM2VKV3dpVzFYOFNEMlJnSkl3N2xOejQxUVZ6SDRBbjVYcTFfT1lwSnpJS2xSQlpsUDNuOUh0azF5SkdUUVdnRWh0NDJnUWRpRklkU1pvLXhMbS1adWx0T0pwc05TbTcwLU80QjRPdEZvQ0h4X1BrTU10T0F4aGtEZlhBdjdLVEh2cXd2M3U5dUJmZUFUVWVPWnFTbUdlajZaMDB4eE1KVExB?oc=5",
+     "title": "Investor China Suntik Modal ke Bisnis Keluarga Aguan Erablue"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONUFwRGo3V3BhU3plZjVSVElOVFBtM0pQc2MyanhCVW5iTGc3YmhQbGhkMzVnUWxQc0s4YnVNSy1PRlhaTk5RMkdNV1lEcFZjWHQyS2xfMnlPdWJPdFdzSzgwaDJPQ2p1cXJSMmprOEd1N05SU3Zvd2FMYy0xU2lMOGxvOGZPX294X3B3UFNaSVVRdDZvSUJHNmY3MGRRSFVWTjJJYTdlbTNPVFVQajZ0cjNZbDM?oc=5",
+     "title": "Investor China Suntik Modal ke Bisnis Keluarga Aguan Erablue - Market"
+    }
+   ]
+  },
+  {
+   "id": "c76356fa6ad5",
+   "title": "BI Waspadai Kenaikan Laju Inflasi Jelang Momen Hari Raya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bank Indonesia (BI) memperkirakan inflasi pada tahun 2027 mencapai 1,5% hingga 3,5%. Meski demikian, Deputi Gubernur Senior BI, Aida S. Budiman membeb",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130892/bi-waspadai-kenaikan-laju-inflasi-jelang-momen-hari-raya",
+     "title": "BI Waspadai Kenaikan Laju Inflasi Jelang Momen Hari Raya"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRTZUcHlNY2VZSUhycm41a3ZlV3dfeTJSS3VrMF9HOGM3VHZiM0w4LWpZZ2FDZ2VCVFhHR3NMVUxNV0tkV2pBR1hEZXRQbl9TT0FBdXlpeXl3WVdqWHVBMWE3ZF9vajNlYjVpUnRGQmY0TlViWl92eHBnSGVhXy1lUTMzbmxrLVJBazdRSjVncTlSRHh1NjNmV0xUZmNtaWwzeXFEcms3N3FsTHkxcmhr?oc=5",
+     "title": "BI Waspadai Kenaikan Laju Inflasi Jelang Momen Hari Raya - Market"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQk5fWE1OSXBnYVJFOTRKN3pNVXc2U2ZKSVVjMzdqTjN4MVU2cTNHNk5JNklVaW5hcGVGalBwcENrUjMxdkl1R0M0V0hiNW1XT0h6Nk5DZ0NMc290R3l2MkNJbWRUYUJieVRjRkg3VVd2czJvQmpWZVVsTjdvTEVjZlVvaVdhWEZuMjhrRGxvNmJFUmZKQ3VLaGF4UHZEZ3N6dkdDclgwT3FfdGNP?oc=5",
+     "title": "BI Waspadai Kenaikan Laju Inflasi Jelang Momen Hari Raya"
+    }
+   ]
+  },
+  {
    "id": "bfdb13c18c15",
    "title": "TOWR Hentikan Buyback Saham Lebih Cepat, Ini Alasan Manajemen",
    "category": "Aksi korporasi",
@@ -1087,6 +1285,54 @@
      "time": "2026-12-17T15:36:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQV0lVd25mam15ZjV3YnYyeXplOGcyZFJsX2hpVGE5eXJLcF9HVzdFX0pnSi1HbU16NUtlU0RBYkp6Tm5FNURBSjE0RUxNR2FOTU5Gd1JPNnVXRERCTzdzQmJWbXNFdU9qbklqRjV4N0xaTjAyWjFZZURSaFVvQjVGNjVSSlljbkxSdGVneTA4TllIQ0VYanRvVUxIZzRkdkVOeWxqbWd5X3HSAaABQVVfeXFMTnB0ZkhreERiVm1DcEh5SWdwZDhuenVHLXZ3TUlBZnVoN0RzdkRKcDFyYU5DaWYxMDdncldkaENXdXdGVXh6MDgzUXpQdVFfLWNpNWV5RWhuQU5yZ1M4WUpxMFNDMWwtNEZjWVhRdHlXQ1Z5NUVtazZzeFktRzktWHlXN0U4OVphSzFxeU1rRnlTZjYxWDRHRUlPWmJEOEM3VA?oc=5",
      "title": "FOLK Siapkan Buyback Saham Rp 20 Miliar, Bidik Maksimal 200 Juta Saham"
+    }
+   ]
+  },
+  {
+   "id": "44a390bcefcd",
+   "title": "Medco (MEDC) Peroleh Pinjaman Setara Rp3,37 T",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MEDC"
+   ],
+   "summary": "Sekretaris Perusahaan MEDC Siendy Wisandana menjelaskan, fasilitas pinjaman tersebut memiliki tenor maksimal 5 tahun dari penandatanganan kontrak.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:55:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130970/medco-medc-peroleh-pinjaman-setara-rp3-37-t",
+     "title": "Medco (MEDC) Peroleh Pinjaman Setara Rp3,37 T"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:55:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRUktVFhadFJLR0FiTnNYYjBsQjBhZFVpV2FlYkFhTlFHMF93ZVEtbkVVUk1mMzJGa2xPTjNwZVBPZjRJMVU0NHZZSEUyd2hFTHR3SE5DSWpkckswR3hTeG1wTktERHgycEM5MU5qc2twRzdOQUQwNjVQUnZvTXBqYmluSzVpRXBxV1RFankydFdiRXVrTnFzOG0xUQ?oc=5",
+     "title": "Medco (MEDC) Peroleh Pinjaman Setara Rp3,37 T"
+    }
+   ]
+  },
+  {
+   "id": "429c5c986b30",
+   "title": "Setelah Puasa 19 Tahun, DEWA Bagikan Dividen Rp1,5/Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "DEWA"
+   ],
+   "summary": "Ini merupakan dividen pertama dari DEWA sejak IPO pada 2007.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:15:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130965/setelah-puasa-19-tahun-dewa-bagikan-dividen-rp1-5-saham",
+     "title": "Setelah Puasa 19 Tahun, DEWA Bagikan Dividen Rp1,5/Saham"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONGhtRS1jdGNjRWVLRVJ4eTB5LXdST1dEZG82OGFPRFRXUDBzNWdiVm9YcnNkdUtWVzlhdWo5M041OG9Ma2J5VzM3NWo2bEpwUk9BRDhvOWF2QWNiWmJoNnJwZ1B5X3JyMVVJLXRGakoyejNwZnUxM1hYTUczZE1WeDExdVIycVZXdWFDdV8wWmVVNmNwcDdMQjZsallBSmxhaWtsQ09wQ0hHSzg?oc=5",
+     "title": "Setelah Puasa 19 Tahun, DEWA Bagikan Dividen Rp1,5/Saham"
     }
    ]
   },
@@ -1203,6 +1449,30 @@
    ]
   },
   {
+   "id": "bcb8896118e8",
+   "title": "Duet Grup Bakrie di Proyek Tambang Bukit Asam (PTBA)",
+   "category": "Kinerja",
+   "tickers": [
+    "PTBA"
+   ],
+   "summary": "Duet Grup Bakrie makin kuat dalam proyek pengerjaan tambang batu bara PT Bukit Asam Tbk (PTBA).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T15:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130980/duet-grup-bakrie-di-proyek-tambang-bukit-asam-ptba",
+     "title": "Duet Grup Bakrie di Proyek Tambang Bukit Asam (PTBA)"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T15:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZVVFZWdMVnVQeTdaYW95Z1MzMkRjRlI4WU50Zy1KcUpMSC10ZnRrVjZqajdUZ2tHYml4OUh1NTUwRXhsYXpjVlQ1WjcyRUx1VVExa3BnTy13YmhrVW5TUW5QbGRZVTNwTHVuTGQ5OVhZMTI0NE1UdEU1OWxENTNLYjIwM2RLdTEzLXZrUVlkSUd5QmVkclI2Zkt0TlNESWt3N1p0QQ?oc=5",
+     "title": "Duet Grup Bakrie di Proyek Tambang Bukit Asam (PTBA)"
+    }
+   ]
+  },
+  {
    "id": "ebf65911a2ad",
    "title": "Fore Coffee (FORE) Tegaskan Tak Larang Barista Berhijab, Junjung Tinggi Keberagaman",
    "category": "Kinerja",
@@ -1227,6 +1497,28 @@
    ]
   },
   {
+   "id": "e770997ecdf4",
+   "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Kementerian Energi dan Sumber Daya Mineral (ESDM) memperketat sekaligus memperjelas sejumlah ketentuan pengajuan perluasan WIUP dan WIUPK.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T09:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130940/bahlil-ubah-syarat-perluasan-wiup-wajib-produksi-minimal-2-tahun",
+     "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T09:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYkd2dFlJaEc4U3daa0pWcmZBeWFwYWVjM2xNM3lLODJjdU5JeEhpc2VJaVFwa0gtRFQxN1dZXzBISkJxQXFYcGlXRWhFcUZZaFBfaHNGaHRrTkpzY0RHVl9KY1dMUmJCalBZZXp5NXMzald1TGxaQ29BTktXNjIyZEJCMm5KdUdqSTZQLWpnMTh2eWdsNlZUdXNiV2xCaTk4TFZqeThhdmtHZFpHX0F3XzZ3NnNhNW8?oc=5",
+     "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun"
+    }
+   ]
+  },
+  {
    "id": "592603fe13af",
    "title": "Pertamina: Produksi Pertalite Naik 9,2 Persen",
    "category": "Kinerja",
@@ -1245,6 +1537,94 @@
      "time": "2026-12-17T06:35:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPclg3VnhibDlWVTdDYjJLZGF1RG5LZUE3bS1CWW9rd3ZJSHZzTDBWQlBvNlJBc0t3ek9VLVVYOWdYaW0xcElXWXF4X1hZVzRQdG90RlBIdjlWMjBPZGdMRXExRzFIYkQ2VDRQLWRhSmttWmJSQ3RWZlU0YkdvbUpZM0JIOEVBNkXSAYwBQVVfeXFMUHVFelhzblVhbDZ6QWRKTHV2VTFSc01CdHF6RlBMUFgtQU1MWVVReFE4LUhvNnpOU3JhdGhrTUZyQms3V3FHVGlaaUo4WkxUV2ZwNHRFU2NJR2tDa3daX2lHdjh6NWNmbmdVc0xncGphdWI1aWI4M3VXb2NMd2NhVk1MYVZ6NGktM0J1T18?oc=5",
      "title": "Pertamina: Produksi Pertalite Naik 9,2 Persen"
+    }
+   ]
+  },
+  {
+   "id": "52d42ce89d4c",
+   "title": "Empat Tersangka Korupsi Bank BJB Segera Disidang",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "KPK Limpahkan Perkara Korupsi Iklan Bank BJB ke Pengadilan Tipikor Bandung",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T20:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131009/empat-tersangka-korupsi-bank-bjb-segera-disidang",
+     "title": "Empat Tersangka Korupsi Bank BJB Segera Disidang"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T20:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNmFfZ2ZucEhUeHBGaUt4SnJsZU1HRUF3RzZSM1BoQzlHc1d2OXAzNFVheEw4a3dyakdLNkV0clRJcVFleUVCNUJoVXlRelF0U0lxWkxvT3plLXpSUWxVaVV5QjFKNVpxMGs1XzAxeHF4UFdQYlNGVlowNU5ycGJ6aU1tS25TN1RjQ2thTHpKUzlMeElyWVRfTzIyWnJjNDlOOEE?oc=5",
+     "title": "Empat Tersangka Korupsi Bank BJB Segera Disidang"
+    }
+   ]
+  },
+  {
+   "id": "1ef5c2e8bb44",
+   "title": "Masyarakat Mulai Ubah Gaya Hidup Imbas BI Rate Baru",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kenaikan suku bunga acuan atau BI Rate sebesar 25 basis poin (bps) menjadi 6,25% pada Desember 2026 berpotensi memengaruhi biaya pinjaman masyarakat.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T17:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130994/masyarakat-mulai-ubah-gaya-hidup-imbas-bi-rate-baru",
+     "title": "Masyarakat Mulai Ubah Gaya Hidup Imbas BI Rate Baru"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T17:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSWV0UW5ncnBnWGYzUFFtTWpDcEFfRnQzMExYTzJrRDRYTWpqb01kZm5ZNm1wcnRobFkydVMxSzVOR3JkTmxfVWZvYXNNZVF3bUNkWE12UmNTVUVtakVrS2VjTV81eFhfX0JodHp1MlZCNkM2NXUtU05rb0tUdWNLLVI2Rk8zZlBLMmJLSkxwTG1DMGJaOVhkTldySk5pWTlCNWd6c3FB?oc=5",
+     "title": "Masyarakat Mulai Ubah Gaya Hidup Imbas BI Rate Baru"
+    }
+   ]
+  },
+  {
+   "id": "daea8bc94161",
+   "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Permintaan batu bara global akan kembali mencetak rekor karena harga gas alam melonjak akibat perang.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T15:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130979/konsumsi-batu-bara-global-2026-diramal-cetak-rekor-8-9-miliar-ton",
+     "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T15:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSXpLWFY3NEJlUnQtUUtoeXdRbFB1VVdPWVBEakZza3lPOTdmWFJsalVORlFzS3o5alkyV1l6ZHRTT0s0YTdQcUdxYUM2dFlWZ3BtRlRnREdtVVVlYmRsV292SXF1eWFxTXJKY1BtZjhSR2NpeE9neTJkSUNYMVp5Tk9WaGpkTFhnaDNKTGVVWEpOcDN4N2FrYnBreE5KbXllb0ZqVWpLNl9SaDI3U3VCMU4xeUstN2ViV1Zr?oc=5",
+     "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton - Energi"
+    }
+   ]
+  },
+  {
+   "id": "f0fb1aab6d5e",
+   "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekonom Universitas Airlangga, Rahma Gafmi menilai kenaikan suku bunga acuan Bank Indonesia (BI Rate) sebesar 6,25% merupakan langkah pengetatan.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T14:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130973/bi-rate-naik-lagi-ini-7-dampaknya-bagi-keuangan-gen-z",
+     "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T14:30:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNN0djVlk4VXVsZkdjT2ZDWFJjSDlJYjhUQVNsM1lmcEV6blRtWURJT0ZrOWRmV0lmUi1lMXEzY3kxT0N3VS1lSzNDRERmU2RBNUt2YVBjdUNiTHMwc1hpano1VDQyVzctUmV0RWxIU3NSdzc2YWdRUC1JeXI0M2hoVTdPLU9NWU5fSVZ0UU54NUpPeThTcUVyWEhYNWdUeVZTdXRNM0V4UWVfU2M?oc=5",
+     "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z - Gaya Hidup"
     }
    ]
   },
@@ -1293,28 +1673,6 @@
    ]
   },
   {
-   "id": "f31ebb295c3d",
-   "title": "BI Rate Tahun Ini Naik 150 Bps. Tahun Depan?",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "BI diperkirakan akan mengambil sikap lebih hawkish ke depan untuk meredam volatilitas rupiah.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T13:36:41+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130959/bi-rate-tahun-ini-naik-150-bps-tahun-depan",
-     "title": "BI Rate Tahun Ini Naik 150 Bps. Tahun Depan?"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T13:36:41+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130959/bi-rate-naik-150-bps-tahun-ini-tahun-depan",
-     "title": "BI Rate Naik 150 Bps Tahun Ini, Tahun Depan?"
-    }
-   ]
-  },
-  {
    "id": "6e7c88690c92",
    "title": "Ekspor Nasional Diproyeksi Tumbuh 4,8 Persen pada 2027",
    "category": "Makro",
@@ -1359,6 +1717,28 @@
    ]
   },
   {
+   "id": "282af41123c7",
+   "title": "Film Terbaru Avengers Tuai Kritik, Saham Disney Ikut Tertekan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Film terbaru dalam jajaran superhero Walt Disney Co., Avengers: Doomsday, mendapat ulasan yang luar biasa kritis dari para kritikus film.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T11:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130952/film-terbaru-avengers-tuai-kritik-saham-disney-ikut-tertekan",
+     "title": "Film Terbaru Avengers Tuai Kritik, Saham Disney Ikut Tertekan"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T11:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOEptcm5jbDlVa2dCd3dWTDVXSnNPaU55MDJYUGtEaTBmdy1SeE1XcFhZd1hvdlM0SERvRlZ2TU5ZSWhJdklzbF9ZRkNPS2x6cmFqb282Y1BCUFlETzBMLTljRFdBSmNmZXpZREZNbzVtczdFdWgwTzdmdDNsOGcxbldWcWt2c1ZWSXJjLU55QXJ0TWJqamVRZTZvREF3ZnZQeHRScVloSW0tcVdMVWl2TERR?oc=5",
+     "title": "Film Terbaru Avengers Tuai Kritik, Saham Disney Ikut Tertekan"
+    }
+   ]
+  },
+  {
    "id": "a26e85678e68",
    "title": "Erablue Gandeng Investor CDH Investments, Bidik 1.000 Gerai pada 2030",
    "category": "Makro",
@@ -1381,6 +1761,28 @@
    ]
   },
   {
+   "id": "fb7fba2b5585",
+   "title": "Efek Berantai Kenaikan BI Rate Jadi 6,25%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Keputusan menaikkan BI Rate sebesar 25 basis poin menjadi 6,25% pada Rabu (16/12/2026) dinilai berdampak langsung pada pengetatan likuiditas.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T09:05:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130941/efek-berantai-kenaikan-bi-rate-jadi-6-25",
+     "title": "Efek Berantai Kenaikan BI Rate Jadi 6,25%"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T09:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaElLR3BsbHRqdDZaUjJmOVJoNkZ3dW80LWh0d3J6bWYtUXN2aTBHLWljOWN1eGRMMEdfYmM2Y0ZCM01INWtWLXUzS2RMYVppQnBING5BZ2ZUREpJWVc2cjd1UTdMOGR2Ui1qRWFqaXV4UGQzdHl5OWFBREpTRUxQTEpubGRtWUs0dWtmVzg1a0poeFMtaWtj?oc=5",
+     "title": "Efek Berantai Kenaikan BI Rate Jadi 6,25% - Market"
+    }
+   ]
+  },
+  {
    "id": "214d16f71517",
    "title": "Harga Minyak Mendingin, Kinerja Emiten Migas Berpotensi Lebih Moderat",
    "category": "Makro",
@@ -1399,6 +1801,28 @@
      "time": "2026-12-17T08:31:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfeG9RRmU5SlMwRl9NV21sRGZONGVDV3pXeUhRemx6Z3BaM253ZU5zMXVOdlNWUm5FZVZjYmFOYnJqcDZONzJYbm9TU2RySzN3V2JmV2RVS0xvMUlfaVBVZWUxRkE?oc=5",
      "title": "Harga Minyak Mendingin, Kinerja Emiten Migas Berpotensi Lebih Moderat"
+    }
+   ]
+  },
+  {
+   "id": "71e4af496463",
+   "title": "Pengetatan RKAB 2027 Dinilai Rawan Gerus Pasar Ekspor Batu Bara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Rencana pemerintah memperketat kuota produksi batu bara dalam RKAB 2027 dinilai menyimpan risiko komersial serius bagi Indonesia.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T08:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130933/pengetatan-rkab-2027-dinilai-rawan-gerus-pasar-ekspor-batu-bara",
+     "title": "Pengetatan RKAB 2027 Dinilai Rawan Gerus Pasar Ekspor Batu Bara"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T08:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRUZLekVYb3FjLWpFVDY4T0Uzd2xpSk1DZHZvVnE5eGdTOHdDdGJSRk5zRnhpNTZwRS1Vc3ZHTk8tazRHQ2tqWEZjZFZ5TDQzcXQyTVNzWVpRMjlrNmhTV2NpTnNVdW9zTl9oUWJDWVFxckozckVuSmlJUFNvamNKTmtVZkd5T3JRc3pONXY2UGsxRG9EX3FhY09OdE5TdmliOU1rYk1OR2lSbnBtTHNNa2cyWGpiQQ?oc=5",
+     "title": "Pengetatan RKAB 2027 Dinilai Rawan Gerus Pasar Ekspor Batu Bara"
     }
    ]
   },
@@ -1447,6 +1871,50 @@
    ]
   },
   {
+   "id": "2daf32f70b91",
+   "title": "Menkeu AS Kritik The Fed, Ingatkan Risiko Pengetatan Berlebih",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Menteri Keuangan AS Scott Bessent menilai The Fed belum menerapkan pendekatan yang berorientasi ke depan dalam menentukan kebijakan suku bunga.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T07:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130924/menkeu-as-kritik-the-fed-ingatkan-risiko-pengetatan-berlebih",
+     "title": "Menkeu AS Kritik The Fed, Ingatkan Risiko Pengetatan Berlebih"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T07:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNU1BNMHlpNHN1OU51czY3TEY3SDFncUk0QXM4VXBGY3BBQVFRUTZPWVM2Q3JqOEk3WTktYWtTVFlFZmwtRmhZWEpYc0RiSXJrR2hDYWp4WTZDcmhoa3FTMVgyWG1vYTdVVmw5M2IxcF9GYkFtYXFnM0QzVlcxQk55NjZJcTgybW1GaG5QVjM0bDJrdW9lbHNWaEUxb094Sm9MZmJHcnhxSXVKMnpVN3luazJR?oc=5",
+     "title": "Menkeu AS Kritik The Fed, Ingatkan Risiko Pengetatan Berlebih"
+    }
+   ]
+  },
+  {
+   "id": "1c18a7364322",
+   "title": "Bursa Asia Bersiap Menguat Ditopang Reli Saham Cip AS",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bursa saham Asia diperkirakan dibuka menguat pada Kamis (17/12), seiring reli saham produsen cip di Amerika Serikat (AS).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T06:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130921/bursa-asia-bersiap-menguat-ditopang-reli-saham-cip-as",
+     "title": "Bursa Asia Bersiap Menguat Ditopang Reli Saham Cip AS"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T06:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTzdFd1F5M3RoOFg0c0RCcXI3TmE2b29WQ3NnNW1UUTh1WHVxQ3pRYWtqX2ZDQ3JBcWg5YUlZbW8tYlZ2VU84VzhwekJiRXZwbFdIVklHb1N4S29jOTY4V05aaHhudXY5bHlQLWRvcnZFMUt1UzJ5RllDYVpGRTZLUy1IaU5RczFicUNkcXc2cENpcjZteTRWald1WEdLQ1U3T2k3b1hnUnE?oc=5",
+     "title": "Bursa Asia Bersiap Menguat Ditopang Reli Saham Cip AS"
+    }
+   ]
+  },
+  {
    "id": "29760edcb717",
    "title": "Tak Semua Saham Bernasib Sama, Intip Sektor Menarik Dilirik pada 2027",
    "category": "Makro",
@@ -1487,6 +1955,28 @@
      "time": "2026-12-17T05:30:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNX09HMmpXMVJHN0YtNjVJb0ZLc0l2QnBQWjBXVTNkQzBJRlFnV3A0ZEgyZEl2b09vZi1GMW5DOWZqaEI3TnhiakNCQm1mY1R3NWdrdjIzQ0wwRG5sRm80S0lhQ1BiZVliVXVSTHFGdDVuMlVvSU5panFDWHNzQ3Y1SGZrS2FTOGNqZ1JOY2lyWmJnZ1VVZzBULU16cnhlWjl3TTd2VWtpMDJzdkJsWU9idWtn0gGrAUFVX3lxTE5fWlEzdVl5WjZXaENIU2N4c2RoOG5rcUl2ajU2QTRiYzFzZ2Q5ZHNoYjVrMm9YSnNYTFowQWcwR3hhdEFydF85VGpLb2w4S1JrYnFTWXJVOGhqcVIwS1RvaGxFXzgxX3QtZnNaTkVJRnhZMktTYl9GbkpQbnZoaHNLZTRRUWxWaVllUXVTOGZ4RTBCN2M2a1FaQmxxdkpUOE42QTJQSjVIX1h5UQ?oc=5",
      "title": "BI Simulasikan Dampak Kenaikan BBM Subsidi terhadap Inflasi 2027, Apa Hasilnya?"
+    }
+   ]
+  },
+  {
+   "id": "117322b0a641",
+   "title": "Dolar AS Capai Level Tertinggi Sejak Pengumuman Tarif Trump 2025",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Mata uang dolar AS semakin kokoh tecermin dari Indeks Bloomberg Dollar Spot yang melonjak hingga 0,63%.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T05:18:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130918/dolar-as-capai-level-tertinggi-sejak-pengumuman-tarif-trump-2025",
+     "title": "Dolar AS Capai Level Tertinggi Sejak Pengumuman Tarif Trump 2025"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T05:18:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNDJqVk15Zm9xODBtVkhZU2hlQkNESG1pSjlvQ3p5RVZsM2JGWDFneTlpRVNqQ0FWalBGRXRpYjM2bS1kTFBzYXZtc2hOMGZ5NUFDTDVZVHZiRE9waUwwTmJPQUxkYUhnemJfNnFuY25uQjNUY0Q2Z3Z4bnVQekpCcWZ2TUNmd0lDdGNIMkJ3U3g5Slk3cjY1ZjRYYkJYQ2VjajBDZ2xYbzNjcFAzeFloOG4zcGtwQkk?oc=5",
+     "title": "Dolar AS Capai Level Tertinggi Sejak Pengumuman Tarif Trump 2025 - Market"
     }
    ]
   },
@@ -1685,24 +2175,6 @@
    ]
   },
   {
-   "id": "44a390bcefcd",
-   "title": "Medco (MEDC) Peroleh Pinjaman Setara Rp3,37 T",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MEDC"
-   ],
-   "summary": "Sekretaris Perusahaan MEDC Siendy Wisandana menjelaskan, fasilitas pinjaman tersebut memiliki tenor maksimal 5 tahun dari penandatanganan kontrak.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T13:55:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130970/medco-medc-peroleh-pinjaman-setara-rp3-37-t",
-     "title": "Medco (MEDC) Peroleh Pinjaman Setara Rp3,37 T"
-    }
-   ]
-  },
-  {
    "id": "57c6e92225c5",
    "title": "Bank Kasikorn (BMAS) Tarik Utang Rp66 Miliar dari Induk usai Umumkan Rights Issue",
    "category": "Aksi korporasi",
@@ -1717,24 +2189,6 @@
      "time": "2026-12-17T13:29:04+07:00",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZ1Z5MFZOWV83WGlwQTRjX1UtbGdwU2tRcmJsNi1iaThhSFlwLTJJUklPbXA1VG5iSzY1OExlMmVNVVQ3RUpRa2ZFcHJHQ191TjE3d3BablNEQjIxdXpMQzg0d1dyWkdMRm54WkxQNjNSWnhpWjlJbFBGTG90SVNYX0hrejFGSnNyZDlPM2xUcm5NZWdxM2JtNHFHVDlpMDZ5akF0N1dVRURmaVpyR29hLWJHd0JVMUNRM196UVVLbVdfa0R2WTZHM2dQRDUtdw?oc=5",
      "title": "Bank Kasikorn (BMAS) Tarik Utang Rp66 Miliar dari Induk usai Umumkan Rights Issue"
-    }
-   ]
-  },
-  {
-   "id": "429c5c986b30",
-   "title": "Setelah Puasa 19 Tahun, DEWA Bagikan Dividen Rp1,5/Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "DEWA"
-   ],
-   "summary": "Ini merupakan dividen pertama dari DEWA sejak IPO pada 2007.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T13:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130965/setelah-puasa-19-tahun-dewa-bagikan-dividen-rp1-5-saham",
-     "title": "Setelah Puasa 19 Tahun, DEWA Bagikan Dividen Rp1,5/Saham"
     }
    ]
   },
@@ -2475,24 +2929,6 @@
    ]
   },
   {
-   "id": "bcb8896118e8",
-   "title": "Duet Grup Bakrie di Proyek Tambang Bukit Asam (PTBA)",
-   "category": "Kinerja",
-   "tickers": [
-    "PTBA"
-   ],
-   "summary": "Duet Grup Bakrie makin kuat dalam proyek pengerjaan tambang batu bara PT Bukit Asam Tbk (PTBA).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T15:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130980/duet-grup-bakrie-di-proyek-tambang-bukit-asam-ptba",
-     "title": "Duet Grup Bakrie di Proyek Tambang Bukit Asam (PTBA)"
-    }
-   ]
-  },
-  {
    "id": "ef7bce3c6016",
    "title": "Jurus Kimia Farma (KAEF) Pacu Hilirisasi Farmasi",
    "category": "Kinerja",
@@ -2682,22 +3118,6 @@
    ]
   },
   {
-   "id": "e770997ecdf4",
-   "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Kementerian Energi dan Sumber Daya Mineral (ESDM) memperketat sekaligus memperjelas sejumlah ketentuan pengajuan perluasan WIUP dan WIUPK.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T09:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130940/bahlil-ubah-syarat-perluasan-wiup-wajib-produksi-minimal-2-tahun",
-     "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun"
-    }
-   ]
-  },
-  {
    "id": "fc11a028c2dd",
    "title": "Prospek Bisnis Otomotif ASII Usai BI-Rate Naik Lagi, Masih Kuat atau Mulai Melambat?",
    "category": "Kinerja",
@@ -2780,24 +3200,6 @@
      "time": "2026-12-17T08:09:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdzhzS1ZzaXBlWGZ4UmJ5SExkY1VFWkFlR1pVSW55TTAybi1kM3N4S1ZobU15NDEtTjRGc21ON3hUaWhhaUMyT0o5V1o0elZuUzZVakxKSW55MnIzMVY2clBMT3hVR3o1ems2djNKeWpNZzZyaWdSZF9ET1pvWERXbFYzeWhLc0trbmI3MHpyZUFQenZPWWlhNHZPaHY3WU1Yc1dQTnRB?oc=5",
      "title": "Modus Pengadaan Motor Listrik BGN yang Merugikan Negara Rp 864 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "c4f0837d5977",
-   "title": "Emiten Haji Isam TEBE Menjajaki Bisnis BBM",
-   "category": "Kinerja",
-   "tickers": [
-    "TEBE"
-   ],
-   "summary": "Langkah ini menjadi bagian dari upaya diversifikasi bisnis TEBE di luar layanan infrastruktur pelabuhan konvensional.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T08:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130931/emiten-haji-isam-tebe-menjajaki-bisnis-bbm",
-     "title": "Emiten Haji Isam TEBE Menjajaki Bisnis BBM"
     }
    ]
   },
@@ -2976,18 +3378,18 @@
    ]
   },
   {
-   "id": "52d42ce89d4c",
-   "title": "Empat Tersangka Korupsi Bank BJB Segera Disidang",
+   "id": "8253f2e4570d",
+   "title": "JTrust Bank Angkat Abdullah Firman Wibowo sebagai Direktur Utama",
    "category": "Makro",
    "tickers": [],
-   "summary": "KPK Limpahkan Perkara Korupsi Iklan Bank BJB ke Pengadilan Tipikor Bandung",
-   "summaryFrom": "Bloomberg Technoz",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T20:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131009/empat-tersangka-korupsi-bank-bjb-segera-disidang",
-     "title": "Empat Tersangka Korupsi Bank BJB Segera Disidang"
+     "media": "Kontan",
+     "time": "2026-12-17T20:52:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZWVyVVltaWl3aFBIeWpDOV8tN0dnbmlnX1I5RVh2UktSOTVMWXlMOTdTdTJFZkV1RDFfWm9FVjhqMjBqci1SYXNLTnZJVTdvc2ViSlFvSnpfdTJQRDhiMGNPLTFtbFE3MEt2cTN5cDRfLU0xNTU2cVVuM203NHd5VFhJZnhQUEF3MlFFa0pTMGJrQnRxdi1TTFFYYW5rUVVq0gGaAUFVX3lxTFBJb1pFRDUxVlplcWhqRjg5RHgwSG9tZ2hRSFZsekNGOEhKem1TTmJ4MnZUR2N5NVVyWFlvMTkwQmJDVko0ZTFDVDVsV0dqVV9YXzJvYXJodHl6M2EtZmVoSXlCRDJoaXB3ZGNEVjN2LWFVRzNpdHB5OGFpUjFfb0syVWl5YmJ4RHNCeTY3WHVrNTZ4bGNCcXNJbXc?oc=5",
+     "title": "JTrust Bank Angkat Abdullah Firman Wibowo sebagai Direktur Utama"
     }
    ]
   },
@@ -3232,22 +3634,6 @@
    ]
   },
   {
-   "id": "1ef5c2e8bb44",
-   "title": "Masyarakat Mulai Ubah Gaya Hidup Imbas BI Rate Baru",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kenaikan suku bunga acuan atau BI Rate sebesar 25 basis poin (bps) menjadi 6,25% pada Desember 2026 berpotensi memengaruhi biaya pinjaman masyarakat.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T17:10:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130994/masyarakat-mulai-ubah-gaya-hidup-imbas-bi-rate-baru",
-     "title": "Masyarakat Mulai Ubah Gaya Hidup Imbas BI Rate Baru"
-    }
-   ]
-  },
-  {
    "id": "7fa046bf0a5b",
    "title": "Saham Big Banks Tertekan Usai BI Rate Naik",
    "category": "Makro",
@@ -3408,22 +3794,6 @@
    ]
   },
   {
-   "id": "daea8bc94161",
-   "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Permintaan batu bara global akan kembali mencetak rekor karena harga gas alam melonjak akibat perang.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T15:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130979/konsumsi-batu-bara-global-2026-diramal-cetak-rekor-8-9-miliar-ton",
-     "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton"
-    }
-   ]
-  },
-  {
    "id": "0924730f2708",
    "title": "UOB Indonesia Perkuat Posisi sebagai Bank Regional, Bidik Peluang Konektivitas ASEAN",
    "category": "Makro",
@@ -3580,22 +3950,6 @@
      "time": "2026-12-17T14:22:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVVVXU0IwZnlsWlhEZEdxMmxKTnhNSWJmeWVQM0FRN3hQWkd1S1oxekZUWXpzakRRcHlyWWVrM21GYUR2NmhYNFQ2UzhoV0ZFcW9sSkJJQmhiNFB2bVRFMU5aZFNwQVZoQjlGRXYyTWpuUFkybFpRZzVWbkt2eUZUdDhLT1ZGU0JIaEZsT0tHTkd1LTF5bm42cVREdU1MT3lPc0lXTl9MSzBiMW5iLVHSAaYBQVVfeXFMUGZQampMVFk1UTRIV3F0ZHhOdmh6eWQ1UlN5cGZvZWhocm1IalU0MW9FWkNmcWhBaFhnMTBqY0w0TDRlSGgxaVZVRElyMzRUd3ZxOHNDSzIzRWhTY1Z4ZTFvTTF1RGZiS3hEeW5qQmtlSVA5cUpUaENrNGJLdUJuQ3FPbUhVWFBPYWFsQm1zcXJpd29DRk5tcm5pVGdFaDhpeEV3WGVSUQ?oc=5",
      "title": "BI Rate Naik Jadi 6,25%, Ini Strategi Menata Portofolio Investasi yang Tepat"
-    }
-   ]
-  },
-  {
-   "id": "f0fb1aab6d5e",
-   "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Ekonom Universitas Airlangga, Rahma Gafmi menilai kenaikan suku bunga acuan Bank Indonesia (BI Rate) sebesar 6,25% merupakan langkah pengetatan.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T14:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130973/bi-rate-naik-lagi-ini-7-dampaknya-bagi-keuangan-gen-z",
-     "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z"
     }
    ]
   },
@@ -3808,22 +4162,6 @@
    ]
   },
   {
-   "id": "95add09e5533",
-   "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pengendali baru Platinum Wahab Nusantara Tbk (TGUK), Visionary Capital Global hanya membeli 22.000 saham dalam tender wajib.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T11:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130955/tender-wajib-saham-tguk-sepi-peminat-hanya-1-investor-terlibat",
-     "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat"
-    }
-   ]
-  },
-  {
    "id": "7c703313e2fd",
    "title": "BI Rate Naik Jadi 6,25%, Begini Efeknya ke Bisnis Metropolitan Land (MTLA)",
    "category": "Makro",
@@ -3838,22 +4176,6 @@
      "time": "2026-12-17T11:00:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOR2Q1ZDJ3YS1OcGxBcjJMSDdaU3hVM3liMzZ3U0dLdGZYT2hsOFprZGVoRW52MFhSeUNkRW5ZRE13QUZSZGpwZHZiYUlhMkt6aVlhSk1abVgyV0NtVVFzc21NcHN6QUkwWXBjZ2ZoS0NaUVJFZFBTS0ZDWm80RURiQ2N1NXJzNFlVcm01RUxWQXpnTHF4Ny1DR3U3VnpsRnpoRFZXTzVQemPSAaABQVVfeXFMTlRFbmVRXzRBdnBTWnVKbWNMYUp2V2tVNHJ4bWU2UmtEUkxOckJNUGkxNkI3dkRfenMwSG1TQi1rVVFZN1pQM29hdnRGMjdlNFpTMWxxaXlyanF3NHRhZ3gzc3BHMFVOSjV4QzRXaUFhMXVCZ1lpLXRqMzFVNENrT1MtTXdSY2Zwc0NqUTZvSVlMVXo3TEpJVHJKWVJPem9Cbg?oc=5",
      "title": "BI Rate Naik Jadi 6,25%, Begini Efeknya ke Bisnis Metropolitan Land (MTLA)"
-    }
-   ]
-  },
-  {
-   "id": "282af41123c7",
-   "title": "Film Terbaru Avengers Tuai Kritik, Saham Disney Ikut Tertekan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Film terbaru dalam jajaran superhero Walt Disney Co., Avengers: Doomsday, mendapat ulasan yang luar biasa kritis dari para kritikus film.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T11:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130952/film-terbaru-avengers-tuai-kritik-saham-disney-ikut-tertekan",
-     "title": "Film Terbaru Avengers Tuai Kritik, Saham Disney Ikut Tertekan"
     }
    ]
   },
@@ -3890,22 +4212,6 @@
    ]
   },
   {
-   "id": "7e1ebf4f6987",
-   "title": "Investor China Suntik Modal ke Bisnis Keluarga Aguan Erablue",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pengelola dana investasi asal China, CDH Investments menjadi investor baru bisnis ritel Keluarga Aguan, PT Era Blu Elektronik (Erablue).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T10:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130950/investor-china-suntik-modal-ke-bisnis-keluarga-aguan-erablue",
-     "title": "Investor China Suntik Modal ke Bisnis Keluarga Aguan Erablue"
-    }
-   ]
-  },
-  {
    "id": "3b2c9db76f47",
    "title": "Diversifikasi Emiten Komponen Otomotif: AUTO, DRMA atau PART yang Paling Menarik?",
    "category": "Makro",
@@ -3918,118 +4224,6 @@
      "time": "2026-12-17T10:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMU9DT1hNMVU5VU5Db3ljZ29HUDBScmM1a3NkdFBEVThyNTFrRmI0bzdtejJXWkFKU0xVenJJQ0xHTUdrZmVhb1prR0FzbzVFQ09OVG8wWTVQZlNTU01HVEU0YW00YlFSODhXd0d4UE40U1g2NUFzaHVUSFNVVllWTVdmcng0c2tzNWtkTEt5VHk3TFBVLUxROHBWQ2R4Zm9xVUZQWkZwd1VwdjFLc1FudVV3?oc=5",
      "title": "Diversifikasi Emiten Komponen Otomotif: AUTO, DRMA atau PART yang Paling Menarik?"
-    }
-   ]
-  },
-  {
-   "id": "c76356fa6ad5",
-   "title": "BI Waspadai Kenaikan Laju Inflasi Jelang Momen Hari Raya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bank Indonesia (BI) memperkirakan inflasi pada tahun 2027 mencapai 1,5% hingga 3,5%. Meski demikian, Deputi Gubernur Senior BI, Aida S. Budiman membeb",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T10:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130892/bi-waspadai-kenaikan-laju-inflasi-jelang-momen-hari-raya",
-     "title": "BI Waspadai Kenaikan Laju Inflasi Jelang Momen Hari Raya"
-    }
-   ]
-  },
-  {
-   "id": "d06b2b12ac14",
-   "title": "Pemerintah Dorong Transformasi Koperasi Agar Mampu Bersaing dengan Swasta hingga BUMN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T09:53:35+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWkNHdnlsOUl3eFZIWDh3bVd2UTRnNGtRWm1QTjJSRmRYTFdaZ0pLUmQ1S1Nad3dBbU5Mb3VxdEsxYlV1bUpVOTJzeDVUR09QMWVJUDVSTUZvVWpVNDdQQmlBNVZ4djRJbmszeXE0RWI1YlNXdEZuUjgyZFEwTUZLV3k4TnpXVkJvRDRoc3pUd3ljSjlRSVo3NW82MVJNMEhpSzRRVmE0M2t3UEN0Uml6cWRNWmx5TWNmNmg5TUY4eUgwNnBUTWpmd3Qxd0pVUVhyeVNj?oc=5",
-     "title": "Pemerintah Dorong Transformasi Koperasi Agar Mampu Bersaing dengan Swasta hingga BUMN"
-    }
-   ]
-  },
-  {
-   "id": "8034256e0158",
-   "title": "Bunga BI Naik Lagi, Bank Dibayangi Tekanan Berlapis",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kenaikan BI Rate menjadi 6,25% berpotensi menambah tekanan pada industri perbankan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T09:45:36+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217084222-17-794958/bunga-bi-naik-lagi-bank-dibayangi-tekanan-berlapis",
-     "title": "Bunga BI Naik Lagi, Bank Dibayangi Tekanan Berlapis"
-    }
-   ]
-  },
-  {
-   "id": "9102d8c5e4fa",
-   "title": "Bursa Asia Naik Ikuti Wall Street, Pasar Dibayangi Keputusan Suku Bunga Global",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T09:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVXFMdS00US13b2ZCbXJFTzN3LWR3bVB2Z1BoQ2hhb05DNThDVDR6dzRQSy05dkt5Z0FBZ3BLNUxMZmY0Y3FRSlZOUmJpYmJ5WkhydGtVVklXaE1jdVVPcHhkU0sxQ1VDdTJqRU4zR2QwSGdBUGJ4b1QtUTFoNDZjbTI4Z241WUg1YjYyQ3BXbnhvT3djYTFDZkRObWRvVk9XRi1MLVdXb21PLTI5SFNkTlNBUW0wdkXSAbwBQVVfeXFMT1NvbDZ0eG5TZUxVREtSMUtla1AyTmYxX1JyUzVNLXEtWEpiVUdmaVFyS0RYUDN2MGNpSkFHc2lwbl9rNDFOOVlSRFpMOTVRbUlGRnd3akF2T2FZdy1pY1ZsWkhXUVZJS3pMYUtQeTZwUHlLck9SekVPdm5Zam9fbkV0YndCUWI3QUF3bkhRb0VQNFM1c2RGY1ZmWlVhMjFIbnE2LUlVYlBDSDQ3Z09rOUtPYjFWRWtqVHhiQlo?oc=5",
-     "title": "Bursa Asia Naik Ikuti Wall Street, Pasar Dibayangi Keputusan Suku Bunga Global"
-    }
-   ]
-  },
-  {
-   "id": "fb7fba2b5585",
-   "title": "Efek Berantai Kenaikan BI Rate Jadi 6,25%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Keputusan menaikkan BI Rate sebesar 25 basis poin menjadi 6,25% pada Rabu (16/12/2026) dinilai berdampak langsung pada pengetatan likuiditas.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T09:05:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130941/efek-berantai-kenaikan-bi-rate-jadi-6-25",
-     "title": "Efek Berantai Kenaikan BI Rate Jadi 6,25%"
-    }
-   ]
-  },
-  {
-   "id": "41727a9e22dd",
-   "title": "Bank JTrust Perkuat Branding Lewat Sponsorship Olahraga",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T09:04:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOd0lkcVV4cE5RTFVFU3MwN0dvS0hsOHVoR25IRy1zdFpTNjlxRUZCTTlEU2RJb2JNN3hPSVY1ZExneFYyQWw5QmJ6UlBRT1lYZnFjWHBROFlWSTdfS0FFQmhmdXdHR2tHWlgzVGgxNlhUcXRDSzNJcmNMeE1pTkVWbkZqQk5PSkVadVFsYkFoWm5iMi1h0gGOAUFVX3lxTE9vOEl6TUw2ZGdWM1Jtd0t5N2VLekUxM2FHbHlUNUIwbGFtczVxc0ZHei1GNGV1THAtOVE1Yjd0Smd6RVlFN3BDZ20wVkZHcmh0NkFUa2RYN1E2V2hsRUQ3YmQ4QkY4VWJiNWo1N3VrVHF2eW1EN19fRjJzaFN5NE5ieWh2U3hXT2RWOUgza0E?oc=5",
-     "title": "Bank JTrust Perkuat Branding Lewat Sponsorship Olahraga"
-    }
-   ]
-  },
-  {
-   "id": "19be2bebb440",
-   "title": "Kenaikan BI Rate Dongkrak Minat Investor ST017",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T08:51:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43TXVYNy1sLWdxTjRXMVhVcnRFa0JPdjQ2REZXNVZnYmFZUnhsWE1oUURyUG4wNnBHRl8tSHpKbjBocXZqSHpZY0g5NkRNNTg4ZWZMZ2tva2ZpYXhIWW92WnZDRQ?oc=5",
-     "title": "Kenaikan BI Rate Dongkrak Minat Investor ST017"
     }
    ]
   }
