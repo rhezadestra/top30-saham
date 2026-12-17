@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T09:21:01+07:00",
+ "updated": "2026-12-17T09:27:01+07:00",
  "window": {
-  "start": "2026-12-16T09:21:01+07:00",
-  "end": "2026-12-17T09:21:01+07:00",
+  "start": "2026-12-16T09:27:01+07:00",
+  "end": "2026-12-17T09:27:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 217
+   "items": 155,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 95
+   "items": 93
   },
   "Investor.id": {
    "via": "google",
@@ -1932,6 +1935,22 @@
      "time": "2026-12-17T09:18:40+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217091653-17-794981/ojk-tutup-bpr-bara-ujungberung-ini-penyebabnya",
      "title": "OJK Tutup BPR Bara Ujungberung, Ini Penyebabnya"
+    }
+   ]
+  },
+  {
+   "id": "26ceb37d370c",
+   "title": "OJK Cabut Izin Usaha BPR Bara Ujungberung, LPS Lakukan Likuidasi",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T09:05:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdllpN0FlTXF6eFNJREVOWXlkUFNtYXc5ZVRFdi1OZ2k1V0tOMTFLQy1waDZ5ekVvZ0VfUVAzSndLTHNGQ25Lc2hkaE56OTI4Y2I1MkN6akFGalVVWlVQYmcyN01EamVEa2lObE1vT0lfTjhZa2JPcWxueFVUQWlLR3lyQWFWUE5HcEJyeHVKcGFYeUY2bWNfQ0N6cHFONVXSAZgBQVVfeXFMTnhndFdDVVU2eVFfeEw3eTRMYVZxZ3FhNkNkbEZfOTFnY1Zzenp2N2l6WGZndDJsYmNvUm9uMDEwV0NGc3hMQk53WWpGNWdUNE9Pd0VCbThacHZqR2pJNDVCc1BHUVdaRVhnZXdoNmFaeDgwc2lJUHdnRWs4bjFlQm5BbUtjRUJzeVFNeFg4angxX01xLWVobmQ?oc=5",
+     "title": "OJK Cabut Izin Usaha BPR Bara Ujungberung, LPS Lakukan Likuidasi"
     }
    ]
   },
@@ -4118,22 +4137,6 @@
      "time": "2026-12-16T14:29:23+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261216142508-17-794786/bi-rate-naik-lagi-jadi-625-ini-ternyata-alasannya",
      "title": "BI Rate Naik Lagi Jadi 6,25%, Ini Ternyata Alasannya!"
-    }
-   ]
-  },
-  {
-   "id": "27359693cd6a",
-   "title": "Respons Pasar Usai BI Rate Naik ke 6,25%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Respons pasar terbelah menyambut kebijakan terakhir di tahun ini.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T14:28:23+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130871/respons-pasar-usai-bi-rate-naik-ke-6-25",
-     "title": "Respons Pasar Usai BI Rate Naik ke 6,25%"
     }
    ]
   }
