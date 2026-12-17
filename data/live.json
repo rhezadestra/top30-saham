@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T09:54:00+07:00",
+ "updated": "2026-12-17T09:57:01+07:00",
  "window": {
-  "start": "2026-12-16T09:54:00+07:00",
-  "end": "2026-12-17T09:54:00+07:00",
+  "start": "2026-12-16T09:57:01+07:00",
+  "end": "2026-12-17T09:57:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 220
+   "items": 163,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 93
+   "items": 95
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 177
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -973,6 +976,28 @@
      "time": "2026-12-16T20:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130909/maman-umkm-dorong-dua-mitra-mbg-untuk-ipo",
      "title": "Maman UMKM Dorong Dua Mitra MBG untuk IPO"
+    }
+   ]
+  },
+  {
+   "id": "26ceb37d370c",
+   "title": "OJK Cabut Izin Usaha BPR Bara Ujungberung, LPS Lakukan Likuidasi",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T09:05:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdllpN0FlTXF6eFNJREVOWXlkUFNtYXc5ZVRFdi1OZ2k1V0tOMTFLQy1waDZ5ekVvZ0VfUVAzSndLTHNGQ25Lc2hkaE56OTI4Y2I1MkN6akFGalVVWlVQYmcyN01EamVEa2lObE1vT0lfTjhZa2JPcWxueFVUQWlLR3lyQWFWUE5HcEJyeHVKcGFYeUY2bWNfQ0N6cHFONVXSAZgBQVVfeXFMTnhndFdDVVU2eVFfeEw3eTRMYVZxZ3FhNkNkbEZfOTFnY1Zzenp2N2l6WGZndDJsYmNvUm9uMDEwV0NGc3hMQk53WWpGNWdUNE9Pd0VCbThacHZqR2pJNDVCc1BHUVdaRVhnZXdoNmFaeDgwc2lJUHdnRWs4bjFlQm5BbUtjRUJzeVFNeFg4angxX01xLWVobmQ?oc=5",
+     "title": "OJK Cabut Izin Usaha BPR Bara Ujungberung, LPS Lakukan Likuidasi"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-17T09:54:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX01DaEF4aHBMTS0tT3ZYcEp6QWtreDZXQWtSTGd6R0w5N0ZCdDB5bVdtWC1rQ2dEMTdjZ0pCaXpXRVJnYmdfRVhrUmdiNktlenZEWExnd3U2ZFlMRGNfRHQ2SVZvWFJvNUdOR3cxTTFocWZJN2s4QWJpZDM3ZUxrbHdFYkszVkE4TjVlWDd4VEFSeEI5bTN2RlF1NWVhdUsxcjdsbWM5SkxsV29KOGtUSm83V3l4MTRJVmxIcGZoNjFydw?oc=5",
+     "title": "Bank Bangkrut Bertambah Lagi, OJK Cabut Izin Usaha BPR Bara Ujungberung"
     }
    ]
   },
@@ -1923,22 +1948,6 @@
      "time": "2026-12-17T09:18:40+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217091653-17-794981/ojk-tutup-bpr-bara-ujungberung-ini-penyebabnya",
      "title": "OJK Tutup BPR Bara Ujungberung, Ini Penyebabnya"
-    }
-   ]
-  },
-  {
-   "id": "26ceb37d370c",
-   "title": "OJK Cabut Izin Usaha BPR Bara Ujungberung, LPS Lakukan Likuidasi",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T09:05:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdllpN0FlTXF6eFNJREVOWXlkUFNtYXc5ZVRFdi1OZ2k1V0tOMTFLQy1waDZ5ekVvZ0VfUVAzSndLTHNGQ25Lc2hkaE56OTI4Y2I1MkN6akFGalVVWlVQYmcyN01EamVEa2lObE1vT0lfTjhZa2JPcWxueFVUQWlLR3lyQWFWUE5HcEJyeHVKcGFYeUY2bWNfQ0N6cHFONVXSAZgBQVVfeXFMTnhndFdDVVU2eVFfeEw3eTRMYVZxZ3FhNkNkbEZfOTFnY1Zzenp2N2l6WGZndDJsYmNvUm9uMDEwV0NGc3hMQk53WWpGNWdUNE9Pd0VCbThacHZqR2pJNDVCc1BHUVdaRVhnZXdoNmFaeDgwc2lJUHdnRWs4bjFlQm5BbUtjRUJzeVFNeFg4angxX01xLWVobmQ?oc=5",
-     "title": "OJK Cabut Izin Usaha BPR Bara Ujungberung, LPS Lakukan Likuidasi"
     }
    ]
   },
@@ -3015,6 +3024,22 @@
      "time": "2026-12-16T10:32:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPLUhUc190a2o5dWJ2dkZIR2U4ZkZLaE4yUkZPYUQwMHZnWnI3WG05UVpldm9XaE1QdnhSVnhnRjE0U3dCVkMzWjZyNC1yZ2I0TDdCbHY3bDlkOS1aLTlLbGxhc1AzczVrQmtCS3pHMFE4WDlHQm1kaTNoLXBiQlpLazNybUhxZ2RMeDdKYWFSN04wUVR3bi1QNGRhUWp4Q3VhUXNfSlpMVlZYbTU4Vmd6OGN5blZ1aURMTENDNw?oc=5",
      "title": "Kerugian Negara Rp 493 Miliar, Ahli Soroti Audit dan Batas Pidana dalam Perkara Timah"
+    }
+   ]
+  },
+  {
+   "id": "d06b2b12ac14",
+   "title": "Pemerintah Dorong Transformasi Koperasi Agar Mampu Bersaing dengan Swasta hingga BUMN",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-17T09:53:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWkNHdnlsOUl3eFZIWDh3bVd2UTRnNGtRWm1QTjJSRmRYTFdaZ0pLUmQ1S1Nad3dBbU5Mb3VxdEsxYlV1bUpVOTJzeDVUR09QMWVJUDVSTUZvVWpVNDdQQmlBNVZ4djRJbmszeXE0RWI1YlNXdEZuUjgyZFEwTUZLV3k4TnpXVkJvRDRoc3pUd3ljSjlRSVo3NW82MVJNMEhpSzRRVmE0M2t3UEN0Uml6cWRNWmx5TWNmNmg5TUY4eUgwNnBUTWpmd3Qxd0pVUVhyeVNj?oc=5",
+     "title": "Pemerintah Dorong Transformasi Koperasi Agar Mampu Bersaing dengan Swasta hingga BUMN"
     }
    ]
   },
@@ -4109,22 +4134,6 @@
      "time": "2026-12-16T15:52:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSU5OblFXMkVIV1pKdDRCZmlNb09sc3dTaXVXYTRxN3MxYkJ3Y0ViVUJuNmptWktBbHo1ZXk0SW96ZWV1bGRnc096TG9yOVEzZlRmUWVoRnRXNkNNTHBDYm1nb19DVVljc1R4TUdMWG1odmFwdXpSN0hRbzlEeGFSWC1VWUxka3pMTzNVSm9nTFBNRDYzbWhaMFlSUUFZQVRtT3RjT280V0Zuenh00gGyAUFVX3lxTE92bndvSFR5enI2Wk1OcWpuTm9HUFJUU2VNNHd1NFM5MTIxRkh4Y1dDVDdza09ESTB6ZEtNUWhSOFdESUZWaUlYUXZ0Q1dTYzZ4emNoa2ZJUkJ5TVQyN2ZMTjdhcDhuTXc5SFVaNERGeW9FUVpKSk1iazRNckpMTk9pdWlxLThybXhsZFVJTGtjQXltdng5QjZITS1XR1phTDdwQ3BUQVFYUl9SQVdUbmhPVnc?oc=5",
      "title": "Suku Bunga BI Naik Jadi 6,25 Persen, Bagaimana Dampaknya ke Pasar Saham?"
-    }
-   ]
-  },
-  {
-   "id": "7ab9b52da370",
-   "title": "BI Resmi Kerek Suku Bunga Acuan, Antisipasi Pengetatan The Fed pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T15:45:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTEdFVVFEaGZRX1JobjZYeVRxOFk1RzRaYzROVjBaQmxRcnhLdVktU0FSMDNSVG9Pc18wdWZpdHJDZnNqNDdlWHlxbXZEM0xyNDU5Q19KT1E1aFYyMTdzREhWM2ZndUJCVTFYTEI5Tk9KTkpsSV9HX1FidEFtd1paZElKS012TERvTXN1N2FyZHBqR21ITFZtN1FZVm1kM2p1d1lNX18xc0ZyQkpUenV3UA?oc=5",
-     "title": "BI Resmi Kerek Suku Bunga Acuan, Antisipasi Pengetatan The Fed pada 2027"
     }
    ]
   }
