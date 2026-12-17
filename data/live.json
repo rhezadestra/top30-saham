@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T12:53:43+07:00",
+ "updated": "2026-12-17T13:02:43+07:00",
  "window": {
-  "start": "2026-12-16T12:53:43+07:00",
-  "end": "2026-12-17T12:53:43+07:00",
+  "start": "2026-12-16T13:02:43+07:00",
+  "end": "2026-12-17T13:02:43+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 240
+   "items": 239
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 98
+   "items": 49,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -580,43 +583,6 @@
    ]
   },
   {
-   "id": "49825c398717",
-   "title": "Adu Tahan MEDC, ENRG & ELSA saat Minyak Bergejolak",
-   "category": "Makro",
-   "tickers": [
-    "MEDC",
-    "ADRO"
-   ],
-   "summary": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T13:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWEhfU082NVBTRkNvOGt5Y1pHY0FzQkdaTGtmZDN4aF9qU2dYQTVzaE9UekIxV1laaGN3Wkp4bldIWFliWmlWUXJoZmcxRi13OV8wdzVFMTdnOGxfeVJ6dzhNOUoxcEhNY2FhRG5VWkVZSTZvZDByT2JsU2pvWVpRVTdUck5STkh0?oc=5",
-     "title": "Adu Tahan MEDC, ENRG & ELSA saat Minyak Bergejolak"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T15:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mirae-asset-bedah-prospek-medc-enrg-elsa-hingga-adro-di-tengah-penurunan-harga-minyak",
-     "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T15:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOREFsdVRZeDhKQzQzMGdkaDBuRjNnTDdXUGFnVWVYS0JIcmM2cnhINXF3ajdYNlZpSDBMOXZkSVRpUTh2b2tzdWN6LVJlNFluUVFTdnIzdXE5cHQwNUp5d3oxVVFaMUZTRkhwOUdGeV8wNmI0WC1melU0NEtCVEljT21zb2Y1aGZQRzZPZFpjNkpBZHMwcndFdUt5eHdTQlh5c2s5aGNELVpEczZLZ2VrdHNkR2hVcnJUa1VYQnpRNkhhd9IBxwFBVV95cUxNdjlmWjN4LU1pRXMtS2l3SlIxVGtMVnNlUnhRb0lYOElSd215NW10NlZQbWw3anJqZ2Jwa1Myc1dUblZ2aEFLdHk2Rm1IWlpNN1drU2RsQzFVWC1sekhNRko3Mkh1a1E2ejltU0JsbEozMkxHOFZjb2RDUXd3U09GUWRra3JOMHJCM1pDa1NidU9Vb0JNdHFaUGMyQU9rc1pvUk9iR0ktaXhSVmVsME1SaFdNd3VFNWdVT1MyU28wcWpaZ09hVHFr?oc=5",
-     "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T08:31:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9oaWJPS0d4ZUV0SEZTX19OR2NWZ2ROSVI1RWM0LVJidHQ1SGlNV1NsU0ZhVmxHYnctd1RqQklYb3dUSHZ3RVdaZVhpSU9nc2JYSDJzUHVsdFVEemx0VXRNY2U4dFlxXzVxM1ZmbzV3?oc=5",
-     "title": "Mengukur Efek Volatilitas Harga Minyak Dunia ke Saham MEDC, ENRG, dan RATU"
-    }
-   ]
-  },
-  {
    "id": "197e1ede9f1d",
    "title": "Wira (WGSH) Kantongi Komitmen Investasi 15 Juta Euro dari Investor Timur Tengah",
    "category": "Makro",
@@ -825,6 +791,37 @@
      "time": "2026-12-17T10:59:24+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217090518-19-794965/bi-prediksi-the-fed-naikkan-suku-bunga-pada-januari-maret-2027",
      "title": "BI Prediksi The Fed Naikkan Suku Bunga pada Januari dan Maret 2027"
+    }
+   ]
+  },
+  {
+   "id": "2b8211188b10",
+   "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak",
+   "category": "Makro",
+   "tickers": [
+    "MEDC",
+    "ADRO"
+   ],
+   "summary": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mirae-asset-bedah-prospek-medc-enrg-elsa-hingga-adro-di-tengah-penurunan-harga-minyak",
+     "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-16T15:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOREFsdVRZeDhKQzQzMGdkaDBuRjNnTDdXUGFnVWVYS0JIcmM2cnhINXF3ajdYNlZpSDBMOXZkSVRpUTh2b2tzdWN6LVJlNFluUVFTdnIzdXE5cHQwNUp5d3oxVVFaMUZTRkhwOUdGeV8wNmI0WC1melU0NEtCVEljT21zb2Y1aGZQRzZPZFpjNkpBZHMwcndFdUt5eHdTQlh5c2s5aGNELVpEczZLZ2VrdHNkR2hVcnJUa1VYQnpRNkhhd9IBxwFBVV95cUxNdjlmWjN4LU1pRXMtS2l3SlIxVGtMVnNlUnhRb0lYOElSd215NW10NlZQbWw3anJqZ2Jwa1Myc1dUblZ2aEFLdHk2Rm1IWlpNN1drU2RsQzFVWC1sekhNRko3Mkh1a1E2ejltU0JsbEozMkxHOFZjb2RDUXd3U09GUWRra3JOMHJCM1pDa1NidU9Vb0JNdHFaUGMyQU9rc1pvUk9iR0ktaXhSVmVsME1SaFdNd3VFNWdVT1MyU28wcWpaZ09hVHFr?oc=5",
+     "title": "Mirae Asset Bedah Prospek MEDC, ENRG, ELSA hingga ADRO di Tengah Penurunan Harga Minyak"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T08:31:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9oaWJPS0d4ZUV0SEZTX19OR2NWZ2ROSVI1RWM0LVJidHQ1SGlNV1NsU0ZhVmxHYnctd1RqQklYb3dUSHZ3RVdaZVhpSU9nc2JYSDJzUHVsdFVEemx0VXRNY2U4dFlxXzVxM1ZmbzV3?oc=5",
+     "title": "Mengukur Efek Volatilitas Harga Minyak Dunia ke Saham MEDC, ENRG, dan RATU"
     }
    ]
   },
@@ -2861,24 +2858,6 @@
    ]
   },
   {
-   "id": "a583e5dedde3",
-   "title": "Pollux Hotels (POLI) Lunasi Utang Rp493 Miliar, Bidik EBITDA Tumbuh 12%",
-   "category": "Kinerja",
-   "tickers": [
-    "POLI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-16T13:00:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNldaRTVKYzJabTVOUG9ndmtuRm0tV2hRRENrNXNoUEdZUHBtWU45UTJlUkNaZzEwRHNFaEM2N0J0aGh6UHFSb2RTOUdoWW5GX054a3pITjlzR0xMc2VtWk1mYW14ZFdpU19NdkZIcWVNR1Nsc1pCZDFsVnltM25XVkxTRnVjOEZGY1pBdG9MbGpnZUNtZkVJVHljdzlkYzdQT2wzNnFFclNfdmMwMFRDNjRYUGhxU3VxSTVZ?oc=5",
-     "title": "Pollux Hotels (POLI) Lunasi Utang Rp493 Miliar, Bidik EBITDA Tumbuh 12%"
-    }
-   ]
-  },
-  {
    "id": "bb9e2cd6246d",
    "title": "Dony Oskaria Satukan 176 Kapal BUMN, Ini Skema Konsolidasinya",
    "category": "Makro",
@@ -4115,6 +4094,22 @@
      "time": "2026-12-16T16:15:51+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVHEyczlkRTA0UkZScGF3QWJPcGR4VWR3Ym54ZEhpQkptRG5tTW4xY2s0dGJIUzZTWTVrT1A2a0dqR2dIXzAta2M0bDJkRUh6U2VEeTd5N1drQ0tVRUd4U01lVDZDOXNfQ2h1RGcySmtyeXZMV01Bak1OVzJZaDhQa0traHRlZGxacGZqU3dKYjRVZHNxOGtlWVNEUjdaTEk2ajY2a1EwaXV1S2dCRHc?oc=5",
      "title": "IEU-CEPA Bidik Ekspor RI ke Eropa US$25,39 Miliar pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "9ca4ead25747",
+   "title": "Indonesia Perkuat Kepastian Tarif dan Akses Pasar Ekspor Lewat Amendemen ART",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-16T16:13:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONWNoUTV0V2ZHX2xQbUFQRXBiSXN2NktHYXhtZHJialF3MXU3T2dQNWRkcEt6Qy1TczJ4TWtWSmxvZTVUVVZhQ1VTX0NwZTAzQ1V3NWxwWVpELTk4XzJGU2JuS2sxY3lxY0s5RUNXR0lONDNmeFo1UW04b01fV0NfUGhUMEhNd2RyUnh1VVlGazNuakhLQmpnNFE5RXlHT25Gbl91dUFHR2Y4SWNZQllfNnpYa3J2Zw?oc=5",
+     "title": "Indonesia Perkuat Kepastian Tarif dan Akses Pasar Ekspor Lewat Amendemen ART"
     }
    ]
   }
