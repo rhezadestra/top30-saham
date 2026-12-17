@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T21:58:54+07:00",
+ "updated": "2026-12-17T22:01:54+07:00",
  "window": {
-  "start": "2026-12-16T21:58:54+07:00",
-  "end": "2026-12-17T21:58:54+07:00",
+  "start": "2026-12-16T22:01:54+07:00",
+  "end": "2026-12-17T22:01:54+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 220
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -960,30 +964,6 @@
    ]
   },
   {
-   "id": "1cf5184d9e4e",
-   "title": "Medco Energi (MEDC) Kantongi Fasilitas Kredit US$ 100 Juta dari Bank Mizuho",
-   "category": "Kinerja",
-   "tickers": [
-    "MEDC"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T22:01:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPM2tQTktJM0psTk5lc1lFUy1nWndwcEJSYTVVVTMyRGNxVGtiUmVnZkt0UThSVWczMzd6bUFRR0VnS2lGamJVXzBnaDAtQkV1eDBlM1BtSm56TUtGQkNYWE5Oek9kWTRnVWFQT1M3T3YwWjI5NkRFMHh5ZS0xWTVSamJIUEJmaDZERHozS19VSTQwQ0p2WklJS1puNVA5alJEWF9GT0NTQnFHcDdy0gGkAUFVX3lxTE9tYWtNdFBfS1NsWjNrZ3VPWDlHQ3FrVFZKUjAwcU5Ld3Y5RUE3c2dzZ1czNkFDWVNOTFFXX2FpcHVNQmxxdUJTYnVnOS15Y1JwS3JVMTJtSFQtbmNSay1PeV9iYktWNWJGdUtLRnVCaTZoWmdtNE1aUjhrV0hjYUNMdUpMeDZ1R2twMFRqNzhzQXlwekU2MU93Ukl3cFIzaVd0dWxS?oc=5",
-     "title": "Medco Energi (MEDC) Kantongi Fasilitas Kredit US$ 100 Juta dari Bank Mizuho"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T08:50:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPa1hTNld1WmhGOE40aE9xY2dnZVVsWEZPTjlrWG9xLU9udldfVC1wR0ZBbWpRX1h4U3hEVmRUNXYxV1JweC0xUzlwOW5MNC1xQWdPNUdESnVkUktsRVlSY0RKcW8tRFhfeldKYUlUalZjYTJ4eTlLb3pndkQxRnppbXVzSmttWmdSc090M2RhdzhoTDU2ZTRpWFdBNTJoVzJIN2drRjlQbUN1SnVmZDk2ZElVVFItUQ?oc=5",
-     "title": "Usai DBS, Medco (MEDC) Kantongi Kredit US$100 Juta dari Bank Mizuho"
-    }
-   ]
-  },
-  {
    "id": "f31ebb295c3d",
    "title": "BI Rate Tahun Ini Naik 150 Bps. Tahun Depan?",
    "category": "Makro",
@@ -1108,34 +1088,6 @@
      "time": "2026-12-17T08:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeld4T2dZNFR3emxxb3k5SXA1Z0lQdlduc0pmUTNoTms2TklNbmtpbWpSSEJhUEFGanlSb3ZMTGQ5Q1MzM0lpRkRXTzlOeTlpWVRlUHdSQTUyTHN0UFROb0tFbEZrNDNfNUtsSTNOVE0zU2FsRzhfZW1PQjVvRWhxNlFtZGRSNlJ0QVZ4amxqR21Mb1Z0aUFZeHQ3WVE?oc=5",
      "title": "Emiten Haji Isam TEBE Menjajaki Bisnis BBM"
-    }
-   ]
-  },
-  {
-   "id": "970272c5cd3b",
-   "title": "Blok Mahato Dapat Tambahan Produksi Minyak, Biaya Pengeboran Lebih Rendah dari Anggaran",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Blok Mahato Dapat Tambahan Produksi Minyak, Biaya Pengeboran Lebih Rendah dari Anggaran. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T22:00:00+07:00",
-     "url": "https://www.idxchannel.com/economics/blok-mahato-dapat-tambahan-produksi-minyak-biaya-pengeboran-lebih-rendah-dari-anggaran",
-     "title": "Blok Mahato Dapat Tambahan Produksi Minyak, Biaya Pengeboran Lebih Rendah dari Anggaran"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T22:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNW9fYnJINmdya3FHS2ZzZHktQUVFczZEYU94LUxEYnA4VXlHNkFyM2dNUnliUG52MGszS1N3VTVyN0lqUktUNUxzWnIzS3ZjOHR4Y0hRbmFtMHdZbXN5SVZmQlhzQnI0ZUd5clY3VngxNHVBUmNmaEZMMGc5ZFdKdjhsdWM1R2dmRVdDRHhLdlQ4RzVQd0c0N1FSU0g1bS1RS2JacTNiZ0tHMmZRZlRIUEZCRlFzUGxXQk52cHB5bVXSAcYBQVVfeXFMT1hUSmZVSWtRNmhQVWs1Snc0UkVfUFVGOFlPNkNzdjRFaWJpTTVIbXROUDc1N3piRk1oa0ltT2c2ay1hLXJodGU5SGw5NkhfUTFzdW0zZ2lwdGw5ZkNoRXFkUXdCMDJUT1Blbml2T0gzaE1fRTczeFRVSDQyZk9GLThKUWdtSG9HU3pVdkM1MmJOWVJPQ0VldjI4R2t1QXdQRDJlS3dlR3cwMnpydzBXM003X1V1T05kN0cyS2xEM3RNWDFDUnZB?oc=5",
-     "title": "Blok Mahato Dapat Tambahan Produksi Minyak, Biaya Pengeboran Lebih Rendah dari Anggaran"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T22:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaHJZNW12eVVua09Vby0tazc5bGkxN01sb3dvRGZyN0dfd3JEc1llaG9wZHZ1bDRxeWRVVV9ORjJDWUs0Skw2SmNXdjE4alI0czdNVzNOcTZtR3BmX19oSk8zTG9NYWFSUGZNd1NTT2hOX2FaZmVYdFBHSUdlZUR0RGZzeVlEWGdWb3hOMnJ1TUlyc0g1NnBZVlh3VVhrUHd3a2VZUzFhWlJGZmZ5cXp6bGsyT2FSYzVOTFpVdnNMcjJrMDjSAcYBQVVfeXFMT1hUSmZVSWtRNmhQVWs1Snc0UkVfUFVGOFlPNkNzdjRFaWJpTTVIbXROUDc1N3piRk1oa0ltT2c2ay1hLXJodGU5SGw5NkhfUTFzdW0zZ2lwdGw5ZkNoRXFkUXdCMDJUT1Blbml2T0gzaE1fRTczeFRVSDQyZk9GLThKUWdtSG9HU3pVdkM1MmJOWVJPQ0VldjI4R2t1QXdQRDJlS3dlR3cwMnpydzBXM003X1V1T05kN0cyS2xEM3RNWDFDUnZB?oc=5",
-     "title": "Blok Mahato Dapat Tambahan Produksi Minyak, Biaya Pengeboran Lebih Rendah dari Anggaran"
     }
    ]
   },
@@ -3144,6 +3096,24 @@
    ]
   },
   {
+   "id": "62c09ad2fb30",
+   "title": "Usai DBS, Medco (MEDC) Kantongi Kredit US$100 Juta dari Bank Mizuho",
+   "category": "Kinerja",
+   "tickers": [
+    "MEDC"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-17T08:50:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPa1hTNld1WmhGOE40aE9xY2dnZVVsWEZPTjlrWG9xLU9udldfVC1wR0ZBbWpRX1h4U3hEVmRUNXYxV1JweC0xUzlwOW5MNC1xQWdPNUdESnVkUktsRVlSY0RKcW8tRFhfeldKYUlUalZjYTJ4eTlLb3pndkQxRnppbXVzSmttWmdSc090M2RhdzhoTDU2ZTRpWFdBNTJoVzJIN2drRjlQbUN1SnVmZDk2ZElVVFItUQ?oc=5",
+     "title": "Usai DBS, Medco (MEDC) Kantongi Kredit US$100 Juta dari Bank Mizuho"
+    }
+   ]
+  },
+  {
    "id": "d509840c1383",
    "title": "Widodo Makmur Perkasa (WMPP) Susun Strategi Pemulihan Bisnis",
    "category": "Kinerja",
@@ -4212,6 +4182,22 @@
      "time": "2026-12-17T10:40:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOXR1cG91YWxQSDEyakhxUHRMZVlaTm9LeVFJaDJSUzVPTWUwVVlTdW0zSVFTeWg2YmozSk9Dd0JDa3VPUUJUck5hekVFNGdueVpGdWhNMzZrMGpVWWM1ZWY1NHVfRjJxTnFhVTBLSVRKWmUtMHRoV0dva2cxb0NYdkxGWmNVbVhlVnlPVG5uUUtaQ053T1E3WTlRNHhMalRTY0dHMDdETGlFMllBand6MUZNbUtPb0w1WkHSAbMBQVVfeXFMTlpsdFVXcFBLT1V0VVJWQTQyZnh0MlBzbU5talVxeWZrbXdvUmk1eWdkVlY2a1E5dHFsdV92d09CdHVSYWRaeVRJb1hFblpYUFpPa1hXUHhKWmw5VGlFNm5hZ0VwcHQ2Yi1pTlZGb0JIRFlFRl80aC1KSVRON0xGRVpLWjM5UkszUnp1WHdBSXU4a292SnA2ZjJTdWRFa1hpSUdDQ2VwcXB3NTAyN1hSRXZ2dGs?oc=5",
      "title": "Bank Kasikorn Indonesia Gandeng Tiga Perusahaan Afiliasi untuk Transformasi TI 2027"
+    }
+   ]
+  },
+  {
+   "id": "3b2c9db76f47",
+   "title": "Diversifikasi Emiten Komponen Otomotif: AUTO, DRMA atau PART yang Paling Menarik?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T10:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMU9DT1hNMVU5VU5Db3ljZ29HUDBScmM1a3NkdFBEVThyNTFrRmI0bzdtejJXWkFKU0xVenJJQ0xHTUdrZmVhb1prR0FzbzVFQ09OVG8wWTVQZlNTU01HVEU0YW00YlFSODhXd0d4UE40U1g2NUFzaHVUSFNVVllWTVdmcng0c2tzNWtkTEt5VHk3TFBVLUxROHBWQ2R4Zm9xVUZQWkZwd1VwdjFLc1FudVV3?oc=5",
+     "title": "Diversifikasi Emiten Komponen Otomotif: AUTO, DRMA atau PART yang Paling Menarik?"
     }
    ]
   }
