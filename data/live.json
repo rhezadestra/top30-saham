@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T10:21:40+07:00",
+ "updated": "2026-12-17T10:24:39+07:00",
  "window": {
-  "start": "2026-12-16T10:21:40+07:00",
-  "end": "2026-12-17T10:21:40+07:00",
+  "start": "2026-12-16T10:24:39+07:00",
+  "end": "2026-12-17T10:24:39+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 218
+   "items": 219
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 76,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -686,40 +689,6 @@
      "time": "2026-12-16T14:21:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNalc1X3IxM29lY3ktd1JWZ1NqYWk4T0t4UnVyeHRnY1hKeDFPLTBXblJRc3pRMlpXQ2N1NF9iMF9zcDFlZDF0blptZWwtVFZBVWY4VFo0Z214b0pONVpKcloyVWNpM3Nrd25EUUREcnlxSTVrN1I3bDdQblRaYUFTMWZWd0VwcjV6ZDRQbnlIRkE4ZmtSeXI4eUgwWURmOV9fR3RiX3NFUk5kc0VnUzZjUWFqckdWaHo5clVQdWNuZEVhQlJ5TVQ0ZzFvQQ?oc=5",
      "title": "RANS Ungkap Posisi Raffi Ahmad dan Kontrak Kerja Sama Kementerian hingga BUMN"
-    }
-   ]
-  },
-  {
-   "id": "e79ea9f6a346",
-   "title": "Harga Batu Bara di Kisaran Level Tertinggi Lebih dari 3 Tahun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga Batu Bara di Kisaran Level Tertinggi Lebih dari 3 Tahun. (Foto: iStock)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T10:23:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-batu-bara-di-kisaran-level-tertinggi-lebih-dari-3-tahun",
-     "title": "Harga Batu Bara di Kisaran Level Tertinggi Lebih dari 3 Tahun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-16T10:23:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTHVfYnlmVk1Nc1o5VThOT3lySXVzbUJTUHY1YzNYQ3BkaXdON0ZpTUtyX1gyajRjMW4xTmRyd1FOVko3aTZCYl96aUxEQzc2SWhhRjZDZk4ySFlGd0VreFFKLW1zMzBHYnZFT0stZTltb0ZTb191T0FRRE9UOGJQajRxa0pxYldIajIyWWM0M2lLNk9tWmxqR3o5N1NZbWZ1aEHSAacBQVVfeXFMTVZVSFZIdHNRMVFkV0VPWGxKeWdBNUVfcFVxaFVDLUVCUkp0TXE3RTI3M2FleDBIaHAtbnJudW4xMXlQdkpwa2haZk9xY2NTaTFza3FYWUViUFc0b0tudlpqYnpUNFYxVHVlRjdUcERvaFlXbG1uSmZpaVA3TVpTNUM0ZE90b044eGVtZjd5ZVRUOUtQdmVxZFVQeUpzVEdkc0kxbW9jQ2c?oc=5",
-     "title": "Harga Batu Bara di Kisaran Level Tertinggi Lebih dari 3 Tahun"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-17T08:11:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObE42aWRjanVCTkQ2c05nOGg2TUpCV281MTlHREVnaGd5cGVSUllZdkdFTlozdXo4ODQxWDUtZm1vLTdEaXRPNkdxYXlTcUNlM0R1WVJncnNMc2JHaG81ekFpYXl3YjQwMjdyWjJZT01RQ3N2a2VQS010cTJjakZaWVdBT0hkU1BXVERpUUNTdHgwTWRjMDIzVjBET2R5UQ?oc=5",
-     "title": "Harga Batu Bara Turun, Produksi China Tertinggi dalam Enam Bulan"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-17T08:11:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQncxcTk5Vi1nSnFHa0hPdTZIbWppdk5CTV9HdTJ4d1pvT0NYSUVUMWlGcUs2Wm9feTMtZEVISjJzUksydEdkVTdVajJ2dDZUVWVRYTU5MjJHRUdKSEhEOVFieDhZWHpKSE5ELWJTcGcxWFUyelR0eFVCckhfQmlzc0NTdFp5ekNTUUZ2Qjh4VlE2a2FRbTFxZENrRGNjTHkz?oc=5",
-     "title": "Harga Batu Bara Turun, Produksi China Tertinggi dalam Enam Bulan - Halaman 2"
     }
    ]
   },
@@ -1401,6 +1370,28 @@
      "time": "2026-12-17T08:31:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfeG9RRmU5SlMwRl9NV21sRGZONGVDV3pXeUhRemx6Z3BaM253ZU5zMXVOdlNWUm5FZVZjYmFOYnJqcDZONzJYbm9TU2RySzN3V2JmV2RVS0xvMUlfaVBVZWUxRkE?oc=5",
      "title": "Harga Minyak Mendingin, Kinerja Emiten Migas Berpotensi Lebih Moderat"
+    }
+   ]
+  },
+  {
+   "id": "c28f7864d1b3",
+   "title": "Harga Batu Bara Turun, Produksi China Tertinggi dalam Enam Bulan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-17T08:11:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObE42aWRjanVCTkQ2c05nOGg2TUpCV281MTlHREVnaGd5cGVSUllZdkdFTlozdXo4ODQxWDUtZm1vLTdEaXRPNkdxYXlTcUNlM0R1WVJncnNMc2JHaG81ekFpYXl3YjQwMjdyWjJZT01RQ3N2a2VQS010cTJjakZaWVdBT0hkU1BXVERpUUNTdHgwTWRjMDIzVjBET2R5UQ?oc=5",
+     "title": "Harga Batu Bara Turun, Produksi China Tertinggi dalam Enam Bulan"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-17T08:11:16+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQncxcTk5Vi1nSnFHa0hPdTZIbWppdk5CTV9HdTJ4d1pvT0NYSUVUMWlGcUs2Wm9feTMtZEVISjJzUksydEdkVTdVajJ2dDZUVWVRYTU5MjJHRUdKSEhEOVFieDhZWHpKSE5ELWJTcGcxWFUyelR0eFVCckhfQmlzc0NTdFp5ekNTUUZ2Qjh4VlE2a2FRbTFxZENrRGNjTHkz?oc=5",
+     "title": "Harga Batu Bara Turun, Produksi China Tertinggi dalam Enam Bulan - Halaman 2"
     }
    ]
   },
