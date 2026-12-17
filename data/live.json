@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T18:11:51+07:00",
+ "updated": "2026-12-17T18:18:34+07:00",
  "window": {
-  "start": "2026-12-16T18:11:51+07:00",
-  "end": "2026-12-17T18:11:51+07:00",
+  "start": "2026-12-16T18:18:34+07:00",
+  "end": "2026-12-17T18:18:34+07:00",
   "hours": 24
  },
  "target": 30,
@@ -40,8 +40,14 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": "google",
-   "items": 210
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -52,12 +58,22 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 124
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Investor.id": {
-   "via": "google",
-   "items": 173
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2868,22 +2884,6 @@
    ]
   },
   {
-   "id": "441e789ab78f",
-   "title": "Jamkrida Sumbar Sebut Faktor yang Pengaruhi Kinerja Profitabilitas Industri pada 2027",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T18:17:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSU1UUTVDUVU3SldVTmgxTkJGbkU3dEd1a3M4ZUN0WjBpT2toTkpOeGlYUVRNVlNYN0hlQk0zMzBLU2ltd1BGalZJUlJ6Slk3TmJlTWtsLWxzOXRIcmZDSklEeVdkRy1JRkRHYXdwQzZ4OHRMN2lOMlhTRDJJT2RnS0M4M2FEZ2YyWmxfdVlnOGNLd1pMYkVXdEw2MFdremMtRjc1blNzd0ZncE1FeGFoWEQ2Zk1qeDBoaXhadtIBtgFBVV95cUxNVXByX2psbDFlaG5Dc01HX0pnWlRqOHQ4dzNuTlhvZ2U3QzdEM1ltaGlHYnEybmdOd1BSUGxUdjMtWUNqMnUxbHN1SEtvZVFmTUZqYW5kUXBZLVNLNGl6dG1aRVhuMnpTRzh3LWhFZU5CSW14VW1QSUdnY3NES01DVVFLc2hpWS0xUWFzMFRNcjJURERxUlZ6RVRGS3RWVjRzVHNONmNaNGZiYU1fWDBoSkZxd0xuUQ?oc=5",
-     "title": "Jamkrida Sumbar Sebut Faktor yang Pengaruhi Kinerja Profitabilitas Industri pada 2027"
-    }
-   ]
-  },
-  {
    "id": "8e138ea10545",
    "title": "Ketimpangan Setoran PPh Mencolok, Ekonom Usul Tambah Lapisan Tarif Pajak",
    "category": "Makro",
@@ -3988,6 +3988,22 @@
      "time": "2026-12-17T06:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130921/bursa-asia-bersiap-menguat-ditopang-reli-saham-cip-as",
      "title": "Bursa Asia Bersiap Menguat Ditopang Reli Saham Cip AS"
+    }
+   ]
+  },
+  {
+   "id": "e1807b195fb4",
+   "title": "Suku Bunga Tinggi Bayangi Emiten Properti, Saham Mana yang Masih Menarik?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T06:00:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM09pREE2UUVnaXhSbzI1ZjVnR1ZZZEtlYTdEVGI4LTMwUWcxcGxIeHdkOW81VGYxQjNGT2c0XzQ2MGQxaG56bklwSEY1cU9fMHVUdUtRMnpwUERrMHlfUmExUU5TMXpyOEM3RUx3Mk1YdnE5R0VXSk1CZVVEbXFRb1V4WmdzNUV2amNzOGIxRzZKa1BMb3IwQjNTS3I3Ml9vQW9ucEZVcHBiclXSAaMBQVVfeXFMTWR4UmtJeS1TS0h2aTlkZHVNMmlaZGpvLWJrN1czdXFZXzdiMzAtSUR0YTZ4RF9CaDJMOW5HTlEzRk5sbm1PYWJhM2RJVnpDN1FmSWtjM2d3bnRYZmZDTVJydnZ0X2l3aWpxTG9uMnZYTGZtMzBPRkxuSko1TEtmX0hHV1JsUEkwaklubUdhWUZ5YVNMbFJ1aFlITDF0MkQ2Qy1SQQ?oc=5",
+     "title": "Suku Bunga Tinggi Bayangi Emiten Properti, Saham Mana yang Masih Menarik?"
     }
    ]
   }
