@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T20:24:07+07:00",
+ "updated": "2026-12-17T20:27:07+07:00",
  "window": {
-  "start": "2026-12-16T20:24:07+07:00",
-  "end": "2026-12-17T20:24:07+07:00",
+  "start": "2026-12-16T20:27:07+07:00",
+  "end": "2026-12-17T20:27:07+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 221
+   "items": 177,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2203,6 +2206,24 @@
    ]
   },
   {
+   "id": "eccb86cc2934",
+   "title": "J Resources (PSAB) Pacu Eksplorasi, Bidik Produksi Emas 90.000 Ons di 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "PSAB"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-17T20:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPYjNnNFlqbEd5Qzk1VWNtRnBKVXhEbngxYlUtZ29iZUx4MnhXZFhwMDVoV0pOWjMtMm5YVkhqYko3SlM0VkZBejNHZk15V2dKLXFpaElrR295VlRwQXMtT2VWVi1xNTJWd2xDUXVqaFBLTmV2MkppbmoweG5iMmNlOU9UNHo4Q2VzN2ZTZFc3MFpNaWszcU1VTE9oM1FSVkJxX3FFRzFxVFRyaVpEQzRMTEZ0RzQyb1YwM3NSNGhRVQ?oc=5",
+     "title": "J Resources (PSAB) Pacu Eksplorasi, Bidik Produksi Emas 90.000 Ons di 2027"
+    }
+   ]
+  },
+  {
    "id": "547e063aff64",
    "title": "Laju Paylater Bank Melandai, Baki Debet Akhir Tahun Diproyeksi Capai Rp 34 Triliun",
    "category": "Kinerja",
@@ -4016,22 +4037,6 @@
      "time": "2026-12-17T08:45:02+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217070802-17-794929/bi-rate-naik-lagi-begini-kesiapan-bank-hadapi-suku-bunga-625",
      "title": "BI Rate Naik Lagi, Begini Kesiapan Bank Hadapi Suku Bunga 6,25%"
-    }
-   ]
-  },
-  {
-   "id": "d91c155f2bcb",
-   "title": "Bursa Asia Menguat pada Kamis (17/12), Mengikuti Penguatan Wall Street",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T08:31:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRk9zaG9XYVpWaE5tb3Y5M0lLSFpaWEFXM3E5d29iZkYtQk1BNWFEelhpUEctMGdzcDk4UV90ZksyblJFT294UUxaWjBDbzdkaFQzNWFCdE9aV25hWGVfQUU2RUlwTzRraWp4ckdOSjdXcFQyREtLZjZkVUIwN2lIUENfXzgxQ2puMGZQSnIxZ015czRtSWpYb2F0X0d1STJUSkY1bdIBnAFBVV95cUxNYUZHazlvMGlXODNBZ0hKalRhdnFEUWhSMElrYUdXV0QwUDBCX2ktcnFwVjBKZl9OSTdHSHhXSXhmR0pEU3duSVJ1U3hxSkhmbFZTdVZWX0tkOGh2QVozamdWSzBrZlNrVFY2a3hLVGRob2hBQjRIY3VNRGpGLWNGNFhuMndHVHl6NDdWdlBVd2tGNXR1NHVMUFY2bHM?oc=5",
-     "title": "Bursa Asia Menguat pada Kamis (17/12), Mengikuti Penguatan Wall Street"
     }
    ]
   }
