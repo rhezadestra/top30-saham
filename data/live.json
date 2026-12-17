@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T05:00:40+07:00",
+ "updated": "2026-12-18T05:06:40+07:00",
  "window": {
-  "start": "2026-12-17T05:00:40+07:00",
-  "end": "2026-12-18T05:00:40+07:00",
+  "start": "2026-12-17T05:06:40+07:00",
+  "end": "2026-12-18T05:06:40+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 219
+   "items": 218
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 131
+   "items": 133
   },
   "Investor.id": {
    "via": "google",
-   "items": 148
+   "items": 140,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -493,6 +496,34 @@
    ]
   },
   {
+   "id": "c924912bce68",
+   "title": "IPO Seret Sepanjang 2026, OJK Rancang Aturan Permudah IPO di 2027",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "OJK mempercepat proses IPO dengan penyederhanaan aturan untuk memudahkan calon emiten. Target penyempurnaan akan selesai pada 2027.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-17T14:43:13+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261217143944-17-795118/ipo-seret-sepanjang-2026-ojk-rancang-aturan-permudah-ipo-di-2027",
+     "title": "IPO Seret Sepanjang 2026, OJK Rancang Aturan Permudah IPO di 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T15:29:01+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSVlXdU5nS3pDOEFINkdYNENnWk45M3lUa3c2a0hLc2k3U2pnYzZkdmtUUGgtMEUyc0VjTDhpMUVMSU0tRFd0dUJJV3ZhWXBxdXlCZ0hPUEZDMjRBODdUQzhsSTZlZ2VHa1BsNUkzbms2U1BTdWlBQW9TNmlsN0NfT2lNQVNfcWEtWi14NGpVR1l3UlRzN3Z1QWJKQ2Foc3NSQ0dNTWlqVdIBnwFBVV95cUxOWUc5Zm02Z0pEemh3OVlJY0RWQW1hTUItY01QUXoxQU9lSE1tVjJ0a2FQQkVCYjZpdU9mN3Y0V0N6QUxhc0g0ZnliZGhXRmNlTDBzb0VUemNXOG9Pc3NUNTgtM2cwb3RBU2pQZXltSGV3MWdvM0ktd0FSNDJVMUljUnpzQmJfaFc3cTVDZUdKd0JXQUl3bXZWZFlRMWZIbnM?oc=5",
+     "title": "OJK Bakal Revisi Aturan Penawaran Umum di 2027, Proses IPO Dipermudah"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T05:05:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-aturan-baru-ipo-di-2027-prosesnya-bakal-dipermudah",
+     "title": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah"
+    }
+   ]
+  },
+  {
    "id": "47d24cbc87ac",
    "title": "BEI Revisi Sanksi Free Float 15%, 83 Emiten Dapat Kelonggaran",
    "category": "Regulasi",
@@ -790,28 +821,6 @@
      "time": "2026-12-17T22:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTDBBdmRuN2R4cWFtRk1jZGh5aTQ4ZDR4N29KM2hzVmpfR2h6OUZ2cWVxck4ybER1N0NXbWo3ZEVYRk1KeFpLLXB2QjB6ejlfaENCTnd6QmtvLWRjaS1RTEhaRjV4akRpX0dPb253Sm40NWFLRlI1Mm56TUlycm1vSUk2Z3N0ZW9uRXpwWEs5cXllaUtrRW9YYnp0QTI0Zw?oc=5",
      "title": "PKPK Menutup 2026 dengan Laba Meroket 1.000%, Dividen Mulai Dikaji"
-    }
-   ]
-  },
-  {
-   "id": "c924912bce68",
-   "title": "IPO Seret Sepanjang 2026, OJK Rancang Aturan Permudah IPO di 2027",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "OJK mempercepat proses IPO dengan penyederhanaan aturan untuk memudahkan calon emiten. Target penyempurnaan akan selesai pada 2027.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T14:43:13+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217143944-17-795118/ipo-seret-sepanjang-2026-ojk-rancang-aturan-permudah-ipo-di-2027",
-     "title": "IPO Seret Sepanjang 2026, OJK Rancang Aturan Permudah IPO di 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T15:29:01+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSVlXdU5nS3pDOEFINkdYNENnWk45M3lUa3c2a0hLc2k3U2pnYzZkdmtUUGgtMEUyc0VjTDhpMUVMSU0tRFd0dUJJV3ZhWXBxdXlCZ0hPUEZDMjRBODdUQzhsSTZlZ2VHa1BsNUkzbms2U1BTdWlBQW9TNmlsN0NfT2lNQVNfcWEtWi14NGpVR1l3UlRzN3Z1QWJKQ2Foc3NSQ0dNTWlqVdIBnwFBVV95cUxOWUc5Zm02Z0pEemh3OVlJY0RWQW1hTUItY01QUXoxQU9lSE1tVjJ0a2FQQkVCYjZpdU9mN3Y0V0N6QUxhc0g0ZnliZGhXRmNlTDBzb0VUemNXOG9Pc3NUNTgtM2cwb3RBU2pQZXltSGV3MWdvM0ktd0FSNDJVMUljUnpzQmJfaFc3cTVDZUdKd0JXQUl3bXZWZFlRMWZIbnM?oc=5",
-     "title": "OJK Bakal Revisi Aturan Penawaran Umum di 2027, Proses IPO Dipermudah"
     }
    ]
   },
@@ -2178,6 +2187,24 @@
      "time": "2026-12-17T05:18:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNDJqVk15Zm9xODBtVkhZU2hlQkNESG1pSjlvQ3p5RVZsM2JGWDFneTlpRVNqQ0FWalBGRXRpYjM2bS1kTFBzYXZtc2hOMGZ5NUFDTDVZVHZiRE9waUwwTmJPQUxkYUhnemJfNnFuY25uQjNUY0Q2Z3Z4bnVQekpCcWZ2TUNmd0lDdGNIMkJ3U3g5Slk3cjY1ZjRYYkJYQ2VjajBDZ2xYbzNjcFAzeFloOG4zcGtwQkk?oc=5",
      "title": "Dolar AS Capai Level Tertinggi Sejak Pengumuman Tarif Trump 2025 - Market"
+    }
+   ]
+  },
+  {
+   "id": "5be63a400313",
+   "title": "BERITA POPULER: Konglo Panen Dividen AADI hingga Sikap Boy Thohir soal MSCI",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "AADI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-18T05:01:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVzd2cUhQVkpIQVdWM0xybWp1UXNYMzFLU080R0JoX1B3Tnlzd2E2bldia3l1clFnVGpnQ01ENVZRaXFhcnRpMmUtSkxOWElhN29ORVF0MFN4RTBFd0VnT2xSbWFremhyUlB4VXMzelpWNUxobWR2cGVyblUzZElfQ2xnRHktMWVxNEdXeGtjUVpuT2QxMl9CSTdodmZrTlhKeXE0akZTTUNYZncz?oc=5",
+     "title": "BERITA POPULER: Konglo Panen Dividen AADI hingga Sikap Boy Thohir soal MSCI"
     }
    ]
   },
@@ -4238,22 +4265,6 @@
      "time": "2026-12-17T12:05:55+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217111254-17-795022/bertambah-lagi-19-bank-tutup-hingga-desember-2026-simak-daftarnya",
      "title": "Bertambah Lagi! 19 Bank Tutup hingga Desember 2026, Simak Daftarnya"
-    }
-   ]
-  },
-  {
-   "id": "ddd2ed328e61",
-   "title": "LPEI Dorong Kebangkitan Industri Tekstil Lewat Pembiayaan Investasi dan Ekspor",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "LPEI terus memperkuat perannya dalam mendorong pengembangan ekspor nasional di tengah ketidakpastian ekonomi global. (Foto: IMG/Yulistyo Pratomo)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T11:20:00+07:00",
-     "url": "https://www.idxchannel.com/banking/lpei-dorong-kebangkitan-industri-tekstil-lewat-pembiayaan-investasi-dan-ekspor",
-     "title": "LPEI Dorong Kebangkitan Industri Tekstil Lewat Pembiayaan Investasi dan Ekspor"
     }
    ]
   }
