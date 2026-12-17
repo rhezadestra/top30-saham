@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T11:28:20+07:00",
+ "updated": "2026-12-17T11:31:19+07:00",
  "window": {
-  "start": "2026-12-16T11:28:20+07:00",
-  "end": "2026-12-17T11:28:20+07:00",
+  "start": "2026-12-16T11:31:19+07:00",
+  "end": "2026-12-17T11:31:19+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 242
+   "items": 123,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +61,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 165,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2295,22 +2302,6 @@
    ]
   },
   {
-   "id": "13055925bd53",
-   "title": "Meski Penuhi Aturan AS, Nvidia Tetap Rem Ekspor Chip AI ke China",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-16T11:31:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSEt1UkFESjBzRDIxMHRFcGNFbWV6alotSHZoZXNPUWpVMzJoMF9iNkh2VjJVNUlwM05uNFY2T1VzRnNpRXdTNUpUeFhJai1oWlZCaDhQQjVoTWRuTjRQaWZBZjNmVVp0N0Q3dWFXTDYyc1lmY3FmSTRYc09qNTRiZ3ViNHNINHhLcTU1cF9PdFFTS09XU0tTMGd5V0lZaE9qcUU0SXpRTQ?oc=5",
-     "title": "Meski Penuhi Aturan AS, Nvidia Tetap Rem Ekspor Chip AI ke China"
-    }
-   ]
-  },
-  {
    "id": "83351fe941bb",
    "title": "Laba BTN Tumbuh 7% Jadi Rp 3,1 Triliun hingga November 2026",
    "category": "Kinerja",
@@ -4097,6 +4088,22 @@
      "time": "2026-12-16T16:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/130887/ini-alasan-bi-naikkan-suku-bunga-acuan-jadi-6-25",
      "title": "Ini Alasan BI Naikkan Suku Bunga Acuan Jadi 6,25%"
+    }
+   ]
+  },
+  {
+   "id": "ff41c52acf49",
+   "title": "Emiten Haji Isam Incar Rp 380 Miliar dari Trading Batu Bara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-16T16:35:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZXYyNVJkUWVpN1lRTjk2THo3MTZsNFNXRHkxdmxsU2VtTGdjUFNIaFZqVTFHUXdwY0xuXy0wR2ltazJ3WUowOWZPeDFzaU90OG1Sb3ZiLW5YTS04STN0c1ZQN01LSFduSWlTQzVYTWk1aEZTWUxzVkhQRXVlSDJHSFNadGtvMUVkZFN2TFlpbDg5S19udENZeg?oc=5",
+     "title": "Emiten Haji Isam Incar Rp 380 Miliar dari Trading Batu Bara"
     }
    ]
   }
