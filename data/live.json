@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T07:13:06+07:00",
+ "updated": "2026-12-17T07:16:06+07:00",
  "window": {
-  "start": "2026-12-16T07:13:06+07:00",
-  "end": "2026-12-17T07:13:06+07:00",
+  "start": "2026-12-16T07:16:06+07:00",
+  "end": "2026-12-17T07:16:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 214
+   "items": 215
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 71
+   "items": 70
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 107,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -488,48 +491,6 @@
    ]
   },
   {
-   "id": "dd5fe3b6f10b",
-   "title": "RANS Ungkap Kedudukan Raffi Ahmad hingga Rincian Kerja Sama Pemerintah",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "RANS"
-   ],
-   "summary": "RANS klarifikasi posisi Raffi Ahmad dan hubungan Nagita Slavina. RANS juga ungkap nilai kerja sama dengan kementerian mencapai Rp10,8 miliar.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-16T07:15:20+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261216070520-17-794568/rans-ungkap-kedudukan-raffi-ahmad-hingga-rincian-kerja-sama-pemerintah",
-     "title": "RANS Ungkap Kedudukan Raffi Ahmad hingga Rincian Kerja Sama Pemerintah"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-16T12:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130849/raffi-ahmad-nagita-slavina-rans-kehilangan-investor-lagi",
-     "title": "Raffi Ahmad & Nagita Slavina (RANS) Kehilangan Investor Lagi"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-16T14:21:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbk42Z1ZSNnBuUTRidF9NTUtqVjl4Yl9UUFdJN01xR3pucXZ2TUpMLWJwM0ZsQWVabnYzOTVFT1VpQ0xFejRYNG1jSTFfMnYzUTFKVXJVNm1DdDA3YjNnTTlia0VmcXdlWGxUOG4xT3k4NWxQMXJQblpuYXlObTFob244TFNVU0p1Vkd0OTVIbFM5Z2ppbWxmQlhQTjV3UHVJTWNiYlZ5UW5NbzZTRlR2NU8xLTVZZ3Z1SmsxMjhxai03T0ZhZW4yMQ?oc=5",
-     "title": "RANS Ungkap Posisi Raffi Ahmad dan Kontrak Kerja Sama Kementerian hingga BUMN"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-16T14:21:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOc1otVzZGallfTTlocXMwQ3pNazdEYUJiMXpWNk5Xa2t3eUlWTFBkOHNRb3pMOW80LTZ0QTB3U2FnLV9TRVhJTUttMUdhaXh2UzZacGZCOUtfSkVEVV9NTG95a3NlM1MxT2ZNU0pMNFRPbktCQXFQUm1WSTdRLVhqTzBCdlFaU0FaVGpPTU5BckM3UGZaUUdxZFNTZUVKM1EtQzRmd3FJaXRMMm5zemh5RkxZWUdQOGRZN3lFMkFkeUdVZ19jODVHbTJNTQ?oc=5",
-     "title": "RANS Ungkap Posisi Raffi Ahmad dan Kontrak Kerja Sama Kementerian hingga BUMN"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-16T14:21:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNalc1X3IxM29lY3ktd1JWZ1NqYWk4T0t4UnVyeHRnY1hKeDFPLTBXblJRc3pRMlpXQ2N1NF9iMF9zcDFlZDF0blptZWwtVFZBVWY4VFo0Z214b0pONVpKcloyVWNpM3Nrd25EUUREcnlxSTVrN1I3bDdQblRaYUFTMWZWd0VwcjV6ZDRQbnlIRkE4ZmtSeXI4eUgwWURmOV9fR3RiX3NFUk5kc0VnUzZjUWFqckdWaHo5clVQdWNuZEVhQlJ5TVQ0ZzFvQQ?oc=5",
-     "title": "RANS Ungkap Posisi Raffi Ahmad dan Kontrak Kerja Sama Kementerian hingga BUMN"
-    }
-   ]
-  },
-  {
    "id": "48c72a022be0",
    "title": "Penuhi Free Float, Champ Resto (ENAK) Gelar Private Placement",
    "category": "Aksi korporasi",
@@ -758,6 +719,42 @@
      "time": "2026-12-16T15:45:50+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261216154145-17-794819/simak-keputusan-lengkap-bi-kerek-suku-bunga-acuan-jadi-625",
      "title": "Simak! Keputusan Lengkap BI Kerek Suku Bunga Acuan Jadi 6,25%"
+    }
+   ]
+  },
+  {
+   "id": "3c7db6b35f0a",
+   "title": "Raffi Ahmad & Nagita Slavina (RANS) Kehilangan Investor Lagi",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "RANS"
+   ],
+   "summary": "PT Rans Entertainmen Indonesia Tbk (RANS) kembali kehilangan sebagian investornya sampai akhir November 2026.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-16T12:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130849/raffi-ahmad-nagita-slavina-rans-kehilangan-investor-lagi",
+     "title": "Raffi Ahmad & Nagita Slavina (RANS) Kehilangan Investor Lagi"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T14:21:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbk42Z1ZSNnBuUTRidF9NTUtqVjl4Yl9UUFdJN01xR3pucXZ2TUpMLWJwM0ZsQWVabnYzOTVFT1VpQ0xFejRYNG1jSTFfMnYzUTFKVXJVNm1DdDA3YjNnTTlia0VmcXdlWGxUOG4xT3k4NWxQMXJQblpuYXlObTFob244TFNVU0p1Vkd0OTVIbFM5Z2ppbWxmQlhQTjV3UHVJTWNiYlZ5UW5NbzZTRlR2NU8xLTVZZ3Z1SmsxMjhxai03T0ZhZW4yMQ?oc=5",
+     "title": "RANS Ungkap Posisi Raffi Ahmad dan Kontrak Kerja Sama Kementerian hingga BUMN"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T14:21:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOc1otVzZGallfTTlocXMwQ3pNazdEYUJiMXpWNk5Xa2t3eUlWTFBkOHNRb3pMOW80LTZ0QTB3U2FnLV9TRVhJTUttMUdhaXh2UzZacGZCOUtfSkVEVV9NTG95a3NlM1MxT2ZNU0pMNFRPbktCQXFQUm1WSTdRLVhqTzBCdlFaU0FaVGpPTU5BckM3UGZaUUdxZFNTZUVKM1EtQzRmd3FJaXRMMm5zemh5RkxZWUdQOGRZN3lFMkFkeUdVZ19jODVHbTJNTQ?oc=5",
+     "title": "RANS Ungkap Posisi Raffi Ahmad dan Kontrak Kerja Sama Kementerian hingga BUMN"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-16T14:21:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNalc1X3IxM29lY3ktd1JWZ1NqYWk4T0t4UnVyeHRnY1hKeDFPLTBXblJRc3pRMlpXQ2N1NF9iMF9zcDFlZDF0blptZWwtVFZBVWY4VFo0Z214b0pONVpKcloyVWNpM3Nrd25EUUREcnlxSTVrN1I3bDdQblRaYUFTMWZWd0VwcjV6ZDRQbnlIRkE4ZmtSeXI4eUgwWURmOV9fR3RiX3NFUk5kc0VnUzZjUWFqckdWaHo5clVQdWNuZEVhQlJ5TVQ0ZzFvQQ?oc=5",
+     "title": "RANS Ungkap Posisi Raffi Ahmad dan Kontrak Kerja Sama Kementerian hingga BUMN"
     }
    ]
   },
@@ -2437,6 +2434,24 @@
      "time": "2026-12-16T09:33:01+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261216092640-17-794618/buntut-manipulasi-saham-ini-daftar-rekening-investor-yang-ditutup-ojk",
      "title": "Buntut Manipulasi Saham, Ini Daftar Rekening Investor yang Ditutup OJK"
+    }
+   ]
+  },
+  {
+   "id": "4474e58accec",
+   "title": "Ditinggal Domestik tapi Diborong Asing Rp 2,17 Triliun, Saatnya Akumulasi Saham BBCA?",
+   "category": "Kinerja",
+   "tickers": [
+    "BBCA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T07:11:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYi1nLU5YMHVPTHBkd29hZVZaTHpfT3dsMk44MlJ3d25GQXZPTG5iU25MMVNURWp2U3E3SFNTbGFNejRRNFRZeWlxM2hYb3B0T1NkQVg0eHBHZ3g4clUzY2VQMGZtVXZhdkdIRXZSUllOTVJ6Ui13U2sta3J3Q2hHWVlFZnpEYTJZWGpnR2U4RmFDUUEtVmpmbzA0S2s2VGdkYXdqM2NnZDZLaXV2NnZwVl9PajhWY2c?oc=5",
+     "title": "Ditinggal Domestik tapi Diborong Asing Rp 2,17 Triliun, Saatnya Akumulasi Saham BBCA?"
     }
    ]
   },
@@ -4169,22 +4184,6 @@
      "time": "2026-12-16T14:08:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUEtibUw3TnJoeDNHTk5MbjE4cFlSSDlNZmlJZ0dWa1p0a08xUVBMamxKV0R5NXF3Y1ZmaEVFeDQyVDNwMTYzdFoyN2QybTlGR0dBYnZsSUNWRTNpWkdVRWhKTnRndkhxQjRKUkdteE5iaVQ2bDAyN3RUNWM5X2tHSXp2MDRxY2Y2VlBBeVRvR0hiS202b0hQOEZFM0J0TlU2d2l3WHln0gGfAUFVX3lxTFBLUVBtZW9YMVNpRm0zeHRMUzh0SVA1S2J6UE11VVR3UkN2djRveTl6bk40enF3LWUzamNuTW9zZ1BWMFpGTzFlcUp1UUxRQm9WMTRZY1FlUDJmVlpwV2NDVzVUZmJCalVHLVY0LVR6SHlxd2JFakZjeE02QVVWaDlpeXlyWEhpQUtkSEM1WkVFYnAwS3hqeGVHS19vZk5URQ?oc=5",
      "title": "Kadin Ingatkan Risiko Penyatuan LKPP dan Danantara, Soroti Utang BUMN"
-    }
-   ]
-  },
-  {
-   "id": "df687b51cbaa",
-   "title": "Window Dressing Jadi Harapan Sekuritas di Tengah Perlambatan Transaksi Saham",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-16T14:01:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWU5kX1g4bVlCOWdJTUdFaVpIRnp3amFrWHJ2TU5OQ0JJaHVfVnM2MUU1WFhsdF9ocnRIQ2hRbnZid2Ntb3VOa0pldmxHaHRCbHZGTHFaOGRndkMzRE5yYlNqVUZpdks0WURueUZfVm13WDVpRkpPU2NGYWtFeVpGNTVoQnluRnVCVE14MnJNU3pHbnlMcWR5ZlFyM1czUmdZR3Ztb3Jpd3oyTkswcU9QT9IBqgFBVV95cUxPcldScjNRcEdQZHZuanFSUVROd0NPWkxpeXFlYkQyLWhVRjkwYnhzZ01wZ19VVHNyTUZLakRpaXllNURWUXBJZlEwMUU5V2pnamEzcEVYLVh5a3liRzBUNUVmd3VpQXlHRVlDczFibXBTU3BVZjJvZWsyTWdmQ2NQUWxVZ25GeE01LUM5TlFSSWhYUnVpcV9qOHpic2VZRkwtXzROakd4b1FCdw?oc=5",
-     "title": "Window Dressing Jadi Harapan Sekuritas di Tengah Perlambatan Transaksi Saham"
     }
    ]
   }
