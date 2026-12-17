@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-17T21:03:52+07:00",
+ "updated": "2026-12-17T21:06:52+07:00",
  "window": {
-  "start": "2026-12-16T21:03:52+07:00",
-  "end": "2026-12-17T21:03:52+07:00",
+  "start": "2026-12-16T21:06:52+07:00",
+  "end": "2026-12-17T21:06:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 222
+   "items": 221
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 155,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -698,6 +701,34 @@
      "time": "2026-12-17T17:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb1hkVGxWNTd2MjBfR2ZhMVlYeWprOEYzRTJlNVhKS2F1V2NoQmw2OC1za1JJWjVHSDYyaTEyZVlCNHFvTHhTRUZBd3lrWlVLejI3VEhEOFpXVk9XcTB2Q1kxRElLQW44TVUwelFfMUhxMzZrSmp0RWVUVGVDWHpVVDN1LVBpTzVmVmVMMXZrWjBFbkRmOU1SWC0yQU1hTk5XMFNNbXB1TXhKdw?oc=5",
      "title": "Waskita Beton (WSBP) Kesulitan Tagih Piutang Pelanggan - Market"
+    }
+   ]
+  },
+  {
+   "id": "4853e05e3af0",
+   "title": "52 Kapal Tangker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kepala BP BUMN Dony Oskaria dorong pengalihan 52 armada kapal Pertamina ke PT Armada Niaga Nusantara untuk integrasi dan efisiensi.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-17T14:27:14+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261217142255-17-795109/52-kapal-tangker-pertamina-pindah-kepemilikan-ke-bumn-baru-arnantara",
+     "title": "52 Kapal Tangker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-17T14:27:14+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261217142255-17-795109/52-kapal-tanker-pertamina-pindah-kepemilikan-ke-bumn-baru-arnantara",
+     "title": "52 Kapal Tanker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T21:05:47+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131015/bp-bumn-alihkan-52-armada-kapal-pertamina-ke-arnantara",
+     "title": "BP BUMN Alihkan 52 Armada Kapal Pertamina ke Arnantara"
     }
    ]
   },
@@ -1611,28 +1642,6 @@
      "time": "2026-12-17T14:30:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNN0djVlk4VXVsZkdjT2ZDWFJjSDlJYjhUQVNsM1lmcEV6blRtWURJT0ZrOWRmV0lmUi1lMXEzY3kxT0N3VS1lSzNDRERmU2RBNUt2YVBjdUNiTHMwc1hpano1VDQyVzctUmV0RWxIU3NSdzc2YWdRUC1JeXI0M2hoVTdPLU9NWU5fSVZ0UU54NUpPeThTcUVyWEhYNWdUeVZTdXRNM0V4UWVfU2M?oc=5",
      "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z - Gaya Hidup"
-    }
-   ]
-  },
-  {
-   "id": "4853e05e3af0",
-   "title": "52 Kapal Tangker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kepala BP BUMN Dony Oskaria dorong pengalihan 52 armada kapal Pertamina ke PT Armada Niaga Nusantara untuk integrasi dan efisiensi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T14:27:14+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217142255-17-795109/52-kapal-tangker-pertamina-pindah-kepemilikan-ke-bumn-baru-arnantara",
-     "title": "52 Kapal Tangker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T14:27:14+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217142255-17-795109/52-kapal-tanker-pertamina-pindah-kepemilikan-ke-bumn-baru-arnantara",
-     "title": "52 Kapal Tanker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara"
     }
    ]
   },
