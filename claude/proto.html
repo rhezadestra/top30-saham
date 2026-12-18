@@ -2025,6 +2025,8 @@ button.ow-tk { cursor: pointer; }
 .fd-kpi .ow-val small { font-size: 13px; font-weight: 700; color: var(--text); margin-right: 3px; }
 .fd-spark { display: block; height: 4px; margin-top: 10px; border-radius: 4px; background: var(--ow-track); overflow: hidden; }
 .fd-spark i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--ow-grad-soft); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
+.fd-fixr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 0; }
+.fd-fixr small { font-size: 11.5px; color: var(--text); opacity: .8; flex: 1 1 220px; }
 .fd-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .fd-ck { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px; font-size: 12.5px; color: var(--navy); }
 .fd-ck i { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
@@ -3026,6 +3028,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     <p class="fd-src" id="fd-src"></p>
     <div id="fd-kpi"></div>
     <div class="fd-checks" id="fd-checks" aria-label="Cek otomatis"></div>
+    <div class="fd-fixr" id="fd-fixr" hidden><button type="button" class="fd-btn" data-fd-fix>Fix with Claude</button><small>Some checks or ratios are incomplete. Claude re-matches the rows; every number stays from the report.</small></div>
     <div class="fd-grid">
       <section class="fd-left glass" id="fd-left" role="tabpanel" aria-live="polite"></section>
       <aside class="fd-right" aria-label="Rincian dan grafik">
@@ -7131,7 +7134,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const meta = fsrMeta(pages), st = {}; meta.loc = loc;
     ["neraca", "lr", "ak"].forEach((k) => {
       const ci = pages.findIndex((q) => q.kind === "calk"), ps = pages.filter((p) => p.kind === k && (ci < 0 || ci > pages.indexOf(p) - 1)); let cols = null, rows = [];
-      ps.forEach((p) => { const r = fsrStmtPage(p); if (r.cols && !cols) cols = r.cols; rows = rows.concat(r.rows); });
+      ps.forEach((p) => { try { const r = fsrStmtPage(p); if (r.cols && !cols) cols = r.cols; rows = rows.concat(r.rows); } catch (e) { (meta.errs = meta.errs || []).push("hal. " + p.n + ": " + (e && e.message)); } });
       if (meta.unit !== 1n) rows.forEach((r) => {
         r.v = r.v.map((x) => (x == null ? x : x * meta.unit));
         // angka berdesimal pada laporan dalam jutaan/ribuan (mis. 1.234,5): skala eksak, kecuali baris per saham
@@ -7141,7 +7144,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     });
     const idx = fsrNoteIndex(pages), refs = new Set();
     ["neraca", "lr", "ak"].forEach((k) => st[k].rows.forEach((r) => (r.notes || "").split(",").forEach((t) => { if (/^\d+$/.test(t)) refs.add(t); })));
-    const notes = {}; Object.keys(idx).forEach((n) => { const r = fsrNoteRows(pages, idx, n); if (r) notes[n] = r; });
+    const notes = {}; Object.keys(idx).forEach((n) => { try { const r = fsrNoteRows(pages, idx, n); if (r) notes[n] = r; } catch (e) { (meta.errs = meta.errs || []).push("catatan " + n + ": " + (e && e.message)); } });
     if (meta.unit !== 1n) Object.values(notes).forEach((n) => { const f = (r) => { if (/per saham|per share/i.test(r.label)) return; r.v = r.v.map((x, i) => (x != null ? x * meta.unit : r.raw && r.raw[i] ? fsrDecScale(r.raw[i], meta.unit) : x)); }; n.rows.forEach(f); (n.tb || []).forEach((T) => T.rows.forEach(f)); });
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
     const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 170).map(fsrTxt).join(" ")).join(" ");
@@ -7203,7 +7206,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       fx: find("ak", /^(efek|pengaruh|dampak) (perubahan )?(nilai )?(kurs|selisih kurs|tukar)|^terhadap kas dan (setara kas|bank)$|^effects? of (foreign )?exchange/i), op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
     };
   }
-  function fsrChecks(R) {
+  function fsrChecks(R) { try { return fsrChecksRaw(R); } catch (e) { return [{ t: "Pemeriksaan otomatis", ok: null, d: null, note: "tidak bisa dijalankan (" + (e && e.message || "galat") + ")" }]; } }
+  function fsrChecksRaw(R) {
     const k = R.key, v = (r) => (r && r.v[0] != null ? r.v[0] : null), C = [];
     const add = (t, a, b, extra) => C.push({ t, ok: a != null && b != null ? a === b : null, d: a != null && b != null ? a - b : null, ...extra });
     add("Aset = Liabilitas + Ekuitas", v(k.aset), v(k.liab) != null && v(k.ek) != null ? v(k.liab) + v(k.ek) : null);
@@ -7246,7 +7250,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const row = (r) => ({ label: r.l, parent: r.pa || null, notes: r.n || "", v: (r.v || []).map(fsrBI), page: r.p, y: r.y, en: r.en || "", raw: r.raw || null, dec: !!r.dec, bad: !!r.bad, inh: typeof r.inh === "string" ? r.inh : "", sug: null });
     const st = {}; ["neraca", "lr", "ak"].forEach((k) => { const s = (J.st || {})[k] || { cols: [], rows: [] }; st[k] = { cols: s.cols || [], pages: s.pages || [], rows: (s.rows || []).map(row) }; });
     const notes = {}; Object.entries(J.notes || {}).forEach(([n, x]) => { const rows = (x.rows || []).map((r) => ({ label: r.l, v: (r.v || []).map(fsrBI), page: r.p, y: r.y, head: !!r.h, raw: r.rw || null })); notes[n] = { n, title: x.t, page: x.p, lv: x.lv || 1, parent: x.pa || null, o: x.o == null ? +n || 0 : x.o, text: x.tx || "", cl: x.cl || null, tb: (x.tb || []).map((t) => ({ cap: t.c || "", cols: t.k || [], page: t.p, rows: (t.r || []).map((r) => ({ label: r.l, head: !!r.h, v: (r.v || []).map(fsrBI), page: r.p, y: r.y })) })), rows, total: rows.filter((r) => !r.head && /^(total|jumlah|neto)$/i.test(r.label)).pop() || null }; });
-    const D = { tk: J.tk, name: J.name || J.tk, date: J.date, span: J.span || "", cur: J.cur || "IDR", unit: J.unit || "1", audit: J.audit || "Tidak disebutkan", file: J.file || "", pages: J.pages || 0, empty: J.empty || [], st, notes, src, fmap: J.fm || null };
+    const D = { tk: J.tk, name: J.name || J.tk, date: J.date, span: J.span || "", cur: J.cur || "IDR", unit: J.unit || "1", audit: J.audit || "Tidak disebutkan", file: J.file || "", pages: J.pages || 0, empty: J.empty || [], st, notes, src, fmap: J.fm || null, fixed: !!J.fx };
     D.id = D.tk + "|" + D.date; fsrSuggest(D); D.key = fsrKeys(st); D.checks = fsrChecks(D); return D;
   }
   // Saran tautan CALK untuk baris tanpa nomor Catatan: angka sama persis di sebuah catatan, atau judul catatan mirip label. Label "saran" sampai dikonfirmasi.
@@ -7272,7 +7276,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   function fsrDehydrate(D) {
     const s = (x) => (x == null ? null : String(x));
     const row = (r) => { const o = { l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) }; if (r.parent) o.pa = r.parent; if (r.notes) o.n = r.notes; if (r.inh) o.inh = r.inh; if (r.en) o.en = r.en; if (r.raw && (r.dec || r.bad)) o.raw = r.raw; if (r.dec) o.dec = 1; if (r.bad) o.bad = 1; return o; };
-    return { v: 3, fm: D.fmap || undefined, tk: D.tk, name: D.name, date: D.date, span: D.span, cur: D.cur, unit: D.unit, audit: D.audit, file: D.file, pages: D.pages, empty: D.empty,
+    return { v: 3, fm: D.fmap || undefined, fx: D.fixed ? 1 : undefined, tk: D.tk, name: D.name, date: D.date, span: D.span, cur: D.cur, unit: D.unit, audit: D.audit, file: D.file, pages: D.pages, empty: D.empty,
       st: Object.fromEntries(Object.entries(D.st).map(([k, x]) => [k, { cols: x.cols, pages: x.pages, rows: x.rows.map(row) }])),
       notes: Object.fromEntries(Object.entries(D.notes).map(([n, x]) => [n, { t: x.title, p: x.page, lv: x.lv, pa: x.parent, o: x.o, tx: x.text, cl: x.cl || undefined, tb: fsrTbOut(x.tb, s), rows: x.rows.map((r) => ({ l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0), h: r.head ? 1 : undefined, rw: r.raw && /per saham|per share/i.test(r.label) && r.v.some((z) => z == null) ? r.raw : undefined })) }])) };
   }
@@ -7383,7 +7387,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     ["Likuiditas", "Kemampuan membayar kewajiban jangka pendek."], ["Solvabilitas", "Ketergantungan pada utang dan kemampuan memenuhi kewajiban jangka panjang."], ["Aktivitas", "Seberapa efektif aset digunakan."],
     ["Profitabilitas", "Kemampuan menghasilkan laba."], ["Pasar", "Penilaian pasar terhadap saham. Butuh harga saham."], ["Arus kas", "Kualitas dan kecukupan kas dari kegiatan usaha."], ["Pertumbuhan", "Perubahan dibanding periode pembanding."], ["DuPont", "ROE = Net Profit Margin × Perputaran Total Aset × Equity Multiplier. Menunjukkan apakah ROE berasal dari margin, efisiensi, atau utang."], ["Tambahan", "Rasio bawaan pembaca."]
   ];
-  function fsrRatios(D) {
+  function fsrRatios(D) { try { return fsrRatiosRaw(D); } catch (e) { return []; } }
+  function fsrRatiosRaw(D) {
     const F = fsrFin(D), px = fsrPrice(D), pxv = px ? px.p : null, out = [];
     const V = (p, i) => (p && p[i] != null ? Number(p[i]) : null), AB = (x) => (x == null ? null : Math.abs(x)), avg = (p) => (p && p[0] != null && p[1] != null ? (Number(p[0]) + Number(p[1])) / 2 : null);
     const dv = (a, b) => (a == null || b == null || b === 0 ? null : a / b), sp = D.span || "periode";
@@ -7607,6 +7612,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     fsrManage();
     $("fd-kpi").innerHTML = D ? '<div class="fd-kpis">' + fsrKpis(D) + "</div>" : "";
     $("fd-checks").innerHTML = fsrChecksHtml(D);
+    { let need = false; try { need = !!D && (D.checks.some((c) => c.ok === false) || (!D.fixed && fsrFmapMissing(D).length > 0)); } catch (e) { need = false; } $("fd-fixr").hidden = !need; }
     const sy = window.scrollY, sc = (sel) => { const e = document.querySelector(sel); return e ? e.scrollTop : 0; }, ls0 = sc("#fd-left .fd-notes"), lt0 = sc("#fd-left .fd-tw"), same = fsr.drawn === fsr.tab + "|" + (D ? D.id : "");
     $("fd-left").innerHTML = fsrLeft(D);
     $("fd-det").innerHTML = fsrDetail(D);
@@ -7667,12 +7673,12 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       Object.entries(R.notes).forEach(([n, x]) => { J.notes[n] = { t: x.title, p: x.page, lv: x.lv, pa: x.parent, o: x.o, tx: x.text, cl: x.cl || undefined, tb: fsrTbOut(x.tb), rows: x.rows.map((r) => ({ l: r.label, v: r.v.map((z) => (z == null ? null : String(z))), p: r.page, y: r.y, h: r.head ? 1 : undefined, rw: r.raw && /per saham|per share/i.test(r.label) && r.v.some((z) => z == null) ? r.raw : undefined })) }; });
       const D = fsrHydrate(J, "local");
       try { // rasio: baris yang tidak dikenali aturan tetap dipetakan oleh Claude (hanya memilih baris yang sudah terbaca)
-        const miss = fsrFmapMissing(D);
+        const miss = fsrFmapMissing(D); D.fixed = true;
         if (miss.length) { let sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sm = null; }
           if (sm && alive()) { fsrImpUI(f, 6, "Mencocokkan baris untuk rasio keuangan dengan Claude…"); const rep = await sm(fsrFmapPrompt(D, miss), { modelTier: "default" }); if (fsrFmapApply(D, miss, rep && rep.text)) R.ai.push("rasio"); } }
       } catch (e) { /* cadangan gagal: rasio tetap dari aturan tetap */ }
       if (!alive()) return;
-      fsr.rv = { D, tab: "neraca", how: tkGuess.how, scanned, ai: R.ai };
+      fsr.rv = { D, tab: "neraca", how: tkGuess.how, scanned, ai: R.ai, pages, eng: R.eng };
       $("fd-imp").hidden = true; fsrReview();
     } catch (e) { if (alive()) fsrImpUI(f, 1, "", "PDF tidak bisa dibaca di browser ini (" + (e && e.message ? e.message : "galat") + "). Pastikan file tidak terkunci kata sandi."); }
   }
@@ -7685,7 +7691,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     box.innerHTML = '<div class="fd-rv-in glass" role="dialog" aria-modal="true" aria-labelledby="fd-rv-h"><div class="fd-h"><h2 id="fd-rv-h">Tinjau hasil impor</h2><span>' + esc(D.file) + "</span></div>" +
       '<p class="fd-dk">Periksa dan koreksi sebelum disimpan. Angka berasal dari teks PDF; sel kosong berarti gagal dibaca dan tidak diisi otomatis.' + (V.ai && V.ai.filter((x) => x !== "rasio").length ? " Bagian " + V.ai.filter((x) => x !== "rasio").join(", ") + " dibaca ulang dengan Claude; setiap angkanya sudah dicocokkan dengan teks PDF." : "") + (V.ai && V.ai.includes("rasio") ? " Baris untuk rasio dipilihkan Claude dari baris yang sudah terbaca; angkanya tetap dari laporan." : "") + '</p>' +
       '<div class="fd-rv-meta"><label>Kode emiten<input id="fd-rv-tk" value="' + esc(D.tk) + '" maxlength="6" autocomplete="off" spellcheck="false" placeholder="mis. SSD">' + (V.how ? "<small>" + esc("Dari " + V.how) + "</small>" : "<small>Wajib diisi</small>") + "</label><label>Nama<input id=\"fd-rv-nm\" value=\"" + esc(D.name) + '"></label><label>Periode<input id="fd-rv-dt" type="date" value="' + esc(D.date || "") + '"></label><label>Rentang<input id="fd-rv-sp" value="' + esc(D.span) + '"></label><label>Mata uang · satuan<input value="' + esc(D.cur + " · ×" + D.unit) + '" readonly></label><label>Status audit<input value="' + esc(D.audit) + '" readonly></label></div>' +
-      '<div class="fd-checks">' + fsrChecksHtml(D) + "</div>" +
+      '<div class="fd-checks">' + fsrChecksHtml(D) + '</div><div class="fd-fixr"><button type="button" class="fd-btn" data-fd-fix>Fix with Claude</button><small>Re-reads problem pages and matches ratio rows. Every number must match the PDF text.</small></div>' +
       '<div class="fd-rv-kf">' + kf.map(([l, k]) => { const r = fsrKeyRow(D, k); return "<div><span>" + esc(l) + "</span><b>" + (r ? fsrFull(r.v[0]) : '<span class="fd-bad">tidak ditemukan</span>') + "</b><small>" + (r ? "hal. " + r.page : "") + "</small></div>"; }).join("") + "</div>" +
       '<div class="ow-tabs glass fd-rv-tabs" role="tablist">' + [["neraca", "Neraca"], ["lr", "Laba Rugi"], ["ak", "Arus Kas"]].map(([k, l]) => '<button type="button" role="tab" aria-selected="' + (V.tab === k) + '" data-fd-rvtab="' + k + '">' + esc(l) + " (" + D.st[k].rows.length + ")</button>").join("") + "</div>" +
       '<div class="fd-tw fd-rv-tw"><table class="fd-tbl fd-rv-tbl"><thead><tr><th>Akun</th><th>CALK</th><th>' + esc(S.cols[0] || "Berjalan") + "</th><th>" + esc(S.cols[1] || "Pembanding") + "</th><th>Hal.</th></tr></thead><tbody>" +
@@ -7693,6 +7699,28 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       '<div class="fd-rv-act"><button type="button" class="fd-btn" data-fd-rvx>Batal</button><button type="button" class="fd-btn pri" data-fd-rvsave>Simpan ke browser ini</button></div><p class="fd-err" id="fd-rv-err" hidden></p></div>';
     box.hidden = false;
   }
+  // ---- Tombol Fix: perbaiki di tempat (baca ulang halaman bermasalah + petakan baris rasio dengan Claude) ----
+  async function fsrFix() {
+    const V = fsr.rv, D = V ? V.D : fsrD(); if (!D || fsr.fixing) return; fsr.fixing = true;
+    let sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sm = null; }
+    if (!sm) { fsr.fixing = false; toast("Fix needs this page opened as the Destranomic artifact in Claude."); return; }
+    fsrFixUI(true); const did = [];
+    try {
+      const pages = V && V.pages;
+      if (pages) { // halaman PDF masih ada (layar tinjauan): baca ulang laporan yang bermasalah
+        D.key = fsrKeys(D.st); const Rw = { meta: { unit: BigInt(D.unit || "1") }, st: D.st, notes: D.notes, key: D.key, per: D.date, eng: V.eng || {} };
+        for (const w of fsrAiWeak(Rw, pages)) { try { const rep = await sm(fsrAiPrompt(w), { modelTier: "default" }); if (fsrAiApply(Rw, w, rep && rep.text)) did.push(w.k); } catch (e) { /* lanjut */ } }
+        if (!D.date && Rw.per) D.date = Rw.per;
+      }
+      const miss = fsrFmapMissing(D);
+      if (miss.length) { try { const rep = await sm(fsrFmapPrompt(D, miss), { modelTier: "default" }); if (fsrFmapApply(D, miss, rep && rep.text)) did.push("rasio"); } catch (e) { /* lanjut */ } }
+      D.fixed = true; D.key = fsrKeys(D.st); D.checks = fsrChecks(D);
+      if (!V && D.src === "local") { const loc = fsrLocalRead(); loc[D.id] = fsrDehydrate(D); try { localStorage.setItem(FSR_LIBKEY, JSON.stringify(loc)); } catch (e) {} }
+      const open = D.checks.filter((c) => c.ok === false).length;
+      toast(did.length ? "Fixed: " + did.join(", ") + (open ? ". " + open + " check(s) still need a look." : ". All checks pass.") : "Nothing more to fix automatically." + (open ? " " + open + " check(s) still need a manual look." : ""));
+    } finally { fsr.fixing = false; fsrFixUI(false); if (V) fsrReview(); else fsrRender(); }
+  }
+  function fsrFixUI(on) { document.querySelectorAll("[data-fd-fix]").forEach((b) => { b.disabled = on; b.textContent = on ? "Fixing…" : "Fix with Claude"; }); }
   function fsrReviewSave() {
     const V = fsr.rv, D = V.D, tk = ($("fd-rv-tk").value || "").trim().toUpperCase(), dt = $("fd-rv-dt").value;
     const er = $("fd-rv-err"); if (!/^[A-Z]{3,5}$/.test(tk)) { er.hidden = false; er.textContent = "Isi kode emiten 3–5 huruf."; return; } if (!/^\d{4}-\d\d-\d\d$/.test(dt)) { er.hidden = false; er.textContent = "Isi tanggal periode."; return; }
@@ -7727,6 +7755,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const rg = e.target.closest("[data-fd-rg]"); if (rg) { fsr.rg = rg.dataset.fdRg; return fsrRender(); }
       if (e.target.closest("[data-fd-pxclr]") && D) { const a = fsrPxAll(); delete a[D.id]; try { localStorage.setItem(FSR_PXKEY, JSON.stringify(a)); } catch (er) {} return fsrRender(); }
       const rr = e.target.closest("[data-fd-sel-ratio]"); if (rr) { fsr.sel = { t: "ratio", id: rr.dataset.fdSelRatio }; return fsrRender(); }
+      if (e.target.closest("[data-fd-fix]")) { fsrFix(); return; }
       const rw = e.target.closest("[data-fd-row]"); if (rw) { const [s, i] = rw.dataset.fdRow.split(":"); if (+i < 0) return; if (fsr.tab !== s) { fsr.tab = s; fsrSave(); } fsr.sel = { t: "row", s, i: +i }; fsrRender(); if (matchMedia("(max-width: 1023px)").matches && !rw.dataset.fdGo) $("fd-det").scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
     root.addEventListener("change", (e) => { if (e.target.id === "fd-px") { const D = fsrD(), v = parseFloat(e.target.value); if (!D) return; const a = fsrPxAll(); if (v > 0) a[D.id] = v; else delete a[D.id]; try { localStorage.setItem(FSR_PXKEY, JSON.stringify(a)); } catch (er) {} fsrRender(); } });

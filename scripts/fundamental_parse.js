@@ -269,7 +269,7 @@
     const meta = fsrMeta(pages), st = {}; meta.loc = loc;
     ["neraca", "lr", "ak"].forEach((k) => {
       const ci = pages.findIndex((q) => q.kind === "calk"), ps = pages.filter((p) => p.kind === k && (ci < 0 || ci > pages.indexOf(p) - 1)); let cols = null, rows = [];
-      ps.forEach((p) => { const r = fsrStmtPage(p); if (r.cols && !cols) cols = r.cols; rows = rows.concat(r.rows); });
+      ps.forEach((p) => { try { const r = fsrStmtPage(p); if (r.cols && !cols) cols = r.cols; rows = rows.concat(r.rows); } catch (e) { (meta.errs = meta.errs || []).push("hal. " + p.n + ": " + (e && e.message)); } });
       if (meta.unit !== 1n) rows.forEach((r) => {
         r.v = r.v.map((x) => (x == null ? x : x * meta.unit));
         // angka berdesimal pada laporan dalam jutaan/ribuan (mis. 1.234,5): skala eksak, kecuali baris per saham
@@ -279,7 +279,7 @@
     });
     const idx = fsrNoteIndex(pages), refs = new Set();
     ["neraca", "lr", "ak"].forEach((k) => st[k].rows.forEach((r) => (r.notes || "").split(",").forEach((t) => { if (/^\d+$/.test(t)) refs.add(t); })));
-    const notes = {}; Object.keys(idx).forEach((n) => { const r = fsrNoteRows(pages, idx, n); if (r) notes[n] = r; });
+    const notes = {}; Object.keys(idx).forEach((n) => { try { const r = fsrNoteRows(pages, idx, n); if (r) notes[n] = r; } catch (e) { (meta.errs = meta.errs || []).push("catatan " + n + ": " + (e && e.message)); } });
     if (meta.unit !== 1n) Object.values(notes).forEach((n) => { const f = (r) => { if (/per saham|per share/i.test(r.label)) return; r.v = r.v.map((x, i) => (x != null ? x * meta.unit : r.raw && r.raw[i] ? fsrDecScale(r.raw[i], meta.unit) : x)); }; n.rows.forEach(f); (n.tb || []).forEach((T) => T.rows.forEach(f)); });
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
     const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 170).map(fsrTxt).join(" ")).join(" ");
@@ -341,7 +341,8 @@
       fx: find("ak", /^(efek|pengaruh|dampak) (perubahan )?(nilai )?(kurs|selisih kurs|tukar)|^terhadap kas dan (setara kas|bank)$|^effects? of (foreign )?exchange/i), op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
     };
   }
-  function fsrChecks(R) {
+  function fsrChecks(R) { try { return fsrChecksRaw(R); } catch (e) { return [{ t: "Pemeriksaan otomatis", ok: null, d: null, note: "tidak bisa dijalankan (" + (e && e.message || "galat") + ")" }]; } }
+  function fsrChecksRaw(R) {
     const k = R.key, v = (r) => (r && r.v[0] != null ? r.v[0] : null), C = [];
     const add = (t, a, b, extra) => C.push({ t, ok: a != null && b != null ? a === b : null, d: a != null && b != null ? a - b : null, ...extra });
     add("Aset = Liabilitas + Ekuitas", v(k.aset), v(k.liab) != null && v(k.ek) != null ? v(k.liab) + v(k.ek) : null);
