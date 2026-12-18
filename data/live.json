@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T22:26:51+07:00",
+ "updated": "2026-12-18T22:30:49+07:00",
  "window": {
-  "start": "2026-12-17T22:26:51+07:00",
-  "end": "2026-12-18T22:26:51+07:00",
+  "start": "2026-12-17T22:30:49+07:00",
+  "end": "2026-12-18T22:30:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 204
+   "items": 153,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -52,12 +55,20 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 76
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 163,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -523,6 +534,12 @@
      "time": "2026-12-18T21:05:01+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQUVdUWVZzUE5aMnVyMmtOX3lhUllaU1BNSjVYbmhEUFN4ZmJwdkUteDZUSVJpODBBUmcwMTJtejVHenR5QjhBV0FJcG1tN0I2eGYtZTB1bXZkYnlIQ0FNUUhjYm8wZHpBbWtoLVZBMmNKWVBpSEVzcVJjdmJjSzFnY3lEQ3RkMFVWSE5JeWd6UTdnOWo3?oc=5",
      "title": "Potensi Dividen Final BMRI dan BBRI usai Umumkan Interim"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T22:20:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNek1IYWl1cXVJMFd4RFpGMEZjLXNUNVFvZU5EdjNWcF9NX0FQNUU1WlkzX3FFN1FkZFRlR0RVNVpiTU9ya0lNWTJycjZUMUV3Vko2YnpoaWMzNDcxcFU3bjFFalYwUjd6ZEJBZDVtNFNxNVh2M0NTaUdRT3VvY0w2SUxTekJmc2c2Q29wQW1ybU1jOXV0RnQxeFhrQUwzZ9IBlwFBVV95cUxOalA2RGJlYURWZ2xPdUJqbTdwYWhoSE5zX3ZpZGpMV2NtYm1jLTNubkpQbk5mU3FTcW93bXFoRjAwamFfdVdEMHhfOHF6Q0tSbU9MVzNJRHUyNXJhN1JxZFdJT0c3MmVvSDk1cjQxRHNWQkNjbjBmcEYtNTN3ZFdWR0wyMFhnR1lxbUdfZGd2M0pHMEZtTzlV?oc=5",
+     "title": "BRI dan Bank Mandiri Guyur Dividen Interim Hampir Rp40 Triliun"
     }
    ]
   },
@@ -2723,24 +2740,6 @@
    ]
   },
   {
-   "id": "1eaf40006b2f",
-   "title": "PKPK Menutup 2026 dengan Laba Meroket 1.000%, Dividen Mulai Dikaji",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PKPK"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-17T22:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTDBBdmRuN2R4cWFtRk1jZGh5aTQ4ZDR4N29KM2hzVmpfR2h6OUZ2cWVxck4ybER1N0NXbWo3ZEVYRk1KeFpLLXB2QjB6ejlfaENCTnd6QmtvLWRjaS1RTEhaRjV4akRpX0dPb253Sm40NWFLRlI1Mm56TUlycm1vSUk2Z3N0ZW9uRXpwWEs5cXllaUtrRW9YYnp0QTI0Zw?oc=5",
-     "title": "PKPK Menutup 2026 dengan Laba Meroket 1.000%, Dividen Mulai Dikaji"
-    }
-   ]
-  },
-  {
    "id": "2cc913312f8e",
    "title": "OJK Tutup BPR Wira Ardana Sejahtera, Ini Alasannya",
    "category": "Regulasi",
@@ -4504,6 +4503,22 @@
      "time": "2026-12-18T07:33:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeUhvWGxPM01sVjJ5ZHg2RlU4N1ZHbnptQ1pfYnA1VzBNcGNLSW9nSkdVWm5HbTFKdFc3WktkNlQ0MTdzTFEwR05xZ00tSE1zQWF3V0tpTmRVZHppZFFrSllnQWJqeGQ0U2tsS2c5UUZVQ20zbXM4bnBqLXdwWE5rdEVBSWxoUFZKX3pBSVRjbVNMRlpxSzlKNWh2WdIBlAFBVV95cUxQT05NUU1DNjRla3JzYk9UQi1oeDF1VjYxOW4xS0hkTDl0TVBmdnlqdFVrZS1FalhFSzBZQVJBS19obVFoUC1rdmJ2bkJNUFFNVlNvNm9vOGFBZlBsZjZlbW9mSUJSM1lWbUljd0hjLUxrUDVSLWxGVjVyaHRZUTdPYmZuaXVWY2h0VnRObWwxMXBYelkz?oc=5",
      "title": "Rencana Tambah 750 Batalion TNI, Risiko Beban APBN Menghantui"
+    }
+   ]
+  },
+  {
+   "id": "5d768ce1e1d9",
+   "title": "Ada IEU-CEPA dan ICA-CEPA, AGTI Proyeksi Ekspor Tekstil Tumbuh 30% pada 2028",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T07:30:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQQ2hDX2lZYmUzdUI5Nmg1VmU4T1dXRG10N3pfWFNjenN1Sms2eXMtVkpaNk9FSzl6VTN1Y0dhOE91b240X1NmU1laeEZtNFF4T1M4QzlTZ2ZYcjFpNnllTmlqMV9DNzdtdHBoVkJEdW0xWVRxN1FMUHVWdUx0d2wyejdTM2ZUYlR2OU5yWXdwSHBOM3lja00yWG1HaW9oeVNYUHRtRWprZ0x2ejdib29kSzl1ejVoOWV6M2t2bGtaT1BzNVJ1ZWc?oc=5",
+     "title": "Ada IEU-CEPA dan ICA-CEPA, AGTI Proyeksi Ekspor Tekstil Tumbuh 30% pada 2028"
     }
    ]
   }
