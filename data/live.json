@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T20:37:24+07:00",
+ "updated": "2026-12-18T20:41:07+07:00",
  "window": {
-  "start": "2026-12-17T20:37:24+07:00",
-  "end": "2026-12-18T20:37:24+07:00",
+  "start": "2026-12-17T20:41:07+07:00",
+  "end": "2026-12-18T20:41:07+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 209
+   "items": 50,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +58,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 77
+   "items": 79
   },
   "Investor.id": {
    "via": "google",
-   "items": 179
+   "items": 113,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1126,6 +1134,30 @@
      "time": "2026-12-18T12:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOWt3MU5Qb0YtWkpSVE1hcjVUaGo4M3J6MGFjYVJueldDcDd5NFAyT3VFS1RZbVFtV1IzcmREdTdKa1RPYmFSM3d0YlVyaHl3QTA4ejBtYmgtREZPMnE2anUzVzgwNXdoLTIzY1ZYeUpXRzQyT0FxNjROU1oyRnIzNDZtZ2dLQVN2ZW96cEdUeDlwLVFxc0lXYVVCOVJQRnRN?oc=5",
      "title": "IRSX Raih Pernyataan Efektif OJK, Siap Rights Issue Rp 3,71 Triliun"
+    }
+   ]
+  },
+  {
+   "id": "f910f8419102",
+   "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "OJK menjatuhkan sanksi berat kepada PT Supra Sekuritas Indonesia dan tiga individu terkait pelanggaran transaksi saham DSSA,",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-18T20:24:43+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261218201958-17-795552/ojk-bekukan-supra-sekuritas-gegara-transaksi-saham-dssa",
+     "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-18T20:35:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWXhJSE9kVUtQYWxoR2JfUnNiUXREbmNqaldPelBTUVBNcHpGSU82Y3YtTjBmWnEtX1FKcGgzNWxYTDlsWkllUG9DdjVRX1NJRkNGMVNZS1BKOWtiVGk5VDZwdlRDbm0xVDdkeHRDZjBMaVh4NFFZbmJYbW5wX09tNHduaGxPYnZ1OFJYUFFtalFMZmY4X01qWQ?oc=5",
+     "title": "Buntut Kasus Saham DSSA, OJK Bekukan Supra Sekuritas 2 Tahun"
     }
    ]
   },
@@ -2647,24 +2679,6 @@
      "time": "2026-12-17T22:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTDBBdmRuN2R4cWFtRk1jZGh5aTQ4ZDR4N29KM2hzVmpfR2h6OUZ2cWVxck4ybER1N0NXbWo3ZEVYRk1KeFpLLXB2QjB6ejlfaENCTnd6QmtvLWRjaS1RTEhaRjV4akRpX0dPb253Sm40NWFLRlI1Mm56TUlycm1vSUk2Z3N0ZW9uRXpwWEs5cXllaUtrRW9YYnp0QTI0Zw?oc=5",
      "title": "PKPK Menutup 2026 dengan Laba Meroket 1.000%, Dividen Mulai Dikaji"
-    }
-   ]
-  },
-  {
-   "id": "f910f8419102",
-   "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "OJK menjatuhkan sanksi berat kepada PT Supra Sekuritas Indonesia dan tiga individu terkait pelanggaran transaksi saham DSSA,",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-18T20:24:43+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261218201958-17-795552/ojk-bekukan-supra-sekuritas-gegara-transaksi-saham-dssa",
-     "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA"
     }
    ]
   },
