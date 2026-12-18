@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T10:31:58+07:00",
+ "updated": "2026-12-18T10:34:58+07:00",
  "window": {
-  "start": "2026-12-17T10:31:58+07:00",
-  "end": "2026-12-18T10:31:58+07:00",
+  "start": "2026-12-17T10:34:58+07:00",
+  "end": "2026-12-18T10:34:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 204
+   "items": 150,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 130
+   "items": 129
   },
   "Investor.id": {
    "via": "google",
@@ -988,28 +991,6 @@
      "time": "2026-12-17T16:10:42+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217160552-17-795150/top-bank-mandiri-raih-msci-esg-rating-aaa-tertinggi-di-ri",
      "title": "Top! Bank Mandiri Raih MSCI ESG Rating \"AAA\", Tertinggi di RI"
-    }
-   ]
-  },
-  {
-   "id": "da0c7c42807c",
-   "title": "BEI Libatkan Nasdaq Deteksi Transaksi Janggal hingga Manipulasi Pasar",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI dan Nasdaq mengadakan pertemuan untuk memperkuat pengawasan transaksi saham, mendeteksi pola tidak wajar.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T10:32:34+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217102034-17-795000/bei-libatkan-nasdaq-deteksi-transaksi-janggal-hingga-manipulasi-pasar",
-     "title": "BEI Libatkan Nasdaq Deteksi Transaksi Janggal hingga Manipulasi Pasar"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-17T14:40:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTEV0SElpNkNadlpVYVFVWnktZG9PYkdUOHZzeVR5MEZfTGtOVHljanVfUUJ6Q0VYUDcxLXYtUW5TaThsdGFpQ05pbjE1anpPUnRramtBS2tQUmR2Z0k2bUdiS2xBTEE1Z2N2Y1lhSGNheE9CWENpOEp2cG9jVFRDXy1weFoyV0Y1bXNVSmtFNmJsU19BN1Fpcmd3RTIxRVlmQ3NEelRDRWVkWXdBa21FTkhla1k0Zw?oc=5",
-     "title": "BEI dan Nasdaq Perkuat Sistem Pengawasan Transaksi, Bidik Deteksi Manipulasi Pasar"
     }
    ]
   },
@@ -2606,6 +2587,22 @@
      "time": "2026-12-17T15:40:36+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217121332-19-795051/bei-kembangkan-indeks-saham-hijau-dorong-investasi-berkelanjutan",
      "title": "BEI Kembangkan Indeks Saham Hijau, Dorong Investasi Berkelanjutan"
+    }
+   ]
+  },
+  {
+   "id": "166ac8f89af1",
+   "title": "BEI dan Nasdaq Perkuat Sistem Pengawasan Transaksi, Bidik Deteksi Manipulasi Pasar",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-17T14:40:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTEV0SElpNkNadlpVYVFVWnktZG9PYkdUOHZzeVR5MEZfTGtOVHljanVfUUJ6Q0VYUDcxLXYtUW5TaThsdGFpQ05pbjE1anpPUnRramtBS2tQUmR2Z0k2bUdiS2xBTEE1Z2N2Y1lhSGNheE9CWENpOEp2cG9jVFRDXy1weFoyV0Y1bXNVSmtFNmJsU19BN1Fpcmd3RTIxRVlmQ3NEelRDRWVkWXdBa21FTkhla1k0Zw?oc=5",
+     "title": "BEI dan Nasdaq Perkuat Sistem Pengawasan Transaksi, Bidik Deteksi Manipulasi Pasar"
     }
    ]
   },
