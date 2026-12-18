@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T14:27:02+07:00",
+ "updated": "2026-12-18T14:30:01+07:00",
  "window": {
-  "start": "2026-12-17T14:27:02+07:00",
-  "end": "2026-12-18T14:27:02+07:00",
+  "start": "2026-12-17T14:30:01+07:00",
+  "end": "2026-12-18T14:30:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 207
+   "items": 160,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -278,7 +281,8 @@
    "category": "Aksi korporasi",
    "tickers": [
     "BMRI",
-    "BBRI"
+    "BBRI",
+    "IPCM"
    ],
    "summary": "Direktur Utama Bank Mandiri, Riduan, membeli 302.200 saham BMRI senilai Rp1,18 miliar, kepemilikannya menjadi 15 juta saham.",
    "summaryFrom": "CNBC Indonesia",
@@ -402,6 +406,12 @@
      "time": "2026-12-18T12:40:06+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTnZuWDFpZUMycUZVNEJlRnUxbnJRWmRJMV9vSEVFNVdYQnpaOEV6T2xwWEQwOWk5akJCNE1qOV9oN0xHZ0hPbmNLQi1IOTBjYWJtRkJad2Y4aHpiTlR6LWVISHF4T0t6UUVsNXJIS1gxRTVBUHdXLUVUMS1WRTMweS1razlIQWl1RTI1TFBkLXpwaUQxazZlNERvNXBwMnozWjZXTERzUkY5RnduNUhQa2dDeDVKdw?oc=5",
      "title": "Dividen Interim Bank Mandiri (BMRI) Naik 95%, jadi Rp18,2 Triliun"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T14:14:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUnRoTm5BV1dDa3F6NG1Va1FMT3R1S0NfOER0dVlaQWpidUE5QVk1ZGQ2R2RsLWdUNUJSTWoxMjVua2xOQ1R4dUtFdElRNHU2UlR2clhzbmFTVzN2VDRLckktakxrVEs0RGNBbHplRFA5cFVWTm94bkUwS3N4UzdKQUdQeHVId1N1X2k1THp5ZkJ0cllOMVQ5cGRRUW5sNlJTM3JzTjZwMnNvcVlVczBzeXJNZHhjQdIBrgFBVV95cUxQdFVCY3RWWGVDcG9sOVhINnRnRXlVcVBlUF81QmhTS2RRaHhiWUhpV1NpT0lOcEZtZ28zb01oamw0UUFCcmlDUUVHZm5TTS1nanZ0ejRBOUEtMGZ6eXdYcC1IVUcyZGhwWUV1Sk54WllCUGZvZWlydkRLc3lvWGEwQ2VQeTFYSF81Q3IzOENuR1VxczdfRWFVQm9vTU0wck5pcDQ0VmpmNlFvZlJrT0E?oc=5",
+     "title": "Jasa Armada Indonesia (IPCM) Tebar Dividen Interim Rp 23,25 Miliar, Simak Jadwalnya"
     }
    ]
   },
@@ -873,34 +883,6 @@
      "time": "2026-12-17T17:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb1hkVGxWNTd2MjBfR2ZhMVlYeWprOEYzRTJlNVhKS2F1V2NoQmw2OC1za1JJWjVHSDYyaTEyZVlCNHFvTHhTRUZBd3lrWlVLejI3VEhEOFpXVk9XcTB2Q1kxRElLQW44TVUwelFfMUhxMzZrSmp0RWVUVGVDWHpVVDN1LVBpTzVmVmVMMXZrWjBFbkRmOU1SWC0yQU1hTk5XMFNNbXB1TXhKdw?oc=5",
      "title": "Waskita Beton (WSBP) Kesulitan Tagih Piutang Pelanggan - Market"
-    }
-   ]
-  },
-  {
-   "id": "4853e05e3af0",
-   "title": "52 Kapal Tangker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kepala BP BUMN Dony Oskaria dorong pengalihan 52 armada kapal Pertamina ke PT Armada Niaga Nusantara untuk integrasi dan efisiensi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T14:27:14+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217142255-17-795109/52-kapal-tangker-pertamina-pindah-kepemilikan-ke-bumn-baru-arnantara",
-     "title": "52 Kapal Tangker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T14:27:14+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217142255-17-795109/52-kapal-tanker-pertamina-pindah-kepemilikan-ke-bumn-baru-arnantara",
-     "title": "52 Kapal Tanker Pertamina Pindah Kepemilikan ke BUMN Baru Arnantara"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T21:05:47+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131015/bp-bumn-alihkan-52-armada-kapal-pertamina-ke-arnantara",
-     "title": "BP BUMN Alihkan 52 Armada Kapal Pertamina ke Arnantara"
     }
    ]
   },
@@ -1531,28 +1513,6 @@
    ]
   },
   {
-   "id": "6f9c8f1cfc7d",
-   "title": "HUT ke-38 AEI, OJK Harap Integritas dan Tata Kelola Emiten Diperkuat",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "HUT ke-38 AEI, OJK Harap Integritas dan Tata Kelola Emiten Diperkuat. (Foto Tangguh/IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T14:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/hut-ke-38-aei-ojk-harap-integritas-dan-tata-kelola-emiten-diperkuat",
-     "title": "HUT ke-38 AEI, OJK Harap Integritas dan Tata Kelola Emiten Diperkuat"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T14:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSU1WRnp2aXYzZDhOSTFIQWk0bzQ0Z0FFUXBTYlpXRUZfb1hEcjhsbzYxMnlCQ2ltcEJuNnQzMDFXaC15Vl9ialV1cFN5NDUtODZSU21YRlUtbVNKcGJtX2hyekY0cUZRTnFwdFdHbVZ1eEdOc1YwQU9hUGlvUXh3RUx2OHBGM2Jndld5YW44UUEydXAtOTZWbkpiVDNaU2YxNkFhUXZRZVZsQdIBrwFBVV95cUxNdWEzQjdQOHVFajlLdDN3SlFmVTRSaFpPT3VjTGUtNnE0MU5sMEpQeWZiOG5icDlHWnh5ZXBDeXdxQTdJQ3hMQ2xMcTJlcUlXMVNQQXVvNklpWUZpV3JzVTVnYXB3MVNrQ3Z3MDdTczhiSzhPR29SVERFZ2xWT1BZOGFFTy1HUXdkLUNlNDhiTGFibTBxYmRDdmRGUWtibC1BVGxJb0s5UkJLMTdLeEVN?oc=5",
-     "title": "HUT ke-38 AEI, OJK Harap Integritas dan Tata Kelola Emiten Diperkuat"
-    }
-   ]
-  },
-  {
    "id": "9b9adbd860df",
    "title": "Kualitas Kredit Terus Membaik, Laba LPEI Semakin Gemuk",
    "category": "Kinerja",
@@ -1909,6 +1869,24 @@
      "time": "2026-12-17T14:41:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdXp4Yl93T0pHVHRyel9tcHptc2N3Ri16NGg5TnFYMjM5UDlfT1QzQ2dxNjd5cjdXSThac0liOFlCZEJnbGRCaFg5Z3ZiWl9mN1lrTUJTTDJOR2hjWjVoWmxfN3JJVzhRSzNaSE5LQno5VnJ1ck10NkduTGVfbDhiYUNmeGp0WVYtbzYwTE9TWE1pSmR3LUd6YTM1NnV3eVJ5Y1VfOUZEQm1PaHB0TnYwSW1TUHZrX0JsNXZoVlZCY0hFZ3BtTVNMZ0dUbWozSnZ60gHWAUFVX3lxTE5uWi1yX1NrZWtZejg3Qm1WQ0ZNOEs2UF9RdWhvMjQwUmNKY3ZuMGxCcHJieWN5NUV1QmNCMGNzbzh5c3pKYVpfaWIyZTlOalJ3WDRHVVR5OTQ0ODZ1TGF3eHVleGVpZTh6MGN5YTF0dE5EYl85MDhGMndJX0k4a01WWEgxUEdjN2FscUNGeGZzVDExRk1SLVprSjJCTWE3RUxWanZYcU9xdkk1V2RwU2ZGQ1dDSnBLR3RKX3d6dnVFS1VOVVA1UWZnb19tTFdGX282NHE4OUE?oc=5",
      "title": "Ada Transaksi Nego Jumbo Rp2,07 Triliun di Saham BSDE, Jumlah Sahamnya Mirip Kepemilikan Ekacentra"
+    }
+   ]
+  },
+  {
+   "id": "7c375390021b",
+   "title": "Jaya Trishindo (HELI) Bidik Dana Rp 15,24 Miliar dari Private Placement",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "HELI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T14:20:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUDl3VTlKcVppUmFiSGZiMWFnQU9kSEVqSlVNRE9XTHpqbS1vRlFqN0YwR1QxbmwwMlZkYUZRaXkzejNwdUNQX29WOVFNSTM3UFdXYUFFdTFiRnM5S1d3Tnl0TnQxZjZ0NVpEVUU5YTdqcVo2SnpvZTRPQmREOF9QcmtMTGJzNHJfQmpnSzBONkZDN1psb2g0UklTdHI1LXp1dTFIaWdjWdIBnwFBVV95cUxPcVc3Q0JDNlBsZmdZTlU3SWFKRjJ0eE9UVnJRVWhQNmo4QTZCeXBxOVE4cnhQTzlhb3RiNjZqNGtUN25fa05wTHJBdG02RUktaE9oM215MmVBMW9JOEowcW9kRE1zY2VDYTFuRkNmRlIxMFBHWE1sRlg4aEVhemg4TWhGTHAxb0o5el9hY3hFSXBvaW9TM3ZMbC1TNktSQVk?oc=5",
+     "title": "Jaya Trishindo (HELI) Bidik Dana Rp 15,24 Miliar dari Private Placement"
     }
    ]
   },
@@ -4081,6 +4059,22 @@
      "time": "2026-12-17T21:28:16+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRldfcl9LaU1zZ1BZOUExb0o0bHB6VlBUMWI2c1FDdlZMVzZhRlpXREs1Y2RqdExYM2VGeVlENjI4YWVVMEY5S055dXV1SFZWeXR0WmRwNHIzR0k3eUVSR191b2RhbExsQTZBS0hNRlI3bl95WWQzV2JZMGNJMjkzRGkybTJ0VjJQeFZod0dWem52M21vRTFTSHVOdDFkUk5GanhsTHQ1NDNqS0FSaF9JU1A4OHnSAa4BQVVfeXFMT09yZTFBajJuTTRlMGctOG5oMXhsNENRNkdORGZKbTY0aEhiZW1fcVJzR0h4c0dBY292RHVpUmt6Q3B0N1VTQ1ppVmVJaVFES3QyZW1SS1hIdGNuRVBqUUhPYUN1Y0tqT2ZfUFpNOTUtUDBkcnJDUDItdmttMmFUbi1BTTh0cUFwMVRRNGRnM1gyaHFGdlZPTGhaTjRSeW9VS2E2LS16Q1hPNFJNNV9n?oc=5",
      "title": "BI Rate Jadi 6,25%, MUF Sebut Ada Peluang Kenaikan Suku Bunga Pembiayaan pada 2027"
+    }
+   ]
+  },
+  {
+   "id": "bd4a70635703",
+   "title": "BP BUMN Alihkan 52 Armada Kapal Pertamina ke Arnantara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Sebanyak 52 armada kapal milik PT Pertamina (Persero) akan dialihkan ke PT Armada Niaga Nusantara (Arnantara).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T21:05:47+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131015/bp-bumn-alihkan-52-armada-kapal-pertamina-ke-arnantara",
+     "title": "BP BUMN Alihkan 52 Armada Kapal Pertamina ke Arnantara"
     }
    ]
   },
