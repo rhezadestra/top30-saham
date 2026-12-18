@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T13:29:09+07:00",
+ "updated": "2026-12-18T13:32:09+07:00",
  "window": {
-  "start": "2026-12-17T13:29:09+07:00",
-  "end": "2026-12-18T13:29:09+07:00",
+  "start": "2026-12-17T13:32:09+07:00",
+  "end": "2026-12-18T13:32:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 209
+   "items": 166,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 119
+   "items": 86,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -68,96 +74,96 @@
    "items": 1
   }
  },
- "prevAt": "2026-12-18T12:31:17+07:00",
+ "prevAt": "2026-12-18T13:32:09+07:00",
  "prevRanks": {
-  "fee83427d3d2": 1,
+  "907ed3471bc8": 1,
   "a60d9c85f78b": 2,
   "47d24cbc87ac": 3,
   "eccb86cc2934": 4,
   "c924912bce68": 5,
   "ec647b90bc09": 6,
   "5cd954fe9e2f": 7,
-  "48d8d06d38f3": 8,
-  "bfdb13c18c15": 9,
-  "2e974033a9c9": 10,
-  "44288d2b6678": 11,
-  "7433d2d12fd9": 12,
-  "2f6b4daa70a9": 13,
-  "4e9e4c62893d": 14,
-  "06054771cf84": 15,
-  "4853e05e3af0": 16,
-  "c8efb5175d40": 17,
-  "e3292633ef04": 18,
-  "bfe7a8acb847": 19,
-  "7c5e210503e2": 20,
-  "68a1df247fe5": 21,
-  "3a7898f584b0": 22,
-  "d40975dd28d3": 23,
-  "28c670d2e741": 24,
-  "bd0080e162bc": 25,
-  "9abc5c2f9988": 26,
-  "555041cba326": 27,
-  "eaeb003580e0": 28,
-  "048aa2fe0b1f": 29,
-  "f31ebb295c3d": 30,
-  "05fc900dd735": 31,
-  "fae495d1ce80": 32,
-  "6e7c88690c92": 33,
-  "bb9e2cd6246d": 34,
-  "9345b6c67598": 35,
+  "28c670d2e741": 8,
+  "48d8d06d38f3": 9,
+  "bfdb13c18c15": 10,
+  "2e974033a9c9": 11,
+  "44288d2b6678": 12,
+  "7433d2d12fd9": 13,
+  "2f6b4daa70a9": 14,
+  "4e9e4c62893d": 15,
+  "06054771cf84": 16,
+  "4853e05e3af0": 17,
+  "c8efb5175d40": 18,
+  "6a9e1824604f": 19,
+  "7119988a3193": 20,
+  "e3292633ef04": 21,
+  "bfe7a8acb847": 22,
+  "68a1df247fe5": 23,
+  "3a7898f584b0": 24,
+  "d40975dd28d3": 25,
+  "bd0080e162bc": 26,
+  "9abc5c2f9988": 27,
+  "555041cba326": 28,
+  "eaeb003580e0": 29,
+  "048aa2fe0b1f": 30,
+  "f31ebb295c3d": 31,
+  "05fc900dd735": 32,
+  "fae495d1ce80": 33,
+  "adbc176f6eb9": 34,
+  "c4b746da3ce4": 35,
   "2a78868ac5d4": 36,
   "e2b52d5ba82d": 37,
   "ff3faf8251ac": 38,
   "5600ac723f53": 39,
   "44a390bcefcd": 40,
-  "429c5c986b30": 41,
-  "dbb3ab17995b": 42,
-  "096d3e7ed248": 43,
-  "6f9c8f1cfc7d": 44,
-  "9b9adbd860df": 45,
-  "80c329b38c62": 46,
-  "10c966d48667": 47,
-  "6517c55ccbeb": 48,
-  "bcb8896118e8": 49,
-  "bc926393f020": 50,
-  "d552c3a74872": 51,
-  "52d42ce89d4c": 52,
-  "1ef5c2e8bb44": 53,
-  "4d2dc3b1c0f2": 54,
-  "6c2aa98a3222": 55,
-  "daea8bc94161": 56,
-  "ce2ce6fd65c5": 57,
-  "92ee80b57821": 58,
-  "16bd7e453ea3": 59,
-  "f0fb1aab6d5e": 60,
-  "9f375c3b6127": 61,
-  "45eab310e15e": 62,
-  "07dc0b5d9bd5": 63,
-  "adbc176f6eb9": 64,
-  "852bf88b5956": 65,
-  "a7dba9c3de57": 66,
-  "44a514d765de": 67,
-  "81f7e346b73e": 68,
-  "3a972933644e": 69,
-  "6a9e1824604f": 70,
-  "7119988a3193": 71,
-  "7fb4b7fbc33a": 72,
+  "dbb3ab17995b": 41,
+  "096d3e7ed248": 42,
+  "6f9c8f1cfc7d": 43,
+  "9b9adbd860df": 44,
+  "80c329b38c62": 45,
+  "10c966d48667": 46,
+  "6517c55ccbeb": 47,
+  "bcb8896118e8": 48,
+  "bc926393f020": 49,
+  "d552c3a74872": 50,
+  "52d42ce89d4c": 51,
+  "1ef5c2e8bb44": 52,
+  "4d2dc3b1c0f2": 53,
+  "6c2aa98a3222": 54,
+  "daea8bc94161": 55,
+  "ce2ce6fd65c5": 56,
+  "92ee80b57821": 57,
+  "16bd7e453ea3": 58,
+  "f0fb1aab6d5e": 59,
+  "9f375c3b6127": 60,
+  "45eab310e15e": 61,
+  "825e2013bc42": 62,
+  "b803a0f7f897": 63,
+  "e968a41cf610": 64,
+  "07dc0b5d9bd5": 65,
+  "852bf88b5956": 66,
+  "a7dba9c3de57": 67,
+  "44a514d765de": 68,
+  "81f7e346b73e": 69,
+  "3a972933644e": 70,
+  "7fb4b7fbc33a": 71,
+  "5e0130e27702": 72,
   "b3d458397fa0": 73,
   "dadf9e7c60b1": 74,
   "1b3496226e68": 75,
   "5be63a400313": 76,
   "828959018c0b": 77,
   "800d063677c6": 78,
-  "c4b746da3ce4": 79,
-  "bd514ec1ef21": 80,
-  "9e4c049c67b7": 81,
-  "c07ef5ea01fd": 82,
-  "57c6e92225c5": 83,
-  "20f87c68ccc5": 84,
-  "f1205fa43bf8": 85,
-  "3e2e5171de45": 86,
-  "3241727467e0": 87,
-  "f6b8c9139fdb": 88,
+  "bd514ec1ef21": 79,
+  "9e4c049c67b7": 80,
+  "c07ef5ea01fd": 81,
+  "e0bfd4006d97": 82,
+  "8ea2ae5e015c": 83,
+  "fdc7f93dd0f9": 84,
+  "3e2e5171de45": 85,
+  "3241727467e0": 86,
+  "f6b8c9139fdb": 87,
+  "98b224a05847": 88,
   "d058d232e946": 89,
   "93c497452a95": 90,
   "101483d5eb28": 91,
@@ -176,7 +182,7 @@
   "166ac8f89af1": 104,
   "0c304c22e0bf": 105,
   "7d77f380a10a": 106,
-  "bbade2595cee": 107,
+  "82d8318298bb": 107,
   "91a45b9cac14": 108,
   "8d60a83ec263": 109,
   "fbcdf8a5b530": 110,
@@ -202,8 +208,8 @@
   "9ad0edbb29bc": 130,
   "11aed81dc3a7": 131,
   "2e24fad36e78": 132,
-  "63e3fff613b2": 133,
-  "dd28c4b217ed": 134,
+  "7781d75d0573": 133,
+  "b5180e855534": 134,
   "c32e6ab6aa3b": 135,
   "b70357db2937": 136,
   "d2bf87aa3a5e": 137,
@@ -257,19 +263,19 @@
   "6df8bad69be9": 185,
   "0b14f8e424c8": 186,
   "99cf65206bbf": 187,
-  "e193b376491c": 188,
-  "01aa29154e87": 189,
-  "583015bd9cb1": 190,
-  "1c57e40c81a8": 191,
-  "37e38e5fafc6": 192,
-  "ad66f1a850ec": 193,
-  "8ca07d9805d7": 194,
-  "a8f57832f367": 195,
-  "8e138ea10545": 196,
-  "165ce887a2ed": 197,
-  "bfafc048e976": 198,
-  "5c3e407a25e1": 199,
-  "dc4d1ca0ae54": 200
+  "0af64b97d8fa": 188,
+  "e193b376491c": 189,
+  "01aa29154e87": 190,
+  "583015bd9cb1": 191,
+  "1c57e40c81a8": 192,
+  "37e38e5fafc6": 193,
+  "ad66f1a850ec": 194,
+  "8ca07d9805d7": 195,
+  "a8f57832f367": 196,
+  "8e138ea10545": 197,
+  "165ce887a2ed": 198,
+  "bfafc048e976": 199,
+  "5c3e407a25e1": 200
  },
  "topics": [
   {
@@ -648,36 +654,6 @@
      "time": "2026-12-18T13:17:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQVUlwLUJUbzR1b3BCREthSENVZDRnbDlKWlJ6YnkyMnQwUTVrOHUyOERsOHFRMU9kNXVaVnVkUTBzdFIweHJPbFlvUkhuN3NTdGhfWmdyZjJpZDZsR2pubXYyNW5DdFJCek4xdFdOTUlURmdfQUl5V183UnFFMHdMQ0gxQUhYOXlKS05tcUpNQ0NNcG4tUW1fSVptaHk?oc=5",
      "title": "OJK Perpanjang Masa Penyehatan Bank Bermasalah Jadi Dua Tahun"
-    }
-   ]
-  },
-  {
-   "id": "48d8d06d38f3",
-   "title": "Indoritel (DNET) Raih Kredit Rp1 Triliun dari Bank Danamon",
-   "category": "Kinerja",
-   "tickers": [
-    "DNET"
-   ],
-   "summary": "Indoritel (DNET) Raih Kredit Rp1 Triliun Tanpa Agunan dari Danamon (Foto: DNET)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T13:29:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONlNrRDVLcmQ4dk1SclRaMmo5TTM5RkxvWENXenVMWjVBM2pyRDM2b2lpU2dfTVoxTUlXaWV3YlpETl9tM1FLOXdPaWZBU0ROQ0F5aEp4eDRhVGJvS3BTVFNvSmZmWTJOUXRpbUMwQWRnRlhYdHAya2I0UURCSzdxZVh1TGRjdjY4NUx3Y1BIQ2VFRDJ3dXFIaDF5VTN0Z2VTenVLNGdBTkxIZUMz?oc=5",
-     "title": "Indoritel (DNET) Raih Kredit Rp1 Triliun dari Bank Danamon"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T08:12:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTTNpSmN0VURraHF4N01aV1BldVdTTHFNcXZXdU5wM1ZhS2dzMHc2UU9ldmoxb2FQVkhsOGFFU0pDUFBOVkhQUE9kdFEwME9wRkptdElVM21kSTM2YmpmakktRk52MVJHR0hjWTM5Y1ZsaUNZb3EyYjlaeEZLU0lhd2h4WW5wVnBGaW96eDdB?oc=5",
-     "title": "DNET Kantongi Kredit Rp 1 Triliun dari Bank Danamon"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T09:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/indoritel-dnet-raih-kredit-rp1-triliun-tanpa-agunan-dari-danamon",
-     "title": "Indoritel (DNET) Raih Kredit Rp1 Triliun Tanpa Agunan dari Danamon"
     }
    ]
   },
@@ -1210,6 +1186,30 @@
      "time": "2026-12-17T16:10:42+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217160552-17-795150/top-bank-mandiri-raih-msci-esg-rating-aaa-tertinggi-di-ri",
      "title": "Top! Bank Mandiri Raih MSCI ESG Rating \"AAA\", Tertinggi di RI"
+    }
+   ]
+  },
+  {
+   "id": "0b86b5a9beb9",
+   "title": "DNET Kantongi Kredit Rp 1 Triliun dari Bank Danamon",
+   "category": "Kinerja",
+   "tickers": [
+    "DNET"
+   ],
+   "summary": "Indoritel (DNET) Raih Kredit Rp1 Triliun Tanpa Agunan dari Danamon (Foto: DNET)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T08:12:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTTNpSmN0VURraHF4N01aV1BldVdTTHFNcXZXdU5wM1ZhS2dzMHc2UU9ldmoxb2FQVkhsOGFFU0pDUFBOVkhQUE9kdFEwME9wRkptdElVM21kSTM2YmpmakktRk52MVJHR0hjWTM5Y1ZsaUNZb3EyYjlaeEZLU0lhd2h4WW5wVnBGaW96eDdB?oc=5",
+     "title": "DNET Kantongi Kredit Rp 1 Triliun dari Bank Danamon"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T09:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/indoritel-dnet-raih-kredit-rp1-triliun-tanpa-agunan-dari-danamon",
+     "title": "Indoritel (DNET) Raih Kredit Rp1 Triliun Tanpa Agunan dari Danamon"
     }
    ]
   },
@@ -1989,6 +1989,22 @@
      "time": "2026-12-17T13:58:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVVBUZDZKb29QTDZzcWJXVUtVQUhVcDB4ZDlFM1N2MTBTMlNkcHZyRHIyUWZlWnFNdUd4YnJWckkwcFFXS3lheHJOcmRad0JhVm9LZ2dYbm14ekZBQXFBaFFkTTBWbGJfeFBsNWFwY3BZUWx2bWJFc3hsSUxObUR5S3VfbVB4TWVCX0cza1c4ZHo3TmhKb0pBcnhNZVlKS19oR2tv0gGoAUFVX3lxTE03SnROZ3JLQ2N2UUgtRXcyMzZfWmY5ZUx1RVdQMTlCdndrR2RnZkNHamR6ZHVLaXo1aVBZckVpSHJWOHpBS3hHUHFSWnlUNGxfa0sxdVRRckJQem1zX3FUZm1fNlNLNWJBVjI1WjVVU3BZMmt1V2NXLTlCN3VWSjBheEdZaUpVeUh2d3IxZTlxUmhwcFBJeGoyS1FfR0gtZE91TzY0VkZCLQ?oc=5",
      "title": "LPEI Sebut Kehadiran DSI Bakal Perkuat Ekosistem Ekspor Nasional"
+    }
+   ]
+  },
+  {
+   "id": "e33dd1c2810e",
+   "title": "Yield Global Sulit Turun, Biaya Pendanaan Obligasi Terancam Tetap Tinggi pada 2027",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T13:24:58+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOVNiUXhqS0thdGJXQUttLTVrclU3dnM1cmVNMUVnV1hEME40elNCWTBkYUFZdjFxYkdpNk5uWVo1Qi01ZFlDamJKSjROZVhWemtnUWFDeEJxS2RBSWllNTVDY2ltcl9zOHlLY0NCdkc4WUg3TXh3cnljQkVLWTdKVlJlSDEwNDRId1BJRTdha1VIa0JmTVZ2UGxFb3cyN0Raa3U0TVZvaXhBbFl1MGl6N2xsR3NfZ1pO0gGwAUFVX3lxTE9tTjV2akNMbVpyRk9tQnBGZ3NQek5SQkRzc3FxU0tXVzE1bGt5anNjWmhXU0EtVDk2M3lKYnYyT3lKWmFkZUt5NDVNTElnc3ZoRlBOdUh5WUFtLUZ3MGpHaGUzQmVEenJCZ2tXM0J6NFRKbjNDNVpOeUNfMVQ1NXdzbzd4ejdoZGZnOXZOdEZHMkFRUmY5RVZNVDQ2N0xKSFZ6VGY3YmJWMjVMdGRjNlEz?oc=5",
+     "title": "Yield Global Sulit Turun, Biaya Pendanaan Obligasi Terancam Tetap Tinggi pada 2027"
     }
    ]
   },
@@ -3168,6 +3184,22 @@
    ]
   },
   {
+   "id": "0e8d36cee641",
+   "title": "BI Rate Naik Jadi 6,25%, Cicilan Apa Saja yang Bisa Ikut Naik? Cek KPR, Kendaraan, hingga Kredit Usaha",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T13:28:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOM1RNb1o4dFVGXzVlWGNNLXBVYi10MmZnamtlMEFEcFdCOHhmcEpaR1VjdHZMOWluc09sNjdnYTBVbm9GY0tzMmRDcThhRFhfcXp4ZEtQYW1jb19Yc19YWXUyUkZiUWhDNkRaZTlyaXcxR01scXFMS28xdkVrbFJ4eHZXOEwteGJWQTBjU2didk9HT3Y0OVZWRmxRWThmUEVXZEoxTXFjNDFwWEw1Ynp6YWVYUnYwck5HTVJOaS0yX0hHQ3VVbmxUVHdfVGQ0ZVNhQXUya0kxeG5CTGU5MmVpWnNzVDE?oc=5",
+     "title": "BI Rate Naik Jadi 6,25%, Cicilan Apa Saja yang Bisa Ikut Naik? Cek KPR, Kendaraan, hingga Kredit Usaha"
+    }
+   ]
+  },
+  {
    "id": "7781d75d0573",
    "title": "Biang Kerok RUPO BUMN Karya Gagal, Pefindo: Minta Tenor Sampai 2040-an",
    "category": "Makro",
@@ -4222,38 +4254,6 @@
      "time": "2026-12-17T17:57:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmw3QjRXYVBqbm92T1kySm5ZbUgwZU91cXg0LTBFdnJvVjltdjYyOUxkeXZtUXlGeEZFVDZiNzc5QkppeFdNa1E3TFF6LXR3MC1JUzNBX21DdE12N1BMVWFKb3duNjJUelltWl9kQmM0Wjg1SUpvTGwtZzV5dHNiVkJFS01Bb2RrUEliMFZkRjFyVWFuTnhmaDZzemM5cXpkLXRQSF9CVV9vd9IBogFBVV95cUxPLTlNQXZfSXQxUFR2NjBoYzlrWjVUdEhlY3NaQnlwMUtvSUYzVWNYZzYyNlJPQ1l5WmV0ekJpWE4tejF2Z2hoclY1Vl92RHpxMVprR2IzU0dqdHViUTg5czBUMlVmRnpBTHc0S0Fic1FWQWVGQ0JFQURBYjd2TlZlN3oxZ0VrOTFDUDRMT0p3LVl4a2JneU43RE0ycFA3aW8tMGc?oc=5",
      "title": "BI Rate Sentuh 6,25%, Begini Risikonya bagi Pasar SBN dan Saham pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "bfafc048e976",
-   "title": "Bos SKK Migas Ungkap Inpex Siap Putuskan Investasi LNG Masela pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T17:55:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcDIxMFRVQk9keFUxeUExNDdrZXV1R2dTNFlHQTU4a05FdlJDWWt3NlRqcm1zcHBfRTFZTFNLaExtWXJVeXhSekdaeGFLLTJPRTZocGpzWHktd1N2T1ltMkh4MElwdDY2Vjh0MjdKWTBfb0dhMFV4aHlZNjZHZjNoM1RuVUpfN3lfaEVyTXRaeTVGMmJXLXhRYmtjeTRLeG1QRTBKek91a0RfWlp3TjlBTTVjY3c0d1ZYak13eVBHQVk?oc=5",
-     "title": "Bos SKK Migas Ungkap Inpex Siap Putuskan Investasi LNG Masela pada 2027"
-    }
-   ]
-  },
-  {
-   "id": "5c3e407a25e1",
-   "title": "Breaking! BI Naikkan BI Rate jadi 6,25% di Desember 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T17:47:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYjhhZjQxWUFJelg3cWVOUnd4X2xiTDFjbkEwNmRVbGVoa2FoQVFQQjJYWlpSQlBKTVJScmNhT1lubW50Rm50LXAzOUVxbE9IMjJxM3pmaTU3RnhtZ3FHOU15VWEtNHRpNnQ2NGtjVnhzaU5pa2dVbWVxbFVhUjBJR1BqbFhBSnZIa3hlUERDUnpvcGtUbHFILXNJSllDX0gwVjdFNmVhTQ?oc=5",
-     "title": "Breaking! BI Naikkan BI Rate jadi 6,25% di Desember 2026"
     }
    ]
   }
