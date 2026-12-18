@@ -3832,7 +3832,6 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (mcRegion && mcBusy(mcRegion)) mcLockT = setTimeout(mcUpdSync, 15000);
   }
   async function mcReload(r) {
-    if (r === "commodities") { KomData.invalidate(); if (mcRegion === "commodities" && !mcDetail) kmMount(); return; }
     MACRO = await getJSON("data/macro.json");
     try { mcApplyLive(await getJSON("data/macro_live.json")); } catch (e) {}
     mcStripSample(); renderMacro();
@@ -4225,12 +4224,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   function mcPickHTML() {
     const card = (r, title, n) => '<button class="mc-opt" type="button" data-acc="' + r + '" data-pick="' + r + '"><span class="mc-art">' + MC_ART[r] + '</span><span class="mc-optx"><span class="mc-no">' + n + "</span><h2>" + title + '</h2><span class="mc-go">Open dashboard →</span></span></button>';
     return '<p class="eyebrow">Macroeconomy</p><h1>Track <span class="kw">macroeconomic</span> indicators</h1><div class="mc-pick">' +
-      card("id", "Indonesia", "01") + card("global", "Global", "02") + card("commodities", "Commodities", "03") + "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
+      card("id", "Indonesia", "01") + card("global", "Global", "02") + "</div>" + (MACRO && MACRO.note ? '<p class="mc-note">' + esc(MACRO.note) + "</p>" : "");
   }
-  function mcSeg(r) { return '<div class="mc-seg" role="group" aria-label="Region" data-acc="' + r + '">' + ["id", "global", "commodities"].map((x) => '<button type="button" data-pick="' + x + '" aria-pressed="' + (r === x) + '">' + MC_NAME[x] + "</button>").join("") + "</div>"; }
-  function mcSegTop(r) { return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) + (r === "commodities" ? '<span class="mc-upd">' + mcUpdBtn(r) + "</span>" : "") + mcUpdStatusHTML(r) + "</div>"; }
+  function mcSeg(r) { return '<div class="mc-seg" role="group" aria-label="Region" data-acc="' + r + '">' + ["id", "global"].map((x) => '<button type="button" data-pick="' + x + '" aria-pressed="' + (r === x) + '">' + MC_NAME[x] + "</button>").join("") + "</div>"; }
+  function mcSegTop(r) { return '<div class="mc-top"><button class="mc-back" type="button" data-mc-back>← Choose region</button>' + mcSeg(r) + mcUpdStatusHTML(r) + "</div>"; }
   function mcDashHTML(r) {
-    if (r === "commodities") return mcSegTop(r) + '<div class="km" data-acc="km" id="km-root"></div>';
     const d = macroData(r); if (!d) return '<p class="mc-state">No data available yet.</p>';
     const secs = [["kpi", "Key indicators"]].concat([["kalender", "Release calendar"], ["arti", "Conclusion"]]);
     const today = new Date().toISOString().slice(0, 10);
@@ -4465,8 +4463,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (macroState === "loading" && !MACRO) { root.innerHTML = '<p class="mc-state">Loading macroeconomic data…</p>'; return; }
     if (macroState === "error") { root.innerHTML = '<p class="mc-state">Macroeconomic data could not be loaded.</p><button class="btn" type="button" data-mc-retry>Try again</button>'; return; }
     if (!MACRO) return;
-    root.innerHTML = mcRegion === "id" || mcRegion === "global" || mcRegion === "commodities" ? (mcDetail ? mcDetailHTML(mcRegion, mcDetail) : mcDashHTML(mcRegion)) : mcPickHTML();
-    if (mcRegion === "commodities" && !mcDetail) kmMount();
+    root.innerHTML = mcRegion === "id" || mcRegion === "global" ? (mcDetail ? mcDetailHTML(mcRegion, mcDetail) : mcDashHTML(mcRegion)) : mcPickHTML();
     if ((mcRegion === "global" || mcRegion === "id") && !mcDetail) gdMount();
   }
   function showMacro() { mcRegion = null; mcDetail = null; try { localStorage.removeItem("destranomic.macro"); } catch (er) {} if (!MACRO) loadMacro(); else renderMacro(); }
