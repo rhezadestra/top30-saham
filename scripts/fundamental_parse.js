@@ -286,6 +286,51 @@
     const span = /Sembilan Bulan|Nine[- ]Months?/i.test(lrHead) ? "9 bulan" : /Enam Bulan|Six[- ]Months?/i.test(lrHead) ? "6 bulan" : /Tiga Bulan|Three[- ]Months?/i.test(lrHead) ? "3 bulan" : /Tahun|Years? Ended|Twelve[- ]Months?/i.test(lrHead) ? "12 bulan" : "";
     return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file, eng: (() => { const e = { neraca: [], lr: [], ak: [] }; pages.forEach((p) => { const h = fsrLines(p.items).filter((l) => l.y < 200).map(fsrTxt).join(" ").toUpperCase(); if (/STATEMENTS? OF FINANCIAL POSITION|BALANCE SHEETS?/.test(h)) e.neraca.push(p.n); if (/STATEMENTS? OF (PROFIT OR LOSS|COMPREHENSIVE INCOME|INCOME)/.test(h)) e.lr.push(p.n); if (/STATEMENTS? OF CASH FLOWS?/.test(h)) e.ak.push(p.n); }); return e; })() };
   }
+  // ---- Bacaan ulang oleh Claude (cadangan): halaman laporan yang gagal dibaca aturan tetap ----
+  // Aturan tetap selalu jalan lebih dulu. Claude hanya dipanggil untuk laporan yang kosong / ada angka ditandai /
+  // neraca tidak seimbang. Setiap angka dari Claude wajib tercetak persis di halaman itu; yang tidak ada ditolak.
+  function fsrAiWeak(R, pages) {
+    const w = []; R.key = fsrKeys(R.st); const ck = fsrChecks(R);
+    ["neraca", "lr", "ak"].forEach((k) => {
+      const S = R.st[k], bad = S.rows.filter((r) => r.bad).length, bal = k === "neraca" && ck.some((c) => /^Aset = /.test(c.t) && c.ok === false);
+      if (S.rows.length && !bad && !bal) return;
+      let ps = pages.filter((p) => p.kind === k); if (!ps.length) ps = pages.filter((p) => (R.eng && R.eng[k] || []).includes(p.n));
+      ps = ps.filter((p) => !p.empty).slice(0, 4); if (ps.length) w.push({ k, pages: ps, why: !S.rows.length ? "kosong" : bad ? bad + " angka gagal dibaca" : "neraca tidak seimbang" });
+    });
+    return w;
+  }
+  const FSR_AI_KIND = { neraca: "neraca (laporan posisi keuangan)", lr: "laporan laba rugi dan penghasilan komprehensif lain", ak: "laporan arus kas" };
+  function fsrAiText(pg) { return fsrLines(pg.items).map((l) => l.its.map((i) => i.s.trim()).join(" | ")).join("\n"); }
+  function fsrAiPrompt(wk) {
+    return "Kamu membaca teks mentah halaman laporan keuangan perusahaan Indonesia yang diekstrak dari PDF (tiap baris = satu baris di halaman, potongan dipisah \" | \"; potongan bisa terbelah, mis. \"202\" + \"6\" atau \"(\" terpisah dari angkanya). " +
+      "Tugas: ekstrak " + FSR_AI_KIND[wk.k] + " ke JSON. Balas HANYA JSON tanpa teks lain, bentuk persis: {\"cols\":[\"tanggal kolom berjalan\",\"tanggal kolom pembanding\"],\"rows\":[{\"l\":\"nama akun (bahasa Indonesia bila ada)\",\"n\":\"nomor catatan atau kosong\",\"v\":[\"angka kolom berjalan\",\"angka kolom pembanding\"]}]}. " +
+      "Aturan: (1) salin angka PERSIS seperti tercetak di teks (titik ribuan, kurung untuk negatif, tanda \"-\" untuk nol); jangan menghitung, membulatkan, menjumlah, atau mengarang; (2) bila angka tidak ada di baris itu, isi null; (3) abaikan teks bahasa Inggris, judul halaman, catatan kaki, dan nomor catatan sebagai angka; (4) pertahankan urutan baris; baris judul tanpa angka boleh dilewati; (5) kolom pertama angka = periode berjalan, kedua = pembanding.\n\n" +
+      wk.pages.map((p) => "=== HALAMAN " + p.n + " ===\n" + fsrAiText(p)).join("\n\n");
+  }
+  // Terapkan jawaban Claude ke R.st[k]. Angka yang tidak tercetak di halaman ditolak (null + bad). Mengembalikan jumlah baris diterima.
+  function fsrAiApply(R, wk, reply) {
+    let J = null; try { const t = String(reply || ""), a = t.indexOf("{"), b = t.lastIndexOf("}"); J = a >= 0 && b > a ? JSON.parse(t.slice(a, b + 1)) : null; } catch (e) { J = null; }
+    if (!J || !Array.isArray(J.rows)) return 0;
+    const norm = (z) => String(z).replace(/[\s()]/g, ""), hay = norm(wk.pages.map((p) => p.items.map((i) => i.s).join("")).join("|"));
+    const unit = R.meta.unit, out = [];
+    J.rows.forEach((r) => {
+      const l = String(r && r.l || "").replace(/\s+/g, " ").trim(); if (!l || !Array.isArray(r.v)) return;
+      const raw = [0, 1].map((i) => (r.v[i] == null || r.v[i] === "" ? null : String(r.v[i]).trim())), v = [null, null], bad = [false, false];
+      raw.forEach((x, i) => { if (x == null) return; const nx = norm(x.replace(/^-(?=\d)/, "")), found = nx === "-" || nx === "–" ? true : hay.includes(nx);
+        let n = found ? fsrNumParse(x) : null; if (n != null) n *= unit; else if (found && unit !== 1n && !/per saham|per share/i.test(l)) { n = fsrDecScale(x, unit); }
+        if (n == null) bad[i] = true; v[i] = n; });
+      if (v[0] == null && v[1] == null && !bad[0] && !bad[1]) return;
+      out.push({ label: l, parent: null, notes: String(r.n || "").replace(/[^\d,]/g, ""), inh: "", v, raw, dec: false, page: wk.pages[0].n, y: 0, bad: bad[0] || bad[1], ai: true });
+    });
+    if (!out.length) return 0;
+    const old = R.st[wk.k], oldBad = old.rows.filter((r) => r.bad).length, newBad = out.filter((r) => r.bad).length;
+    const bak = old.rows; old.rows = out; if (Array.isArray(J.cols) && J.cols.length && !(old.cols && old.cols.length)) old.cols = J.cols.map(String).slice(0, 2);
+    R.key = fsrKeys(R.st); const ck = fsrChecks(R);
+    const better = !bak.length || newBad < oldBad || (newBad === oldBad && ck.every((c) => c.ok !== false)) || (wk.why === "neraca tidak seimbang" && ck.some((c) => /^Aset = /.test(c.t) && c.ok === true));
+    if (!better) { old.rows = bak; return 0; }
+    if (!R.per) R.per = fsrDate((R.st.neraca.cols || [])[0]) || fsrDate((R.st.lr.cols || [])[0]);
+    return out.length;
+  }
   function fsrKeys(st) {
     const find = (k, re, from) => { const r = ((st[k] ? st[k].rows : []) || []).slice(from || 0).find((x) => re.test(x.label)); return r || null; };
     return {
