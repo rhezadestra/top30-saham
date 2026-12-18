@@ -127,9 +127,9 @@
   function fsrMeta(pages) {
     const txt = pages.slice(0, 15).map((p) => fsrLines(p.items).map(fsrTxt).join("\n")).join("\n");
     const nm = (txt.match(/PT\s+[A-Z0-9 .&\-]+?\s+Tbk/) || txt.match(/PT\s+[A-Za-z0-9 .&\-]{3,60}?\s+Tbk/) || txt.match(/(?:^|\n)([A-Z][A-Za-z0-9 .&\-]{2,60}?\s+(?:Tbk|Ltd\.?|Limited|Inc\.?|Corporation|Corp\.?|PLC|Plc))\b/) || [])[0] || "";
-    const decl = (txt.match(/\((?:Disajikan|Dinyatakan|Expressed|Stated|Presented|Amounts?|In)\b[^)]*\)/gi) || []).join(" ");
-    const unit = /dalam\s+jutaan\s+rupiah/i.test(txt) ? 1000000n : /dalam\s+ribuan\s+rupiah/i.test(txt) ? 1000n : /(dalam\s+miliar|in\s+billions?|billions?\s+of)/i.test(decl) ? 1000000000n : /(dalam\s+jutaan|in\s+millions?|millions?\s+of)/i.test(decl) ? 1000000n : /(dalam\s+ribuan|in\s+thousands?|thousands?\s+of)/i.test(decl) ? 1000n : 1n;
-    const cur = /dolar\s+amerika|US\$|USD|U\.?S\.?\s+dollars?|united\s+states\s+dollars?/i.test((txt.match(/\(Disajikan dalam[^)]*\)/i) || [decl])[0]) ? "USD" : /Rupiah|\bIDR\b|\bRp\b/i.test(decl || txt) ? "IDR" : "?";
+    const dl = txt.match(/\((?:Disajikan|Dinyatakan|Expressed|Stated|Presented|Amounts?|In)\b[^)]*\)/gi) || [], dm = dl.filter((x) => /^\((Disajikan|Dinyatakan|Expressed|Stated|Presented)/i.test(x)), decl = (dm.length ? dm : dl).join(" ");
+    const unit = /(dalam|in)\s+(dolar|rupiah|US\s+dollars?|dollars?)\b/i.test(decl) && !/(jutaan|ribuan|miliar|millions?|thousands?|billions?)/i.test(decl) ? 1n : /dalam\s+jutaan\s+rupiah/i.test(txt) ? 1000000n : /dalam\s+ribuan\s+rupiah/i.test(txt) ? 1000n : /(dalam\s+miliar|in\s+billions?|billions?\s+of)/i.test(decl) ? 1000000000n : /(dalam\s+jutaan|in\s+millions?|millions?\s+of)/i.test(decl) ? 1000000n : /(dalam\s+ribuan|in\s+thousands?|thousands?\s+of)/i.test(decl) ? 1000n : 1n;
+    const cur = /dolar\s+amerika|dolar\s+AS\b|US\$|USD|U\.?S\.?\s+dollars?|united\s+states\s+dollars?/i.test((txt.match(/\(Disajikan dalam[^)]*\)/i) || [decl])[0]) ? "USD" : /Rupiah|\bIDR\b|\bRp\b/i.test(decl || txt) ? "IDR" : "?";
     const audit = /tidak\s+diaudit|unaudited/i.test(txt) ? "Tidak diaudit" : /laporan\s+auditor\s+independen|independent\s+auditor/i.test(txt) ? "Diaudit" : "Tidak disebutkan";
     return { name: nm.replace(/\s+/g, " ").trim(), unit, cur, audit };
   }
@@ -248,7 +248,22 @@
     const tot = rows.filter((r) => !r.head && /^(total|jumlah|neto|sub-?total)$/i.test(r.label)).pop() || null;
     return { ...h, rows, total: tot, cl, tb: tbs.filter((T) => T.rows.some((r) => !r.head)).map((T) => ({ cap: T.cap, cols: T.cols, page: T.page, rows: T.rows })), text: tx.join(" ").replace(/\s+/g, " ").slice(0, 900) };
   }
+  // Gabungkan potongan glyph yang terpisah tanpa jarak (mis. "202"+"6", "2v,2"+"5", "Tb"+"k").
+  function fsrGlue(pages) {
+    pages.forEach((p) => {
+      const its = p.items.slice().sort((a, b) => a.y - b.y || a.x - b.x), out = [];
+      its.forEach((i) => { const q = out[out.length - 1];
+        if (q && Math.abs(q.y - i.y) < 0.8 && i.x - (q.x + q.w) < (i.s[0] === ")" ? 1.6 : 0.8) && i.x - (q.x + q.w) > -1.5 && (/[A-Za-z0-9,.]$/.test(q.s) && /^[A-Za-z0-9]/.test(i.s) || /\d$/.test(q.s) && /^([.,](\d|$)|\))/.test(i.s))) { q.s += i.s; q.w = i.x + i.w - q.x; }
+        else out.push({ ...i }); });
+      // "(" yang berdiri sendiri di kiri angka (rata kanan) + ")" di kanan: gabungkan jadi angka negatif
+      out.forEach((o, k) => { if (o.s.trim() !== "(") return;
+        const n = out.find((j, m) => m > k && Math.abs(j.y - o.y) < 0.8 && j.x > o.x && j.x - (o.x + o.w) < 70 && /^-?[\d.,]+\)$/.test(j.s.trim()));
+        if (n && !out.some((j) => j !== o && j !== n && Math.abs(j.y - o.y) < 0.8 && j.x > o.x && j.x < n.x)) { n.s = "(" + n.s.trim(); o.s = ""; } });
+      p.items = out.filter((o) => o.s !== "");
+    });
+  }
   function fsrParse(pages, file) {
+    fsrGlue(pages);
     const loc = fsrLocale(pages);
     pages.forEach((p) => { const LL = fsrLines(p.items), head = LL.filter((l) => l.y < 130).map(fsrTxt).join(" "); p.kind = fsrKind(head) || fsrKindEn(LL.filter((l) => l.y < 170)); p.empty = !p.items.some((i) => i.s.trim()); });
     const meta = fsrMeta(pages), st = {}; meta.loc = loc;
@@ -275,10 +290,10 @@
     const find = (k, re, from) => { const r = ((st[k] ? st[k].rows : []) || []).slice(from || 0).find((x) => re.test(x.label)); return r || null; };
     return {
       aset: find("neraca", /^(TOTAL|JUMLAH) (ASET|ASSETS)$/i), liab: find("neraca", /^(TOTAL|JUMLAH) (LIABILITAS|LIABILITIES)$/i), ek: find("neraca", /^(TOTAL|JUMLAH) (EKUITAS|(STOCKHOLDERS['’]?|SHAREHOLDERS['’]?|OWNERS['’]? )?EQUITY)$/i), le: find("neraca", /^(TOTAL|JUMLAH) (LIABILITAS DAN EKUITAS|LIABILITIES AND (STOCKHOLDERS['’]? |SHAREHOLDERS['’]? )?EQUITY)$/i),
-      kasN: find("neraca", /^(Kas dan setara kas|Cash and cash equivalents)$/i),
+      kasN: find("neraca", /^(Kas dan setara kas|Kas dan bank|Kas|Cash and cash equivalents|Cash and banks?|Cash)$/i),
       pend: find("lr", /^PENDAPATAN|^PENJUALAN|^(NET )?(REVENUES?|SALES)\b/i), laba: find("lr", /LABA (NETO|BERSIH) (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^LABA (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^(NET )?(PROFIT|INCOME|EARNINGS)( FOR THE (PERIOD|YEAR))?$/i) || find("lr", /^LABA (NETO|BERSIH)|^(NET )?PROFIT FOR THE (PERIOD|YEAR)/i),
-      kasAw: find("ak", /KAS DAN SETARA KAS (PADA )?AWAL|CASH AND CASH EQUIVALENTS( AT)? (THE )?(BEGINNING|START)/i), kas: find("ak", /KAS DAN SETARA KAS (PADA )?AKHIR|CASH AND CASH EQUIVALENTS( AT)? (THE )?END/i),
-      fx: find("ak", /^(efek|pengaruh) (perubahan )?(nilai )?(kurs|selisih kurs)|^effects? of (foreign )?exchange/i), op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
+      kasAw: find("ak", /KAS DAN (SETARA KAS|BANK) (PADA )?AWAL|CASH AND (CASH EQUIVALENTS|BANKS?)( AT)? (THE )?(BEGINNING|START)/i), kas: find("ak", /KAS DAN (SETARA KAS|BANK) (PADA )?AKHIR|CASH AND (CASH EQUIVALENTS|BANKS?)( AT)? (THE )?END/i),
+      fx: find("ak", /^(efek|pengaruh) (perubahan )?(nilai )?(kurs|selisih kurs|tukar)|^effects? of (foreign )?exchange/i), op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
     };
   }
   function fsrChecks(R) {
@@ -287,7 +302,8 @@
     add("Aset = Liabilitas + Ekuitas", v(k.aset), v(k.liab) != null && v(k.ek) != null ? v(k.liab) + v(k.ek) : null);
     add("Kas akhir arus kas = kas neraca", v(k.kas), v(k.kasN));
     const n = (k.kas && (k.kas.notes || "").split(",").find((x) => /^\d+$/.test(x))) || "4", nt = R.notes[n];
-    add("Kas akhir = total Catatan " + n, v(k.kas), nt && nt.total ? nt.total.v[0] : null);
+    const ntT = nt ? (nt.rows || []).filter((r) => /^(jumlah|total)\b/i.test(r.label) && r.v && r.v[0] != null) : [], ntM = ntT.find((r) => r.v[0] === v(k.kas));
+    add("Kas akhir = total Catatan " + n, v(k.kas), ntM ? ntM.v[0] : nt && nt.total ? nt.total.v[0] : null);
     if (k.kasAw && k.op && k.inv && k.fin) add("Kas awal + operasi + investasi + pendanaan" + (k.fx ? " + selisih kurs" : "") + " = kas akhir", v(k.kasAw) + v(k.op) + v(k.inv) + v(k.fin) + (k.fx && v(k.fx) != null ? v(k.fx) : 0n), v(k.kas));
     // subtotal: baris "Total ..." = jumlah baris sejak judul/total sebelumnya (neraca), dicek bila cocok
     let sub = 0, subOk = 0; const bad = [];
