@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T15:42:46+07:00",
+ "updated": "2026-12-18T15:48:45+07:00",
  "window": {
-  "start": "2026-12-17T15:42:46+07:00",
-  "end": "2026-12-18T15:42:46+07:00",
+  "start": "2026-12-17T15:48:45+07:00",
+  "end": "2026-12-18T15:48:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 206
+   "items": 205
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 89
+   "items": 90
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 165,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -673,34 +676,6 @@
    ]
   },
   {
-   "id": "6d21f1f2a04b",
-   "title": "BEI Tunda Beri Sanksi 83 Emiten Soal Free Float, Ini Syaratnya",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI memberikan kelonggaran sanksi kepada 83 emiten hingga akhir 2027 untuk memenuhi ketentuan free float 15%.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T15:48:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUUVua1lXN2tKSlZMU0tfN1hPdURaOTUxOEEzaXRDejJ6ajI5RW5vZDB5OHo1WnJzMVg5dHA2QzMxZUtMSW9ueWxhanZDVEdxaDZ1MnNWT0FJY2hXdmphOEUxOGd4WS1wUDl5c3VfYTBUNmNIcU16bzhxMUdPUXpHM2VURE53M1VGT09KUjQyRnhpUDA2UG9fNDRvWlNZRUR6QV8waUYydldIeURRdFNCRQ?oc=5",
-     "title": "BEI Tunda Beri Sanksi 83 Emiten Soal Free Float, Ini Syaratnya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T07:20:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5RSzdtcWVfY2FVcVVGQ1hjZTdCNE1ieW1HM29MRnZiQldIYXk5QXN6WG1tU3A3RWxobDd3TGI0anJFVmJLZ2MweTdYY1VGdWlCekpxT0U4ODI1Sk9NcW1qV29adVB0OEM4S0dQTk1MbU1nb0duUEVhUVZueks?oc=5",
-     "title": "BEI Beri Kelonggaran Sanksi Free Float"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-18T08:10:07+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217221359-17-795217/bei-tunda-sanksi-free-float-ke-83-emiten-wajib-penuhi-syarat-ini",
-     "title": "BEI Tunda Sanksi Free Float ke 83 Emiten, Wajib Penuhi Syarat Ini"
-    }
-   ]
-  },
-  {
    "id": "c1491aca7ba2",
    "title": "Harga Saham TOWR Masih Terpuruk, Emiten Menara Grup Djarum Hentikan Buyback",
    "category": "Aksi korporasi",
@@ -1105,6 +1080,28 @@
      "time": "2026-12-18T11:49:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQzVQQ3oyOUNpWkRWc1FSTWJqUTk5WWR5aTlsUkFpeWpQemFkMmk4OE02V3RJTDAtNjJNT3h0M1BpN1ZIUmxJczUyTy1aWWd2NWRkazRDM1hrN3VGNWZKZ3RBY1Mzei0xN0tvSzlGSElhOGdZOTVRc180SzRVN1dIaHFBY0poUVhmbmUyNWpzOEczTURoWEM3dFhLQWtvUG82ZnVpOA?oc=5",
      "title": "Iming-imingi Cuan dari Jalan Kaki, Planet Fitness Walk Dihentikan OJK"
+    }
+   ]
+  },
+  {
+   "id": "14893824aa0d",
+   "title": "BEI Beri Kelonggaran Sanksi Free Float",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "BEI memberikan kelonggaran sanksi kepada 83 emiten hingga akhir 2027 untuk memenuhi ketentuan free float 15%.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T07:20:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5RSzdtcWVfY2FVcVVGQ1hjZTdCNE1ieW1HM29MRnZiQldIYXk5QXN6WG1tU3A3RWxobDd3TGI0anJFVmJLZ2MweTdYY1VGdWlCekpxT0U4ODI1Sk9NcW1qV29adVB0OEM4S0dQTk1MbU1nb0duUEVhUVZueks?oc=5",
+     "title": "BEI Beri Kelonggaran Sanksi Free Float"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-18T08:10:07+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261217221359-17-795217/bei-tunda-sanksi-free-float-ke-83-emiten-wajib-penuhi-syarat-ini",
+     "title": "BEI Tunda Sanksi Free Float ke 83 Emiten, Wajib Penuhi Syarat Ini"
     }
    ]
   },
@@ -1922,6 +1919,24 @@
    ]
   },
   {
+   "id": "17fcd0954612",
+   "title": "Deretan Entitas Konglomerat Panen Dividen Alamtri (ADRO)",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ADRO"
+   ],
+   "summary": "ADRO akan membagikan dividen interim Rp6,43 triliun. Konglomerat seperti Boy Thohir dan Edwin Soeryadjaya berpotensi meraih cuan besar.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-18T15:47:45+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261218154441-17-795439/deretan-entitas-konglomerat-panen-dividen-alamtri--adro-",
+     "title": "Deretan Entitas Konglomerat Panen Dividen Alamtri (ADRO)"
+    }
+   ]
+  },
+  {
    "id": "3b5d455d6417",
    "title": "Pasca IPO, Andalan Artha Primanusa (ANDA) Siap Geber Ekspansi",
    "category": "Aksi korporasi",
@@ -2254,6 +2269,22 @@
      "time": "2026-12-17T16:11:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaHpNWWZuV0tITmpoSEE0em9rUGpSN29OYkZLdjFwVjhqRjFwRG1ZY00xZFpwWmMzR1JiS21fWWpqV2hkYUdUaUlockEwLU5qUGZnamRDU2RGOTR3SUhVMGktcFEySGZVM1VaWDh1c1BVMkgwOUxfaW1xWG1MRkppS3VXVzUxX2VDSVRIM3ROV0djd3lsZ2hlTjFMQWtIRU83TEFDVWxfd2xmQnJkOGo5ctIBqgFBVV95cUxOUE1Xc2JuQTlTcEY2S2Y1YUpCQ1lZT1RwVWxVODlRRUZ1SU5zVlhVbzN3RXZGNzVnUUpYcllNaVh5a0NoQUJRVzJiYi11NzFZM2NZUXFuUGpXSlBKeHlxWkxnYzhEWlVXYTJhVmtnaE4yblpNek5CWDJadERna3h5dFpZTjM2Xzk3TDh5X3JRZzNEV1dGTkFHTXlhV0R5X240TXNqR3RMdklzdw?oc=5",
      "title": "Victoria Insurance (VINS) Ubah Skema Private Placement, Harga Pelaksanaan Turun"
+    }
+   ]
+  },
+  {
+   "id": "a7af18337ef3",
+   "title": "Supra Sekuritas Resmi Dilarang Transaksi di BEI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T15:43:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUENQaTBvZVgyU1pnQVpjZlV2b0k0MnpzWHVXX1k2LTdMZ0dPR2J6MXRvRVNRT3I4Z2kxN1NpN1FYN252NkZZZWh5T01DbThZRWdJR0xuMF9xRFNzamt2X3gtVEhEWlFvVDVGZi1wMVdiVTdZSGQzaTl4NWdDTWlzM2RzSnFuQTBfQ285OWJWYXVadXhuUjltajJqNncxdw?oc=5",
+     "title": "Supra Sekuritas Resmi Dilarang Transaksi di BEI"
     }
    ]
   },
@@ -4207,38 +4238,6 @@
      "time": "2026-12-18T05:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131057/pertamina-jajaki-kolaborasi-migas-hingga-teknologi-rendah-karbon",
      "title": "Pertamina Jajaki Kolaborasi Migas hingga Teknologi Rendah Karbon"
-    }
-   ]
-  },
-  {
-   "id": "b59cce736186",
-   "title": "BFI Finance Sebut Kenaikan BI Rate Dapat Pengaruhi Biaya Dana Multifinance",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T21:42:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQTlNpZ00zRmNxekJhcmlwTXpjaGdRUEVyNEd2dmZoejhVb0ZMa3ZWUWQ3SXpNd1o1Ni1ZejlfclFLWFhvSlZfdmhTdWphWllTbS1YVEkzaExQT013bE1zVXhiTzNzeEdYaUR0Y2ZqUEpMNVJPQzdDQ0hqTWtEQjBZVzNVbVdpaGM3VnpZUGQ4dUhTbnROX01UekJ0bG1UZE1UbEtDb1IwMGdCaDlVMmfSAacBQVVfeXFMTkxSdzJnOGpNaVFicmNSRFNhbW43NlBaUkxENTh4ck9hMUUyWFc0TUFoQ1FDRS1LbmhxVkFtVllRbzhtVkxmcks2RE5nY01jaTFvQy1Xb2o3UXFqMlJnS3FZWW9XZzlxWGt4T3dvYllxS2xhN2R6c05HZ2N0RTUyYWlmeWVjeG1wZ2NBbEFpUVZaN3ZWX2U3N2VVWkNCVmNES0l5RUJaNGs?oc=5",
-     "title": "BFI Finance Sebut Kenaikan BI Rate Dapat Pengaruhi Biaya Dana Multifinance"
-    }
-   ]
-  },
-  {
-   "id": "ce431efd2365",
-   "title": "BI Rate Jadi 6,25%, MUF Sebut Ada Peluang Kenaikan Suku Bunga Pembiayaan pada 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T21:28:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRldfcl9LaU1zZ1BZOUExb0o0bHB6VlBUMWI2c1FDdlZMVzZhRlpXREs1Y2RqdExYM2VGeVlENjI4YWVVMEY5S055dXV1SFZWeXR0WmRwNHIzR0k3eUVSR191b2RhbExsQTZBS0hNRlI3bl95WWQzV2JZMGNJMjkzRGkybTJ0VjJQeFZod0dWem52M21vRTFTSHVOdDFkUk5GanhsTHQ1NDNqS0FSaF9JU1A4OHnSAa4BQVVfeXFMT09yZTFBajJuTTRlMGctOG5oMXhsNENRNkdORGZKbTY0aEhiZW1fcVJzR0h4c0dBY292RHVpUmt6Q3B0N1VTQ1ppVmVJaVFES3QyZW1SS1hIdGNuRVBqUUhPYUN1Y0tqT2ZfUFpNOTUtUDBkcnJDUDItdmttMmFUbi1BTTh0cUFwMVRRNGRnM1gyaHFGdlZPTGhaTjRSeW9VS2E2LS16Q1hPNFJNNV9n?oc=5",
-     "title": "BI Rate Jadi 6,25%, MUF Sebut Ada Peluang Kenaikan Suku Bunga Pembiayaan pada 2027"
     }
    ]
   }
