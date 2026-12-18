@@ -27,7 +27,9 @@ Alamat: https://rhezadestra.github.io/top30-saham/
 
 ## Ringkasan AI
 
-Tugas terjadwal Claude berjalan tiap jam (menit ke-45, pukul 05.45–22.45 WIB). Tugas itu membaca `data/live.json`, membuka artikel sumber untuk topik yang belum punya ringkasan, lalu menulis 2–4 poin ke `data/ringkasan.json`:
+Ringkasan AI sekarang manual. Di tab News kartu Claude, tiap topik punya tombol **AI summary** (atau **Re-summarize**); pilih sampai 10 topik lalu tekan **Summarize with AI**. Tombol memicu tugas Claude "Destranomic – ringkasan AI berita (dipicu tombol)" dengan pesan `RINGKAS: <id>,<id>… #<waktu>`. Tugas itu membuka artikel sumber topik terpilih saja, menulis 2–4 poin ke `data/ringkasan.json`, mem-push, dan memasang ulang kartu; kartu memantau hasilnya dan menampilkannya sendiri (±2–5 menit). Tugas per jam lama dimatikan.
+
+Format `data/ringkasan.json`:
 
 ```json
 {
@@ -47,11 +49,11 @@ Tugas yang sama menandai topik kembar (peristiwa sama yang terpecah) di kunci `"
 
 Setiap topik hanya melampirkan satu artikel: tautan langsung ke media jika ada (bukan Google News), yang terbit paling awal.
 
-Aplikasi mencocokkan ringkasan lewat id topik, atau lewat URL artikel jika pengelompokan otomatis berubah. Topik yang belum diringkas menampilkan cuplikan RSS (jika ada) dan keterangan "Ringkasan AI menyusul".
+Aplikasi mencocokkan ringkasan lewat id topik, atau lewat URL artikel jika pengelompokan otomatis berubah. Topik yang belum diringkas menampilkan cuplikan RSS (jika ada) dan keterangan "Belum ada ringkasan AI".
 
 ## Kartu di Claude dan tombol "Perbarui sekarang"
 
-`claude/app.html` adalah sumber halaman versi kartu Claude (artifact). Kartu itu salinan data, karena halaman di Claude tidak boleh mengambil data dari situs lain. Tombol **Perbarui sekarang** di kartu memanggil tugas Claude "Top 30 Berita Saham – segarkan kartu Claude" lewat sambungan Claude Code Remote. Tugas itu langsung memasang `data/live.json` dan `data/ringkasan.json` terbaru dari repo ini ke kartu (±1–3 menit), lalu menulis Ringkasan AI untuk topik baru yang belum punya ringkasan (dipilih `scripts/pick_for_summary.py`: 30 terpopuler + 30 terbaru dalam 12 jam, maks 15 per ketukan), mem-push ringkasan, dan memasang kartu sekali lagi. Di GitHub Pages tombol ini tersembunyi, karena halaman mengecek data sendiri tiap menit.
+`claude/app.html` adalah sumber halaman versi kartu Claude (artifact). Kartu itu salinan data, karena halaman di Claude tidak boleh mengambil data dari situs lain. Tombol **Perbarui sekarang** di kartu memanggil tugas Claude "Top 30 Berita Saham – segarkan kartu Claude" lewat sambungan Claude Code Remote. Tugas itu langsung memasang `data/live.json` dan `data/ringkasan.json` terbaru dari repo ini ke kartu (±1–3 menit); tidak menulis ringkasan AI baru. Di GitHub Pages tombol ini tersembunyi, karena halaman mengecek data sendiri tiap menit.
 
 ## Aturan peringkat
 

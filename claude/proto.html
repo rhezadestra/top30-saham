@@ -135,6 +135,13 @@ button, input, select { font: inherit; color: inherit; }
 .live-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn[disabled] { opacity: .6; cursor: default; }
 .upd-status { margin: 0; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; background: var(--accent-soft); color: var(--ink); }
+.aibar { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 640px; margin: 0 auto; z-index: 40; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--accent-blue); background: var(--surface); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+.aibar[hidden] { display: none; }
+.aibar .aib-t { flex: 1 1 160px; font-size: 13.5px; color: var(--ink); }
+.aibar .btn { padding: 7px 14px; font-size: 13.5px; }
+.aisel { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--accent-blue); background: transparent; color: var(--accent-blue); border-radius: 8px; padding: 5px 11px; font-size: 13px; cursor: pointer; font-family: var(--font-ui, inherit); }
+.aisel:hover { background: var(--blue-soft); }
+.aisel[aria-pressed="true"] { background: var(--accent-blue); border-style: solid; color: var(--surface); }
 .upd-status.ok { background: var(--kinerja-bg); }
 .upd-status.err { background: var(--regulasi-bg); }
 .upd-prog { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; }
@@ -2803,6 +2810,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       </div>
     </div>
     <p class="upd-status" id="upd-status" role="status" hidden></p>
+    <div class="aibar" id="aibar" role="status" hidden></div>
     <p class="sample" id="ed-sample" hidden></p>
     <div class="meter" id="meter" role="img" aria-label=""></div>
     <div class="meter-meta"><span id="meter-label"></span><span id="ed-totals"></span></div>
@@ -2858,7 +2866,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         <div><dt>Satu topik</dt><dd>Satu peristiwa. Artikel digabung otomatis jika menyebut kode saham atau jenis aksi yang sama dengan judul mirip; topik kembar yang masih lolos digabung AI tiap jam. Tiap topik melampirkan satu artikel saja: tautan langsung ke media jika ada, yang terbit paling awal.</dd></div>
         <div><dt>Popular</dt><dd>Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.</dd></div>
         <div><dt>Panah dan Baru</dt><dd>"Baru" berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.</dd></div>
-        <div><dt>Ringkasan AI</dt><dd>Poin-poin ditulis Claude dari artikel sumber, tiap jam pukul 05.00–22.00 WIB. Topik baru tampil dulu dengan judul, lalu ringkasannya menyusul. AI bisa keliru; cek angka penting di artikel aslinya.</dd></div>
+        <div><dt>Ringkasan AI</dt><dd>Poin-poin ditulis Claude dari artikel sumber, hanya untuk topik yang Anda pilih: tekan Ringkasan AI pada topik (maksimal 10), lalu Ringkas dengan AI. Hasilnya muncul sendiri dalam ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.</dd></div>
         <div><dt>Cuplikan</dt><dd>Sebelum ringkasan AI tersedia, tampil cuplikan pembuka dari RSS media jika ada.</dd></div>
       </dl>
     </details>
@@ -3306,7 +3314,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const sum = ai
       ? '<div class="ai"><p class="ai-h">' + SPARK + 'AI Summary</p><ul>' + ai.points.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>"
       : (t.summary ? '<p class="t-sum">' + esc(t.summary) + (t.summaryFrom ? ' <span class="from">— ' + esc(t.summaryFrom) + "</span>" : "") + "</p>" : "") +
-        '<p class="ai-wait">' + SPARK + "Ringkasan AI menyusul pada pembaruan berikutnya.</p>";
+        '<p class="ai-wait">' + SPARK + (aiPend[t.id] ? "Meringkas dengan AI… biasanya 2–5 menit." : "Belum ada ringkasan AI. Pilih topik ini lalu tekan Ringkas dengan AI.") + "</p>";
     return '<li class="topic">' + lead +
       '<div class="t-body">' +
         '<div class="t-meta"><span class="cat ' + cat.cls + '">' + esc(catLabel(t.category)) + "</span>" + tickers + '<span class="tag">' + esc(ago(new Date(t.latest).toISOString())) + "</span></div>" +
@@ -3314,12 +3322,14 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         '<div class="t-foot">' +
           '<div class="cov" role="img" aria-label="' + esc(covLabel) + '">' + cov + "</div>" +
           '<span class="counts">Covered by ' + t.nMedia + " media</span>" +
+          (aiCanFire && !aiPend[t.id] ? '<button class="aisel" type="button" data-ai="' + esc(t.id) + '" aria-pressed="' + aiSel.has(t.id) + '">' + SPARK + (ai ? "Re-summarize" : "AI summary") + "</button>" : "") +
           '<button class="save" type="button" data-id="' + esc(t.id) + '" aria-pressed="' + saved + '">' + STAR + (saved ? "Saved" : "Save idea") + "</button>" +
         "</div>" + src +
       "</div></li>";
   }
 
   function renderList() {
+    aiPend = aiPendRead();
     // Saat mencari, cari di semua topik dalam rentang, bukan hanya 30 yang tampil.
     let shown = (state.q.trim() ? state.all : state.ranked).filter(matches);
     if (state.sort === "new") shown = shown.slice().sort((a, b) => b.first - a.first);
@@ -3398,6 +3408,44 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   // terbaru dari GitHub lalu memasangnya ke kartu ini. Di GitHub Pages tombol disembunyikan,
   // karena di sana data sudah dicek sendiri tiap menit.
   const REFRESH_TRIGGER = "trig_01FAu7AMS83LpTgqtE6BFtBs";
+  // Ringkasan AI manual: pengguna memilih topik, tombol memicu tugas Claude yang membaca artikel sumber lalu menulis data/ringkasan.json.
+  const AI_TRIGGER = "trig_01HKyJMgqbJ6dJUYqVsWUaG7", AI_MAX = 10, AI_PKEY = "top30.aiPending", AI_PTTL = 15 * 60 * 1000;
+  let aiCanFire = false, aiBusy = false, aiWatch = null, aiPend = {}; const aiSel = new Set();
+  function aiPendRead() { try { const o = JSON.parse(localStorage.getItem(AI_PKEY) || "{}") || {}, now = Date.now(); Object.keys(o).forEach((k) => { if (now - o[k] > AI_PTTL) delete o[k]; }); return o; } catch (e) { return {}; } }
+  function aiPendWrite(o) { try { localStorage.setItem(AI_PKEY, JSON.stringify(o)); } catch (e) {} }
+  function aiBar() {
+    const el = $("aibar"); if (!el) return; const n = aiSel.size, pn = Object.keys(aiPend).length;
+    el.hidden = !aiCanFire || (!n && !pn);
+    if (el.hidden) return;
+    el.innerHTML = '<span class="aib-t">' + (n ? n + " topik dipilih" + (n >= AI_MAX ? " (maksimal " + AI_MAX + ")" : "") : "") + (pn ? (n ? " · " : "") + pn + " topik sedang diringkas…" : "") + "</span>" +
+      (n ? '<button class="btn" type="button" id="ai-go"' + (aiBusy ? " disabled" : "") + ">" + (aiBusy ? "Sending…" : "Summarize with AI") + '</button><button class="btn ghost" type="button" id="ai-clear">Clear selection</button>' : "");
+  }
+  function aiWatchStart(ids, t0) {
+    clearInterval(aiWatch); const until = Date.now() + 12 * 60 * 1000, want = new Set(ids);
+    aiWatch = setInterval(async () => {
+      try {
+        const ai = await getJSON(AI_FILE), done = [...want].filter((id) => ai.items && ai.items[id] && Date.parse(ai.items[id].at) >= t0 - 60000);
+        if (done.length) {
+          setAI(ai); const pn = aiPendRead(); done.forEach((id) => { delete pn[id]; want.delete(id); }); aiPendWrite(pn); renderList(); aiBar();
+          if (!want.size) { clearInterval(aiWatch); setStatus("Ringkasan AI selesai untuk " + done.length + " topik.", "ok"); return; }
+        }
+      } catch (e) { /* coba lagi */ }
+      if (Date.now() > until) { clearInterval(aiWatch); const pn = aiPendRead(); want.forEach((id) => delete pn[id]); aiPendWrite(pn); renderList(); aiBar(); setStatus("Ringkasan AI belum muncul. Topik yang artikelnya tidak terbaca dilewati; coba pilih lagi nanti.", ""); }
+    }, 20000);
+  }
+  async function aiGo() {
+    if (!mcpApi || aiBusy || !aiSel.size) return; aiBusy = true; const ids = [...aiSel].slice(0, AI_MAX), t0 = Date.now(); aiBar();
+    try {
+      await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: AI_TRIGGER, text: "RINGKAS: " + ids.join(",") + " #" + t0 }, { cache: false });
+      const pn = aiPendRead(); ids.forEach((id) => { pn[id] = t0; }); aiPendWrite(pn); aiSel.clear();
+      setStatus("Meminta Claude meringkas " + ids.length + " topik… ringkasan muncul sendiri dalam ±2–5 menit.", "");
+      aiWatchStart(ids, t0);
+    } catch (err) {
+      const code = err && err.code;
+      setStatus({ approval_required: "Izinkan kartu ini memakai Claude Code Remote agar tombol bisa memicu ringkasan.", not_in_manifest: "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu.", server_not_connected: "Sambungan Claude Code Remote belum aktif di akun Anda. Tambahkan di Settings → Connectors.", needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors.", blocked_by_policy: "Organisasi Anda tidak mengizinkan kartu ini memicu tugas.", tool_error: "Tugas ringkasan tidak bisa dijalankan sekarang. Coba lagi beberapa menit lagi." }[code] || "Permintaan ringkasan belum terkirim. Coba lagi sebentar lagi.", "err");
+    }
+    aiBusy = false; renderList(); aiBar();
+  }
   const CC_SERVER = "Claude Code Remote";
   const COOLDOWN_MS = 5 * 60 * 1000;
   const LAST_FIRE_KEY = "top30.lastFire";
@@ -3470,8 +3518,9 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         const srv = (list.servers || []).find((s) => s.server === CC_SERVER);
         if (srv && srv.tools.length && !srv.tools.some((t) => t.name === "fire_trigger")) return;
       } catch (e) { /* daftar tidak tersedia: tetap tampilkan, panggilan pertama yang menentukan */ }
-      mcCanFire = true; lockButton(); if (typeof fgUpdSync === "function") fgUpdSync();
+      mcCanFire = true; aiCanFire = true; lockButton(); if (typeof fgUpdSync === "function") fgUpdSync();
       if (MACRO && mcRegion) renderMacro();
+      if (state.ed) renderList(); aiBar();
     }).catch(() => {});
   }
   $("sort").addEventListener("click", (e) => {
@@ -3493,6 +3542,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   });
   document.querySelector("main").addEventListener("click", (e) => {
     const b = e.target.closest(".save"); if (b) toggleSave(b.dataset.id);
+  });
+  $("view-news").addEventListener("click", (e) => {
+    const a = e.target.closest(".aisel"); if (a) { const id = a.dataset.ai; if (aiSel.has(id)) aiSel.delete(id); else if (aiSel.size < AI_MAX) aiSel.add(id); else setStatus("Maksimal " + AI_MAX + " topik per permintaan.", ""); a.setAttribute("aria-pressed", String(aiSel.has(id))); aiBar(); return; }
+    if (e.target.closest("#ai-go")) aiGo();
+    if (e.target.closest("#ai-clear")) { aiSel.clear(); renderList(); aiBar(); }
   });
   $("retry").addEventListener("click", () => load(true));
 
@@ -8651,14 +8705,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     ["Bahan riset, bukan rekomendasi beli atau jual.", "Research material, not a buy or sell recommendation."], ["Bukan rekomendasi investasi.", "Not investment advice."],
     ["Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.", "Ranked by number of outlets covering it, then number of articles, then category (corporate action, regulation, earnings, macro), then newest article. Up to 30 topics."],
     ["Pilih 3, 6, 12 (bawaan), atau 24 jam terakhir. Topik dihitung hanya dari artikel di rentang itu, jadi berita lama tersisih otomatis. Tidak ada edisi final.", "Choose the last 3, 6, 12 (default) or 24 hours. Topics are counted only from articles in that window, so old news drops out automatically. There is no final edition."],
-    ["Poin-poin ditulis Claude dari artikel sumber, tiap jam pukul 05.00–22.00 WIB. Topik baru tampil dulu dengan judul, lalu ringkasannya menyusul. AI bisa keliru; cek angka penting di artikel aslinya.", "Points are written by Claude from the source articles, hourly between 05:00 and 22:00 WIB. New topics appear first with a title and the summary follows. AI can be wrong; check key figures in the original article."],
+    ["Poin-poin ditulis Claude dari artikel sumber, hanya untuk topik yang Anda pilih: tekan Ringkasan AI pada topik (maksimal 10), lalu Ringkas dengan AI. Hasilnya muncul sendiri dalam ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.", "Points are written by Claude from the source articles, only for the topics you pick: press AI summary on a topic (max 10), then Summarize with AI. Results appear by themselves in about 2–5 minutes. AI can be wrong; check key figures in the original article."],
     ["“Baru” berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.", "“New” means the topic did not exist about an hour earlier. Up/down arrows only show in the 24-hour window."],
     ["How It Works", "Cara Kerja"], ["Arrows and New", "Panah dan Baru"], ["Pasang aplikasi", "Install the app"], ["Di iPhone: ketuk Bagikan, lalu Tambahkan ke Layar Utama.", "On iPhone: tap Share, then Add to Home Screen."],
     // Research
     ["Stock Research", "Riset Saham"], ["Create Research", "Buat Riset"], ["Search ticker or company, e.g. KRAS or Krakatau", "Cari kode atau perusahaan, mis. KRAS atau Krakatau"], ["Search IDX stocks by ticker or company", "Cari saham IDX berdasarkan kode atau perusahaan"],
     ["Trending Stocks", "Saham Trending"], ["Most Mentioned Stocks", "Saham Paling Disebut"], ["My Research List", "Daftar Riset Saya"], ["Research History", "Riwayat Riset"], ["Research History pages", "Halaman Riwayat Riset"], ["Watchlist", "Daftar Pantau"], ["Markets", "Pasar"],
     ["Ratio snapshot", "Ringkasan rasio"], ["Liquidity", "Likuiditas"], ["Leverage", "Solvabilitas"], ["Efficiency & margins", "Efisiensi & margin"], ["Ratios appear after a statement is imported.", "Rasio tampil setelah laporan diimpor."], ["Ratios could not be computed from this statement.", "Rasio tidak bisa dihitung dari laporan ini."], ["Change vs comparative period (pp = percentage points). Ring scale is visual only. Tap any item to open all ratios.", "Perubahan vs periode pembanding (pp = poin persentase). Skala cincin hanya visual. Ketuk item untuk membuka semua rasio."],
-    ["Collapse all", "Lipat semua"], ["Source copy", "Salinan sumber"], ["Fullscreen", "Layar penuh"], ["New tab", "Tab baru"], ["Download", "Unduh"], ["Close", "Tutup"], ["Parsed tables", "Tabel hasil baca"], ["Expand all", "Buka semua"], ["Collapse all sub-sections", "Lipat semua subbagian"], ["Expand all sub-sections", "Buka semua subbagian"], ["Search note number or title…", "Cari nomor atau judul catatan…"], ["Search notes", "Cari catatan"], ["No matching notes.", "Tidak ada catatan yang cocok."], ["text", "teks"],
+    ["Collapse all", "Lipat semua"], ["Source copy", "Salinan sumber"], ["AI summary", "Ringkasan AI"], ["Re-summarize", "Ringkas ulang"], ["Summarize with AI", "Ringkas dengan AI"], ["Clear selection", "Hapus pilihan"], ["Fullscreen", "Layar penuh"], ["New tab", "Tab baru"], ["Download", "Unduh"], ["Close", "Tutup"], ["Parsed tables", "Tabel hasil baca"], ["Expand all", "Buka semua"], ["Collapse all sub-sections", "Lipat semua subbagian"], ["Expand all sub-sections", "Buka semua subbagian"], ["Search note number or title…", "Cari nomor atau judul catatan…"], ["Search notes", "Cari catatan"], ["No matching notes.", "Tidak ada catatan yang cocok."], ["text", "teks"],
     ["Open", "Buka"], ["Open details", "Buka detail"], ["High", "Tertinggi"], ["Low", "Terendah"], ["Prev Close", "Penutupan Sebelumnya"], ["vs previous close", "vs penutupan sebelumnya"], ["Change from previous period", "Perubahan dari periode sebelumnya"],
     ["Slow Growers", "Pertumbuhan Lambat"], ["Stalwarts", "Stalwart"], ["Fast Growers", "Pertumbuhan Cepat"], ["Cyclicals", "Siklikal"], ["Turnarounds", "Pemulihan"], ["Asset Plays", "Aset Terpendam"],
     ["Large, mature, grows slowly; often pays steady dividends.", "Besar, matang, tumbuh lambat; sering membayar dividen stabil."], ["Big, solid companies growing about 10–12% a year.", "Perusahaan besar dan solid yang tumbuh sekitar 10–12% per tahun."], ["Small, aggressive companies growing 20–25% a year.", "Perusahaan kecil dan agresif yang tumbuh 20–25% per tahun."],
