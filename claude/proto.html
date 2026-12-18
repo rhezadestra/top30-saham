@@ -2808,6 +2808,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       <p class="hint" id="live-hint"></p>
       <div class="live-btns">
         <button class="btn" id="update-now" type="button" title="Fetch the latest data and refresh this card so the status returns to Live">Update</button>
+        <button class="btn ghost" id="ai-new" type="button" hidden title="Select the newest topics that have no AI summary yet (max 10)">Select unsummarized</button>
         <button class="btn ghost" id="refresh" type="button">Reload</button>
       </div>
     </div>
@@ -2868,7 +2869,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
         <div><dt>Satu topik</dt><dd>Satu peristiwa. Artikel digabung otomatis jika menyebut kode saham atau jenis aksi yang sama dengan judul mirip; topik kembar yang masih lolos digabung AI tiap jam. Tiap topik melampirkan satu artikel saja: tautan langsung ke media jika ada, yang terbit paling awal.</dd></div>
         <div><dt>Popular</dt><dd>Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.</dd></div>
         <div><dt>Panah dan Baru</dt><dd>"Baru" berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.</dd></div>
-        <div><dt>Ringkasan AI</dt><dd>Poin-poin ditulis Claude dari artikel sumber, hanya untuk topik yang Anda pilih: tekan Ringkasan AI pada topik (maksimal 10), lalu Ringkas dengan AI. Hasilnya muncul sendiri dalam ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.</dd></div>
+        <div><dt>Ringkasan AI</dt><dd>Poin-poin ditulis Claude dari artikel sumber. Otomatis tiap 6 jam (±00.17, 06.17, 12.17, 18.17 WIB, maksimal 8 topik baru per putaran). Manual: tekan Ringkasan AI pada topik atau Pilih yang belum diringkas (maksimal 10), lalu Ringkas dengan AI; hasil muncul ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.</dd></div>
         <div><dt>Cuplikan</dt><dd>Sebelum ringkasan AI tersedia, tampil cuplikan pembuka dari RSS media jika ada.</dd></div>
       </dl>
     </details>
@@ -3423,6 +3424,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     return Math.min(99, Math.round(100 * f + (1 - f) * tp));
   }
   function aiBar() {
+    const nb = $("ai-new"); if (nb) nb.hidden = !aiCanFire;
     const el = $("aibar"); if (!el) return; const n = aiSel.size, pn = Object.keys(aiPend).length;
     el.hidden = !aiCanFire || (!n && !pn);
     if (el.hidden) return;
@@ -3556,6 +3558,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   });
   $("view-news").addEventListener("click", (e) => {
     const a = e.target.closest(".aisel"); if (a) { const id = a.dataset.ai; if (aiSel.has(id)) aiSel.delete(id); else if (aiSel.size < AI_MAX) aiSel.add(id); else setStatus("Maksimal " + AI_MAX + " topik per permintaan.", ""); a.setAttribute("aria-pressed", String(aiSel.has(id))); aiBar(); return; }
+    if (e.target.closest("#ai-new")) {
+      const pool = state.ranked.filter((t) => !aiFor(t) && !aiPend[t.id]).sort((a, b) => b.first - a.first).slice(0, AI_MAX);
+      aiSel.clear(); pool.forEach((t) => aiSel.add(t.id));
+      if (!pool.length) setStatus("Semua topik yang tampil sudah punya ringkasan AI.", ""); renderList(); aiBar(); return;
+    }
     if (e.target.closest("#ai-go")) aiGo();
     if (e.target.closest("#ai-clear")) { aiSel.clear(); renderList(); aiBar(); }
   });
@@ -8716,14 +8723,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     ["Bahan riset, bukan rekomendasi beli atau jual.", "Research material, not a buy or sell recommendation."], ["Bukan rekomendasi investasi.", "Not investment advice."],
     ["Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.", "Ranked by number of outlets covering it, then number of articles, then category (corporate action, regulation, earnings, macro), then newest article. Up to 30 topics."],
     ["Pilih 3, 6, 12 (bawaan), atau 24 jam terakhir. Topik dihitung hanya dari artikel di rentang itu, jadi berita lama tersisih otomatis. Tidak ada edisi final.", "Choose the last 3, 6, 12 (default) or 24 hours. Topics are counted only from articles in that window, so old news drops out automatically. There is no final edition."],
-    ["Poin-poin ditulis Claude dari artikel sumber, hanya untuk topik yang Anda pilih: tekan Ringkasan AI pada topik (maksimal 10), lalu Ringkas dengan AI. Hasilnya muncul sendiri dalam ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.", "Points are written by Claude from the source articles, only for the topics you pick: press AI summary on a topic (max 10), then Summarize with AI. Results appear by themselves in about 2–5 minutes. AI can be wrong; check key figures in the original article."],
+    ["Poin-poin ditulis Claude dari artikel sumber. Otomatis tiap 6 jam (±00.17, 06.17, 12.17, 18.17 WIB, maksimal 8 topik baru per putaran). Manual: tekan Ringkasan AI pada topik atau Pilih yang belum diringkas (maksimal 10), lalu Ringkas dengan AI; hasil muncul ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.", "Points are written by Claude from the source articles. Automatically every 6 hours (about 00:17, 06:17, 12:17, 18:17 WIB, at most 8 new topics per round). Manually: press AI summary on a topic or Select unsummarized (max 10), then Summarize with AI; results appear in about 2–5 minutes. AI can be wrong; check key figures in the original article."],
     ["“Baru” berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.", "“New” means the topic did not exist about an hour earlier. Up/down arrows only show in the 24-hour window."],
     ["How It Works", "Cara Kerja"], ["Arrows and New", "Panah dan Baru"], ["Pasang aplikasi", "Install the app"], ["Di iPhone: ketuk Bagikan, lalu Tambahkan ke Layar Utama.", "On iPhone: tap Share, then Add to Home Screen."],
     // Research
     ["Stock Research", "Riset Saham"], ["Create Research", "Buat Riset"], ["Search ticker or company, e.g. KRAS or Krakatau", "Cari kode atau perusahaan, mis. KRAS atau Krakatau"], ["Search IDX stocks by ticker or company", "Cari saham IDX berdasarkan kode atau perusahaan"],
     ["Trending Stocks", "Saham Trending"], ["Most Mentioned Stocks", "Saham Paling Disebut"], ["My Research List", "Daftar Riset Saya"], ["Research History", "Riwayat Riset"], ["Research History pages", "Halaman Riwayat Riset"], ["Watchlist", "Daftar Pantau"], ["Markets", "Pasar"],
     ["Ratio snapshot", "Ringkasan rasio"], ["Liquidity", "Likuiditas"], ["Leverage", "Solvabilitas"], ["Efficiency & margins", "Efisiensi & margin"], ["Ratios appear after a statement is imported.", "Rasio tampil setelah laporan diimpor."], ["Ratios could not be computed from this statement.", "Rasio tidak bisa dihitung dari laporan ini."], ["Change vs comparative period (pp = percentage points). Ring scale is visual only. Tap any item to open all ratios.", "Perubahan vs periode pembanding (pp = poin persentase). Skala cincin hanya visual. Ketuk item untuk membuka semua rasio."],
-    ["Collapse all", "Lipat semua"], ["Source copy", "Salinan sumber"], ["AI summary", "Ringkasan AI"], ["Re-summarize", "Ringkas ulang"], ["Summarize with AI", "Ringkas dengan AI"], ["Clear selection", "Hapus pilihan"], ["Fullscreen", "Layar penuh"], ["New tab", "Tab baru"], ["Download", "Unduh"], ["Close", "Tutup"], ["Parsed tables", "Tabel hasil baca"], ["Expand all", "Buka semua"], ["Collapse all sub-sections", "Lipat semua subbagian"], ["Expand all sub-sections", "Buka semua subbagian"], ["Search note number or title…", "Cari nomor atau judul catatan…"], ["Search notes", "Cari catatan"], ["No matching notes.", "Tidak ada catatan yang cocok."], ["text", "teks"],
+    ["Collapse all", "Lipat semua"], ["Source copy", "Salinan sumber"], ["AI summary", "Ringkasan AI"], ["Select unsummarized", "Pilih yang belum diringkas"], ["Re-summarize", "Ringkas ulang"], ["Summarize with AI", "Ringkas dengan AI"], ["Clear selection", "Hapus pilihan"], ["Fullscreen", "Layar penuh"], ["New tab", "Tab baru"], ["Download", "Unduh"], ["Close", "Tutup"], ["Parsed tables", "Tabel hasil baca"], ["Expand all", "Buka semua"], ["Collapse all sub-sections", "Lipat semua subbagian"], ["Expand all sub-sections", "Buka semua subbagian"], ["Search note number or title…", "Cari nomor atau judul catatan…"], ["Search notes", "Cari catatan"], ["No matching notes.", "Tidak ada catatan yang cocok."], ["text", "teks"],
     ["Open", "Buka"], ["Open details", "Buka detail"], ["High", "Tertinggi"], ["Low", "Terendah"], ["Prev Close", "Penutupan Sebelumnya"], ["vs previous close", "vs penutupan sebelumnya"], ["Change from previous period", "Perubahan dari periode sebelumnya"],
     ["Slow Growers", "Pertumbuhan Lambat"], ["Stalwarts", "Stalwart"], ["Fast Growers", "Pertumbuhan Cepat"], ["Cyclicals", "Siklikal"], ["Turnarounds", "Pemulihan"], ["Asset Plays", "Aset Terpendam"],
     ["Large, mature, grows slowly; often pays steady dividends.", "Besar, matang, tumbuh lambat; sering membayar dividen stabil."], ["Big, solid companies growing about 10–12% a year.", "Perusahaan besar dan solid yang tumbuh sekitar 10–12% per tahun."], ["Small, aggressive companies growing 20–25% a year.", "Perusahaan kecil dan agresif yang tumbuh 20–25% per tahun."],

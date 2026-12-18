@@ -27,7 +27,7 @@ Alamat: https://rhezadestra.github.io/top30-saham/
 
 ## Ringkasan AI
 
-Ringkasan AI sekarang manual. Di tab News kartu Claude, tiap topik punya tombol **AI summary** (atau **Re-summarize**); pilih sampai 10 topik lalu tekan **Summarize with AI**. Tombol memicu tugas Claude "Destranomic – ringkasan AI berita (dipicu tombol)" dengan pesan `RINGKAS: <id>,<id>… #<waktu>`. Tugas itu membuka artikel sumber topik terpilih saja, menulis 2–4 poin ke `data/ringkasan.json`, mem-push, dan memasang ulang kartu; kartu memantau hasilnya dan menampilkannya sendiri (±2–5 menit). Tugas per jam lama dimatikan.
+Ringkasan AI berjalan otomatis tiap 6 jam (00.17, 06.17, 12.17, 18.17 WIB; model Haiku; maks 8 topik baru per putaran, dipilih `scripts/pick_for_summary.py`) dan juga bisa manual. Di tab News kartu Claude, tiap topik punya tombol **AI summary** (atau **Re-summarize**); pilih sampai 10 topik lalu tekan **Summarize with AI**. Tombol memicu tugas Claude "Destranomic – ringkasan AI berita (dipicu tombol)" dengan pesan `RINGKAS: <id>,<id>… #<waktu>`. Tugas itu membuka artikel sumber topik terpilih saja, menulis 2–4 poin ke `data/ringkasan.json`, mem-push, dan memasang ulang kartu; kartu memantau hasilnya dan menampilkannya sendiri (±2–5 menit). Tugas yang sama melayani keduanya. Tombol **Select unsummarized** memilih otomatis topik terbaru yang belum punya ringkasan. Tugas per jam lama dimatikan.
 
 Format `data/ringkasan.json`:
 
