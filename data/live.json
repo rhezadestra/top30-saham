@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T20:28:24+07:00",
+ "updated": "2026-12-18T20:31:24+07:00",
  "window": {
-  "start": "2026-12-17T20:28:24+07:00",
-  "end": "2026-12-18T20:28:24+07:00",
+  "start": "2026-12-17T20:31:24+07:00",
+  "end": "2026-12-18T20:31:24+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 209
+   "items": 164,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 77
+   "items": 78
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 179
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1126,30 +1129,6 @@
      "time": "2026-12-18T12:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOWt3MU5Qb0YtWkpSVE1hcjVUaGo4M3J6MGFjYVJueldDcDd5NFAyT3VFS1RZbVFtV1IzcmREdTdKa1RPYmFSM3d0YlVyaHl3QTA4ejBtYmgtREZPMnE2anUzVzgwNXdoLTIzY1ZYeUpXRzQyT0FxNjROU1oyRnIzNDZtZ2dLQVN2ZW96cEdUeDlwLVFxc0lXYVVCOVJQRnRN?oc=5",
      "title": "IRSX Raih Pernyataan Efektif OJK, Siap Rights Issue Rp 3,71 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "3a7898f584b0",
-   "title": "Laba Diproyeksi Tumbuh 1.000%, PKPK Buka Peluang Bagi Dividen",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PKPK"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T20:30:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOY1o4OGdnWUdnMGpmWUJLODdPWWdLaVgxbjI5LWhfLVJiY2t6MmtfeGNkbE9IMkR3M29kSVlQa0VVWHFlbDhyRTZCcXRIX0xZNFdQWG5UMVlTQ2N2OXljbXl1aWZ5S3o4UGhOU082OTMzRFJpZ1ZpT1pSR0VVT2JscTBleHIzNERIVnJUYTJlZDdSMlBQMEZuYTdkZm9KdGRBSUctNno2a2d2ZXoxbHpB?oc=5",
-     "title": "Laba Diproyeksi Tumbuh 1.000%, PKPK Buka Peluang Bagi Dividen"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-17T22:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTDBBdmRuN2R4cWFtRk1jZGh5aTQ4ZDR4N29KM2hzVmpfR2h6OUZ2cWVxck4ybER1N0NXbWo3ZEVYRk1KeFpLLXB2QjB6ejlfaENCTnd6QmtvLWRjaS1RTEhaRjV4akRpX0dPb253Sm40NWFLRlI1Mm56TUlycm1vSUk2Z3N0ZW9uRXpwWEs5cXllaUtrRW9YYnp0QTI0Zw?oc=5",
-     "title": "PKPK Menutup 2026 dengan Laba Meroket 1.000%, Dividen Mulai Dikaji"
     }
    ]
   },
@@ -2621,6 +2600,24 @@
      "time": "2026-12-18T05:01:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVzd2cUhQVkpIQVdWM0xybWp1UXNYMzFLU080R0JoX1B3Tnlzd2E2bldia3l1clFnVGpnQ01ENVZRaXFhcnRpMmUtSkxOWElhN29ORVF0MFN4RTBFd0VnT2xSbWFremhyUlB4VXMzelpWNUxobWR2cGVyblUzZElfQ2xnRHktMWVxNEdXeGtjUVpuT2QxMl9CSTdodmZrTlhKeXE0akZTTUNYZncz?oc=5",
      "title": "BERITA POPULER: Konglo Panen Dividen AADI hingga Sikap Boy Thohir soal MSCI"
+    }
+   ]
+  },
+  {
+   "id": "1eaf40006b2f",
+   "title": "PKPK Menutup 2026 dengan Laba Meroket 1.000%, Dividen Mulai Dikaji",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PKPK"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-17T22:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTDBBdmRuN2R4cWFtRk1jZGh5aTQ4ZDR4N29KM2hzVmpfR2h6OUZ2cWVxck4ybER1N0NXbWo3ZEVYRk1KeFpLLXB2QjB6ejlfaENCTnd6QmtvLWRjaS1RTEhaRjV4akRpX0dPb253Sm40NWFLRlI1Mm56TUlycm1vSUk2Z3N0ZW9uRXpwWEs5cXllaUtrRW9YYnp0QTI0Zw?oc=5",
+     "title": "PKPK Menutup 2026 dengan Laba Meroket 1.000%, Dividen Mulai Dikaji"
     }
    ]
   },
