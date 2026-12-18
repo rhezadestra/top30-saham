@@ -2118,6 +2118,8 @@ button.ow-tk { cursor: pointer; }
 /* CALK & rasio */
 .fd-notes { display: grid; gap: 12px; padding: 14px 20px 8px; }
 .fd-note { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ow-line); background: var(--ow-glass); transition: border-color .15s, background .15s; }
+.fd-note.fd-flash { animation: fdflash 1.5s ease-out; }
+@keyframes fdflash { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 60%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .fd-note:hover, .fd-note.on { border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--ow-line)); background: var(--ow-glass-h); }
 .fd-note:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .fd-nn { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font: 800 18px var(--font-kpi); color: var(--surface); background: var(--ow-grad); box-shadow: var(--ow-glow); }
@@ -7827,7 +7829,10 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       if (e.target.closest("[data-fd-close]")) { fsr.job = null; $("fd-imp").hidden = true; return; }
       const D = fsrD();
       const nb = e.target.closest("[data-fd-note]"); if (nb && D && !D.notes[nb.dataset.fdNote]) { e.stopPropagation(); toast("Catatan " + nb.dataset.fdNote + " tidak ditemukan di laporan ini."); return; }
-      if (nb && D) { e.stopPropagation(); fsr.tab = "calk"; fsr.sel = { t: "note", n: nb.dataset.fdNote }; fsrSave(); fsrRender(); if (matchMedia("(max-width: 1023px)").matches) $("fd-det").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (nb && D) { e.stopPropagation(); const nn = nb.dataset.fdNote, N0 = D.notes[nn]; fsr.tab = "calk"; fsr.sel = { t: "note", n: nn }; fsr.q = ""; if (N0 && N0.parent && fsr.col) fsr.col.delete(N0.parent); fsrSave(); fsrRender();
+        const card = document.querySelector('#fd-left .fd-note[data-fd-sel-note="' + (window.CSS && CSS.escape ? CSS.escape(nn) : nn) + '"]');
+        if (card) { card.classList.add("fd-flash"); setTimeout(() => card.classList.remove("fd-flash"), 1600); }
+        if (matchMedia("(max-width: 1023px)").matches) $("fd-det").scrollIntoView({ behavior: "smooth", block: "start" }); else if (card) card.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       const cp = e.target.closest("[data-fd-copy]"); if (cp) { const t = cp.dataset.fdCopy; if (!t) return; try { navigator.clipboard.writeText(t).then(() => toast("Angka disalin: " + t), () => toast(t)); } catch (er) { toast(t); } return; }
       if (e.target.closest("[data-fd-del]") && D) { if (!fsr.delAsk) { fsr.delAsk = true; toast("Tekan Hapus impor sekali lagi untuk menghapus " + D.tk + " " + fsrDLabel(D.date) + " dari browser ini."); setTimeout(() => { fsr.delAsk = false; }, 5000); return; } fsr.delAsk = false; const loc = fsrLocalRead(); delete loc[D.id]; try { localStorage.setItem(FSR_LIBKEY, JSON.stringify(loc)); } catch (er) {} fsr.st = "idle"; fsr.lib = {}; fsr.id = null; fsrLoad(); return; }
       const sg = e.target.closest("[data-fd-sug]"); if (sg && D && fsr.sel && fsr.sel.t === "row") { const r = D.st[fsr.sel.s].rows[fsr.sel.i]; if (!r) return; const n = r.sug && r.sug.n; fsrSugSet(D, fsr.sel.s, fsr.sel.i, sg.dataset.fdSug === "ok" ? n : "-"); toast(sg.dataset.fdSug === "ok" ? "Tautan ke Catatan " + n + " dikonfirmasi." : "Saran ditolak."); return fsrRender(); }
