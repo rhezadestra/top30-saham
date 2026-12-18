@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T18:35:56+07:00",
+ "updated": "2026-12-18T18:38:56+07:00",
  "window": {
-  "start": "2026-12-17T18:35:56+07:00",
-  "end": "2026-12-18T18:35:56+07:00",
+  "start": "2026-12-17T18:38:56+07:00",
+  "end": "2026-12-18T18:38:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -48,19 +48,19 @@
    "items": 100
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 72,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
-   "items": 90
+   "items": 89
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 164,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1434,30 +1434,6 @@
    ]
   },
   {
-   "id": "c4b746da3ce4",
-   "title": "Dua Kontrak Jumbo Jadi Andalan Pertumbuhan DEWA di 2027, Cek Rekomendasi Analis",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "DEWA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T18:37:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRS1nWFdXNkd0NTY1VVpET1hFZ1Zvc2ZfRWRWdUdpWHBjb2RDN1BiWXYzcmdwd3ZqMXExTjhtTm1zUjJzbkY0eXVNLUlyMWdPdGZzNy03d19Oam1BcDFrZV9jVFZLaEQzamF4el9Xak12UHNLMHVYbHpzd3U5VFNfYnV1ZEphMWxNVHVFemdIMG9jVmN4ZHk1N1Jja3NmMmRNc1IxOWdiUG5TaTBvOWtvSEFhVVLSAawBQVVfeXFMTkk1ZkdIM1ByQ3hrXzlORUJrTVdTUXRsUml0dnhvSVNfektwNk5kS29ZQTlwbWVXbVpQYlkyWWpVbWl5bktSV21TVXpydjh6Q0ZScWVib3otTTN1V2Y3MThhVVlSNUxBVjBXak14aERCeDBiWWhCNTZKdEZ0c1Y0VzRQbzF4Ung4UlBraTRsWkNHdFBsZmJiNDg4d2Q1ckpzMXFCaWNZTUd3MkpYSA?oc=5",
-     "title": "Dua Kontrak Jumbo Jadi Andalan Pertumbuhan DEWA di 2027, Cek Rekomendasi Analis"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T08:35:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVDFkekxnX1h1NFBiRzFEeV9oUFdoMDQzRGs5VHZuZ2xwMEJUd1Q0YzNvVXlPUTl1VnZRTldHS0lrZ3pEYkVGRGZ3MEZTcnpaUzNXR2xLcG5tZmhKOTNWRnU3SmZXbWRGUFlWSE1hODVZcG5kZk11eExDRlZKNlg4T3NodS1KUkRLemNhNlcyZFJyOWlHb1ZzR2lYaw?oc=5",
-     "title": "Garap Kontrak Baru, DEWA Siapkan Capex Rp 2,6 Triliun Pada 2027"
-    }
-   ]
-  },
-  {
    "id": "5e0130e27702",
    "title": "Erajaya (ERAA) Gaet Investor Baru untuk Ekspansi Erablue, Target 1.000 Gerai",
    "category": "Aksi korporasi",
@@ -2092,6 +2068,24 @@
      "time": "2026-12-18T09:28:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVUNrM2t1dDNkZ0ZEYmRHdklvZUpWWS1aS3ZfUUNWeXB2bWtxVUxYTHRURElvVG8xWkFNY2ZlTzlDQ3RzaHFFMkNjOS1WdVVIVTlGS25hdzhQLTB2VTJCcDVsSmJDTWZGYTd6QmREdktnb1h1dENLUlNuV2dMQUh3Y2JJdllMMUtRbjJlT2lqWkhEb3otVVR5ZGp3?oc=5",
      "title": "Dua Emiten Masuki Cum Date Dividen Hari Ini, Yield hingga 4,16%"
+    }
+   ]
+  },
+  {
+   "id": "a8601f3a006c",
+   "title": "Garap Kontrak Baru, DEWA Siapkan Capex Rp 2,6 Triliun Pada 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "DEWA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T08:35:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVDFkekxnX1h1NFBiRzFEeV9oUFdoMDQzRGs5VHZuZ2xwMEJUd1Q0YzNvVXlPUTl1VnZRTldHS0lrZ3pEYkVGRGZ3MEZTcnpaUzNXR2xLcG5tZmhKOTNWRnU3SmZXbWRGUFlWSE1hODVZcG5kZk11eExDRlZKNlg4T3NodS1KUkRLemNhNlcyZFJyOWlHb1ZzR2lYaw?oc=5",
+     "title": "Garap Kontrak Baru, DEWA Siapkan Capex Rp 2,6 Triliun Pada 2027"
     }
    ]
   },
