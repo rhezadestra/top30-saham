@@ -2265,7 +2265,7 @@ button.fd-nt.pol:hover { background: color-mix(in srgb, var(--accent-blue) 16%, 
 .fd-nt.ih { opacity: .62; outline: 1px dashed color-mix(in srgb, var(--navy) 30%, transparent); outline-offset: -1px; }
 @media (min-width: 1024px) {
   .fd-grid { grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
-  .fd-right { position: sticky; top: 84px; }
+  .fd-right { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 4px; }
 }
 @media (min-width: 600px) and (max-width: 1199px) { .fd-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 599px) {
