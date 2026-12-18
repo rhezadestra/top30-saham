@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T13:44:09+07:00",
+ "updated": "2026-12-18T13:47:09+07:00",
  "window": {
-  "start": "2026-12-17T13:44:09+07:00",
-  "end": "2026-12-18T13:44:09+07:00",
+  "start": "2026-12-17T13:47:09+07:00",
+  "end": "2026-12-18T13:47:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 211
+   "items": 209
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 117
+   "items": 84,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 173
+   "items": 174
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2737,6 +2740,40 @@
    ]
   },
   {
+   "id": "74d871d3a3dc",
+   "title": "Martina Berto (MBTO) Bidik Penjualan Rp598 Miliar pada 2027, Naik 20 Persen",
+   "category": "Kinerja",
+   "tickers": [
+    "MBTO"
+   ],
+   "summary": "PT Martina Berto Tbk (MBTO) menargetkan penjualan bersih (net sales) sebesar Rp598 miliar pada 2027. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T13:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/martina-berto-mbto-bidik-penjualan-rp598-miliar-pada-2027-naik-20-persen",
+     "title": "Martina Berto (MBTO) Bidik Penjualan Rp598 Miliar pada 2027, Naik 20 Persen"
+    }
+   ]
+  },
+  {
+   "id": "ff8f629838aa",
+   "title": "Kasus Korupsi Asuransi Pelni-Jasindo Rugikan Negara Rp15,6 Miliar, Sidang Digelar 7 Januari 2027",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Kasus Korupsi Asuransi Pelni-Jasindo Rugikan Negara Rp15,6 Miliar, Sidang Digelar 7 Januari 2027. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T13:45:00+07:00",
+     "url": "https://www.idxchannel.com/news/kasus-korupsi-asuransi-pelni-jasindo-rugikan-negara-rp156-miliar-sidang-digelar-7-januari-2027",
+     "title": "Kasus Korupsi Asuransi Pelni-Jasindo Rugikan Negara Rp15,6 Miliar, Sidang Digelar 7 Januari 2027"
+    }
+   ]
+  },
+  {
    "id": "82d8318298bb",
    "title": "Saham BBCA Kembali Menarik Arus Modal Asing",
    "category": "Kinerja",
@@ -3172,6 +3209,22 @@
      "time": "2026-12-17T14:01:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE11TFJfUGlWekNsbUhWbkJ5d1pOczk3VGhnZUJyWDBpcmc4YkZOZUNpelZFc3ByTVJ1LTlETlhwUTBUVnpLc1dQWDN4Y3g1TGJsQTRCcEl0TmlkMUhlNHJDZU1xeDVvZkVQVzFMaw?oc=5",
      "title": "Uji Performa BBRI dan BBCA"
+    }
+   ]
+  },
+  {
+   "id": "c79cbf8ee395",
+   "title": "Saham Big Caps Ini Dilepas Asing",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-18T13:42:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9XME5RbXl1S1d5Vm1Bdndld1ZrbDFlVDdqUDVTNHBTbHFBU0lBWFljcGpieEVoS1ZQRnpVQzc0S0hCckJhNmc0ZmI4bWFBSmFtQkVCNEZQbDVYeW1XWWtmeFpUclFIdThMWVlmRHpiZFRiUWZs?oc=5",
+     "title": "Saham Big Caps Ini Dilepas Asing"
     }
    ]
   },
@@ -4182,54 +4235,6 @@
      "time": "2026-12-17T18:42:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaW5senI4ckxQVUEtY1FqWnhINzBPOFgtcml5Y0Z6UVhIUldjWUx3azZfWVVqWkZpbzRMZExINmd5NVVGdUVtTG5LNHdsQ2JKcnJhQUhlZWNuaXIyR2dPcV9jYnRlem9ZaXg2VnM5YWxmbjBZZ3FpVFVwQTdZVWMyZElIM0tDbGpPNnZoOGdGOXowbmd2V2Rra3JfNUUtYU1hMmFrb1c0RzY2XzQyTzF5cjZZaWRIMFnSAbABQVVfeXFMTUprM3lRTHpPTWJyNzVuMnd0TUNQVjJJNGYza3o4YXJ5b1pYeGVnSGpaUnlmWTM2RWpNMjNhaEVPaGtPd2xTRmhuMldvU0NScENKTUJFdmZZOVF4UnhlZzRGMGp3TjBqM1BpT3lHV0RuNmhvZlc3alZuUVczak8zZGkyRTRlTU5MU210eHpnMThXY0JGUFR0Y3M5WGtmSkZKbW0ySUNLcUJvNXlfQ1JHWmk?oc=5",
      "title": "LPEI Salurkan Pembiayaan Ekspor Rp 34,05 Triliun, Serap Potensi 369.000 Tenaga Kerja"
-    }
-   ]
-  },
-  {
-   "id": "37e38e5fafc6",
-   "title": "Sinyal The Fed Dorong Indeks Dolar ke 106, Dolar AS Jadi Jangkar Likuiditas Valas",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T18:40:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdm1xaEc0emtfblg5SGstZkU2VU5LWDBwaXpkOWJqODRTM0FtWF9ISEhFejRhSXl6aEI3Znh6Wmo0QnVyOUphYVNOckphUHFGdUFhbDdwU3AwMnFXYlpxYzRYYl8zWEx4SkUxcjNENTBZeVpqTm0zbzktSE5EUmFUcm1hM1p6QTZRMUNDYUtEbTJUcHUzdEl6OEtHSzA0Rm03bDlIWmNSNWFUdEJuN3RKY3FPejh6RUXSAa8BQVVfeXFMTjJmajNyeXEtZGdoenFVcUQ5a0x6bmR5bktIeUV1U2lkRHI2MEkzUmFva054ZzJWQk1Pc2psdzJjUnVxa1hBTnJxdzZidm9haThReUN4dzBwTG15a1d1OGNOZERsLVBjYVU1Mmk1X1pkbHRmWUw4dmg5S1Rma2RRbWxZQ2FpbWJVWkp3Ykk0azdoblNtRlQzSXZ1bF95eGFsQ1BVbF9NR1ZiN0V3aFhiTQ?oc=5",
-     "title": "Sinyal The Fed Dorong Indeks Dolar ke 106, Dolar AS Jadi Jangkar Likuiditas Valas"
-    }
-   ]
-  },
-  {
-   "id": "ad66f1a850ec",
-   "title": "Scam Merajalela, Uang Korban Pindah Rekening dalam Hitungan Detik",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "OJK laporkan 780.706 laporan penipuan sejak 2024. Dana terblokir mencapai Rp950,98 miliar. Kecepatan penanganan jadi kunci penyelamatan dana korban.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T18:35:43+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217174942-17-795185/scam-merajalela-uang-korban-pindah-rekening-dalam-hitungan-detik",
-     "title": "Scam Merajalela, Uang Korban Pindah Rekening dalam Hitungan Detik"
-    }
-   ]
-  },
-  {
-   "id": "8ca07d9805d7",
-   "title": "Bank Dunia: Penduduk RI 64,1% di Bawah Garis Kemiskinan, Bappenas: Kejar Standar UMIC",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T18:28:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMVhSLUkwam9Xem83WFpiRXJ6X2w4LVQyOGd3elZHb0ZQZm90OGRIdnFIRnpFUnN6dnEyNURiV3p0a3VucUNFRkJqb2I5UktHMXdXamdZczJrcm1PTnhrUGRuOERDMktCQ2lJYVkydGF0TFp0bUVHV3RWSXhpTktlQ1pfXzl2WjZ5VzA4T3NES05rUDJ1bXhTUUpzUVdKc21OYnFhS0pmZ1B6TzZaTFA1amFNZTQ5Z9IBrwFBVV95cUxPeXNfSTVpUGVNLWh1TGlub0pSNlk2TTNOZEhBeUNFRFVQYlZzY1ZUaEZkWEVxQmhRUkpQbzBvblpPem12QVhfYXVOVjllRGZib2VQWnduak5WbGcwYUJlcEM2RVNtcWQyWV9hMmswd2pGbjBxVXBWa3JpeGc1VlR1S2FoaUxWd2ljVWxMcEFXMzF1enpmU0V2UjQ3MTJ6cUtfal9RRXZ2MUxuYkxMVFlv?oc=5",
-     "title": "Bank Dunia: Penduduk RI 64,1% di Bawah Garis Kemiskinan, Bappenas: Kejar Standar UMIC"
     }
    ]
   }
