@@ -167,10 +167,10 @@
   // Tabel multi-kolom (mis. informasi segmen): sel angka berjejer dengan jarak kolom, tanpa teks di antaranya
   const FSR_FMT = /^\(?-?\d{1,3}(\.\d{3})+(,\d+)?\s*\)?$|^\(?-?\d+,\d+\s*\)?$/;
   function fsrMatCells(l, p) {
-    const lim = p.w * 0.86, its = l.its.filter((i) => i.x > 150 && i.x + i.w / 2 < lim), isc = (i) => { const z = i.s.trim(); return FSR_NUMRE.test(z) || z === "-" || z === ")"; };
+    const lim = p.w * 0.86, its = l.its.filter((i) => i.x > 150 && i.x + i.w / 2 < lim), isc = (i) => { const z = i.s.trim(); return FSR_NUMRE.test(z) || /^[-–—]{1,3}$/.test(z) || z === ")"; };
     const a = its.findIndex(isc); if (a < 0) return null; let b = its.length - 1; while (b > a && !isc(its[b])) b--;
     const mid = its.slice(a, b + 1); if (mid.some((i) => !isc(i))) return null;
-    const cells = []; mid.forEach((i) => { const z = i.s.trim(); if (z === ")") { if (cells.length) cells[cells.length - 1].s += ")"; return; } cells.push({ s: z, r: i.x + i.w, x: i.x }); });
+    const cells = []; mid.forEach((i) => { let z = i.s.trim(); if (z === ")") { if (cells.length) cells[cells.length - 1].s += ")"; return; } if (/^[-–—]{2,3}$/.test(z)) z = "-"; cells.push({ s: z, r: i.x + i.w, x: i.x }); });
     if (cells.length < 3 || !cells.some((c) => FSR_FMT.test(c.s))) return null;
     return { cells, x0: mid[0].x, x1: mid[mid.length - 1].x + mid[mid.length - 1].w };
   }
@@ -186,14 +186,15 @@
         let mc = fsrMatCells(l, p);
         if (mc && T && l.y - T.last <= 40 && mc.cells.every((c) => T.anc.some((a) => Math.abs(a - c.r) <= 30))) { /* baris lanjutan tabel yang sama */ } else if (mc) {
           // tabel baru: wajib punya judul kolom di atasnya, jumlah judul = jumlah kolom angka; kalau tidak, biarkan dibaca seperti biasa
-          T = null; const hdr = []; for (let k = li - 1, gy = l.y; k >= 0 && hdr.length < 6; k--) { const q = LS[k]; if (gy - q.y > 24 || q.y < 125 || q.its.some((i) => i.x <= 150 || FSR_FMT.test(i.s.trim()))) break; hdr.unshift(k); gy = q.y; }
+          T = null; const hdr = [], lab = []; for (let k = li - 1, gy = l.y, sk = 0; k >= 0 && hdr.length < 6; k--) { const q = LS[k]; if (gy - q.y > 24 || q.y < 125 || q.its.some((i) => FSR_FMT.test(i.s.trim()))) break; if (q.its.some((i) => i.x <= 150)) { if (++sk > 2 || hdr.length) break; lab.unshift(k); gy = q.y; continue; } hdr.unshift(k); gy = q.y; }
           const capK = hdr.find((k) => /(19|20)\d\d/.test(fsrTxt(LS[k]))), hl = hdr.filter((k) => k !== capK).map((k) => LS[k]), anc = mc.cells.map((c) => c.r);
           const cols = anc.map((a, k) => { const its = []; hl.forEach((q) => q.its.forEach((i) => { const c = i.x + i.w / 2; if (Math.abs(c - (a - 30)) < 36 && anc.every((b, m) => m === k || Math.abs(c - (a - 30)) <= Math.abs(c - (b - 30)))) its.push({ y: q.y, x: i.x, s: i.s.trim() }); })); const raw = its.sort((x, y) => x.y - y.y || x.x - y.x).map((i) => i.s).join(" ").replace(/\s+/g, " ").trim(); return raw.includes("/") && raw.split("/")[0].trim() ? raw.split("/")[0].trim() : raw; });
           if (!hl.length || cols.some((c) => !c)) mc = null;
           else {
             const capT = capK != null ? fsrTxt(LS[capK]) : "";
-            T = { cap: capT ? capT.split(" / ")[0].replace(/\s+/g, " ").trim() + (/lanjutan/i.test(capT) ? " (lanjutan)" : "") : "", anc, cols, rows: [], last: l.y, page: pn, y: l.y }; tbs.push(T);
+            T = { cap: capT ? capT.split(/\s*\/\s+/)[0].replace(/\s*\/$/, "").replace(/\s+/g, " ").trim() + (/lanjutan/i.test(capT) ? " (lanjutan)" : "") : "", anc, cols, rows: [], last: l.y, page: pn, y: l.y }; tbs.push(T);
             hdr.forEach((k) => { const z = txk.indexOf(pn + ":" + k); if (z >= 0) { tx.splice(z, 1); txk.splice(z, 1); } });
+            if (hdr.length) lab.forEach((k) => { const q = LS[k], lt = fsrJoin(q.its.filter((i) => i.x < p.w * 0.5)); if (lt) T.rows.push({ label: lt, v: [], head: true, page: pn, y: q.y }); const z = txk.indexOf(pn + ":" + k); if (z >= 0) { tx.splice(z, 1); txk.splice(z, 1); } });
           }
         }
         if (mc && T) {
@@ -203,7 +204,7 @@
           T.rows.push({ label: lb, v: vals, raw: raws, page: pn, y: l.y }); T.last = l.y; return;
         }
         if (T) {
-          if (l.y - T.last < 22 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && i.x > 150) && (l.its.some((i) => i.x <= 150) || !l.its.some((i) => i.x < p.w * 0.72))) {
+          if (l.y - T.last < 30 && !l.its.some((i) => FSR_NUMRE.test(i.s.trim()) && i.x > 150) && (l.its.some((i) => i.x <= 150) || !l.its.some((i) => i.x < p.w * 0.72))) {
             const tt = fsrJoin(l.its.filter((i) => i.x < p.w * 0.5)); T.last = l.y; if (!tt) return;
             const pv = T.rows[T.rows.length - 1]; if (pv && pv.head && l.y - pv.y < 14) pv.label += " " + tt; else T.rows.push({ label: tt, v: [], head: true, page: pn, y: l.y }); T.rows[T.rows.length - 1].y = l.y; return;
           }
