@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T14:18:02+07:00",
+ "updated": "2026-12-18T14:21:02+07:00",
  "window": {
-  "start": "2026-12-17T14:18:02+07:00",
-  "end": "2026-12-18T14:18:02+07:00",
+  "start": "2026-12-17T14:21:02+07:00",
+  "end": "2026-12-18T14:21:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 209
+   "items": 143,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 108
+   "items": 73,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1889,28 +1895,6 @@
    ]
   },
   {
-   "id": "f0fb1aab6d5e",
-   "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Ekonom Universitas Airlangga, Rahma Gafmi menilai kenaikan suku bunga acuan Bank Indonesia (BI Rate) sebesar 6,25% merupakan langkah pengetatan.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T14:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130973/bi-rate-naik-lagi-ini-7-dampaknya-bagi-keuangan-gen-z",
-     "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T14:30:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNN0djVlk4VXVsZkdjT2ZDWFJjSDlJYjhUQVNsM1lmcEV6blRtWURJT0ZrOWRmV0lmUi1lMXEzY3kxT0N3VS1lSzNDRERmU2RBNUt2YVBjdUNiTHMwc1hpano1VDQyVzctUmV0RWxIU3NSdzc2YWdRUC1JeXI0M2hoVTdPLU9NWU5fSVZ0UU54NUpPeThTcUVyWEhYNWdUeVZTdXRNM0V4UWVfU2M?oc=5",
-     "title": "BI Rate Naik Lagi, Ini 7 Dampaknya bagi Keuangan Gen Z - Gaya Hidup"
-    }
-   ]
-  },
-  {
    "id": "d5139ffb528c",
    "title": "Likuiditas Investor Tersedot SBN & SRBI, Obligasi Korporasi Hadapi Tantangan di 2027",
    "category": "Aksi korporasi",
@@ -2695,18 +2679,20 @@
    ]
   },
   {
-   "id": "7d77f380a10a",
-   "title": "Industri Aset Digital Masuki Babak Baru, OJK Siapkan 121 Rencana Aksi",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "id": "b59bfb59c2d2",
+   "title": "Siasat Garuda (GIAA) Hadapi Kenaikan Harga Bahan Bakar",
+   "category": "Kinerja",
+   "tickers": [
+    "GIAA"
+   ],
+   "summary": "GIAA menyiapkan tiga strategi utama untuk memperkuat fundamental keuangan seiring rencana ekspansi kapasitas penerbangan pada 2027.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-17T14:18:23+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeEpjanNQM2xTZUJxWXZQVGVuaVU4ZTViM0FrN0gzcC1mWlZOTlk3cXNqMW9DYmVqZDA4eEJMT09IeEU5dUhhNjQ5WnZmTkJfVXJZbFVsNHgxS2NJQ2RnWmN6cWtWVENfSkZOOFB5bGNrYWFITzFxbVNXVWFMYUo3NDgtSmZ6SDFNalVoVlRRUmIyRnlNcmtJM1duMHBWTW1IeEVxOGVQSdIBnwFBVV95cUxQUnZKU01SMTM5bjBhX1F3WnlhN1NiSExfQU5kZ1R5V3hXWnpxZnZVd2ZYaWlSeDVpSkN2dHpFUXM1U1ZNMU1TQ0YyNElwcnhyU2hnWXF6V3gySm9pN0luOGdPVnd4ai13MTZwRmw1aWs5cjUxdlhvU204YWhQY0J4Nzl0U2pKN1JhS0dvYmpPMUtjbFlXM1RwMmNSdjJCSFk?oc=5",
-     "title": "Industri Aset Digital Masuki Babak Baru, OJK Siapkan 121 Rencana Aksi"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T14:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131076/siasat-garuda-giaa-hadapi-kenaikan-harga-bahan-bakar",
+     "title": "Siasat Garuda (GIAA) Hadapi Kenaikan Harga Bahan Bakar"
     }
    ]
   },
@@ -4205,6 +4191,22 @@
      "time": "2026-12-17T18:42:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaW5senI4ckxQVUEtY1FqWnhINzBPOFgtcml5Y0Z6UVhIUldjWUx3azZfWVVqWkZpbzRMZExINmd5NVVGdUVtTG5LNHdsQ2JKcnJhQUhlZWNuaXIyR2dPcV9jYnRlem9ZaXg2VnM5YWxmbjBZZ3FpVFVwQTdZVWMyZElIM0tDbGpPNnZoOGdGOXowbmd2V2Rra3JfNUUtYU1hMmFrb1c0RzY2XzQyTzF5cjZZaWRIMFnSAbABQVVfeXFMTUprM3lRTHpPTWJyNzVuMnd0TUNQVjJJNGYza3o4YXJ5b1pYeGVnSGpaUnlmWTM2RWpNMjNhaEVPaGtPd2xTRmhuMldvU0NScENKTUJFdmZZOVF4UnhlZzRGMGp3TjBqM1BpT3lHV0RuNmhvZlc3alZuUVczak8zZGkyRTRlTU5MU210eHpnMThXY0JGUFR0Y3M5WGtmSkZKbW0ySUNLcUJvNXlfQ1JHWmk?oc=5",
      "title": "LPEI Salurkan Pembiayaan Ekspor Rp 34,05 Triliun, Serap Potensi 369.000 Tenaga Kerja"
+    }
+   ]
+  },
+  {
+   "id": "37e38e5fafc6",
+   "title": "Sinyal The Fed Dorong Indeks Dolar ke 106, Dolar AS Jadi Jangkar Likuiditas Valas",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T18:40:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdm1xaEc0emtfblg5SGstZkU2VU5LWDBwaXpkOWJqODRTM0FtWF9ISEhFejRhSXl6aEI3Znh6Wmo0QnVyOUphYVNOckphUHFGdUFhbDdwU3AwMnFXYlpxYzRYYl8zWEx4SkUxcjNENTBZeVpqTm0zbzktSE5EUmFUcm1hM1p6QTZRMUNDYUtEbTJUcHUzdEl6OEtHSzA0Rm03bDlIWmNSNWFUdEJuN3RKY3FPejh6RUXSAa8BQVVfeXFMTjJmajNyeXEtZGdoenFVcUQ5a0x6bmR5bktIeUV1U2lkRHI2MEkzUmFva054ZzJWQk1Pc2psdzJjUnVxa1hBTnJxdzZidm9haThReUN4dzBwTG15a1d1OGNOZERsLVBjYVU1Mmk1X1pkbHRmWUw4dmg5S1Rma2RRbWxZQ2FpbWJVWkp3Ykk0azdoblNtRlQzSXZ1bF95eGFsQ1BVbF9NR1ZiN0V3aFhiTQ?oc=5",
+     "title": "Sinyal The Fed Dorong Indeks Dolar ke 106, Dolar AS Jadi Jangkar Likuiditas Valas"
     }
    ]
   }
