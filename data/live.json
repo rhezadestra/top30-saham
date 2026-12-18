@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T18:38:56+07:00",
+ "updated": "2026-12-18T18:41:56+07:00",
  "window": {
-  "start": "2026-12-17T18:38:56+07:00",
-  "end": "2026-12-18T18:38:56+07:00",
+  "start": "2026-12-17T18:41:56+07:00",
+  "end": "2026-12-18T18:41:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 220
+   "items": 161,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,14 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
-  },
-  "Investor.id": {
-   "via": "google",
-   "items": 164,
+   "items": 68,
    "errors": [
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
+  },
+  "Investor.id": {
+   "via": "google",
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3171,6 +3174,22 @@
    ]
   },
   {
+   "id": "0332c9646f8a",
+   "title": "Danantara Tutup 512 Perusahaan BUMN, Potensi Untung Rp22 Triliun",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T18:36:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWFI1d0xFZDZyakZFcWthZlg4NDhtT0J5WV9MYzRHbDllVXhuSVdnM1JYb2RGc3dXeGtFejM2MFU5bzdtbFZfV1I2b1djZHg0ZHMtR3Y1aEFfTURieVNtLV95TE1oLXZfZF8zWDVITmtQQkdkTUxlN1hPUktpVFlpU2Yxcm8xMWo2bmMyZk82S3A1TFJwazd5UU1sNmwtNzN0d05nR3J2S3FDdGpxUDJiTFN1eVllZw?oc=5",
+     "title": "Danantara Tutup 512 Perusahaan BUMN, Potensi Untung Rp22 Triliun"
+    }
+   ]
+  },
+  {
    "id": "d8655ecc0030",
    "title": "Kejagung Tetapkan Tiga Tersangka Baru Kasus Korupsi Nikel di Sultra",
    "category": "Makro",
@@ -4241,22 +4260,6 @@
      "time": "2026-12-18T06:50:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTkRZdnJFQlNDZWNYTllDU3kxdW1Id3RaMVNTOXlYTUlrQWFmVk5fTzJaa002bkNoM1FuNVlNRlVQR3E1UGRVdkdQWGl3OEVGRVFXM0N6SDVGTkxLUWV3ZnZ6Q2tIZDhuMF8zR0hNUVlxNGJRRkZaZHpqNk1IUlgzUE5tVHJXWXRqeGRndkRiVEstWEt0S25yTEoxQjFuaGtQ?oc=5",
      "title": "Potensi Cuan Jumat, 18 Desember 2026 dari Saham ASLI, RATU, dan MBMA"
-    }
-   ]
-  },
-  {
-   "id": "e9e1710472b2",
-   "title": "Sejak 2020, Pembiayaan Ekspor LPEI Tembus Rp50,5 Triliun",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T06:29:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTHc4d1MxZ3RYRGZsT041X0lEWmpQeWQxemNReVR0Tzlwc3VqaTdVZk9lcjVrXzRiOFdsUEZwcDBEVjBzc2ZFVF9pWFZwdHdHRXhjZ3NVZ1dDYy0wT2RoVXlOT2JaNlJQMWRWZnJucld0SUU5WEhfZVRmdWtDR0JEV0V2M0R6TkhTT1hLWG80LVRHLWs?oc=5",
-     "title": "Sejak 2020, Pembiayaan Ekspor LPEI Tembus Rp50,5 Triliun"
     }
    ]
   }
