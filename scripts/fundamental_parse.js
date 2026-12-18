@@ -263,6 +263,17 @@
       p.items = out.filter((o) => o.s !== "");
     });
   }
+  // Salinan sumber CALK: semua teks tiap halaman CALK dengan posisi aslinya (tanpa kop dan nomor halaman yang berulang)
+  function fsrSrcPack(pages) {
+    const out = {}, r1 = (x) => Math.round(x * 10) / 10;
+    pages.forEach((p) => {
+      if (p.kind !== "calk") return;
+      let hc = 125; p.items.forEach((i) => { if (i.y < 240 && /^\((Disajikan|Dinyatakan|Expressed|Stated|Presented)/i.test(i.s.trim())) hc = Math.max(hc, i.y + 4); });
+      const its = p.items.filter((i) => i.y > hc && i.y < p.h - 58).map((i) => [i.s, r1(i.x), r1(i.y), r1(i.w), r1(i.f || 0)]);
+      if (its.length) out[p.n] = { w: r1(p.w), h: r1(p.h), i: its };
+    });
+    return out;
+  }
   function fsrParse(pages, file) {
     fsrGlue(pages);
     const loc = fsrLocale(pages);
@@ -285,7 +296,8 @@
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
     const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 170).map(fsrTxt).join(" ")).join(" ");
     const span = /(Sembilan|Nine)\W{0,4}(Bulan|Months?)/i.test(lrHead) ? "9 bulan" : /(Enam|Six)\W{0,4}(Bulan|Months?)/i.test(lrHead) ? "6 bulan" : /(Tiga|Three)\W{0,4}(Bulan|Months?)/i.test(lrHead) ? "3 bulan" : /Tahun|Years? Ended|Twelve[- ]Months?/i.test(lrHead) ? "12 bulan" : "";
-    return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file, eng: (() => { const e = { neraca: [], lr: [], ak: [] }; pages.forEach((p) => { const h = fsrLines(p.items).filter((l) => l.y < 200).map(fsrTxt).join(" ").toUpperCase(); if (/STATEMENTS? OF FINANCIAL POSITION|BALANCE SHEETS?/.test(h)) e.neraca.push(p.n); if (/STATEMENTS? OF (PROFIT OR LOSS|COMPREHENSIVE INCOME|INCOME)/.test(h)) e.lr.push(p.n); if (/STATEMENTS? OF CASH FLOWS?/.test(h)) e.ak.push(p.n); }); return e; })() };
+    let src = {}; try { src = fsrSrcPack(pages); } catch (e) { src = {}; }
+    return { meta, st, notes, per, span, src, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file, eng: (() => { const e = { neraca: [], lr: [], ak: [] }; pages.forEach((p) => { const h = fsrLines(p.items).filter((l) => l.y < 200).map(fsrTxt).join(" ").toUpperCase(); if (/STATEMENTS? OF FINANCIAL POSITION|BALANCE SHEETS?/.test(h)) e.neraca.push(p.n); if (/STATEMENTS? OF (PROFIT OR LOSS|COMPREHENSIVE INCOME|INCOME)/.test(h)) e.lr.push(p.n); if (/STATEMENTS? OF CASH FLOWS?/.test(h)) e.ak.push(p.n); }); return e; })() };
   }
   // ---- Bacaan ulang oleh Claude (cadangan): halaman laporan yang gagal dibaca aturan tetap ----
   // Aturan tetap selalu jalan lebih dulu. Claude hanya dipanggil untuk laporan yang kosong / ada angka ditandai /
