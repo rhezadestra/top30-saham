@@ -7224,7 +7224,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const row = (r) => ({ label: r.l, parent: r.pa || null, notes: r.n || "", v: (r.v || []).map(fsrBI), page: r.p, y: r.y, en: r.en || "", raw: r.raw || null, dec: !!r.dec, bad: !!r.bad, inh: typeof r.inh === "string" ? r.inh : "", sug: null });
     const st = {}; ["neraca", "lr", "ak"].forEach((k) => { const s = (J.st || {})[k] || { cols: [], rows: [] }; st[k] = { cols: s.cols || [], pages: s.pages || [], rows: (s.rows || []).map(row) }; });
     const notes = {}; Object.entries(J.notes || {}).forEach(([n, x]) => { const rows = (x.rows || []).map((r) => ({ label: r.l, v: (r.v || []).map(fsrBI), page: r.p, y: r.y, head: !!r.h, raw: r.rw || null })); notes[n] = { n, title: x.t, page: x.p, lv: x.lv || 1, parent: x.pa || null, o: x.o == null ? +n || 0 : x.o, text: x.tx || "", cl: x.cl || null, tb: (x.tb || []).map((t) => ({ cap: t.c || "", cols: t.k || [], page: t.p, rows: (t.r || []).map((r) => ({ label: r.l, head: !!r.h, v: (r.v || []).map(fsrBI), page: r.p, y: r.y })) })), rows, total: rows.filter((r) => !r.head && /^(total|jumlah|neto)$/i.test(r.label)).pop() || null }; });
-    const D = { tk: J.tk, name: J.name || J.tk, date: J.date, span: J.span || "", cur: J.cur || "IDR", unit: J.unit || "1", audit: J.audit || "Tidak disebutkan", file: J.file || "", pages: J.pages || 0, empty: J.empty || [], st, notes, src };
+    const D = { tk: J.tk, name: J.name || J.tk, date: J.date, span: J.span || "", cur: J.cur || "IDR", unit: J.unit || "1", audit: J.audit || "Tidak disebutkan", file: J.file || "", pages: J.pages || 0, empty: J.empty || [], st, notes, src, fmap: J.fm || null };
     D.id = D.tk + "|" + D.date; fsrSuggest(D); D.key = fsrKeys(st); D.checks = fsrChecks(D); return D;
   }
   // Saran tautan CALK untuk baris tanpa nomor Catatan: angka sama persis di sebuah catatan, atau judul catatan mirip label. Label "saran" sampai dikonfirmasi.
@@ -7250,7 +7250,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   function fsrDehydrate(D) {
     const s = (x) => (x == null ? null : String(x));
     const row = (r) => { const o = { l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0) }; if (r.parent) o.pa = r.parent; if (r.notes) o.n = r.notes; if (r.inh) o.inh = r.inh; if (r.en) o.en = r.en; if (r.raw && (r.dec || r.bad)) o.raw = r.raw; if (r.dec) o.dec = 1; if (r.bad) o.bad = 1; return o; };
-    return { v: 3, tk: D.tk, name: D.name, date: D.date, span: D.span, cur: D.cur, unit: D.unit, audit: D.audit, file: D.file, pages: D.pages, empty: D.empty,
+    return { v: 3, fm: D.fmap || undefined, tk: D.tk, name: D.name, date: D.date, span: D.span, cur: D.cur, unit: D.unit, audit: D.audit, file: D.file, pages: D.pages, empty: D.empty,
       st: Object.fromEntries(Object.entries(D.st).map(([k, x]) => [k, { cols: x.cols, pages: x.pages, rows: x.rows.map(row) }])),
       notes: Object.fromEntries(Object.entries(D.notes).map(([n, x]) => [n, { t: x.title, p: x.page, lv: x.lv, pa: x.parent, o: x.o, tx: x.text, cl: x.cl || undefined, tb: fsrTbOut(x.tb, s), rows: x.rows.map((r) => ({ l: r.label, v: r.v.map(s), p: r.page, y: Math.round(r.y || 0), h: r.head ? 1 : undefined, rw: r.raw && /per saham|per share/i.test(r.label) && r.v.some((z) => z == null) ? r.raw : undefined })) }])) };
   }
@@ -7334,9 +7334,28 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const dp = [0n, 0n]; let dh = false; Object.values(D.notes).forEach((n) => { if (n.lv === 1 && /^(BEBAN POKOK|BEBAN UMUM|BEBAN USAHA|BEBAN PENJUALAN|COST OF|GENERAL AND ADMINISTRATIVE|OPERATING EXPENSES|SELLING)/i.test(n.title)) n.rows.forEach((r) => { if (/^(penyusutan|depreciation)/i.test(r.label)) { [0, 1].forEach((k) => { if (r.v[k] != null) { dp[k] += r.v[k] < 0n ? -r.v[k] : r.v[k]; dh = true; } }); } }); });
     F.dep = dh ? dp : null;
     const sh = (NR.map((r) => /(?:ditempatkan\s+dan\s+disetor|issued\s+and\s+(?:fully\s+)?paid)[^\d]{0,40}([\d.]{9,})\s+(lembar|shares)/i.exec(r.label)).find(Boolean) || NR.map((r) => /([\d.]{9,})\s+(lembar\s+saham|(issued and )?(fully paid )?(ordinary )?shares)/i.exec(r.label)).find(Boolean) || [])[1]; F.sh = sh ? Number(sh.replace(/\./g, "")) : null;
+    if (D.fmap) Object.entries(D.fmap).forEach(([k, ids]) => { if (F[k] != null) return; const rs = [].concat(ids).map((id) => { const S = { N: NR, L: LR, A: AK }[id[0]]; return S ? S[+id.slice(1)] : null; }).filter((r) => r && (r.v[0] != null || r.v[1] != null)); if (rs.length) F[k] = sum(rs); });
     const m = /(\d+)\s*(bulan|months?)/i.exec(D.span || ""), mo = m ? +m[1] : 12, ed = /^(\d{4})-(\d\d)-(\d\d)$/.exec(D.date || "");
     F.m = mo; F.ann = 12 / mo; F.days = ed && +ed[2] === mo ? Math.round((Date.UTC(+ed[1], +ed[2] - 1, +ed[3]) - Date.UTC(+ed[1], 0, 1)) / 864e5) + 1 : Math.round((365 * mo) / 12);
     return F;
+  }
+  // Pemetaan baris untuk rasio oleh Claude (cadangan): hanya memilih BARIS yang sudah terbaca, angkanya tetap dari baris itu.
+  const FSR_FM = { ca: ["N", "Jumlah aset lancar"], cl: ["N", "Jumlah liabilitas jangka pendek / lancar"], ncl: ["N", "Jumlah liabilitas jangka panjang / tidak lancar"], ta: ["N", "Jumlah aset"], tl: ["N", "Jumlah liabilitas"], te: ["N", "Jumlah ekuitas (termasuk kepentingan non-pengendali)"], cash: ["N", "Kas dan setara kas / kas dan bank"], inv: ["N", "Persediaan"], ar: ["N", "Piutang usaha (boleh beberapa baris, mis. pihak ketiga + berelasi)", 1], ap: ["N", "Utang usaha (boleh beberapa baris)", 1], fa: ["N", "Aset tetap"], debt: ["N", "Utang berbunga: pinjaman/utang bank, obligasi, sukuk, liabilitas sewa (beberapa baris, tanpa pihak berelasi non-bunga)", 1], rev: ["L", "Pendapatan / penjualan neto"], cogs: ["L", "Beban pokok pendapatan / HPP"], gp: ["L", "Laba kotor / bruto"], op: ["L", "Laba usaha / operasi"], fin: ["L", "Biaya / beban keuangan"], pbt: ["L", "Laba sebelum pajak penghasilan"], tax: ["L", "Beban pajak penghasilan"], capex: ["A", "Pembayaran penambahan/perolehan aset tetap dan takberwujud (arus kas investasi, boleh beberapa baris)", 1], divp: ["A", "Pembayaran dividen (arus kas pendanaan)"], intp: ["A", "Pembayaran bunga / biaya keuangan (arus kas)"] };
+  function fsrFmapMissing(D) { const bak = D.fmap; D.fmap = null; let F = {}; try { F = fsrFin(D); } catch (e) { F = {}; } D.fmap = bak; return Object.keys(FSR_FM).filter((k) => F[k] == null && !(bak && bak[k])); }
+  function fsrFmapRows(D) { const o = []; [["N", "neraca"], ["L", "lr"], ["A", "ak"]].forEach(([c, k]) => D.st[k].rows.forEach((r, i) => { if (r.v[0] != null || r.v[1] != null) o.push(c + i + " | " + (r.parent ? r.parent + " > " : "") + r.label + " | " + (r.raw ? r.raw.join(" / ") : r.v.map((x) => (x == null ? "" : String(x))).join(" / "))); })); return o.join("\n"); }
+  function fsrFmapPrompt(D, miss) {
+    return "Di bawah ini baris-baris laporan keuangan yang sudah terbaca (format: KODE | akun | angka berjalan / pembanding). KODE diawali N (neraca), L (laba rugi), A (arus kas) lalu nomor baris. " +
+      "Tugas: untuk tiap kunci di daftar, pilih KODE baris yang paling tepat. Bila tidak ada baris yang cocok, isi null. Jangan menebak: lebih baik null daripada baris yang kurang tepat. Kunci bertanda [banyak] boleh berisi larik beberapa KODE yang dijumlahkan (jangan memasukkan baris yang sudah merupakan jumlah dari baris lain yang juga dipilih). " +
+      "Balas HANYA JSON {\"kunci\": \"KODE\" | [\"KODE\",...] | null}.\n\nKunci:\n" + miss.map((k) => "- " + k + ": " + FSR_FM[k][1] + (FSR_FM[k][2] ? " [banyak]" : "")).join("\n") + "\n\nBaris:\n" + fsrFmapRows(D);
+  }
+  function fsrFmapApply(D, miss, reply) {
+    let J = null; try { const t = String(reply || ""), a = t.indexOf("{"), b = t.lastIndexOf("}"); J = a >= 0 && b > a ? JSON.parse(t.slice(a, b + 1)) : null; } catch (e) { J = null; }
+    if (!J || typeof J !== "object") return 0; const fm = { ...(D.fmap || {}) }; let n = 0;
+    const S = { N: D.st.neraca.rows, L: D.st.lr.rows, A: D.st.ak.rows };
+    miss.forEach((k) => { let v = J[k]; if (v == null) return; v = [].concat(v).map(String); if (!FSR_FM[k][2] && v.length > 1) return;
+      const ok = v.every((id) => /^[NLA]\d+$/.test(id) && id[0] === FSR_FM[k][0] && S[id[0]][+id.slice(1)] && (S[id[0]][+id.slice(1)].v[0] != null || S[id[0]][+id.slice(1)].v[1] != null));
+      if (ok) { fm[k] = FSR_FM[k][2] ? v : v[0]; n++; } });
+    if (n) D.fmap = fm; return n;
   }
   const FSR_RG = [
     ["Likuiditas", "Kemampuan membayar kewajiban jangka pendek."], ["Solvabilitas", "Ketergantungan pada utang dan kemampuan memenuhi kewajiban jangka panjang."], ["Aktivitas", "Seberapa efektif aset digunakan."],
@@ -7615,7 +7634,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const J = { tk: tkGuess.tk, name: R.meta.name, date: R.per, span: R.span, cur: R.meta.cur, unit: String(R.meta.unit), audit: R.meta.audit, file: f.name, pages: R.nPages, empty: R.empty, st: {}, notes: {} };
       ["neraca", "lr", "ak"].forEach((k) => { J.st[k] = { cols: R.st[k].cols, pages: R.st[k].pages, rows: R.st[k].rows.map((r) => ({ l: r.label, pa: r.parent, n: r.notes, inh: r.inh, v: r.v.map((x) => (x == null ? null : String(x))), p: r.page, y: r.y, en: r.en, raw: r.raw, dec: r.dec ? 1 : 0, bad: r.bad ? 1 : 0 })) }; });
       Object.entries(R.notes).forEach(([n, x]) => { J.notes[n] = { t: x.title, p: x.page, lv: x.lv, pa: x.parent, o: x.o, tx: x.text, cl: x.cl || undefined, tb: fsrTbOut(x.tb), rows: x.rows.map((r) => ({ l: r.label, v: r.v.map((z) => (z == null ? null : String(z))), p: r.page, y: r.y, h: r.head ? 1 : undefined, rw: r.raw && /per saham|per share/i.test(r.label) && r.v.some((z) => z == null) ? r.raw : undefined })) }; });
-      const D = fsrHydrate(J, "local"); fsr.rv = { D, tab: "neraca", how: tkGuess.how, scanned, ai: R.ai };
+      const D = fsrHydrate(J, "local");
+      try { // rasio: baris yang tidak dikenali aturan tetap dipetakan oleh Claude (hanya memilih baris yang sudah terbaca)
+        const miss = fsrFmapMissing(D);
+        if (miss.length) { let sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sm = null; }
+          if (sm && alive()) { fsrImpUI(f, 6, "Mencocokkan baris untuk rasio keuangan dengan Claude…"); const rep = await sm(fsrFmapPrompt(D, miss), { modelTier: "default" }); if (fsrFmapApply(D, miss, rep && rep.text)) R.ai.push("rasio"); } }
+      } catch (e) { /* cadangan gagal: rasio tetap dari aturan tetap */ }
+      if (!alive()) return;
+      fsr.rv = { D, tab: "neraca", how: tkGuess.how, scanned, ai: R.ai };
       $("fd-imp").hidden = true; fsrReview();
     } catch (e) { if (alive()) fsrImpUI(f, 1, "", "PDF tidak bisa dibaca di browser ini (" + (e && e.message ? e.message : "galat") + "). Pastikan file tidak terkunci kata sandi."); }
   }
@@ -7626,7 +7652,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const kf = [["Total aset", "aset"], ["Total liabilitas", "liab"], ["Total ekuitas", "ek"], ["Pendapatan neto", "pend"], ["Laba neto", "laba"], ["Kas akhir periode", "kas"]];
     const S = D.st[V.tab];
     box.innerHTML = '<div class="fd-rv-in glass" role="dialog" aria-modal="true" aria-labelledby="fd-rv-h"><div class="fd-h"><h2 id="fd-rv-h">Tinjau hasil impor</h2><span>' + esc(D.file) + "</span></div>" +
-      '<p class="fd-dk">Periksa dan koreksi sebelum disimpan. Angka berasal dari teks PDF; sel kosong berarti gagal dibaca dan tidak diisi otomatis.' + (V.ai && V.ai.length ? " Bagian " + V.ai.join(", ") + " dibaca ulang dengan Claude; setiap angkanya sudah dicocokkan dengan teks PDF." : "") + '</p>' +
+      '<p class="fd-dk">Periksa dan koreksi sebelum disimpan. Angka berasal dari teks PDF; sel kosong berarti gagal dibaca dan tidak diisi otomatis.' + (V.ai && V.ai.filter((x) => x !== "rasio").length ? " Bagian " + V.ai.filter((x) => x !== "rasio").join(", ") + " dibaca ulang dengan Claude; setiap angkanya sudah dicocokkan dengan teks PDF." : "") + (V.ai && V.ai.includes("rasio") ? " Baris untuk rasio dipilihkan Claude dari baris yang sudah terbaca; angkanya tetap dari laporan." : "") + '</p>' +
       '<div class="fd-rv-meta"><label>Kode emiten<input id="fd-rv-tk" value="' + esc(D.tk) + '" maxlength="6" autocomplete="off" spellcheck="false" placeholder="mis. SSD">' + (V.how ? "<small>" + esc("Dari " + V.how) + "</small>" : "<small>Wajib diisi</small>") + "</label><label>Nama<input id=\"fd-rv-nm\" value=\"" + esc(D.name) + '"></label><label>Periode<input id="fd-rv-dt" type="date" value="' + esc(D.date || "") + '"></label><label>Rentang<input id="fd-rv-sp" value="' + esc(D.span) + '"></label><label>Mata uang · satuan<input value="' + esc(D.cur + " · ×" + D.unit) + '" readonly></label><label>Status audit<input value="' + esc(D.audit) + '" readonly></label></div>' +
       '<div class="fd-checks">' + fsrChecksHtml(D) + "</div>" +
       '<div class="fd-rv-kf">' + kf.map(([l, k]) => { const r = fsrKeyRow(D, k); return "<div><span>" + esc(l) + "</span><b>" + (r ? fsrFull(r.v[0]) : '<span class="fd-bad">tidak ditemukan</span>') + "</b><small>" + (r ? "hal. " + r.page : "") + "</small></div>"; }).join("") + "</div>" +
