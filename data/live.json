@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T09:28:15+07:00",
+ "updated": "2026-12-18T09:31:15+07:00",
  "window": {
-  "start": "2026-12-17T09:28:15+07:00",
-  "end": "2026-12-18T09:28:15+07:00",
+  "start": "2026-12-17T09:31:15+07:00",
+  "end": "2026-12-18T09:31:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 197
+   "items": 102,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +57,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 134
+   "items": 57,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 158,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -353,6 +363,12 @@
      "time": "2026-12-18T09:27:55+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131048/bank-mandiri-bmri-tebar-dividen-interim-kedua-rp12-triliun",
      "title": "Bank Mandiri (BMRI) Tebar Dividen Interim Kedua Rp12 Triliun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T09:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bank-mandiri-bmri-umumkan-dividen-interim-rp12-triliun",
+     "title": "Bank Mandiri (BMRI) Umumkan Dividen Interim Rp12 Triliun"
     }
    ]
   },
@@ -585,6 +601,43 @@
    ]
   },
   {
+   "id": "83351fe941bb",
+   "title": "Laba BTN Tumbuh 7% Jadi Rp 3,1 Triliun hingga November 2026",
+   "category": "Kinerja",
+   "tickers": [
+    "BBCA",
+    "BBRI"
+   ],
+   "summary": "Kredit BTN Tembus Rp440,9 Triliun hingga November 2026, Laba Naik 7 Persen (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T11:15:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOME8xNklxMkx4aTBOX2RvMjU5d3BfblpocUtLVEhxelA0Rngyb29ieHhxM0ZNUDB0MTRIUWRUbGllWV9Fam5ITnpQSlktSXVSVHF2SmxxNTl5QWlqaTZGNUg1eGExbmg3X28tZThaQ0RIc19IbDQtang4VExsc19sVmw2ZmE3WDNuQTVaQlQyMHZXNDVBejdv0gGQAUFVX3lxTFBaOTlHeXhQQ3otZkhXZm5ITzJia1I0dkxuaUtUR21zdkE5dVMxaTNza2YyNjdJOExkd05CZVE4UkpPeEpiUFVFakZLZnNWNURzeGtueHNxR0VMQ0JCTTJzR3k3anVtQm5SM3h4SFEtd2JsWWJBNkVKcVltODg4RGZPSzBGZDBSTEhUc2JvdnlsSQ?oc=5",
+     "title": "Laba BTN Tumbuh 7% Jadi Rp 3,1 Triliun hingga November 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-17T11:46:00+07:00",
+     "url": "https://www.idxchannel.com/banking/kredit-btn-tembus-rp4409-triliun-hingga-november-2026-laba-naik-7-persen",
+     "title": "Kredit BTN Tembus Rp440,9 Triliun hingga November 2026, Laba Naik 7 Persen"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T14:49:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMHZIa1k1X0pVZmdNWlBLNWlra3VOcFVIQ1lPNm0yeFZWN2RMcFB6TGFKX3A4WXFSUy1hTUZrZDRWV1RFSnRydmxERHlwMU5EcUg2NHlFWG9EamNsSGhsWEdaSGxUOFhQeVc5a2NvX1NxMnhXdEFleU5sU2d3NDNINkwtbE50WlNma0FFbGpMQnFrSVBpU2pLVHRNX1l5YzlMSFNHalZVUlFhemVyejNjbTlLY9IBrAFBVV95cUxNRTZtRXhxc3JwSEp4VUpYbnFYSlJrb08xdE44Y0FaYmZQT0NaM05rYTdmQmR3RFNxLTM5RTNhLTBXSGdIcnl1Vm8ybWg1dXFINlI0YlFOYktDV2hwbGRUQ2I0dWROT19iOTBsQlJaRWMzUHA4bkJVYXZPeDdXR3pXZ0hkQU1ETnE2Y1pxR2EtRFdFRUlQaFc5VEVRcm5sVlZBTnp3ZVRoVS1ld1pP?oc=5",
+     "title": "Laba Bersih Bank Only BRI Tumbuh 6% di November 2026, Beban Operasional Melonjak"
+    },
+    {
+     "media": "Stockbit Snips",
+     "time": "2026-12-17T18:25:48+07:00",
+     "url": "https://snips.stockbit.com/snips-terbaru/-laba-bersih-bank-only-bbca-bbri-melemah-pada-nov26-11m26-tumbuh-46",
+     "title": "Laba Bersih Bank Only BBCA & BBRI Melemah pada Nov–26, 11M26 Tumbuh +4–6%"
+    }
+   ]
+  },
+  {
    "id": "d1b65eeb2ab7",
    "title": "Lanjut Ekspansi, Erablue Milik Erajaya (ERAA) Sambut Investor Baru",
    "category": "Aksi korporasi",
@@ -750,37 +803,6 @@
      "time": "2026-12-18T08:45:00+07:00",
      "url": "https://www.idxchannel.com/market-news/folk-buyback-rp20-miliar-patok-harga-maksimal-rp113-per-saham",
      "title": "FOLK Buyback Rp20 Miliar, Patok Harga Maksimal Rp113 per Saham"
-    }
-   ]
-  },
-  {
-   "id": "38af7a23de14",
-   "title": "Kinerja Operasional IPCC Tumbuh Positif hingga November 2026, Ini Penopangnya",
-   "category": "Kinerja",
-   "tickers": [
-    "BBCA",
-    "BBRI"
-   ],
-   "summary": "Bank Central Asia ($BBCA) dan Bank Rakyat Indonesia ($BBRI) telah merilis kinerja bank only periode November 2026, menyusul Bank Mandiri ($BMRI) yang sudah terlebih dahulu melaporkan.",
-   "summaryFrom": "Stockbit Snips",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T09:28:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbTF0c1NRa01xZF8tdjBISGtrX0ZqVHl1Zlg5el96WWE2azFXNEVWSHh3ZWtRSFl0ek14Ui1vMjVKX3Y3UFlDS2ZBMzI3VWctN002YUN4bGhuMElXcjQ2WjI1Q2lhQkJjbF9YN3kwVWtFcHhXdVVrSlpfWTFJbjBHeW5rQlhqVjdTTkJKdExiN2JyT3hFZGUwdURVR1hVcDBNUHhfdktja21wZ1c3MmFhUjd30gGqAUFVX3lxTE12U0xLYWRJZ1VJQU5QWUhDY1ExMlNOcHRVWm5KdHlJYzRXVXBWZEpyd3Z0bE50RzJPLUwxX01xSU52WnBqZjZmMm5BNnhtVTN0TXIybDZGdU1ZaFFYMGMwdnpiUndxd1doRndaRkFhR3ZKSWx3THpMQVJGeFpWeHJuOGJQaDRkSUREak9FeFVsUVhGTDV2VUtoNVA2V2RJNl9JM3Nqcmk2LU1B?oc=5",
-     "title": "Kinerja Operasional IPCC Tumbuh Positif hingga November 2026, Ini Penopangnya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T14:49:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMHZIa1k1X0pVZmdNWlBLNWlra3VOcFVIQ1lPNm0yeFZWN2RMcFB6TGFKX3A4WXFSUy1hTUZrZDRWV1RFSnRydmxERHlwMU5EcUg2NHlFWG9EamNsSGhsWEdaSGxUOFhQeVc5a2NvX1NxMnhXdEFleU5sU2d3NDNINkwtbE50WlNma0FFbGpMQnFrSVBpU2pLVHRNX1l5YzlMSFNHalZVUlFhemVyejNjbTlLY9IBrAFBVV95cUxNRTZtRXhxc3JwSEp4VUpYbnFYSlJrb08xdE44Y0FaYmZQT0NaM05rYTdmQmR3RFNxLTM5RTNhLTBXSGdIcnl1Vm8ybWg1dXFINlI0YlFOYktDV2hwbGRUQ2I0dWROT19iOTBsQlJaRWMzUHA4bkJVYXZPeDdXR3pXZ0hkQU1ETnE2Y1pxR2EtRFdFRUlQaFc5VEVRcm5sVlZBTnp3ZVRoVS1ld1pP?oc=5",
-     "title": "Laba Bersih Bank Only BRI Tumbuh 6% di November 2026, Beban Operasional Melonjak"
-    },
-    {
-     "media": "Stockbit Snips",
-     "time": "2026-12-17T18:25:48+07:00",
-     "url": "https://snips.stockbit.com/snips-terbaru/-laba-bersih-bank-only-bbca-bbri-melemah-pada-nov26-11m26-tumbuh-46",
-     "title": "Laba Bersih Bank Only BBCA & BBRI Melemah pada Nov–26, 11M26 Tumbuh +4–6%"
     }
    ]
   },
@@ -1123,28 +1145,6 @@
      "time": "2026-12-18T08:26:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9ldlJwNExENmZHZERRNHhlbTlaMHJhQlRGM05aVVlOTTBMME1INnh3b09wMUl3dDktU3NmajJrQ0cwQXV1anpsM3pPcXF4UkRnWTBuVFJpUmdwUk5kTTRrWTBkVlhIdTE1YjZkNDA1N2Z2Y0dIbWdyTVBaaDk?oc=5",
      "title": "J Resources (PSAB) Memoles Produksi Emas"
-    }
-   ]
-  },
-  {
-   "id": "83351fe941bb",
-   "title": "Laba BTN Tumbuh 7% Jadi Rp 3,1 Triliun hingga November 2026",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Kredit BTN Tembus Rp440,9 Triliun hingga November 2026, Laba Naik 7 Persen (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T11:15:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOME8xNklxMkx4aTBOX2RvMjU5d3BfblpocUtLVEhxelA0Rngyb29ieHhxM0ZNUDB0MTRIUWRUbGllWV9Fam5ITnpQSlktSXVSVHF2SmxxNTl5QWlqaTZGNUg1eGExbmg3X28tZThaQ0RIc19IbDQtang4VExsc19sVmw2ZmE3WDNuQTVaQlQyMHZXNDVBejdv0gGQAUFVX3lxTFBaOTlHeXhQQ3otZkhXZm5ITzJia1I0dkxuaUtUR21zdkE5dVMxaTNza2YyNjdJOExkd05CZVE4UkpPeEpiUFVFakZLZnNWNURzeGtueHNxR0VMQ0JCTTJzR3k3anVtQm5SM3h4SFEtd2JsWWJBNkVKcVltODg4RGZPSzBGZDBSTEhUc2JvdnlsSQ?oc=5",
-     "title": "Laba BTN Tumbuh 7% Jadi Rp 3,1 Triliun hingga November 2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T11:46:00+07:00",
-     "url": "https://www.idxchannel.com/banking/kredit-btn-tembus-rp4409-triliun-hingga-november-2026-laba-naik-7-persen",
-     "title": "Kredit BTN Tembus Rp440,9 Triliun hingga November 2026, Laba Naik 7 Persen"
     }
    ]
   },
@@ -1789,28 +1789,6 @@
    ]
   },
   {
-   "id": "e770997ecdf4",
-   "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Kementerian Energi dan Sumber Daya Mineral (ESDM) memperketat sekaligus memperjelas sejumlah ketentuan pengajuan perluasan WIUP dan WIUPK.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T09:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130940/bahlil-ubah-syarat-perluasan-wiup-wajib-produksi-minimal-2-tahun",
-     "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T09:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYkd2dFlJaEc4U3daa0pWcmZBeWFwYWVjM2xNM3lLODJjdU5JeEhpc2VJaVFwa0gtRFQxN1dZXzBISkJxQXFYcGlXRWhFcUZZaFBfaHNGaHRrTkpzY0RHVl9KY1dMUmJCalBZZXp5NXMzald1TGxaQ29BTktXNjIyZEJCMm5KdUdqSTZQLWpnMTh2eWdsNlZUdXNiV2xCaTk4TFZqeThhdmtHZFpHX0F3XzZ3NnNhNW8?oc=5",
-     "title": "Bahlil Ubah Syarat Perluasan WIUP: Wajib Produksi Minimal 2 Tahun"
-    }
-   ]
-  },
-  {
    "id": "d552c3a74872",
    "title": "Bahan Baku dan Promosi Jadi Tantangan Mayora Indah, Bagaimana Prospek Saham MYOR?",
    "category": "Makro",
@@ -2424,40 +2402,6 @@
      "time": "2026-12-17T11:11:14+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbjM2ZXloQ1lUaTFUMzgyYllhQjZabmp5bUx2ZjJBcEliR09YN0EyWFRBeTdCdGNRMk90NF80RlBCY2dobURVcFFkQ0duejlSa212U21Ra05BTHliemNVUDV6N1doSzVLWVlXNDZmQnkwR1RrWmF0cjlFcm4taGFQdmxGSFdDN2J3SndfVWVmSXJrcjlsSGlqbURXZUJEWWt4eGfSAZsBQVVfeXFMT25YZVpSU2xXWXRBcHdSU2JLX3pUSWlPdXJCY3pSeTdTN2x1SlJQZ1hwLUVsXzJNZEFTUVlGTEhIakxyeEFqRXZOQlZJYUp2NXdBZUxyM1lWVHNwcHNKa1hEOENzSkU5TmwxMTJrVmZLZFdweG1hTFBYalBYSmxIR0lKdmNqTXZTVGgyLWtyM3FzOWd1RUh6R0t5MG8?oc=5",
      "title": "BTN Tunaikan Bunga Obligasi Subordinasi dan Sosial Rp 37,22 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "ab62749c15b9",
-   "title": "Free Float 15% Jadi Beban Ganda bagi Pengendali Baru, Go Private Makin Menggoda",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T09:30:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUGR1eVdzZmV6YVF4MElzUDJ3eXRuWlRuX0VPLXBta3JPRGFGc1pSNDJ5Y2ZDQ19zamxOSVZOLUMtVEczU2hLVzh3VkFmLXJOV3lUdkRxNC1nZE5YcWs1cUJyWXh2eHAyMng5bUpYY1F6amc0SkxHMXRTa3pqaGVpdjFjT00yWldhTzFlRlBhMnJHaFBYcWY4NWRLekFVeEp4ellKV0pfLTFGVDJqbWlvMQ?oc=5",
-     "title": "Free Float 15% Jadi Beban Ganda bagi Pengendali Baru, Go Private Makin Menggoda"
-    }
-   ]
-  },
-  {
-   "id": "5e25800ddcf5",
-   "title": "Bank Amar (AMAR) Tebar Dividen Rp 41,07 Miliar, Cek Jadwalnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "AMAR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-17T09:29:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUjgwMDZBX0N4RWhScWg0Yk5ua3NJZGVZc19OSTZKNF85TU5GVl9YbExRZ2FMNG1TVnBDeTN2aWRQdmZaN2hCSlBzaUNwdzQ5LWJXZEdSYlh0YlBTYzVxU21qV2dIU0Y3aG9iR3Z0d2FNUTZ5ODRQOTlSY0JWYjBvRnRvQmlxV2duZ3pVNE1pM01VS3dpWWc?oc=5",
-     "title": "Bank Amar (AMAR) Tebar Dividen Rp 41,07 Miliar, Cek Jadwalnya"
     }
    ]
   },
@@ -4277,6 +4221,70 @@
      "time": "2026-12-17T13:46:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSFVlTFBueHNWMjV0TG04cWYtVnFGT19EVWl3MWtiQTZyNWViZFZZbTZicHVfWlBtQkl4UF9WOEdkS2xuTWdRQzUyNTV4Q0VjOVRYTll4dnJXT0JhOHRtcVJkZk43dkFsME5sSnJnOXpVWUJEdWc5aHI5VkF4RGpUbTlVTGNsa005TnF2QTRSQ1g0SFVVdndNdnkyQk1iSnhIcW8xZjVrNndVdnpwcWdiTXdGcllJZw?oc=5",
      "title": "Untuk Para Bankir, Ini Strategi Agar Bank Tetap Aman di Era AI"
+    }
+   ]
+  },
+  {
+   "id": "c0c46ad31ce0",
+   "title": "Menakar Dampak Kenaikan BI Rate ke 6,25% Terhadap Bunga Kredit dan Cicilan KPR",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-17T13:11:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcVg0Z2hGVmhOTlRvUExOaG9NbGF2MlE4c2I4blBIaVJVUXBlenpqZllkREtVUlBiQl9MSUppaWlnNDQ0Wk9hUW1YeDctcGZlcEhzRm5HeGlJTkNSRkhiY0pqcjNiX0pKYkZVVk94VFgzM0pvVUhNOVlmM2VLMkpWSmlUWkFidWFuLWZxVnBuQUx5OXZScnhoaDVoYS1YeHdBY3BkQmx5bW5xd2J5TmZHVNIBqgFBVV95cUxQOUVla0ZLaDBzR1dOWm9OclNvdk96eWs0bFFXcXQ3bmhTVE5pZEQzX0tMMFhtd2p4TGRqaWdpRmxHNTFzVFhuVjBOaFBMb0p0aTVjWTFQcWUzWTdNeno2Q1pwYkh0aTJGeU5NdlJ3azk1eXJCYTA3eVNhZEEtdzBpMHV3anlEa2tvb0M3Qy1UTDlYaUVscjM0SDlYenRFTlp5ZjVPZHRIQm8wQQ?oc=5",
+     "title": "Menakar Dampak Kenaikan BI Rate ke 6,25% Terhadap Bunga Kredit dan Cicilan KPR"
+    }
+   ]
+  },
+  {
+   "id": "b13e068d65c7",
+   "title": "3 Tersangka Kasus Pajak ke Kejaksaan, Kerugian Negara Rp4,2 M",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "3 tersangka pengemplang pajak banten diserahkan ke kejaksaan, kerugian negar Rp4 miliar",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T13:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130961/3-tersangka-kasus-pajak-ke-kejaksaan-kerugian-negara-rp4-2-m",
+     "title": "3 Tersangka Kasus Pajak ke Kejaksaan, Kerugian Negara Rp4,2 M"
+    }
+   ]
+  },
+  {
+   "id": "1490d30cf826",
+   "title": "Saham Jumbo Ini Tertekan Gelombang Jual Asing",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-17T13:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNXzFHQ3UtVnU5WGgtclUySTJMMDZYNXJQQUt5Q1RteG4wOWJhSXRBWHVmcGp2V0h0bkxZV0RSazRGb25qSmVMUFJ4VlJvanRFWUZKenZkaGxWMHNCQXpVUGRWbE9LMm1OSE1JV19zOEtkUS1iYWZ1U2drTldXeTIwOXBRUUprQQ?oc=5",
+     "title": "Saham Jumbo Ini Tertekan Gelombang Jual Asing"
+    }
+   ]
+  },
+  {
+   "id": "e55119943e9c",
+   "title": "Bank di Bandung Tutup, LPS Siapkan Pembayaran Klaim Nasabah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "LPS siapkan pembayaran klaim penjaminan untuk nasabah BPR Bara Ujungberung setelah izin dicabut OJK. Proses verifikasi ditargetkan selesai dalam 90 hari.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-17T12:20:08+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261217113007-17-795030/bank-di-bandung-tutup-lps-siapkan-pembayaran-klaim-nasabah",
+     "title": "Bank di Bandung Tutup, LPS Siapkan Pembayaran Klaim Nasabah"
     }
    ]
   }
