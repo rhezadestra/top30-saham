@@ -6960,11 +6960,11 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const flushFrag = () => { if (frag) { frags.push(frag); frag = null; } };
     for (let k = dl + (hdr2 ? 2 : 1); k < L.length; k++) {
       const l = L[k], lab = [], nts = [], v1 = [], v2 = [], en = [];
-      let lastV = null; l.its.forEach((i) => { const c = i.x + i.w / 2, z = i.s.trim(); if (z === ")" && lastV && i.x < enX + 10) { lastV.push(i); return; } if (i.x < noteX) lab.push(i); else if (i.x >= enX) en.push(i); else if (c >= valX && !(/^[0-9a-z,]+$/.test(z) && !/^\d{1,3}$/.test(z) && !i.sw && i.x < dh[0].x)) { lastV = c < mid ? v1 : v2; lastV.push(i); } else nts.push(i); });
+      let lastV = null; l.its.forEach((i) => { const c = i.x + i.w / 2, z = i.s.trim(); if (z === ")" && lastV && i.x < enX + 10) { lastV.push(i); return; } if (i.x < noteX) lab.push(i); else if (i.x >= enX || (c >= valX && /[A-Za-z]{3,}/.test(z))) en.push(i); else if (c >= valX && !(/^[0-9a-z,]+$/.test(z) && !/^\d{1,3}$/.test(z) && !i.sw && i.x < dh[0].x)) { lastV = c < mid ? v1 : v2; lastV.push(i); } else nts.push(i); });
       const t = fsrJoin(lab), nt = fsrJoin(nts).replace(/\s+/g, ""), lx = lab.length ? lab[0].x : null;
       if (/^Lihat Catatan|^Catatan atas laporan keuangan|merupakan bagian|^See accompanying|^Catatan \d+ atas laporan|accompanying notes|integral part of these/i.test(t)) break;
       if (!t && !nt && !v1.length && !v2.length) continue;
-      const s1 = fsrJoin(v1).replace(/\s+/g, ""), s2 = fsrJoin(v2).replace(/\s+/g, ""), hasV = !!(s1 || s2);
+      const s1 = fsrJoin(v1).replace(/\s+/g, "").replace(/^[-–—]{2,3}$/, "-"), s2 = fsrJoin(v2).replace(/\s+/g, "").replace(/^[-–—]{2,3}$/, "-"), hasV = !!(s1 || s2);
       if (!hasV) {
         if (t && frag && !frag.t && frag.n) { frag = { t, x: lx, n: fsrNJ(frag.n, nt), y: l.y }; }
         else if (t && frag && fsrIsCont(frag.t, t, frag.x, lx)) { frag.t += " " + t; frag.n = fsrNJ(frag.n, nt); }
@@ -7145,7 +7145,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (meta.unit !== 1n) Object.values(notes).forEach((n) => { const f = (r) => { if (/per saham|per share/i.test(r.label)) return; r.v = r.v.map((x, i) => (x != null ? x * meta.unit : r.raw && r.raw[i] ? fsrDecScale(r.raw[i], meta.unit) : x)); }; n.rows.forEach(f); (n.tb || []).forEach((T) => T.rows.forEach(f)); });
     const per = fsrDate(st.neraca.cols[0]) || fsrDate(st.lr.cols[0]);
     const lrHead = pages.filter((p) => p.kind === "lr").slice(0, 1).map((p) => fsrLines(p.items).filter((l) => l.y < 170).map(fsrTxt).join(" ")).join(" ");
-    const span = /Sembilan Bulan|Nine[- ]Months?/i.test(lrHead) ? "9 bulan" : /Enam Bulan|Six[- ]Months?/i.test(lrHead) ? "6 bulan" : /Tiga Bulan|Three[- ]Months?/i.test(lrHead) ? "3 bulan" : /Tahun|Years? Ended|Twelve[- ]Months?/i.test(lrHead) ? "12 bulan" : "";
+    const span = /(Sembilan|Nine)\W{0,4}(Bulan|Months?)/i.test(lrHead) ? "9 bulan" : /(Enam|Six)\W{0,4}(Bulan|Months?)/i.test(lrHead) ? "6 bulan" : /(Tiga|Three)\W{0,4}(Bulan|Months?)/i.test(lrHead) ? "3 bulan" : /Tahun|Years? Ended|Twelve[- ]Months?/i.test(lrHead) ? "12 bulan" : "";
     return { meta, st, notes, per, span, nPages: pages.length, empty: pages.filter((p) => p.empty).map((p) => p.n), kinds: pages.map((p) => p.kind), file, eng: (() => { const e = { neraca: [], lr: [], ak: [] }; pages.forEach((p) => { const h = fsrLines(p.items).filter((l) => l.y < 200).map(fsrTxt).join(" ").toUpperCase(); if (/STATEMENTS? OF FINANCIAL POSITION|BALANCE SHEETS?/.test(h)) e.neraca.push(p.n); if (/STATEMENTS? OF (PROFIT OR LOSS|COMPREHENSIVE INCOME|INCOME)/.test(h)) e.lr.push(p.n); if (/STATEMENTS? OF CASH FLOWS?/.test(h)) e.ak.push(p.n); }); return e; })() };
   }
   // ---- Bacaan ulang oleh Claude (cadangan): halaman laporan yang gagal dibaca aturan tetap ----
@@ -7200,7 +7200,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       kasN: find("neraca", /^(Kas dan setara kas|Kas dan bank|Kas|Cash and cash equivalents|Cash and banks?|Cash)$/i),
       pend: find("lr", /^PENDAPATAN|^PENJUALAN|^(NET )?(REVENUES?|SALES)\b/i), laba: find("lr", /LABA (NETO|BERSIH) (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^LABA (PERIODE|TAHUN) BERJALAN$/i) || find("lr", /^(NET )?(PROFIT|INCOME|EARNINGS)( FOR THE (PERIOD|YEAR))?$/i) || find("lr", /^LABA (NETO|BERSIH)|^(NET )?PROFIT FOR THE (PERIOD|YEAR)/i),
       kasAw: find("ak", /KAS DAN (SETARA KAS|BANK) (PADA )?AWAL|CASH AND (CASH EQUIVALENTS|BANKS?)( AT)? (THE )?(BEGINNING|START)/i), kas: find("ak", /KAS DAN (SETARA KAS|BANK) (PADA )?AKHIR|CASH AND (CASH EQUIVALENTS|BANKS?)( AT)? (THE )?END/i),
-      fx: find("ak", /^(efek|pengaruh) (perubahan )?(nilai )?(kurs|selisih kurs|tukar)|^effects? of (foreign )?exchange/i), op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
+      fx: find("ak", /^(efek|pengaruh|dampak) (perubahan )?(nilai )?(kurs|selisih kurs|tukar)|^terhadap kas dan (setara kas|bank)$|^effects? of (foreign )?exchange/i), op: find("ak", /Aktivitas Operasi$|Operating Activities$/i), inv: find("ak", /Aktivitas Investasi$|Investing Activities$/i), fin: find("ak", /Aktivitas Pendanaan$|Financing Activities$/i)
     };
   }
   function fsrChecks(R) {
@@ -7211,7 +7211,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const n = (k.kas && (k.kas.notes || "").split(",").find((x) => /^\d+$/.test(x))) || "4", nt = R.notes[n];
     const ntT = nt ? (nt.rows || []).filter((r) => /^(jumlah|total)\b/i.test(r.label) && r.v && r.v[0] != null) : [], ntM = ntT.find((r) => r.v[0] === v(k.kas));
     add("Kas akhir = total Catatan " + n, v(k.kas), ntM ? ntM.v[0] : nt && nt.total ? nt.total.v[0] : null);
-    if (k.kasAw && k.op && k.inv && k.fin) add("Kas awal + operasi + investasi + pendanaan" + (k.fx ? " + selisih kurs" : "") + " = kas akhir", v(k.kasAw) + v(k.op) + v(k.inv) + v(k.fin) + (k.fx && v(k.fx) != null ? v(k.fx) : 0n), v(k.kas));
+    if (k.kasAw && k.op && k.inv && k.fin && [k.kasAw, k.op, k.inv, k.fin].every((r) => v(r) != null)) add("Kas awal + operasi + investasi + pendanaan" + (k.fx ? " + selisih kurs" : "") + " = kas akhir", v(k.kasAw) + v(k.op) + v(k.inv) + v(k.fin) + (k.fx && v(k.fx) != null ? v(k.fx) : 0n), v(k.kas));
     // subtotal: baris "Total ..." = jumlah baris sejak judul/total sebelumnya (neraca), dicek bila cocok
     let sub = 0, subOk = 0; const bad = [];
     const rs = R.st.neraca.rows; let acc = [0n, 0n], cnt = 0;
