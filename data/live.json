@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T06:07:01+07:00",
+ "updated": "2026-12-19T06:10:01+07:00",
  "window": {
-  "start": "2026-12-18T06:07:01+07:00",
-  "end": "2026-12-19T06:07:01+07:00",
+  "start": "2026-12-18T06:10:01+07:00",
+  "end": "2026-12-19T06:10:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 193
+   "items": 192
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 80
+   "items": 45,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 151
+   "items": 152
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -943,42 +946,6 @@
    ]
   },
   {
-   "id": "c1491aca7ba2",
-   "title": "Harga Saham TOWR Masih Terpuruk, Emiten Menara Grup Djarum Hentikan Buyback",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TOWR"
-   ],
-   "summary": "TOWR Hentikan Buyback Rp500 Miliar Lebih Awal (Foto: dok Freepik)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T06:09:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNV1Z4aWY4enFzbnNYaUh5Zk5qN1paR3BIVC1WUmZkb1g3cG5aX3RRMHpyUDFGNW1kMW9DU3k4ZVZQanRMd2M3WWVLSy1IQXFUUmdPZ2o5dHl5b1dqUnFGbzVCT0h4UHhtMGJtTVFFcGFlZ3JYWXhobU4yVWZyaGNQdFRTclhfSTBLc05GeXdXNWJkNm5nQmpqVVh0WUFKRHBGYXZSZ3hZMXRHcl90bFFN0gGnAUFVX3lxTFBvM0NMdEszZE1LX3BENEVsOE9fZFE3OWtzYVkxb1Y2eHJqOEtoazc5LUxVMExORGVubXg4aUQ0QmZjclJQdy1FU2hUa2RiaTJzRVVOWUxhWVg1dDhPQ2NadTNLTGdlSTBiSU9IaUtnbEctdGNDQWVMSWUyYjl2T0IzUFhtYktneHNMNG93b2JsLVZYR29rOGVTMEtSb0FpbUQtMG9XUkw4?oc=5",
-     "title": "Harga Saham TOWR Masih Terpuruk, Emiten Menara Grup Djarum Hentikan Buyback"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T08:17:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORG5hbTFxU2xfaUI0SkhiQ1c2NTYwNWh4MlV3ZXFjbnBYeHctbHlpTGJxcUw0UUdVYnRKd3BXRnpIRk9yWGtjUDJLdkF6UzFLNmdDZVZQMVhJbl9Wb0RZTS0xdEQteXVVVFI5S1NOVEZVRlBfTlJFSll5QVZyT2xRVV9iUE1YSmVCNEtwak1B?oc=5",
-     "title": "TOWR Mengakhiri Buyback Saham Senilai Rp 500 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T08:21:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/towr-hentikan-buyback-rp500-miliar-lebih-awal",
-     "title": "TOWR Hentikan Buyback Rp500 Miliar Lebih Awal"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T08:21:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT3hpU2F5dWRQcUJPTnBvU2xVaE12V0VCMWFGNDFFZFl3NWI1STVLdVl1bGVVQ2dGMWVxM1JKVnUwc3RzZWF4dTZuZ1JDR1k4RFNEUjBMNldRQ1gwM01mVjF2ZHNZbmR4R3F1dF9RT2VsVVoxeTRyVXRGR2VRMnQwZTF0SmM4S0lkdFdyONIBkgFBVV95cUxQaFdBYVpmS2JKX3JoRHZ6NjdiUHRUZ2lRMnM2d0t3VGY2aUEybW9wLUJoWFJWazdqZWxjTHQtdDR0WFlPZVJ6VFhmTzBQcWQ4Nm0tNmNKQzExWlZtTjZRMndXTF9uQUN6TUdWX3J0dnF5ZzNXbGx2dmQyUmZiWkZMS08ySVQ3UllFbTc3YmNMd21zUQ?oc=5",
-     "title": "TOWR Hentikan Buyback Rp500 Miliar Lebih Awal"
-    }
-   ]
-  },
-  {
    "id": "6a9e1824604f",
    "title": "SMBC Indonesia Bayar Bunga Obligasi Rp 24 Miliar",
    "category": "Aksi korporasi",
@@ -1006,6 +973,36 @@
      "time": "2026-12-18T12:52:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOM3YzaUg2WDE2V0tjT0FlNS0wZkJXdm0takFPUjNGZE1iNUVjazhJR2FYN3RKVTJkRVVjcnpTNTJFWFdOSXczOC0yNDUxVVdaeGFsN3JMdGxFMS0yS0hTa09CR09CQWtiZjVDY3d1aU42TG56THBUdFlSZTFoRV96VGNwWW1vLWRSUHFuTEN4cC1wejY1RVJn0gGcAUFVX3lxTFBSdlpxU2FIV3R5MF9iYnE0Nm50LUVKcHphQWRsWGNxQ1R5YWh6SjFhZ2tIWUZKeFo4TlVjOWN6OFZ3bkZSRjJKU2EyZFRLcGd3Z2pYRWRSUFU3dE82X2JCZWdXWWVBTmFYOEgzaVpKRF9rUDhGNUVlT2dZOFVtcXpBRXJVS0F4Z2lia2NHM2liM2p1TmladXVSRTR5bQ?oc=5",
      "title": "SMBC Indonesia (BTPN) Bayar Bunga Obligasi Rp23,9 Miliar"
+    }
+   ]
+  },
+  {
+   "id": "e867c1f010af",
+   "title": "TOWR Mengakhiri Buyback Saham Senilai Rp 500 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "TOWR"
+   ],
+   "summary": "TOWR Hentikan Buyback Rp500 Miliar Lebih Awal (Foto: dok Freepik)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T08:17:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORG5hbTFxU2xfaUI0SkhiQ1c2NTYwNWh4MlV3ZXFjbnBYeHctbHlpTGJxcUw0UUdVYnRKd3BXRnpIRk9yWGtjUDJLdkF6UzFLNmdDZVZQMVhJbl9Wb0RZTS0xdEQteXVVVFI5S1NOVEZVRlBfTlJFSll5QVZyT2xRVV9iUE1YSmVCNEtwak1B?oc=5",
+     "title": "TOWR Mengakhiri Buyback Saham Senilai Rp 500 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T08:21:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/towr-hentikan-buyback-rp500-miliar-lebih-awal",
+     "title": "TOWR Hentikan Buyback Rp500 Miliar Lebih Awal"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T08:21:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT3hpU2F5dWRQcUJPTnBvU2xVaE12V0VCMWFGNDFFZFl3NWI1STVLdVl1bGVVQ2dGMWVxM1JKVnUwc3RzZWF4dTZuZ1JDR1k4RFNEUjBMNldRQ1gwM01mVjF2ZHNZbmR4R3F1dF9RT2VsVVoxeTRyVXRGR2VRMnQwZTF0SmM4S0lkdFdyONIBkgFBVV95cUxQaFdBYVpmS2JKX3JoRHZ6NjdiUHRUZ2lRMnM2d0t3VGY2aUEybW9wLUJoWFJWazdqZWxjTHQtdDR0WFlPZVJ6VFhmTzBQcWQ4Nm0tNmNKQzExWlZtTjZRMndXTF9uQUN6TUdWX3J0dnF5ZzNXbGx2dmQyUmZiWkZMS08ySVQ3UllFbTc3YmNMd21zUQ?oc=5",
+     "title": "TOWR Hentikan Buyback Rp500 Miliar Lebih Awal"
     }
    ]
   },
@@ -3591,6 +3588,22 @@
    ]
   },
   {
+   "id": "cc404a0a2009",
+   "title": "Petani Muda Pandeglang Bawa Bunga Telang Tembus Pasar Ekspor Ukraina",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-18T22:05:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPM3FTS1YzR3Uwd2Q0LTBoUjZpelVWd0p1c25WZ19NSkl2YUpXelNEbnVQLWRsUXJVQWdweVBtdkVTa3JhQU9TU1VJOXJFRHNVOWd4bWt5VW1Mb0JKTWw2LWVpUk1HeUVwSHJ5bUdSdVB4WWFXX1luQjdnUEZpbEZadW0yS29sLXB3QWdZSHhNXzcxZVBKS1RMU0RkeFN2WWF2dUlzWDJwU1k?oc=5",
+     "title": "Petani Muda Pandeglang Bawa Bunga Telang Tembus Pasar Ekspor Ukraina"
+    }
+   ]
+  },
+  {
    "id": "a4a311e7ebed",
    "title": "BP BUMN dan Danantara Bidik Pelindo Jadi Hub Pelabuhan Kelas Dunia",
    "category": "Makro",
@@ -4485,22 +4498,6 @@
      "time": "2026-12-18T08:03:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAzS3NtcDZWNm9qdGZrd0FXak9QSnVObXljc0NEVkpBM3NlS08taVVkLTd2ZFV6Qkw1aXdNb1BiN0FSalhqNEllb2htT0RlRnAtTDlyX1BMaGp0eDlPVEtjbg?oc=5",
      "title": "Jepang Akhiri Suku Bunga Negatif, Yen Bersiap Bangkit"
-    }
-   ]
-  },
-  {
-   "id": "326c6e953467",
-   "title": "Harga Batu Bara Menguat, IEA Beri Sinyal Permintaan Mulai Melandai",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T07:58:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQ1M3cFZkTjRjSm94ejZCaGd0VFozTTVjcWh5bDVtc1NJelVjV1FKMi14Uk5qMnV1cVVpQ2Y5blZQLWNfLWRZMUlPTnJTY01fTVA1OVk1b1IwbXoyei1FNnFfb3RTekY3dzQwMUtpQzl3dXZuaVpBRlFRQ05RQXVEN21OcTJNUk1HaV9TNG1memhlUWZKQTNCNWpWdUgxRlpQ?oc=5",
-     "title": "Harga Batu Bara Menguat, IEA Beri Sinyal Permintaan Mulai Melandai"
     }
    ]
   }
