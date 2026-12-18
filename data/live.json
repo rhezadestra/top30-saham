@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T11:17:36+07:00",
+ "updated": "2026-12-18T11:20:37+07:00",
  "window": {
-  "start": "2026-12-17T11:17:36+07:00",
-  "end": "2026-12-18T11:17:36+07:00",
+  "start": "2026-12-17T11:20:37+07:00",
+  "end": "2026-12-18T11:20:37+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 205
+   "items": 152,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 124
+   "items": 126
   },
   "Investor.id": {
    "via": "google",
@@ -552,6 +555,36 @@
    ]
   },
   {
+   "id": "5cd954fe9e2f",
+   "title": "United Tractors (UNTR) Alihkan Piutang Acset Rp1,22 Triliun",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNTR"
+   ],
+   "summary": "UNTR menyatakan bahwa langkah tersebut merupakan bentuk dukungan kepada ACST sebagai anak usaha.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T08:09:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNGNDeXdLTU9Lc2ZZNnhqdU83U25TOWhZcjMyekx6WDZHRzZnT08yVHdnM25xWnR3TThVRG1fYVlBc0VzWkc5Yno2TjFhbUxtY19QTDZjV2tfUzdneUZDeHhjNW5HVVNFQlQ4c1FkcXU2aWNnN01RWW1ET2RSQm11OTB2ZThxM2hIWmpmNkNUeXBka2ZRMldrSS1FWFF2cHE4MzdMZGRzLWs4MHYy?oc=5",
+     "title": "United Tractors (UNTR) Alihkan Piutang Acset Rp1,22 Triliun"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T09:01:47+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131041/untr-ambil-alih-piutang-acst-rp1-2-t",
+     "title": "UNTR Ambil Alih Piutang ACST Rp1,2 T"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T11:18:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dukung-likuiditas-anak-usaha-untr-ambil-alih-piutang-acst-rp124-triliun",
+     "title": "Dukung Likuiditas Anak Usaha, UNTR Ambil Alih Piutang ACST Rp1,24 Triliun"
+    }
+   ]
+  },
+  {
    "id": "48d8d06d38f3",
    "title": "Indoritel (DNET) Raih Kredit Rp1 Triliun dari Bank Danamon",
    "category": "Kinerja",
@@ -1043,30 +1076,6 @@
    ]
   },
   {
-   "id": "5cd954fe9e2f",
-   "title": "United Tractors (UNTR) Alihkan Piutang Acset Rp1,22 Triliun",
-   "category": "Kinerja",
-   "tickers": [
-    "UNTR"
-   ],
-   "summary": "UNTR menyatakan bahwa langkah tersebut merupakan bentuk dukungan kepada ACST sebagai anak usaha.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T08:09:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNGNDeXdLTU9Lc2ZZNnhqdU83U25TOWhZcjMyekx6WDZHRzZnT08yVHdnM25xWnR3TThVRG1fYVlBc0VzWkc5Yno2TjFhbUxtY19QTDZjV2tfUzdneUZDeHhjNW5HVVNFQlQ4c1FkcXU2aWNnN01RWW1ET2RSQm11OTB2ZThxM2hIWmpmNkNUeXBka2ZRMldrSS1FWFF2cHE4MzdMZGRzLWs4MHYy?oc=5",
-     "title": "United Tractors (UNTR) Alihkan Piutang Acset Rp1,22 Triliun"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T09:01:47+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131041/untr-ambil-alih-piutang-acst-rp1-2-t",
-     "title": "UNTR Ambil Alih Piutang ACST Rp1,2 T"
-    }
-   ]
-  },
-  {
    "id": "f31ebb295c3d",
    "title": "BI Rate Tahun Ini Naik 150 Bps. Tahun Depan?",
    "category": "Makro",
@@ -1219,34 +1228,6 @@
      "time": "2026-12-17T12:48:36+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261217124416-17-795074/danantara-satukan-puluhan-kapal-bumn-ini-skema-konsolidasinya",
      "title": "Danantara Satukan Puluhan Kapal BUMN, Ini Skema Konsolidasinya"
-    }
-   ]
-  },
-  {
-   "id": "95add09e5533",
-   "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pengendali baru Platinum Wahab Nusantara Tbk (TGUK), Visionary Capital Global hanya membeli 22.000 saham dalam tender wajib.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T11:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130955/tender-wajib-saham-tguk-sepi-peminat-hanya-1-investor-terlibat",
-     "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T11:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaWRyaTNaUFBrLTN2dlVLZnpPYkRzT2tMVGFpdXVhZl83UExQelZzd0lRRXc2SDVudDViNTBWS0ZUQzNzaHQ2Q19md2NXWjlPZ0pTdDBTQzlyZEQwWU5yMl95N08zcHVZQ2ZOc2pQbGVlNTlRSzNnREJ4WXJUMXB6YXhWdWlWcUJpamJibTR1d3Nvc19Icl9RUjNZUlBDRG9vSkN0emFUYXhTUS1Vak45Q2Z2SXo?oc=5",
-     "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T11:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQUdYSFRya1gxb1ppaU9vMFB5LWgwZlNVS0RyRUM5dnZiMG01M2dHRE1ZSUQ2UUFlajNtaENXUS1ZSXRVYUJGRko1REg2T2VoNHRsVjBSS0IxbEkwRXZfWncyMW1Rd0VGZFZnaUR1VUVEMHZ4WkZ5MUR0dlVOU1R0WmhMOVJyMHc4YlVxMUM3T3VNZkVUc3UyMnhtbEk1QzF1cVlZY0Z6MXJJbXhMQ2pLQ2hSU0FOZFk?oc=5",
-     "title": "Tender Wajib Saham TGUK Sepi Peminat, Hanya 1 Investor Terlibat - Market"
     }
    ]
   },
@@ -3052,6 +3033,22 @@
      "time": "2026-12-17T11:46:00+07:00",
      "url": "https://www.idxchannel.com/banking/kredit-btn-tembus-rp4409-triliun-hingga-november-2026-laba-naik-7-persen",
      "title": "Kredit BTN Tembus Rp440,9 Triliun hingga November 2026, Laba Naik 7 Persen"
+    }
+   ]
+  },
+  {
+   "id": "98716ce72c0a",
+   "title": "Menililk Nasib Proyek Tol Getaci & Tol Puncak Usai Ditinggal Investor",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T11:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPUG9BTHhXZm1XX0lPbzV6OUpZNl8wanRHZFNINFprVU9pUW5LVTZ3cDVPT09WUGpjc3JwQTV4OXd1azZydzQtemdsNkNUdEYteU5oaGpXYmgwbDFjbEZhWFZCNFlkZ1BtQm9aOTFfcWNpam56cFJZS1pYQWdMZXpFTnBzbTJuVFppemVUYW5ZbHplcFJuVjRRYTFJTFhzU3ZJX0JBN3drZF9GNjJWR0JQSmRlZkNZclJTbGVz?oc=5",
+     "title": "Menililk Nasib Proyek Tol Getaci & Tol Puncak Usai Ditinggal Investor"
     }
    ]
   },
