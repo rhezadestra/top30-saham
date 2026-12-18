@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T15:27:45+07:00",
+ "updated": "2026-12-18T15:30:45+07:00",
  "window": {
-  "start": "2026-12-17T15:27:45+07:00",
-  "end": "2026-12-18T15:27:45+07:00",
+  "start": "2026-12-17T15:30:45+07:00",
+  "end": "2026-12-18T15:30:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 210
+   "items": 212
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 111,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -810,34 +813,6 @@
    ]
   },
   {
-   "id": "3a248ff46978",
-   "title": "OJK Bakal Revisi Aturan Penawaran Umum di 2027, Proses IPO Dipermudah",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T15:29:01+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSVlXdU5nS3pDOEFINkdYNENnWk45M3lUa3c2a0hLc2k3U2pnYzZkdmtUUGgtMEUyc0VjTDhpMUVMSU0tRFd0dUJJV3ZhWXBxdXlCZ0hPUEZDMjRBODdUQzhsSTZlZ2VHa1BsNUkzbms2U1BTdWlBQW9TNmlsN0NfT2lNQVNfcWEtWi14NGpVR1l3UlRzN3Z1QWJKQ2Foc3NSQ0dNTWlqVdIBnwFBVV95cUxOWUc5Zm02Z0pEemh3OVlJY0RWQW1hTUItY01QUXoxQU9lSE1tVjJ0a2FQQkVCYjZpdU9mN3Y0V0N6QUxhc0g0ZnliZGhXRmNlTDBzb0VUemNXOG9Pc3NUNTgtM2cwb3RBU2pQZXltSGV3MWdvM0ktd0FSNDJVMUljUnpzQmJfaFc3cTVDZUdKd0JXQUl3bXZWZFlRMWZIbnM?oc=5",
-     "title": "OJK Bakal Revisi Aturan Penawaran Umum di 2027, Proses IPO Dipermudah"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T05:05:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-aturan-baru-ipo-di-2027-prosesnya-bakal-dipermudah",
-     "title": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T05:05:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZnZ2emVFVFBEdk9Bd3JlSE9JY2tQZHlWLTMyU3hNaW1vQ2ZYTUhLSUdqSGFvX2thZ1VVeTNLbnNib2dWWFA1VHkxbmxnc2IzaU5EVEtrb0lHTHp4TWx4dXN2LWVwX3hqcElacWQzRE9WdmdaVjZ0cUdNRHRuOENCU0l0WUJqZjhwWkFtVC1VZ1ZSUHpxNkhINjVyMlI2b3h4V01F0gGoAUFVX3lxTE5WYTJtcFVXbFZuY3VhVE9zNVdROGdna2k3NGVOeFRBVXliMC0xdENfb01reDM1dk5qV216dEd4bmtNUmZVVTZucWFuSmJmWlJMV2RuazlqUFBXaW1idHVTTS1ObFNDa0E1R182TDhjTkduZlR2Z25Jb19JS3dsX0ptOTRKRVVLdzhZaWs1ckRid0lxNm11UGhzVVNiMkVkSWtwVG9wSXEzbw?oc=5",
-     "title": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah"
-    }
-   ]
-  },
-  {
    "id": "d40975dd28d3",
    "title": "FTSE Russell & S&P DJI Akan Hapus Saham HSC, Tenggat Hari ini",
    "category": "Regulasi",
@@ -1492,6 +1467,28 @@
    ]
   },
   {
+   "id": "ff7731e2b70f",
+   "title": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T05:05:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-siapkan-aturan-baru-ipo-di-2027-prosesnya-bakal-dipermudah",
+     "title": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T05:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZnZ2emVFVFBEdk9Bd3JlSE9JY2tQZHlWLTMyU3hNaW1vQ2ZYTUhLSUdqSGFvX2thZ1VVeTNLbnNib2dWWFA1VHkxbmxnc2IzaU5EVEtrb0lHTHp4TWx4dXN2LWVwX3hqcElacWQzRE9WdmdaVjZ0cUdNRHRuOENCU0l0WUJqZjhwWkFtVC1VZ1ZSUHpxNkhINjVyMlI2b3h4V01F0gGoAUFVX3lxTE5WYTJtcFVXbFZuY3VhVE9zNVdROGdna2k3NGVOeFRBVXliMC0xdENfb01reDM1dk5qV216dEd4bmtNUmZVVTZucWFuSmJmWlJMV2RuazlqUFBXaW1idHVTTS1ObFNDa0E1R182TDhjTkduZlR2Z25Jb19JS3dsX0ptOTRKRVVLdzhZaWs1ckRid0lxNm11UGhzVVNiMkVkSWtwVG9wSXEzbw?oc=5",
+     "title": "OJK Siapkan Aturan Baru IPO di 2027, Prosesnya Bakal Dipermudah"
+    }
+   ]
+  },
+  {
    "id": "ff3faf8251ac",
    "title": "DKI Jakarta Raih Peringkat Kredit idAA+, Pramono: Jadi Modal Terbitkan Obligasi Daerah",
    "category": "Aksi korporasi",
@@ -1916,28 +1913,6 @@
      "time": "2026-12-17T16:05:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdVRlcFVESVhLYWQyNzdYMHhMLWNHWXRkNkFvcnNVOF9fbHE3OVZUczJOMTRWNEZwaWxoS0dQYXlwelllMTdjWURNSXk4dXY1Y05wVGhwX3FvUmZKNXdqUzRpNFA0NnJaX3BwMlFqUEdfVE9qYS1MY09KckRidnVxbEwxWnZzMTFqRTR4aXNZMFNPOEltc1hmYy1VaVIza3NKU3NQNkpCLWpSQUd00gGyAUFVX3lxTE5UQnV6VFRBemxkWmtjQTNWXzg0a1FHb3Mwd3cxWTlrUE90YWJoYTJjOFhZRDlGZzliOVc4dk5wUDNOUUtlc0c4ZTdFOGQyMm9ZdzB3UE12b2tMcVowaVlJejc3WHZQVWZxSTlxV3JETTBBc2t4S1lQMFlrU1JJeG5XMXBubk5mXzd0UFlWcDNRSkh2eVk3Wm9kUjZDQm11dzl6N3d3VzBzRmhsaDAtdmFob1E?oc=5",
      "title": "LPEI Perkuat Ekspor Nasional, Salurkan PKE Rp13,47 Triliun Sepanjang 2025"
-    }
-   ]
-  },
-  {
-   "id": "daea8bc94161",
-   "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Permintaan batu bara global akan kembali mencetak rekor karena harga gas alam melonjak akibat perang.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T15:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130979/konsumsi-batu-bara-global-2026-diramal-cetak-rekor-8-9-miliar-ton",
-     "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T15:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSXpLWFY3NEJlUnQtUUtoeXdRbFB1VVdPWVBEakZza3lPOTdmWFJsalVORlFzS3o5alkyV1l6ZHRTT0s0YTdQcUdxYUM2dFlWZ3BtRlRnREdtVVVlYmRsV292SXF1eWFxTXJKY1BtZjhSR2NpeE9neTJkSUNYMVp5Tk9WaGpkTFhnaDNKTGVVWEpOcDN4N2FrYnBreE5KbXllb0ZqVWpLNl9SaDI3U3VCMU4xeUstN2ViV1Zr?oc=5",
-     "title": "Konsumsi Batu Bara Global 2026 Diramal Cetak Rekor 8,9 Miliar Ton - Energi"
     }
    ]
   },
@@ -3251,6 +3226,38 @@
    ]
   },
   {
+   "id": "271b345c7b80",
+   "title": "Wamenko Ekonomi: Banyak Pengusaha Kecilkan Laporan Kinerja ke BPS",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Wakil Menteri Koordinator Bidang Perekonomian Drajad Hari Wibowo mengungkapkan bahwa sejumlah pelaku industri melaporkan data kinerja perusahaan lebih",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T15:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131087/wamenko-ekonomi-banyak-pengusaha-kecilkan-laporan-kinerja-ke-bps",
+     "title": "Wamenko Ekonomi: Banyak Pengusaha Kecilkan Laporan Kinerja ke BPS"
+    }
+   ]
+  },
+  {
+   "id": "d469e237dd05",
+   "title": "Bahlil Pastikan BBM, LPG, dan Tarif Listrik Tak Naik hingga 31 Desember 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Bahlil Pastikan BBM, LPG, dan Tarif Listrik Tak Naik hingga 31 Desember 2026. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T15:29:00+07:00",
+     "url": "https://www.idxchannel.com/economics/bahlil-pastikan-bbm-lpg-dan-tarif-listrik-tak-naik-hingga-31-desember-2026",
+     "title": "Bahlil Pastikan BBM, LPG, dan Tarif Listrik Tak Naik hingga 31 Desember 2026"
+    }
+   ]
+  },
+  {
    "id": "7cec7a3c0648",
    "title": "Harga CPO Terkoreksi, tapi Berpotensi Catat Kenaikan Mingguan",
    "category": "Makro",
@@ -4241,22 +4248,6 @@
      "time": "2026-12-17T21:05:47+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131015/bp-bumn-alihkan-52-armada-kapal-pertamina-ke-arnantara",
      "title": "BP BUMN Alihkan 52 Armada Kapal Pertamina ke Arnantara"
-    }
-   ]
-  },
-  {
-   "id": "f12aaa6948c3",
-   "title": "UU APBN 2027: Cukai Minuman Berpemanis Berlaku Tahun Depan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pemerintah menargetkan penerimaan cukai sebesar Rp237 triliun dalam Anggaran Pendapatan dan Belanja Negara (APBN) 2027.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T21:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130998/uu-apbn-2027-cukai-minuman-berpemanis-berlaku-tahun-depan",
-     "title": "UU APBN 2027: Cukai Minuman Berpemanis Berlaku Tahun Depan"
     }
    ]
   }
