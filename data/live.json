@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T18:17:56+07:00",
+ "updated": "2026-12-18T18:20:56+07:00",
  "window": {
-  "start": "2026-12-17T18:17:56+07:00",
-  "end": "2026-12-18T18:17:56+07:00",
+  "start": "2026-12-17T18:20:56+07:00",
+  "end": "2026-12-18T18:20:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 216
+   "items": 218
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
+   "items": 88
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 112,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1672,28 +1675,6 @@
    ]
   },
   {
-   "id": "10c966d48667",
-   "title": "Konsumsi Domestik Topang Kinerja Emiten Konsumer, Cek Saham Rekomendasi Analis",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T18:18:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNQWJPcklFQTRuU0o2ZEtxLWhvbUhLMHl3Zk9ZVFQzYVd4V0RIRFdFTG1IUWg2dHctUnctc2pOMlhYdER6bGFERlVVQ0ZsYUpqRzY0enk5RU5sZkZkNElKQ2lKUzlfbXJsU00xZTVlUFVNNk1Zem1fZ3Q3WTRiNDNYbU1LZVo0amxaZ1NYLXo2M3dSTlY4MVFsMEUtRlROcVp5SGtobFM5TVZqUXhPeVk4SEduNNIBqwFBVV95cUxQaW5abXFBZS1XSXVvXzdEbUhGNVhFMncwTE10SEYxVHdKLU9mc1lXaEoydUNtTFVSbkxLMzlHcklrSWhIRWNhREUzSVVQczlsSWlZeW93bWZoMGFXUXBZT0lpRHRuZXYzT2JGN1VUVW1TaXZicDJVdmdNWm1ka09BSTZEZ2lTd21XWExLbnQzMkhiRVpieXdicFdycDhyZC16UnZaeVNjVEJUakE?oc=5",
-     "title": "Konsumsi Domestik Topang Kinerja Emiten Konsumer, Cek Saham Rekomendasi Analis"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T18:18:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTWpydlFLaksxY09xZTZjMk1XcGdoeUR0cUhGZ2F3SHEwbXdHRHpVZGxwaWluWnZ2aGNBUzhGcEdwczE1bUI4b3U0cFd1eE5MLXU4bWxWekNxZkxic2FqVEZ1SFFSSTEyV056SGJ1MHh1S1BOcmhSVUZReVo5WnNjWnZSSEN1eUFWc3IyQXA2UVdKdVI4S1FJLS14eTlBZ0tzX1FpQl9jTXpFWWJ4VWNudFVjbENSTWtWU2FsdNIBqwFBVV95cUxQaW5abXFBZS1XSXVvXzdEbUhGNVhFMncwTE10SEYxVHdKLU9mc1lXaEoydUNtTFVSbkxLMzlHcklrSWhIRWNhREUzSVVQczlsSWlZeW93bWZoMGFXUXBZT0lpRHRuZXYzT2JGN1VUVW1TaXZicDJVdmdNWm1ka09BSTZEZ2lTd21XWExLbnQzMkhiRVpieXdicFdycDhyZC16UnZaeVNjVEJUakE?oc=5",
-     "title": "Konsumsi Domestik Topang Kinerja Emiten Konsumer, Cek Saham Rekomendasi Analis"
-    }
-   ]
-  },
-  {
    "id": "d4a8ff0c9064",
    "title": "Tajak Sumur Eksplorasi di Laut Papua Dimulai, Incar Potensi Cadangan Migas 1 Miliar Barel",
    "category": "Makro",
@@ -2659,6 +2640,24 @@
      "time": "2026-12-17T19:09:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZTB4eS1VMDlkMlBMSmNxR2xWbE91TkF2R0RlQWM3MEZWNDdLS3RWU3FmY2J1X2ZUS1VfU0d0dlZKYjE3VUwydEhmSmZFTU5zdjRZb2xLMFluN0paRzlNZXVueGM3VFF5TUdEak9GWHFBTEY4Q20xcllZOXNBc1JtTXBKNDd6MXpBc0RBdzlpZ1A2WURYM0dMbEo4dExYcUZzbVB4S3NreFloampJTWNYZXJoNEI4aHdTUFRFZ3J2Y0JLTkE?oc=5",
      "title": "Bank Kasikorn (BMAS) Bidik Investor Jepang dan China Penuhi Free Float 15%"
+    }
+   ]
+  },
+  {
+   "id": "c05021c5885e",
+   "title": "Kimia Farma (KAEF) Perluas Bisnis Wellness, Luncurkan Merek Suplemen Live",
+   "category": "Kinerja",
+   "tickers": [
+    "KAEF"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T18:14:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdHBjTnVMSnR5X3J0YW03aFMtcllSZ18tTjRJLW5GSGwxdFdqUGw0S1NOWE5EWW15RFVvbC1hX201WmYzXzRDYjVaaTQ1S0xEVUVDTkgxOXQ5b056N1hEQ3RBSzFpSFowTnFVRlJEb1hrSkRPNUJfdEE0SnFhbDNteXM1NmVqSnFfU01kMkpTVFYtSUlXSlVUeEdNaEVLSU02QjVQN3ByMHVIZ9IBogFBVV95cUxNZjdYVklGV3U5R0htbS14MWtqWTA2bEVGN2pTTkFzcXIxWUdGeHFaT1hGa3Fpbm12c19qY1hqNVRsZkhhdDR6dnpKT2NkT0RvMUJHaTFYSkU1SXJOQXBPVVN4MnNoQlUyd29HSlhqQi1USVVCS2poOFFrbjYzQkdrUHRpTi1ud2NwOTk3VEEtSHFaeE5wa2c0dXFlUXRYSThEZmc?oc=5",
+     "title": "Kimia Farma (KAEF) Perluas Bisnis Wellness, Luncurkan Merek Suplemen Live"
     }
    ]
   },
