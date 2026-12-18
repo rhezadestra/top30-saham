@@ -2255,6 +2255,11 @@ button.fd-nt.pol { cursor: pointer; }
 button.fd-nt.pol:hover { background: color-mix(in srgb, var(--accent-blue) 16%, transparent); }
 .fd-nv { display: flex; gap: 6px; margin: 12px 0 0; flex-wrap: wrap; }
 .fd-nv .fd-nqb.on { background: color-mix(in srgb, var(--accent-blue) 16%, transparent); color: var(--accent-blue); border-color: var(--accent-blue); }
+.fd-nvs { display: inline-flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.fd-sfs { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--bg, #0d1117); }
+.fd-sfs-b { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); padding-top: calc(10px + env(safe-area-inset-top, 0px)); border-bottom: 1px solid var(--ow-line); color: var(--navy); }
+.fd-sfs-c { flex: 1; overflow: auto; padding: 12px max(16px, env(safe-area-inset-left, 0px)) 24px; }
+.fd-sfs-c .fd-sp { min-width: 900px; max-width: 1200px; margin: 0 auto; }
 .fd-sv { margin-top: 10px; overflow-x: auto; }
 .fd-spl { margin: 12px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--text); }
 .fd-sp { position: relative; min-width: 640px; width: 100%; container-type: inline-size; border: 1px solid var(--ow-line); border-radius: 10px; background: var(--surface); font-family: "Times New Roman", Times, serif; }
@@ -7292,14 +7297,26 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     }
     return h || '<p class="fd-dk">Tidak ada teks sumber untuk catatan ini.</p>';
   }
+  function fsrSrcFit(root) { root.querySelectorAll(".fd-sp").forEach((pg) => { const cw = pg.clientWidth; pg.querySelectorAll("span").forEach((sp) => { const ex = (+sp.dataset.w) * cw / (+pg.dataset.pw), ac = sp.getBoundingClientRect().width; if (ac > ex * 1.03 && ex > 1) sp.style.transform = "scaleX(" + (ex / ac).toFixed(3) + ")"; }); }); }
+  async function fsrSrcCtx() { const D = fsrD(), N = D && fsr.sel && fsr.sel.t === "note" ? D.notes[fsr.sel.n] : null; if (!N) return null; if (D._src === undefined) D._src = await fsrUnzip(D.srcz); return D._src ? { D, N, h: fsrSrcHtml(D, N, D._src) } : null; }
+  const FSR_SDOC_CSS = "body{margin:0;background:#f4f5f7;font-family:system-ui,sans-serif}main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:15px;margin:0 0 8px;color:#222}.fd-spl{margin:14px 0 4px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#555}.fd-sp{position:relative;width:100%;container-type:inline-size;border:1px solid #ccd;border-radius:6px;background:#fff;font-family:'Times New Roman',Times,serif}.fd-sp span{position:absolute;white-space:pre;line-height:1;transform-origin:0 0;color:#111}.fd-sp span.e{font-style:italic;color:#444}";
+  const fsrSrcDoc = (c) => '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc("Catatan " + c.N.n + " · " + c.D.tk + " " + fsrDLabel(c.D.date)) + "</title><style>" + FSR_SDOC_CSS + "</style></head><body><main><h1>" + esc("Catatan " + c.N.n + " · " + c.N.title + " · " + c.D.tk + " " + fsrDLabel(c.D.date)) + "</h1>" + c.h + '</main><script>addEventListener("load",function(){document.querySelectorAll(".fd-sp").forEach(function(pg){var cw=pg.clientWidth;pg.querySelectorAll("span").forEach(function(sp){var ex=(+sp.dataset.w)*cw/(+pg.dataset.pw),ac=sp.getBoundingClientRect().width;if(ac>ex*1.03&&ex>1)sp.style.transform="scaleX("+(ex/ac).toFixed(3)+")"})})})<\/script></body></html>';
+  async function fsrSrcAct(act) {
+    const c = await fsrSrcCtx(); if (!c) { toast("Salinan sumber tidak tersedia untuk catatan ini."); return; }
+    const full = () => { let o = $("fd-sfs"); if (o) o.remove(); o = document.createElement("div"); o.id = "fd-sfs"; o.className = "fd-sfs"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("data-no-i18n", ""); o.setAttribute("translate", "no"); o.innerHTML = '<div class="fd-sfs-b"><b>' + esc("Catatan " + c.N.n + " · " + c.N.title) + '</b><button type="button" class="fd-btn" data-fd-sfsx>Close</button></div><div class="fd-sfs-c">' + c.h + "</div>"; document.body.appendChild(o); requestAnimationFrame(() => fsrSrcFit(o)); };
+    if (act === "full") return full();
+    const name = "Catatan-" + c.N.n + "-" + c.D.tk + "-" + c.D.date + ".html", doc = fsrSrcDoc(c);
+    if (act === "tab") { let w = null; try { w = window.open(URL.createObjectURL(new Blob([doc], { type: "text/html" })), "_blank"); } catch (e) { w = null; } if (!w) { toast("Tab baru tidak bisa dibuka di sini. Dibuka layar penuh."); full(); } return; }
+    if (act === "dl") { let d = null; try { d = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { d = null; } if (!d) { toast("Unduh hanya tersedia saat dibuka sebagai artifact di Claude."); return; } try { await d.save({ filename: name, data: new Blob([doc], { type: "text/html" }) }); } catch (e) { toast("Unduhan dibatalkan."); } }
+  }
   async function fsrSrcFill() {
     const box = document.querySelector("[data-fd-sv]"); if (!box) return; const D = fsrD(), key = box.dataset.fdSv; if (!D || !D.notes[key]) return;
     if (D._src === undefined) D._src = await fsrUnzip(D.srcz);
     if (!box.isConnected || box.dataset.fdSv !== key) return;
     box.innerHTML = D._src ? fsrSrcHtml(D, D.notes[key], D._src) : '<p class="fd-dk">Salinan sumber tidak bisa dibuka. Impor ulang PDF-nya.</p>';
-    requestAnimationFrame(() => box.querySelectorAll(".fd-sp").forEach((pg) => { const cw = pg.clientWidth; pg.querySelectorAll("span").forEach((sp) => { const ex = (+sp.dataset.w) * cw / (+pg.dataset.pw), ac = sp.getBoundingClientRect().width; if (ac > ex * 1.03 && ex > 1) sp.style.transform = "scaleX(" + (ex / ac).toFixed(3) + ")"; }); }));
+    requestAnimationFrame(() => fsrSrcFit(box));
   }
-  const fsrNvBar = (D) => (D.srcz ? '<div class="fd-nv" role="group" aria-label="Tampilan catatan"><button type="button" class="fd-nqb' + (fsr.nv !== "tbl" ? " on" : "") + '" data-fd-nv="src" aria-pressed="' + (fsr.nv !== "tbl") + '">Source copy</button><button type="button" class="fd-nqb' + (fsr.nv === "tbl" ? " on" : "") + '" data-fd-nv="tbl" aria-pressed="' + (fsr.nv === "tbl") + '">Parsed tables</button></div>' : "");
+  const fsrNvBar = (D) => (D.srcz ? '<div class="fd-nv" role="group" aria-label="Tampilan catatan"><button type="button" class="fd-nqb' + (fsr.nv !== "tbl" ? " on" : "") + '" data-fd-nv="src" aria-pressed="' + (fsr.nv !== "tbl") + '">Source copy</button><button type="button" class="fd-nqb' + (fsr.nv === "tbl" ? " on" : "") + '" data-fd-nv="tbl" aria-pressed="' + (fsr.nv === "tbl") + '">Parsed tables</button>' + (fsr.nv !== "tbl" ? '<span class="fd-nvs"><button type="button" class="fd-nqb" data-fd-sact="full">Fullscreen</button><button type="button" class="fd-nqb" data-fd-sact="tab">New tab</button><button type="button" class="fd-nqb" data-fd-sact="dl">Download</button></span>' : "") + "</div>" : "");
   function fsrHydrate(J, src) {
     const row = (r) => ({ label: r.l, parent: r.pa || null, notes: r.n || "", v: (r.v || []).map(fsrBI), page: r.p, y: r.y, en: r.en || "", raw: r.raw || null, dec: !!r.dec, bad: !!r.bad, inh: typeof r.inh === "string" ? r.inh : "", sug: null });
     const st = {}; ["neraca", "lr", "ak"].forEach((k) => { const s = (J.st || {})[k] || { cols: [], rows: [] }; st[k] = { cols: s.cols || [], pages: s.pages || [], rows: (s.rows || []).map(row) }; });
@@ -7830,6 +7847,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const rg = e.target.closest("[data-fd-rg]"); if (rg) { fsr.rg = rg.dataset.fdRg; return fsrRender(); }
       if (e.target.closest("[data-fd-pxclr]") && D) { const a = fsrPxAll(); delete a[D.id]; try { localStorage.setItem(FSR_PXKEY, JSON.stringify(a)); } catch (er) {} return fsrRender(); }
       const rr = e.target.closest("[data-fd-sel-ratio]"); if (rr) { fsr.sel = { t: "ratio", id: rr.dataset.fdSelRatio }; return fsrRender(); }
+      const sab = e.target.closest("[data-fd-sact]"); if (sab) { fsrSrcAct(sab.dataset.fdSact); return; }
       const fkb = e.target.closest("[data-fd-fixk]"); if (fkb) { fsrFixKey(fkb.dataset.fdFixk); return; }
       const nvb = e.target.closest("[data-fd-nv]"); if (nvb) { fsr.nv = nvb.dataset.fdNv; fsrRender(); return; }
       if (e.target.closest("[data-fd-fix]")) { fsrFix(); return; }
@@ -7843,6 +7861,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     $("fd-tk").addEventListener("change", (e) => { const x = Object.values(fsr.lib).filter((d) => d.tk === e.target.value).sort((a, b) => b.date.localeCompare(a.date))[0]; if (x) { fsr.id = x.id; fsrResetSel(); fsrSave(); fsrRender(); } });
     $("fd-per").addEventListener("change", (e) => { if (fsr.lib[e.target.value]) { fsr.id = e.target.value; fsrResetSel(); fsrSave(); fsrRender(); } });
     document.addEventListener("click", (e) => { if (fsr.mgOpen && e.target.isConnected && !e.target.closest(".fd-srcw")) { fsr.mgOpen = false; fsr.mgAsk = null; fsrManage(); } });
+    document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-fd-sfsx]")) { const o = $("fd-sfs"); if (o) o.remove(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("fd-sfs")) $("fd-sfs").remove(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fsr.mgOpen) { fsr.mgOpen = false; fsr.mgAsk = null; fsrManage(); const b = $("fd-srcb"); if (b) b.focus(); } });
     $("fd-file").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) fsrImport(f); e.target.value = ""; });
     const rv = $("fd-rv");
@@ -8633,7 +8653,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     ["Stock Research", "Riset Saham"], ["Create Research", "Buat Riset"], ["Search ticker or company, e.g. KRAS or Krakatau", "Cari kode atau perusahaan, mis. KRAS atau Krakatau"], ["Search IDX stocks by ticker or company", "Cari saham IDX berdasarkan kode atau perusahaan"],
     ["Trending Stocks", "Saham Trending"], ["Most Mentioned Stocks", "Saham Paling Disebut"], ["My Research List", "Daftar Riset Saya"], ["Research History", "Riwayat Riset"], ["Research History pages", "Halaman Riwayat Riset"], ["Watchlist", "Daftar Pantau"], ["Markets", "Pasar"],
     ["Ratio snapshot", "Ringkasan rasio"], ["Liquidity", "Likuiditas"], ["Leverage", "Solvabilitas"], ["Efficiency & margins", "Efisiensi & margin"], ["Ratios appear after a statement is imported.", "Rasio tampil setelah laporan diimpor."], ["Ratios could not be computed from this statement.", "Rasio tidak bisa dihitung dari laporan ini."], ["Change vs comparative period (pp = percentage points). Ring scale is visual only. Tap any item to open all ratios.", "Perubahan vs periode pembanding (pp = poin persentase). Skala cincin hanya visual. Ketuk item untuk membuka semua rasio."],
-    ["Collapse all", "Lipat semua"], ["Source copy", "Salinan sumber"], ["Parsed tables", "Tabel hasil baca"], ["Expand all", "Buka semua"], ["Collapse all sub-sections", "Lipat semua subbagian"], ["Expand all sub-sections", "Buka semua subbagian"], ["Search note number or title…", "Cari nomor atau judul catatan…"], ["Search notes", "Cari catatan"], ["No matching notes.", "Tidak ada catatan yang cocok."], ["text", "teks"],
+    ["Collapse all", "Lipat semua"], ["Source copy", "Salinan sumber"], ["Fullscreen", "Layar penuh"], ["New tab", "Tab baru"], ["Download", "Unduh"], ["Close", "Tutup"], ["Parsed tables", "Tabel hasil baca"], ["Expand all", "Buka semua"], ["Collapse all sub-sections", "Lipat semua subbagian"], ["Expand all sub-sections", "Buka semua subbagian"], ["Search note number or title…", "Cari nomor atau judul catatan…"], ["Search notes", "Cari catatan"], ["No matching notes.", "Tidak ada catatan yang cocok."], ["text", "teks"],
     ["Open", "Buka"], ["Open details", "Buka detail"], ["High", "Tertinggi"], ["Low", "Terendah"], ["Prev Close", "Penutupan Sebelumnya"], ["vs previous close", "vs penutupan sebelumnya"], ["Change from previous period", "Perubahan dari periode sebelumnya"],
     ["Slow Growers", "Pertumbuhan Lambat"], ["Stalwarts", "Stalwart"], ["Fast Growers", "Pertumbuhan Cepat"], ["Cyclicals", "Siklikal"], ["Turnarounds", "Pemulihan"], ["Asset Plays", "Aset Terpendam"],
     ["Large, mature, grows slowly; often pays steady dividends.", "Besar, matang, tumbuh lambat; sering membayar dividen stabil."], ["Big, solid companies growing about 10–12% a year.", "Perusahaan besar dan solid yang tumbuh sekitar 10–12% per tahun."], ["Small, aggressive companies growing 20–25% a year.", "Perusahaan kecil dan agresif yang tumbuh 20–25% per tahun."],
