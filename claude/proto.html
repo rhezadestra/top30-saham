@@ -2086,6 +2086,28 @@ button.ow-tk { cursor: pointer; }
 .fd-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 18px; font-size: 12.5px; color: var(--text); }
 .fd-leg b { color: var(--navy); font-variant-numeric: tabular-nums; }
 .fd-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.fd-rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 6px 0 4px; }
+.fd-ringc { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; border-radius: 12px; padding: 8px 4px; }
+.fd-ringc:hover, .fd-rr:hover { background: var(--ow-div); }
+.fd-ringc p { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--text); text-align: center; }
+.fd-ring { --p: 0; position: relative; width: 84px; height: 84px; display: grid; place-items: center; }
+.fd-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--accent-blue), var(--accent-green) calc(var(--p) * 1%), var(--ow-div) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); }
+.fd-ring.neg::before { background: conic-gradient(var(--badge-down-text) calc(var(--p) * 1%), var(--ow-div) 0); }
+.fd-ring b { position: relative; z-index: 1; font-size: 15px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.fd-rd { font-size: 10.5px; font-weight: 700; color: var(--ink-3, var(--text)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fd-rd.u { color: var(--accent-blue); } .fd-rd.d { color: var(--ink-3, var(--text)); opacity: .85; }
+.fd-rgh { margin: 14px 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-blue); }
+.fd-rr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; row-gap: 4px; padding: 7px 8px; border-radius: 10px; cursor: pointer; font-size: 12.5px; color: var(--text); }
+.fd-rr .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-rr b { color: var(--navy); font-variant-numeric: tabular-nums; }
+.fd-rr .bar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--ow-div); overflow: hidden; display: block; }
+.fd-rr .bar s { display: block; height: 100%; border-radius: 3px; background: var(--ow-grad-soft); text-decoration: none; }
+.fd-dpn { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 4px; }
+.fd-dpn span { display: flex; flex-direction: column; gap: 2px; padding: 7px 7px; border-radius: 10px; background: var(--ow-div); min-width: 0; }
+.fd-dpn small { font-size: 9.5px; font-weight: 700; color: var(--ink-3, var(--text)); }
+.fd-dpn b { font-size: 12.5px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.fd-dpn i { align-self: center; font-style: normal; font-weight: 800; color: var(--accent-blue); }
+.fd-rnote { margin: 12px 0 0; font-size: 10.5px; color: var(--ink-3, var(--text)); line-height: 1.45; }
 .fd-cfr { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 0; font-size: 12.5px; color: var(--text); }
 .fd-cfr b { color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fd-cfb { height: 12px; border-radius: 6px; background: var(--ow-div); overflow: hidden; }
@@ -7512,15 +7534,24 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       (m && m.row === r ? "<dt>Cek CALK</dt><dd>✓ Sama dengan baris “" + esc(m.hit.label) + "” di Catatan " + esc(R.main) + "</dd>" : "") + "<dt>Sumber</dt><dd>" + esc("PDF hal. " + r.page + " · posisi y " + Math.round(r.y || 0)) + "</dd></dl>" +
       '<div class="fd-da"><button type="button" class="fd-btn" data-fd-copy="' + (r.v[0] == null ? "" : r.v[0].toString()) + '">Salin angka</button>' + (N ? '<button type="button" class="fd-btn" data-fd-note="' + esc(R.main) + '">Buka Catatan ' + esc(R.main) + "</button>" : "") + "</div>";
   }
+  // Kartu ringkasan rasio (menggantikan Struktur pendanaan + Arus kas): angka dari fsrRatios, tanpa penilaian baik/buruk.
+  const FSR_SN = { tato: "Asset Turnover", em: "Equity Multiplier" };
   function fsrCharts(D) {
-    if (!D) return '<div class="fd-h"><h2>Arus Kas</h2></div>' + fsrEmpty("Grafik tampil setelah laporan diimpor.");
-    const L = fsrKV(D, "liab"), E = fsrKV(D, "ek"), A = fsrKV(D, "aset");
-    let h = "";
-    if (L != null && E != null && A) { const lp = Number(L) / Number(A) * 100, ep = Number(E) / Number(A) * 100; h += '<div class="fd-h"><h2>Struktur pendanaan</h2><span>' + esc(fsrDLabel(D.date)) + '</span></div><div class="fd-stack" role="img" aria-label="Liabilitas ' + lp.toFixed(1) + "%, ekuitas " + ep.toFixed(1) + '%"><i class="l" data-w="' + lp.toFixed(2) + '"></i><i class="e" data-w="' + ep.toFixed(2) + '"></i></div><div class="fd-leg"><span><i style="background:var(--accent-blue)"></i>Liabilitas <b>' + fsrNum(L) + "</b> · " + lp.toLocaleString("id-ID", { maximumFractionDigits: 1 }) + '%</span><span><i style="background:var(--accent-green)"></i>Ekuitas <b>' + fsrNum(E) + "</b> · " + ep.toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "%</span></div>"; }
-    const W = [["Kas awal", "kasAw", "base"], ["Operasi", "op", "f"], ["Investasi", "inv", "f"], ["Pendanaan", "fin", "f"], ["Kas akhir", "kas", "base"]].map(([l, k, t]) => ({ l, k, t, v: fsrKV(D, k) }));
-    const mx = Math.max(1, ...W.map((w) => (w.v == null ? 0 : Math.abs(Number(w.v)))));
-    h += '<div class="fd-h"><h2>Arus Kas</h2><span>' + esc(D.span) + '</span></div><div class="fd-wf">' + W.map((w) => { const p = w.v == null ? 0 : Math.abs(Number(w.v)) / mx * 100, neg = w.v != null && w.v < 0n; return '<div class="fd-cfr" ' + (fsrKeyRow(D, w.k) ? 'data-fd-row="ak:' + D.st.ak.rows.indexOf(fsrKeyRow(D, w.k)) + '" role="button" tabindex="0"' : "") + "><span>" + esc(w.l) + '</span><span class="fd-cfb' + (w.v == null ? " wt" : "") + '"><i class="' + (w.t === "base" ? "b" : neg ? "n" : "p") + '" data-w="' + p.toFixed(1) + '"></i></span><b class="' + (w.t === "base" ? "" : neg ? "dn" : "up") + '">' + (w.v == null ? '<span class="fd-mut">–</span>' : (w.t === "f" && !neg ? "+" : "") + fsrNum(w.v)) + "</b></div>"; }).join("") + "</div>";
-    return h;
+    if (!D) return '<div class="fd-h"><h2>Ratio snapshot</h2></div>' + fsrEmpty("Ratios appear after a statement is imported.");
+    let all = []; try { all = fsrRatios(D); } catch (e) { all = []; }
+    const R = (id) => all.find((r) => r.id === id && r.cur != null && isFinite(r.cur)), pts = (r) => (r.cmp == null || !isFinite(r.cmp) ? null : r.kind === "pct" ? (r.cur - r.cmp) * 100 : r.cur - r.cmp);
+    const dl = (r) => { const d = pts(r); if (d == null) return '<span class="fd-rd">–</span>'; const z = Math.abs(d) < (r.kind === "pct" ? 0.05 : 0.005); return '<span class="fd-rd' + (z ? "" : d > 0 ? " u" : " d") + '">' + (z ? "= " : d > 0 ? "▲ " : "▼ ") + Math.abs(d).toLocaleString("id-ID", { maximumFractionDigits: r.kind === "pct" ? 1 : 2 }) + (r.kind === "pct" ? " pp" : "x") + "</span>"; };
+    const ring = (id, cap) => { const r = R(id); if (!r) return ""; const p = Math.max(2, Math.min(100, Math.abs(r.cur) / cap * (r.kind === "pct" ? 100 : 100))); return '<div class="fd-ringc" data-fd-tab="rasio" role="button" tabindex="0" title="' + esc(r.fx) + '"><div class="fd-ring' + (r.cur < 0 ? " neg" : "") + '" style="--p:' + p.toFixed(1) + '"><b>' + fsrRS(r.kind, r.cur) + '</b></div><p>' + esc((FSR_SN[r.id] || r.l).replace(/ \(.*\)$/, "")) + "</p>" + dl(r) + "</div>"; };
+    const row = (id, cap) => { const r = R(id); if (!r) return ""; const w = Math.max(3, Math.min(100, Math.abs(r.cur) / cap * 100)); return '<div class="fd-rr" data-fd-tab="rasio" role="button" tabindex="0" title="' + esc(r.fx) + '"><span class="n">' + esc((FSR_SN[r.id] || r.l).replace(/ \(.*\)$/, "")) + '</span><b>' + fsrRS(r.kind, r.cur) + "</b>" + dl(r) + '<i class="bar"><s style="width:' + w.toFixed(1) + '%"></s></i></div>'; };
+    const grp = (t, body) => (body ? '<p class="fd-rgh">' + t + "</p>" + body : "");
+    const rings = ring("roe", 0.3) + ring("roa", 0.15) + ring("npm", 0.4);
+    const liq = row("cr", 3) + row("qr", 3) + row("cashr", 1.5), lev = row("der", 2) + row("dar", 1) + row("icr", 12), act = row("tato", 1) + row("gpm", 1) + row("opm", 1);
+    const E = R("npm"), T = R("tato"), M = R("em"), O = R("roe");
+    const dp = E && T && M ? '<div class="fd-dpn"><span><small>Net margin</small><b>' + fsrRS("pct", E.cur) + '</b></span><i>×</i><span><small>Asset turn.</small><b>' + fsrRS("x", T.cur) + '</b></span><i>×</i><span><small>Equity mult.</small><b>' + fsrRS("x", M.cur) + "</b></span>" + (O ? "<i>=</i><span><small>ROE</small><b>" + fsrRS("pct", O.cur) + "</b></span>" : "") + "</div>" : "";
+    if (!rings && !liq && !lev && !dp) return '<div class="fd-h"><h2>Ratio snapshot</h2><span>' + esc(fsrDLabel(D.date)) + "</span></div>" + fsrEmpty("Ratios could not be computed from this statement.");
+    return '<div class="fd-h"><h2>Ratio snapshot</h2><span>' + esc(fsrDLabel(D.date)) + " · " + esc(D.span || "") + "</span></div>" +
+      (rings ? '<div class="fd-rings">' + rings + "</div>" : "") + grp("Liquidity", liq) + grp("Leverage", lev) + grp("Efficiency & margins", act) + (dp ? '<p class="fd-rgh">DuPont</p>' + dp : "") +
+      '<p class="fd-rnote">' + esc("Change vs comparative period (pp = percentage points). Ring scale is visual only. Tap any item to open all ratios.") + "</p>";
   }
   function fsrKpis(D) {
     if (!D) return "";
@@ -8495,6 +8526,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     // Research
     ["Stock Research", "Riset Saham"], ["Create Research", "Buat Riset"], ["Search ticker or company, e.g. KRAS or Krakatau", "Cari kode atau perusahaan, mis. KRAS atau Krakatau"], ["Search IDX stocks by ticker or company", "Cari saham IDX berdasarkan kode atau perusahaan"],
     ["Trending Stocks", "Saham Trending"], ["Most Mentioned Stocks", "Saham Paling Disebut"], ["My Research List", "Daftar Riset Saya"], ["Research History", "Riwayat Riset"], ["Research History pages", "Halaman Riwayat Riset"], ["Watchlist", "Daftar Pantau"], ["Markets", "Pasar"],
+    ["Ratio snapshot", "Ringkasan rasio"], ["Liquidity", "Likuiditas"], ["Leverage", "Solvabilitas"], ["Efficiency & margins", "Efisiensi & margin"], ["Ratios appear after a statement is imported.", "Rasio tampil setelah laporan diimpor."], ["Ratios could not be computed from this statement.", "Rasio tidak bisa dihitung dari laporan ini."], ["Change vs comparative period (pp = percentage points). Ring scale is visual only. Tap any item to open all ratios.", "Perubahan vs periode pembanding (pp = poin persentase). Skala cincin hanya visual. Ketuk item untuk membuka semua rasio."],
     ["Collapse all", "Lipat semua"], ["Expand all", "Buka semua"], ["Collapse all sub-sections", "Lipat semua subbagian"], ["Expand all sub-sections", "Buka semua subbagian"], ["Search note number or title…", "Cari nomor atau judul catatan…"], ["Search notes", "Cari catatan"], ["No matching notes.", "Tidak ada catatan yang cocok."], ["text", "teks"],
     ["Open", "Buka"], ["Open details", "Buka detail"], ["High", "Tertinggi"], ["Low", "Terendah"], ["Prev Close", "Penutupan Sebelumnya"], ["vs previous close", "vs penutupan sebelumnya"], ["Change from previous period", "Perubahan dari periode sebelumnya"],
     ["Slow Growers", "Pertumbuhan Lambat"], ["Stalwarts", "Stalwart"], ["Fast Growers", "Pertumbuhan Cepat"], ["Cyclicals", "Siklikal"], ["Turnarounds", "Pemulihan"], ["Asset Plays", "Aset Terpendam"],
