@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T11:02:36+07:00",
+ "updated": "2026-12-18T11:05:36+07:00",
  "window": {
-  "start": "2026-12-17T11:02:36+07:00",
-  "end": "2026-12-18T11:02:36+07:00",
+  "start": "2026-12-17T11:05:36+07:00",
+  "end": "2026-12-18T11:05:36+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 207
+   "items": 206
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 127
+   "items": 125
   },
   "Investor.id": {
    "via": "google",
-   "items": 171
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -756,6 +759,36 @@
    ]
   },
   {
+   "id": "eccb86cc2934",
+   "title": "J Resources (PSAB) Pacu Eksplorasi, Bidik Produksi Emas 90.000 Ons di 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "PSAB"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-17T20:23:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPYjNnNFlqbEd5Qzk1VWNtRnBKVXhEbngxYlUtZ29iZUx4MnhXZFhwMDVoV0pOWjMtMm5YVkhqYko3SlM0VkZBejNHZk15V2dKLXFpaElrR295VlRwQXMtT2VWVi1xNTJWd2xDUXVqaFBLTmV2MkppbmoweG5iMmNlOU9UNHo4Q2VzN2ZTZFc3MFpNaWszcU1VTE9oM1FSVkJxX3FFRzFxVFRyaVpEQzRMTEZ0RzQyb1YwM3NSNGhRVQ?oc=5",
+     "title": "J Resources (PSAB) Pacu Eksplorasi, Bidik Produksi Emas 90.000 Ons di 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T08:26:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9ldlJwNExENmZHZERRNHhlbTlaMHJhQlRGM05aVVlOTTBMME1INnh3b09wMUl3dDktU3NmajJrQ0cwQXV1anpsM3pPcXF4UkRnWTBuVFJpUmdwUk5kTTRrWTBkVlhIdTE1YjZkNDA1N2Z2Y0dIbWdyTVBaaDk?oc=5",
+     "title": "J Resources (PSAB) Memoles Produksi Emas"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T08:26:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9hMllQQWNUNGFzUk5sY0haeGhOYkhvdlo0ZDR5UXExc29IYWRHcDdCNzg4SmM4aU9DMjVyWFFyZlIyUHc2R3ZxcldUazRtZFE3RW82a2pKXzY0VURQU3VUUUg5NzRUbmhXa2Iza2JuUWpHcUItTzlJa3Fxbw?oc=5",
+     "title": "J Resources (PSAB) Memoles Produksi Emas"
+    }
+   ]
+  },
+  {
    "id": "06054771cf84",
    "title": "Deretan Proyek Strategis yang Diincar Waskita Beton (WSBP) pada 2027",
    "category": "Kinerja",
@@ -1027,30 +1060,6 @@
      "time": "2026-12-18T09:01:47+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131041/untr-ambil-alih-piutang-acst-rp1-2-t",
      "title": "UNTR Ambil Alih Piutang ACST Rp1,2 T"
-    }
-   ]
-  },
-  {
-   "id": "eccb86cc2934",
-   "title": "J Resources (PSAB) Pacu Eksplorasi, Bidik Produksi Emas 90.000 Ons di 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "PSAB"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T20:23:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPYjNnNFlqbEd5Qzk1VWNtRnBKVXhEbngxYlUtZ29iZUx4MnhXZFhwMDVoV0pOWjMtMm5YVkhqYko3SlM0VkZBejNHZk15V2dKLXFpaElrR295VlRwQXMtT2VWVi1xNTJWd2xDUXVqaFBLTmV2MkppbmoweG5iMmNlOU9UNHo4Q2VzN2ZTZFc3MFpNaWszcU1VTE9oM1FSVkJxX3FFRzFxVFRyaVpEQzRMTEZ0RzQyb1YwM3NSNGhRVQ?oc=5",
-     "title": "J Resources (PSAB) Pacu Eksplorasi, Bidik Produksi Emas 90.000 Ons di 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T08:26:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9ldlJwNExENmZHZERRNHhlbTlaMHJhQlRGM05aVVlOTTBMME1INnh3b09wMUl3dDktU3NmajJrQ0cwQXV1anpsM3pPcXF4UkRnWTBuVFJpUmdwUk5kTTRrWTBkVlhIdTE1YjZkNDA1N2Z2Y0dIbWdyTVBaaDk?oc=5",
-     "title": "J Resources (PSAB) Memoles Produksi Emas"
     }
    ]
   },
@@ -1896,28 +1905,6 @@
      "time": "2026-12-17T13:58:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVVBUZDZKb29QTDZzcWJXVUtVQUhVcDB4ZDlFM1N2MTBTMlNkcHZyRHIyUWZlWnFNdUd4YnJWckkwcFFXS3lheHJOcmRad0JhVm9LZ2dYbm14ekZBQXFBaFFkTTBWbGJfeFBsNWFwY3BZUWx2bWJFc3hsSUxObUR5S3VfbVB4TWVCX0cza1c4ZHo3TmhKb0pBcnhNZVlKS19oR2tv0gGoAUFVX3lxTE03SnROZ3JLQ2N2UUgtRXcyMzZfWmY5ZUx1RVdQMTlCdndrR2RnZkNHamR6ZHVLaXo1aVBZckVpSHJWOHpBS3hHUHFSWnlUNGxfa0sxdVRRckJQem1zX3FUZm1fNlNLNWJBVjI1WjVVU3BZMmt1V2NXLTlCN3VWSjBheEdZaUpVeUh2d3IxZTlxUmhwcFBJeGoyS1FfR0gtZE91TzY0VkZCLQ?oc=5",
      "title": "LPEI Sebut Kehadiran DSI Bakal Perkuat Ekosistem Ekspor Nasional"
-    }
-   ]
-  },
-  {
-   "id": "923fccaccd1c",
-   "title": "Simak Prospek Emiten Properti Pasca Kenaikan BI Rate Jadi 6,25%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T11:05:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdzJnX055X3VsbTNYLXh2MUFxR2JPUmFVcDNpaFlJZGFSdloxUmRSNEJDb1dWUXdmc3hobXhzY01IbncxYWNtbEtCRFdMMjVVRlFuSWZBc0x1T015ZWtKX2RfMFZRREV6Y0ozR1EyU2RKU0RBV1hfVVRjUkltMF9xWV94Q2FGbkc2Nm5oU3E0ZVlEU3lDMmVlM2Q2NUhhQdIBlgFBVV95cUxPMUJrSHlKZkVxNjBWTU9FdEliNXlwdURydFZaQnhWRE5NVGFrdnBsbm5Uc3JseGQ5RWJpUlJ5bXl3MmtiU3BzOUQyVDFjRGY5Z2JXaGJCcWM0RzZWY0tGV2p1RHlZNWFWcTJOeEgyeVg0WUlsWWlycXVyUkN0enZWdHc5U2FsLVVwS01VVlJtUF92dWNuREE?oc=5",
-     "title": "Simak Prospek Emiten Properti Pasca Kenaikan BI Rate Jadi 6,25%"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-17T11:05:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPc1V6cm5LeGZtaXhKMF9OamtxaUpBNzJCdjJQbDlxanVWRldlc1NSZjI1MDd1NTEzQ0NwQWR6ZU50TWxVSE9ZWnctbGQxMHYwM1Q1LVAta29HV3FqQkNFeTVFWTdJams0c2hlQVNXSy1menB3Rl9ZM3lKdWYwMVRrdmRyNWlKUnl5dHhHRHRranpzSG16dlRZVDlHenhac1EtUzk5V0ZyYWRHX3V2aEpRdzI0ekFFSl9uQ0HSAZYBQVVfeXFMTzFCa0h5SmZFcTYwVk1PRXRJYjV5cHVEcnRWWkJ4VkROTVRha3ZwbG5uVHNybHhkOUViaVJSeW15dzJrYlNwczlEMlQxY0RmOWdiV2hiQnFjNEc2VmNLRldqdUR5WTVhVnEyTnhIMnlYNFlJbFlpcnF1clJDdHp2VnR3OVNhbC1VcEtNVVZSbVBfdnVjbkRB?oc=5",
-     "title": "Simak Prospek Emiten Properti Pasca Kenaikan BI Rate Jadi 6,25%"
     }
    ]
   },
@@ -4220,6 +4207,22 @@
      "time": "2026-12-17T15:02:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPVXBzdGhiWTQxa2pYdWRGaGhQb2VlQ2VaemVxZnlMLVloYjg4M0pqYl8wd01xM0RrSlpYS0xQNEFONEZQT0tEYnphU1RJVU5mSDFHaF9EZ3YzWUdONkFBZFRsR2xDRHloaUl1djBfNEFmMDR3ckpXaEZvd2VCeEJrdlpsaFI5RC0yWFJIRWhGTHNabUZJRnhoRjRBR2s4V3hQcENn0gGcAUFVX3lxTFB3R3hSbHo0SVh3bl9aZWlSdEVQaVcxeEZNdHY2RTl6SVNCOG9GamVyUDFRT2g0M1QtQm42MU9JRkFmNWozblNRcDItbVZ1TFRVMjI5ME1NcHNsTUVQU01BU1NZYUJWdVI2OVpOYUQtVVk3UW9IbWZ6VmtuaFJhWHR4czJlVEdtUkQ2TU03TlJsTEJvSzFXejJKNjUybQ?oc=5",
      "title": "DJP Ingin 12 Juta WP Orang Pribadi Bergeser ke Tarif PPh Tertinggi"
+    }
+   ]
+  },
+  {
+   "id": "7b42c9dd8355",
+   "title": "Angin Segar Saham Batu Bara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-17T15:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1STnZOX1M1N1l0M0NvY0F0YlktNFZFRmhmUVdVc0tJbTRqTmpPNnBya1NhaXF2VGdCMkxhdVpTYjJhYXM1c0hTNjNXMjJRMzBlZzNkQldYdTJWTDVYX3EtZ09nWVEwWlNZQTZQRVBB?oc=5",
+     "title": "Angin Segar Saham Batu Bara"
     }
    ]
   }
