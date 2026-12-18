@@ -138,6 +138,8 @@ button, input, select { font: inherit; color: inherit; }
 .aibar { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 640px; margin: 0 auto; z-index: 40; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--accent-blue); background: var(--surface); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
 .aibar[hidden] { display: none; }
 .aibar .aib-t { flex: 1 1 160px; font-size: 13.5px; color: var(--ink); }
+.aibar .aib-bar { flex: 1 0 100%; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.aibar .aib-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent-blue); transition: width .8s linear; }
 .aibar .btn { padding: 7px 14px; font-size: 13.5px; }
 .aisel { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--accent-blue); background: transparent; color: var(--accent-blue); border-radius: 8px; padding: 5px 11px; font-size: 13px; cursor: pointer; font-family: var(--font-ui, inherit); }
 .aisel:hover { background: var(--blue-soft); }
@@ -3410,23 +3412,32 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   const REFRESH_TRIGGER = "trig_01FAu7AMS83LpTgqtE6BFtBs";
   // Ringkasan AI manual: pengguna memilih topik, tombol memicu tugas Claude yang membaca artikel sumber lalu menulis data/ringkasan.json.
   const AI_TRIGGER = "trig_01HKyJMgqbJ6dJUYqVsWUaG7", AI_MAX = 10, AI_PKEY = "top30.aiPending", AI_PTTL = 15 * 60 * 1000;
-  let aiCanFire = false, aiBusy = false, aiWatch = null, aiPend = {}; const aiSel = new Set();
+  let aiCanFire = false, aiBusy = false, aiWatch = null, aiPend = {}, aiBatch = null, aiTick = null; const aiSel = new Set();
   function aiPendRead() { try { const o = JSON.parse(localStorage.getItem(AI_PKEY) || "{}") || {}, now = Date.now(); Object.keys(o).forEach((k) => { if (now - o[k] > AI_PTTL) delete o[k]; }); return o; } catch (e) { return {}; } }
   function aiPendWrite(o) { try { localStorage.setItem(AI_PKEY, JSON.stringify(o)); } catch (e) {} }
+  // Persen = topik selesai + perkiraan waktu (±4 menit, maks 95% sampai hasil benar-benar muncul).
+  function aiPct() {
+    const ids = Object.keys(aiPend); if (!ids.length) return 0;
+    const t0 = aiBatch ? aiBatch.t0 : Math.min.apply(null, ids.map((k) => aiPend[k])), total = aiBatch ? aiBatch.total : ids.length, done = aiBatch ? aiBatch.done : 0;
+    const tp = Math.min(95, ((Date.now() - t0) / 240000) * 95), f = total ? done / total : 0;
+    return Math.min(99, Math.round(100 * f + (1 - f) * tp));
+  }
   function aiBar() {
     const el = $("aibar"); if (!el) return; const n = aiSel.size, pn = Object.keys(aiPend).length;
     el.hidden = !aiCanFire || (!n && !pn);
     if (el.hidden) return;
-    el.innerHTML = '<span class="aib-t">' + (n ? n + " topik dipilih" + (n >= AI_MAX ? " (maksimal " + AI_MAX + ")" : "") : "") + (pn ? (n ? " · " : "") + pn + " topik sedang diringkas…" : "") + "</span>" +
+    el.innerHTML = '<span class="aib-t">' + (n ? n + " topik dipilih" + (n >= AI_MAX ? " (maksimal " + AI_MAX + ")" : "") : "") + (pn ? (n ? " · " : "") + pn + " topik sedang diringkas… " + aiPct() + "%" : "") + "</span>" +
+      (pn ? '<span class="aib-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + aiPct() + '"><i style="width:' + aiPct() + '%"></i></span>' : "") +
       (n ? '<button class="btn" type="button" id="ai-go"' + (aiBusy ? " disabled" : "") + ">" + (aiBusy ? "Sending…" : "Summarize with AI") + '</button><button class="btn ghost" type="button" id="ai-clear">Clear selection</button>' : "");
   }
   function aiWatchStart(ids, t0) {
     clearInterval(aiWatch); const until = Date.now() + 12 * 60 * 1000, want = new Set(ids);
+    if (!aiTick) aiTick = setInterval(() => { aiPend = aiPendRead(); if (Object.keys(aiPend).length) aiBar(); }, 1000);
     aiWatch = setInterval(async () => {
       try {
         const ai = await getJSON(AI_FILE), done = [...want].filter((id) => ai.items && ai.items[id] && Date.parse(ai.items[id].at) >= t0 - 60000);
         if (done.length) {
-          setAI(ai); const pn = aiPendRead(); done.forEach((id) => { delete pn[id]; want.delete(id); }); aiPendWrite(pn); renderList(); aiBar();
+          setAI(ai); const pn = aiPendRead(); done.forEach((id) => { delete pn[id]; want.delete(id); }); if (aiBatch) aiBatch.done += done.length; aiPendWrite(pn); renderList(); aiBar();
           if (!want.size) { clearInterval(aiWatch); setStatus("Ringkasan AI selesai untuk " + done.length + " topik.", "ok"); return; }
         }
       } catch (e) { /* coba lagi */ }
@@ -3437,7 +3448,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     if (!mcpApi || aiBusy || !aiSel.size) return; aiBusy = true; const ids = [...aiSel].slice(0, AI_MAX), t0 = Date.now(); aiBar();
     try {
       await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: AI_TRIGGER, text: "RINGKAS: " + ids.join(",") + " #" + t0 }, { cache: false });
-      const pn = aiPendRead(); ids.forEach((id) => { pn[id] = t0; }); aiPendWrite(pn); aiSel.clear();
+      const pn = aiPendRead(); ids.forEach((id) => { pn[id] = t0; }); aiPendWrite(pn); aiPend = pn; aiBatch = { total: ids.length, done: 0, t0 }; aiSel.clear();
       setStatus("Meminta Claude meringkas " + ids.length + " topik… ringkasan muncul sendiri dalam ±2–5 menit.", "");
       aiWatchStart(ids, t0);
     } catch (err) {
