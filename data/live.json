@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-18T09:52:58+07:00",
+ "updated": "2026-12-18T09:55:58+07:00",
  "window": {
-  "start": "2026-12-17T09:52:58+07:00",
-  "end": "2026-12-18T09:52:58+07:00",
+  "start": "2026-12-17T09:55:58+07:00",
+  "end": "2026-12-18T09:55:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 201
+   "items": 157,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 133
+   "items": 132
   },
   "Investor.id": {
    "via": "google",
@@ -487,46 +490,6 @@
    ]
   },
   {
-   "id": "cd269335beba",
-   "title": "Bank Bangkrut Bertambah Lagi, OJK Cabut Izin Usaha BPR Bara Ujungberung",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Otoritas Jasa Keuangan (OJK) melalui Keputusan Anggota Dewan Komisioner OJK Nomor KEP-135/D.03/2026 tanggal 16 Desember 2026 resmi mencabut izin usaha",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-17T09:54:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX01DaEF4aHBMTS0tT3ZYcEp6QWtreDZXQWtSTGd6R0w5N0ZCdDB5bVdtWC1rQ2dEMTdjZ0pCaXpXRVJnYmdfRVhrUmdiNktlenZEWExnd3U2ZFlMRGNfRHQ2SVZvWFJvNUdOR3cxTTFocWZJN2s4QWJpZDM3ZUxrbHdFYkszVkE4TjVlWDd4VEFSeEI5bTN2RlF1NWVhdUsxcjdsbWM5SkxsV29KOGtUSm83V3l4MTRJVmxIcGZoNjFydw?oc=5",
-     "title": "Bank Bangkrut Bertambah Lagi, OJK Cabut Izin Usaha BPR Bara Ujungberung"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T10:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/130951/ojk-cabut-izin-usaha-koperasi-jasa-bpr-bara-ujungberung",
-     "title": "OJK Cabut Izin Usaha Koperasi Jasa BPR Bara Ujungberung"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-17T10:50:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRUNLTUFnNTdITi0wUlBwVlFTUlZJRUhpaGJkVlcxMFBwakkyVnJIRWttNTN1cllZTzJ6ZHBJQkpPMXlhaGVIOWdUVzJCMXB2NTRCVEt6MTh1aV9lbVZXNm5ZeHRKVTJpXzlnRFdoUFJXUHRTNjljak9KRWR5MTNHVDFyLVp1TmJlQTJIRVRDa1cyVDB0MHk3ZmZraHJiVzNlWGd2eEVCTWNKcFlsekE?oc=5",
-     "title": "“Pencabutan izin usaha Koperasi Jasa Bank Perekonomian Rakyat Bara Ujungberung"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-17T11:33:00+07:00",
-     "url": "https://www.idxchannel.com/banking/ojk-cabut-izin-usaha-koperasi-jasa-bank-perekonomian-rakyat-bara-ujungberung",
-     "title": "OJK Cabut Izin Usaha Koperasi Jasa Bank Perekonomian Rakyat Bara Ujungberung"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T03:14:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOb3lkczh6SWhDSURwcnpIVTFOUWRlbGpjZkl4SC13RUZoZ2tseDMwYTYzOUpjUHNFWUM3TGRyekRPMUJ2UF81U0hxbDVnV05YX2szWTN1Q3lvSmlSM1l0d21YTEZlLWllVVJ5UFk2emo1c1R6MXBncWNjd21tcVJhLUNPMXNrcEdWMTlvd3dZZjhyYU5mdTM4TDRxbzItVmVVZEFZaFJYRDFZM2hNYUZfT0VhdDQ0OUFNNWc?oc=5",
-     "title": "OJK Cabut Izin BPR Bara Ujungberung, LPS Siapkan Pembayaran Klaim"
-    }
-   ]
-  },
-  {
    "id": "c924912bce68",
    "title": "IPO Seret Sepanjang 2026, OJK Rancang Aturan Permudah IPO di 2027",
    "category": "Aksi korporasi",
@@ -593,6 +556,40 @@
      "time": "2026-12-17T18:28:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWm1nVTlscGNCR1k4ZGpzd1hKZzNfOVpYck5zQlVaQ2l3aVR1enltUFJNdDdsZ0U4cEs4WVJpalJvWlFDM1laeXE3TGNxZDVyQTIzMTJoRFI2bEJLeE1FTWhfYndCQUVWOEtGcGFZaTF5R1FIczlmdTdNd3BhWHczQVdyUG5MZF9ocTlhME83eGxLU3FxVG9ZVy1TZTJtbXRSYWp5M1hxZ1JMWEVadzJhRHduRlh0Q1U?oc=5",
      "title": "Dirut Unilever Indonesia (UNVR) Benjie Go Yap Mundur, Ini Alasannya"
+    }
+   ]
+  },
+  {
+   "id": "f8121e68601f",
+   "title": "OJK Cabut Izin Usaha Koperasi Jasa BPR Bara Ujungberung",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Otoritas Jasa Keuangan (OJK) melalui Keputusan Anggota Dewan Komisioner OJK Nomor KEP-135/D.03/2026 tanggal 16 Desember 2026 resmi mencabut izin usaha",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:50:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130951/ojk-cabut-izin-usaha-koperasi-jasa-bpr-bara-ujungberung",
+     "title": "OJK Cabut Izin Usaha Koperasi Jasa BPR Bara Ujungberung"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-17T10:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRUNLTUFnNTdITi0wUlBwVlFTUlZJRUhpaGJkVlcxMFBwakkyVnJIRWttNTN1cllZTzJ6ZHBJQkpPMXlhaGVIOWdUVzJCMXB2NTRCVEt6MTh1aV9lbVZXNm5ZeHRKVTJpXzlnRFdoUFJXUHRTNjljak9KRWR5MTNHVDFyLVp1TmJlQTJIRVRDa1cyVDB0MHk3ZmZraHJiVzNlWGd2eEVCTWNKcFlsekE?oc=5",
+     "title": "“Pencabutan izin usaha Koperasi Jasa Bank Perekonomian Rakyat Bara Ujungberung"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-17T11:33:00+07:00",
+     "url": "https://www.idxchannel.com/banking/ojk-cabut-izin-usaha-koperasi-jasa-bank-perekonomian-rakyat-bara-ujungberung",
+     "title": "OJK Cabut Izin Usaha Koperasi Jasa Bank Perekonomian Rakyat Bara Ujungberung"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T03:14:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOb3lkczh6SWhDSURwcnpIVTFOUWRlbGpjZkl4SC13RUZoZ2tseDMwYTYzOUpjUHNFWUM3TGRyekRPMUJ2UF81U0hxbDVnV05YX2szWTN1Q3lvSmlSM1l0d21YTEZlLWllVVJ5UFk2emo1c1R6MXBncWNjd21tcVJhLUNPMXNrcEdWMTlvd3dZZjhyYU5mdTM4TDRxbzItVmVVZEFZaFJYRDFZM2hNYUZfT0VhdDQ0OUFNNWc?oc=5",
+     "title": "OJK Cabut Izin BPR Bara Ujungberung, LPS Siapkan Pembayaran Klaim"
     }
    ]
   },
@@ -3195,6 +3192,22 @@
    ]
   },
   {
+   "id": "d4325bc7d4c1",
+   "title": "Danantara Percepat Pengalihan Kapal PIS ke Arnantara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Rencana tersebut dibahas dalam pertemuan antara Dony dan jajaran direksi Arnantara di Wisma Danantara.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T09:55:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131050/danantara-percepat-pengalihan-kapal-pis-ke-arnantara",
+     "title": "Danantara Percepat Pengalihan Kapal PIS ke Arnantara"
+    }
+   ]
+  },
+  {
    "id": "46d885bed296",
    "title": "Arnantara Bakal Kelola 52 Kapal Pertamina untuk Tahap Awal, Bidik Total 176 Armada",
    "category": "Makro",
@@ -4263,22 +4276,6 @@
      "time": "2026-12-17T13:55:00+07:00",
      "url": "https://www.idxchannel.com/news/kerugian-ekonomi-dari-bencana-alam-global-capai-rp3800-triliun-pada-2026",
      "title": "Kerugian Ekonomi dari Bencana Alam Global Capai Rp3.800 Triliun pada 2026"
-    }
-   ]
-  },
-  {
-   "id": "0e773a00f3c6",
-   "title": "BI Rate Naik-Yield SBN 8%, Perang Bunga Bank Diramal Makin Panas",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Perbankan diprediksi menghadapi tekanan likuiditas setelah BI Rate naik ke 6,25% dan yield SBN mencapai 8%.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-17T13:50:37+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261217131123-17-795082/bi-rate-naik-yield-sbn-8-perang-bunga-bank-diramal-makin-panas",
-     "title": "BI Rate Naik-Yield SBN 8%, Perang Bunga Bank Diramal Makin Panas"
     }
    ]
   }
