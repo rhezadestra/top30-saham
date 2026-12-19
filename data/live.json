@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T13:49:25+07:00",
+ "updated": "2026-12-19T14:02:04+07:00",
  "window": {
-  "start": "2026-12-18T13:49:25+07:00",
-  "end": "2026-12-19T13:49:25+07:00",
+  "start": "2026-12-18T14:02:04+07:00",
+  "end": "2026-12-19T14:02:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 137
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -1774,22 +1778,6 @@
      "time": "2026-12-18T14:24:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9IaEthZVpaaEwxbEN5YXdKNm5VTnVvd3g2SmYtT2F0TlJ6UkZaSGI0anBGX2xwcWk5WV9RTUg4X2VxNjNvXzhqd29uVzMxYV80SlQyMGFpM3BvczBJYlNvUTB4VGwya200MkhPZUlfOEVRazRfdmlUaXhidVA?oc=5",
      "title": "OJK Ubah Kriteria Bank Masuk Resolusi"
-    }
-   ]
-  },
-  {
-   "id": "daa1032b821d",
-   "title": "OJK Relaksasi Tenggat Free Float",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T14:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5zY3ljaFVjeXU5OGhnWmhEcVd6cXY5cWU2NjRNUXpKMjBab29zN2t1OEJYM2NlS3d5dDhBOUR3NmdVWngtV2pKcy1adW1vN1NrNGt4QjRCMGpCNmwwaDZyRFJ6WGNKTzFlaHpGQk02eUU5THkw?oc=5",
-     "title": "OJK Relaksasi Tenggat Free Float"
     }
    ]
   },
