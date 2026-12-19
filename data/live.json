@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T20:28:14+07:00",
+ "updated": "2026-12-19T20:31:14+07:00",
  "window": {
-  "start": "2026-12-18T20:28:14+07:00",
-  "end": "2026-12-19T20:28:14+07:00",
+  "start": "2026-12-18T20:31:14+07:00",
+  "end": "2026-12-19T20:31:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 69
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 51
+   "items": 22,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 94
+   "items": 34,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -832,22 +842,6 @@
    ]
   },
   {
-   "id": "a8c552273088",
-   "title": "Usai Merger Tiga Entitas, BP BUMN Catat Keuntungan Pertamina Tembus Rp 15 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T20:30:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeC1kbmhHaWlXZ3owNU5rRG9laXJJU3U0U0t6a0p6UkVRM1hnRUNHbV8wa0ZGcHpqVkctTzI1NS1POGVicTBCRXZaZVhSX05KWHFidklhOXN0UWtyZzQ2OHJkeHRMa1BKTVVVSmdZVF84M0FGdE5jUjd1Q044dUgzSmNOejVidDZJVlVmQkk5SF9MLWRqaDB5bThtWlFJZWRwQkJVY3pMTzZYbGdQcUJjUnc1Vk5uSWs?oc=5",
-     "title": "Usai Merger Tiga Entitas, BP BUMN Catat Keuntungan Pertamina Tembus Rp 15 Triliun"
-    }
-   ]
-  },
-  {
    "id": "0c26e7dc95c4",
    "title": "OJK Dorong Pemda Lampung Gunakan IKAD, Perluas Akses Keuangan 2027",
    "category": "Regulasi",
@@ -1187,6 +1181,22 @@
      "time": "2026-12-18T23:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVlJaUWdwNFVPNmh1aDJfMHJyS0N6Y2tuOEVkUXY0bGdNWVNoS2F4dG5KcDh2U1ZScVRER3NoMXp1bFh0Z2hlcFJPRmh3OXVQdUZsekJxTUJuREVCai1ZaTFoRjNSN1FEWG1leVdLdDFPcUFSVFctcWItSG5lT18yek1zWWNtYVF6eHRDWG5KOXVVZw?oc=5",
      "title": "Bank Woori Saudara (SDRA) Raih Dua Penghargaan JP Morgan"
+    }
+   ]
+  },
+  {
+   "id": "fd734043a28b",
+   "title": "Meski Ekspor Ketat, Harga Batu Bara Diproyeksi Tetap Kokoh 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Tren harga batu bara diproyeksikan tetap stabil tinggi pada 2027, seiring adanya pengetatan pasokan dari Indonesia.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-19T20:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131159/meski-ekspor-ketat-harga-batu-bara-diproyeksi-tetap-kokoh-2027",
+     "title": "Meski Ekspor Ketat, Harga Batu Bara Diproyeksi Tetap Kokoh 2027"
     }
    ]
   },
