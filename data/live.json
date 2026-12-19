@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T15:14:53+07:00",
+ "updated": "2026-12-19T15:20:54+07:00",
  "window": {
-  "start": "2026-12-18T15:14:53+07:00",
-  "end": "2026-12-19T15:14:53+07:00",
+  "start": "2026-12-18T15:20:54+07:00",
+  "end": "2026-12-19T15:20:54+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 122
+   "items": 98,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,14 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 33,
+   "items": 31,
    "errors": [
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 115
+   "items": 116
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -399,8 +402,8 @@
    ]
   },
   {
-   "id": "740d8d5489d3",
-   "title": "Arkora Hydro (ARKO) Siapkan Rights Issue 450 Juta Saham",
+   "id": "346fe705bd52",
+   "title": "Arkora Hydro (ARKO) Berencana Rights Issue Maksimal 450 Juta Saham",
    "category": "Aksi korporasi",
    "tickers": [
     "ARKO"
@@ -408,12 +411,6 @@
    "summary": "Emiten Grup Astra PT Arkora Hydro Tbk (ARKO) merancang rights issue terkait upaya pendanaan proyek pembangkit bersih perseroan.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T15:20:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOX0I3MGZhd0N1UHZueXlzZmtYNUp6cVpSamlzd0ZTSEpYd3FrSU5HYWtnTFVCTEE5bEpnby1xV1BRQVNITWJHQ0F6OTA0VnVvQzE2bmFNX294dXllWWJ6TEhvYnBvSkg3SFlHQk1HOXV1NGJWMEkwd092NkxKOFMzd0plN3BHd05GUEFRZFVNOTVEa1h6VGV5ckpWdnBUajhZZGVvYzhUZHU?oc=5",
-     "title": "Arkora Hydro (ARKO) Siapkan Rights Issue 450 Juta Saham"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-18T16:00:51+07:00",
