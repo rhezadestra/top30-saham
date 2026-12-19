@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T16:49:19+07:00",
+ "updated": "2026-12-19T17:01:19+07:00",
  "window": {
-  "start": "2026-12-18T16:49:19+07:00",
-  "end": "2026-12-19T16:49:19+07:00",
+  "start": "2026-12-18T17:01:19+07:00",
+  "end": "2026-12-19T17:01:19+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 105
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 43
+   "items": 30,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 96
+   "items": 57,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -298,8 +307,8 @@
    ]
   },
   {
-   "id": "47ee85dccb1f",
-   "title": "Dividen Interim Rp140 per Saham, BRI Jadwalkan Pembayaran Januari",
+   "id": "6dcca1975c23",
+   "title": "Bank Mandiri dan BRI Tebar Dividen Interim Rp 33 Triliun, Cek Jadwalnya",
    "category": "Aksi korporasi",
    "tickers": [
     "BBCA",
@@ -307,27 +316,9 @@
     "BBRI",
     "BBNI"
    ],
-   "summary": "BRI berencana membagikan dividen interim Rp140 per saham untuk tahun buku 2026, dengan pembayaran dijadwalkan pada 15 Januari 2027.",
-   "summaryFrom": "Bloomberg Technoz",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T17:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131118/dividen-interim-rp140-per-saham-bri-jadwalkan-pembayaran-januari",
-     "title": "Dividen Interim Rp140 per Saham, BRI Jadwalkan Pembayaran Januari"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T17:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUHZQal9tWUlwUWJuLVQ1U0hKMWRqM2xFaGpic3VYQW1IRjRGQ0pjRGJXV2xDcWtWNlRkbzZLTS02Zm1OTU9sTW1BMk5qWUFCckRXbTEtYUVJVDViUnRYZWc1ZkR4WWV0ZHp3TnJ0bTdIMFUwMV9PTEhRS3NVVVFSRU1jbG1kamc5b0VCbUpRWkRzVzI3QlhKUDNjOE1RenFfc0JWM1pidklkM2dSczhPZDloeXRneFU?oc=5",
-     "title": "Dividen Interim Rp140 per Saham, BRI Jadwalkan Pembayaran Januari"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T17:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdWlTTnpXb0pZWXkzdHZuaTFIRU40R0xzOVd5QVVSX1ctc0k4RzQ2UndRM2x3UXFZRmFCZnNkRm52bzRma3RleUpFU2xnSVoxZUN5OFUtTjRqU2tGOGR0dUt4dUdDT1d1elRtLUl2NnduOXhDZkdjRmRsWGdfMGRMZHJaRFdqeTUxdUNidHZBRHoxN3hkTFFFaWxmZGJsWERaRFl6MUJSMUVMR1ExLW9STmlvS1RWNUdpYXc?oc=5",
-     "title": "Dividen Interim Rp140 per Saham, BRI Jadwalkan Pembayaran Januari - Finansial"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-18T17:19:19+07:00",
@@ -2049,22 +2040,6 @@
      "time": "2026-12-18T17:49:23+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWXJPOWhDc251MHlrY1c0V1RkV2hOOXljSFNRc1JQTGhJRHotSlRrVW1pU3NBWDN6ZXhvUmFuTE5VWXBQWDBnSFVWUVdHUFhXcGdLa0YtOWV0NW1qZUtvV3dpRFBESmY2R1MzSXJJTFlRRjNnYmlNOUZiUG9aRXhZWnZCUFVBeEJxTnBWbkdJM2Z1N2V3ZWNMTEN2Y3lxc1N1YjNZVGpCbnFDeEHSAaQBQVVfeXFMTm8wcEp4UjJ2dE04VjFJRllUbVRIbFk1NjNEX3BVMURaSzB4MUZIbjVyb2p5N05IcnFJc0lFbmJxckMzeUJkV2RZZDJ4YkZoWXl2TzlqYWI2RXNPNzd2QjVSeVRxNl9wNzNlYTNjeUN0MTZkeS0tTnEtMzFPenpEWXUyNlpqYUpiMmtVdGI3a0d2Zk9Pa0pMUVhHeHFtVWlZZVJBbGo?oc=5",
      "title": "Dradjad Klaim BSU Bisa Mengganti Daya Beli Pekerja yang Tergerus Inflasi"
-    }
-   ]
-  },
-  {
-   "id": "da0329183044",
-   "title": "Pelindo Mau Disulap Jadi Raksasa Dunia, Danantara Siapkan Strategi Ini",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "BPI Danantara dorong Pelindo jadi operator pelabuhan kelas dunia. Fokus pada transformasi bisnis dan pengembangan RKAP.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-18T17:01:06+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261218165805-17-795474/pelindo-mau-disulap-jadi-raksasa-dunia-danantara-siapkan-strategi-ini",
-     "title": "Pelindo Mau Disulap Jadi Raksasa Dunia, Danantara Siapkan Strategi Ini"
     }
    ]
   }
