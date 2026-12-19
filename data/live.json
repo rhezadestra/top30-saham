@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T15:02:53+07:00",
+ "updated": "2026-12-19T15:05:54+07:00",
  "window": {
-  "start": "2026-12-18T15:02:53+07:00",
-  "end": "2026-12-19T15:02:53+07:00",
+  "start": "2026-12-18T15:05:54+07:00",
+  "end": "2026-12-19T15:05:54+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 123
+   "items": 125
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -52,12 +52,17 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 48
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 113
+   "items": 115
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -345,26 +350,26 @@
    ]
   },
   {
-   "id": "3434d6d43b4f",
-   "title": "Kena Sanksi Berat, BEI Hentikan Perdagangan Supra Sekuritas",
+   "id": "f910f8419102",
+   "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA",
    "category": "Aksi korporasi",
    "tickers": [
     "DSSA"
    ],
-   "summary": "BEI menghentikan perdagangan Supra Sekuritas Indonesia akibat sanksi OJK. Perusahaan juga dikenai denda Rp1,4 miliar atas pelanggaran.",
+   "summary": "OJK menjatuhkan sanksi berat kepada PT Supra Sekuritas Indonesia dan tiga individu terkait pelanggaran transaksi saham DSSA,",
    "summaryFrom": "CNBC Indonesia",
    "sources": [
     {
      "media": "CNBC Indonesia",
-     "time": "2026-12-18T15:04:36+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261218150159-17-795421/kena-sanksi-berat-bei-hentikan-perdagangan-supra-sekuritas",
-     "title": "Kena Sanksi Berat, BEI Hentikan Perdagangan Supra Sekuritas"
+     "time": "2026-12-18T20:24:43+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261218201958-17-795552/ojk-bekukan-supra-sekuritas-gegara-transaksi-saham-dssa",
+     "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA"
     },
     {
      "media": "Investor.id",
-     "time": "2026-12-18T16:40:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbjNfZllTVWtYb0FLRDdvdWtDb0F5cFMyNVM5UnJFLVc0WVZqNkxzaUYxUTlwaDhES3dRZ3A5cV93N3VSOENrbVRFb1N3OEZ4V0ptSWNmYjY1MzMtZUJBS2FtT1ExV016cjU5WVBHMGZ2bmFXa2lLaG12RnhNN0lvRmVDTkhhdXdwWDZjeQ?oc=5",
-     "title": "BEI Hentikan Aktivitas Perdagangan Supra Sekuritas"
+     "time": "2026-12-18T20:35:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWXhJSE9kVUtQYWxoR2JfUnNiUXREbmNqaldPelBTUVBNcHpGSU82Y3YtTjBmWnEtX1FKcGgzNWxYTDlsWkllUG9DdjVRX1NJRkNGMVNZS1BKOWtiVGk5VDZwdlRDbm0xVDdkeHRDZjBMaVh4NFFZbmJYbW5wX09tNHduaGxPYnZ1OFJYUFFtalFMZmY4X01qWQ?oc=5",
+     "title": "Buntut Kasus Saham DSSA, OJK Bekukan Supra Sekuritas 2 Tahun"
     },
     {
      "media": "Kontan",
@@ -511,6 +516,34 @@
    ]
   },
   {
+   "id": "836233c45a4b",
+   "title": "BEI Larang Supra Sekuritas Melakukan Aktivitas Perdagangan Efek",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Penghentian aktivitas perdagangan Supra Sekuritas merupakan tindak lanjut atas sanksi pembekuan kegiatan usaha Perantara Pedagang Efek dari OJK.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T15:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131086/bei-larang-supra-sekuritas-melakukan-aktivitas-perdagangan-efek",
+     "title": "BEI Larang Supra Sekuritas Melakukan Aktivitas Perdagangan Efek"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T15:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcnhaVGptVGVhbU4yLTIwRnZVQnpoQ0VrOWFadlVHZlZURG1PaUt3V3J3NTFBalJuYnhXQ1NVTDYweFltTi1QYUp3d1RDTklteUxhajY0YzBRd1pubWZuTi1IYW9ZS09vbGRHeWE2WmlhYXRNYmhYbDgwLXZoc0hmRlhIUFdvamRGYUZlbGw1LWhHNk9iYWpwaUo2RmdjMVdTaUZ2SEpoUFdoNzd6SzJDbThoWnphRTQ5?oc=5",
+     "title": "BEI Larang Supra Sekuritas Melakukan Aktivitas Perdagangan Efek - Market"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-18T16:40:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbjNfZllTVWtYb0FLRDdvdWtDb0F5cFMyNVM5UnJFLVc0WVZqNkxzaUYxUTlwaDhES3dRZ3A5cV93N3VSOENrbVRFb1N3OEZ4V0ptSWNmYjY1MzMtZUJBS2FtT1ExV016cjU5WVBHMGZ2bmFXa2lLaG12RnhNN0lvRmVDTkhhdXdwWDZjeQ?oc=5",
+     "title": "BEI Hentikan Aktivitas Perdagangan Supra Sekuritas"
+    }
+   ]
+  },
+  {
    "id": "ab9db9801662",
    "title": "Laba Bersih SMBC Indonesia Tumbuh 35% Jadi Rp 1,99 Triliun hingga September 2026",
    "category": "Kinerja",
@@ -581,30 +614,6 @@
      "time": "2026-12-19T13:07:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYkVwWlcxVHNuQUF4dk5hTnJwRGZIUWhWOGNXYkljcmxWN1Y0X3lxM0F5cXp4QWR2M3o5WnFtZTN5VUVnUnNrYWtfaWNPVF9pWld0aXZfXzI4dTdCbzdqSGVWcTZHWldHdkNtbW9ya1gzMHZhenk5SWdSRUZoZHd2UXJFQVhIME1a0gGCAUFVX3lxTFAzcDRHejlPZ182WHNyNzNqZmdVVDduQXI4SFhNSklxYUpkYXN4VXAtUHlfWnRVREhIR1ZZN291d2REMFAzTlotT19uX0Q3czAzMHVWQVktTTd5bHFxa1dHYUM5RHdaek1HcXEtWmw0bTctNFpZZ3JVa2pwZzQwNjFNVmc?oc=5",
      "title": "OJK Cabut Izin Usaha BPR Wira Ardana Sejahtera"
-    }
-   ]
-  },
-  {
-   "id": "f910f8419102",
-   "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "OJK menjatuhkan sanksi berat kepada PT Supra Sekuritas Indonesia dan tiga individu terkait pelanggaran transaksi saham DSSA,",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-18T20:24:43+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261218201958-17-795552/ojk-bekukan-supra-sekuritas-gegara-transaksi-saham-dssa",
-     "title": "OJK Bekukan Supra Sekuritas Gegara Transaksi Saham DSSA"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T20:35:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWXhJSE9kVUtQYWxoR2JfUnNiUXREbmNqaldPelBTUVBNcHpGSU82Y3YtTjBmWnEtX1FKcGgzNWxYTDlsWkllUG9DdjVRX1NJRkNGMVNZS1BKOWtiVGk5VDZwdlRDbm0xVDdkeHRDZjBMaVh4NFFZbmJYbW5wX09tNHduaGxPYnZ1OFJYUFFtalFMZmY4X01qWQ?oc=5",
-     "title": "Buntut Kasus Saham DSSA, OJK Bekukan Supra Sekuritas 2 Tahun"
     }
    ]
   },
@@ -765,28 +774,6 @@
      "time": "2026-12-19T06:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUlhuc2Z0cERZSFZDN183bjZJejYxcm43UGh3YjJHdDJ4cW1ScUE3WjM4OURIMkp5RXdGZG5TNFJ6QWNOa0ZIRUdnTTEwN1cxQjRtN3N0dXpuQ0lhSFQxR1dXQ1diT0UzLXN1bnRIWmloMHhNZnZoSzMxcGZNUWlESnI3Z2JqN1NzbWY1VFplMzlZMjVqX3FwNGk4OWZ0ZDc1eU1pQnl3cGg4bWtnWmo4Q2xsRFA4eHPSAbwBQVVfeXFMUEtqUFlPTjlsdExwMHhJbEJtUFd4a05LVXgzREdfeVpZdnFmdldIT1NKQ21tdE9kSFBHMUloRTRaMS1IYV9QeWwzczk1RlBSdl9HYnB4bUU1a0JiNVZFVmpqYmI0R0UzS3pZYTVucXZHOXFhN0tEWFhXWFpjYXAwNURmUkYwcmlhT2J2Ni1xRklGTldJMDRIS01ETlcwU1Q1NDBORDUtRkUwMmUyUk9saVdxdnp1aWtyN1FOSTA?oc=5",
      "title": "Emiten Properti Tahir (MPRO) Realisasikan 97,44 Persen Dana IPO, Simak Rinciannya"
-    }
-   ]
-  },
-  {
-   "id": "836233c45a4b",
-   "title": "BEI Larang Supra Sekuritas Melakukan Aktivitas Perdagangan Efek",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Penghentian aktivitas perdagangan Supra Sekuritas merupakan tindak lanjut atas sanksi pembekuan kegiatan usaha Perantara Pedagang Efek dari OJK.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T15:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131086/bei-larang-supra-sekuritas-melakukan-aktivitas-perdagangan-efek",
-     "title": "BEI Larang Supra Sekuritas Melakukan Aktivitas Perdagangan Efek"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T15:40:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcnhaVGptVGVhbU4yLTIwRnZVQnpoQ0VrOWFadlVHZlZURG1PaUt3V3J3NTFBalJuYnhXQ1NVTDYweFltTi1QYUp3d1RDTklteUxhajY0YzBRd1pubWZuTi1IYW9ZS09vbGRHeWE2WmlhYXRNYmhYbDgwLXZoc0hmRlhIUFdvamRGYUZlbGw1LWhHNk9iYWpwaUo2RmdjMVdTaUZ2SEpoUFdoNzd6SzJDbThoWnphRTQ5?oc=5",
-     "title": "BEI Larang Supra Sekuritas Melakukan Aktivitas Perdagangan Efek - Market"
     }
    ]
   },
@@ -1589,18 +1576,20 @@
    ]
   },
   {
-   "id": "e706b29364bc",
-   "title": "OJK Perpanjang Masa Penyehatan Bank Bermasalah Jadi 2 Tahun",
-   "category": "Regulasi",
-   "tickers": [],
+   "id": "583cca8b26bf",
+   "title": "Empat Pilar DEWA",
+   "category": "Kinerja",
+   "tickers": [
+    "DEWA"
+   ],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
-     "media": "Bisnis",
-     "time": "2026-12-18T15:05:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd242eHFxQXhoQ2JTc01lXzNlV0MzRFZQc0pzMDhPUW5LWVVSWEhGYjV5V2RORHYxYUFra0ZncUNSTndvLU5VSnVPY05TS3BzS1NzUWdGSDJaaURqdkZCcmZmVC1XYnpFeXloc3NtUXQ0Q2VzZ2c0anZIbndmSENmZm1BNlFHbjN0a2ZrcVFVYzlUcTdlZlBrbWZIcE9PMklJR3ROUjFxdS1sZ2QzNzVuYmJncw?oc=5",
-     "title": "OJK Perpanjang Masa Penyehatan Bank Bermasalah Jadi 2 Tahun"
+     "media": "Investor.id",
+     "time": "2026-12-19T15:01:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBmZ3RlVThFVEhmYk1IVkRwVTl0WC1JeUUyR2pCLWd5QjVKYXI3RHNCNHhtNWMyWkFmVXR1T1lZVG9sUVhHaVNoaDBfdGZta0NqMTBXNEpFOXUyRTgtbzFV?oc=5",
+     "title": "Empat Pilar DEWA"
     }
    ]
   },
@@ -2529,22 +2518,6 @@
      "time": "2026-12-18T15:25:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbUNOQVRKbGVqUHpDV0JCY0pBaTNSZ0xwemtiY0lacWVCX1B6bGdYTXBKdFZQblRqVmFJMW1rNm1uS2xjUUVFTHJRSlNCSjRCVG1aOXk1X25CWVFnUUw2VGVMQmhfUHRHTTVfckNXUkExeG0xemE0SDJ5M3QwSXVDd0pjS2NOcFJWTGRYMm9jYW51eERMN3J0T3h1V05ieVVDdjdqREZWRVd1ZEJUZW1tOVpYd09RY0pKZU1HSVQzZGJBTjI1eEI5LWhsSnVsMGlp?oc=5",
      "title": "Angkutan Barang Dibatasi 19 Hari, AGTI Waswas Ekspor Tekstil Rp18 Triliun Terganggu"
-    }
-   ]
-  },
-  {
-   "id": "130b6be67e65",
-   "title": "Tol Cimanggis-Cibitung Diskon Tarif 30% saat Nataru, Ini Jadwalnya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T15:05:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZThGQnozQ3JVeFBMUUJ1Q3BuS2dycTdXX3MwVE4xWmRCaE1wX0dYUUtjci1SNTc2bXpUc0VKU3dQdzBBcHNXeVdnck9NTHFFOW51VEx4M1p3YnRaaUZMVlZGbS05X1ZFTUxVX1BBWEVyQUgzZDVXdjZGSVYtZGFrSFo0Y0lLSVppa3F5NHZSUXdCYnV5cVRfVzltVmdfZWpITUMxc3diNnRDcGc3LWdFYm82dThTLWM?oc=5",
-     "title": "Tol Cimanggis-Cibitung Diskon Tarif 30% saat Nataru, Ini Jadwalnya"
     }
    ]
   }
