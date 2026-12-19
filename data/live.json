@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-20T04:55:23+07:00",
+ "updated": "2026-12-20T05:01:23+07:00",
  "window": {
-  "start": "2026-12-19T04:55:23+07:00",
-  "end": "2026-12-20T04:55:23+07:00",
+  "start": "2026-12-19T05:01:23+07:00",
+  "end": "2026-12-20T05:01:23+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 61
+   "items": 51,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 16
+   "items": 14
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,15 +56,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 45
+   "items": 33,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 75
+   "items": 72
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 65
+   "items": 63
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -139,51 +145,6 @@
  },
  "topics": [
   {
-   "id": "02c5edc9dd19",
-   "title": "BERITA POPULER: Jadwal Dividen Interim BBRI hingga Prospek BRMS Menjanjikan",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BBRI",
-    "BBCA",
-    "BMRI",
-    "BBNI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-19T05:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRkRpY3lKOExQcllhTWR6WnY1RERPYVFta3Y4NjVWM042bW5XQ3c1ZzBQX2NnSDlBdVVfSGtmMU9vNTNGTFRpYS02LXVoeHlNUzlrSUVNd2JnbkF0STR3RDVVSkxxM3BVME5RLTBraDlDZExsR2JBeDBacXB2YlZzQjBQa2FWQjY5V2czSUxJRFNmVjZlNjVnaEZmRVhzUkpUWmt6a0pDeUVwNUd1?oc=5",
-     "title": "BERITA POPULER: Jadwal Dividen Interim BBRI hingga Prospek BRMS Menjanjikan"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-19T05:00:23+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaUxRd25rOVhfU0F1b0kxZjhFam9UV2dudnYzNGY2cDQzbmI4azMySXlsRjJHWjM5UkQ5aC04Z0o4dW5PVDhEWEpiMDJpa3otd2ltNV84RnZJdm15d2hPaHZFc0NHdHI0dHV5dTIxTkpTVFJibXRsdXV1b1g0VGE4aV9HYlMyLV9OMDg2VUJIdzVwRzVrLTVEbk5tbEdOVDJVTWtKTndwdVMwUnc4?oc=5",
-     "title": "BERITA POPULER: Jadwal Dividen Interim BBRI hingga Prospek BMRS Menjanjikan"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-19T06:30:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQb2c3WWNCTU4xTmw2NlBxRWxGcTFEY1I2TlgwcWp2NGZiYnpBMVVmd3JGak5ldjZmajBJNG1GZU13ZjRyYUphdXBQYUNUQk1vaUNneFVQdVVXSTVEaUNfTlpjbGxZSWpkdkQ3WWFpbW9zUk5tZjlBdXlQZWhZOWR4VjZseS1WT1VIanFWNDJRaE1VUUsyU2RoNjZKMTVVU1A5dWU3M0xmaFFfVlp5RjN2YdIBqgFBVV95cUxOcU9Ea01CbUZuZnM1c3FWR2c5eUs2enVGejZDcm5KUkxhWGNTdnlmV2Q0TkhaZUdBUnIzWVMxVmRtRmZLWERsWlQwTEN5ZUZFSWJ2dlFJMkdqMTVxM05IdHhFMk5xdDVxTUNIUEozSHhWODRrNS1RQldQSy1UY2dSTm1Pei0wdHF3OWV3c3NBRDFObW9jWnhJb1lTRm9wWDZDRUtSOVAxYmxXdw?oc=5",
-     "title": "Bank Mandiri dan BRI Bagikan Dividen Interim 2026, Simak Jadwal Pembayarannya"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-19T08:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcDNjLUU2MktjWnZSVnlhWVFUWnhUb1ZRakZKMnJRbE8tZmFyVTBUMm9haDAwd0RGNGNkT1ZJWlFqbURfR1Nmd2dEdGxmNG5hNENJc09NYlp0aVdYX2FhbWdQTWtDd3g0WEVqN3pnQ3ozUjRPWl8zQXZQOVduTTlyRk5odVJYODU0WWVkWlQ1blBIS3Q0cTRyajliWkJHRC1yZmxERzBncWw5dHZaVW5oU0ZrUXg0Sm5NdXN1c2l1R0ozM2s?oc=5",
-     "title": "Daftar Bank Tebar Dividen Interim 2026, Mulai dari BBCA, BMRI, hingga BBRI"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-19T08:45:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcVB1Rjdxam16dm10NkVuVEd2OWRlX2JKaFU3dXNSUlpkdWNMVC1SSU9vVWhOUGpIS096d1FTTE5NV21NUlNRdTd0b0VxWXJYdWlJZFRuUXdLbVpnUnJFeGZRREdBa1Z1eFlOYVBIdkF4ZEw3bkYtazRJX1hGY0haLVFzeXY5ZzlJRGlWRnBLVTJWdmxUYUczNHozMDVhY1lWTzF3dHVn0gGfAUFVX3lxTE83UkFvQUluRVNyTTlSQjJrMG0wRU1UWUhVeExyX3hmdVVCekJRd0c1a19zRnZqdUhBem9JbFJySnY3X2V6UDBaMDVvcWpLMnY1VXI2U05DWlIyLUxnTXo5bDNNaUlVX2RndzA3cTZwVDdZWGtscXhfQ3dwck5CNUhtZ1JrbFk1QUZNWUJ5MW1URUlsdkRBd0t5cmp1TWNaUQ?oc=5",
-     "title": "Saham Big Banks Kompak Menguat, Simak Prospek BBCA, BBRI, BBNI, dan BMRI"
-    }
-   ]
-  },
-  {
    "id": "3a8493dd59c2",
    "title": "OJK Jatuhkan Sanksi ke Supra Sekuritas, Bekukan Kegiatan Usaha 2 Tahun",
    "category": "Regulasi",
@@ -246,6 +207,39 @@
      "time": "2026-12-19T18:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVklLcHY5c1FDTFlfM2sxZVBQaGZUQ3dWVFZMWTFaNFdmYm1iMlVWUnkxNGp2b3hjSEo0YmVwUGc5b1ltVmFTMnJneWEyRnRjd2ZGeGdrYkY3VFgxUG11TXU2SExpNE0zSGR6YWlMVnYzUnNqM2hHcW9sdS12MDV2TXZNcm41Z1FwS0pQMjltOGs2S0c4TlJMZ3QwaWZBb3Q4THBUb0lHYkRJaElJVV9tTkxBRkVjZm_SAbwBQVVfeXFMTkpKSHpHbWFDZERQN1dERV9jenI4XzZqSmdRNFFLbjFOYk1nczBuUWJRVXRIc0ZzeHRNT3UxVFpFbTFvV1Jqdi00OFFRYWNIMld6Q2FOVmdXdlRkaWExTU5WZnlha0ktN0FjSl8wV05WakpUbjlVdGFnN0h5clJfZ3RRZERqeE82clI3TDVLWjJvcTRQWVNjYl85Z0diWEZXalpXTEVNd3FxLWZBTVBfaFgxWG4tYTFiTnV3VkY?oc=5",
      "title": "Ganti Skema Transaksi, COCO Siap Akuisisi Perusahaan Induk Momogi di Singapura"
+    }
+   ]
+  },
+  {
+   "id": "036d899d9462",
+   "title": "Bank Mandiri dan BRI Bagikan Dividen Interim 2026, Simak Jadwal Pembayarannya",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBCA",
+    "BMRI",
+    "BBRI",
+    "BBNI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-19T06:30:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQb2c3WWNCTU4xTmw2NlBxRWxGcTFEY1I2TlgwcWp2NGZiYnpBMVVmd3JGak5ldjZmajBJNG1GZU13ZjRyYUphdXBQYUNUQk1vaUNneFVQdVVXSTVEaUNfTlpjbGxZSWpkdkQ3WWFpbW9zUk5tZjlBdXlQZWhZOWR4VjZseS1WT1VIanFWNDJRaE1VUUsyU2RoNjZKMTVVU1A5dWU3M0xmaFFfVlp5RjN2YdIBqgFBVV95cUxOcU9Ea01CbUZuZnM1c3FWR2c5eUs2enVGejZDcm5KUkxhWGNTdnlmV2Q0TkhaZUdBUnIzWVMxVmRtRmZLWERsWlQwTEN5ZUZFSWJ2dlFJMkdqMTVxM05IdHhFMk5xdDVxTUNIUEozSHhWODRrNS1RQldQSy1UY2dSTm1Pei0wdHF3OWV3c3NBRDFObW9jWnhJb1lTRm9wWDZDRUtSOVAxYmxXdw?oc=5",
+     "title": "Bank Mandiri dan BRI Bagikan Dividen Interim 2026, Simak Jadwal Pembayarannya"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-19T08:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcDNjLUU2MktjWnZSVnlhWVFUWnhUb1ZRakZKMnJRbE8tZmFyVTBUMm9haDAwd0RGNGNkT1ZJWlFqbURfR1Nmd2dEdGxmNG5hNENJc09NYlp0aVdYX2FhbWdQTWtDd3g0WEVqN3pnQ3ozUjRPWl8zQXZQOVduTTlyRk5odVJYODU0WWVkWlQ1blBIS3Q0cTRyajliWkJHRC1yZmxERzBncWw5dHZaVW5oU0ZrUXg0Sm5NdXN1c2l1R0ozM2s?oc=5",
+     "title": "Daftar Bank Tebar Dividen Interim 2026, Mulai dari BBCA, BMRI, hingga BBRI"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-19T08:45:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcVB1Rjdxam16dm10NkVuVEd2OWRlX2JKaFU3dXNSUlpkdWNMVC1SSU9vVWhOUGpIS096d1FTTE5NV21NUlNRdTd0b0VxWXJYdWlJZFRuUXdLbVpnUnJFeGZRREdBa1Z1eFlOYVBIdkF4ZEw3bkYtazRJX1hGY0haLVFzeXY5ZzlJRGlWRnBLVTJWdmxUYUczNHozMDVhY1lWTzF3dHVn0gGfAUFVX3lxTE83UkFvQUluRVNyTTlSQjJrMG0wRU1UWUhVeExyX3hmdVVCekJRd0c1a19zRnZqdUhBem9JbFJySnY3X2V6UDBaMDVvcWpLMnY1VXI2U05DWlIyLUxnTXo5bDNNaUlVX2RndzA3cTZwVDdZWGtscXhfQ3dwck5CNUhtZ1JrbFk1QUZNWUJ5MW1URUlsdkRBd0t5cmp1TWNaUQ?oc=5",
+     "title": "Saham Big Banks Kompak Menguat, Simak Prospek BBCA, BBRI, BBNI, dan BMRI"
     }
    ]
   },
