@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T14:14:05+07:00",
+ "updated": "2026-12-19T14:17:04+07:00",
  "window": {
-  "start": "2026-12-18T14:14:05+07:00",
-  "end": "2026-12-19T14:14:05+07:00",
+  "start": "2026-12-18T14:17:04+07:00",
+  "end": "2026-12-19T14:17:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 134
+   "items": 96,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 53
+   "items": 52
   },
   "Investor.id": {
    "via": "google",
@@ -198,8 +201,8 @@
  },
  "topics": [
   {
-   "id": "3644fe8f128a",
-   "title": "Jasa Armada Indonesia (IPCM) Tebar Dividen Interim Rp 23,25 Miliar, Simak Jadwalnya",
+   "id": "fabc516de9cf",
+   "title": "IPCM Tebar Dividen Interim",
    "category": "Aksi korporasi",
    "tickers": [
     "IPCM",
@@ -211,18 +214,6 @@
    "summary": "PT Bank Rakyat Indonesia (Persero) Tbk (BBRI) menetapkan dividen interim tunai sebesar Rp21,09 triliun atau Rp140 per saham. (Foto: Ist)",
    "summaryFrom": "IDX Channel",
    "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T14:14:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUnRoTm5BV1dDa3F6NG1Va1FMT3R1S0NfOER0dVlaQWpidUE5QVk1ZGQ2R2RsLWdUNUJSTWoxMjVua2xOQ1R4dUtFdElRNHU2UlR2clhzbmFTVzN2VDRLckktakxrVEs0RGNBbHplRFA5cFVWTm94bkUwS3N4UzdKQUdQeHVId1N1X2k1THp5ZkJ0cllOMVQ5cGRRUW5sNlJTM3JzTjZwMnNvcVlVczBzeXJNZHhjQdIBrgFBVV95cUxQdFVCY3RWWGVDcG9sOVhINnRnRXlVcVBlUF81QmhTS2RRaHhiWUhpV1NpT0lOcEZtZ28zb01oamw0UUFCcmlDUUVHZm5TTS1nanZ0ejRBOUEtMGZ6eXdYcC1IVUcyZGhwWUV1Sk54WllCUGZvZWlydkRLc3lvWGEwQ2VQeTFYSF81Q3IzOENuR1VxczdfRWFVQm9vTU0wck5pcDQ0VmpmNlFvZlJrT0E?oc=5",
-     "title": "Jasa Armada Indonesia (IPCM) Tebar Dividen Interim Rp 23,25 Miliar, Simak Jadwalnya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T14:14:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPaVZXZVkwby14dTlvYVJiTFlqTHY1Wko1RDNUSjBMT0hmR3JmQ1dyZDhfWEQtN0VOdThGTUEzRlZkaU9jYWxzMVFhNVVqYUp5Y1Z0ZmZlMXktN0J3ZVNBUVdvTFl5YUVURzRyT213cDV6cnlFOWVObnU1aWhMX0daQmNBbTYwbmdiczcxOWRNYVJadFlOUW05RzktODFtMHNjQnFIT05JVjI2bkt5bDVXRTFabzdNOU5felByOUdiY1FHYkcwLW5zclNpeGZ3S29s0gGuAUFVX3lxTFB0VUJjdFZYZUNwb2w5WEg2dGdFeVVxUGVQXzVCaFNLZFFoeGJZSGlXU2lPSU5wRm1nbzNvTWhqbDRRQUJyaUNRRUdmblNNLWdqdnR6NEE5QS0wZnp5d1hwLUhVRzJkaHBZRXVKTnhaWUJQZm9laXJ2REtzeW9YYTBDZVB5MVhIXzVDcjM4Q25HVXFzN19FYVVCb29NTTByTmlwNDRWamY2UW9mUmtPQQ?oc=5",
-     "title": "Jasa Armada Indonesia (IPCM) Tebar Dividen Interim Rp 23,25 Miliar, Simak Jadwalnya"
-    },
     {
      "media": "Investor.id",
      "time": "2026-12-18T14:49:54+07:00",
@@ -2093,24 +2084,6 @@
      "time": "2026-12-18T14:31:41+07:00",
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPT3RNenJ3bG1icTV1YVNLUGtWa2xnOGYwOHdIZXdtRzJlYlo1M2tZZ2YwNFBxb0g4c1FQLVM4elJBZnJUZ2xjRTdwSE15TWU4N2REcE9qR3lablQ0dDc2QUJKMzM0SGxhTktLTlNudGVMa1FTXzhlS1FPaDNJR0RrZkJscTVDbWF1MXppQmJHNGIxTWg3YmI0US1zOUdBN0E0NEdzWW1EU2g3NlJ2LWFEeWJYdkVGMmhOdXFpV3p2VUt3OUZlVGdMcEtzYmNoYmZ5?oc=5",
      "title": "Hasil Investasi Tumbuh 31%, Ciputra Life Optimistis Jaga Kinerja hingga Akhir 2026"
-    }
-   ]
-  },
-  {
-   "id": "15291c9a1ced",
-   "title": "Strategi Digiplus (MAPI) Tangkap Peluang Pasar Gadget pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "MAPI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T14:15:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSHRpdk5MeTdYcFJaUE05cXpwTm0zSTZSeVZRMklROXQ1ekc1Uk5ZMjFJbUJQWWZLdzBURFB5b2owcUI5Wnk0SlVrZWlUWFg0SjJLYVdwWlg0TWpIbmVjUk1fMWhDeFN2MEoxYjF6RlluX19NUkZUWElCU2RrUkVzTnU5MlZNYUR6S3diYWhrc3lhVGQ1bkstMjNWbWVqZ0xqV1RTSXk3MzV6a2huNGw3RzJGWQ?oc=5",
-     "title": "Strategi Digiplus (MAPI) Tangkap Peluang Pasar Gadget pada 2027"
     }
    ]
   },
