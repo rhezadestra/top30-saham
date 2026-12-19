@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T14:23:05+07:00",
+ "updated": "2026-12-19T14:26:04+07:00",
  "window": {
-  "start": "2026-12-18T14:23:05+07:00",
-  "end": "2026-12-19T14:23:05+07:00",
+  "start": "2026-12-18T14:26:04+07:00",
+  "end": "2026-12-19T14:26:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 131
+   "items": 86,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 118
+   "items": 119
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -609,36 +612,6 @@
      "time": "2026-12-19T08:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdGpfRGh5TE5zRHotNzdlcTVrRFRBbFdrQUI3VDNTSTBsTDFtenhnU3ZyeUJMX1ZYNkhkQXNtUlFkc0Z6elhzUmhna2ZqeUdkUjZoaUs5SDY3ZTFxdE10YUdlVWVPVm1ha2FoVmozRW1WdURwMFRiR1J1WVhqNC1OTnlhaHJBSXh6NTlSRFduSzMxaXAybDJuS21iQXB3TXhRczRQd1lfZWFaaGZYLVZEYUdwaG9FOXpt?oc=5",
      "title": "Saratoga (SRTG) Bagi Tambahan Dividen Rp2 Triliun, Cair Januari 2027"
-    }
-   ]
-  },
-  {
-   "id": "1487a7d1616a",
-   "title": "Telkom (TLKM) Jual Tiga Hotel ke InJourney Hospitality Rp395 Miliar",
-   "category": "Kinerja",
-   "tickers": [
-    "TLKM"
-   ],
-   "summary": "PT Telkom Indonesia (Persero) Tbk (TLKM) menjual aset hotel miliknya kepada PT Indonesia Hotel Natour (Persero) atau HIN. (Foto: Dok. Accor)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T14:25:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/telkom-tlkm-jual-tiga-hotel-ke-injourney-hospitality-rp395-miliar",
-     "title": "Telkom (TLKM) Jual Tiga Hotel ke InJourney Hospitality Rp395 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T14:25:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNamZ5azdBSm53cHlOZmhjQmQ0NXA2UnlSSDVZNVh4c1F5N2phamNuRjZLZjBxU1czTGJEVWI4RDc1bnc3cDZFS3hxcTBJcVRhYXRySkFZeHlTdUhvamUzeVhrbnNWcFhvQy1LeTBzYkF3ZElPVTJOTWo0ZU5Ob3dKZkVBUDVzSzl5bmxzamFOd2lfNFViYmI0SDFBR0hqYlkzOEhZNEJlNNIBrAFBVV95cUxPdVpqNUdQeXJIb013UXRwbEtaNVBCVFM5Nmk4Vk1BQ04tQlI2THR2TjJtWWNvM0N4bEp1S3VldkhNaEs3STFhQWJSWVdPb2dxUk94WEM4NTdzTFN5TWl3RUFOZ290T0dBNlFCOW5BNVNVOVVHRlhhMmpTMEwwMXhSMWZhbUU2VjRpRlRmVjcwMG1OVllXNUMteGtpWS1wdko4VVFrVDV3TXRVVEl0?oc=5",
-     "title": "Telkom (TLKM) Jual Tiga Hotel ke InJourney Hospitality Rp395 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-19T06:50:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZXk5aDhkR0drNHpFNkIzNW9vNmtHZ1kzOUc1WkNsU1dUUVE1X0h6c3E0Y0pkUE53Z2h2TzU1dDlxYW5aQ2ZrcTBzQl93T0dsdzVkQU5wSllUWnh5QlFNYmI3RWQydnFSQWFna3dndkhpNVNkRnlYQzFNZ0dHRGYtLWhBMkU3RVBNZWhTeFZKdFRKQWRLRDBBY0Njams5TDl4Ny0wV0ZKcTY4SkxpekRYTzVIZTTSAawBQVVfeXFMUDU1OXoyeVhLcG5QLWdUSEdiMERKTUxxa0FhOWVWQm1YaU14VGtCWlFUQWxsY3pWWm5nM01HdzJCZTlXRm5vY2hfMTVJVU5FZkYyYUJ3UkdoeWYzUHQ4Q3lLRDdDQjhhczktRlFTaEF2QjhPOElzUkR4NUxfY0dfcTdScHlpUmFKcWFsOVFqaXNWLTZ0NEhhNVo1TzlfUExoVFVXTkF5U2szbXAtNQ?oc=5",
-     "title": "Telkom (TLKM) Jual Tiga Hotel ke Hotel Indonesia Natour, Nilainya Rp 394,67 Miliar"
     }
    ]
   },
@@ -1695,22 +1668,6 @@
    ]
   },
   {
-   "id": "592fceb191d1",
-   "title": "OJK Ubah Kriteria Bank Masuk Resolusi",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T14:24:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9IaEthZVpaaEwxbEN5YXdKNm5VTnVvd3g2SmYtT2F0TlJ6UkZaSGI0anBGX2xwcWk5WV9RTUg4X2VxNjNvXzhqd29uVzMxYV80SlQyMGFpM3BvczBJYlNvUTB4VGwya200MkhPZUlfOEVRazRfdmlUaXhidVA?oc=5",
-     "title": "OJK Ubah Kriteria Bank Masuk Resolusi"
-    }
-   ]
-  },
-  {
    "id": "cab12ccf6ce0",
    "title": "Telkom (TLKM) Benahi Tata Kelola, Begini Kata Ekonom",
    "category": "Kinerja",
@@ -1810,6 +1767,24 @@
      "time": "2026-12-19T08:15:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObzhwSnkxMGFWZlFwZTN0UDBYWVZNOTJSOVNYeE43NjlxLXVpTnA0WXJteDE3Q2R0d2tOWU1DbF9SbzBzUWVNR0l3UmEwMm9sbGVjWV9lRVB3cmthc3BwTWQ2MGk2WlZnX0hoY3lCN2tHZlJkY3dJZnBsdWJuZHFUeVpuc3NiUFZReEJ0aHRleWE5OFo0RWRjMHRLN25YbGJmOXRvZkNtS1lZeVByVHA2OVpMaG1OUWfSAbABQVVfeXFMT2J4M1ZRbnFNVV83S0d4X3RRN0xlZFRLN0picXZhX1NaTEdSeFB2ZVUyUmYxcTFLek1SQXdKSjF3VDBlYUFSOW5EQWV3MXJWblZITEs1eTZwa2pUTmZ2M3FvMlFnQ0RzUnhMYzFmdVpEMmpGTlJNcFBxZ3lTdXhQSXYyWWtBWmNCanR2bmJlb2NRdWtXMVJ1Z1lwN3NUSUIzajE1eDNmcWhUb0hFeFE0Ukc?oc=5",
      "title": "Produksi Beras Diproyeksi Meningkat, Bulog Siapkan Serapan 4,4 Juta Ton Tahun Depan"
+    }
+   ]
+  },
+  {
+   "id": "4e236e1dbff0",
+   "title": "Telkom (TLKM) Jual Tiga Hotel ke Hotel Indonesia Natour, Nilainya Rp 394,67 Miliar",
+   "category": "Kinerja",
+   "tickers": [
+    "TLKM"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-19T06:50:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZXk5aDhkR0drNHpFNkIzNW9vNmtHZ1kzOUc1WkNsU1dUUVE1X0h6c3E0Y0pkUE53Z2h2TzU1dDlxYW5aQ2ZrcTBzQl93T0dsdzVkQU5wSllUWnh5QlFNYmI3RWQydnFSQWFna3dndkhpNVNkRnlYQzFNZ0dHRGYtLWhBMkU3RVBNZWhTeFZKdFRKQWRLRDBBY0Njams5TDl4Ny0wV0ZKcTY4SkxpekRYTzVIZTTSAawBQVVfeXFMUDU1OXoyeVhLcG5QLWdUSEdiMERKTUxxa0FhOWVWQm1YaU14VGtCWlFUQWxsY3pWWm5nM01HdzJCZTlXRm5vY2hfMTVJVU5FZkYyYUJ3UkdoeWYzUHQ4Q3lLRDdDQjhhczktRlFTaEF2QjhPOElzUkR4NUxfY0dfcTdScHlpUmFKcWFsOVFqaXNWLTZ0NEhhNVo1TzlfUExoVFVXTkF5U2szbXAtNQ?oc=5",
+     "title": "Telkom (TLKM) Jual Tiga Hotel ke Hotel Indonesia Natour, Nilainya Rp 394,67 Miliar"
     }
    ]
   },
