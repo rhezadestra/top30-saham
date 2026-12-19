@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T11:17:44+07:00",
+ "updated": "2026-12-19T11:20:44+07:00",
  "window": {
-  "start": "2026-12-18T11:17:44+07:00",
-  "end": "2026-12-19T11:17:44+07:00",
+  "start": "2026-12-18T11:20:44+07:00",
+  "end": "2026-12-19T11:20:44+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 157
+   "items": 150
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 64
+   "items": 62
   },
   "Investor.id": {
    "via": "google",
-   "items": 138
+   "items": 61,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -239,78 +242,41 @@
  },
  "topics": [
   {
-   "id": "ddba47d68d5d",
-   "title": "Simak Jadwal Pembagian Dividen Interim Rp 12 Triliun dari Bank Mandiri",
+   "id": "b57418a4e443",
+   "title": "BBRI Tebar Dividen Interim Rp140 per Saham, Mulai 15 Januari 2027",
    "category": "Aksi korporasi",
    "tickers": [
-    "IPCM",
-    "BMRI",
     "BBRI",
+    "BMRI",
     "BBCA",
     "BBNI"
    ],
-   "summary": "Catat Jadwal Dividen Interim IPCM Rp4,4 per Saham (Foto: dok Magnific)",
-   "summaryFrom": "IDX Channel",
+   "summary": "PT Bank Rakyat Indonesia Tbk (BBRI) akan membagikan dividen interim tahun buku 2026 sebesar Rp140 per saham.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-18T11:17:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdS1LYXAtblhCbVZnN3NLLWtpcWNycE9uS2NjMG5iVXBsUjNZX00zUG5lSWUzQWxPSDdCNzhLbEM1a3JZQUpXWHI2T3VxQ2lLZ1Iyb19uRTExXzY4bnZFMDdvZDZxWFhTNzc1R3hmVWpEVXpLV0k4cFFNUGw2ZjNoQU5DSTQyMjZmWGsxRVR4QTBkSnRLSF9hTkxJZURpSkVSazVsaUozeVjSAaIBQVVfeXFMTk03OGF6cXpzX2MtdGNYeWFEczd3UWFUMjR2bjdfdGFYTkpvR3VkMl9RaWE3aVVkeFRGaXlaN0dza2NqWTBhY2c4NmFXSWZLanloakdKRmMtdDFLcTZaV010bkViY2h2ZlExVUYxbldsSTAzYWpxMWNTY08tSFhJTDJzZWIxUi1XdTByWmJ3OTN0aW1SZ2doWUxVTnRxSTJpSnVB?oc=5",
-     "title": "Simak Jadwal Pembagian Dividen Interim Rp 12 Triliun dari Bank Mandiri"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T11:22:18+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131064/bbri-tebar-dividen-interim-rp140-per-saham-mulai-15-januari-2027",
+     "title": "BBRI Tebar Dividen Interim Rp140 per Saham, Mulai 15 Januari 2027"
     },
     {
-     "media": "IDX Channel",
-     "time": "2026-12-18T12:37:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/catat-jadwal-dividen-interim-ipcm-rp44-per-saham",
-     "title": "Catat Jadwal Dividen Interim IPCM Rp4,4 per Saham"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-18T11:22:18+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd2pOSEhyV19qY0hvcHpqUFoweUdZOGdoYW9oZnpJamRmNkNSTGF3Tk40X0djamd5WGRzY0NrcUVvU2FPeEM1QjQzZUZLZTIwSEVlc2xIU21EN1NFZkZnZWl2TzkxWmx0d08zTDd3MXNIMEVSNWZRbGR1WnFBZkVCM1lhMDdmUExhVnlHS3F0UGJkNHhjXzVGelJtcVhvUEktemRPNWJGXy1wRkpSRkEwLVJjWi11NUE?oc=5",
+     "title": "BBRI Tebar Dividen Interim Rp140 per Saham, Mulai 15 Januari 2027"
     },
     {
-     "media": "IDX Channel",
-     "time": "2026-12-18T12:37:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaWQyZnRtNEVGVXdoZ2VQSkdTMEp4UzFSUmg1enR5b3o5UzRhd0U2ZTBrTWNWOWZKZk1ES0h0ekJPNjhzN1U1VThXeWlKNmVLN0FmQkJVdkVHU2xxUy1mdHhFUHpVLVd2UkJRQVIwUFlNUDJERjVnSm44YWpUc1ZYNUNadngzZ2dlZVRjSGFVUHHSAZYBQVVfeXFMUERndTZqTGFPRHQxNm1wVHJybUIwM1VFVUhaMlJPakVMRXNINnVmWGYwWjFZUzJPYXV1bnBxWWdyZTNUVE1UazlVX3dOeU9ZWUpDZHIyaFFZMkVnYm8wNTFBaTV2QnVQZUN4aDM2ZWdHMFVUVUUtZVd1c21wandrYmR2WVRJQjAyRkJrZE9yMzRpdkhwMHZ3?oc=5",
-     "title": "Catat Jadwal Dividen Interim IPCM Rp4,4 per Saham"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T12:40:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWGtHYnluY0VYNFVYdHJ2WGloMTZXR1dkM2xjU2dmaGgxb1NWenRySURUNi1yaW4xSkpQUE1uclZSQVhDMTk1NWtUZVhwV1E2YVZZZmZsSkVuZHRhZU1oY0cxbjdUaG5mcW1IaVZxNjhOQXhXOGNyV05Kc3BmVTVKWFpxTUd2OHlXRXhvUy10VTVsWHc4eUVpNklJczI4S2NTdERhRlBJRUpFX1lXWktmODhRS0U?oc=5",
-     "title": "Dividen Interim Bank Mandiri (BMRI) Naik 95%, jadi Rp18,2 Triliun"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T12:40:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTnZuWDFpZUMycUZVNEJlRnUxbnJRWmRJMV9vSEVFNVdYQnpaOEV6T2xwWEQwOWk5akJCNE1qOV9oN0xHZ0hPbmNLQi1IOTBjYWJtRkJad2Y4aHpiTlR6LWVISHF4T0t6UUVsNXJIS1gxRTVBUHdXLUVUMS1WRTMweS1razlIQWl1RTI1TFBkLXpwaUQxazZlNERvNXBwMnozWjZXTERzUkY5RnduNUhQa2dDeDVKdw?oc=5",
-     "title": "Dividen Interim Bank Mandiri (BMRI) Naik 95%, jadi Rp18,2 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T14:14:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUnRoTm5BV1dDa3F6NG1Va1FMT3R1S0NfOER0dVlaQWpidUE5QVk1ZGQ2R2RsLWdUNUJSTWoxMjVua2xOQ1R4dUtFdElRNHU2UlR2clhzbmFTVzN2VDRLckktakxrVEs0RGNBbHplRFA5cFVWTm94bkUwS3N4UzdKQUdQeHVId1N1X2k1THp5ZkJ0cllOMVQ5cGRRUW5sNlJTM3JzTjZwMnNvcVlVczBzeXJNZHhjQdIBrgFBVV95cUxQdFVCY3RWWGVDcG9sOVhINnRnRXlVcVBlUF81QmhTS2RRaHhiWUhpV1NpT0lOcEZtZ28zb01oamw0UUFCcmlDUUVHZm5TTS1nanZ0ejRBOUEtMGZ6eXdYcC1IVUcyZGhwWUV1Sk54WllCUGZvZWlydkRLc3lvWGEwQ2VQeTFYSF81Q3IzOENuR1VxczdfRWFVQm9vTU0wck5pcDQ0VmpmNlFvZlJrT0E?oc=5",
-     "title": "Jasa Armada Indonesia (IPCM) Tebar Dividen Interim Rp 23,25 Miliar, Simak Jadwalnya"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T14:49:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE13MEVyUG5KYjJFSVNNZ1hyTXR6Y1lvU2g0X3dmMzNuRWtEazJHaHZzNXEwMnc0azgwdy1NNjlzbHFnM0pqdDhVb2Rwc004aGoxRmFSZW9pQi1uTHVuZFk2eWhibkhPZ19MZWswQw?oc=5",
-     "title": "IPCM Tebar Dividen Interim"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T15:23:00+07:00",
-     "url": "https://www.idxchannel.com/banking/bank-mandiri-bmri-tebar-dividen-interim-jumbo-apresiasi-untuk-pemegang-saham",
-     "title": "Bank Mandiri (BMRI) Tebar Dividen Interim Jumbo, Apresiasi untuk Pemegang Saham"
+     "media": "CNBC Indonesia",
+     "time": "2026-12-18T12:10:54+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261218105054-17-795317/bri--bbri--bagi-dividen-interim-rp140-per-saham-cek-jadwalnya",
+     "title": "BRI (BBRI) Bagi Dividen Interim Rp140 Per Saham, Cek Jadwalnya"
     },
     {
      "media": "Bisnis",
      "time": "2026-12-18T15:34:05+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeTA2cFBwbjVDdHIxbkw4RDZrSC1sMXNGbFV6YWdTcThOMEQ3VnV5QkhsQUZtX0xnYlQ4OHh5VG1DdG5yNEdXdXN3WWFCUDVBWi1XMzVBYS1iQ3QxYWR2NHhQU1lkb0M3Z1ZnS21nUUlieGV2RGxVRTRBNnZEYURPelA4d0JhRHY5S19tSmRMd196S1d4V1IzN2JtdFV4bXdPRHpaM2hmS1hKOVdjWTZxMk12QzNDYlhyVDlN?oc=5",
      "title": "BMRI dan BBRI Kompak Tebar Dividen Interim, Mana yang Paling Jumbo?"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-18T15:48:05+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261218154113-17-795437/kado-akhir-tahun-bank-mandiri-tebar-dividen-kedua-tahun-buku-2026",
-     "title": "Kado Akhir Tahun Bank Mandiri, Tebar Dividen Kedua Tahun Buku 2026"
     },
     {
      "media": "IDX Channel",
@@ -395,12 +361,6 @@
      "time": "2026-12-18T22:20:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNek1IYWl1cXVJMFd4RFpGMEZjLXNUNVFvZU5EdjNWcF9NX0FQNUU1WlkzX3FFN1FkZFRlR0RVNVpiTU9ya0lNWTJycjZUMUV3Vko2YnpoaWMzNDcxcFU3bjFFalYwUjd6ZEJBZDVtNFNxNVh2M0NTaUdRT3VvY0w2SUxTekJmc2c2Q29wQW1ybU1jOXV0RnQxeFhrQUwzZ9IBlwFBVV95cUxOalA2RGJlYURWZ2xPdUJqbTdwYWhoSE5zX3ZpZGpMV2NtYm1jLTNubkpQbk5mU3FTcW93bXFoRjAwamFfdVdEMHhfOHF6Q0tSbU9MVzNJRHUyNXJhN1JxZFdJT0c3MmVvSDk1cjQxRHNWQkNjbjBmcEYtNTN3ZFdWR0wyMFhnR1lxbUdfZGd2M0pHMEZtTzlV?oc=5",
      "title": "BRI dan Bank Mandiri Guyur Dividen Interim Hampir Rp40 Triliun"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-19T04:53:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTUxnaDVhMVlLVWd6LWVtNzJiaGhpeHdvNWtxazluVWR5bXhYeU9SbGNYVFRsWlRqMTh2d0MzemZlRjBCOTJtWXV0Vlp4TjFmYW1yeVhEaEU3RzFzTGw0YWdjWHJZNnh1bVBsb2pfX0V5d3NEUUhkUzZEem5aOHlGRVR1VmZvX2NNR3RuTXlqbmlwSDN5WE9xUVdNbHdFSjg?oc=5",
-     "title": "IPCM Bagi Dividen Rp4,4 per Saham, Cek Jadwalnya"
     },
     {
      "media": "Investor.id",
@@ -613,6 +573,90 @@
    ]
   },
   {
+   "id": "2515e43d0c11",
+   "title": "Catat Jadwal Dividen Interim IPCM Rp4,4 per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "IPCM"
+   ],
+   "summary": "Catat Jadwal Dividen Interim IPCM Rp4,4 per Saham (Foto: dok Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T12:37:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/catat-jadwal-dividen-interim-ipcm-rp44-per-saham",
+     "title": "Catat Jadwal Dividen Interim IPCM Rp4,4 per Saham"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T12:37:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaWQyZnRtNEVGVXdoZ2VQSkdTMEp4UzFSUmg1enR5b3o5UzRhd0U2ZTBrTWNWOWZKZk1ES0h0ekJPNjhzN1U1VThXeWlKNmVLN0FmQkJVdkVHU2xxUy1mdHhFUHpVLVd2UkJRQVIwUFlNUDJERjVnSm44YWpUc1ZYNUNadngzZ2dlZVRjSGFVUHHSAZYBQVVfeXFMUERndTZqTGFPRHQxNm1wVHJybUIwM1VFVUhaMlJPakVMRXNINnVmWGYwWjFZUzJPYXV1bnBxWWdyZTNUVE1UazlVX3dOeU9ZWUpDZHIyaFFZMkVnYm8wNTFBaTV2QnVQZUN4aDM2ZWdHMFVUVUUtZVd1c21wandrYmR2WVRJQjAyRkJrZE9yMzRpdkhwMHZ3?oc=5",
+     "title": "Catat Jadwal Dividen Interim IPCM Rp4,4 per Saham"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-18T14:14:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUnRoTm5BV1dDa3F6NG1Va1FMT3R1S0NfOER0dVlaQWpidUE5QVk1ZGQ2R2RsLWdUNUJSTWoxMjVua2xOQ1R4dUtFdElRNHU2UlR2clhzbmFTVzN2VDRLckktakxrVEs0RGNBbHplRFA5cFVWTm94bkUwS3N4UzdKQUdQeHVId1N1X2k1THp5ZkJ0cllOMVQ5cGRRUW5sNlJTM3JzTjZwMnNvcVlVczBzeXJNZHhjQdIBrgFBVV95cUxQdFVCY3RWWGVDcG9sOVhINnRnRXlVcVBlUF81QmhTS2RRaHhiWUhpV1NpT0lOcEZtZ28zb01oamw0UUFCcmlDUUVHZm5TTS1nanZ0ejRBOUEtMGZ6eXdYcC1IVUcyZGhwWUV1Sk54WllCUGZvZWlydkRLc3lvWGEwQ2VQeTFYSF81Q3IzOENuR1VxczdfRWFVQm9vTU0wck5pcDQ0VmpmNlFvZlJrT0E?oc=5",
+     "title": "Jasa Armada Indonesia (IPCM) Tebar Dividen Interim Rp 23,25 Miliar, Simak Jadwalnya"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-18T14:49:54+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE13MEVyUG5KYjJFSVNNZ1hyTXR6Y1lvU2g0X3dmMzNuRWtEazJHaHZzNXEwMnc0azgwdy1NNjlzbHFnM0pqdDhVb2Rwc004aGoxRmFSZW9pQi1uTHVuZFk2eWhibkhPZ19MZWswQw?oc=5",
+     "title": "IPCM Tebar Dividen Interim"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-19T04:53:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTUxnaDVhMVlLVWd6LWVtNzJiaGhpeHdvNWtxazluVWR5bXhYeU9SbGNYVFRsWlRqMTh2d0MzemZlRjBCOTJtWXV0Vlp4TjFmYW1yeVhEaEU3RzFzTGw0YWdjWHJZNnh1bVBsb2pfX0V5d3NEUUhkUzZEem5aOHlGRVR1VmZvX2NNR3RuTXlqbmlwSDN5WE9xUVdNbHdFSjg?oc=5",
+     "title": "IPCM Bagi Dividen Rp4,4 per Saham, Cek Jadwalnya"
+    }
+   ]
+  },
+  {
+   "id": "6ff425c022e7",
+   "title": "BMRI Tebar Total Dividen Interim Rp195 per Saham",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BMRI"
+   ],
+   "summary": "PT Bank Mandiri (Persero) Tbk (BMRI) meningkatkan pembagian dividen interim tahun buku 2026 menjadi total Rp18,20 triliun. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-18T12:19:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONm1ZSVg3bEg0RThlamZjOTZOckFwMzRfS0RmLS1ZTDlab2tKblBMWVlHSTZJdldEaDJGMEVGTkZJVlVId2tZOXcyTWxTOHJTUXE1MVdjN1VxWkVsWV9wekRLaW1NbmdxMWdkN25yWU1IckJHNzdEQ3Z3Mi0xb3VKQTBSRGtMSE91?oc=5",
+     "title": "BMRI Tebar Total Dividen Interim Rp195 per Saham"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T12:40:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWGtHYnluY0VYNFVYdHJ2WGloMTZXR1dkM2xjU2dmaGgxb1NWenRySURUNi1yaW4xSkpQUE1uclZSQVhDMTk1NWtUZVhwV1E2YVZZZmZsSkVuZHRhZU1oY0cxbjdUaG5mcW1IaVZxNjhOQXhXOGNyV05Kc3BmVTVKWFpxTUd2OHlXRXhvUy10VTVsWHc4eUVpNklJczI4S2NTdERhRlBJRUpFX1lXWktmODhRS0U?oc=5",
+     "title": "Dividen Interim Bank Mandiri (BMRI) Naik 95%, jadi Rp18,2 Triliun"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-18T12:40:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTnZuWDFpZUMycUZVNEJlRnUxbnJRWmRJMV9vSEVFNVdYQnpaOEV6T2xwWEQwOWk5akJCNE1qOV9oN0xHZ0hPbmNLQi1IOTBjYWJtRkJad2Y4aHpiTlR6LWVISHF4T0t6UUVsNXJIS1gxRTVBUHdXLUVUMS1WRTMweS1razlIQWl1RTI1TFBkLXpwaUQxazZlNERvNXBwMnozWjZXTERzUkY5RnduNUhQa2dDeDVKdw?oc=5",
+     "title": "Dividen Interim Bank Mandiri (BMRI) Naik 95%, jadi Rp18,2 Triliun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-18T15:23:00+07:00",
+     "url": "https://www.idxchannel.com/banking/bank-mandiri-bmri-tebar-dividen-interim-jumbo-apresiasi-untuk-pemegang-saham",
+     "title": "Bank Mandiri (BMRI) Tebar Dividen Interim Jumbo, Apresiasi untuk Pemegang Saham"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-18T15:48:05+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261218154113-17-795437/kado-akhir-tahun-bank-mandiri-tebar-dividen-kedua-tahun-buku-2026",
+     "title": "Kado Akhir Tahun Bank Mandiri, Tebar Dividen Kedua Tahun Buku 2026"
+    }
+   ]
+  },
+  {
    "id": "8872dbab927c",
    "title": "BEI Bekukan Aktivitas Perdagangan Supra Sekuritas Indonesia Mulai 18 Desember 2026",
    "category": "Regulasi",
@@ -789,37 +833,6 @@
    ]
   },
   {
-   "id": "502f350b39d8",
-   "title": "Dukung Likuiditas Anak Usaha, UNTR Ambil Alih Piutang ACST Rp1,24 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNTR",
-    "ACST"
-   ],
-   "summary": "PT United Tractors Tbk (UNTR) mengambil alih hak piutang alias cessie milik anak usahanya, PT Acset Indonusa Tbk (ACST) senilai Rp1,24 triliun. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T11:18:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dukung-likuiditas-anak-usaha-untr-ambil-alih-piutang-acst-rp124-triliun",
-     "title": "Dukung Likuiditas Anak Usaha, UNTR Ambil Alih Piutang ACST Rp1,24 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T11:18:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaTFmZWhJbU9FQ042a2lxVzZqS2NFZkVrSnQ3WFRvOWtydEE5WDZYQ3FQVDAybXdPNmJ3RjNKSmVySzI0Ym8tXzYtRDVOWHAzMUNtbUs0T0lnbmZMTmZic3Iyci1YU3lkeVdkOEl3TlNCNkc4WU1NRnVRRHZrRGtCLWxqcGtOSmVCc01lT196RHlNOEoxMlBnYXNNbkU5dHFJYzVEa0NIU0tsWHZ4RzZj0gG0AUFVX3lxTE9MaHQwakdaNzZvTHgyT3JqSTlEM1VrZnNSREVLWTh5a0cta3B3c25JMldRN3lXV19jamVKbm52UGQ2VlZVOFF1SkJ5WEJFN1BRdGRUVW1wSXJNdmkwUTFPN3JJQ21mWF9tOFlSSmU3Q2dqTXBxTmF3TmxnbURHVXNsbGFhSHRUcU0zaG44ZGVxdl9sODRLQW53aFVHR1NnZWc3UXAxRlNYQmdkX1pnZVMzbW14Rw?oc=5",
-     "title": "Dukung Likuiditas Anak Usaha, UNTR Ambil Alih Piutang ACST Rp1,24 Triliun"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-19T10:50:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQS1p2SGJuUWVoQ2EtNGRpcGlZeGNUSGRkdHoyM3BXOG1RVmU2bXUtY1JiRC14em4xNERleGdEMWttREJhU2R3Yi1zM1kzbHU0Y0F4OTNyRTFRWk8taXN3OERTWThIWjMzWTdRRlFYQTc4RkJjOUk0aXZGSzhJdXNmRjd5OUljRDA?oc=5",
-     "title": "UNTR Turun Tangan Topang Likuiditas Acset (ACST)"
-    }
-   ]
-  },
-  {
    "id": "4a8536b55efc",
    "title": "SRTG Bagikan Dividen Final 2025 Tambahan, Simak Rekomendasi dan Prospeknya",
    "category": "Aksi korporasi",
@@ -846,36 +859,6 @@
      "time": "2026-12-19T08:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdGpfRGh5TE5zRHotNzdlcTVrRFRBbFdrQUI3VDNTSTBsTDFtenhnU3ZyeUJMX1ZYNkhkQXNtUlFkc0Z6elhzUmhna2ZqeUdkUjZoaUs5SDY3ZTFxdE10YUdlVWVPVm1ha2FoVmozRW1WdURwMFRiR1J1WVhqNC1OTnlhaHJBSXh6NTlSRFduSzMxaXAybDJuS21iQXB3TXhRczRQd1lfZWFaaGZYLVZEYUdwaG9FOXpt?oc=5",
      "title": "Saratoga (SRTG) Bagi Tambahan Dividen Rp2 Triliun, Cair Januari 2027"
-    }
-   ]
-  },
-  {
-   "id": "b57418a4e443",
-   "title": "BBRI Tebar Dividen Interim Rp140 per Saham, Mulai 15 Januari 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BBRI"
-   ],
-   "summary": "PT Bank Rakyat Indonesia Tbk (BBRI) akan membagikan dividen interim tahun buku 2026 sebesar Rp140 per saham.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T11:22:18+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131064/bbri-tebar-dividen-interim-rp140-per-saham-mulai-15-januari-2027",
-     "title": "BBRI Tebar Dividen Interim Rp140 per Saham, Mulai 15 Januari 2027"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-18T11:22:18+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd2pOSEhyV19qY0hvcHpqUFoweUdZOGdoYW9oZnpJamRmNkNSTGF3Tk40X0djamd5WGRzY0NrcUVvU2FPeEM1QjQzZUZLZTIwSEVlc2xIU21EN1NFZkZnZWl2TzkxWmx0d08zTDd3MXNIMEVSNWZRbGR1WnFBZkVCM1lhMDdmUExhVnlHS3F0UGJkNHhjXzVGelJtcVhvUEktemRPNWJGXy1wRkpSRkEwLVJjWi11NUE?oc=5",
-     "title": "BBRI Tebar Dividen Interim Rp140 per Saham, Mulai 15 Januari 2027"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-18T12:10:54+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261218105054-17-795317/bri--bbri--bagi-dividen-interim-rp140-per-saham-cek-jadwalnya",
-     "title": "BRI (BBRI) Bagi Dividen Interim Rp140 Per Saham, Cek Jadwalnya"
     }
    ]
   },
@@ -1963,40 +1946,6 @@
    ]
   },
   {
-   "id": "6ff425c022e7",
-   "title": "BMRI Tebar Total Dividen Interim Rp195 per Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-18T12:19:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONm1ZSVg3bEg0RThlamZjOTZOckFwMzRfS0RmLS1ZTDlab2tKblBMWVlHSTZJdldEaDJGMEVGTkZJVlVId2tZOXcyTWxTOHJTUXE1MVdjN1VxWkVsWV9wekRLaW1NbmdxMWdkN25yWU1IckJHNzdEQ3Z3Mi0xb3VKQTBSRGtMSE91?oc=5",
-     "title": "BMRI Tebar Total Dividen Interim Rp195 per Saham"
-    }
-   ]
-  },
-  {
-   "id": "a7dba9c3de57",
-   "title": "BEI Tidak Lagi Atur Keberadaan Komisaris dan Direktur Independen",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T11:19:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB4Qm90QTZZUGIzNUxmVUtWYThpenN6UmN3YkpVVTNHM1ZqS3pSSWxOaWZVVGhNNkY1ZXN0Zzh3TmVqWlVOajI0TnNtZ01pbXEwbmpnRDZxNU1pbVlMbTdjcFFjaXhVV3M?oc=5",
-     "title": "BEI Tidak Lagi Atur Keberadaan Komisaris dan Direktur Independen"
-    }
-   ]
-  },
-  {
    "id": "0b08a4b0a667",
    "title": "ETF Emas BEI Tumbuh, Ini Tantangan dan Strategi Investasi Menjelang 2027",
    "category": "Regulasi",
@@ -2351,38 +2300,6 @@
    ]
   },
   {
-   "id": "3241727467e0",
-   "title": "tahapan free float",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T11:19:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoZDN6anRLWW1PeXo2cDVKMGxXLVI5MC1KTFp2blJCS2hCcVNlcFlTdUliYjBuc0h3QUx2X2xyZU1NSy03V0hzaWlhR3RZV2xaN3NGdHpXZDdvQkRMUEJoNlBOM2NYdw?oc=5",
-     "title": "tahapan free float"
-    }
-   ]
-  },
-  {
-   "id": "f6b8c9139fdb",
-   "title": "Sentimen MSCI Reda, Pasar Sedikit Lega",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T11:19:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBYbFVPa3VqeUFzYWNWQmRnM1hGbTA2MTRFNjBQeGpBcFRHWUY1VlJpazh6UlgzU1pOYkV4NUhtcTdCMF9KWWkzb2ZoWkFoeDZxdTBpYnYyZVRpRzdBS3hyRkJieDJlendfWGc?oc=5",
-     "title": "Sentimen MSCI Reda, Pasar Sedikit Lega"
-    }
-   ]
-  },
-  {
    "id": "cab12ccf6ce0",
    "title": "Telkom (TLKM) Benahi Tata Kelola, Begini Kata Ekonom",
    "category": "Kinerja",
@@ -2397,6 +2314,25 @@
      "time": "2026-12-19T11:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQR0g3SGlSM2s3OHRfUjZrM2RJYlBDRUx4R01PdVVFS3h4M3JYczJmeTU0eWRMQnpWRzZGOWRzRTFKMVhlek1FMERiRU9fUUdTN1ctUFNiVzJSbmJDSlIwMG1VRE83Q2lHVHdDUDdxZHhWb0RIX05yX3g5ZndnZ0FBZEoybWhxenVUTFIw?oc=5",
      "title": "Telkom (TLKM) Benahi Tata Kelola, Begini Kata Ekonom"
+    }
+   ]
+  },
+  {
+   "id": "722dffd13790",
+   "title": "UNTR Turun Tangan Topang Likuiditas Acset (ACST)",
+   "category": "Kinerja",
+   "tickers": [
+    "UNTR",
+    "ACST"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-19T10:50:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQS1p2SGJuUWVoQ2EtNGRpcGlZeGNUSGRkdHoyM3BXOG1RVmU2bXUtY1JiRC14em4xNERleGdEMWttREJhU2R3Yi1zM1kzbHU0Y0F4OTNyRTFRWk8taXN3OERTWThIWjMzWTdRRlFYQTc4RkJjOUk0aXZGSzhJdXNmRjd5OUljRDA?oc=5",
+     "title": "UNTR Turun Tangan Topang Likuiditas Acset (ACST)"
     }
    ]
   },
@@ -2812,22 +2748,6 @@
      "time": "2026-12-18T12:08:00+07:00",
      "url": "https://www.idxchannel.com/banking/bri-bbri-salurkan-bsu-2026-senilai-rp196-triliun-kepada-325-juta-pekerja",
      "title": "BRI (BBRI) Salurkan BSU 2026 Senilai Rp1,96 Triliun kepada 3,25 Juta Pekerja"
-    }
-   ]
-  },
-  {
-   "id": "8d60a83ec263",
-   "title": "Raih Shareholder Loan Rp1,88 Triliun, Cek Profil Emiten DOOH dan Kinerjanya",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T11:19:55+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWkk5dHcyU2pKWnE2cHhkOXItNUE1TVZyUF9peTVpSzVRWWQzLUk1Ymk1R3Z6emZ4QmZlSl8wektfUGJ3OER0bjVmeENRNHRIeV9wWjBmM3pLSHptRUxKUmxKX0hCNWpQbmd5RHNaRHFxVU9QcldGWWpsNHN4VGhRYllVR0p1VlMtQ055Z09PcDRJNURIMVV0M1ExcXV4TTVOVGNxelF2bThZTUFETmfSAaYBQVVfeXFMUHNXQVZfblNFV0pteVd4MDF5QzdLWHpIOWs1cWIzY2V2eVZNX0ctUHBKYWYwY3hjRS1iRWlCQ0h5bWxUc3RndUF4X0JfQXNuejR0d3Rrc21PNWV4amRocENlc3AxdWhWbWt2ZFdUOUFwNXJwX2dKZGw2LVltV2VUcmJ0bjE4alJJNmt4LXozUnI1VUttR3RET3Z1cFl3eElRWWY5LVlYUQ?oc=5",
-     "title": "Raih Shareholder Loan Rp1,88 Triliun, Cek Profil Emiten DOOH dan Kinerjanya"
     }
    ]
   },
@@ -3630,22 +3550,6 @@
      "time": "2026-12-18T11:30:38+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261218112001-17-795339/pasar-saham-tahun-ini-penuh-ujian-simak-pengumuman-penting-di-2027",
      "title": "Pasar Saham Tahun Ini Penuh Ujian, Simak Pengumuman Penting di 2027"
-    }
-   ]
-  },
-  {
-   "id": "5463b130e1ed",
-   "title": "Tidak Ada Penundaan Wajib HBA untuk Ekspor",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T11:19:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5KanUya0hzUGs0dWxCcTFyQzg5Y3FqbXBqWmpqaWhxNVpMakhTMFVkUlZSbVJsc2M5eU5rWjZKT0gyZTFyeFZrTk40TWNCRnVhczY2SjUxbnZ0eVRPRGJuejNJcw?oc=5",
-     "title": "Tidak Ada Penundaan Wajib HBA untuk Ekspor"
     }
    ]
   }
