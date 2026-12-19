@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T17:28:18+07:00",
+ "updated": "2026-12-19T17:31:19+07:00",
  "window": {
-  "start": "2026-12-18T17:28:18+07:00",
-  "end": "2026-12-19T17:28:18+07:00",
+  "start": "2026-12-18T17:31:19+07:00",
+  "end": "2026-12-19T17:31:19+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 92
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 42
+   "items": 44
   },
   "Investor.id": {
    "via": "google",
-   "items": 98
+   "items": 48,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1559,6 +1565,22 @@
      "time": "2026-12-18T17:55:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaEhCZldqWlN5ai1BOXgxVEgzbU5NcFhyVGowbTNod0xYYzVwYXVUc09XSk1QYUVFWTNFVU5mekg4U0dVTVBYUDBMci1NZXJINkRnWVQ3RVhZNUxXa29leUFGLUIwWlI4ejR4YmpxRS1oNnpUeWdramUwVnpfOGNXUnFWWWVMcGpCdV9oUHduNktuVzZXamJld3g3TUZNdXBqZEE?oc=5",
      "title": "Digitalisasi Akan Dorong Pertumbuhan Industri Penjualan Langsung"
+    }
+   ]
+  },
+  {
+   "id": "127b192aafa3",
+   "title": "Karpet Impor Rugikan Industri Domestik, KPPI Lakukan Penyelidikan Safeguard",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-19T17:27:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTWkxUnpuUWpPNm05N3dKLUVKY1UyYXZoczBweEZPUS11LThPTmMwVVBwRGlFaGlacC13R3FKVUotWmhva0hZNWJfaGpMSTdLT0IxcjZkd2NXMjREcDl5UnFST2kwbDBGRDJxY0FPNzVnZXRrQ1lzRjFJeVdwYkYzc3pIXzdqVERyaHZPdjllUFpnSWMzWVVmTE5jcFQ3U1h1c0dUb2pldGpEcXdpUlBUZ0JYR0l3cjRDQTg4bWZOSlNUVUJC?oc=5",
+     "title": "Karpet Impor Rugikan Industri Domestik, KPPI Lakukan Penyelidikan Safeguard"
     }
    ]
   },
