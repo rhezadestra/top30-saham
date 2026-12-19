@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T08:02:50+07:00",
+ "updated": "2026-12-19T08:05:50+07:00",
  "window": {
-  "start": "2026-12-18T08:02:50+07:00",
-  "end": "2026-12-19T08:02:50+07:00",
+  "start": "2026-12-18T08:05:50+07:00",
+  "end": "2026-12-19T08:05:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 185
+   "items": 183
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 74
+   "items": 55,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -279,7 +282,8 @@
    "tickers": [
     "BMRI",
     "BBRI",
-    "IPCM"
+    "IPCM",
+    "BBCA"
    ],
    "summary": "PT Bank Mandiri Tbk (BMRI) akan membagikan dividen interim ke-2 tahun buku 2026.",
    "summaryFrom": "Bloomberg Technoz",
@@ -547,23 +551,23 @@
      "time": "2026-12-19T06:30:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQb2c3WWNCTU4xTmw2NlBxRWxGcTFEY1I2TlgwcWp2NGZiYnpBMVVmd3JGak5ldjZmajBJNG1GZU13ZjRyYUphdXBQYUNUQk1vaUNneFVQdVVXSTVEaUNfTlpjbGxZSWpkdkQ3WWFpbW9zUk5tZjlBdXlQZWhZOWR4VjZseS1WT1VIanFWNDJRaE1VUUsyU2RoNjZKMTVVU1A5dWU3M0xmaFFfVlp5RjN2YdIBqgFBVV95cUxOcU9Ea01CbUZuZnM1c3FWR2c5eUs2enVGejZDcm5KUkxhWGNTdnlmV2Q0TkhaZUdBUnIzWVMxVmRtRmZLWERsWlQwTEN5ZUZFSWJ2dlFJMkdqMTVxM05IdHhFMk5xdDVxTUNIUEozSHhWODRrNS1RQldQSy1UY2dSTm1Pei0wdHF3OWV3c3NBRDFObW9jWnhJb1lTRm9wWDZDRUtSOVAxYmxXdw?oc=5",
      "title": "Bank Mandiri dan BRI Bagikan Dividen Interim 2026, Simak Jadwal Pembayarannya"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-19T08:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcDNjLUU2MktjWnZSVnlhWVFUWnhUb1ZRakZKMnJRbE8tZmFyVTBUMm9haDAwd0RGNGNkT1ZJWlFqbURfR1Nmd2dEdGxmNG5hNENJc09NYlp0aVdYX2FhbWdQTWtDd3g0WEVqN3pnQ3ozUjRPWl8zQXZQOVduTTlyRk5odVJYODU0WWVkWlQ1blBIS3Q0cTRyajliWkJHRC1yZmxERzBncWw5dHZaVW5oU0ZrUXg0Sm5NdXN1c2l1R0ozM2s?oc=5",
+     "title": "Daftar Bank Tebar Dividen Interim 2026, Mulai dari BBCA, BMRI, hingga BBRI"
     }
    ]
   },
   {
-   "id": "e3292633ef04",
-   "title": "Tantangan Margin Emiten hingga Obligasi di Era Suku Bunga BI 6,25%",
+   "id": "f6e77876cca0",
+   "title": "Penerbitan Obligasi Korporasi Merosot 30,5%, Suku Bunga Tinggi Jadi Penekan",
    "category": "Aksi korporasi",
    "tickers": [],
    "summary": "PT Pemeringkat Efek Indonesia (PEFINDO) menyebut penerbitan obligasi korporasi pada 2027 berpotensi lebih rendah daripada tahun ini. (Foto: IMG)",
    "summaryFrom": "IDX Channel",
    "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T08:05:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeVNCeUtvM28xSW14MjZPcWF5blY5NEEydFBQZXEtMVlKcTkxYXBrM2hIRXRlSUQ3RTR3M1RiR1pHbnA0RWV5Z1NPQlZpLVA2VU1wUWI0LVYzMm43SWRCTmQtNzhkZjV5b1FjNmNFajJ5Q0JESU9pT3BkNzhEODdTelJMZHZMeURTN1RROTVIbGlnamlXd0JSZTdyMzE2d21iT3piZ1pJV285LXo4eGRRWGpseko?oc=5",
-     "title": "Tantangan Margin Emiten hingga Obligasi di Era Suku Bunga BI 6,25%"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-18T11:42:39+07:00",
@@ -4397,22 +4401,6 @@
      "time": "2026-12-18T08:30:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBLUTFocWpmTG1ISXg0aGVKOC03MHBNemhTQVlkd0hmRWQtdlpNdjYxOTFkRjlqLVdydElwMlUyaHZoNEo2eUNLM3NHNHpIOUh5WGEyWA?oc=5",
      "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    }
-   ]
-  },
-  {
-   "id": "7ada46636209",
-   "title": "Jepang Akhiri Suku Bunga Negatif, Yen Bersiap Bangkit",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T08:03:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAzS3NtcDZWNm9qdGZrd0FXak9QSnVObXljc0NEVkpBM3NlS08taVVkLTd2ZFV6Qkw1aXdNb1BiN0FSalhqNEllb2htT0RlRnAtTDlyX1BMaGp0eDlPVEtjbg?oc=5",
-     "title": "Jepang Akhiri Suku Bunga Negatif, Yen Bersiap Bangkit"
     }
    ]
   }
