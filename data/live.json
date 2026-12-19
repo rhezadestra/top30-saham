@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T09:28:15+07:00",
+ "updated": "2026-12-19T09:31:16+07:00",
  "window": {
-  "start": "2026-12-18T09:28:15+07:00",
-  "end": "2026-12-19T09:28:15+07:00",
+  "start": "2026-12-18T09:31:16+07:00",
+  "end": "2026-12-19T09:31:16+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 173
+   "items": 174
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 126
+   "items": 49,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -260,8 +264,8 @@
  },
  "topics": [
   {
-   "id": "2ab48010b21b",
-   "title": "Bank Mandiri (BMRI) Umumkan Dividen Interim Rp12 Triliun",
+   "id": "e4e0bca552fb",
+   "title": "Bank Mandiri (BMRI) Bagikan Dividen Interim Rp 12 Triliun, Setara Rp 129 per Saham",
    "category": "Aksi korporasi",
    "tickers": [
     "BMRI",
@@ -270,21 +274,9 @@
     "BBCA",
     "BBNI"
    ],
-   "summary": "PT Bank Mandiri (Persero) Tbk (BMRI) berencana membagikan dividen interim tunai kepada para pemegang saham senilai Rp12 triliun. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
+   "summary": "Bank Mandiri akan membagikan dividen interim Rp12 triliun untuk tahun buku 2026, setara Rp129 per saham.",
+   "summaryFrom": "CNBC Indonesia",
    "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T09:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bank-mandiri-bmri-umumkan-dividen-interim-rp12-triliun",
-     "title": "Bank Mandiri (BMRI) Umumkan Dividen Interim Rp12 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T09:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZ3ROeFcyNW0yalQ3LXdaM3ZlMEdfSlZsdjAtTWp3bFRhYkFMX0RJeDdQTTB4OXpqZVFvMWg0bWVsdVFxWWphOG80WlI0T3oyX0QyaDFPbGtFdEFGWEhlLU9RRVZ4MXowY2pUUHBKamNuRU9FcUZtdW43OEszcUQyVjNzNnhHQmtoMHhOZzdxaG5WX0NHWkZTddIBngFBVV95cUxQblhCV0IzZ3BxbldIUk5NNHpEX2JYNlUzcWdLMGVRQ2hNVURqVTZlYnR5eXUwU1NkNFAtLVF3eVladjB3bFZFSnNrVjJKclVkR251SUw3a3ROTFR5ck1uY3dIcC1SOTAwcnlialZlcWZGQXN2dDJrVjlGMm84TDB0Ynk2VFJkbmQzNnlTdzNQd1ZmSmRfQU1FYkx6VjBuQQ?oc=5",
-     "title": "Bank Mandiri (BMRI) Umumkan Dividen Interim Rp12 Triliun"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-18T09:40:41+07:00",
@@ -3066,6 +3058,22 @@
      "time": "2026-12-18T09:50:35+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261218094720-17-795297/direktur-utama-unilever--unvr--benjie-go-yap-mundur-ini-alasannya",
      "title": "Direktur Utama Unilever (UNVR) Benjie Go Yap Mundur, Ini Alasannya"
+    }
+   ]
+  },
+  {
+   "id": "9768889eb7b7",
+   "title": "Gugatan Class Action, Hakim Desak Pengembalian Dana Tarif Trump",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Hakim perdagangan memerintahkan pemerintah Amerika Serikat (AS) untuk memproses pengembalian dana tarif impor kepada puluhan ribu importir.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-19T09:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131135/gugatan-class-action-hakim-desak-pengembalian-dana-tarif-trump",
+     "title": "Gugatan Class Action, Hakim Desak Pengembalian Dana Tarif Trump"
     }
    ]
   },
