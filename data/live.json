@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T17:59:00+07:00",
+ "updated": "2026-12-19T18:01:59+07:00",
  "window": {
-  "start": "2026-12-18T17:59:00+07:00",
-  "end": "2026-12-19T17:59:00+07:00",
+  "start": "2026-12-18T18:01:59+07:00",
+  "end": "2026-12-19T18:01:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 88
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 46
+   "items": 47
   },
   "Investor.id": {
    "via": "google",
-   "items": 95
+   "items": 94
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -343,6 +346,30 @@
      "time": "2026-12-19T08:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdGpfRGh5TE5zRHotNzdlcTVrRFRBbFdrQUI3VDNTSTBsTDFtenhnU3ZyeUJMX1ZYNkhkQXNtUlFkc0Z6elhzUmhna2ZqeUdkUjZoaUs5SDY3ZTFxdE10YUdlVWVPVm1ha2FoVmozRW1WdURwMFRiR1J1WVhqNC1OTnlhaHJBSXh6NTlSRFduSzMxaXAybDJuS21iQXB3TXhRczRQd1lfZWFaaGZYLVZEYUdwaG9FOXpt?oc=5",
      "title": "Saratoga (SRTG) Bagi Tambahan Dividen Rp2 Triliun, Cair Januari 2027"
+    }
+   ]
+  },
+  {
+   "id": "0d45f948e5ab",
+   "title": "Win&Co Group (COCO) Akuisisi Saham Produsen Momogi Rp1,15 Triliun",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "COCO"
+   ],
+   "summary": "PT Wahana Interfood Nusantara Tbk (COCO) mengubah skema transaksi pengambilalihan Momogi Group dengan mengakuisisi perusahaan induknya. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-19T15:17:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOenJvTnRVZFh2XzRBQmJNQXViOTFjTDZWM2VRUlQ0TXRWTi0yZVlsN29UbHRnMmltRmZNUEFELTdLTzlOcFh4T1FvYWV5c3RwUlBkdVpjc0JhQ3pOSVFSMUJaNUctaGpPcUt2UTNfUDVsZ2dLQVc2d240OUE0OU5aMTIwTDFkMktDUXpSSGltUXNmYm5NbVNJeUVFdVl0UlYyb1poOUZtaUNzZVlIaGxPRTlRTQ?oc=5",
+     "title": "Win&Co Group (COCO) Akuisisi Saham Produsen Momogi Rp1,15 Triliun"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-19T18:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ganti-skema-transaksi-coco-siap-akuisisi-perusahaan-induk-momogi-di-singapura",
+     "title": "Ganti Skema Transaksi, COCO Siap Akuisisi Perusahaan Induk Momogi di Singapura"
     }
    ]
   },
@@ -695,24 +722,6 @@
      "time": "2026-12-18T19:05:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOaDlRazktX3g3MzMzLXdXY0ZtRnF4VmVBZjlrSmJMOFJVd1FjOFRtV21rYUVINFM1b3Znc1hwNUtGU3BLcEFCcnR2RkxBMUNSZlVGTnhWaU13UXNLTDZFWmhKS3R0b18xTDk4eFVuWTVrQjhQS09PVWxmenJCdkhvMDhYdXE3WGxXQlJGckl5SlhGc1N1NlgyZE9aSGxCZFVaa1IxdlRHLVJRdGVXOXR3Wm1GZw?oc=5",
      "title": "BUMN Karya Tertekan, Pefindo Catat 21 Penurunan Peringkat hingga November 2026"
-    }
-   ]
-  },
-  {
-   "id": "0d45f948e5ab",
-   "title": "Win&Co Group (COCO) Akuisisi Saham Produsen Momogi Rp1,15 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "COCO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-19T15:17:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOenJvTnRVZFh2XzRBQmJNQXViOTFjTDZWM2VRUlQ0TXRWTi0yZVlsN29UbHRnMmltRmZNUEFELTdLTzlOcFh4T1FvYWV5c3RwUlBkdVpjc0JhQ3pOSVFSMUJaNUctaGpPcUt2UTNfUDVsZ2dLQVc2d240OUE0OU5aMTIwTDFkMktDUXpSSGltUXNmYm5NbVNJeUVFdVl0UlYyb1poOUZtaUNzZVlIaGxPRTlRTQ?oc=5",
-     "title": "Win&Co Group (COCO) Akuisisi Saham Produsen Momogi Rp1,15 Triliun"
     }
    ]
   },
@@ -1483,6 +1492,22 @@
    ]
   },
   {
+   "id": "c0f47012dc3c",
+   "title": "Riwayat Perubahan BI Rate Sepanjang 2026: Dari 4,75% Kini 6,25%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Dinamika kebijakan moneter dalam negeri sepanjang 2026 terbilang cukup agresif. Berikut riwayat BI Rate sepanjang tahun ini.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-19T18:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131155/riwayat-perubahan-bi-rate-sepanjang-2026-dari-4-75-kini-6-25",
+     "title": "Riwayat Perubahan BI Rate Sepanjang 2026: Dari 4,75% Kini 6,25%"
+    }
+   ]
+  },
+  {
    "id": "127b192aafa3",
    "title": "Karpet Impor Rugikan Industri Domestik, KPPI Lakukan Penyelidikan Safeguard",
    "category": "Makro",
@@ -1543,6 +1568,22 @@
      "time": "2026-12-19T16:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131154/imbas-rkab-2027-ri-china-india-bisa-beralih-ke-batu-bara-rusia",
      "title": "Imbas RKAB 2027 RI, China & India Bisa Beralih ke Batu Bara Rusia"
+    }
+   ]
+  },
+  {
+   "id": "f6477a50ed3a",
+   "title": "Pertamina Gandeng Baker Hughes Kembangkan Teknologi Hulu Migas",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-19T14:57:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSnFpcWFlWHY3WXpjcFRLNFlQSEhfeHdYSWtFeDFqdDdiRlZjazlHbjVLOVVVNVJpeFJhUGJMWEItR1VvX3hfN3Z5T1lPRUxjWEVyS3ZzbDA0QkRUeFBDTlItQ0J5cEpySS1fWmdEZ0pkazF2V21BNUdvSDJ1aUk4Mmo2U0kyV05QNjJtUnY0S1dIS3NWUHFOY0hfQVNCWnM1VlRKZVNSWDBTVGI1TFpTdmRJMlE?oc=5",
+     "title": "Pertamina Gandeng Baker Hughes Kembangkan Teknologi Hulu Migas"
     }
    ]
   },
@@ -1895,22 +1936,6 @@
      "time": "2026-12-18T18:07:25+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261218180424-17-795504/danantara-pangkas-512-anak-cucu-bumn-bisa-hemat-dan-cuan-rp22-t",
      "title": "Danantara Pangkas 512 Anak Cucu BUMN, Bisa Hemat dan Cuan Rp22 T"
-    }
-   ]
-  },
-  {
-   "id": "8b21badfa12b",
-   "title": "Gaji Pekerja RI Tergerus Inflasi, Wamenko Dradjad Ungkap Biang Keroknya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-18T18:00:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUklydy1hZDctdG5SSU51VHlzejV0ZzlaXzBvX1VzQ2Q0Qk5BVk9CdnVjSHhvNHl1QnMtMFpVLTVTMGdyVW1kUm5FVHAxQlRmbUtXS1JkMFIzbDVkTWpsSm13SEFSdTViUXhwc1RkYktpZGpRTGY3cnhLU1ItZldEcXVCX0Q3WEZQVDBIT2JGS0kxQlI0QlFWcUVGRTB3eUE1SGdvQmZQVVbSAaIBQVVfeXFMTVRLY3pmaVZjVFJJMU9KYlVETkNOQklNVzdQdHdlRExwMjVCNUlKR19Jam9vMHBSU2FvRzc5MUhDMzRnWVFLR0VNekVsN1JVV012UE9EWGpFeVdSUHhQZlYzTHZxX21TWDNIaGtpT09TMGdYaTM0em9DYUp4eU1ZeDc5amhxZVZMcjdRUkgtVzRydDF3Rk5zSG5UV29nanMxVmt3?oc=5",
-     "title": "Gaji Pekerja RI Tergerus Inflasi, Wamenko Dradjad Ungkap Biang Keroknya"
     }
    ]
   }
