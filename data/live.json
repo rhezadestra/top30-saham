@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-19T18:01:59+07:00",
+ "updated": "2026-12-19T18:07:59+07:00",
  "window": {
-  "start": "2026-12-18T18:01:59+07:00",
-  "end": "2026-12-19T18:01:59+07:00",
+  "start": "2026-12-18T18:07:59+07:00",
+  "end": "2026-12-19T18:07:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,14 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 71,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 87
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 64
+   "items": 65
   },
   "IDX Channel": {
    "via": "rss",
@@ -56,11 +53,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 47
+   "items": 46
   },
   "Investor.id": {
    "via": "google",
-   "items": 94
+   "items": 92
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -243,7 +240,9 @@
    "category": "Aksi korporasi",
    "tickers": [
     "BBRI",
-    "BMRI"
+    "BMRI",
+    "BBCA",
+    "BBNI"
    ],
    "summary": "",
    "summaryFrom": null,
@@ -283,27 +282,6 @@
      "time": "2026-12-19T06:30:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQb2c3WWNCTU4xTmw2NlBxRWxGcTFEY1I2TlgwcWp2NGZiYnpBMVVmd3JGak5ldjZmajBJNG1GZU13ZjRyYUphdXBQYUNUQk1vaUNneFVQdVVXSTVEaUNfTlpjbGxZSWpkdkQ3WWFpbW9zUk5tZjlBdXlQZWhZOWR4VjZseS1WT1VIanFWNDJRaE1VUUsyU2RoNjZKMTVVU1A5dWU3M0xmaFFfVlp5RjN2YdIBqgFBVV95cUxOcU9Ea01CbUZuZnM1c3FWR2c5eUs2enVGejZDcm5KUkxhWGNTdnlmV2Q0TkhaZUdBUnIzWVMxVmRtRmZLWERsWlQwTEN5ZUZFSWJ2dlFJMkdqMTVxM05IdHhFMk5xdDVxTUNIUEozSHhWODRrNS1RQldQSy1UY2dSTm1Pei0wdHF3OWV3c3NBRDFObW9jWnhJb1lTRm9wWDZDRUtSOVAxYmxXdw?oc=5",
      "title": "Bank Mandiri dan BRI Bagikan Dividen Interim 2026, Simak Jadwal Pembayarannya"
-    }
-   ]
-  },
-  {
-   "id": "adcc9cbdd484",
-   "title": "Daftar Emiten Tebar Dividen Desember 2026, Cek Tanggal Cum Date & Yield Tertinggi!",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BBCA",
-    "BMRI",
-    "BBRI",
-    "BBNI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-18T18:07:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUlRoZEU0bEoxamlvQ3dFMmx4WTdkd0N1WjJYdWtBeVNaRndGdW1OYVhISFhjUk5sSl9RU1M1S0ZRMENGQVR5WkV6T3JDNXZ6YXZjd2sxRVhxUU5zN09NVFo4QXo4U1ByczlHdUpUZjBtRmNIUEtYcHRDenpyWjdoaUd5MnZJZXZoMS10SUlkYUUxNjlaRUhkNXZkVkFaT1Fjbzh2MFNzOHZnV3VvakJJN2Z5MUpwMjlsaHJiQndtMkFINTBkWHZ1eVFR?oc=5",
-     "title": "Daftar Emiten Tebar Dividen Desember 2026, Cek Tanggal Cum Date & Yield Tertinggi!"
     },
     {
      "media": "Bisnis",
@@ -566,28 +544,6 @@
      "time": "2026-12-18T19:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbFpVb3hJbUs4S2NDSkh6YjJRSFk3ekJEQ1RRM05LNURVNHhLcnF1MDByVFViWjlTNFl5cWdpdnExbDFsRWVkQkJ6WmdVSk9YMUZBZTJtbHhwaEY3S3FvTmJZTWw0RGt0UnVDcnB2b1NLRW00Ml9FeHVhVHhHNDRyWnFic05GMHZaeTEtcWRpY0hIcV9NSi0xUEZfeFIxMi1yYUtLRVphWdIBrAFBVV95cUxQbDJEcW82dUZ6WnJtcUxNekd1ckxrTW1maVZUemdzaDRCM0Zfd0pXYXhPdkNiS2t2Y0FjLWttQVIyd2h1UDJzY0syVVNJUVVYdUpuTnBMYlZBT0NJN0xRTHE4dTRoZFk4aldncVVRS3R4WUxQeFpoeVI3czRvbG1LdG1NcDhUbU9OZllOZU9aQXJTQ05DQ2RTb0E0NnpQWC1RUDFYaDczMXpha3M3?oc=5",
      "title": "Bandara Amman Mineral (AMMN) Resmi Dibuka untuk Penerbangan Komersial"
-    }
-   ]
-  },
-  {
-   "id": "29b1da0bdfb4",
-   "title": "Laba SMBC Indonesia Tumbuh 35,2 Persen, Kredit Capai Rp187,1 Triliun",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Laba SMBC Indonesia Tumbuh 35,2 Persen, Kredit Capai Rp187,1 Triliun. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T18:07:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/laba-smbc-indonesia-tumbuh-352-persen-kredit-capai-rp1871-triliun",
-     "title": "Laba SMBC Indonesia Tumbuh 35,2 Persen, Kredit Capai Rp187,1 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-18T18:07:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS05UelJPTllJX0RvNjVIdGQxaF9VUUEydXZUSnpINm9Fa09WU2xVTFNhaEw3WXl2c2pWMXhyMFVOZEJtV1F2bXN1aW0teHpHOUVkUjd2ZkhJNjhmNGcyMGdkUDFiZzJPUU05YXNhTVZzZVNGT2JkUDNFVGNoZERENmdRQzN1WUltVDF0SjI0VzlDdXUyaFBSTWpuam55X1BOTlBvY01tNNIBrAFBVV95cUxPNXRUeDQ2bFd6VW45MGhhVW16LUFHbTkxR2FyWEZDNDR6Y2ItbXBGaV9PRE9SQ0pkV3hXeC1uS25qTXlFTUhlZWZ5ak1QamxFWG9mYXQ4V3V2UktVUG8xTElHcEdEYW44MDR6Z05rT2o2Qml4R3A4ZHZCb2lqTHgyTkpTOXFJMERTLTZaNGJOcUQwNkdsUkZTN0tjbDVpSDA2VWhzQnJVVlFSWE1u?oc=5",
-     "title": "Laba SMBC Indonesia Tumbuh 35,2 Persen, Kredit Capai Rp187,1 Triliun"
     }
    ]
   },
@@ -1920,22 +1876,6 @@
      "time": "2026-12-18T18:15:00+07:00",
      "url": "https://www.idxchannel.com/news/kejagung-tetapkan-tiga-tersangka-baru-kasus-korupsi-nikel-di-sultra",
      "title": "Kejagung Tetapkan Tiga Tersangka Baru Kasus Korupsi Nikel di Sultra"
-    }
-   ]
-  },
-  {
-   "id": "717c689bb18d",
-   "title": "Danantara Pangkas 512 Anak Cucu BUMN, Bisa Hemat dan Cuan Rp22 T",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Danantara merampingkan 650 entitas, target 512 penutupan tahun ini. Meningkatkan efisiensi dan laba hingga Rp22 triliun.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-18T18:07:25+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261218180424-17-795504/danantara-pangkas-512-anak-cucu-bumn-bisa-hemat-dan-cuan-rp22-t",
-     "title": "Danantara Pangkas 512 Anak Cucu BUMN, Bisa Hemat dan Cuan Rp22 T"
     }
    ]
   }
