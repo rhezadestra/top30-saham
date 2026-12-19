@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-20T02:29:18+07:00",
+ "updated": "2026-12-20T02:41:19+07:00",
  "window": {
-  "start": "2026-12-19T02:29:18+07:00",
-  "end": "2026-12-20T02:29:18+07:00",
+  "start": "2026-12-19T02:41:19+07:00",
+  "end": "2026-12-20T02:41:19+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 64
+   "items": 46,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -61,7 +64,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 87
+   "items": 84
   },
   "Stockbit Snips": {
    "via": "rss",
