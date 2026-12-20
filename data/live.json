@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-20T08:40:06+07:00",
+ "updated": "2026-12-20T08:46:06+07:00",
  "window": {
-  "start": "2026-12-19T08:40:06+07:00",
-  "end": "2026-12-20T08:40:06+07:00",
+  "start": "2026-12-19T08:46:06+07:00",
+  "end": "2026-12-20T08:46:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 51
+   "items": 49
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,13 +53,16 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 32
+   "items": 13,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 56,
+   "items": 36,
    "errors": [
-    "google: URLError <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of "
+    "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
   },
   "Bloomberg Technoz": {
@@ -752,27 +755,6 @@
      "time": "2026-12-19T09:22:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVWdsc24xMkJXZGZaamZQajhIdGp6Ni05a3JVRG91bHhrclJ5U0JkeVQ0dk9QeW1tMW90dGlrOVdyY19VckIxU3hnS1o1RFNmaFRjczN2MHZMNU5TM1lZc0hJeUNLa2UzNXVYMlRsRjNDcGFIVU9GS0UtNkNZMFRyc1V4ckdfcmt6S2dqTkIwZXZUZU9XNnkzd3RWbGo1MnpucFEzTzU0LTloZTJKclJfZ0RvMlF6bk0?oc=5",
      "title": "Anugerah VIVA 2026 Apresiasi Kinerja dan Transformasi Bank BJB"
-    }
-   ]
-  },
-  {
-   "id": "61ff62e204df",
-   "title": "Saham Big Banks Kompak Menguat, Simak Prospek BBCA, BBRI, BBNI, dan BMRI",
-   "category": "Kinerja",
-   "tickers": [
-    "BBCA",
-    "BBRI",
-    "BBNI",
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-19T08:45:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcVB1Rjdxam16dm10NkVuVEd2OWRlX2JKaFU3dXNSUlpkdWNMVC1SSU9vVWhOUGpIS096d1FTTE5NV21NUlNRdTd0b0VxWXJYdWlJZFRuUXdLbVpnUnJFeGZRREdBa1Z1eFlOYVBIdkF4ZEw3bkYtazRJX1hGY0haLVFzeXY5ZzlJRGlWRnBLVTJWdmxUYUczNHozMDVhY1lWTzF3dHVn0gGfAUFVX3lxTE83UkFvQUluRVNyTTlSQjJrMG0wRU1UWUhVeExyX3hmdVVCekJRd0c1a19zRnZqdUhBem9JbFJySnY3X2V6UDBaMDVvcWpLMnY1VXI2U05DWlIyLUxnTXo5bDNNaUlVX2RndzA3cTZwVDdZWGtscXhfQ3dwck5CNUhtZ1JrbFk1QUZNWUJ5MW1URUlsdkRBd0t5cmp1TWNaUQ?oc=5",
-     "title": "Saham Big Banks Kompak Menguat, Simak Prospek BBCA, BBRI, BBNI, dan BMRI"
     }
    ]
   },
