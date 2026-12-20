@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-20T08:55:06+07:00",
+ "updated": "2026-12-20T09:01:06+07:00",
  "window": {
-  "start": "2026-12-19T08:55:06+07:00",
-  "end": "2026-12-20T08:55:06+07:00",
+  "start": "2026-12-19T09:01:06+07:00",
+  "end": "2026-12-20T09:01:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 50
+   "items": 42,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 30
+   "items": 13,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 62
+   "items": 28,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -622,6 +631,22 @@
      "time": "2026-12-19T10:03:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVGR4RmV1b3p1b1JVWWs5OTFPX2xVdlFiTGo5R1Zxd3djdk5WamF6WFZjY3dqbWVKNk43OEs2eUtKSmh5MGFMVVRuV3NkR09FNDVvU05OQjllRFQ3R3dacV92Q2tCZVpTUmFxcFE1a1pJMU1uekl3TWVKaldfWXowZTRqT3NfOTIza21rQVRUUGozUDJNM0dwdFpR?oc=5",
      "title": "43 Emiten Belum Lapor Keuangan, BEI Jatuhkan Denda Rp 50 Juta"
+    }
+   ]
+  },
+  {
+   "id": "57a0a4e3ccec",
+   "title": "Penjualan Lesu, Nike Mau Stop Rekruitmen—Kurangi Perjalanan Dinas",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Nike Inc tengah menghemat anggaran secara ketat karena penurunan penjualan diperkirakan akan terus berlanjut.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-20T09:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131176/penjualan-lesu-nike-mau-stop-rekruitmen-kurangi-perjalanan-dinas",
+     "title": "Penjualan Lesu, Nike Mau Stop Rekruitmen—Kurangi Perjalanan Dinas"
     }
    ]
   },
