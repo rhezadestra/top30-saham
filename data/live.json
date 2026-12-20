@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-20T12:25:01+07:00",
+ "updated": "2026-12-20T12:31:00+07:00",
  "window": {
-  "start": "2026-12-19T12:25:01+07:00",
-  "end": "2026-12-20T12:25:01+07:00",
+  "start": "2026-12-19T12:31:00+07:00",
+  "end": "2026-12-20T12:31:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 55
+   "items": 49,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +56,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 22
+   "items": 15,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 47
+   "items": 48
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 52
+   "items": 53
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -840,6 +846,38 @@
      "time": "2026-12-19T15:01:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBmZ3RlVThFVEhmYk1IVkRwVTl0WC1JeUUyR2pCLWd5QjVKYXI3RHNCNHhtNWMyWkFmVXR1T1lZVG9sUVhHaVNoaDBfdGZta0NqMTBXNEpFOXUyRTgtbzFV?oc=5",
      "title": "Empat Pilar DEWA"
+    }
+   ]
+  },
+  {
+   "id": "658560208213",
+   "title": "Tarif di 28 Ruas Tol Didiskon Selama Nataru, Potongan hingga 50%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Program diskon tarif tol selama periode Natal 2026 dan Tahun Baru 2027 (Nataru) kini mencakup 28 ruas jalan tol di Indonesia.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-20T12:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131183/tarif-di-28-ruas-tol-didiskon-selama-nataru-potongan-hingga-50",
+     "title": "Tarif di 28 Ruas Tol Didiskon Selama Nataru, Potongan hingga 50%"
+    }
+   ]
+  },
+  {
+   "id": "52cdd3919336",
+   "title": "Bank Mega Syariah Perkuat Dana Murah, Tabungan Tumbuh 21,19% November 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-20T12:20:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONmZNLTRweGJBUHFLWldIODQ5dmg2ZWhHWEpKZVV0Vm9feERiT25pQ0RYYXo3elZRcE8wN3EtYUtTREtDYk55T0hXQnRxYjQtdmtvUHdGWHdsblF4V2VBRVBrQkpRQWVMNVdJVk1KdjVpbktKdG9Vc2xWVENOd19FeEtXdXEzZzRBRkdWcU90RV9ieFJGSXNQZVByVG5VYUhtekdoT1lHYUd4QdIBowFBVV95cUxQRTkzaFYtbFpOREE4M3BNeWtzRnJkSTFqemNZZVhzcTRURGo4REZrWjFiVWhVRFVFLXF5YUZBMzI0Qi1STmVZaWFTdUcxLXdDcnc3QWI1TEdWNEhZbVJXQ3BoR3N5ZUlPQTdlSDRSNHRBZk8tVlZIdko3WXdGaDhiQ2VQTUllY0FWT0RaSGxDN2NhbE9la0UwZUZndGpONExvQmMw?oc=5",
+     "title": "Bank Mega Syariah Perkuat Dana Murah, Tabungan Tumbuh 21,19% November 2026"
     }
    ]
   },
