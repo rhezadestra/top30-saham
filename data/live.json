@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-20T12:01:00+07:00",
+ "updated": "2026-12-20T12:07:00+07:00",
  "window": {
-  "start": "2026-12-19T12:01:00+07:00",
-  "end": "2026-12-20T12:01:00+07:00",
+  "start": "2026-12-19T12:07:00+07:00",
+  "end": "2026-12-20T12:07:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,9 +41,8 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 36,
+   "items": 46,
    "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
   },
@@ -57,17 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 15,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 22
   },
   "Investor.id": {
    "via": "google",
-   "items": 32,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 48
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -78,55 +71,62 @@
    "items": 0
   }
  },
- "prevAt": "2026-12-20T11:06:19+07:00",
+ "prevAt": "2026-12-20T12:07:00+07:00",
  "prevRanks": {
-  "0d45f948e5ab": 1,
-  "416b1dc6be3d": 2,
-  "ac9d6c011e2f": 3,
+  "0679b42b4c18": 1,
+  "0d45f948e5ab": 2,
+  "416b1dc6be3d": 3,
   "fe0e6beacc8a": 4,
   "5ff7765e889a": 5,
   "2c8b87221543": 6,
   "4105a17ed07c": 7,
   "726f8085de8e": 8,
-  "f33d70a69ba7": 9,
-  "a1fbf06dd985": 10,
-  "0679b42b4c18": 11,
-  "41879aa5fc71": 12,
-  "a5e7f16c33b8": 13,
-  "7c8ba713f8ab": 14,
-  "52ff1d6c7067": 15,
-  "18c16d62348f": 16,
-  "f706c5637fa5": 17,
-  "e8ed9f7bd372": 18,
-  "06bc2b98aabd": 19,
-  "0c26e7dc95c4": 20,
-  "00e60fdc83f6": 21,
-  "6b130ca27ea6": 22,
-  "c7e2eb232d5c": 23,
-  "12793f00a405": 24,
-  "57a0a4e3ccec": 25,
-  "c7a32a09d9e3": 26,
-  "333a0ceea438": 27,
-  "48eadd6cf107": 28,
-  "583cca8b26bf": 29,
-  "cab12ccf6ce0": 30,
-  "bd56f1be17f1": 31,
-  "c8e4e0544081": 32,
-  "bef07dff4fbd": 33,
-  "899094c4d7ad": 34,
-  "2c8c68cbca8c": 35,
-  "e8aed8fcf0b8": 36,
-  "fd734043a28b": 37,
-  "f017cf32c422": 38,
-  "ad3139d222a7": 39,
-  "341afe4dfc29": 40,
-  "c0f47012dc3c": 41,
-  "127b192aafa3": 42,
-  "764d31600aeb": 43,
-  "9e83454e3480": 44,
-  "69817fc2460f": 45,
-  "f6477a50ed3a": 46,
-  "e13c26caa966": 47
+  "f4c52228513c": 9,
+  "4b4939c60827": 10,
+  "f33d70a69ba7": 11,
+  "ab15a14b12a8": 12,
+  "a1fbf06dd985": 13,
+  "41879aa5fc71": 14,
+  "a5e7f16c33b8": 15,
+  "7c8ba713f8ab": 16,
+  "52ff1d6c7067": 17,
+  "18c16d62348f": 18,
+  "f706c5637fa5": 19,
+  "397e26cf6d9d": 20,
+  "e0cedec4c607": 21,
+  "e06b938f1bd5": 22,
+  "60958db9bb60": 23,
+  "e8ed9f7bd372": 24,
+  "06bc2b98aabd": 25,
+  "0c26e7dc95c4": 26,
+  "00e60fdc83f6": 27,
+  "6b130ca27ea6": 28,
+  "c7e2eb232d5c": 29,
+  "f0b5ee32e3de": 30,
+  "12793f00a405": 31,
+  "57a0a4e3ccec": 32,
+  "c7a32a09d9e3": 33,
+  "333a0ceea438": 34,
+  "48eadd6cf107": 35,
+  "583cca8b26bf": 36,
+  "ae410830649a": 37,
+  "bd56f1be17f1": 38,
+  "c8e4e0544081": 39,
+  "bef07dff4fbd": 40,
+  "899094c4d7ad": 41,
+  "2c8c68cbca8c": 42,
+  "e8aed8fcf0b8": 43,
+  "fd734043a28b": 44,
+  "f017cf32c422": 45,
+  "ad3139d222a7": 46,
+  "341afe4dfc29": 47,
+  "c0f47012dc3c": 48,
+  "127b192aafa3": 49,
+  "764d31600aeb": 50,
+  "9e83454e3480": 51,
+  "69817fc2460f": 52,
+  "f6477a50ed3a": 53,
+  "e13c26caa966": 54
  },
  "topics": [
   {
@@ -684,6 +684,40 @@
      "time": "2026-12-19T13:07:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYkVwWlcxVHNuQUF4dk5hTnJwRGZIUWhWOGNXYkljcmxWN1Y0X3lxM0F5cXp4QWR2M3o5WnFtZTN5VUVnUnNrYWtfaWNPVF9pWld0aXZfXzI4dTdCbzdqSGVWcTZHWldHdkNtbW9ya1gzMHZhenk5SWdSRUZoZHd2UXJFQVhIME1a0gGCAUFVX3lxTFAzcDRHejlPZ182WHNyNzNqZmdVVDduQXI4SFhNSklxYUpkYXN4VXAtUHlfWnRVREhIR1ZZN291d2REMFAzTlotT19uX0Q3czAzMHVWQVktTTd5bHFxa1dHYUM5RHdaek1HcXEtWmw0bTctNFpZZ3JVa2pwZzQwNjFNVmc?oc=5",
      "title": "OJK Cabut Izin Usaha BPR Wira Ardana Sejahtera"
+    }
+   ]
+  },
+  {
+   "id": "7ab724c88785",
+   "title": "MEDC Kantongi Fasilitas Kredit USD100 Juta dari Mizuho, Tenor 5 Tahun",
+   "category": "Kinerja",
+   "tickers": [
+    "MEDC"
+   ],
+   "summary": "MEDC Kantongi Fasilitas Kredit USD100 Juta dari Mizuho, Tenor 5 Tahun (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-20T12:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/medc-kantongi-fasilitas-kredit-usd100-juta-dari-mizuho-tenor-5-tahun",
+     "title": "MEDC Kantongi Fasilitas Kredit USD100 Juta dari Mizuho, Tenor 5 Tahun"
+    }
+   ]
+  },
+  {
+   "id": "11985473ee8a",
+   "title": "Transaksi Digital Bank Diproyeksi Meningkat Selama Nataru, QRIS Jadi Andalan",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-20T11:54:44+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYldHa21rVVd1ZVdLRFNZdmh0dThDczYwS1pfWkNtOXc5R240UFdxTWZkOFE4NlhncWMzbnl1ZWtrd3E3RnlyMnNGYmRpQWx1b2c0aVpkVHdkV0czQlhKR1B0R2FoNHFxU2xMcE9iY0FnZURDUTdwSm9lNDNLbFhDZk9UNnM4dWtxelZTUjBoYVZ1cHEwRU13X0V2aWtTNV85Zk9FV0R6S0hpaXg1STk40gGoAUFVX3lxTE5fdmw0VlhIR0c5NzVEa3Z4Y1JlcklwMF9WUnVRR1lMbmRrYjI4dGY2VFFqMmtMM3djMGpvWmsyaDY5S2xJWjRlQmtlSkpzMHpNYUpRWEN4OU50MUdFV1k0Y1B3Mkx5NXllLWZwMWZSbWFMNUNqS3dpYUdUYkhTazBHM1VocFlzSTIySlRPNzZjQ200Q21lR01aWVg0R3FnRmdoUXJpN1NVLQ?oc=5",
+     "title": "Transaksi Digital Bank Diproyeksi Meningkat Selama Nataru, QRIS Jadi Andalan"
     }
    ]
   },
