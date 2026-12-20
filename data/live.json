@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-20T08:19:07+07:00",
+ "updated": "2026-12-20T08:31:06+07:00",
  "window": {
-  "start": "2026-12-19T08:19:07+07:00",
-  "end": "2026-12-20T08:19:07+07:00",
+  "start": "2026-12-19T08:31:06+07:00",
+  "end": "2026-12-20T08:31:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 52
+   "items": 44,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 11
+   "items": 10
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,11 +60,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 63
+   "items": 62
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 50
+   "items": 48
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -220,6 +223,30 @@
      "time": "2026-12-20T05:18:07+07:00",
      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9LMXNRSmk1cktva2Fld2x2RzllWVh5dUlxb3Z3X2ZWUUtkVnBCVmF3SnRuR1A5WWE0ZE5ta1BwMmgxWm53ZmRnSjlEU3RqSlFQRmNJMg?oc=5",
      "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    }
+   ]
+  },
+  {
+   "id": "ac9d6c011e2f",
+   "title": "Dividen BNI (BBNI)",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBNI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-19T11:05:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HX1JNLWhFRzZzZUxvZnVhbHltNEJiVkwtNEg2cnRqMlF2OExNLVVDVlY2R3ctb1F1N3J6cjdxeEJGUjdMWWhWMlU4YllLRUthZUt3WE10QWEtd3lEcEVB?oc=5",
+     "title": "Dividen BNI (BBNI)"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-20T08:26:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbVNnc0RoSDZ5VTlMUUZFM0lEZTh3NlJGcE5iM2hEeW5JWkJzbHM0eDFEX0djLTBjdW5pRkE3U0loTERXUmowZDJkc0lwVkt0YU9ILU8wNjNCOEdaYUtjaEVNMlg0UHVkckFwd2M2SWx4dXVfSXY1akNzcFhWSFpTUVFEaTlvdTJRU1JTLWwwNEgydk5fQTJjc2tBWTFtN2pyRVJURGdYQQ?oc=5",
+     "title": "BERITA POPULER: Ajaib Sekuritas Kena Sanksi hingga Potensi Dividen BBNI"
     }
    ]
   },
@@ -438,24 +465,6 @@
      "time": "2026-12-19T12:22:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5jSVRlMmt1ZHVCVi0xM2xHNnA0ZVZ2dGphSXFBcjYwamZvWlI5cDB4ZXpYbk9qLVdZcUFFbU14WlU2aGZvSWh2SjUxMVI2SG4zRzliVC15cmI2RW5EaTQ2ME05cTdTT1JxTjNhRTlLVHhIX05PZEQ5QzlhWXBhdw?oc=5",
      "title": "IPO Bagian dari Strategi Jangka Panjang"
-    }
-   ]
-  },
-  {
-   "id": "ac9d6c011e2f",
-   "title": "Dividen BNI (BBNI)",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BBNI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-19T11:05:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HX1JNLWhFRzZzZUxvZnVhbHltNEJiVkwtNEg2cnRqMlF2OExNLVVDVlY2R3ctb1F1N3J6cjdxeEJGUjdMWWhWMlU4YllLRUthZUt3WE10QWEtd3lEcEVB?oc=5",
-     "title": "Dividen BNI (BBNI)"
     }
    ]
   },
