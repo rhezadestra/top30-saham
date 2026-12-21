@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-21T14:47:57+07:00",
+ "updated": "2026-12-21T14:53:57+07:00",
  "window": {
-  "start": "2026-12-20T14:47:57+07:00",
-  "end": "2026-12-21T14:47:57+07:00",
+  "start": "2026-12-20T14:53:57+07:00",
+  "end": "2026-12-21T14:53:57+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 151
+   "items": 150
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 39
+   "items": 40
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,11 +57,14 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 153
+   "items": 105,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 78
+   "items": 79
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -787,6 +790,22 @@
      "time": "2026-12-20T16:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOWkJXNUIxZzZoNE9LOFVlRUF3bDNTMFgwV29HcC1pNnI2WW1hdUZzYktBR3BRYTJuWXZxWjRmTFNXeXE3Q2dwNG9aVjh3MHZMbkw3dlk5REpXcFlNTVFybndQXzU2VEtfckNYQ28wZTNoQUxyT3BWaVFIMFRHN0FmcldlZjB5OXhiX25FeEJ0Ulk2d0xKU0tHQWRR?oc=5",
      "title": "Mengenal Psikologi Pasar Saham: Market adalah Switching Uang"
+    }
+   ]
+  },
+  {
+   "id": "a839d4f06b46",
+   "title": "Sebelum Ambil Pinjaman, Simak Ramalan Nasib Cicilan Warga RI di 2027",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Perkembangan suku bunga kredit stabil di 8,9% meski BI Rate naik. Ekonom memprediksi kenaikan terbatas, terutama untuk kredit korporasi dan KPR.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-21T14:50:44+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261221123504-17-795961/sebelum-ambil-pinjaman-simak-ramalan-nasib-cicilan-warga-ri-di-2027",
+     "title": "Sebelum Ambil Pinjaman, Simak Ramalan Nasib Cicilan Warga RI di 2027"
     }
    ]
   },
@@ -2576,22 +2595,6 @@
      "time": "2026-12-20T15:28:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZXc0cTBfREIxeFNiQUdJMDE4cmxMRmZHNGhnbUVBV2lfVkRqMjJyYlV5OTF6OVphV0FpQXYxZXBpek9rei1lYzQwWGZvN3dDcFNMSGN5WFFwbTBEOVA5OFZlVkpRU3hFY2k5bmdmUDF5aVhhSll3TWE0dnVKSmREMm5OdWpFbzZsVzlVbEJSRnhYQlVjb2tobDE5bmNZb294TnZBUGg3dmxLTVVKM3Bz0gGnAUFVX3lxTFAyME1HWnhFX0Rlb3dyb29wVGw0bmZjcEVfU2lXVUxTY0VIQ1lFR19SVWR3UFV4bkpmTk9CUkxySE5OWDdaYnBrNnBPVlBSZGhTWmtxcjdFRVV0RHFWallvdVVISUhRZlRWZUF3RzNQa0NLWjdJWnNrckxOaW9uUEpjWnZTUGVJeXhQR0o2REZsWTBDTFhJbnhZdlBKU1paZkUwWVYyR3pF?oc=5",
      "title": "Menilik Tren Pendanaan Emiten pada Tahun 2027, Mana yang Menimbulkan Risiko?"
-    }
-   ]
-  },
-  {
-   "id": "863296402c6b",
-   "title": "Likuiditas di Pasar Mengetat, Begini Strategi Bank Himbara",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-20T14:52:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcEV5aUNwaUtNZ2VSeG5FcnRCX2UyMi1Od3RhRTVSTTJ0VExuUU40b1BKdXAtR1EtN2F0TGZWbmdaWDE5aHBLelptLWROUkU4ZVlwaWRZbXdIWmxTV1Rvbk9QTkswTE9UekUzOW1ORDhOWWp3cHI1Rm5MTUR5VE9SaTVYeFNTN1BUaXEtMU9jaWZBQmhLNEd30gGQAUFVX3lxTFBjVHZUWXNHRUp2TFBmNUZUU0wzdUNieDVtZkt0T293dzhORTN2d1ByQVJKdTdKNmRFeGRrVWlCNlBtOW0xZ0xmaXc4T2NBOUJwLXgzV3R5eC1sbXEtd29WZTBhV1RxQzcxRGRvX3B3T25qUkh4clFHbTdXclllWGc1SUZfMGgxYnN1a1lEQ19HdA?oc=5",
-     "title": "Likuiditas di Pasar Mengetat, Begini Strategi Bank Himbara"
     }
    ]
   }
