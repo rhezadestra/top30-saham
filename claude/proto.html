@@ -2895,6 +2895,9 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
 .op-radar-grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 24px; align-items: center; }
 .op-radar-svg { width: 100%; display: flex; justify-content: center; }
 .op-blip { cursor: pointer; outline: none; }
+.op-radar-svg { flex-direction: column; align-items: center; }
+.op-radar-svg canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 12px; }
+.op-r3-hint { margin: 6px 0 0; font-size: 12px; color: var(--dim); text-align: center; }
 .op-rlist { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .op-ritem { display: grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 6px; align-items: center; text-align: left; border: 1px solid var(--line); background: rgba(255,255,255,.02); color: var(--fg); border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; transition: transform .2s, background .2s, border-color .2s; }
 .op-ritem:hover { transform: translateX(3px); border-color: rgba(99,161,211,.35); }
@@ -9581,9 +9584,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         '<div class="op-orbit-grid"><div style="min-width:0"><div class="op-orbit-svg" id="op-orbit-svg"><span class="op-sk" style="height:360px"></span></div><div id="op-scrub"></div></div>' +
         '<aside class="op-panel" id="op-panel" aria-live="polite">' + SKL("40%") + '<span class="op-sk" style="height:22px;margin:10px 0"></span>' + SKL("100%") + "</aside></div></section>" +
       '<section class="op-card op-space op-r" id="op-radar" style="--i:4" aria-labelledby="op-radar-h">' +
-        '<div class="op-head"><div><p class="op-eyebrow">' + T("Radar cuitan", "Post radar") + '</p><h2 class="op-h2" id="op-radar-h">' + T("Setiap titik satu cuitan", "Every dot is one post") + '</h2></div></div>' +
-        '<p class="op-note">' + T("Enam sektor untuk enam tema. Makin dekat ke pusat, makin tinggi peringkat interaksi cuitan itu (urutan, bukan skala). Warna mengikuti nada. Titik menyala saat dilewati sapuan radar. Arahkan kursor untuk ringkasannya, klik untuk memilih temanya di peta orbit. Bila satu hari dipilih di garis waktu, cuitan hari lain diredupkan.",
-          "Six sectors for six themes. The closer to the center, the higher the post's interaction rank (a ranking, not a scale). Color follows the tone. Dots light up as the radar sweep passes. Hover for the summary, click to select its theme on the orbit map. When a day is picked on the timeline, posts from other days are dimmed.") + '</p>' +
+        '<div class="op-head"><div><p class="op-eyebrow">' + T("Radar cuitan", "Post radar") + '</p><h2 class="op-h2" id="op-radar-h">' + T("Setiap pilar satu cuitan", "Every pillar is one post") + '</h2></div></div>' +
+        '<p class="op-note">' + T("Enam sektor untuk enam tema; tinggi pilar menunjukkan jumlah interaksi. Makin dekat ke pusat, makin tinggi peringkat interaksi cuitan itu (urutan, bukan skala). Warna mengikuti nada. Titik menyala saat dilewati sapuan radar. Arahkan kursor untuk ringkasannya, klik untuk memilih temanya di peta orbit. Bila satu hari dipilih di garis waktu, cuitan hari lain diredupkan.",
+          "Six sectors for six themes; pillar height shows interactions. The closer to the center, the higher the post's interaction rank (a ranking, not a scale). Color follows the tone. Dots light up as the radar sweep passes. Hover for the summary, click to select its theme on the orbit map. When a day is picked on the timeline, posts from other days are dimmed.") + '</p>' +
         '<div class="op-radar-grid"><div class="op-radar-svg" id="op-radar-svg"><span class="op-sk" style="height:320px;width:100%"></span></div><div><div class="op-rlist" id="op-rlist"></div><div class="op-legend" id="op-legend" hidden><span class="g"></span><span>' + T("menekan → optimis", "bearish → optimistic") + '</span><span>' + T("batang = porsi interaksi", "bar = share of interactions") + '</span><span>' + T("cincin putus-putus = 3 cuitan teratas", "dashed ring = top 3 posts") + '</span></div></div></div></section>' +
       sec("op-nada", 5, T("Nada per tema", "Tone by theme"), T("Nada cuitan per tema", "Post tone by theme"),
         T("Batang: rata-rata nada ditimbang interaksi, dari −1 (menekan) sampai +1 (optimis). Garis tipis: rata-rata tanpa bobot, agar terlihat bila satu cuitan viral mendominasi. Angka dalam kurung adalah jumlah cuitan yang dicatat. ID = Indonesia.",
@@ -9891,71 +9894,115 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   function hashId(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 10007; return h / 10007; }
   function renderRadar() {
     const host = document.getElementById("op-radar-svg"); host.innerHTML = "";
-    const S = Math.max(270, Math.min(520, host.clientWidth || 520)), C = S / 2, RR = C - 40, N = D.topics.length, SEC = 360 / N;
-    const rad = (deg) => deg * Math.PI / 180, px = (r, a) => C + r * Math.sin(rad(a)), py = (r, a) => C - r * Math.cos(rad(a));
-    const svg = d3.create("svg").attr("width", S).attr("height", S).attr("viewBox", [0, 0, S, S]).attr("role", "group").attr("aria-label", T("Radar cuitan", "Post radar"));
-    const defs = svg.append("defs"), bg = defs.append("radialGradient").attr("id", "op-rbg");
-    [["0%", "rgba(104,173,177,.12)"], ["70%", "rgba(99,161,211,.05)"], ["100%", "rgba(99,161,211,.02)"]].forEach(([o, c]) => bg.append("stop").attr("offset", o).attr("stop-color", c));
-    svg.append("circle").attr("cx", C).attr("cy", C).attr("r", RR).attr("fill", "url(#op-rbg)");
-    const selArc = svg.append("path").attr("transform", "translate(" + C + "," + C + ")").attr("fill", "rgba(99,161,211,.1)");
-    const grid = svg.append("g").attr("aria-hidden", "true").attr("fill", "none");
-    [0.25, 0.5, 0.75, 1].forEach((f) => grid.append("circle").attr("cx", C).attr("cy", C).attr("r", RR * f).attr("stroke", "#68adb1").attr("stroke-opacity", f === 1 ? 0.45 : 0.2));
-    for (let i = 0; i < N; i++) grid.append("line").attr("x1", C).attr("y1", C).attr("x2", px(RR, i * SEC)).attr("y2", py(RR, i * SEC)).attr("stroke", "#68adb1").attr("stroke-opacity", 0.22);
-    for (let a = 0; a < 360; a += 5) { const L = a % 30 === 0 ? 8 : 4; grid.append("line").attr("x1", px(RR, a)).attr("y1", py(RR, a)).attr("x2", px(RR + L, a)).attr("y2", py(RR + L, a)).attr("stroke", "#68adb1").attr("stroke-opacity", a % 30 === 0 ? 0.6 : 0.3); }
-    D.topics.forEach((t, i) => { const a = i * SEC + SEC / 2; svg.append("text").attr("x", px(RR + 22, a)).attr("y", py(RR + 22, a) + 4).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 11).attr("font-weight", 700).attr("fill", toneColor(D.byTopic.get(t).tone_w)).text(D.code(t)); });
-    // Sapuan.
-    const sweep = svg.append("g").attr("aria-hidden", "true"), arc = d3.arc().innerRadius(0).outerRadius(RR), SW = 54, K = 16;
-    for (let k = 0; k < K; k++) sweep.append("path").attr("transform", "translate(" + C + "," + C + ")").attr("d", arc({ startAngle: rad(-(k + 1) * SW / K), endAngle: rad(-k * SW / K) })).attr("fill", "#68adb1").attr("fill-opacity", 0.32 * Math.pow(1 - k / K, 1.6));
-    sweep.append("line").attr("x1", C).attr("y1", C).attr("x2", C).attr("y2", C - RR).attr("stroke", "#bff3ee").attr("stroke-width", 1.5);
-    // Titik.
+    const W = Math.max(280, Math.min(640, host.clientWidth || 560)), H = Math.round(W * 0.86), DPR = Math.min(2, window.devicePixelRatio || 1);
+    const N = D.topics.length, SEC = 360 / N, RR = W * 0.36, CX = W / 2, CY = H * 0.5, rad = (d) => d * Math.PI / 180;
+    const cv = document.createElement("canvas"); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.cssText = "width:" + W + "px;height:" + H + "px;max-width:100%;touch-action:pan-y;cursor:grab;display:block";
+    cv.tabIndex = 0; cv.setAttribute("role", "img");
+    cv.setAttribute("aria-label", T("Radar cuitan 3D: ", "3D post radar: ") + D.P.length + T(" cuitan dalam ", " posts across ") + N + T(" tema. Seret atau gunakan tombol panah untuk memutar; pilih tema di daftar.", " themes. Drag or use the arrow keys to rotate; pick a theme in the list."));
+    const hint = document.createElement("p"); hint.className = "op-r3-hint"; hint.textContent = T("Seret untuk memutar · arahkan ke pilar untuk detail · klik untuk memilih tema", "Drag to rotate · hover a pillar for details · click to pick a theme");
+    host.appendChild(cv); host.appendChild(hint);
+    const c = cv.getContext("2d");
+    // ---- data: setiap cuitan = pilar; tinggi = interaksi, jarak dari pusat = peringkat, warna = nada ----
     const n = D.P.length, engMax = d3.max(D.P, (p) => p.engagement) || 1;
     const top3 = new Set(D.P.slice().sort((a, b) => b.engagement - a.engagement).slice(0, 3).map((p) => p.id));
-    const gB = svg.append("g");
     const B = D.P.map((p, idx) => {
       const i = D.topics.indexOf(p.topic), h = hashId(p.id), rk = D.rank.get(p.id);
       const a = ((i * SEC + SEC / 2 + (h - 0.5) * (SEC - 14)) % 360 + 360) % 360;
-      const r = Math.max(10, Math.min(RR - 6, 16 + Math.pow(rk / Math.max(1, n - 1), 0.85) * (RR - 28) + (hashId(p.id + "j") - 0.5) * 8));
-      const core = 2.2 + 4.4 * Math.log(p.engagement + 1) / Math.log(engMax + 1), col = toneColor(p.tone);
-      const g = gB.append("g").attr("class", "op-blip").attr("transform", "translate(" + px(r, a).toFixed(1) + "," + py(r, a).toFixed(1) + ")").attr("tabindex", 0).attr("role", "button")
-        .attr("aria-label", (p.akun || T("Akun individu", "Individual account")) + ": " + SUM(p));
-      const s = g.append("g").attr("transform", still0() ? null : "scale(0)");
-      s.append("circle").attr("r", core * 2.4).attr("fill", col).attr("fill-opacity", 0.12);
-      s.append("circle").attr("r", core).attr("fill", col);
-      s.append("circle").attr("class", "op-focus").attr("r", core + 3).attr("fill", "none").attr("opacity", 0);
-      if (top3.has(p.id)) s.append("circle").attr("class", "op-spin fast").attr("r", core + 4.5).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 1).attr("stroke-dasharray", "2 3").attr("opacity", 0.85);
-      if (!still0()) s.transition().delay(200 + idx * 14).duration(500).ease(d3.easeBackOut).attr("transform", "scale(1)");
-      const o = { p, a, node: g.node(), s, hover: false };
-      const tipH = () => '<div class="h">' + accName(p) + '</div><div class="note" style="margin:0 0 6px">' + esc(SUM(p)) + "</div>" + tipRow(toneColor(D.byTopic.get(p.topic).tone_w), T("Tema", "Theme"), TN(p.topic)) +
-        tipRow(toneColor(p.tone), T("Nada", "Tone"), toneLbl(p.tone)) + tipRow(null, T("Suka / repost / balasan", "Likes / reposts / replies"), fInt(p.likes) + " / " + fInt(p.reposts) + " / " + fInt(p.replies)) + tipRow(null, T("Tanggal", "Date"), fShort(p.posted));
-      g.on("mouseenter", (ev) => { o.hover = true; s.interrupt().attr("transform", "scale(1.5)"); tipShow(ev, tipH()); if (!ST.motion) light(); })
-        .on("mousemove", (ev) => tipShow(ev, tipH())).on("mouseleave", () => { o.hover = false; s.attr("transform", "scale(1)"); tipHide(); if (!ST.motion) light(); })
-        .on("focus", (ev) => tipShow(ev, tipH())).on("blur", tipHide)
-        .on("click", () => setST({ topic: p.topic })).on("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setST({ topic: p.topic }); } });
-      return o;
+      const r = Math.max(0.06, Math.min(0.97, (16 + Math.pow(rk / Math.max(1, n - 1), 0.85) * (RR - 28) + (hashId(p.id + "j") - 0.5) * 8) / RR));
+      const e = Math.log(p.engagement + 1) / Math.log(engMax + 1);
+      return { p, a, r, x: r * Math.sin(rad(a)), y: -r * Math.cos(rad(a)), hgt: 0.06 + 0.5 * e, core: 2.4 + 4 * e, col: toneColor(p.tone), top: top3.has(p.id), idx, lit: 0, ring: -1, sx: 0, sy: 0, d: 0 };
     });
-    svg.append("circle").attr("cx", C).attr("cy", C).attr("r", 3.5).attr("fill", "#bff3ee");
-    host.appendChild(svg.node());
-    let sw = 0;
-    function light(still) {
-      B.forEach((o) => {
-        const off = ST.day && o.p.posted !== ST.day, selT = o.p.topic === ST.topic;
-        let op;
-        if (!ST.motion || still) op = off ? 0.15 : (selT ? 0.85 : 0.6);
-        else { const base = off ? 0.07 : selT ? 0.55 : 0.38, dl = ((sw - o.a) % 360 + 360) % 360; op = base + (off ? 0.18 : 0.62) * Math.exp(-dl / 75); }
-        if (o.hover) op = 1;
-        o.node.style.opacity = Math.min(1, op).toFixed(3);
+    const tCol = D.topics.map((t) => toneColor(D.byTopic.get(t).tone_w));
+    // ---- kamera ----
+    const cam = { yaw: -18, tilt: 58, vy: 0, intro: still0() ? 1 : 0, idle: 0 };
+    let sw = 0, hov = null, drag = null, t = 0;
+    function prj(x, y, z) { // x,y pada bidang (satuan RR), z ke atas
+      const cy = Math.cos(rad(cam.yaw)), sy = Math.sin(rad(cam.yaw)), tl = rad(cam.tilt * (0.25 + 0.75 * ease(cam.intro)));
+      const X = x * cy - y * sy, Y = x * sy + y * cy, sc = Y * Math.cos(tl) - z * Math.sin(tl), dp = Y * Math.sin(tl) + z * Math.cos(tl), f = 3.2 / (3.2 - dp);
+      return [CX + X * RR * f, CY + sc * RR * f, dp, f];
+    }
+    const ease = (v) => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
+    function ellipse(r, z, fill, stroke, lw, a) { c.beginPath(); for (let k = 0; k <= 72; k++) { const q = prj(r * Math.sin(k / 72 * 6.2832), -r * Math.cos(k / 72 * 6.2832), z || 0); k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }
+      c.globalAlpha = a; if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } }
+    function wedge(a0, a1, r, z) { c.beginPath(); const o = prj(0, 0, z); c.moveTo(o[0], o[1]); for (let k = 0; k <= 16; k++) { const a = rad(a0 + (a1 - a0) * k / 16), q = prj(r * Math.sin(a), -r * Math.cos(a), z); c.lineTo(q[0], q[1]); } c.closePath(); }
+    function draw(still) {
+      c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H); c.globalCompositeOperation = "source-over";
+      const k0 = ease(cam.intro), sel = D.topics.indexOf(ST.topic);
+      // cahaya di bawah piringan
+      const g = c.createRadialGradient(CX, CY + RR * 0.15, 0, CX, CY + RR * 0.15, RR * 1.3); g.addColorStop(0, "rgba(104,173,177,.20)"); g.addColorStop(1, "rgba(104,173,177,0)"); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
+      // ketebalan piringan (sisi) + permukaan
+      for (let z = -0.05; z < 0; z += 0.01) ellipse(1.04, z, null, "#68adb1", 1, 0.08);
+      ellipse(1.04, 0, "rgba(16,22,29,.85)", "#68adb1", 1.6, 1);
+      // sektor tema berwarna nada; yang dipilih terangkat
+      D.topics.forEach((tp, i) => { const lift = i === sel ? 0.035 : 0; wedge(i * SEC, (i + 1) * SEC, 1, lift); c.globalAlpha = i === sel ? 0.30 : 0.07 + (hov && hov.p.topic === tp ? 0.08 : 0); c.fillStyle = tCol[i]; c.fill(); if (i === sel) { c.globalAlpha = 0.9; c.strokeStyle = tCol[i]; c.lineWidth = 1.4; c.stroke(); } });
+      [0.25, 0.5, 0.75, 1].forEach((f) => ellipse(f, 0.001, null, "#68adb1", f === 1 ? 1.4 : 1, f === 1 ? 0.6 : 0.24));
+      c.globalAlpha = 0.25; c.strokeStyle = "#68adb1"; c.lineWidth = 1; c.beginPath(); for (let i = 0; i < N; i++) { const o = prj(0, 0, 0), q = prj(Math.sin(rad(i * SEC)), -Math.cos(rad(i * SEC)), 0); c.moveTo(o[0], o[1]); c.lineTo(q[0], q[1]); } c.stroke();
+      // tanda derajat di tepi
+      c.beginPath(); for (let a = 0; a < 360; a += 5) { const L = a % 30 ? 1.025 : 1.05, p1 = prj(Math.sin(rad(a)), -Math.cos(rad(a)), 0), p2 = prj(L * Math.sin(rad(a)), -L * Math.cos(rad(a)), 0); c.moveTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); } c.globalAlpha = 0.5; c.stroke();
+      // sapuan radar
+      if (!still) { c.globalCompositeOperation = "lighter"; for (let k = 0; k < 14; k++) { wedge(sw - (k + 1) * 4, sw - k * 4, 1, 0.002); c.globalAlpha = 0.28 * Math.pow(1 - k / 14, 1.7) * k0; c.fillStyle = "#68adb1"; c.fill(); }
+        const e = prj(Math.sin(rad(sw)), -Math.cos(rad(sw)), 0.002), o = prj(0, 0, 0.002); c.globalAlpha = 0.95 * k0; c.strokeStyle = "#bff3ee"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(o[0], o[1]); c.lineTo(e[0], e[1]); c.stroke(); c.globalCompositeOperation = "source-over"; }
+      // gelombang di lantai saat titik tersapu
+      c.globalCompositeOperation = "lighter";
+      B.forEach((b) => { if (b.ring < 0) return; const k = b.ring, R = 0.015 + k * 0.09; c.beginPath(); for (let s = 0; s <= 24; s++) { const q = prj(b.x + R * Math.sin(s / 24 * 6.2832), b.y - R * Math.cos(s / 24 * 6.2832), 0.003); s ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.globalAlpha = 0.7 * (1 - k); c.strokeStyle = b.col; c.lineWidth = 1.3; c.stroke(); });
+      c.globalCompositeOperation = "source-over";
+      // pilar, diurutkan dari belakang ke depan
+      B.forEach((b) => { const q = prj(b.x, b.y, 0); b.d = q[2]; });
+      B.slice().sort((u, v) => u.d - v.d).forEach((b) => {
+        const off = ST.day && b.p.posted !== ST.day, selT = b.p.topic === ST.topic, rise = still0() ? 1 : ease((cam.intro * 1.6) - b.idx * 0.012);
+        if (rise <= 0) return;
+        const z = b.hgt * rise * (selT ? 1.12 : 1), base = prj(b.x, b.y, 0), top = prj(b.x, b.y, z);
+        let a = off ? 0.14 : (ST.topic && !selT ? 0.45 : 0.75); a = Math.min(1, a + b.lit * 0.5); if (hov === b) a = 1;
+        b.sx = top[0]; b.sy = top[1];
+        // bayangan + batang
+        c.globalAlpha = a * 0.35; c.fillStyle = b.col; c.beginPath(); c.ellipse(base[0], base[1], 3.2 * base[3], 1.4 * base[3], 0, 0, 6.2832); c.fill();
+        const lg = c.createLinearGradient(base[0], base[1], top[0], top[1]); lg.addColorStop(0, b.col); lg.addColorStop(1, "#ffffff");
+        c.globalAlpha = a * 0.75; c.strokeStyle = lg; c.lineWidth = (hov === b ? 3 : 1.8) * top[3]; c.beginPath(); c.moveTo(base[0], base[1]); c.lineTo(top[0], top[1]); c.stroke();
+        // kepala bercahaya
+        const R = b.core * top[3] * (hov === b ? 1.5 : 1) * (1 + b.lit * 0.35);
+        c.globalCompositeOperation = "lighter"; const hg = c.createRadialGradient(top[0], top[1], 0, top[0], top[1], R * 3); hg.addColorStop(0, b.col); hg.addColorStop(1, "rgba(0,0,0,0)");
+        c.globalAlpha = a * (0.45 + b.lit * 0.5); c.fillStyle = hg; c.beginPath(); c.arc(top[0], top[1], R * 3, 0, 6.2832); c.fill(); c.globalCompositeOperation = "source-over";
+        c.globalAlpha = a; c.fillStyle = b.col; c.beginPath(); c.arc(top[0], top[1], R, 0, 6.2832); c.fill();
+        c.globalAlpha = a * 0.9; c.fillStyle = "#ffffff"; c.beginPath(); c.arc(top[0] - R * 0.3, top[1] - R * 0.3, R * 0.35, 0, 6.2832); c.fill();
+        if (b.top) { c.save(); c.globalAlpha = a * 0.9; c.strokeStyle = "#ffffff"; c.lineWidth = 1; c.setLineDash([2, 3]); c.lineDashOffset = -t / 60; c.beginPath(); c.ellipse(top[0], top[1], R + 5, (R + 5) * 0.55, 0, 0, 6.2832); c.stroke(); c.restore(); }
       });
+      // kode tema di tepi
+      c.font = "700 11px " + getComputedStyle(cv).getPropertyValue("--mono") + ", ui-monospace, monospace"; c.textAlign = "center"; c.textBaseline = "middle";
+      D.topics.forEach((tp, i) => { const a = rad(i * SEC + SEC / 2), q = prj(1.16 * Math.sin(a), -1.16 * Math.cos(a), 0.02); c.globalAlpha = i === sel ? 1 : 0.85; c.fillStyle = tCol[i]; c.fillText(D.code(tp), q[0], q[1]); });
+      const o = prj(0, 0, 0); c.globalAlpha = 1; c.fillStyle = "#bff3ee"; c.beginPath(); c.arc(o[0], o[1], 3.5, 0, 6.2832); c.fill();
+      c.globalAlpha = 1;
     }
     function frame(dt, still) {
-      sweep.attr("display", still ? "none" : null);
-      if (!still) { sw = (sw + dt * 0.075) % 360; sweep.attr("transform", "rotate(" + sw.toFixed(2) + "," + C + "," + C + ")"); }
-      light(still);
+      t += dt;
+      if (cam.intro < 1) cam.intro = Math.min(1, cam.intro + dt / 1600);
+      if (!still) {
+        const prev = sw; sw = (sw + dt * 0.075) % 360;
+        if (!drag) { cam.idle += dt; cam.yaw += cam.vy * dt; cam.vy *= Math.pow(0.994, dt); if (cam.idle > 2500) cam.yaw += dt * 0.006; }
+        B.forEach((b) => { const dl = ((sw - b.a) % 360 + 360) % 360, crossed = ((b.a - prev + 360) % 360) <= ((sw - prev + 360) % 360);
+          if (crossed && !(ST.day && b.p.posted !== ST.day)) b.ring = 0; b.lit = Math.exp(-dl / 40);
+          if (b.ring >= 0) { b.ring += dt / 1300; if (b.ring >= 1) b.ring = -1; } });
+      } else B.forEach((b) => { b.lit = 0; b.ring = -1; });
+      draw(still);
     }
-    sub(host, ["topic", "day", "motion"], () => {
-      const i = D.topics.indexOf(ST.topic);
-      selArc.attr("d", i < 0 ? null : d3.arc().innerRadius(0).outerRadius(RR)({ startAngle: rad(i * SEC), endAngle: rad((i + 1) * SEC) }));
-      frame(0, !ST.motion);
+    const redraw = () => { if (!(ST.motion && !RM.matches)) draw(true); };
+    // ---- interaksi ----
+    const pick = (ev) => { const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * H / r.height; let best = null, bd = 14;
+      B.forEach((b) => { const d = Math.hypot(b.sx - x, b.sy - y); if (d < bd) { bd = d; best = b; } }); return best; };
+    const tipH = (b) => { const p = b.p; return '<div class="h">' + accName(p) + '</div><div class="note" style="margin:0 0 6px">' + esc(SUM(p)) + "</div>" + tipRow(toneColor(D.byTopic.get(p.topic).tone_w), T("Tema", "Theme"), TN(p.topic)) +
+      tipRow(toneColor(p.tone), T("Nada", "Tone"), toneLbl(p.tone)) + tipRow(null, T("Suka / repost / balasan", "Likes / reposts / replies"), fInt(p.likes) + " / " + fInt(p.reposts) + " / " + fInt(p.replies)) + tipRow(null, T("Tanggal", "Date"), fShort(p.posted)); };
+    cv.addEventListener("pointerdown", (ev) => { drag = { x: ev.clientX, y: ev.clientY, yaw: cam.yaw, tilt: cam.tilt, mv: 0, lx: ev.clientX, lt: performance.now() }; cv.setPointerCapture(ev.pointerId); cv.style.cursor = "grabbing"; tipHide(); });
+    cv.addEventListener("pointermove", (ev) => {
+      if (drag) { const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; drag.mv = Math.max(drag.mv, Math.hypot(dx, dy));
+        cam.yaw = drag.yaw + dx * 0.35; cam.tilt = Math.max(35, Math.min(78, drag.tilt - dy * 0.25));
+        const now = performance.now(); cam.vy = (ev.clientX - drag.lx) * 0.35 / Math.max(8, now - drag.lt); drag.lx = ev.clientX; drag.lt = now; cam.idle = 0; redraw(); return; }
+      const b = pick(ev); if (b !== hov) { hov = b; redraw(); } cv.style.cursor = b ? "pointer" : "grab"; if (b) tipShow(ev, tipH(b)); else tipHide();
     });
+    const up = (ev) => { if (!drag) return; const d = drag; drag = null; cv.style.cursor = "grab"; if (d.mv < 5) { const b = pick(ev); if (b) setST({ topic: b.p.topic }); } };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", () => { drag = null; });
+    cv.addEventListener("pointerleave", () => { if (!drag && hov) { hov = null; tipHide(); redraw(); } });
+    cv.addEventListener("keydown", (ev) => { const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[ev.key]; if (!k) return; ev.preventDefault(); cam.yaw += k[0]; cam.tilt = Math.max(35, Math.min(78, cam.tilt + k[1])); cam.idle = 0; redraw(); });
+    sub(host, ["topic", "day", "motion"], () => draw(!ST.motion || RM.matches));
     makeLoop(host, frame);
   }
   const still0 = () => !ST.motion || RM.matches;
