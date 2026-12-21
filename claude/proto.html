@@ -9566,10 +9566,10 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const sec = (id, i, eyebrow, h2, note, body, extra) => '<section class="op-card op-r" id="' + id + '" style="--i:' + i + '"' + (extra || "") + '><p class="op-eyebrow">' + eyebrow + '</p><h2 class="op-h2">' + h2 + '</h2><p class="op-note">' + note + '</p>' + body + "</section>";
     return '<div class="op-in">' +
       '<section class="op-hero op-r" id="op-atas" style="--i:0">' +
-        '<div class="op-top"><nav class="op-nav" aria-label="' + T("Bagian Social Media Analysis", "Social Media Analysis sections") + '">' +
+        '<div class="op-top"><nav class="op-nav" aria-label="' + T("Bagian Social Media Analytics", "Social Media Analytics sections") + '">' +
           [["orbit", "Orbit"], ["radar", "Radar"], ["cuitan", T("Cuitan", "Posts")]].map(([k, l], i) => '<button type="button" data-go="' + k + '" aria-current="' + (i === 0) + '">' + l + "</button>").join("") +
         '</nav><span class="op-badge" id="op-badge"><i aria-hidden="true"></i>' + T("Memuat…", "Loading…") + '</span></div>' +
-        '<div class="op-hero-grid"><div class="op-hero-txt"><p class="op-eyebrow">' + T("Psikologi pasar · cuitan X", "Market psychology · X posts") + '</p><h1 class="op-h1">Social Media Analysis</h1>' +
+        '<div class="op-hero-grid"><div class="op-hero-txt"><p class="op-eyebrow">' + T("Psikologi pasar · cuitan X", "Market psychology · X posts") + '</p><h1 class="op-h1">Social Media Analytics</h1>' +
         '<p class="op-lede" id="op-lede">' + SKL("90%") + '<span class="op-sk" style="width:60%;margin-top:8px"></span></p></div>' +
         '<div class="op-upd" id="op-upd" role="status">' + SKL("45%") + '<span class="op-sk" style="height:22px;margin:10px 0;width:70%"></span>' + SKL("85%") + "</div></div></section>" +
       '<div class="op-kpis op-r" id="op-kpis" style="--i:2">' + Array.from({ length: 5 }, () => '<div class="op-kpi">' + SKL("50%") + '<span class="op-sk" style="height:30px;margin:10px 0;width:70%"></span>' + SKL("85%") + "</div>").join("") + "</div>" +
@@ -10104,7 +10104,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       D = derive(posts, Array.isArray(mkt) ? mkt : []);
       ST.topic = D.theme_summary.slice().sort((a, b) => b.interactions - a.interactions)[0]?.topic || null;
       build();
-    } catch (e) { console.error("Social Media Analysis", e); fail(); return; }
+    } catch (e) { console.error("Social Media Analytics", e); fail(); return; }
     // Gambar ulang grafik saat lebar berubah.
     let lastW = root.clientWidth, rt = null;
     new ResizeObserver(() => { const w = root.clientWidth; if (!w || Math.abs(w - lastW) < 8) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => { tipHide(); renderWide(); }, 160); }).observe(root);
