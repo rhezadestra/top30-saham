@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-21T12:37:28+07:00",
+ "updated": "2026-12-21T12:40:29+07:00",
  "window": {
-  "start": "2026-12-20T12:37:28+07:00",
-  "end": "2026-12-21T12:37:28+07:00",
+  "start": "2026-12-20T12:40:29+07:00",
+  "end": "2026-12-21T12:40:29+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,30 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 145
+   "items": 144
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 32
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 18,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 50
+   "items": 26,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 135
+   "items": 134
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -363,6 +370,31 @@
    ]
   },
   {
+   "id": "bdac93f4686c",
+   "title": "BUMA (DOID) Kantongi Perpanjangan Kontrak Tambang Goonyella hingga 2028",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUMA",
+    "DOID"
+   ],
+   "summary": "BUMA (DOID) Kantongi Perpanjangan Kontrak Tambang Goonyella hingga 2028 (Foto: dok BUMA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-21T12:18:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/buma-doid-kantongi-perpanjangan-kontrak-tambang-goonyella-hingga-2028",
+     "title": "BUMA (DOID) Kantongi Perpanjangan Kontrak Tambang Goonyella hingga 2028"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-21T12:18:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZ0x5TzNjMklDNHlPRkdCYUNYRjktR2w4b29TNFlKMTZrMEpTOTZ6TlA0V1F3V1hKaEQ4UWJtTmt6MHYtQmhvU1AtdkFCWFhFTjlkVXJTR3RBUE4yazhoeDg2QnhmcTNlOHFVdl8ta1V6Rkx6anJzWUR4bEk1bGdJUVpHbjV4QTZBRkFfRUR2TWhfaUhLTmNncFdZUjNSbERLaXNELTNQUVRwVkhq0gGyAUFVX3lxTFBta1BpaElmZWQwUElhTnBWWkMwVHRQUXB5SUU3cjktMk10ckotRFFnNDhpdkRRTW1JNjVITnM2eGtGdkdaQURpNGd3UFdkMEJKWFZaOWNXN1NscHZKX3YtUHhCQWplYXZMT2dHVTRURjVYemJZNmVFR3pVV2twN0Examhhcm9VQ19UUDdJM1I3UVROT2xhdm5vSVJhck51VVZ5TVJiSmdqVlQyUEYySi1RTFE?oc=5",
+     "title": "BUMA (DOID) Kantongi Perpanjangan Kontrak Tambang Goonyella hingga 2028"
+    }
+   ]
+  },
+  {
    "id": "481eb75837eb",
    "title": "Lanjutkan Proyek Bintan Land, BUVA Alihkan Rp32 Miliar Dana Rights Issue",
    "category": "Aksi korporasi",
@@ -628,25 +660,6 @@
      "time": "2026-12-20T13:07:02+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOY3FuMDRiSUEzWl9nR0JPcWxEZVhaNzFpRTUtemlTRlBiVm9kY2s3ODk4S2hwS3IzRzRHa1BMSlFtYVVxbEhYcDRraERRY0lFb0JkaDhQZC1QZjBlMDhMOEVlcnNweTR5QWdQMGMwc2Z5a0tjTng1Y3Z6Y1pPNlF5aHFjdUhZaXFWcGY0Z0tTaDQ0WFBaOG9YNGdvMmFwbXBFaGs5X3ZpNUtXbjF6YVE?oc=5",
      "title": "Indonesia Segera Buka Kembali Keran Ekspor Domba dan Kambing ke Malaysia - Halaman 2"
-    }
-   ]
-  },
-  {
-   "id": "bdac93f4686c",
-   "title": "BUMA (DOID) Kantongi Perpanjangan Kontrak Tambang Goonyella hingga 2028",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUMA",
-    "DOID"
-   ],
-   "summary": "BUMA (DOID) Kantongi Perpanjangan Kontrak Tambang Goonyella hingga 2028 (Foto: dok BUMA)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-21T12:18:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/buma-doid-kantongi-perpanjangan-kontrak-tambang-goonyella-hingga-2028",
-     "title": "BUMA (DOID) Kantongi Perpanjangan Kontrak Tambang Goonyella hingga 2028"
     }
    ]
   },
