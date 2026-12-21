@@ -88,6 +88,17 @@ def main():
         return 0
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(txt)
+    # Waktu pembaruan data pasar (WIB), dibaca halaman untuk kartu "Data terakhir diperbarui".
+    meta_path = os.path.join(os.path.dirname(OUT), "meta.json")
+    try:
+        with open(meta_path, encoding="utf-8") as f:
+            meta = json.load(f)
+    except (OSError, ValueError):
+        meta = {}
+    meta["pasar_updated"] = datetime.now(WIB).isoformat(timespec="seconds")
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=1)
+        f.write("\n")
     print(f"{len(rows)} hari, {rows[0]['date']} sampai {rows[-1]['date']}")
     return 0
 

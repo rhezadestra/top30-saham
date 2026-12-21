@@ -3,7 +3,7 @@
 
 Masukan (--in): berkas JSON berisi daftar cuitan yang sudah dinilai, tiap item:
   id (string angka, ID cuitan X), url, topic, region ("Indonesia"|"Global"), emotion, tone (-1|0|1),
-  summary (ringkasan buatan sendiri, bukan salinan), likes, reposts, replies, akun (boleh kosong/tidak ada).
+  summary (ringkasan buatan sendiri, bukan salinan, bahasa Indonesia), summary_en (ringkasan yang sama dalam bahasa Inggris), likes, reposts, replies, akun (boleh kosong/tidak ada).
 Skrip mengisi posted (tanggal WIB dari ID cuitan, bukan dari tebakan), captured (hari ini), membuang duplikat,
 cuitan di luar jendela 7 hari (hari ini dan 6 hari sebelumnya), dan membatasi 12 cuitan per tema (interaksi tertinggi).
 Bila hasil tidak lolos pemeriksaan, berkas lama tidak diubah dan skrip keluar dengan kode 1.
@@ -60,8 +60,8 @@ def main():
             why = "wilayah tidak cocok dengan tema"
         elif p.get("tone") not in (-1, 0, 1):
             why = "nada harus -1, 0, atau 1"
-        elif not str(p.get("summary", "")).strip() or not str(p.get("emotion", "")).strip():
-            why = "ringkasan atau emosi kosong"
+        elif not str(p.get("summary", "")).strip() or not str(p.get("summary_en", "")).strip() or not str(p.get("emotion", "")).strip():
+            why = "ringkasan (summary / summary_en) atau emosi kosong"
         elif not re.fullmatch(rf"https://x\.com/[A-Za-z0-9_]+/status/{pid}|https://x\.com/i/status/{pid}", str(p.get("url", ""))):
             why = "url tidak cocok dengan id"
         elif not all(isinstance(p.get(k), int) and p[k] >= 0 for k in ("likes", "reposts", "replies")):
@@ -74,7 +74,7 @@ def main():
             drop.append((pid, why))
             continue
         seen.add(pid)
-        q = {k: p[k] for k in ("id", "url", "topic", "region", "emotion", "tone", "summary")}
+        q = {k: p[k] for k in ("id", "url", "topic", "region", "emotion", "tone", "summary", "summary_en")}
         q.update(posted=d, likes=p["likes"], reposts=p["reposts"], replies=p["replies"], captured=hi)
         if str(p.get("akun") or "").strip():
             q["akun"] = str(p["akun"]).strip()
@@ -93,6 +93,17 @@ def main():
     if not a.dry:
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(final, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        # Waktu pembaruan (WIB) untuk kartu "Data terakhir diperbarui" di halaman.
+        meta_path = os.path.join(os.path.dirname(OUT), "meta.json")
+        try:
+            with open(meta_path, encoding="utf-8") as f:
+                meta = json.load(f)
+        except (OSError, ValueError):
+            meta = {}
+        meta["cuitan_updated"] = datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="seconds")
+        with open(meta_path, "w", encoding="utf-8") as f:
+            json.dump(meta, f, indent=1)
             f.write("\n")
     return 0
 
