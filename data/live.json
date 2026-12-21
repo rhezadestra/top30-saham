@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-21T16:52:32+07:00",
+ "updated": "2026-12-21T16:55:31+07:00",
  "window": {
-  "start": "2026-12-20T16:52:32+07:00",
-  "end": "2026-12-21T16:52:32+07:00",
+  "start": "2026-12-20T16:55:31+07:00",
+  "end": "2026-12-21T16:55:31+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,29 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 164
+   "items": 168
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 49
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 43,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 74
+   "items": 75
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 158,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -565,6 +571,28 @@
    ]
   },
   {
+   "id": "aeeb830981c6",
+   "title": "Pertahankan Rating Indonesia, R&I Soroti Subsidi BBM dan Danantara",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-21T15:20:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMDNKMkpyQ1RmUlZ5NEhsUjRnUU9sUGw1UHFBYmdMT0ppN0tNaHlRT3dDMkZ2YlhsMTFYanRiWW9sY01SSDJVRWEyNktxQndZTU5TYy1Id2NaVUttS1FhdTdtbDFZUWFIc0l6MGJJZzFfbHp2bm03T1NEOEhGOUs1M2FqS3hCUFpqZ1BwdW4wYjZJLV9TQUZDcXRGSWdHMzA?oc=5",
+     "title": "Pertahankan Rating Indonesia, R&I Soroti Subsidi BBM dan Danantara"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-21T16:53:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQWUVQdndVVzJrYk42cWFHRkNQNmFHLXEteGNSb0JjTjdjVk5vaU9vYmNNOFdyUFFhUEVGQi11cS1JZjRpcVkwVEQ5LVpaQkg3RUE1aVVlZERTS3FEWlBDQllCZjdjWEVlTVFyMkg1MGttZTZVbU5nN1hTaHNEOHRzY09WVlN6YUc2YlNjV1FUQTRvV2IzNDhOTEEwTUN0UU1uMjdPRGg3SDhLbk04YnowcjQyY2gza29CVF9sYW00MXdRMmxSdVY4VVJYTDI?oc=5",
+     "title": "R&I Pertahankan Rating Indonesia di BBB+, Soroti Risiko Subsidi BBM hingga Danantara"
+    }
+   ]
+  },
+  {
    "id": "10de11432a7f",
    "title": "Lunasi Utang Enam Kreditur, Grahaprima (GTRA) Rancang Private Placement 189 Juta Saham",
    "category": "Aksi korporasi",
@@ -860,6 +888,24 @@
      "time": "2026-12-21T00:48:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9pcHNJWHlIb1ZfMU1lX0s4T1FkSDRfbXI5LUZXNm8zekVpT1h5T0dFSVBwNWhsaEo3YnRqQ3dNdm1mazFpSXpIeEJCbjlJbS1XczFSd2ZkQm8?oc=5",
      "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    }
+   ]
+  },
+  {
+   "id": "263cae72686b",
+   "title": "Solusi Tunas (SUPR) dan Afiliasi Dapat Pinjaman Rp 2 Triliun dari SMBC Indonesia",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SUPR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T16:47:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbVJKYWdIYlJhQzE2TTFNb3BMMUEtNXNqR1BSaVdGYXlPYndRamt6T1VqdHpnc052ajM2UnhkVVdmeV8zOGpETUlUazdiSjA4UzZyMkhTb1VGU2NpZWhuS29QSUtOVmNYTGlWT2phaXE0V3lPLUZWaGRPaW9XZVhKYjUtM0c1RlpLcHIwcm1kMTdMcUQxdmhzcE5TY3Rpc05fQl9TcURKQk50WEItMU5qdER1QmbSAawBQVVfeXFMT0VvN2FlelZWV3J2SkkxbTBvUVBmaW5pT0ZYZ00tSThzdVZDejRDZmFqdW9sSkM3aUs5YUdKOFEzQ2Z4WDBrXzFXUFF1dVFFam9aTmxRLWw5dWFlN0ZvUmpHTWl1ZVh4MEdsQ0ROMU1xM05sclNYYW9jekZLa1N4SlVrVWxHODFKNU1xclRqSDZ6dDg5a3h0TWlHckhPX3Ayb3lQVnN3U0hBbVEwRA?oc=5",
+     "title": "Solusi Tunas (SUPR) dan Afiliasi Dapat Pinjaman Rp 2 Triliun dari SMBC Indonesia"
     }
    ]
   },
@@ -1965,6 +2011,22 @@
    ]
   },
   {
+   "id": "685669883fa8",
+   "title": "BI Rate Naik dan Asing Keluar, Yield SBN Berpotensi Bergerak Sideways",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T16:43:51+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQa3JPR1l6NUdLZ3dsc3I1dWk0dWxCZFVTTmlVQUJlUlVFZG5xeTZ4cDhLeURuMFNPT04tZXo3clJEby1rOXRwMU9DWXpTYkxVVTk2T25YRWFQbXF6UmdzY1B4Y0xzV0lCamNxa3BycEsyVWlIa2JiS1I3bldROVJXQUpMSjZwX0JKdFlTWUV5NDd1VTJQX1hLNl9hMGEzY0pvc2JUbWowY9IBnwFBVV95cUxNc29fUzQzTlU4OTZveV9TNy0zeG1UVW1SSzd5cWpXMjQ0RU81YTItSHI2RWtHal9IeVFzNUlMTms0dFFNQmM5eUVpY1AwNTR0c3Nsb21fdEwxUHlUV0FlVkxXRlNJRlNLN2c5aF9kUm45Sk5uVTVpdGMxM1N3ZHpEdXNwWUxpOUdUYUdKb0VFVEEtRzRPV2FGN0FoNDZ4SE0?oc=5",
+     "title": "BI Rate Naik dan Asing Keluar, Yield SBN Berpotensi Bergerak Sideways"
+    }
+   ]
+  },
+  {
    "id": "06e6cdf3c47a",
    "title": "Bos Danantara Minta Bank Mandiri Inovatif, Tak Terlena di Comfort Zone",
    "category": "Makro",
@@ -1993,6 +2055,22 @@
      "time": "2026-12-21T16:04:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNMkVpMUxjZlZpZ25kYXZyNmhBWlN2elg4QmZEYXRmbGcyaEIwNjM3c3pxX1ZaOU1sLVVkM2FGQS03bXktVW9kYkMyVXZsRnRiSEwxUnY5SjlGS0d4RHVteHhzVXJBSFNqSkI0cktLRlFsb3hfRV9rN0RHajVPbXJ4YmE4WW5YdzlsOTk4eFdYWG1CbmlMTWRPZnpEczBYTkRVYlBzbUpaUWxIaVdfa3BKN2pWanhXeWtQMjl3TzBIb0N0Y0k4?oc=5",
      "title": "RI-Hong Kong Resmi Implementasikan Transaksi Mata Uang Lokal, Tunjuk 36 Bank"
+    }
+   ]
+  },
+  {
+   "id": "82723c7b4bec",
+   "title": "investor aktif",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T16:01:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84R3hlTURKMkEzQkJPY0dFOWI0LS1FMG9IZ1VjaFM2dEdscjJ3MndZQXA5RXg3blU0ZTQxeWhLdE9DQ2VhN1MxcUVtZkZDbHRLZXVqN0dhRlA3LTdER2hhQ2FnYw?oc=5",
+     "title": "investor aktif"
     }
    ]
   },
@@ -2073,22 +2151,6 @@
      "time": "2026-12-21T15:30:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQbVNZYWhqU1g0ZGhQVzJrQVJXZzVtMWtlenBYOGVMRTJ6T1JHMV9raWE2MWxWNE1zR1N5ekFLbDh2ZkI2b3IxOVVTTDl5VUF2R1RoaVotc1lXSUpRb1pISWJDVWk3akF2b1BKTkxxT2lVNUtVcE9sZXBoamJIdThYbEVSTlBjWGgzRzZB?oc=5",
      "title": "Sebanyak 250 Juta Saham Migas Grup Bakrie Dilepas"
-    }
-   ]
-  },
-  {
-   "id": "aeeb830981c6",
-   "title": "Pertahankan Rating Indonesia, R&I Soroti Subsidi BBM dan Danantara",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-21T15:20:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMDNKMkpyQ1RmUlZ5NEhsUjRnUU9sUGw1UHFBYmdMT0ppN0tNaHlRT3dDMkZ2YlhsMTFYanRiWW9sY01SSDJVRWEyNktxQndZTU5TYy1Id2NaVUttS1FhdTdtbDFZUWFIc0l6MGJJZzFfbHp2bm03T1NEOEhGOUs1M2FqS3hCUFpqZ1BwdW4wYjZJLV9TQUZDcXRGSWdHMzA?oc=5",
-     "title": "Pertahankan Rating Indonesia, R&I Soroti Subsidi BBM dan Danantara"
     }
    ]
   },
