@@ -2735,6 +2735,18 @@ body:has(#view-office:not([hidden])) .mo-ag { border-radius: 12px; border: 1px s
 .mo-tip i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--mo-idle); } .mo-tip i.st-on { background: var(--mo-on); } .mo-tip i.st-wait { background: var(--mo-wait); }
 /* Partikel (canvas) */
 .mo-pt { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; transform: translateZ(0); }
+
+/* Latar futuristik Market Office: aurora statis di background stage + canvas #mo-fx (grid holografik, aliran data, interaksi) + panel kaca. Warna hanya dari token --mo-*. */
+.mo-stage { isolation: isolate;
+  background: radial-gradient(40% 46% at 12% 6%, color-mix(in srgb, var(--mo-lav) 30%, transparent), transparent 72%), radial-gradient(38% 42% at 90% 12%, color-mix(in srgb, var(--mo-mint) 22%, transparent), transparent 72%), radial-gradient(46% 40% at 50% 0%, color-mix(in srgb, var(--mo-blue) 20%, transparent), transparent 72%), radial-gradient(900px 520px at 50% 46%, color-mix(in srgb, var(--mo-blue) 8%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--mo-bg) 55%, black), color-mix(in srgb, var(--mo-bg) 88%, black) 60%, color-mix(in srgb, var(--mo-bg) 86%, var(--mo-blue)));
+  border-color: color-mix(in srgb, var(--mo-blue) 45%, var(--mo-line));
+  box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--mo-blue) 20%, transparent), 0 0 48px color-mix(in srgb, var(--mo-lav) 22%, transparent), 0 0 16px color-mix(in srgb, var(--mo-mint) 14%, transparent); }
+.mo-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; border-radius: inherit; }
+.mo-stage:not(.mo-fx-off) .mo-card { background: linear-gradient(160deg, color-mix(in srgb, var(--mo-panel) 80%, transparent), color-mix(in srgb, var(--mo-bg) 72%, transparent)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-color: color-mix(in srgb, var(--mo-lav) 45%, var(--mo-line)); box-shadow: 0 0 26px color-mix(in srgb, var(--mo-blue) 18%, transparent), inset 0 1px 0 color-mix(in srgb, white 9%, transparent), inset 0 0 26px color-mix(in srgb, var(--mo-lav) 7%, transparent); }
+html.mo-q1 .mo-stage .mo-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.mo-stage:not(.mo-fx-off) .mo-ctl button { border-color: color-mix(in srgb, var(--mo-lav) 42%, var(--mo-line)); }
+.mo-stage.mo-fx-off .mo-fx, .mo-stage.mo-fx-lite .mo-fx { display: none; }
 /* Live Feed */
 .mo-feed ul { position: relative; }
 .mo-feed li { transition: transform var(--dur-base) var(--ease-out); }
@@ -3076,6 +3088,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
   <section class="gutter mo-head"><h1>Market Office</h1><p class="mo-sub" id="mo-sub"></p></section>
   <div class="gutter mo-wrap">
     <div class="mo-stage" id="mo-stage">
+      <canvas class="mo-fx" id="mo-fx" aria-hidden="true"></canvas>
       <div class="mo-cv">
         <div class="mo-view" id="mo-view"><svg class="mo-svg" id="mo-svg" viewBox="0 10 1104 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Market Office"></svg><canvas class="mo-pt" id="mo-pt" aria-hidden="true"></canvas></div><div class="mo-tip" id="mo-tip" role="presentation"></div>
         <div class="mo-ctl" id="mo-ctl" role="group">
@@ -3083,6 +3096,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
           <button type="button" id="mo-zo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           <button type="button" id="mo-zr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
           <button type="button" id="mo-lb" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/></svg></button>
+          <button type="button" id="mo-fxb" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 15c3-7 6-7 9.5 0s6.500 7 9.500 0"/><path d="M5 5.500l.7 1.600 1.600.7-1.600.7L5 10l-.7-1.600-1.600-.7 1.600-.7zM18 3l.5 1.200 1.200.5-1.200.5L18 6.400l-.5-1.200-1.200-.5 1.200-.5z"/></svg></button>
         </div>
       </div>
       <div class="mo-side">
@@ -6303,7 +6317,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
     tod() { const h = moJkt(Date.now()).getUTCHours(), k = h >= 18 || h < 5 ? "night" : h >= 15 ? "dusk" : h < 7 ? "dawn" : "day", svg = $("mo-svg");
       ["night", "dusk", "dawn", "day"].forEach((x) => svg.classList.toggle("tod-" + x, x === k)); },
     // q1: denyut sidebar statis + debu 12; q2: loop SVG dijeda + partikel mati.
-    quality(q) { document.documentElement.classList.toggle("mo-q1", q >= 1); $("mo-svg").classList.toggle("mo-lite", q >= 2); this.start(); },
+    quality(q) { document.documentElement.classList.toggle("mo-q1", q >= 1); $("mo-svg").classList.toggle("mo-lite", q >= 2); this.start(); FlowBackdrop.start(); },
     nDust() { return AnimationClock.q >= 2 ? 0 : AnimationClock.q ? 12 : 30; },
     start() {
       const want = !moReduced() && AnimationClock.q < 2;
@@ -6330,6 +6344,154 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
       c.fillStyle = A.col.holo; const m = HologramEffect.meetOn ? 1 : 0.7;
       A.holo.forEach((p) => { const k = p.t / p.life; c.globalAlpha = m * Math.sin(k * Math.PI) * 0.8; c.beginPath(); c.arc(p.x, p.y, 1.3, 0, 6.283); c.fill(); });
       c.globalAlpha = 1;
+    },
+  };
+
+  // ===================== Latar futuristik: aurora (CSS) + grid holografik, aliran data, partikel dan efek interaktif (canvas #mo-fx) =====================
+  // Interaksi: kursor menyorot grid dan menarik partikel (garis jaring antar partikel); klik/ketuk memancarkan gelombang kejut dan kilatan data ke kantor;
+  // tiap ±7 detik satu paket data membawa judul aktivitas nyata dari Live Feed. Warna aliran mengikuti arah IHSG (data/harga.json). Tombol di kontrol denah mematikan efek.
+  const FlowBackdrop = {
+    KEY: "destranomic.mo.fx", enabled: true, run: false, cv: null, c: null, st: null, w: 0, h: 0, sh: 0, dpr: 1, rgb: null, spr: new Map(),
+    comets: [], dust: [], rip: [], acc: 0, t: 0, pktAt: 4000, pktI: 0, down: null,
+    ptr: { x: 0, y: 0, in: false }, par: { x: 0, y: 0, tx: 0, ty: 0 },
+    parse(v) { const e = document.createElement("i"); e.style.color = v; document.body.appendChild(e); const m = getComputedStyle(e).color.match(/[\d.]+/g) || [255, 255, 255]; e.remove(); return [+m[0], +m[1], +m[2]]; },
+    init() {
+      this.st = $("mo-stage"); this.cv = $("mo-fx"); if (!this.st || !this.cv) return;
+      this.c = this.cv.getContext("2d");
+      try { this.enabled = localStorage.getItem(this.KEY) !== "0"; } catch (e) { /* penyimpanan tidak tersedia */ }
+      const cs = getComputedStyle(this.st), col = (n, d) => this.parse(cs.getPropertyValue(n).trim() || d);
+      this.rgb = { blue: col("--mo-blue", "white"), mint: col("--mo-mint", "white"), lav: col("--mo-lav", "white"), cyan: col("--mo-cyan", "white"), on: col("--mo-on", "white"), red: col("--mo-red", "white"), panel: col("--mo-panel", "black"), text: col("--mo-text", "white") };
+      const st = this.st, b = $("mo-fxb");
+      if (b) { b.setAttribute("aria-pressed", String(this.enabled)); b.addEventListener("click", () => { this.enabled = !this.enabled; b.setAttribute("aria-pressed", String(this.enabled)); try { localStorage.setItem(this.KEY, this.enabled ? "1" : "0"); } catch (e) { /* abaikan */ } this.start(); }); }
+      st.addEventListener("pointermove", (e) => { const r = st.getBoundingClientRect(); this.ptr.x = e.clientX - r.left; this.ptr.y = e.clientY - r.top; this.ptr.in = e.pointerType !== "touch"; this.par.tx = (this.ptr.x / (r.width || 1) - 0.5) * 2; this.par.ty = (this.ptr.y / (r.height || 1) - 0.5) * 2; }, { passive: true });
+      st.addEventListener("pointerleave", () => { this.ptr.in = false; this.par.tx = this.par.ty = 0; }, { passive: true });
+      st.addEventListener("pointerdown", (e) => { this.down = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
+      st.addEventListener("pointerup", (e) => {
+        const d = this.down; this.down = null; if (!d || !this.run) return;
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 450 || e.target.closest(".mo-card, .mo-ctl, a, button")) return;
+        const r = st.getBoundingClientRect(); this.burst(e.clientX - r.left, e.clientY - r.top);
+      }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(() => { this.resize(); if (!this.run) this.paint(performance.now(), true); }).observe(st);
+      moRM.addEventListener("change", () => this.start());
+      this.start();
+    },
+    glow(rgb) { const k = rgb.join(","); let s = this.spr.get(k); if (s) return s; s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d").createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, "rgba(" + k + ",1)"); g.addColorStop(0.22, "rgba(" + k + ",.55)"); g.addColorStop(1, "rgba(" + k + ",0)"); const x = s.getContext("2d"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); this.spr.set(k, s); return s; },
+    resize() {
+      if (!this.st) return; this.w = this.st.clientWidth; this.h = this.st.clientHeight; const ce = this.st.querySelector(".mo-cv"); this.sh = Math.max(120, Math.min(this.h, (ce && ce.offsetHeight) || this.h)); this.dpr = Math.min(1.5, window.devicePixelRatio || 1) * (AnimationClock.q ? 0.6 : this.w > 1300 ? 0.75 : 1);
+      this.cv.width = Math.max(1, Math.round(this.w * this.dpr)); this.cv.height = Math.max(1, Math.round(this.h * this.dpr));
+      const n = this.nDust(); while (this.dust.length < n) this.dust.push(this.mkDust()); this.dust.length = n;
+      this.dust.forEach((p) => { if (p.x > this.w) p.x = Math.random() * this.w; if (p.y > this.h) p.y = Math.random() * this.h; });
+    },
+    nDust() { return AnimationClock.q ? 40 : this.w < 700 ? 50 : 90; },
+    nComet() { return AnimationClock.q ? 10 : this.w < 700 ? 14 : 30; },
+    mkDust() { const z = 0.35 + Math.random() * 0.65, a = Math.random() * 6.283, v = 0.006 + Math.random() * 0.012;
+      return { x: Math.random() * this.w, y: Math.random() * this.h, z, r: 0.7 + z * 1.4, a: 0.2 + Math.random() * 0.5, ph: Math.random() * 6.283, bx: Math.cos(a) * v, by: Math.sin(a) * v - 0.004, vx: 0, vy: 0, tone: Math.random() < 0.3 ? "mint" : "blue" }; },
+    start() {
+      if (!this.st) return;
+      this.st.classList.toggle("mo-fx-off", !this.enabled);
+      const lite = AnimationClock.q >= 2, want = this.enabled && !moReduced() && !lite;
+      this.st.classList.toggle("mo-fx-lite", lite); // perangkat berat: canvas disembunyikan sama sekali
+      this.resize();
+      if (want && !this.run) { this.run = true; AnimationClock.add(this.frame); }
+      else if (!want) { this.run = false; this.comets.length = 0; this.rip.length = 0; if (this.enabled && !lite) { this.seedStill(); this.paint(performance.now(), true); } }
+    },
+    seedStill() { for (let i = 0; i < 14; i++) { const c = this.mk(); c.t = 0.25 + Math.random() * 0.65; c.arr = true; this.comets.push(c); } },
+    sentiment() { const d = typeof MO !== "undefined" && MO.D && MO.D.px && MO.D.px.ihsg; return d && typeof d.pct === "number" ? d.pct : 0; },
+    pick() { const R = this.rgb, pct = this.sentiment(), r = Math.random(); if (pct > 0 && r < 0.2) return R.on; if (pct < 0 && r < 0.2) return R.red; const a = [R.mint, R.blue, R.lav, R.cyan, R.blue]; return a[(Math.random() * a.length) | 0]; },
+    mk(o = {}) {
+      const w = this.w, h = this.sh, from = o.x != null ? [o.x, o.y] : [Math.random() < 0.5 ? -20 : w + 20, Math.random() * h * 0.95];
+      const tx = w * 0.5 + (Math.random() - 0.5) * w * 0.2, ty = h * 0.5 + (Math.random() - 0.5) * h * 0.28, dx = from[0] < tx ? 1 : -1;
+      const p1 = [from[0] + dx * w * (0.1 + Math.random() * 0.2), from[1] + (Math.random() - 0.5) * h * 0.8], p2 = [tx - dx * w * 0.12, ty + (Math.random() - 0.5) * h * 0.4];
+      const sp = 1 + Math.min(1, Math.abs(this.sentiment()) / 2) * 0.5;
+      return { p: [from, p1, p2, [tx, ty]], t: 0, v: (1.5e-4 + Math.random() * 2.4e-4) * sp * (o.fast || 1), tail: 0.16 + Math.random() * 0.26, rgb: o.rgb || this.pick(), s: 1 + Math.random() * 0.9, lab: o.lab || null, arr: false };
+    },
+    at(p, t) { const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0], a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]]; },
+    ring(x, y, rgb, max, life, dl) { this.rip.push({ x, y, rgb, max, life, t: -(dl || 0) }); },
+    burst(x, y) {
+      this.ring(x, y, this.rgb.cyan, Math.min(this.w, 520) * 0.5, 1500); this.ring(x, y, this.rgb.lav, Math.min(this.w, 520) * 0.34, 1200, 160);
+      for (let i = 0; i < 9; i++) { const c = this.mk({ x, y, fast: 2.2 }); c.v *= 0.8 + Math.random() * 0.6; this.comets.push(c); }
+    },
+    step(dt) {
+      this.t += dt; const P = this.par; P.x += (P.tx - P.x) * Math.min(1, dt / 220); P.y += (P.ty - P.y) * Math.min(1, dt / 220);
+      // komet: lahir terus-menerus sampai jumlah target; paket berlabel dari Live Feed
+      const max = this.nComet(); let n = 0; this.comets.forEach((c) => { if (!c.burst) n++; });
+      if (n < max && Math.random() < dt / 160) this.comets.push(this.mk());
+      if (this.t > this.pktAt) { this.pktAt = this.t + 6500 + Math.random() * 2500; let F = []; try { F = moFeedItems(); } catch (e) { /* feed belum siap */ }
+        if (F.length) { const e = F[this.pktI++ % F.length], c = this.mk({ lab: e.tx, fast: 0.8, rgb: this.rgb.mint }); c.s = 1.9; c.tail = 0.3; this.comets.push(c); } }
+      this.comets = this.comets.filter((c) => { c.t += c.v * dt; if (!c.arr && c.t >= 1) { c.arr = true; const e = c.p[3]; this.ring(e[0], e[1], c.rgb, c.lab ? 64 : 38, c.lab ? 1100 : 800); } return c.t < 1 + c.tail; });
+      this.rip = this.rip.filter((r) => (r.t += dt) < r.life);
+      // partikel: hanyut, tertarik ke kursor, terdorong gelombang kejut
+      const pt = this.ptr;
+      this.dust.forEach((p) => {
+        if (pt.in) { const dx = pt.x - p.x, dy = pt.y - p.y, d = Math.hypot(dx, dy); if (d < 170 && d > 1) { const f = (1 - d / 170) * 0.00006 * dt; p.vx += dx / d * f * 60; p.vy += dy / d * f * 60; } }
+        this.rip.forEach((r) => { if (r.t < 0) return; const k = r.t / r.life, rad = r.max * (1 - (1 - k) * (1 - k)), dx = p.x - r.x, dy = (p.y - r.y) / 0.42, d = Math.hypot(dx, dy); if (Math.abs(d - rad) < 28 && d > 1) { p.vx += dx / d * 0.012 * (1 - k); p.vy += dy / d * 0.012 * (1 - k); } });
+        p.vx = p.bx + (p.vx - p.bx) * 0.97; p.vy = p.by + (p.vy - p.by) * 0.97; p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.x < -10) p.x = this.w + 10; else if (p.x > this.w + 10) p.x = -10; if (p.y < -10) p.y = this.h + 10; else if (p.y > this.h + 10) p.y = -10;
+      });
+    },
+    frame: (dt, now) => { const F = FlowBackdrop; if (!F.run) return false; if (F.w < 10) return; F.acc += dt; if (F.acc < 30) return; const d = Math.min(F.acc, 100); F.acc = 0; F.step(d); F.paint(now, false); },
+    grid(c, mul, still) {
+      const w = this.w, h = this.h, hz = this.sh * 0.6, vx = w / 2 + this.par.x * 26, sp = w / 12.2, R = this.rgb.cyan, k = R.join(",");
+      const g = c.createLinearGradient(0, hz, 0, h); g.addColorStop(0, "rgba(" + k + "," + 0.55 * mul + ")"); g.addColorStop(1, "rgba(" + this.rgb.blue.join(",") + "," + 0.14 * mul + ")");
+      c.strokeStyle = g; c.lineWidth = 1; c.beginPath();
+      for (let i = -32; i <= 32; i++) { c.moveTo(vx + i * sp * 0.093, hz); c.lineTo(w / 2 + i * sp - this.par.x * 10, h); }
+      c.stroke();
+      const ph = still ? 0.35 : (this.t / 9000) % 1;
+      for (let j = 0; j < 17; j++) { const t = (j + ph) / 16; if (t > 1 || t <= 0) continue; const y = hz + (h - hz) * Math.pow(t, 2.1); c.strokeStyle = "rgba(" + k + "," + (0.10 + 0.5 * t) * mul + ")"; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+    },
+    paint(now, still) {
+      const c = this.c, w = this.w, h = this.h, d = this.dpr; if (!c || w < 10) return;
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); if (!this.enabled) return;
+      const R = this.rgb, hz = this.sh * 0.6, P = this.par, pt = this.ptr, rg = (rgb, a) => "rgba(" + rgb.join(",") + "," + a + ")";
+      c.globalCompositeOperation = "lighter";
+      // cakrawala bercahaya + grid lantai + pulsa pindai
+      const hg = c.createLinearGradient(0, hz - 70, 0, hz + 50); hg.addColorStop(0, rg(R.cyan, 0)); hg.addColorStop(0.62, rg(R.cyan, 0.2)); hg.addColorStop(1, rg(R.cyan, 0)); c.fillStyle = hg; c.fillRect(0, hz - 70, w, 120);
+      this.grid(c, 1, still);
+      if (!still) { const s = (this.t / 6500) % 1, y = hz + (h - hz) * Math.pow(s, 2.1), sg = c.createLinearGradient(0, 0, w, 0); sg.addColorStop(0, rg(R.cyan, 0)); sg.addColorStop(0.5, rg(R.cyan, 0.85 * (1 - s))); sg.addColorStop(1, rg(R.cyan, 0));
+        c.strokeStyle = sg; c.lineWidth = 1.2 + 2 * s; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+      // sorot kursor: area grid di sekitar kursor menyala
+      if (pt.in && !still) {
+        const sg = c.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 210); sg.addColorStop(0, rg(R.cyan, 0.16)); sg.addColorStop(1, rg(R.cyan, 0)); c.fillStyle = sg; c.fillRect(pt.x - 210, pt.y - 210, 420, 420);
+        [200, 135, 75].forEach((r) => { c.save(); c.beginPath(); c.arc(pt.x, pt.y, r, 0, 6.283); c.clip(); this.grid(c, 0.5, false); c.restore(); });
+      }
+      // partikel + jaring di dekat kursor
+      const near = [];
+      this.dust.forEach((p) => {
+        const x = p.x + P.x * 18 * p.z, y = p.y + P.y * 12 * p.z, tw = still ? 1 : 0.65 + 0.35 * Math.sin(now / 1100 + p.ph); let a = p.a * tw, r = p.r;
+        if (pt.in && !still) { const dd = Math.hypot(pt.x - x, pt.y - y); if (dd < 150) { a = Math.min(1, a + (1 - dd / 150) * 0.7); r *= 1 + (1 - dd / 150) * 0.8; if (dd < 120) near.push([x, y]); } }
+        c.fillStyle = rg(p.tone === "mint" ? R.mint : R.blue, a); c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+      });
+      if (near.length > 1 && AnimationClock.q < 1) { c.lineWidth = 0.8; for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) { const dd = Math.hypot(near[i][0] - near[j][0], near[i][1] - near[j][1]); if (dd < 78) { c.strokeStyle = rg(R.cyan, (1 - dd / 78) * 0.5); c.beginPath(); c.moveTo(near[i][0], near[i][1]); c.lineTo(near[j][0], near[j][1]); c.stroke(); } } }
+      // aliran data: komet dengan ekor
+      const ox = P.x * 8, oy = P.y * 5;
+      this.comets.forEach((m) => {
+        const spr = this.glow(m.rgb), N = 22, head = Math.min(1, m.t);
+        for (let k = 0; k < N; k++) { const t = m.t - m.tail * k / N; if (t < 0 || t > 1) continue; const q = this.at(m.p, t), f = 1 - k / N, sz = (k === 0 ? 26 : 6 + 14 * f * f) * m.s; c.globalAlpha = k === 0 ? 1 : 0.8 * f * f; c.drawImage(spr, q[0] + ox - sz / 2, q[1] + oy - sz / 2, sz, sz); }
+        if (head > 0 && head < 1) { const q = this.at(m.p, head); c.globalAlpha = 0.95; c.fillStyle = rg(R.text, 1); c.beginPath(); c.arc(q[0] + ox, q[1] + oy, 1.5 * m.s, 0, 6.283); c.fill(); }
+        if (m.lab && m.t > 0.06 && m.t < 1) { const q = this.at(m.p, head); this.chip(c, q[0] + ox + 14, q[1] + oy - 22, m.lab, m.rgb, Math.min(1, (m.t - 0.06) * 14, (1 - m.t) * 8)); }
+      });
+      c.globalAlpha = 1;
+      // gelombang pada bidang lantai
+      this.rip.forEach((r) => { if (r.t < 0) return; const k = r.t / r.life, rad = r.max * (1 - (1 - k) * (1 - k)); c.strokeStyle = rg(r.rgb, 0.75 * (1 - k)); c.lineWidth = 2.2 * (1 - k) + 0.6; c.beginPath(); c.ellipse(r.x, r.y, rad, rad * 0.42, 0, 0, 6.283); c.stroke(); });
+      c.globalCompositeOperation = "source-over";
+      this.hud(c, now, still);
+    },
+    chip(c, x, y, text, rgb, a) {
+      c.save(); c.globalCompositeOperation = "source-over"; c.globalAlpha = Math.max(0, a); c.font = "600 11px ui-monospace, Menlo, monospace"; const t = text.length > 44 ? text.slice(0, 43) + "…" : text, tw = c.measureText(t).width + 22;
+      const pn = this.rgb.panel; c.fillStyle = "rgba(" + pn.join(",") + ",.82)"; c.strokeStyle = "rgba(" + rgb.join(",") + ",.8)"; c.lineWidth = 1; c.beginPath(); if (c.roundRect) c.roundRect(x, y - 13, tw, 22, 11); else c.rect(x, y - 13, tw, 22); c.fill(); c.stroke();
+      c.fillStyle = "rgba(" + rgb.join(",") + ",1)"; c.beginPath(); c.arc(x + 11, y - 2, 2.6, 0, 6.283); c.fill(); c.fillStyle = "rgba(235,242,252,.95)"; c.textBaseline = "middle"; c.fillText(t, x + 20, y - 1.5); c.restore();
+    },
+    hud(c, now, still) {
+      const w = this.w, h = this.h, R = this.rgb.cyan, k = R.join(","), m = 14, L = 26;
+      c.save(); c.strokeStyle = "rgba(" + k + ",.7)"; c.lineWidth = 1.6; c.beginPath();
+      [[m, m, 1, 1], [w - m, m, -1, 1], [m, h - m, 1, -1], [w - m, h - m, -1, -1]].forEach(([x, y, sx, sy]) => { c.moveTo(x, y + sy * L); c.lineTo(x, y); c.lineTo(x + sx * L, y); }); c.stroke();
+      const x0 = 60, x1 = w - 60, hl = still ? -999 : (this.t / 18) % (w + 200) - 100;
+      c.lineWidth = 1; c.beginPath(); c.strokeStyle = "rgba(" + k + ",.3)"; for (let x = x0; x <= x1; x += 12) { const L2 = (x - x0) % 60 === 0 ? 8 : 4; c.moveTo(x + 0.5, m + 3); c.lineTo(x + 0.5, m + 3 + L2); } c.stroke();
+      if (!still) { c.beginPath(); c.strokeStyle = "rgba(" + k + ",.95)"; for (let x = x0; x <= x1; x += 12) { if (x < hl || x > hl + 140) continue; const L2 = (x - x0) % 60 === 0 ? 8 : 4; c.moveTo(x + 0.5, m + 3); c.lineTo(x + 0.5, m + 3 + L2 + 2); } c.stroke(); }
+      c.font = "700 10px ui-monospace, Menlo, monospace"; c.textBaseline = "alphabetic"; c.fillStyle = "rgba(" + k + ",.8)"; c.fillText("DATA FLOW", m + 6, m + 24);
+      for (let i = 0; i < 3; i++) { c.fillStyle = "rgba(" + k + "," + (still ? 0.6 : 0.25 + 0.7 * Math.max(0, Math.sin(now / 260 - i * 0.9))) + ")"; c.fillText("▸", m + 72 + i * 9, m + 24); }
+      c.textAlign = "right"; c.fillStyle = "rgba(" + k + ",.8)"; c.fillText("MARKET OFFICE", w - m - 6, m + 24); c.restore();
     },
   };
 
@@ -6783,7 +6945,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
     $("mo-sub").textContent = moT("Kantor virtual multi-agen · status dari data terbaru tiap halaman", "Multi-agent virtual office · status from each page's latest data");
     $("mo-foot").textContent = moT("Ilustrasi status agen. Bukan nasihat investasi.", "Illustration of agent status. Not investment advice.");
     $("mo-svg").setAttribute("aria-label", moT("Denah Market Office: tujuh ruangan dan enam agen", "Market Office floor plan: seven rooms and six agents"));
-    [["mo-zi", "Perbesar", "Zoom in"], ["mo-zo", "Perkecil", "Zoom out"], ["mo-zr", "Atur ulang tampilan", "Reset view"], ["mo-lb", "Tampilkan label", "Show labels"]].forEach(([id, a, b]) => { const e = $(id); e.setAttribute("aria-label", moT(a, b)); e.title = moT(a, b); });
+    [["mo-zi", "Perbesar", "Zoom in"], ["mo-zo", "Perkecil", "Zoom out"], ["mo-zr", "Atur ulang tampilan", "Reset view"], ["mo-lb", "Tampilkan label", "Show labels"], ["mo-fxb", "Efek latar bergerak", "Animated background"]].forEach(([id, a, b]) => { const e = $(id); e.setAttribute("aria-label", moT(a, b)); e.title = moT(a, b); });
     $("mo-ctl").setAttribute("aria-label", moT("Kontrol denah", "Floor plan controls"));
     moFgSync(); moIhsgSync(); moFeedPaint(); moAgPaint(A); if (AgentMotion.grid) AgentMotion.setStatus(A);
     document.querySelectorAll(".tabbar .tb").forEach((b) => { const a = A.find((x) => x.k === b.dataset.view), sub = b.querySelector(".tb-sub"), dot = b.querySelector(".tb-dot"); if (!a || !sub) return;
@@ -6871,7 +7033,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
     $("mo-fg").addEventListener("click", () => moNav("research"));
     $("mo-feed").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) moNav(b.dataset.go); });
     matchMedia("(min-width: 1024px)").addEventListener("change", () => { MO.vb0 = moBaseVB(); const c = CameraController.full(); CameraController.set(c.cx, c.cy, 1); AmbientEffects.seed(); });
-    AmbientEffects.init(); AgentMotion.init();
+    AmbientEffects.init(); AgentMotion.init(); FlowBackdrop.init();
   }
   function moShow() {
     moBuild(); moRender(); AnimationClock.sync();
