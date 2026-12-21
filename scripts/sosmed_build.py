@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Validasi dan tulis data cuitan Orbit Pasar (data/sosmed/cuitan.json).
+
+Masukan (--in): berkas JSON berisi daftar cuitan yang sudah dinilai, tiap item:
+  id (string angka, ID cuitan X), url, topic, region ("Indonesia"|"Global"), emotion, tone (-1|0|1),
+  summary (ringkasan buatan sendiri, bukan salinan), likes, reposts, replies, akun (boleh kosong/tidak ada).
+Skrip mengisi posted (tanggal WIB dari ID cuitan, bukan dari tebakan), captured (hari ini), membuang duplikat,
+cuitan di luar jendela 7 hari (hari ini dan 6 hari sebelumnya), dan membatasi 12 cuitan per tema (interaksi tertinggi).
+Bila hasil tidak lolos pemeriksaan, berkas lama tidak diubah dan skrip keluar dengan kode 1.
+
+Pakai: python3 scripts/sosmed_build.py --in /tmp/judged.json [--dry]
+"""
+import argparse
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "sosmed", "cuitan.json")
+WIB = timezone(timedelta(hours=7))
+TOPICS = {
+    "Jual asing & panik": "Indonesia",
+    "Rupiah & arus modal": "Indonesia",
+    "Rebound & beli murah": "Indonesia",
+    "Gelembung AI": "Global",
+    "Fed & suku bunga": "Global",
+    "Geopolitik & minyak": "Global",
+}
+PER_TOPIC = 12
+MIN_TOPICS = 4
+
+
+def snowflake_date(i):
+    ms = (int(i) >> 22) + 1288834974657
+    return datetime.fromtimestamp(ms / 1000, WIB).strftime("%Y-%m-%d")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in", dest="src", required=True)
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+    raw = json.load(open(a.src, encoding="utf-8"))
+    today = datetime.now(WIB).date()
+    lo = (today - timedelta(days=6)).strftime("%Y-%m-%d")
+    hi = today.strftime("%Y-%m-%d")
+    seen, rows, drop = set(), [], []
+    for p in raw:
+        pid = str(p.get("id", ""))
+        why = None
+        if not re.fullmatch(r"\d{15,20}", pid):
+            why = "id bukan angka ID cuitan"
+        elif pid in seen:
+            why = "duplikat"
+        elif p.get("topic") not in TOPICS:
+            why = "tema tidak dikenal"
+        elif p.get("region") != TOPICS.get(p.get("topic")):
+            why = "wilayah tidak cocok dengan tema"
+        elif p.get("tone") not in (-1, 0, 1):
+            why = "nada harus -1, 0, atau 1"
+        elif not str(p.get("summary", "")).strip() or not str(p.get("emotion", "")).strip():
+            why = "ringkasan atau emosi kosong"
+        elif not re.fullmatch(rf"https://x\.com/[A-Za-z0-9_]+/status/{pid}|https://x\.com/i/status/{pid}", str(p.get("url", ""))):
+            why = "url tidak cocok dengan id"
+        elif not all(isinstance(p.get(k), int) and p[k] >= 0 for k in ("likes", "reposts", "replies")):
+            why = "angka interaksi tidak valid"
+        if why is None:
+            d = snowflake_date(pid)
+            if not (lo <= d <= hi):
+                why = f"tanggal {d} di luar jendela 7 hari {lo}..{hi}"
+        if why:
+            drop.append((pid, why))
+            continue
+        seen.add(pid)
+        q = {k: p[k] for k in ("id", "url", "topic", "region", "emotion", "tone", "summary")}
+        q.update(posted=d, likes=p["likes"], reposts=p["reposts"], replies=p["replies"], captured=hi)
+        if str(p.get("akun") or "").strip():
+            q["akun"] = str(p["akun"]).strip()
+        rows.append(q)
+    eng = lambda r: r["likes"] + r["reposts"] + r["replies"]
+    final = []
+    for t in TOPICS:
+        final += sorted([r for r in rows if r["topic"] == t], key=eng, reverse=True)[:PER_TOPIC]
+    got = {r["topic"] for r in final}
+    for pid, why in drop:
+        print("dibuang", pid, why, file=sys.stderr)
+    if len(got) < MIN_TOPICS:
+        print(f"GAGAL: hanya {len(got)} tema berisi cuitan (minimal {MIN_TOPICS}); berkas lama tidak diubah", file=sys.stderr)
+        return 1
+    print({t: sum(1 for r in final if r["topic"] == t) for t in TOPICS}, "total", len(final))
+    if not a.dry:
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump(final, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

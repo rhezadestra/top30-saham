@@ -1,0 +1,26 @@
+name: Data pasar Orbit Pasar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 22 * * *"   # 05.30 WIB tiap hari, sebelum tugas cuitan jam 06.00 WIB
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_sosmed_pasar.py"
+      - ".github/workflows/sosmed.yml"
+permissions:
+  contents: write
+concurrency:
+  group: sosmed
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_sosmed_pasar.py
+      - run: |
+          git config user.name "top30-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sosmed/pasar.json
+          git diff --cached --quiet || { git commit -q -m "Orbit Pasar: data pasar harian"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done; }
