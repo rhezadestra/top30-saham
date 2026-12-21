@@ -2965,12 +2965,77 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
 }
 @media (max-width: 560px) {
   .op-card { padding: 18px 16px; }
-  .op-week { display: none; }
   .op-scrub { gap: 8px; padding: 10px; }
   .op-day { min-width: 28px; font-size: 10.5px; }
   .op-drow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .op-kpi .v { font-size: 26px; }
   .op-posts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Dua ukuran. Desktop: layar lebar (>=1100px). HP: <=560px (juga saat tombol "Mobile view" di header aktif, karena aturan lebar ikut dihitung ulang). ===== */
+.op-hero-grid { display: block; }
+.op-bmore, .op-nm, .op-sortm, .op-cards, .op-showmore { display: none; }
+.op-pc { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: rgba(255,255,255,.02); min-width: 0; }
+.op-pc .top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.op-pc .acc { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--blue); overflow-wrap: anywhere; }
+.op-pc .acc.ind { color: var(--dim); font-family: inherit; font-style: italic; }
+.op-pc p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
+.op-nm, .op-bmore { border: 0; background: none; color: var(--blue); font: 600 13px/1 inherit; font-family: inherit; padding: 8px 0; cursor: pointer; }
+
+@media (min-width: 1100px) {
+  .op-in { gap: 26px; padding-top: 26px; }
+  .op-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: end; }
+  .op-hero-grid .op-banner { margin-bottom: 6px; }
+  .op-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .op-orbit-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
+  .op-panel { position: sticky; top: 84px; max-height: calc(100vh - 108px); overflow: auto; }
+  .op-posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .op-card { padding: 28px; }
+}
+
+@media (max-width: 560px) {
+  .op { font-size: 14.5px; }
+  .op-in { gap: 14px; padding-top: 12px; padding-bottom: 96px; }
+  .op-top { margin-bottom: 16px; }
+  .op-h1 { font-size: 34px; margin-bottom: 8px; }
+  .op-lede { font-size: 15px; }
+  .op-hero-grid { gap: 14px; }
+  .op-banner { font-size: 13px; padding: 10px 14px; margin-top: 14px; }
+  .op-banner .op-more { display: none; }
+  .op-banner.open .op-more { display: inline; }
+  .op-bmore { display: inline; padding: 4px 0 4px 4px; }
+  .op-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .op-kpi { padding: 14px 12px; }
+  .op-kpi:nth-child(n+3) { grid-column: 1 / -1; }
+  .op-kpi .v { font-size: 22px; margin: 4px 0; }
+  .op-kpi .v.txt { font-size: 17px; }
+  .op-kpi .s { font-size: 11.5px; line-height: 1.45; }
+  .op-card { padding: 16px 14px; border-radius: 14px; }
+  .op-h2 { font-size: 19px; }
+  .op-note { font-size: 13px; margin: 6px 0 2px; }
+  .op-note:not(.open) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .op-nm { display: inline-block; margin: 0 0 8px; }
+  .op-head { align-items: center; }
+  .op-ghost { padding: 9px 12px; font-size: 12.5px; min-height: 40px; }
+  .op-orbit-grid { gap: 14px; }
+  .op-panel { padding: 14px; }
+  .op-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -14px 14px; padding: 2px 14px 6px; scrollbar-width: none; }
+  .op-chips::-webkit-scrollbar { display: none; }
+  .op-chip { flex: none; padding: 9px 14px; min-height: 40px; scroll-snap-align: start; }
+  .op-scrub { flex-wrap: wrap; row-gap: 8px; }
+  .op-week { display: inline-flex; margin-right: auto; }
+  .op-track { flex: 1 0 100%; order: 3; }
+  .op-day { min-height: 48px; }
+  .op-ritem { padding: 12px; }
+  .op-posts { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; margin: 0 -14px; padding: 2px 14px 10px; scrollbar-width: none; }
+  .op-posts::-webkit-scrollbar { display: none; }
+  .op-post { flex: 0 0 84%; scroll-snap-align: center; }
+  .op-tablewrap { display: none; }
+  .op-cards { display: flex; flex-direction: column; gap: 10px; }
+  .op-sortm { display: block; flex: 1 1 100%; border: 1px solid var(--line); background: #151e2a; color: var(--fg); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; }
+  .op-search { max-width: none; flex: 1 1 100%; min-height: 44px; }
+  .op-showmore { display: inline-flex; justify-content: center; width: 100%; margin-top: 10px; min-height: 44px; }
+  .op-showmore[hidden] { display: none; }
 }
 /* OP-CSS-END */
 </style>
@@ -9290,9 +9355,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         '<div class="op-top"><nav class="op-nav" aria-label="Bagian Orbit Pasar">' +
           ["orbit:Orbit", "radar:Radar", "cuitan:Cuitan", "pasar:Pasar"].map((s, i) => { const [k, l] = s.split(":"); return '<button type="button" data-go="' + k + '" aria-current="' + (i === 0) + '">' + l + "</button>"; }).join("") +
         '</nav><span class="op-badge" id="op-badge"><i aria-hidden="true"></i>Memuat…</span></div>' +
-        '<p class="op-eyebrow">Psikologi pasar · cuitan X</p><h1 class="op-h1">Orbit Pasar</h1>' +
-        '<p class="op-lede" id="op-lede">' + SKL("90%") + '<span class="op-sk" style="width:60%;margin-top:8px"></span></p></section>' +
-      '<div class="op-banner op-r" style="--i:1"><b>Data nyata, tetapi sampel.</b> Isinya cuitan X dengan interaksi tertinggi yang dicatat dari pencarian “Top” per tema untuk satu minggu terakhir di akun X milik pengguna, bukan total volume percakapan. Nada tiap cuitan adalah penilaian Claude (menekan, netral, atau optimis), bukan hasil model terlatih. Angka bot, akun unik, dan jumlah mention sengaja tidak ada, begitu pula data Threads, karena butuh akses API yang belum tersedia. Indeks dan kurs pasar berasal dari pemberitaan penutupan bursa.</div>' +
+        '<div class="op-hero-grid"><div class="op-hero-txt"><p class="op-eyebrow">Psikologi pasar · cuitan X</p><h1 class="op-h1">Orbit Pasar</h1>' +
+        '<p class="op-lede" id="op-lede">' + SKL("90%") + '<span class="op-sk" style="width:60%;margin-top:8px"></span></p></div>' +
+      '<div class="op-banner"><b>Data nyata, tetapi sampel.</b> <span class="op-more">Isinya cuitan X dengan interaksi tertinggi yang dicatat dari pencarian “Top” per tema untuk satu minggu terakhir di akun X milik pengguna, bukan total volume percakapan. Nada tiap cuitan adalah penilaian Claude (menekan, netral, atau optimis), bukan hasil model terlatih. Angka bot, akun unik, dan jumlah mention sengaja tidak ada, begitu pula data Threads, karena butuh akses API yang belum tersedia. Indeks dan kurs pasar berasal dari pemberitaan penutupan bursa.</span> <button class="op-bmore" type="button" aria-expanded="false">Selengkapnya</button></div></div></section>' +
       '<div class="op-kpis op-r" id="op-kpis" style="--i:2">' + Array.from({ length: 5 }, () => '<div class="op-kpi">' + SKL("50%") + '<span class="op-sk" style="height:30px;margin:10px 0;width:70%"></span>' + SKL("85%") + "</div>").join("") + "</div>" +
       '<section class="op-card op-space op-r" id="op-orbit" style="--i:3" aria-labelledby="op-orbit-h">' +
         '<div class="op-head"><div><p class="op-eyebrow">Peta orbit</p><h2 class="op-h2" id="op-orbit-h">Tata surya sentimen</h2></div>' +
@@ -9366,29 +9431,36 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   // Tabel semua cuitan: cari + urutkan kolom angka/tanggal.
   function renderTable() {
     const host = document.getElementById("op-table");
-    host.innerHTML = '<div class="op-tools"><input class="op-search" type="search" id="op-q" placeholder="Cari ringkasan, akun, atau tema" aria-label="Cari cuitan"><span class="op-count" id="op-cnt"></span></div>' +
+    host.innerHTML = '<div class="op-tools"><input class="op-search" type="search" id="op-q" placeholder="Cari ringkasan, akun, atau tema" aria-label="Cari cuitan"><select class="op-sortm" id="op-sm" aria-label="Urutkan cuitan"><option value="">Urutan tema</option><option value="engagement:-1">Interaksi tertinggi</option><option value="posted:-1">Terbaru</option><option value="tone:1">Nada paling menekan</option><option value="tone:-1">Nada paling optimis</option><option value="amp:-1">Repost per 100 suka tertinggi</option></select><span class="op-count" id="op-cnt"></span></div>' +
       '<div class="op-tablewrap" tabindex="0" aria-label="Tabel semua cuitan"><table class="op-table"><thead><tr>' +
       [["akun", "Akun"], ["summary", "Ringkasan"], ["topic", "Tema"], ["posted", "Tanggal", 1], ["tone", "Nada", 1], ["likes", "Suka", 1, 1], ["reposts", "Repost", 1, 1], ["replies", "Balasan", 1, 1], ["amp", "Repost per 100 suka", 1, 1], ["url", "Tautan"]]
         .map(([k, l, s, r]) => '<th scope="col"' + (r ? ' class="r"' : "") + (s ? ' data-k="' + k + '" aria-sort="none"><button type="button">' + l + "</button>" : ">" + l) + "</th>").join("") +
-      "</tr></thead><tbody></tbody></table></div>";
-    let sortK = null, dir = -1;
+      '</tr></thead><tbody></tbody></table></div><div class="op-cards" id="op-cards"></div><button class="op-ghost op-showmore" type="button" id="op-showmore" hidden></button>';
+    let sortK = null, dir = -1, shown = 15;
+    const cards = host.querySelector("#op-cards"), moreBtn = host.querySelector("#op-showmore"), sm = host.querySelector("#op-sm");
+    const syncSort = () => { host.querySelectorAll("th[data-k]").forEach((x) => x.setAttribute("aria-sort", x.dataset.k === sortK ? (dir === 1 ? "ascending" : "descending") : "none")); const v = sortK ? sortK + ":" + dir : ""; sm.value = [...sm.options].some((o) => o.value === v) ? v : ""; };
     const body = host.querySelector("tbody");
+    const card = (p) => '<article class="op-pc"><div class="top">' + tchip(p.topic) + tone(p.tone) + '<span class="acc' + (p.akun ? "" : " ind") + '">' + accName(p) + "</span></div><p>" + esc(p.summary) + '</p><div class="op-stats"><span>' + esc(fShort(p.posted)) + "</span><span>Suka <b>" + fInt(p.likes) + "</b></span><span>Repost <b>" + fInt(p.reposts) + "</b></span><span>Balasan <b>" + fInt(p.replies) + '</b></span><span>Per 100 suka <b class="' + (p.amp >= AMP ? "hot" : "") + '">' + fInt(p.amp) + "</b></span></div>" + link(p) + "</article>";
     const draw = () => {
       const q = host.querySelector("#op-q").value.trim().toLowerCase();
       let rows = D.post_rows.filter((p) => !q || [p.akun, p.summary, p.topic].join(" ").toLowerCase().includes(q));
       if (sortK) rows = rows.slice().sort((a, b) => (a[sortK] < b[sortK] ? -1 : a[sortK] > b[sortK] ? 1 : 0) * dir || b.engagement - a.engagement);
       host.querySelector("#op-cnt").textContent = rows.length + " dari " + D.post_rows.length + " cuitan";
+      cards.innerHTML = rows.length ? rows.slice(0, shown).map(card).join("") : '<p class="op-fail">Tidak ada cuitan yang cocok.</p>';
+      moreBtn.hidden = rows.length <= shown; moreBtn.textContent = "Tampilkan " + Math.min(15, rows.length - shown) + " lagi (sisa " + (rows.length - shown) + ")";
       body.innerHTML = rows.length ? rows.map((p) => "<tr><td class=\"acc" + (p.akun ? "" : " ind") + "\">" + accName(p) + '</td><td class="sum">' + esc(p.summary) + "</td><td>" + tchip(p.topic) + '</td><td style="white-space:nowrap">' + esc(fShort(p.posted)) + "</td><td>" + tone(p.tone) +
         '</td><td class="r">' + fInt(p.likes) + '</td><td class="r">' + fInt(p.reposts) + '</td><td class="r">' + fInt(p.replies) + '</td><td class="r' + (p.amp >= AMP ? " hot" : "") + '">' + fInt(p.amp) + "</td><td>" +
         (safeUrl(p.url) ? '<a class="op-link" style="margin:0" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">Buka</a>' : "—") + "</td></tr>").join("")
         : '<tr><td colspan="10" style="color:var(--dim)">Tidak ada cuitan yang cocok.</td></tr>';
     };
-    host.querySelector("#op-q").addEventListener("input", draw);
+    host.querySelector("#op-q").addEventListener("input", () => { shown = 15; draw(); });
+    moreBtn.addEventListener("click", () => { shown += 15; draw(); });
+    sm.addEventListener("change", () => { const [k, d] = sm.value ? sm.value.split(":") : [null, -1]; sortK = k; dir = +d; shown = 15; syncSort(); draw(); });
     host.querySelector("thead").addEventListener("click", (e) => {
       const th = e.target.closest("th[data-k]"); if (!th) return;
       const k = th.dataset.k;
       if (sortK === k) { if (dir === -1) dir = 1; else { sortK = null; } } else { sortK = k; dir = -1; }
-      host.querySelectorAll("th[data-k]").forEach((x) => x.setAttribute("aria-sort", x.dataset.k === sortK ? (dir === 1 ? "ascending" : "descending") : "none"));
+      shown = 15; syncSort();
       draw();
     });
     draw();
@@ -9398,7 +9470,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   function renderOrbit() {
     const host = document.getElementById("op-orbit-svg"); host.innerHTML = "";
     const W = Math.max(300, host.clientWidth), mob = W < 560;
-    const H = mob ? W * 0.98 : Math.min(580, W * 0.7, Math.max(380, 2 * (W / 2 - 96) * 0.5 + 130));
+    const H = mob ? Math.max(300, W * 0.84) : Math.min(580, W * 0.7, Math.max(380, 2 * (W / 2 - 96) * 0.5 + 130));
     const SQ = mob ? 0.66 : 0.5, sunR = mob ? 32 : 44, cx = W / 2, cy = H / 2;
     // Orbit terdalam sedikit di luar matahari agar planet paling menekan tidak menutupi matahari.
     const rMin = Math.max(sunR + (mob ? 30 : 46), (sunR + (mob ? 8 : 12)) / SQ), maxR = Math.max(rMin + 20, Math.min(W / 2 - (mob ? 46 : 96), (H / 2 - 44) / SQ));
@@ -9749,6 +9821,17 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     host.appendChild(svg.node());
   }
 
+  // ---------- Tampilan HP: catatan dan banner bisa dilipat ----------
+  function wireMobile() {
+    root.querySelectorAll(".op-note").forEach((n) => { const b = document.createElement("button"); b.type = "button"; b.className = "op-nm"; b.setAttribute("aria-expanded", "false"); b.textContent = "Selengkapnya"; n.after(b); });
+    root.addEventListener("click", (e) => {
+      const nm = e.target.closest(".op-nm");
+      if (nm) { const o = nm.previousElementSibling.classList.toggle("open"); nm.textContent = o ? "Ringkas" : "Selengkapnya"; nm.setAttribute("aria-expanded", String(o)); return; }
+      const bm = e.target.closest(".op-bmore");
+      if (bm) { const o = bm.closest(".op-banner").classList.toggle("open"); bm.textContent = o ? "Ringkas" : "Selengkapnya"; bm.setAttribute("aria-expanded", String(o)); }
+    });
+  }
+
   // ---------- Navigasi bagian ----------
   function wireNav() {
     const nav = root.querySelector(".op-nav");
@@ -9782,7 +9865,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     tip = document.createElement("div"); tip.className = "op-tip"; tip.hidden = true; tip.setAttribute("data-no-i18n", ""); tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
     ST = { topic: null, day: null, hover: null, motion: !RM.matches, playing: false };
     root.classList.toggle("op-still", !ST.motion);
-    wireNav();
+    wireNav(); wireMobile();
     let posts, mkt;
     try { [d3, posts, mkt] = await Promise.all([loadD3(), getJ(FILES.posts), getJ(FILES.mkt)]); if (!Array.isArray(posts) || !posts.length) throw new Error("kosong"); }
     catch (e) { fail(); return; }
