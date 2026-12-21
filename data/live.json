@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-21T16:28:31+07:00",
+ "updated": "2026-12-21T16:31:31+07:00",
  "window": {
-  "start": "2026-12-20T16:28:31+07:00",
-  "end": "2026-12-21T16:28:31+07:00",
+  "start": "2026-12-20T16:31:31+07:00",
+  "end": "2026-12-21T16:31:31+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 158
+   "items": 161
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 47
+   "items": 48
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,15 +53,21 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 71
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 65,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 97
+   "items": 98
   },
   "Stockbit Snips": {
    "via": "rss",
@@ -744,28 +750,6 @@
    ]
   },
   {
-   "id": "59e085696fb6",
-   "title": "Mengenal Psikologi Pasar Saham: Market adalah Switching Uang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-20T16:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOODhGWkxTNHBZUWZGUXRNblFwR2hEMERaaFBkM3pENHNxbGRvcWE3dGNtTzMwX0RsOG83VlJobEtmOVdQdDlHc2Q5bllaZExLN0xkeUVBVFBfZThpNWt6LTYtOW1xd3RaM1ZMcHFRcmZESXdGMkxDaDlNTlVIYjBVZ0lGZ1Nhc0U5QkFvQ05zd2RrcDY0YWxvd1plSjI?oc=5",
-     "title": "Mengenal Psikologi Pasar Saham: Market adalah Switching Uang"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-20T16:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOWkJXNUIxZzZoNE9LOFVlRUF3bDNTMFgwV29HcC1pNnI2WW1hdUZzYktBR3BRYTJuWXZxWjRmTFNXeXE3Q2dwNG9aVjh3MHZMbkw3dlk5REpXcFlNTVFybndQXzU2VEtfckNYQ28wZTNoQUxyT3BWaVFIMFRHN0FmcldlZjB5OXhiX25FeEJ0Ulk2d0xKU0tHQWRR?oc=5",
-     "title": "Mengenal Psikologi Pasar Saham: Market adalah Switching Uang"
-    }
-   ]
-  },
-  {
    "id": "10de11432a7f",
    "title": "Lunasi Utang Enam Kreditur, Grahaprima (GTRA) Rancang Private Placement 189 Juta Saham",
    "category": "Aksi korporasi",
@@ -1324,6 +1308,22 @@
    ]
   },
   {
+   "id": "a060844a3610",
+   "title": "Askrindo Syariah Kantongi Laba Rp 248,69 Miliar hingga November 2026",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T16:20:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZktOVTR6UWlnWDA1Tlc0VXctSTEtVjVpcHJxZTh5alRETWl3eGpkZ1VRaTdLYXAzcVZpZS1CQk9pLUgwdDQwZ3c5T1laZXBVbVk3bzhJaWZtcUNfcmtFTXBINmc5bE5sTlNWUnVxa05samhJajE2NEFlYnhDTU9aTmphZEZKYlVRTmE4N2g2al9kamQxMHRWeFRtdG91UzRCZmFYMNIBngFBVV95cUxPVlk2VzZJcXRjTjhEaE1GY3pVSjJHVmdmQWVaeHZmaG9ra05Ca1ZYdjg5TU1VSWRaWWFreEJvcXM3QmZjdlRheFNRWWVreUNiNG5vR2lXaFQ3Z3N0amY3WmlucTQ2LUNNRWFHR3VHajN3Y2tRSFZlSDJGWlg3VXg0ckQzTzJscEZKTmpKR2FsWk9lMW1qOFBoV0s3X3BOQQ?oc=5",
+     "title": "Askrindo Syariah Kantongi Laba Rp 248,69 Miliar hingga November 2026"
+    }
+   ]
+  },
+  {
    "id": "2fc804a1bb8c",
    "title": "Adu Laba Bank Jumbo RI November 2026, Siapa Paling Cuan?",
    "category": "Kinerja",
@@ -1837,6 +1837,22 @@
      "time": "2026-12-20T17:31:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNXhxS21lajREdFlPQnp1ZVNGNUtNQ1g1Z2I2bVFYeGZGaDVwMVRwR0JzVUxNUXIyRTFsVDZ5end3TmtFSkl4YkF1aWZaV1diamt0UVpfQ0JsaHB0VWRveFBQUG1WNXRXMFVwSzBhOXJwMHlkUmd5Mzg1dlhCZXRidllvU0VfRnVzY3Y3UUFiN3R1ai1s0gGOAUFVX3lxTE5oWGhLdmhTaWhBa01HdW5fT3d2NElHYXlBYlFyUzNzemY1M2cyWHhNN1dzT28ybl9BNFRUZDByaW81UzFzcGpqeWN6UklQS1hsMzhJbWFDWlNmUWktM2s3dHQ1UXBWd0gyUjFzeFJUZ0pEcVpyQy00dzVFczNIOGtyZEVkaFc4Y0w1M2xXU1E?oc=5",
      "title": "Mengintip Prospek Kinerja Perbankan di Akhir Tahun 2026"
+    }
+   ]
+  },
+  {
+   "id": "06e6cdf3c47a",
+   "title": "Bos Danantara Minta Bank Mandiri Inovatif, Tak Terlena di Comfort Zone",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kepala BP BUMN Dony Oskaria mengingatkan Bank Mandiri untuk terus berinovasi dan tidak terlena dengan posisi pemimpin pasar.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-21T16:28:25+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261221162249-17-796063/bos-danantara-minta-bank-mandiri-inovatif-tak-terlena-di-comfort-zone",
+     "title": "Bos Danantara Minta Bank Mandiri Inovatif, Tak Terlena di Comfort Zone"
     }
    ]
   },
@@ -2765,22 +2781,6 @@
      "time": "2026-12-20T17:29:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWXRZdXZUSHVEQnV6c25veV81c0tzNnJpbGE2ajFuQ2ZPTFBfdkJ5dmdYM21OVHNDTzR5RTlsa2txb1dLVTlEVTZCbHBuVnRtY1QySmNLQTlUazhxRUNWa1pZTHkzVkZHMXNoMTJNTTIxRHA4Ri1abXNQUVZJSG9xTmhPNnMwYVhUM1QwS01XOU1rVGxDTHdjVktBWGxBV1BqN2RzeUN4VHdSR05mMUpyVdIBqgFBVV95cUxQZlRUN0RnUUpoNS16aFJHbnFuYWJzcFp3c213R0k0MnViSXlqMm9mNmxPRG5tZ0lYdE4xajhUOVFLbHFXMjcwX1V6XzYzdVBwbUhaVTBpVDR1MnFUa042ajJWeS02MHh5MGkzN0tZT1duV3FLV3FXemNQQ3pUS3FndmJwemlSR19tTGcxb1hXbTJZNzZEdU56c3FjZzg2Q3BYdEx5cWx2cEVzUQ?oc=5",
      "title": "IEU-CEPA Berlaku Januari 2027, Apindo Soroti Risiko Biaya Kepatuhan Non-Tarif"
-    }
-   ]
-  },
-  {
-   "id": "b4cc3e8b355c",
-   "title": "Jadwal Operasional Bank Indonesia Jelang Natal 2026 dan Tahun Baru 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Bank Indonesia menetapkan jadwal operasional khusus selama Natal 2026 dan Tahun Baru 2027, dengan penyesuaian jam layanan untuk transaksi perbankan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-20T16:30:12+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261220142141-17-795750/jadwal-operasional-bank-indonesia-jelang-natal-2026-tahun-baru-2027",
-     "title": "Jadwal Operasional Bank Indonesia Jelang Natal 2026 dan Tahun Baru 2027"
     }
    ]
   }
