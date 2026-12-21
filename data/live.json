@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T04:53:48+07:00",
+ "updated": "2026-12-22T05:00:48+07:00",
  "window": {
-  "start": "2026-12-21T04:53:48+07:00",
-  "end": "2026-12-22T04:53:48+07:00",
+  "start": "2026-12-21T05:00:48+07:00",
+  "end": "2026-12-22T05:00:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 194
+   "items": 129,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -523,38 +526,6 @@
      "time": "2026-12-21T15:01:00+07:00",
      "url": "https://www.idxchannel.com/banking/bni-jadi-bank-pertama-integrasikan-auto-collection-berbasis-snap-dengan-pelindo",
      "title": "BNI Jadi Bank Pertama Integrasikan Auto Collection Berbasis SNAP dengan Pelindo"
-    }
-   ]
-  },
-  {
-   "id": "e4026f8142c5",
-   "title": "​8 Saham Cum Dividen Akhir Desember 2026, Ada BBRI dan BMRI, Yield Tembus 11,4%",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BBRI",
-    "BMRI",
-    "BBCA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T05:00:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTjVPdXRmaWwzRHNRSXllNzRHMVF6WnhtMk5IbHpfUWFhS2pSaEpPZHVxYlV6eEVwV0dqT21ES25WdXd2MnVTbHdpbGdQX01xRTNOSjlRclRJVms4U3hNbnNtbEVzaWxQTUJWMnNTSUVTT3RxWGg3RVhvekFCZ0dMU0owWVR0WkdHVG0yTGJBSVBuWXdFdVBQNjNQOS1XelJKTk9KMXhLbFdqMlNqUjI00gGnAUFVX3lxTFA2QllKNmZnbFptRVJzMVluX0xtbG01Z1VTb0R0Vk83LTNoTnVlaXF1dFBiT1phTTJLRGxHY3c3TktubWl0czhGTWZqWWxCdEdaS05VUGhTNXAyenltNkpmTTJpeFRQNUktYng4VWZ3c1RoVjZtZG9WWl9IRjItYmpxRnVxd1cyZmtnSzFrbXBiQ3Zub1B5TVRaN1JUV2pUaHJfcmI2dTJZ?oc=5",
-     "title": "​8 Saham Cum Dividen Akhir Desember 2026, Ada BBRI dan BMRI, Yield Tembus 11,4%"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T05:00:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTjVPdXRmaWwzRHNRSXllNzRHMVF6WnhtMk5IbHpfUWFhS2pSaEpPZHVxYlV6eEVwV0dqT21ES25WdXd2MnVTbHdpbGdQX01xRTNOSjlRclRJVms4U3hNbnNtbEVzaWxQTUJWMnNTSUVTT3RxWGg3RVhvekFCZ0dMU0owWVR0WkdHVG0yTGJBSVBuWXdFdVBQNjNQOS1XelJKTk9KMXhLbFdqMlNqUjI0?oc=5",
-     "title": "​8 Saham Cum Dividen Akhir Desember 2026, Ada BBRI dan BMRI, Yield Tembus 11,4%"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-21T17:07:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWlJLaVdxa0RZVGhoaHZud3VoRl8wTFBDdlhQMENRR2NCRHNDWmJCUjJIdXdpLV9sZmQyTXRhSnJoUFNrUTU5Vko2ODg4MWdNTVhBT0ZVbjJmbXFSaDlGQzMzQlY2d3ctT1RZRWV3cEZKbnJ4S1FFT3l4YkNxbE5QWk1xTVFPWU1iVjhUQXJXdUduWXNWNFZQLXBLblh6czJ4ZXBreEJ2WkxZdG85NFg5VHhUb3BnYkhob2FYUTFPOA?oc=5",
-     "title": "Daftar 20 Emiten Pembagi Dividen Terbesar 2026, BBRI Kalahkan BMRI & BBCA"
     }
    ]
   },
@@ -1266,6 +1237,26 @@
      "time": "2026-12-21T17:56:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONU54ZldudFlBNWlMNkl3ZWZ2RlVScUQ1RE5jc2EyQ2hJU0pFUmNHa3V5ZXVBQUFzV2ppMXRDakpUTnhjNUNJRmFMZ24ydDNFQU03Z2IwMWdaS3QweFhKSGhrMldRNXV4VXNpd0d1eV9CVW90UFZ5UV93cVpVbFhvS0tyWTBVMl9qSmE4LV9YOFk0MklnWXJ5aDktd1pubWNkVU1udWZOdmVXQ3JHTFHSAacBQVVfeXFMTzgwRVRxaHdtYWxLTHBfcW90QzRqaXRaaGVTOEtUbnFlZllKN2lnVzdqUmhGZUdTUER1VFNXNzJ6Yl82LWtTMlRRTXc1akIxaFZXQVZrSEthT1FvWkFLZFQ5a09hZ3FQZHNST0VzU0JYWUgtRGFjUE0tVWxvamE4QU01V2VtSFdhczBYUlNpaEFkeW9QdzNGMXBZMG1ZU1JCYndWQnVGMWs?oc=5",
      "title": "Hati-Hati, Penggunaan SAL untuk Pinjaman BUMN Bisa Jadi Bom Waktu bagi APBN"
+    }
+   ]
+  },
+  {
+   "id": "44b1fdf7bcd3",
+   "title": "Daftar 20 Emiten Pembagi Dividen Terbesar 2026, BBRI Kalahkan BMRI & BBCA",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBRI",
+    "BMRI",
+    "BBCA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-21T17:07:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWlJLaVdxa0RZVGhoaHZud3VoRl8wTFBDdlhQMENRR2NCRHNDWmJCUjJIdXdpLV9sZmQyTXRhSnJoUFNrUTU5Vko2ODg4MWdNTVhBT0ZVbjJmbXFSaDlGQzMzQlY2d3ctT1RZRWV3cEZKbnJ4S1FFT3l4YkNxbE5QWk1xTVFPWU1iVjhUQXJXdUduWXNWNFZQLXBLblh6czJ4ZXBreEJ2WkxZdG85NFg5VHhUb3BnYkhob2FYUTFPOA?oc=5",
+     "title": "Daftar 20 Emiten Pembagi Dividen Terbesar 2026, BBRI Kalahkan BMRI & BBCA"
     }
    ]
   },
