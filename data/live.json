@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T06:04:53+07:00",
+ "updated": "2026-12-22T06:07:53+07:00",
  "window": {
-  "start": "2026-12-21T06:04:53+07:00",
-  "end": "2026-12-22T06:04:53+07:00",
+  "start": "2026-12-21T06:07:53+07:00",
+  "end": "2026-12-22T06:07:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 193
+   "items": 194
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 69
+   "items": 55,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 179
+   "items": 108,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1920,6 +1926,24 @@
    ]
   },
   {
+   "id": "a5838e0b1bf8",
+   "title": "Proyek Strategis dan Pasokan Baru Mendorong Kinerja PGAS",
+   "category": "Kinerja",
+   "tickers": [
+    "PGAS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T06:00:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQnZiLS0yek8xdmtCUS1uU29zZDZzOFlXekVOR1JYc3c3dTRMMFRVSDQzRUF0ODNRQlR5Tm5BNHdvbERMSzA4YjA3c1FaOHk4WXI2cGtPSDZJTUdfbHdpYUloRkxiNDhwWkNLWHU4Y25iR19oMEpfcXk0T3U0cWNUcGIwc0hTcFhFdWl5Y2JSOXd1NjEy?oc=5",
+     "title": "Proyek Strategis dan Pasokan Baru Mendorong Kinerja PGAS"
+    }
+   ]
+  },
+  {
    "id": "63b8ae2cca2c",
    "title": "Overburden BUMA Naik 60%, Target Produksi Tambang Diproyeksi 187 Juta BCM di 2027",
    "category": "Kinerja",
@@ -2681,6 +2705,22 @@
      "time": "2026-12-21T06:34:16+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPejY0TjQyN0FpVklkV3o3ZlZTSHowTWpXLUpBRTlFUTF5RlNqVUZ1bEVMczFDRDY1Skt0VGQwVHlSMW1YX0h1Rl9ZNXJyaTItcWNkSjlMV2ZpOERiOWR5V0ZmcmlzVXZGU09SMllkRE9OMkduTUg1TVQyaG1UbWFTWUlPdzdVUzhJVHAxR29WRmctM1JOY213UUV6cGpjLXlYaFM5Q25NbmIxeTlBeVJEVjl4bw?oc=5",
      "title": "Menguji Pemulihan Saham TLKM: Antara Sentimen SEC, Valuasi Murah, dan Prospek 2027"
+    }
+   ]
+  },
+  {
+   "id": "0b29296db03a",
+   "title": "Reli Saham Anthropic Terhenti Usai Masuk Nasdaq 100",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Saham Anthropic PBC turun pada hari Senin ketika investor mengambil untung setelah reli enam hari sebesar 33%.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-22T06:06:07+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131293/reli-saham-anthropic-terhenti-usai-masuk-nasdaq-100",
+     "title": "Reli Saham Anthropic Terhenti Usai Masuk Nasdaq 100"
     }
    ]
   },
@@ -3769,22 +3809,6 @@
      "time": "2026-12-21T06:47:00+07:00",
      "url": "https://www.idxchannel.com/ecotainment/dunesday-pecahkan-rekor-pendapatan-terbesar-dalam-sejarah-box-office-amerika-utara",
      "title": "‘Dunesday’ Pecahkan Rekor Pendapatan Terbesar dalam Sejarah Box Office Amerika Utara"
-    }
-   ]
-  },
-  {
-   "id": "a46fcd43b23c",
-   "title": "Tren Suku Bunga Tinggi, Begini Strategi Pendanaan Emiten",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T06:05:51+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZTZvaGVWcVhDRnlLMVJybHEwNDFXNy1CSnVEY29UU2pCbzVqZFhDQU9TUDhZaXR3MG9yS19kWFE4VzNtbkFhOHd4ZzJYUC12VWltdi1UUjdkU0xCd01MR0ljZUNiLVg4V3lCX2ZLVWp4eXJKTFowdFBYczBIanpjdWptM01iMTFOdDMxNmN4NlhZSkRoNUHSAY4BQVVfeXFMT2VYU1pQNm9hMmNmMGJlNkZfTlBZb0NBbHpZdUhSYWUzckV6eXZIa1Ria3dsU1FDZkRNTW5sM3FDWEtaUFJ6dnlULW44UENrWmN3TFRnNzF4QUR1UWNVZ21JblFBRTJLa0xtamNOUF9VdnRLUUxvOXZCQ3ZkbG5mWGc2S3dMa3c0OVpGZy12dw?oc=5",
-     "title": "Tren Suku Bunga Tinggi, Begini Strategi Pendanaan Emiten"
     }
    ]
   }
