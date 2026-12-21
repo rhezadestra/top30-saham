@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T05:27:48+07:00",
+ "updated": "2026-12-22T05:30:48+07:00",
  "window": {
-  "start": "2026-12-21T05:27:48+07:00",
-  "end": "2026-12-22T05:27:48+07:00",
+  "start": "2026-12-21T05:30:48+07:00",
+  "end": "2026-12-22T05:30:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 189
+   "items": 159,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 108,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -697,6 +703,28 @@
    ]
   },
   {
+   "id": "6a4fefd1b0fd",
+   "title": "Wall Street Menguat Empat Hari Beruntun, Saham Alphabet dan Meta Jadi Penopang",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T05:09:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObnVlRGlyNmp1Ql80dVVhZVFRa2dMazh1NUpqM256UXFNeERfZVRYN1NQNU9SYVItZGJHd2RqdTZxcEhFMzhLOHBaS01Hckp4WlBzTDJPNUpCVmpzZjlDRy1vckFsQmFESUxzUHZzQmVJcWtfLW8tTG9XVmUweDRCZG95QzJCNks1eG9kUFd4cWNzeHJmeldic1EtWWoxWERNeFJMb1R5dG1sSXpjQmd0YTgwSdIBqwFBVV95cUxOZnJwQjJRZjU3T2w5dUptZGNNUTVEVmwweWo2ZjhXa0FVNk1JYmM2aExraW54TzBjYThrRnk0ZlNxTkhfa0VGdmJ6ckpfTnpncktlbzZsOElBbmVRQmMwSkJxam82Nm81NUtLeFdVRFRjY25nX2RJWVZWUjUtNHF5YjlvTUxkSmlEYkpJSXVyOUpSelZZREZnN3R0X2p4ZmhwMnU0TG5lQVV1TWs?oc=5",
+     "title": "Wall Street Menguat Empat Hari Beruntun, Saham Alphabet dan Meta Jadi Penopang"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-22T05:27:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaElFdGttMllVYlZmWFlfWFFIVVVJam9CbUw1bjVVRXhZckpQMTRRRXVacWREeVZHUTVxa3JtZmZ4R2VpOFlhYnRfdzJ0MkFsMmRCTHhvd1oyMTMxQW5pNmZ6R3dNRGVUaS1fa2pILUxpVFZDclJPUkhSU3d4NEJidnNpbVlXamhONnlnLWZITmZsQVFnRmpuZA?oc=5",
+     "title": "Wall Street Menguat 4 Hari Beruntun, Saham AI Kembali Ngacir"
+    }
+   ]
+  },
+  {
    "id": "aeeb830981c6",
    "title": "Pertahankan Rating Indonesia, R&I Soroti Subsidi BBM dan Danantara",
    "category": "Makro",
@@ -1121,28 +1149,6 @@
      "time": "2026-12-21T07:07:56+07:00",
      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5qczROZHR1WW9saFBUUk5KTUZIOG1hR1huZzhwVkFSWnFMUXUzd2JPY1Z0UDJFZGxZVXFDVVUzREpFbTgxRV9VZ3RFc2xLcHJhWmlDZ0RQSXVjb0lBM29MUFFOM0U4TXM?oc=5",
      "title": "Hambatan Non-Tarif Mengintai Produk Indonesia di Pasar Uni Eropa"
-    }
-   ]
-  },
-  {
-   "id": "f1dbc1e26995",
-   "title": "Yield SBN Melonjak, Beban APBN Bengkak",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T05:30:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBsRVEzRHA0eXRIbDgzZmZkVGVndnpkQ3Fvd2ZfZnRMb2d3RmdmVmN1aE5hQnZFNFJSd3BVUjZmUV85c1NwbTYzZXFLbGt2VW9xcTRBRk1MRVRUSFZURmlVcHNvOXhGV3JINkoxOGdCM2tFNG5rOG13emxjRQ?oc=5",
-     "title": "Yield SBN Melonjak, Beban APBN Bengkak"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T05:30:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQzZFNXlkdXRtOFFmUjBkR3BxeHZ4cGcwNkZUa2ZjaXNEamVSRXFHM1JDSXJIV1hiOFZwUWV2NDd0OURzZW94VC0yODVCenVnemU0RlgxR1U3UThOM3phR3YwakFubU1mSFFxeXlKWGlkbWVvR2E3alFuMUJncC1DZXBIUmxZZGxtSUUzLUtWNVdQVzlGbVE?oc=5",
-     "title": "Yield SBN Melonjak, Beban APBN Bengkak"
     }
    ]
   },
@@ -2623,22 +2629,6 @@
      "time": "2026-12-21T05:41:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWDVJWFYtMHpJbWtTNXk2bWVBYjFKU01NdmJSakQ3ZzJNSnRjRzBDLW9GcXlEenRPb19oREllSlFnSktBSzlkX0U1bjh3QVR2aEU3Qk82REJ6aEMxN3dMazlkZFZPZGMzVlJoWlpFLWE2cTF0MVpKd0Q3OHNsUkRSS1BvSWF0bUJ6cmUyQ1FZdHFNVk83NGVrSk1JbkdXQXRNYXJ1X0Jncms1N1c5Nlk5U1hZQjFpbHM?oc=5",
      "title": "Equity Life Gandeng Grup Samudera (SMDR) Perluas Literasi Keuangan"
-    }
-   ]
-  },
-  {
-   "id": "6a4fefd1b0fd",
-   "title": "Wall Street Menguat Empat Hari Beruntun, Saham Alphabet dan Meta Jadi Penopang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T05:09:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObnVlRGlyNmp1Ql80dVVhZVFRa2dMazh1NUpqM256UXFNeERfZVRYN1NQNU9SYVItZGJHd2RqdTZxcEhFMzhLOHBaS01Hckp4WlBzTDJPNUpCVmpzZjlDRy1vckFsQmFESUxzUHZzQmVJcWtfLW8tTG9XVmUweDRCZG95QzJCNks1eG9kUFd4cWNzeHJmeldic1EtWWoxWERNeFJMb1R5dG1sSXpjQmd0YTgwSdIBqwFBVV95cUxOZnJwQjJRZjU3T2w5dUptZGNNUTVEVmwweWo2ZjhXa0FVNk1JYmM2aExraW54TzBjYThrRnk0ZlNxTkhfa0VGdmJ6ckpfTnpncktlbzZsOElBbmVRQmMwSkJxam82Nm81NUtLeFdVRFRjY25nX2RJWVZWUjUtNHF5YjlvTUxkSmlEYkpJSXVyOUpSelZZREZnN3R0X2p4ZmhwMnU0TG5lQVV1TWs?oc=5",
-     "title": "Wall Street Menguat Empat Hari Beruntun, Saham Alphabet dan Meta Jadi Penopang"
     }
    ]
   },
