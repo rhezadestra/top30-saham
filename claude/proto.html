@@ -2736,11 +2736,15 @@ body:has(#view-office:not([hidden])) .mo-ag { border-radius: 12px; border: 1px s
 /* Partikel (canvas) */
 .mo-pt { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; transform: translateZ(0); }
 
-/* Latar futuristik Market Office: aurora statis di background stage + canvas #mo-fx (grid holografik, aliran data, interaksi) + panel kaca. Warna hanya dari token --mo-*. */
+/* Latar futuristik Market Office: aurora statis di background stage + canvas #mo-bgfx (grid holografik, aliran data, interaksi) + panel kaca. Warna hanya dari token --mo-*. */
 .mo-stage { isolation: isolate;
   background: radial-gradient(40% 46% at 12% 6%, color-mix(in srgb, var(--mo-lav) 30%, transparent), transparent 72%), radial-gradient(38% 42% at 90% 12%, color-mix(in srgb, var(--mo-mint) 22%, transparent), transparent 72%), radial-gradient(46% 40% at 50% 0%, color-mix(in srgb, var(--mo-blue) 20%, transparent), transparent 72%), radial-gradient(900px 520px at 50% 46%, color-mix(in srgb, var(--mo-blue) 8%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--mo-bg) 55%, black), color-mix(in srgb, var(--mo-bg) 88%, black) 60%, color-mix(in srgb, var(--mo-bg) 86%, var(--mo-blue)));
   border-color: color-mix(in srgb, var(--mo-blue) 45%, var(--mo-line));
   box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--mo-blue) 20%, transparent), 0 0 48px color-mix(in srgb, var(--mo-lav) 22%, transparent), 0 0 16px color-mix(in srgb, var(--mo-mint) 14%, transparent); }
+/* Bangunan kaca: dinding berwarna jadi tembus pandang, cangkang kaca di atas objek */
+.mo-svg polygon.w-blue, .mo-svg polygon.w-mint, .mo-svg polygon.w-cyan, .mo-svg polygon.w-lobby, .mo-svg polygon.w-lav { opacity: .3; }
+.mo-svg .mo-glass .gl-e { filter: drop-shadow(0 0 3px var(--mo-cyan)); }
+.mo-svg.mo-lite .mo-glass .gl-e { filter: none; }
 .mo-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; border-radius: inherit; }
 .mo-stage:not(.mo-fx-off) .mo-card { background: linear-gradient(160deg, color-mix(in srgb, var(--mo-panel) 80%, transparent), color-mix(in srgb, var(--mo-bg) 72%, transparent)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-color: color-mix(in srgb, var(--mo-lav) 45%, var(--mo-line)); box-shadow: 0 0 26px color-mix(in srgb, var(--mo-blue) 18%, transparent), inset 0 1px 0 color-mix(in srgb, white 9%, transparent), inset 0 0 26px color-mix(in srgb, var(--mo-lav) 7%, transparent); }
@@ -3088,7 +3092,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
   <section class="gutter mo-head"><h1>Market Office</h1><p class="mo-sub" id="mo-sub"></p></section>
   <div class="gutter mo-wrap">
     <div class="mo-stage" id="mo-stage">
-      <canvas class="mo-fx" id="mo-fx" aria-hidden="true"></canvas>
+      <canvas class="mo-fx" id="mo-bgfx" aria-hidden="true"></canvas>
       <div class="mo-cv">
         <div class="mo-view" id="mo-view"><svg class="mo-svg" id="mo-svg" viewBox="0 10 1104 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Market Office"></svg><canvas class="mo-pt" id="mo-pt" aria-hidden="true"></canvas></div><div class="mo-tip" id="mo-tip" role="presentation"></div>
         <div class="mo-ctl" id="mo-ctl" role="group">
@@ -5863,6 +5867,29 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
   const moP = (x, y, z) => [MO_OX + (x - y) * 32, MO_OY + (x + y) * 16 - (z || 0) * 34];
   const moF = (n) => n.toFixed(1);
   const moPt = (x, y, z) => { const p = moP(x, y, z); return moF(p[0]) + "," + moF(p[1]); };
+  // Cangkang kaca bangunan: dinding depan, kaca belakang, atap. Murni dekoratif (tidak menangkap pointer), di atas semua objek.
+  function moGlass() {
+    const H = 2.6, A = (x, y, z) => moP(x, y, z || 0), L = A(0, 14), T = A(0, 0), R = A(18, 0), B = A(18, 14);
+    const pt = (a) => a.map((p) => moF(p[0]) + "," + moF(p[1])).join(" "), lp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], up = (p, h) => [p[0], p[1] - (h === undefined ? H * 34 : h)];
+    const ln = (p, q, c, o, w) => '<line x1="' + moF(p[0]) + '" y1="' + moF(p[1]) + '" x2="' + moF(q[0]) + '" y2="' + moF(q[1]) + '" style="stroke:' + c + '" stroke-opacity="' + o + '" stroke-width="' + w + '"/>';
+    const wall = (P0, Q0, n, grad, mu, glare, tr) => {
+      const P1 = up(P0), Q1 = up(Q0); let o = '<polygon points="' + pt([P0, Q0, Q1, P1]) + '" fill="url(#' + grad + ')"/>';
+      glare.forEach(([a, b], i) => { o += '<polygon points="' + pt([lp(P0, Q0, a), lp(P0, Q0, b), lp(P1, Q1, Math.min(1, b + 0.22)), lp(P1, Q1, Math.min(1, a + 0.22))]) + '" style="fill:var(--mo-text)" opacity="' + (i ? 0.05 : 0.09) + '"/>'; });
+      for (let i = 1; i < n; i++) o += ln(lp(P0, Q0, i / n), lp(P1, Q1, i / n), "var(--mo-text)", mu, 1.2);
+      if (tr) o += ln(lp(P0, P1, 0.7), lp(Q0, Q1, 0.7), "var(--mo-text)", 0.24, 1);
+      return o + '<polyline class="gl-e" points="' + pt([P1, Q1]) + '" fill="none" style="stroke:var(--mo-text)" stroke-opacity=".85" stroke-width="2.2"/><polyline points="' + pt([P0, Q0]) + '" fill="none" style="stroke:var(--mo-text)" stroke-opacity=".45" stroke-width="1.4"/>';
+    };
+    let o = '<g class="mo-glass" pointer-events="none" aria-hidden="true">';
+    o += wall(L, T, 12, "mo-gl-b", 0.22, [[0.12, 0.2], [0.55, 0.64]], false) + wall(T, R, 12, "mo-gl-b", 0.22, [[0.12, 0.2], [0.55, 0.64]], false);
+    o += wall(L, B, 12, "mo-gl-v", 0.3, [[0.08, 0.16], [0.46, 0.56], [0.7, 0.74]], true) + wall(B, R, 10, "mo-gl-v", 0.3, [[0.1, 0.18], [0.5, 0.62]], true);
+    o += '<line class="gl-e" x1="' + moF(B[0]) + '" y1="' + moF(B[1]) + '" x2="' + moF(B[0]) + '" y2="' + moF(B[1] - H * 34) + '" style="stroke:var(--mo-text)" stroke-opacity=".95" stroke-width="2.6"/>';
+    [L, R].forEach((p) => { o += ln(p, up(p), "var(--mo-text)", 0.7, 2); });
+    const Lu = up(L), Tu = up(T), Ru = up(R), Bu = up(B);
+    o += '<polygon points="' + pt([Lu, Tu, Ru, Bu]) + '" fill="url(#mo-gl-r)"/>';
+    for (let i = 1; i < 8; i++) { const t = i / 8; o += ln(lp(Tu, Ru, t), lp(Lu, Bu, t), "var(--mo-text)", 0.13, 1) + ln(lp(Tu, Lu, t), lp(Ru, Bu, t), "var(--mo-text)", 0.13, 1); }
+    o += '<polygon points="' + pt([lp(Tu, Ru, 0.18), lp(Tu, Ru, 0.3), lp(Lu, Bu, 0.66), lp(Lu, Bu, 0.54)]) + '" style="fill:var(--mo-text)" opacity=".10"/><polygon points="' + pt([lp(Tu, Ru, 0.5), lp(Tu, Ru, 0.56), lp(Lu, Bu, 0.92), lp(Lu, Bu, 0.86)]) + '" style="fill:var(--mo-text)" opacity=".07"/>';
+    return o + '<polygon class="gl-e" points="' + pt([Lu, Tu, Ru, Bu]) + '" fill="none" style="stroke:var(--mo-text)" stroke-opacity=".9" stroke-width="2.2" stroke-linejoin="round"/></g>';
+  }
   const moPoly = (pts, cls) => '<polygon class="' + cls + '" points="' + pts.map((p) => moPt(p[0], p[1], p[2])).join(" ") + '"/>';
   // Bidang tegak: y tetap (muka kiri-depan) atau x tetap (muka kanan-depan); u = arah datar, v = tinggi.
   const moQ = (isX, p, u0, u1, v0, v1, cls) => moPoly(isX ? [[p, u0, v0], [p, u1, v0], [p, u1, v1], [p, u0, v1]] : [[u0, p, v0], [u1, p, v0], [u1, p, v1], [u0, p, v1]], cls);
@@ -6080,7 +6107,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
 
     // ---------- susun: alas, lantai, karpet, dinding, objek berurutan ----------
     let s = '<defs><filter id="mo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-      '<radialGradient id="mo-gpool"><stop offset="0" style="stop-color:var(--mo-peach);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--mo-peach);stop-opacity:0"/></radialGradient></defs><g id="mo-sc">';
+      '<radialGradient id="mo-gpool"><stop offset="0" style="stop-color:var(--mo-peach);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--mo-peach);stop-opacity:0"/></radialGradient><linearGradient id="mo-gl-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mo-text);stop-opacity:.26"/><stop offset=".55" style="stop-color:var(--mo-text);stop-opacity:.07"/><stop offset="1" style="stop-color:var(--mo-blue);stop-opacity:.16"/></linearGradient><linearGradient id="mo-gl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mo-text);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--mo-blue);stop-opacity:.05"/></linearGradient><linearGradient id="mo-gl-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mo-text);stop-opacity:.24"/><stop offset=".5" style="stop-color:var(--mo-text);stop-opacity:.07"/><stop offset="1" style="stop-color:var(--mo-cyan);stop-opacity:.16"/></linearGradient></defs><g id="mo-sc">';
     s += moBoxSvg(-0.22, -0.22, -0.42, 18.22, 14.22, 0.42, "m-slab");
     MO_ROOMS.forEach((r) => { s += moPoly([[r.x0, r.y0], [r.x1, r.y0], [r.x1, r.y1], [r.x0, r.y1]], r.fl); });
     let g = ""; for (let i = 1; i < 18; i++) g += "M" + moPt(i, 0) + "L" + moPt(i, 14); for (let j = 1; j < 14; j++) g += "M" + moPt(0, j) + "L" + moPt(18, j);
@@ -6115,7 +6142,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
     [[1.0, 2.4], [3.4, 4.8], [9.0, 10.4], [11.6, 13.0]].forEach(([a, b]) => { s += moQ(true, 0.004, a, b, 0.95, 2.15, "win") + moL(true, 0.008, [[(a + b) / 2, 0.95], [(a + b) / 2, 2.15]], "ln thin") + moL(true, 0.008, [[a, 1.55], [b, 1.55]], "ln thin"); });
     s += moQ(true, 0.004, 6.35, 7.65, 0, 1.95, "c-bg") + moQ(true, 0.008, 6.45, 6.97, 0.06, 1.86, "win") + moQ(true, 0.008, 7.03, 7.55, 0.06, 1.86, "win");
     const [bx, by] = moP(15.3, 6, 1.35);
-    MO.S = moOrder(O); s += MO.S.map((o) => '<g class="o">' + o.s + "</g>").join("") + AGS + '</g><g id="mo-fx"><path id="mo-dim" fill-rule="evenodd" d="M0 0"/><polygon id="mo-out" points="0,0"/><g id="mo-lines"></g>' +
+    MO.S = moOrder(O); s += MO.S.map((o) => '<g class="o">' + o.s + "</g>").join("") + AGS + moGlass() + '</g><g id="mo-fx"><path id="mo-dim" fill-rule="evenodd" d="M0 0"/><polygon id="mo-out" points="0,0"/><g id="mo-lines"></g>' +
       '<g id="mo-badge" class="mo-badge" data-go="ownership" transform="translate(' + moF(bx) + " " + moF(by) + ')" style="display:none"><g class="mo-bdg-in"><circle r="9.5"/><text y="4.4" text-anchor="middle">!</text></g></g>' +
       '<g id="mo-env" opacity="0"><rect class="c-text" x="-9" y="-6.5" width="18" height="13" rx="2.2"/><path class="mo-env-v" d="M-8.4 -5.6 L0 1 L8.4 -5.6"/></g></g><g id="mo-ov"></g>';
     return s;
@@ -6356,7 +6383,7 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
     ptr: { x: 0, y: 0, in: false }, par: { x: 0, y: 0, tx: 0, ty: 0 },
     parse(v) { const e = document.createElement("i"); e.style.color = v; document.body.appendChild(e); const m = getComputedStyle(e).color.match(/[\d.]+/g) || [255, 255, 255]; e.remove(); return [+m[0], +m[1], +m[2]]; },
     init() {
-      this.st = $("mo-stage"); this.cv = $("mo-fx"); if (!this.st || !this.cv) return;
+      this.st = $("mo-stage"); this.cv = $("mo-bgfx"); if (!this.st || !this.cv) return;
       this.c = this.cv.getContext("2d");
       try { this.enabled = localStorage.getItem(this.KEY) !== "0"; } catch (e) { /* penyimpanan tidak tersedia */ }
       const cs = getComputedStyle(this.st), col = (n, d) => this.parse(cs.getPropertyValue(n).trim() || d);
