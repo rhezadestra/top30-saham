@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T06:07:53+07:00",
+ "updated": "2026-12-22T06:10:52+07:00",
  "window": {
-  "start": "2026-12-21T06:07:53+07:00",
-  "end": "2026-12-22T06:07:53+07:00",
+  "start": "2026-12-21T06:10:52+07:00",
+  "end": "2026-12-22T06:10:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 194
+   "items": 166,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 55,
+   "items": 34,
    "errors": [
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
@@ -1602,18 +1605,20 @@
    ]
   },
   {
-   "id": "6f95c41a98ba",
-   "title": "Pefindo Ramal Penerbitan Obligasi Korporasi untuk Ekspansi Bakal Melandai",
-   "category": "Aksi korporasi",
-   "tickers": [],
+   "id": "1c0261379c3e",
+   "title": "Saham HSC 21 Desember 2026: Kapitalisasi Pasar Naik 0,76%, Ditopang BREN",
+   "category": "Regulasi",
+   "tickers": [
+    "BREN"
+   ],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
-     "media": "Bisnis",
-     "time": "2026-12-21T06:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQmJ4RlJ5aG1pWDUtUWlpc2NtTG9LSXZlanJBbEFRTDFqZ0ZTa0wxVmJZaGg2QlZaamxCUzBPWDJTUVhoMVI1UHdSaTk5UF93N29GWWJwWGZmT2NJSVFCdHZnSmUyUk9wWXh0RXJBS0MwQnhrVUlzV1BWWGZNR01CdzNuck9PajhHcm5GVjdudUQ3VW5YV08zd1c3Z3drOVAwczBIdlZXcXRUNTFzb09xc2E5eWZySGdza1pYM21RcTAwUQ?oc=5",
-     "title": "Pefindo Ramal Penerbitan Obligasi Korporasi untuk Ekspansi Bakal Melandai"
+     "media": "Kontan",
+     "time": "2026-12-22T06:00:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcjQzeTRkMjJwamV6ZzAyb096RXRYMU95WUgzTWNiaElodHh2T1dXVkRxZF9RUlg0ZGNUS2tqNEdKVGpuWWs4azZTV21lZ0pwX0psWTNhUmdJME1Hdkl4RnNrLUNHMmdyT3V0WExObGFUMkNjdFVPWDM1UWEtNGVPTjdEYjNDTjEtZS05bkdlRm5kRHJDS3h3YWx3Z2xNYzRFVW5yQXljMNIBnwFBVV95cUxPRklWR2VFb0JsR1dha0lzSXhRTmEteFJYWmxBYjRxRVRxRVpKaXZCVFNjZXM1WlJrbGNJT3dLNGdEb1p2eDFLZVNuTnJKQjNVZFNKbEZ3NlY0Si1Ucm9NTmdFdmY5SkdrcE83Mm9zeFpGWm9SMzBpaFppRHRpWXRUd0xLa0J2Y0lpZzRfTWxIRHJfR3JRLUNoT1FGczZpWTg?oc=5",
+     "title": "Saham HSC 21 Desember 2026: Kapitalisasi Pasar Naik 0,76%, Ditopang BREN"
     }
    ]
   },
