@@ -124,6 +124,7 @@ button, input, select { font: inherit; color: inherit; }
 .sample.info strong { color: var(--ink); }
 
 /* Tab: Hari ini (sementara) dan Edisi final */
+.ps-tabs { margin: 14px 0 -6px; }
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); width: fit-content; max-width: 100%; }
 .tab { border: 0; background: transparent; color: var(--ink-2); border-radius: 9px; padding: 7px 14px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
@@ -2925,6 +2926,18 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
 </main>
 
 <main id="view-psych" hidden>
+  <div class="gutter fg-wrap">
+    <div class="tabs ps-tabs" id="ps-tabs" role="tablist" aria-label="Psychology">
+      <button class="tab" type="button" role="tab" data-ps="fg" aria-selected="true">Fear &amp; Greed</button>
+      <button class="tab" type="button" role="tab" data-ps="sm" aria-selected="false">Social Media</button>
+    </div>
+  </div>
+  <div class="gutter fg-wrap" id="ps-sm" hidden>
+    <header class="fg-head">
+      <p class="fg-eyebrow">Psychology</p>
+      <h1><span class="kw">Social Media</span></h1>
+    </header>
+  </div>
   <div class="gutter fg-wrap" id="fg-root">
     <header class="fg-head">
       <p class="fg-eyebrow">Psychology</p>
@@ -3565,6 +3578,11 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     }
     if (e.target.closest("#ai-go")) aiGo();
     if (e.target.closest("#ai-clear")) { aiSel.clear(); renderList(); aiBar(); }
+  });
+  $("ps-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ps]"); if (!b) return; const v = b.dataset.ps;
+    $("ps-tabs").querySelectorAll("[data-ps]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    $("fg-root").hidden = v !== "fg"; $("ps-sm").hidden = v !== "sm";
   });
   $("retry").addEventListener("click", () => load(true));
 
