@@ -2752,6 +2752,227 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
   .mo-svg .st-ring, .mo-pt { display: none; }
   .mo-svg #mo-fx.mo-focus #mo-out { opacity: 1; }
 }
+/* OP-CSS-START */
+/* ===== Orbit Pasar (Psychology › Social Media). Selalu gelap, token di dalam .op ===== */
+main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(99,161,211,.11), transparent 62%), radial-gradient(760px 620px at 100% 6%, rgba(113,193,128,.08), transparent 60%), #10161d; background-image: radial-gradient(900px 520px at 0% 0%, rgba(99,161,211,.11), transparent 62%), radial-gradient(760px 620px at 100% 6%, rgba(113,193,128,.08), transparent 60%); background-attachment: fixed; background-repeat: no-repeat; }
+.op { --bg: #10161d; --panel: #151e2a; --panel2: #1a2533; --line: rgba(120,160,200,.14); --fg: #e6edf3; --dim: #8d9aab; --lede: #c3ccd7; --blue: #63a1d3; --green: #71c180; --teal: #68adb1; --neg: #e8705f; --mid: #e9b44c; --pos: #71c180; --color-fg: #e6edf3; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark; color: var(--fg); font-family: "Noto Sans", "Open Sans", "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.55; overflow-x: clip; }
+.op *, .op *::before, .op *::after { box-sizing: border-box; }
+.op-in { max-width: 1240px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 110px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 22px; }
+.op a { color: #9fd0a9; }
+.op .mono, .op-num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.op :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.op svg :focus-visible { outline: none; }
+.op svg [tabindex]:focus-visible .op-focus { stroke: var(--blue); stroke-width: 2; opacity: 1; }
+.op-r { animation: op-up .75s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * .06s); }
+@keyframes op-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.op [hidden] { display: none !important; }
+
+/* Hero */
+.op-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.op-nav { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: #161f2d; border: 1px solid var(--line); box-shadow: 0 0 24px rgba(99,161,211,.08); max-width: 100%; overflow-x: auto; }
+.op-nav button { border: 0; background: transparent; color: var(--dim); font: 600 13.5px/1 inherit; font-family: inherit; padding: 9px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color .2s, background .3s; }
+.op-nav button:hover { color: var(--fg); }
+.op-nav button[aria-current="true"] { background: linear-gradient(90deg, #69a6d2, #97ceae); color: #121a24; font-weight: 700; box-shadow: 0 4px 18px rgba(99,161,211,.35); }
+.op-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #fff4d8; color: #b7791f; font: 700 12px/1.2 inherit; font-family: inherit; letter-spacing: .6px; text-transform: uppercase; }
+.op-badge i { width: 7px; height: 7px; border-radius: 50%; background: #d38b16; animation: op-blink 1.6s ease-in-out infinite; }
+@keyframes op-blink { 50% { opacity: .25; } }
+.op-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 2.6px; text-transform: uppercase; color: var(--blue); }
+.op-eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--teal)); flex: none; }
+.op-h1 { margin: 0 0 12px; font-weight: 700; font-size: clamp(34px, 5vw, 48px); line-height: 1.05; text-transform: uppercase; letter-spacing: .5px; background: linear-gradient(90deg, #63a1d3, #68adb1 40%, #71c180 70%, #63a1d3); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: op-shine 7s ease-in-out infinite alternate; text-wrap: balance; }
+@keyframes op-shine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.op-lede { margin: 0; max-width: 760px; font-size: 16.5px; color: var(--lede); text-wrap: pretty; }
+.op-lede b { color: var(--fg); }
+.op-banner { border: 1px solid rgba(233,180,76,.35); background: rgba(233,180,76,.06); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: var(--lede); }
+.op-banner b { color: #f3c875; }
+
+/* Kartu */
+.op-card { position: relative; background: linear-gradient(165deg, rgba(26,37,51,.92), rgba(18,26,36,.94)); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 18px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04); transition: border-color .3s; min-width: 0; scroll-margin-top: 90px; }
+.op-card:hover { border-color: rgba(99,161,211,.32); }
+.op-space { background: radial-gradient(700px 420px at 38% 50%, rgba(104,173,177,.09), transparent 70%), linear-gradient(165deg, #141d29, #0f151d); }
+.op-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.op-head .op-eyebrow { margin-bottom: 4px; }
+.op-h2 { margin: 0; font-size: 22px; font-weight: 700; color: var(--fg); }
+.op-note { margin: 6px 0 16px; max-width: 860px; font-size: 13.5px; color: var(--dim); }
+.op-ghost { border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--fg); border-radius: 10px; padding: 8px 14px; font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.op-ghost:hover { border-color: rgba(99,161,211,.45); }
+.op-ghost[aria-pressed="true"] { background: rgba(99,161,211,.14); border-color: rgba(99,161,211,.5); }
+.op-fail { margin: 8px 0 0; color: var(--dim); font-size: 14px; }
+.op-sk { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.09), rgba(255,255,255,.04)); background-size: 200% 100%; animation: op-skel 1.4s linear infinite; }
+@keyframes op-skel { to { background-position: -200% 0; } }
+
+/* KPI */
+.op-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.op-kpi { position: relative; overflow: hidden; background: linear-gradient(165deg, rgba(26,37,51,.92), rgba(18,26,36,.94)); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; transition: transform .25s, border-color .25s; min-width: 0; }
+.op-kpi::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); opacity: .7; }
+.op-kpi:hover { transform: translateY(-3px); border-color: rgba(99,161,211,.32); }
+.op-kpi .l { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.op-kpi .v { font-size: 30px; font-weight: 700; line-height: 1.15; margin: 6px 0 6px; font-family: var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.op-kpi .v.txt { font-family: inherit; font-size: 21px; line-height: 1.25; }
+.op-kpi .s { font-size: 12.5px; color: var(--dim); }
+.op-kpi .s b { color: var(--lede); font-weight: 600; }
+.op .neg { color: var(--neg); } .op .pos { color: var(--pos); } .op .mid { color: var(--mid); }
+
+/* Orbit */
+.op-orbit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.op-orbit-svg { width: 100%; min-height: 220px; }
+.op-orbit-svg svg, .op-radar-svg svg { display: block; overflow: visible; }
+.op-star.tw { animation: op-tw 3.8s ease-in-out infinite; }
+@keyframes op-tw { 50% { opacity: .08; } }
+.op-corona { animation: op-pulse 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes op-pulse { 50% { transform: scale(1.12); opacity: .55; } }
+.op-spin { animation: op-rot 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+.op-spin.fast { animation-duration: 9s; }
+@keyframes op-rot { to { transform: rotate(360deg); } }
+.op-pl { cursor: pointer; transition: opacity .45s; outline: none; }
+.op-lab text { font-size: 13px; font-weight: 600; fill: var(--fg); paint-order: stroke; stroke: #10161d; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.op-lab .v { font-family: var(--mono); font-size: 11.5px; font-weight: 600; }
+.op-lab .dimtxt { opacity: .35; }
+.op-suntxt text { text-anchor: middle; pointer-events: none; }
+.op-scrub { margin-top: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.025); border: 1px solid var(--line); }
+.op-play { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: linear-gradient(135deg, #71c180, #63a1d3); color: #0f151d; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(99,161,211,.25); }
+.op-play svg { width: 16px; height: 16px; }
+.op-week { flex: none; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--dim); border-radius: 999px; padding: 7px 12px; font: 600 12.5px/1 inherit; font-family: inherit; cursor: pointer; }
+.op-week[aria-pressed="true"] { background: linear-gradient(90deg, #69a6d2, #97ceae); color: #121a24; border-color: transparent; }
+.op-track { position: relative; flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: flex-start; padding-top: 4px; }
+.op-track::before, .op-prog { content: ""; position: absolute; top: 18px; left: 18px; right: 18px; height: 2px; border-radius: 2px; background: rgba(120,160,200,.18); }
+.op-prog { right: auto; width: 0; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.op-day { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; color: var(--dim); cursor: pointer; padding: 0 2px; min-width: 36px; font: 600 11.5px/1.1 inherit; font-family: inherit; }
+.op-day .op-dd { display: grid; place-items: center; width: 30px; height: 30px; }
+.op-day .op-dd i { display: block; border-radius: 50%; border: 2px solid #10161d; transition: box-shadow .3s; }
+.op-day[aria-pressed="true"] { color: var(--fg); }
+.op-day[aria-pressed="true"] .dot i { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255,255,255,.45); }
+.op-panel { background: linear-gradient(165deg, rgba(26,37,51,.95), rgba(18,26,36,.96)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.op-panel-in { animation: op-up .45s cubic-bezier(.2,.7,.2,1) both; }
+.op-pcode { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.6px; color: var(--blue); margin: 0 0 6px; }
+.op-ptitle { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.op-ptitle i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.op-pk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.op-pk div { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.op-pk span { display: block; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.op-pk b { display: block; font-family: var(--mono); font-size: 16px; margin-top: 2px; overflow-wrap: anywhere; }
+.op-meter { position: relative; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #e8705f, #e9b44c 50%, #71c180); margin: 6px 0 4px; }
+.op-meter i { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.65), 0 0 0 3px rgba(16,22,29,.8); transition: left .7s cubic-bezier(.2,.7,.2,1); }
+.op-meter-l { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--dim); margin-bottom: 14px; }
+.op-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.op-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--lede); border-radius: 999px; padding: 5px 10px; font: 600 12px/1.2 inherit; font-family: inherit; cursor: pointer; }
+.op-chip i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.op-chip[aria-pressed="true"] { background: rgba(99,161,211,.2); border-color: rgba(99,161,211,.6); color: var(--fg); }
+.op-sub { margin: 0 0 8px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.op-mini { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: rgba(255,255,255,.02); }
+.op-mini .a { font-family: var(--mono); font-size: 11.5px; color: var(--blue); overflow-wrap: anywhere; }
+.op-mini p { margin: 4px 0 6px; font-size: 13.5px; color: var(--fg); line-height: 1.45; }
+.op-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--dim); }
+.op-stats b { color: var(--fg); font-family: var(--mono); font-weight: 600; }
+.op-stats b.hot { color: var(--neg); }
+.op-link { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #9fd0a9 !important; text-decoration: none; }
+.op-link:hover { text-decoration: underline; }
+
+/* Radar */
+.op-radar-grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.op-radar-svg { width: 100%; display: flex; justify-content: center; }
+.op-blip { cursor: pointer; outline: none; }
+.op-rlist { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.op-ritem { display: grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 6px; align-items: center; text-align: left; border: 1px solid var(--line); background: rgba(255,255,255,.02); color: var(--fg); border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; transition: transform .2s, background .2s, border-color .2s; }
+.op-ritem:hover { transform: translateX(3px); border-color: rgba(99,161,211,.35); }
+.op-ritem[aria-pressed="true"] { background: rgba(99,161,211,.12); border-color: rgba(99,161,211,.5); }
+.op-ritem .c { grid-row: 1 / 3; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 12px; color: #10161d; }
+.op-ritem .n { font-size: 13.5px; font-weight: 600; min-width: 0; }
+.op-ritem .t { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+.op-ritem .b { grid-column: 2 / 4; height: 5px; border-radius: 5px; background: rgba(255,255,255,.05); overflow: hidden; }
+.op-ritem .b i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--blue), var(--green)); transform-origin: left; animation: op-grow 1.1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes op-grow { from { transform: scaleX(0); } }
+.op-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: var(--dim); }
+.op-legend .g { width: 96px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #e8705f, #e9b44c, #71c180); }
+
+/* Grafik umum */
+.op-chart { width: 100%; min-width: 0; }
+.op-chart svg { display: block; overflow: visible; }
+.op-chart .axis text { fill: var(--dim); font-size: 11.5px; font-family: var(--mono); }
+.op-chart .axis line, .op-chart .axis path { stroke: rgba(120,160,200,.18); }
+.op-chart .grid line { stroke: rgba(120,160,200,.09); }
+.op-chart .zero { stroke: rgba(230,237,243,.45); stroke-width: 1; }
+.op-rowlab { font-size: 13px; fill: var(--fg); font-weight: 600; }
+.op-tagid { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: var(--blue); }
+
+/* Cuitan */
+.op-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.op-post { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(255,255,255,.02); transition: transform .25s, border-color .25s; display: flex; flex-direction: column; min-width: 0; }
+.op-post:hover { transform: translateY(-3px); border-color: rgba(99,161,211,.4); }
+.op-post .top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.op-post .acc { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--blue); max-width: 100%; overflow-wrap: anywhere; }
+.op-post p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; flex: 1; }
+.op-tchip, .op-tone { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; border: 1px solid var(--line); color: var(--lede); white-space: nowrap; }
+.op-tchip i { width: 7px; height: 7px; border-radius: 50%; }
+.op-tone.t-neg { border-color: rgba(232,112,95,.6); color: #f2a196; background: rgba(232,112,95,.08); }
+.op-tone.t-pos { border-color: rgba(113,193,128,.6); color: #a6dcb0; background: rgba(113,193,128,.08); }
+.op-tone.t-neu { border-color: rgba(141,154,171,.45); color: #b8c2cf; background: rgba(141,154,171,.08); }
+
+/* Top per hari */
+.op-days { display: flex; flex-direction: column; }
+.op-drow { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.op-drow:first-child { border-top: 0; }
+.op-drow .d b { display: block; font-size: 14px; }
+.op-drow .d span { font-size: 12.5px; color: var(--dim); }
+.op-drow .m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12.5px; color: var(--dim); }
+.op-drow p { margin: 0 0 6px; font-size: 14.5px; }
+
+/* Tabel */
+.op-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+.op-search { flex: 1 1 220px; max-width: 360px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--fg); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; }
+.op-search::placeholder { color: var(--dim); }
+.op-count { font-size: 12.5px; color: var(--dim); }
+.op-tablewrap { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+.op-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 980px; }
+.op-table th { position: sticky; top: 0; z-index: 1; background: #182231; color: var(--dim); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; text-align: left; padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.op-table th button { all: unset; cursor: pointer; }
+.op-table th button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.op-table th[aria-sort="ascending"] button::after { content: " ▲"; } .op-table th[aria-sort="descending"] button::after { content: " ▼"; }
+.op-table td { padding: 9px 10px; border-bottom: 1px solid rgba(120,160,200,.07); vertical-align: top; }
+.op-table tbody tr:hover { background: rgba(99,161,211,.06); }
+.op-table .r { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.op-table .hot { color: var(--neg); font-weight: 700; }
+.op-table .acc { font-family: var(--mono); font-size: 12px; color: var(--blue); min-width: 120px; }
+.op-table .acc.ind { color: var(--dim); font-family: inherit; font-style: italic; }
+.op-table .sum { min-width: 280px; }
+
+/* Pasar */
+.op-mkt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.op-details { border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; background: rgba(255,255,255,.02); }
+.op-details summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+.op-details ul { margin: 0 0 16px; padding-left: 18px; color: var(--lede); font-size: 14px; }
+.op-details li { margin-bottom: 8px; }
+.op-foot { margin: 0; font-size: 13px; color: var(--dim); }
+
+/* Tooltip (di body, tidak mewarisi .op) */
+.op-tip { position: fixed; z-index: 9999; pointer-events: none; max-width: 300px; background: #1b2635; border: 1px solid rgba(120,160,200,.28); box-shadow: 0 14px 40px rgba(0,0,0,.45); border-radius: 10px; padding: 10px 12px; color: #e6edf3; font: 12.5px/1.45 "Noto Sans", "Open Sans", "Segoe UI", system-ui, sans-serif; }
+.op-tip .h { font-weight: 600; margin-bottom: 6px; font-size: 13px; }
+.op-tip .row { display: flex; align-items: center; gap: 8px; }
+.op-tip .row i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.op-tip .row span { color: #8d9aab; flex: 1; }
+.op-tip .row b { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+.op-tip .note { margin-top: 6px; max-width: 230px; color: #c3ccd7; }
+
+/* Diam (Jeda gerak) dan prefers-reduced-motion */
+.op.op-still .op-star, .op.op-still .op-corona, .op.op-still .op-spin, .op.op-still .op-h1, .op.op-still .op-badge i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .op *, .op *::before, .op *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 900px) {
+  .op-orbit-grid, .op-radar-grid { grid-template-columns: minmax(0, 1fr); }
+  .op-mkt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .op-card { padding: 18px 16px; }
+  .op-week { display: none; }
+  .op-scrub { gap: 8px; padding: 10px; }
+  .op-day { min-width: 28px; font-size: 10.5px; }
+  .op-drow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .op-kpi .v { font-size: 26px; }
+  .op-posts { grid-template-columns: minmax(0, 1fr); }
+}
+/* OP-CSS-END */
 </style>
 
 <header class="bar">
@@ -2932,12 +3153,7 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
       <button class="tab" type="button" role="tab" data-ps="sm" aria-selected="false">Social Media</button>
     </div>
   </div>
-  <div class="gutter fg-wrap" id="ps-sm" hidden>
-    <header class="fg-head">
-      <p class="fg-eyebrow">Psychology</p>
-      <h1><span class="kw">Social Media</span></h1>
-    </header>
-  </div>
+  <div id="ps-sm" hidden></div>
   <div class="gutter fg-wrap" id="fg-root">
     <header class="fg-head">
       <p class="fg-eyebrow">Psychology</p>
@@ -3583,6 +3799,14 @@ main.mo-enter { animation: mo-vin calc(var(--dur-xfade) / 2) var(--ease-inout) b
     const b = e.target.closest("[data-ps]"); if (!b) return; const v = b.dataset.ps;
     $("ps-tabs").querySelectorAll("[data-ps]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     $("fg-root").hidden = v !== "fg"; $("ps-sm").hidden = v !== "sm";
+    $("view-psych").classList.toggle("op-on", v === "sm");
+    if (v === "sm" && window.__opOpen) window.__opOpen();
+    $("view-psych").classList.toggle("op-on", v === "sm");
+    if (v === "sm" && window.__opOpen) window.__opOpen();
+    $("view-psych").classList.toggle("op-on", v === "sm");
+    if (v === "sm" && window.__opOpen) window.__opOpen();
+    $("view-psych").classList.toggle("op-on", v === "sm");
+    if (v === "sm" && window.__opOpen) window.__opOpen();
   });
   $("retry").addEventListener("click", () => load(true));
 
@@ -8922,3 +9146,666 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
+<!-- OP-JS-START -->
+<script>
+// ===== Orbit Pasar: Psychology › Social Media. Dimuat saat tab Social Media dibuka (d3 + 2 file JSON). =====
+(() => {
+  "use strict";
+  const D3_URL = "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js";
+  const FILES = { posts: "data/sosmed/cuitan.json", mkt: "data/sosmed/pasar.json" };
+  const ORDER = ["Jual asing & panik", "Rupiah & arus modal", "Rebound & beli murah", "Gelembung AI", "Fed & suku bunga", "Geopolitik & minyak"];
+  const CODE = { "Jual asing & panik": "JA", "Rupiah & arus modal": "RP", "Rebound & beli murah": "RB", "Gelembung AI": "AI", "Fed & suku bunga": "FD", "Geopolitik & minyak": "GM" };
+  const RINGED = new Set(["Rupiah & arus modal", "Gelembung AI"]);
+  const AMP = 30;
+  const RM = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => /^https:\/\//.test(String(u || "")) ? String(u) : "";
+
+  let d3, root, tip, D = null, started = false, ST;
+  const subs = [], loops = new Set();
+
+  // ---------- Keadaan bersama ----------
+  function setST(patch) {
+    Object.assign(ST, patch);
+    const keys = Object.keys(patch);
+    for (let i = subs.length - 1; i >= 0; i--) if (!subs[i].el.isConnected) subs.splice(i, 1);
+    subs.slice().forEach((s) => { if (!s.keys || s.keys.some((k) => keys.includes(k))) s.fn(ST, keys); });
+  }
+  function sub(el, keys, fn) { subs.push({ el, keys, fn }); fn(ST, keys || []); }
+
+  // ---------- Timer animasi: berhenti saat di luar layar, terlepas, tab tersembunyi, atau Jeda gerak ----------
+  function makeLoop(el, frame) {
+    const L = { el, frame, t: null, vis: false, last: 0 };
+    L.io = new IntersectionObserver((es) => { L.vis = es[es.length - 1].isIntersecting; syncLoop(L); });
+    L.io.observe(el); loops.add(L); frame(0, true);
+    return L;
+  }
+  function syncLoop(L) {
+    if (!L.el.isConnected) { if (L.t) L.t.stop(); L.io.disconnect(); loops.delete(L); return; }
+    const run = L.vis && ST.motion && !document.hidden;
+    if (run && !L.t) {
+      L.last = 0;
+      L.t = d3.timer((el) => {
+        if (!L.el.isConnected) { syncLoop(L); return; }
+        const dt = L.last ? Math.min(64, el - L.last) : 16; L.last = el; L.frame(dt, false);
+      });
+    } else if (!run && L.t) { L.t.stop(); L.t = null; L.frame(0, true); }
+  }
+  const syncLoops = () => loops.forEach(syncLoop);
+  document.addEventListener("visibilitychange", () => { if (started && d3) syncLoops(); });
+
+  // ---------- Format Indonesia ----------
+  let NF, TL, fShort, fLong, fDay, fTick, fDayName, fInt, parse;
+  function initFormats() {
+    NF = d3.formatLocale({ decimal: ",", thousands: ".", grouping: [3], currency: ["Rp", ""], minus: "\u2212" });
+    TL = d3.timeFormatLocale({ dateTime: "%A, %e %B %Y %X", date: "%d/%m/%Y", time: "%H.%M.%S", periods: ["", ""],
+      days: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"], shortDays: ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
+      months: ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
+      shortMonths: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"] });
+    parse = d3.utcParse("%Y-%m-%d");
+    const w = (f) => (s) => { const d = typeof s === "string" ? parse(s) : s; return d ? f(d) : "\u2014"; };
+    fShort = w(TL.utcFormat("%-d %b")); fLong = w(TL.utcFormat("%-d %B %Y")); fDay = w(TL.utcFormat("%A, %-d %b"));
+    fTick = w(TL.utcFormat("%a %-d")); fDayName = w(TL.utcFormat("%A"));
+    fInt = (v) => v == null ? "\u2014" : NF.format(",d")(Math.round(v));
+  }
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const fSent = (v) => { if (v == null || isNaN(v)) return "\u2014"; const a = r2(Math.abs(v)); return (a === 0 ? "" : v > 0 ? "+" : "\u2212") + NF.format(".2f")(a); };
+  const fPct1 = (v) => { if (v == null || isNaN(v)) return "\u2014"; const a = Math.round(Math.abs(v) * 10) / 10; return (a === 0 ? "" : v > 0 ? "+" : "\u2212") + NF.format(".1f")(a) + "%"; };
+  const fDec2 = (v) => v == null ? "\u2014" : NF.format(",.2f")(v);
+  let toneColor;
+  const toneCls = (t) => t < 0 ? "t-neg" : t > 0 ? "t-pos" : "t-neu";
+  const toneLbl = (t) => t < 0 ? "Menekan" : t > 0 ? "Optimis" : "Netral";
+  const sentCls = (v) => v == null ? "" : r2(v) < 0 ? "neg" : r2(v) > 0 ? "pos" : "mid";
+
+  // ---------- Perhitungan turunan (fungsi murni) ----------
+  const eng = (p) => (+p.likes || 0) + (+p.reposts || 0) + (+p.replies || 0);
+  const amp = (p) => p.likes > 0 ? Math.round(100 * p.reposts / p.likes) : 0;
+  const toneW = (ps) => { const s = d3.sum(ps, eng); return s ? d3.sum(ps, (p) => eng(p) * p.tone) / s : null; };
+  const mode = (arr) => { const m = d3.rollup(arr, (v) => v.length, (x) => x); return [...m].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null; };
+  function derive(posts, mkt) {
+    const P = posts.filter((p) => p && p.id && p.topic && p.posted).map((p) => ({ ...p, engagement: eng(p), amp: amp(p) }));
+    const extra = [...new Set(P.map((p) => p.topic))].filter((t) => !ORDER.includes(t));
+    const topics = ORDER.filter((t) => P.some((p) => p.topic === t)).concat(extra);
+    const ord = (t) => topics.indexOf(t);
+    const code = (t) => CODE[t] || t.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
+    const post_rows = P.slice().sort((a, b) => ord(a.topic) - ord(b.topic) || b.engagement - a.engagement);
+    const byEng = P.slice().sort((a, b) => b.engagement - a.engagement);
+    const top_posts = byEng.slice(0, 6);
+    const rank = new Map(byEng.map((p, i) => [p.id, i]));
+    const ds = P.map((p) => parse(p.posted)).filter(Boolean);
+    const d0 = d3.min(ds), d1 = d3.max(ds);
+    const dates = d0 ? d3.utcDay.range(d0, d3.utcDay.offset(d1, 1)).map(d3.utcFormat("%Y-%m-%d")) : [];
+    const day_summary = dates.map((date) => {
+      const ps = P.filter((p) => p.posted === date), id = ps.filter((p) => p.region === "Indonesia"), gl = ps.filter((p) => p.region !== "Indonesia");
+      return { date, n: ps.length, n_id: id.length, n_gl: gl.length, interactions: d3.sum(ps, eng), tone_all: toneW(ps), tone_id: toneW(id), tone_gl: toneW(gl) };
+    });
+    const day_top = dates.map((date) => { const ps = P.filter((p) => p.posted === date); return ps.length ? { date, n: ps.length, post: ps.slice().sort((a, b) => b.engagement - a.engagement)[0] } : null; }).filter(Boolean);
+    const theme_summary = topics.map((t) => {
+      const ps = P.filter((p) => p.topic === t);
+      return { topic: t, code: code(t), idx: ord(t), region: mode(ps.map((p) => p.region)), emotion: mode(ps.map((p) => p.emotion)), n: ps.length,
+        interactions: d3.sum(ps, eng), tone_w: toneW(ps), tone_plain: d3.mean(ps, (p) => p.tone), neg_share: 100 * ps.filter((p) => p.tone === -1).length / ps.length };
+    }).sort((a, b) => a.tone_w - b.tone_w);
+    const theme_day = new Map();
+    topics.forEach((t) => dates.forEach((date) => {
+      const ps = P.filter((p) => p.topic === t && p.posted === date);
+      if (ps.length) theme_day.set(t + "|" + date, { n: ps.length, interactions: d3.sum(ps, eng), tone_w: toneW(ps) });
+    }));
+    const worst = theme_summary[0], best = theme_summary[theme_summary.length - 1];
+    const kpis = { n_posts: P.length, n_topics: topics.length, interactions: d3.sum(P, eng), tone_w: toneW(P),
+      tone_id: toneW(P.filter((p) => p.region === "Indonesia")), tone_gl: toneW(P.filter((p) => p.region !== "Indonesia")),
+      worst_topic: worst?.topic, worst_tone: worst?.tone_w, worst_n: worst?.n, best_topic: best?.topic, best_tone: best?.tone_w };
+    const M = (mkt || []).filter((r) => r && r.date).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+    const ih = M.filter((r) => r.ihsg != null), fx = M.filter((r) => r.usdidr != null);
+    const lo = d3.least(ih, (r) => r.ihsg), hi = d3.greatest(fx, (r) => r.usdidr);
+    const m = { rows: M,
+      ihsg_first: ih[0]?.ihsg, ihsg_first_date: ih[0]?.date, ihsg_last: ih.at(-1)?.ihsg, ihsg_last_date: ih.at(-1)?.date,
+      ihsg_chg: ih.length > 1 ? Math.round((ih.at(-1).ihsg / ih[0].ihsg - 1) * 1000) / 10 : null, ihsg_low: lo?.ihsg, ihsg_low_date: lo?.date,
+      fx_first: fx[0]?.usdidr, fx_first_date: fx[0]?.date, fx_last: fx.at(-1)?.usdidr, fx_last_date: fx.at(-1)?.date,
+      fx_chg: fx.length > 1 ? Math.round((fx.at(-1).usdidr / fx[0].usdidr - 1) * 1000) / 10 : null, fx_high: hi?.usdidr, fx_high_date: hi?.date };
+    const byTopic = new Map(theme_summary.map((t) => [t.topic, t]));
+    const captured = d3.max(P, (p) => p.captured) || null;
+    return { P, topics, code, post_rows, top_posts, rank, dates, day_summary, day_top, theme_summary, byTopic, theme_day, kpis, mkt: m, captured };
+  }
+
+  // ---------- Tooltip ----------
+  function tipRow(color, label, value) { return '<div class="row">' + (color ? '<i style="background:' + color + '"></i>' : "") + "<span>" + esc(label) + "</span><b>" + esc(value) + "</b></div>"; }
+  function tipShow(ev, html) {
+    if (!tip) return; tip.innerHTML = html; tip.hidden = false;
+    let x, y;
+    if (ev && ev.clientX != null && ev.type !== "focus") { x = ev.clientX; y = ev.clientY; }
+    else { const r = (ev.currentTarget || ev.target).getBoundingClientRect(); x = r.right; y = r.top + r.height / 2; }
+    const tr = tip.getBoundingClientRect(), pad = 14;
+    let L = x + pad, T = y + pad;
+    if (L + tr.width > innerWidth - 8) L = x - tr.width - pad;
+    if (T + tr.height > innerHeight - 8) T = y - tr.height - pad;
+    tip.style.left = Math.max(8, L) + "px"; tip.style.top = Math.max(8, T) + "px";
+  }
+  const tipHide = () => { if (tip) tip.hidden = true; };
+
+  // ---------- Kerangka halaman ----------
+  const SKL = (w) => '<span class="op-sk" style="width:' + w + '"></span>';
+  function shell() {
+    return '<div class="op-in">' +
+      '<section class="op-hero op-r" id="op-atas" style="--i:0">' +
+        '<div class="op-top"><nav class="op-nav" aria-label="Bagian Orbit Pasar">' +
+          ["orbit:Orbit", "radar:Radar", "cuitan:Cuitan", "pasar:Pasar"].map((s, i) => { const [k, l] = s.split(":"); return '<button type="button" data-go="' + k + '" aria-current="' + (i === 0) + '">' + l + "</button>"; }).join("") +
+        '</nav><span class="op-badge" id="op-badge"><i aria-hidden="true"></i>Memuat…</span></div>' +
+        '<p class="op-eyebrow">Psikologi pasar · cuitan X</p><h1 class="op-h1">Orbit Pasar</h1>' +
+        '<p class="op-lede" id="op-lede">' + SKL("90%") + '<span class="op-sk" style="width:60%;margin-top:8px"></span></p></section>' +
+      '<div class="op-banner op-r" style="--i:1"><b>Data nyata, tetapi sampel.</b> Isinya cuitan X dengan interaksi tertinggi yang dicatat dari pencarian “Top” per tema untuk satu minggu terakhir di akun X milik pengguna, bukan total volume percakapan. Nada tiap cuitan adalah penilaian Claude (menekan, netral, atau optimis), bukan hasil model terlatih. Angka bot, akun unik, dan jumlah mention sengaja tidak ada, begitu pula data Threads, karena butuh akses API yang belum tersedia. Indeks dan kurs pasar berasal dari pemberitaan penutupan bursa.</div>' +
+      '<div class="op-kpis op-r" id="op-kpis" style="--i:2">' + Array.from({ length: 5 }, () => '<div class="op-kpi">' + SKL("50%") + '<span class="op-sk" style="height:30px;margin:10px 0;width:70%"></span>' + SKL("85%") + "</div>").join("") + "</div>" +
+      '<section class="op-card op-space op-r" id="op-orbit" style="--i:3" aria-labelledby="op-orbit-h">' +
+        '<div class="op-head"><div><p class="op-eyebrow">Peta orbit</p><h2 class="op-h2" id="op-orbit-h">Tata surya sentimen</h2></div>' +
+        '<button class="op-ghost" type="button" id="op-motion" aria-pressed="false">Jeda gerak</button></div>' +
+        '<p class="op-note">Matahari adalah nada keseluruhan. Tiap planet satu tema: makin dekat ke matahari makin menekan, makin besar makin banyak interaksi, dan warnanya mengikuti nada (merah menekan, kuning netral, hijau optimis). Klik planet untuk membuka cuitan teratasnya. Putar garis waktu untuk melihat orbit hari demi hari; planet redup berarti tema itu tidak punya cuitan di hari tersebut.</p>' +
+        '<div class="op-orbit-grid"><div style="min-width:0"><div class="op-orbit-svg" id="op-orbit-svg"><span class="op-sk" style="height:360px"></span></div><div id="op-scrub"></div></div>' +
+        '<aside class="op-panel" id="op-panel" aria-live="polite">' + SKL("40%") + '<span class="op-sk" style="height:22px;margin:10px 0"></span>' + SKL("100%") + "</aside></div></section>" +
+      '<section class="op-card op-space op-r" id="op-radar" style="--i:4" aria-labelledby="op-radar-h">' +
+        '<div class="op-head"><div><p class="op-eyebrow">Radar cuitan</p><h2 class="op-h2" id="op-radar-h">Setiap titik satu cuitan</h2></div></div>' +
+        '<p class="op-note">Enam sektor untuk enam tema. Makin dekat ke pusat, makin tinggi peringkat interaksi cuitan itu (urutan, bukan skala). Warna mengikuti nada. Titik menyala saat dilewati sapuan radar. Arahkan kursor untuk ringkasannya, klik untuk memilih temanya di peta orbit. Bila satu hari dipilih di garis waktu, cuitan hari lain diredupkan.</p>' +
+        '<div class="op-radar-grid"><div class="op-radar-svg" id="op-radar-svg"><span class="op-sk" style="height:320px;width:100%"></span></div><div><div class="op-rlist" id="op-rlist"></div><div class="op-legend" id="op-legend" hidden><span class="g"></span><span>menekan → optimis</span><span>batang = porsi interaksi</span><span>cincin putus-putus = 3 cuitan teratas</span></div></div></div></section>' +
+      '<section class="op-card op-r" id="op-nada" style="--i:5"><p class="op-eyebrow">Nada per tema</p><h2 class="op-h2">Nada cuitan per tema</h2>' +
+        '<p class="op-note">Batang: rata-rata nada ditimbang interaksi, dari −1 (menekan) sampai +1 (optimis). Garis tipis: rata-rata tanpa bobot, agar terlihat bila satu cuitan viral mendominasi. Angka dalam kurung adalah jumlah cuitan yang dicatat. ID = Indonesia.</p><div class="op-chart" id="op-nada-c">' + SKL("100%") + "</div></section>" +
+      '<section class="op-card op-r" id="op-cuitan" style="--i:6"><p class="op-eyebrow">Cuitan paling ramai</p><h2 class="op-h2">Enam cuitan dengan interaksi tertinggi</h2>' +
+        '<p class="op-note">Enam cuitan dengan interaksi tertinggi dari seluruh yang dicatat. Ringkasan ditulis ulang oleh Claude, bukan kutipan; buka tautannya untuk teks asli. Repost per 100 suka di atas 30 ditandai merah: cuitan lebih sering disebar ulang dibanding disukai. Ambang itu patokan kasar buatan Claude, bukan standar baku.</p><div class="op-posts" id="op-posts">' + SKL("100%") + "</div></section>" +
+      '<section class="op-card op-r" id="op-harian" style="--i:7"><p class="op-eyebrow">Nada harian</p><h2 class="op-h2">Nada dari hari ke hari</h2>' +
+        '<p class="op-note">Rata-rata nada cuitan teratas menurut hari terbit (WIB), ditimbang interaksi, dipisah Indonesia dan Global. Titik makin besar bila lebih banyak cuitan masuk sampel hari itu. Hari dengan sedikit cuitan, biasanya akhir pekan, dibaca hati-hati karena satu cuitan bisa menentukan hasilnya.</p><div class="op-chart" id="op-harian-c">' + SKL("100%") + "</div></section>" +
+      '<section class="op-card op-r" id="op-top-harian" style="--i:8"><p class="op-eyebrow">Per hari</p><h2 class="op-h2">Cuitan teratas tiap hari</h2>' +
+        '<p class="op-note">Cuitan dengan interaksi tertinggi untuk setiap hari terbit, dari seluruh yang dicatat sepanjang minggu terakhir. Jumlah cuitan hari itu di sebelah tanggal.</p><div class="op-days" id="op-days">' + SKL("100%") + "</div></section>" +
+      '<section class="op-card op-r" id="op-semua" style="--i:9"><p class="op-eyebrow">Data lengkap</p><h2 class="op-h2">Semua cuitan</h2>' +
+        '<p class="op-note">Diurutkan per tema, lalu menurut interaksi. Klik judul kolom angka untuk mengurutkan ulang. Tautan membuka cuitan aslinya di X. Interaksi adalah angka yang tampil di X saat pengambilan dan terus berubah.</p><div id="op-table">' + SKL("100%") + "</div></section>" +
+      '<section class="op-mkt op-r" id="op-pasar" style="--i:10;scroll-margin-top:90px">' +
+        '<div class="op-card"><p class="op-eyebrow">Pasar</p><h2 class="op-h2">IHSG, penutupan harian</h2><p class="op-note">Arahkan kursor untuk melihat angka tiap hari. Sumbu tidak mulai dari nol agar perubahan terlihat. Area teduh = rentang cuitan.</p><div class="op-chart" id="op-ihsg">' + SKL("100%") + "</div></div>" +
+        '<div class="op-card"><p class="op-eyebrow">Pasar</p><h2 class="op-h2">USD/IDR, penutupan spot</h2><p class="op-note">Rupiah per dolar AS; naik berarti rupiah melemah. Data menurut Bloomberg yang dikutip media, hari tanpa angka terverifikasi dilewati.</p><div class="op-chart" id="op-fx">' + SKL("100%") + "</div></div></section>" +
+      '<details class="op-details op-r" style="--i:11"><summary>Cara pengambilan data, definisi, dan keterbatasan</summary><ul>' +
+        "<li><i>Pengambilan.</i> Claude menjalankan pencarian “Top” di X lewat akun pengguna dengan kata kunci tiap tema (misalnya IHSG, rupiah, AI bubble, Fed rates, oil prices), membatasi rentang waktu ke tujuh hari terakhir (batas awal dan akhir ditetapkan seragam untuk semua tema) dan batas minimal suka, menggulir beberapa layar hasil, lalu mencatat cuitan beserta angka interaksinya. Cuitan yang tidak berkaitan dengan pasar atau ekonomi dibuang. Dari yang tercatat, paling banyak dua belas cuitan berinteraksi tertinggi per tema yang dipakai. Tanggal cuitan dihitung dari ID cuitan dan memakai waktu WIB.</li>" +
+        "<li><i>Nama akun.</i> Nama akun hanya ditampilkan untuk media, lembaga, agregator berita, dan tokoh publik; akun individu biasa tidak ditampilkan. Teks cuitan tidak disalin: ringkasan ditulis ulang oleh Claude, dan tautan membuka cuitan asli di X.</li>" +
+        "<li><i>Tema dan nada.</i> Tema ditentukan dari kata kunci dan penilaian Claude; satu cuitan hanya masuk satu tema. Nada diberi Claude: −1 bila cuitan menekan atau pesimis terhadap pasar, 0 bila netral atau campuran, +1 bila optimis. Penilaian ini subjektif dan belum diuji pihak lain. Skor tema adalah rata-rata nada ditimbang interaksi (suka + repost + balasan), jadi satu cuitan viral bisa menentukan hasilnya; garis tipis pada grafik menunjukkan rata-rata tanpa bobot.</li>" +
+        "<li><i>Yang tidak ada.</i> Jumlah seluruh cuitan per tema, mention per hari, akun unik, porsi bot, dan data Threads. Semuanya butuh API X atau pencarian X di xAI, serta izin pencarian kata kunci Threads dari Meta. Karena sampelnya hanya cuitan teratas, hasilnya condong ke cuitan yang paling viral dan tidak mewakili seluruh percakapan.</li>" +
+        "<li><i>Repost per 100 suka</i> membandingkan sebaran ulang dengan apresiasi: angka tinggi berarti cuitan menyebar lebih jauh daripada disukai. Ini petunjuk, bukan bukti amplifikasi terorganisir.</li>" +
+        "<li><i>Data pasar.</i> Penutupan IHSG dari pemberitaan Bursa Efek Indonesia (Kontan, Bisnis.com, Pasardana, CNBC Indonesia); kurs USD/IDR spot dari data Bloomberg yang dikutip Kontan dan Metro TV. Selisih waktu antara cuitan dan pergerakan pasar belum membuktikan sebab-akibat.</li>" +
+      "</ul></details>" +
+      '<p class="op-foot op-r" id="op-foot" style="--i:12"></p></div>';
+  }
+
+  // ---------- Bagian statis ----------
+  function renderHero() {
+    const k = D.kpis, ds = D.dates;
+    const b = document.getElementById("op-badge");
+    if (ds.length) {
+      const a = parse(ds[0]), z = parse(ds.at(-1)), sameM = a.getUTCMonth() === z.getUTCMonth();
+      b.lastChild.textContent = (sameM ? a.getUTCDate() : fShort(a)) + "–" + fLong(z).replace(/^(\d+) (\S+) (\d+)$/, (m, d, mo, y) => d + " " + mo.slice(0, 3) + " " + y) + " · " + ds.length + " hari";
+    } else b.lastChild.textContent = "—";
+    document.getElementById("op-lede").innerHTML = "Dari <b>" + fInt(k.n_posts) + "</b> cuitan teratas sepekan terakhir yang dicatat, tema dengan nada paling menekan adalah “" + esc(k.worst_topic || "—") + "” (skor <b>" + fSent(k.worst_tone) + "</b>) dan tema paling optimis adalah “" + esc(k.best_topic || "—") + "” (skor <b>" + fSent(k.best_tone) + "</b>).";
+    const m = D.mkt;
+    const kp = (l, v, s, cls, txt) => '<div class="op-kpi"><div class="l">' + l + '</div><div class="v ' + (cls || "") + (txt ? " txt" : "") + '">' + v + '</div><div class="s">' + s + "</div></div>";
+    document.getElementById("op-kpis").innerHTML =
+      kp("Cuitan dicatat", fInt(k.n_posts), "Total interaksi <b>" + fInt(k.interactions) + "</b> (suka, repost, balasan) di " + k.n_topics + " tema") +
+      kp("Skor nada keseluruhan", fSent(k.tone_w), "Skala −1 (menekan) sampai +1 (optimis), ditimbang interaksi. Indonesia <b>" + fSent(k.tone_id) + "</b> · Global <b>" + fSent(k.tone_gl) + "</b>", sentCls(k.tone_w)) +
+      kp("Tema paling menekan", esc(k.worst_topic || "—"), "Skor <b>" + fSent(k.worst_tone) + "</b> dari " + fInt(k.worst_n) + " cuitan", "neg", true) +
+      kp("IHSG, perubahan penutupan", fPct1(m.ihsg_chg), "Dari <b>" + fDec2(m.ihsg_first) + "</b> (" + fShort(m.ihsg_first_date) + ") ke <b>" + fDec2(m.ihsg_last) + "</b> (" + fShort(m.ihsg_last_date) + "). Terendah " + fDec2(m.ihsg_low) + " (" + fShort(m.ihsg_low_date) + ")", sentCls(m.ihsg_chg)) +
+      kp("USD/IDR, perubahan spot", fPct1(m.fx_chg), "Dari <b>" + fInt(m.fx_first) + "</b> (" + fShort(m.fx_first_date) + ") ke <b>" + fInt(m.fx_last) + "</b> (" + fShort(m.fx_last_date) + "). Tertinggi " + fInt(m.fx_high) + " (" + fShort(m.fx_high_date) + ")", m.fx_chg > 0 ? "neg" : m.fx_chg < 0 ? "pos" : "mid");
+    const lastM = D.mkt.rows.at(-1)?.date;
+    document.getElementById("op-foot").innerHTML = "Cuitan dan interaksi diambil pada <i>" + esc(fLong(D.captured)) + "</i>. Data pasar sampai <i>" + esc(fLong(lastM)) + "</i>.";
+  }
+  const accName = (p) => p.akun ? esc(p.akun) : "akun individu";
+  const tchip = (t) => '<span class="op-tchip"><i style="background:' + toneColor(D.byTopic.get(t)?.tone_w ?? 0) + '"></i>' + esc(t) + "</span>";
+  const tone = (t) => '<span class="op-tone ' + toneCls(t) + '">' + toneLbl(t) + "</span>";
+  const stats = (p, ampToo) => '<div class="op-stats"><span>Suka <b>' + fInt(p.likes) + "</b></span><span>Repost <b>" + fInt(p.reposts) + "</b></span><span>Balasan <b>" + fInt(p.replies) + "</b></span>" +
+    (ampToo ? '<span>Repost per 100 suka <b class="' + (p.amp >= AMP ? "hot" : "") + '">' + fInt(p.amp) + "</b></span>" : "") + "</div>";
+  const link = (p) => safeUrl(p.url) ? '<a class="op-link" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">Buka cuitan di X ↗</a>' : "";
+  function renderPosts() {
+    document.getElementById("op-posts").innerHTML = D.top_posts.map((p) =>
+      '<article class="op-post"><div class="top">' + tchip(p.topic) + tone(p.tone) + '<span class="acc">' + accName(p) + "</span></div><p>" + esc(p.summary) + "</p>" + stats(p, true) + link(p) + "</article>").join("");
+    document.getElementById("op-days").innerHTML = D.day_top.map((d) => {
+      const p = d.post;
+      return '<div class="op-drow"><div class="d"><b>' + esc(fDay(d.date)) + "</b><span>" + d.n + ' cuitan</span></div><div><div class="m">' + tchip(p.topic) + tone(p.tone) +
+        "<span>Akun: " + (p.akun ? esc(p.akun) : "akun individu, tidak ditampilkan") + "</span></div><p>" + esc(p.summary) + "</p>" + stats(p, true) + link(p) + "</div></div>";
+    }).join("");
+  }
+  // Tabel semua cuitan: cari + urutkan kolom angka/tanggal.
+  function renderTable() {
+    const host = document.getElementById("op-table");
+    host.innerHTML = '<div class="op-tools"><input class="op-search" type="search" id="op-q" placeholder="Cari ringkasan, akun, atau tema" aria-label="Cari cuitan"><span class="op-count" id="op-cnt"></span></div>' +
+      '<div class="op-tablewrap" tabindex="0" aria-label="Tabel semua cuitan"><table class="op-table"><thead><tr>' +
+      [["akun", "Akun"], ["summary", "Ringkasan"], ["topic", "Tema"], ["posted", "Tanggal", 1], ["tone", "Nada", 1], ["likes", "Suka", 1, 1], ["reposts", "Repost", 1, 1], ["replies", "Balasan", 1, 1], ["amp", "Repost per 100 suka", 1, 1], ["url", "Tautan"]]
+        .map(([k, l, s, r]) => '<th scope="col"' + (r ? ' class="r"' : "") + (s ? ' data-k="' + k + '" aria-sort="none"><button type="button">' + l + "</button>" : ">" + l) + "</th>").join("") +
+      "</tr></thead><tbody></tbody></table></div>";
+    let sortK = null, dir = -1;
+    const body = host.querySelector("tbody");
+    const draw = () => {
+      const q = host.querySelector("#op-q").value.trim().toLowerCase();
+      let rows = D.post_rows.filter((p) => !q || [p.akun, p.summary, p.topic].join(" ").toLowerCase().includes(q));
+      if (sortK) rows = rows.slice().sort((a, b) => (a[sortK] < b[sortK] ? -1 : a[sortK] > b[sortK] ? 1 : 0) * dir || b.engagement - a.engagement);
+      host.querySelector("#op-cnt").textContent = rows.length + " dari " + D.post_rows.length + " cuitan";
+      body.innerHTML = rows.length ? rows.map((p) => "<tr><td class=\"acc" + (p.akun ? "" : " ind") + "\">" + accName(p) + '</td><td class="sum">' + esc(p.summary) + "</td><td>" + tchip(p.topic) + '</td><td style="white-space:nowrap">' + esc(fShort(p.posted)) + "</td><td>" + tone(p.tone) +
+        '</td><td class="r">' + fInt(p.likes) + '</td><td class="r">' + fInt(p.reposts) + '</td><td class="r">' + fInt(p.replies) + '</td><td class="r' + (p.amp >= AMP ? " hot" : "") + '">' + fInt(p.amp) + "</td><td>" +
+        (safeUrl(p.url) ? '<a class="op-link" style="margin:0" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">Buka</a>' : "—") + "</td></tr>").join("")
+        : '<tr><td colspan="10" style="color:var(--dim)">Tidak ada cuitan yang cocok.</td></tr>';
+    };
+    host.querySelector("#op-q").addEventListener("input", draw);
+    host.querySelector("thead").addEventListener("click", (e) => {
+      const th = e.target.closest("th[data-k]"); if (!th) return;
+      const k = th.dataset.k;
+      if (sortK === k) { if (dir === -1) dir = 1; else { sortK = null; } } else { sortK = k; dir = -1; }
+      host.querySelectorAll("th[data-k]").forEach((x) => x.setAttribute("aria-sort", x.dataset.k === sortK ? (dir === 1 ? "ascending" : "descending") : "none"));
+      draw();
+    });
+    draw();
+  }
+
+  // ---------- Peta orbit ----------
+  function renderOrbit() {
+    const host = document.getElementById("op-orbit-svg"); host.innerHTML = "";
+    const W = Math.max(300, host.clientWidth), mob = W < 560;
+    const H = mob ? W * 0.98 : Math.min(580, W * 0.7, Math.max(380, 2 * (W / 2 - 96) * 0.5 + 130));
+    const SQ = mob ? 0.66 : 0.5, sunR = mob ? 32 : 44, cx = W / 2, cy = H / 2;
+    // Orbit terdalam sedikit di luar matahari agar planet paling menekan tidak menutupi matahari.
+    const rMin = Math.max(sunR + (mob ? 30 : 46), (sunR + (mob ? 8 : 12)) / SQ), maxR = Math.max(rMin + 20, Math.min(W / 2 - (mob ? 46 : 96), (H / 2 - 44) / SQ));
+    const R = (t) => rMin + (Math.max(-1, Math.min(1, t)) + 1) / 2 * (maxR - rMin);
+    const TS = D.theme_summary.slice().sort((a, b) => a.idx - b.idx);
+    const size = d3.scaleSqrt().domain([0, d3.max(TS, (t) => t.interactions) || 1]).range(mob ? [4, 18] : [5, 27]);
+    const svg = d3.create("svg").attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H]).attr("role", "group").attr("aria-label", "Peta orbit tema");
+    const defs = svg.append("defs");
+    const sg = defs.append("radialGradient").attr("id", "op-sun").attr("cx", "40%").attr("cy", "38%");
+    [["0%", "#f2fbff"], ["35%", "#a6dbe6"], ["70%", "#68adb1"], ["100%", "#1f4a52"]].forEach(([o, c]) => sg.append("stop").attr("offset", o).attr("stop-color", c));
+    const cg = defs.append("radialGradient").attr("id", "op-cor");
+    [["0%", "rgba(104,173,177,.45)"], ["45%", "rgba(104,173,177,.14)"], ["100%", "rgba(104,173,177,0)"]].forEach(([o, c]) => cg.append("stop").attr("offset", o).attr("stop-color", c));
+    TS.forEach((t, i) => { const g = defs.append("radialGradient").attr("id", "op-pg" + i).attr("cx", "35%").attr("cy", "32%"); const c = toneColor(t.tone_w);
+      [["0%", "#ffffff"], ["30%", c], ["100%", d3.color(c).darker(1.6).formatHex()]].forEach(([o, cc]) => g.append("stop").attr("offset", o).attr("stop-color", cc)); });
+    // Bintang deterministik.
+    const rnd = d3.randomLcg(11), gs = svg.append("g").attr("aria-hidden", "true");
+    for (let i = 0; i < (mob ? 70 : 150); i++) {
+      const c = gs.append("circle").attr("class", "op-star").attr("cx", rnd() * W).attr("cy", rnd() * H).attr("r", 0.4 + rnd() * 1.1).attr("fill", "#dfe9f5").attr("opacity", 0.12 + rnd() * 0.55);
+      if (rnd() < 0.3) c.classed("tw", true).style("animation-delay", (-rnd() * 3.8).toFixed(2) + "s");
+    }
+    const z = R(0);
+    svg.append("ellipse").attr("cx", cx).attr("cy", cy).attr("rx", z).attr("ry", z * SQ).attr("fill", "none").attr("stroke", "rgba(230,237,243,.35)").attr("stroke-dasharray", "1 6").attr("aria-hidden", "true");
+    svg.append("text").attr("x", cx).attr("y", cy - z * SQ - 6).attr("text-anchor", "middle").attr("fill", "#8d9aab").attr("font-size", 10.5).attr("font-family", "var(--mono)").attr("aria-hidden", "true").text("garis nada 0");
+    const gOrb = svg.append("g").attr("aria-hidden", "true");
+    const gBack = svg.append("g");
+    const gSun = svg.append("g").attr("aria-hidden", "true");
+    gSun.append("circle").attr("class", "op-corona").attr("cx", cx).attr("cy", cy).attr("r", sunR * 2.7).attr("fill", "url(#op-cor)");
+    gSun.append("circle").attr("cx", cx).attr("cy", cy).attr("r", sunR).attr("fill", "url(#op-sun)");
+    const gFront = svg.append("g");
+    const gTxt = svg.append("g").attr("class", "op-suntxt");
+    const sunV = gTxt.append("text").attr("x", cx).attr("y", cy + (mob ? 4 : 6)).attr("font-size", mob ? 20 : 26).attr("font-weight", 700).attr("fill", "#0f151d").attr("font-family", "var(--mono)");
+    const sunL = gTxt.append("text").attr("x", cx).attr("y", cy + (mob ? 16 : 21)).attr("font-size", mob ? 7.5 : 9.5).attr("letter-spacing", 1.6).attr("font-weight", 700).attr("fill", "#0f151d");
+    const gLab = svg.append("g").attr("class", "op-lab");
+    const t0 = performance.now(), still0 = !ST.motion || RM.matches;
+    const P = TS.map((t, i) => {
+      const r = size(t.interactions);
+      const orb = gOrb.append("ellipse").attr("cx", cx).attr("cy", cy).attr("fill", "none").attr("stroke", "rgba(99,161,211,.28)").attr("stroke-dasharray", "2 5");
+      const g = gBack.append("g").attr("class", "op-pl").attr("tabindex", 0).attr("role", "button").attr("aria-label", t.topic + ", nada " + fSent(t.tone_w) + ", " + t.n + " cuitan");
+      const s = g.append("g");
+      s.append("circle").attr("r", r * 1.9).attr("fill", toneColor(t.tone_w)).attr("fill-opacity", 0.14);
+      if (RINGED.has(t.topic)) s.append("ellipse").attr("rx", r * 1.85).attr("ry", r * 0.5).attr("transform", "rotate(-18)").attr("fill", "none").attr("stroke", d3.color(toneColor(t.tone_w)).brighter(0.6)).attr("stroke-opacity", 0.75).attr("stroke-width", Math.max(1.2, r * 0.12));
+      s.append("circle").attr("r", r).attr("fill", "url(#op-pg" + i + ")");
+      s.append("circle").attr("class", "op-focus").attr("r", r + 4).attr("fill", "none").attr("opacity", 0);
+      const moons = [0, 1, 2].map(() => s.append("circle").attr("r", 1.7).attr("fill", "#cfd9e4").attr("opacity", 0.8).node());
+      const sel = s.append("circle").attr("class", "op-spin").attr("r", r + 7).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 1.4).attr("stroke-dasharray", "3 4").attr("opacity", 0);
+      const lab = gLab.append("text").attr("aria-hidden", "true");
+      const ln = lab.append("tspan").text(mob ? t.code : t.topic), lv = lab.append("tspan").attr("class", "v").attr("dx", 6);
+      const o = { t, i, r, rad: R(t.tone_w), ang: (i / TS.length) * 2 * Math.PI + 0.5, node: g.node(), s: s.node(), orb: orb.node(), moons, sel, lab: lab.node(), lv, front: false, born: t0 + 250 + i * 160, w: 0, x: 0, y: 0, side: 1 };
+      g.on("mouseenter", (ev) => { hov = o; tipShow(ev, planetTip(o)); }).on("mousemove", (ev) => tipShow(ev, planetTip(o)))
+        .on("mouseleave", () => { hov = null; tipHide(); }).on("focus", (ev) => tipShow(ev, planetTip(o))).on("blur", tipHide)
+        .on("click", () => setST({ topic: t.topic })).on("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setST({ topic: t.topic }); } });
+      return o;
+    });
+    let hov = null;
+    const dayT = (o) => ST.day ? D.theme_day.get(o.t.topic + "|" + ST.day) : null;
+    function planetTip(o) {
+      const t = o.t, dd = dayT(o);
+      return '<div class="h">' + esc(t.topic) + "</div>" + tipRow(null, "Region", t.region) + tipRow(null, "Emosi", t.emotion) + tipRow(null, "Cuitan", fInt(t.n)) + tipRow(null, "Interaksi", fInt(t.interactions)) +
+        tipRow(toneColor(t.tone_w), "Nada berbobot", fSent(t.tone_w)) + (ST.day ? tipRow(dd ? toneColor(dd.tone_w) : "#555", "Nada " + fShort(ST.day), dd ? fSent(dd.tone_w) : "tidak ada cuitan") : "");
+    }
+    host.appendChild(svg.node());
+    // Ukur label sekali (lebar berubah saat teks nada berubah).
+    const measure = () => P.forEach((o) => { o.w = o.lab.getComputedTextLength ? o.lab.getComputedTextLength() : 80; });
+    const sunBox = { x0: cx - sunR, x1: cx + sunR, y0: cy - sunR * 0.6, y1: cy + sunR * 0.6 };
+    function placeLabels() {
+      const placed = [sunBox], hgt = 15;
+      const bodies = P.map((q) => ({ q, x0: q.x - q.r, x1: q.x + q.r, y0: q.y - q.r, y1: q.y + q.r }));
+      P.slice().sort((a, b) => a.y - b.y).forEach((o) => {
+        const opts = [];
+        const right = o.x + o.r + 8, left = o.x - o.r - 8 - o.w, pref = right + o.w > W - 6 ? -1 : left < 6 ? 1 : (o.x >= cx ? 1 : -1);
+        const sides = [pref, -pref].map((sd) => sd > 0 ? right : left).filter((x0) => x0 >= 2 && x0 + o.w <= W - 2);
+        const cxl = Math.max(2, Math.min(W - o.w - 2, o.x - o.w / 2));
+        sides.forEach((x0) => [0, 1, -1].forEach((k) => opts.push({ x0, y: o.y + 4 + k * 13 })));
+        opts.push({ x0: cxl, y: o.y + o.r + 15 }, { x0: cxl, y: o.y - o.r - 7 });
+        sides.forEach((x0) => [2, -2, 3, -3, 4, -4].forEach((k) => opts.push({ x0, y: o.y + 4 + k * 13 })));
+        if (!opts.length) opts.push({ x0: Math.max(2, Math.min(W - o.w - 2, o.x - o.w / 2)), y: o.y + o.r + 14 });
+        let best = opts[0];
+        for (const c of opts) { const b = { x0: c.x0 - 2, x1: c.x0 + o.w + 2, y0: c.y - hgt + 3, y1: c.y + 4 }; const hit = (q) => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0; if (!placed.some(hit) && !bodies.some((q) => q.q !== o && hit(q))) { best = c; break; } }
+        placed.push({ x0: best.x0 - 2, x1: best.x0 + o.w + 2, y0: best.y - hgt + 3, y1: best.y + 4 });
+        o.lab.setAttribute("x", best.x0.toFixed(1)); o.lab.setAttribute("y", best.y.toFixed(1));
+      });
+    }
+    measure();
+    const L = makeLoop(host, frame);
+    function frame(dt, still) {
+      const now = performance.now();
+      P.forEach((o) => {
+        const dd = dayT(o), target = R(dd ? dd.tone_w : o.t.tone_w);
+        if (still) o.rad = target; else o.rad += (target - o.rad) * Math.min(1, dt / 260);
+        if (!still) o.ang += 0.00017 * dt * Math.pow(rMin / o.rad, 1.15) * (hov === o ? 0.2 : 1);
+        o.x = cx + o.rad * Math.cos(o.ang); o.y = cy + o.rad * SQ * Math.sin(o.ang);
+        const front = Math.sin(o.ang) > 0;
+        if (front !== o.front) { (front ? gFront : gBack).node().appendChild(o.node); o.front = front; }
+        o.node.setAttribute("transform", "translate(" + o.x.toFixed(1) + "," + o.y.toFixed(1) + ")");
+        o.orb.setAttribute("rx", o.rad.toFixed(1)); o.orb.setAttribute("ry", (o.rad * SQ).toFixed(1));
+        const k = still || still0 ? 1 : Math.max(0, Math.min(1, (now - o.born) / 600)), sc = still || still0 ? 1 : d3.easeBackOut(k);
+        o.s.setAttribute("transform", "scale(" + sc.toFixed(3) + ")");
+        o.moons.forEach((m, j) => { const a = (still ? 0 : now * 0.0011 * (1 + j * 0.4)) + j * 2.1 + o.i, rr = o.r + 5 + j * 3.4; m.setAttribute("cx", (Math.cos(a) * rr).toFixed(1)); m.setAttribute("cy", (Math.sin(a) * rr * 0.45).toFixed(1)); });
+      });
+      placeLabels();
+    }
+    sub(host, ["topic", "day"], () => {
+      const ttl = ST.day ? D.day_summary.find((d) => d.date === ST.day) : null;
+      sunV.text(fSent(ST.day ? ttl?.tone_all : D.kpis.tone_w));
+      sunL.text(ST.day ? "NADA " + fDayName(ST.day).toUpperCase() : "NADA SEPEKAN");
+      P.forEach((o) => {
+        const dd = dayT(o), on = ST.topic === o.t.topic, dim = ST.day && !dd;
+        o.sel.attr("opacity", on ? 0.9 : 0); o.node.setAttribute("aria-pressed", String(on)); o.node.style.opacity = dim ? 0.25 : 1;
+        o.lv.text(fSent(dd ? dd.tone_w : (ST.day ? null : o.t.tone_w))).attr("fill", toneColor(dd ? dd.tone_w : o.t.tone_w));
+        o.lab.classList.toggle("dimtxt", !!dim);
+      });
+      measure(); if (!L.t) frame(0, true);
+    });
+  }
+
+  // ---------- Scrubber garis waktu ----------
+  let playT = null, scrubSync = () => {};
+  function stopPlay() { clearTimeout(playT); playT = null; }
+  function renderScrub() {
+    const host = document.getElementById("op-scrub");
+    const maxN = d3.max(D.day_summary, (d) => d.n) || 1;
+    host.innerHTML = '<div class="op-scrub"><button class="op-play" type="button" aria-pressed="false" aria-label="Putar garis waktu"></button>' +
+      '<button class="op-week" type="button" aria-pressed="true">Sepekan</button><div class="op-track" role="group" aria-label="Pilih hari"><span class="op-prog"></span>' +
+      D.day_summary.map((d) => { const sz = 9 + Math.sqrt(d.n) * 2.6; return '<button class="op-day" type="button" data-d="' + d.date + '" aria-pressed="false" title="' + esc(fLong(d.date) + " · " + d.n + " cuitan · nada " + fSent(d.tone_all)) + '"><span class="op-dd"><i style="width:' + sz.toFixed(1) + "px;height:" + sz.toFixed(1) + "px;background:" + (d.n ? toneColor(d.tone_all) : "#5a6575") + '"></i></span>' + esc(fTick(d.date)) + "</button>"; }).join("") + "</div></div>";
+    const play = host.querySelector(".op-play"), week = host.querySelector(".op-week"), track = host.querySelector(".op-track"), prog = host.querySelector(".op-prog");
+    const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>';
+    const step = () => {
+      const i = D.dates.indexOf(ST.day);
+      if (i + 1 >= D.dates.length) { stopPlay(); setST({ playing: false, day: null }); return; }
+      setST({ day: D.dates[i + 1] }); playT = setTimeout(step, 1700);
+    };
+    play.addEventListener("click", () => {
+      if (ST.playing) { stopPlay(); setST({ playing: false }); return; }
+      setST({ playing: true, day: ST.day && ST.day !== D.dates.at(-1) ? ST.day : D.dates[0] }); playT = setTimeout(step, 1700);
+    });
+    week.addEventListener("click", () => { stopPlay(); setST({ playing: false, day: null }); });
+    track.addEventListener("click", (e) => { const b = e.target.closest(".op-day"); if (!b) return; stopPlay(); setST({ playing: false, day: ST.day === b.dataset.d ? null : b.dataset.d }); });
+    scrubSync = () => {
+      play.innerHTML = ST.playing ? ICON_PAUSE : ICON_PLAY; play.setAttribute("aria-pressed", String(ST.playing)); play.setAttribute("aria-label", ST.playing ? "Jeda garis waktu" : "Putar garis waktu");
+      week.setAttribute("aria-pressed", String(!ST.day));
+      let act = null;
+      track.querySelectorAll(".op-day").forEach((b) => { const on = b.dataset.d === ST.day; b.setAttribute("aria-pressed", String(on)); if (on) act = b; });
+      const first = track.querySelector(".op-day");
+      prog.style.width = act ? Math.max(0, act.offsetLeft + act.offsetWidth / 2 - (first.offsetLeft + first.offsetWidth / 2)) + "px" : "0px";
+      prog.style.left = first ? (first.offsetLeft + first.offsetWidth / 2) + "px" : "18px";
+    };
+    sub(host, ["day", "playing"], () => scrubSync());
+  }
+
+  // ---------- Panel tema ----------
+  function renderPanel() {
+    const host = document.getElementById("op-panel");
+    sub(host, ["topic", "day"], () => {
+      const t = D.byTopic.get(ST.topic); if (!t) { host.innerHTML = '<p class="op-fail">Bagian ini gagal dimuat.</p>'; return; }
+      const dd = ST.day ? D.theme_day.get(t.topic + "|" + ST.day) : null;
+      const ps = D.P.filter((p) => p.topic === t.topic && (!ST.day || p.posted === ST.day)).sort((a, b) => b.engagement - a.engagement).slice(0, 3);
+      const n = ST.day ? (dd?.n || 0) : t.n, inter = ST.day ? (dd?.interactions || 0) : t.interactions, tw = ST.day ? dd?.tone_w : t.tone_w;
+      const pos = tw == null ? 50 : (Math.max(-1, Math.min(1, tw)) + 1) * 50;
+      const prev = host.querySelector(".op-meter i")?.style.left;
+      host.innerHTML = '<div class="op-panel-in"><p class="op-pcode">TEMA ' + String(t.idx + 1).padStart(2, "0") + " · " + (t.region === "Indonesia" ? "ID" : "GL") + (ST.day ? " · " + esc(fShort(ST.day).toUpperCase()) : "") + "</p>" +
+        '<h3 class="op-ptitle"><i style="background:' + toneColor(t.tone_w) + ";box-shadow:0 0 12px " + toneColor(t.tone_w) + '"></i>' + esc(t.topic) + "</h3>" +
+        '<div class="op-pk"><div><span>Cuitan</span><b>' + fInt(n) + "</b></div><div><span>Interaksi</span><b>" + fInt(inter) + '</b></div><div><span>Nada</span><b class="' + sentCls(tw) + '">' + fSent(tw) + "</b></div></div>" +
+        '<div class="op-meter" role="img" aria-label="Nada ' + fSent(tw) + ' pada skala −1 sampai +1"><i style="left:' + (prev || pos + "%") + '"></i></div><div class="op-meter-l"><span>−1</span><span>0</span><span>+1</span></div>' +
+        '<div class="op-chips" role="group" aria-label="Pilih tema">' + D.topics.map((x) => '<button class="op-chip" type="button" data-t="' + esc(x) + '" aria-pressed="' + (x === t.topic) + '"><i style="background:' + toneColor(D.byTopic.get(x).tone_w) + '"></i>' + esc(x) + "</button>").join("") + "</div>" +
+        '<p class="op-sub">Cuitan teratas' + (ST.day ? " · " + esc(fDay(ST.day)) : "") + "</p>" +
+        (ps.length ? ps.map((p) => '<div class="op-mini"><div class="a">' + accName(p) + " · " + esc(fShort(p.posted)) + "</div><p>" + esc(p.summary) + "</p>" + stats(p) + link(p) + "</div>").join("")
+          : '<p class="op-fail">Tidak ada cuitan tema ini pada ' + esc(fDay(ST.day)) + ".</p>") + "</div>";
+      const mk = host.querySelector(".op-meter i"); requestAnimationFrame(() => { mk.style.left = pos + "%"; });
+    });
+    host.addEventListener("click", (e) => { const b = e.target.closest(".op-chip"); if (b) setST({ topic: b.dataset.t }); });
+  }
+
+  // ---------- Radar ----------
+  function hashId(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 10007; return h / 10007; }
+  function renderRadar() {
+    const host = document.getElementById("op-radar-svg"); host.innerHTML = "";
+    const S = Math.max(270, Math.min(520, host.clientWidth || 520)), C = S / 2, RR = C - 40, N = D.topics.length, SEC = 360 / N;
+    const rad = (deg) => deg * Math.PI / 180, px = (r, a) => C + r * Math.sin(rad(a)), py = (r, a) => C - r * Math.cos(rad(a));
+    const svg = d3.create("svg").attr("width", S).attr("height", S).attr("viewBox", [0, 0, S, S]).attr("role", "group").attr("aria-label", "Radar cuitan");
+    const defs = svg.append("defs"), bg = defs.append("radialGradient").attr("id", "op-rbg");
+    [["0%", "rgba(104,173,177,.12)"], ["70%", "rgba(99,161,211,.05)"], ["100%", "rgba(99,161,211,.02)"]].forEach(([o, c]) => bg.append("stop").attr("offset", o).attr("stop-color", c));
+    svg.append("circle").attr("cx", C).attr("cy", C).attr("r", RR).attr("fill", "url(#op-rbg)");
+    const selArc = svg.append("path").attr("transform", "translate(" + C + "," + C + ")").attr("fill", "rgba(99,161,211,.1)");
+    const grid = svg.append("g").attr("aria-hidden", "true").attr("fill", "none");
+    [0.25, 0.5, 0.75, 1].forEach((f) => grid.append("circle").attr("cx", C).attr("cy", C).attr("r", RR * f).attr("stroke", "#68adb1").attr("stroke-opacity", f === 1 ? 0.45 : 0.2));
+    for (let i = 0; i < N; i++) grid.append("line").attr("x1", C).attr("y1", C).attr("x2", px(RR, i * SEC)).attr("y2", py(RR, i * SEC)).attr("stroke", "#68adb1").attr("stroke-opacity", 0.22);
+    for (let a = 0; a < 360; a += 5) { const L = a % 30 === 0 ? 8 : 4; grid.append("line").attr("x1", px(RR, a)).attr("y1", py(RR, a)).attr("x2", px(RR + L, a)).attr("y2", py(RR + L, a)).attr("stroke", "#68adb1").attr("stroke-opacity", a % 30 === 0 ? 0.6 : 0.3); }
+    D.topics.forEach((t, i) => { const a = i * SEC + SEC / 2; svg.append("text").attr("x", px(RR + 22, a)).attr("y", py(RR + 22, a) + 4).attr("text-anchor", "middle").attr("font-family", "var(--mono)").attr("font-size", 11).attr("font-weight", 700).attr("fill", toneColor(D.byTopic.get(t).tone_w)).text(D.code(t)); });
+    // Sapuan.
+    const sweep = svg.append("g").attr("aria-hidden", "true"), arc = d3.arc().innerRadius(0).outerRadius(RR), SW = 54, K = 16;
+    for (let k = 0; k < K; k++) sweep.append("path").attr("transform", "translate(" + C + "," + C + ")").attr("d", arc({ startAngle: rad(-(k + 1) * SW / K), endAngle: rad(-k * SW / K) })).attr("fill", "#68adb1").attr("fill-opacity", 0.32 * Math.pow(1 - k / K, 1.6));
+    sweep.append("line").attr("x1", C).attr("y1", C).attr("x2", C).attr("y2", C - RR).attr("stroke", "#bff3ee").attr("stroke-width", 1.5);
+    // Titik.
+    const n = D.P.length, engMax = d3.max(D.P, (p) => p.engagement) || 1;
+    const top3 = new Set(D.P.slice().sort((a, b) => b.engagement - a.engagement).slice(0, 3).map((p) => p.id));
+    const gB = svg.append("g");
+    const B = D.P.map((p, idx) => {
+      const i = D.topics.indexOf(p.topic), h = hashId(p.id), rk = D.rank.get(p.id);
+      const a = ((i * SEC + SEC / 2 + (h - 0.5) * (SEC - 14)) % 360 + 360) % 360;
+      const r = Math.max(10, Math.min(RR - 6, 16 + Math.pow(rk / Math.max(1, n - 1), 0.85) * (RR - 28) + (hashId(p.id + "j") - 0.5) * 8));
+      const core = 2.2 + 4.4 * Math.log(p.engagement + 1) / Math.log(engMax + 1), col = toneColor(p.tone);
+      const g = gB.append("g").attr("class", "op-blip").attr("transform", "translate(" + px(r, a).toFixed(1) + "," + py(r, a).toFixed(1) + ")").attr("tabindex", 0).attr("role", "button")
+        .attr("aria-label", (p.akun || "Akun individu") + ": " + p.summary);
+      const s = g.append("g").attr("transform", still0() ? null : "scale(0)");
+      s.append("circle").attr("r", core * 2.4).attr("fill", col).attr("fill-opacity", 0.12);
+      s.append("circle").attr("r", core).attr("fill", col);
+      s.append("circle").attr("class", "op-focus").attr("r", core + 3).attr("fill", "none").attr("opacity", 0);
+      if (top3.has(p.id)) s.append("circle").attr("class", "op-spin fast").attr("r", core + 4.5).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 1).attr("stroke-dasharray", "2 3").attr("opacity", 0.85);
+      if (!still0()) s.transition().delay(200 + idx * 14).duration(500).ease(d3.easeBackOut).attr("transform", "scale(1)");
+      const o = { p, a, node: g.node(), s, hover: false };
+      const tipH = () => '<div class="h">' + accName(p) + '</div><div class="note" style="margin:0 0 6px">' + esc(p.summary) + "</div>" + tipRow(toneColor(D.byTopic.get(p.topic).tone_w), "Tema", p.topic) +
+        tipRow(toneColor(p.tone), "Nada", toneLbl(p.tone)) + tipRow(null, "Suka / repost / balasan", fInt(p.likes) + " / " + fInt(p.reposts) + " / " + fInt(p.replies)) + tipRow(null, "Tanggal", fShort(p.posted));
+      g.on("mouseenter", (ev) => { o.hover = true; s.interrupt().attr("transform", "scale(1.5)"); tipShow(ev, tipH()); if (!ST.motion) light(); })
+        .on("mousemove", (ev) => tipShow(ev, tipH())).on("mouseleave", () => { o.hover = false; s.attr("transform", "scale(1)"); tipHide(); if (!ST.motion) light(); })
+        .on("focus", (ev) => tipShow(ev, tipH())).on("blur", tipHide)
+        .on("click", () => setST({ topic: p.topic })).on("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setST({ topic: p.topic }); } });
+      return o;
+    });
+    svg.append("circle").attr("cx", C).attr("cy", C).attr("r", 3.5).attr("fill", "#bff3ee");
+    host.appendChild(svg.node());
+    let sw = 0;
+    function light(still) {
+      B.forEach((o) => {
+        const off = ST.day && o.p.posted !== ST.day, selT = o.p.topic === ST.topic;
+        let op;
+        if (!ST.motion || still) op = off ? 0.15 : (selT ? 0.85 : 0.6);
+        else { const base = off ? 0.07 : selT ? 0.55 : 0.38, dl = ((sw - o.a) % 360 + 360) % 360; op = base + (off ? 0.18 : 0.62) * Math.exp(-dl / 75); }
+        if (o.hover) op = 1;
+        o.node.style.opacity = Math.min(1, op).toFixed(3);
+      });
+    }
+    function frame(dt, still) {
+      sweep.attr("display", still ? "none" : null);
+      if (!still) { sw = (sw + dt * 0.075) % 360; sweep.attr("transform", "rotate(" + sw.toFixed(2) + "," + C + "," + C + ")"); }
+      light(still);
+    }
+    sub(host, ["topic", "day", "motion"], () => {
+      const i = D.topics.indexOf(ST.topic);
+      selArc.attr("d", i < 0 ? null : d3.arc().innerRadius(0).outerRadius(RR)({ startAngle: rad(i * SEC), endAngle: rad((i + 1) * SEC) }));
+      frame(0, !ST.motion);
+    });
+    makeLoop(host, frame);
+  }
+  const still0 = () => !ST.motion || RM.matches;
+  function renderRadarList() {
+    const host = document.getElementById("op-rlist"), tot = D.kpis.interactions || 1, mx = d3.max(D.theme_summary, (t) => t.interactions) || 1;
+    host.innerHTML = D.topics.map((t) => { const s = D.byTopic.get(t), sh = 100 * s.interactions / tot;
+      return '<button class="op-ritem" type="button" data-t="' + esc(t) + '" aria-pressed="false" title="' + esc(t + ": " + s.n + " cuitan, " + fInt(s.interactions) + " interaksi (" + NF.format(".0f")(sh) + "% dari total)") + '">' +
+        '<span class="c" style="background:' + toneColor(s.tone_w) + '">' + esc(D.code(t)) + '</span><span class="n">' + esc(t) + '</span><span class="t ' + sentCls(s.tone_w) + '">' + fSent(s.tone_w) + '</span><span class="b"><i style="width:' + (100 * s.interactions / mx).toFixed(1) + '%"></i></span></button>'; }).join("");
+    document.getElementById("op-legend").hidden = false;
+    host.addEventListener("click", (e) => { const b = e.target.closest(".op-ritem"); if (b) setST({ topic: b.dataset.t }); });
+    sub(host, ["topic"], () => host.querySelectorAll(".op-ritem").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === ST.topic))));
+  }
+
+  // ---------- Nada per tema (diverging bar) ----------
+  function renderNada() {
+    const host = document.getElementById("op-nada-c"); host.innerHTML = "";
+    const W = Math.max(280, host.clientWidth), narrow = W < 560, TS = D.theme_summary;
+    const ml = narrow ? 8 : 210, mr = 16, rowH = narrow ? 50 : 36, top = 26, H = top + TS.length * rowH + 8;
+    const x = d3.scaleLinear().domain([-1, 1]).range([ml, W - mr]);
+    const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Nada per tema: " + TS.map((t) => t.topic + " " + fSent(t.tone_w)).join(", "));
+    const ax = svg.append("g").attr("class", "axis").attr("transform", "translate(0," + (top - 8) + ")").call(d3.axisTop(x).tickValues([-1, -0.5, 0, 0.5, 1]).tickFormat((v) => v === 0 ? "0" : fSent(v).replace(/,00$/, "").replace(/0$/, "")).tickSize(4));
+    ax.select(".domain").remove();
+    svg.append("g").attr("class", "grid").selectAll("line").data([-1, -0.5, 0.5, 1]).join("line").attr("x1", x).attr("x2", x).attr("y1", top - 4).attr("y2", H - 4);
+    svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top - 6).attr("y2", H - 2);
+    TS.forEach((t, i) => {
+      const y0 = top + i * rowH, by = narrow ? y0 + 22 : y0 + 8, bh = narrow ? 16 : 18, col = t.tone_w < 0 ? "#e8705f" : "#71c180";
+      const g = svg.append("g").attr("tabindex", 0).attr("role", "img").style("cursor", "default").attr("aria-label", t.topic + ": nada " + fSent(t.tone_w));
+      const lx = narrow ? ml : ml - 12, ly = narrow ? y0 + 14 : by + bh / 2 + 4;
+      const lab = g.append("text").attr("class", "op-rowlab").attr("x", lx).attr("y", ly).attr("text-anchor", narrow ? "start" : "end");
+      lab.append("tspan").text(t.topic + " (" + t.n + ")");
+      if (t.region === "Indonesia") lab.append("tspan").attr("class", "op-tagid").attr("dx", 6).text("ID");
+      g.append("rect").attr("x", Math.min(x(0), x(t.tone_w))).attr("y", by).attr("height", bh).attr("rx", 4).attr("fill", col).attr("fill-opacity", 0.85).attr("width", 0)
+        .transition().duration(RM.matches ? 0 : 900).delay(i * 60).attr("width", Math.abs(x(t.tone_w) - x(0)));
+      g.append("line").attr("x1", x(t.tone_plain)).attr("x2", x(t.tone_plain)).attr("y1", by - 4).attr("y2", by + bh + 4).attr("stroke", "var(--color-fg)").attr("stroke-width", 1.5);
+      g.append("text").attr("x", t.tone_w < 0 ? x(0) + 6 : x(0) - 6).attr("y", by + bh / 2 + 4).attr("text-anchor", t.tone_w < 0 ? "start" : "end").attr("font-family", "var(--mono)").attr("font-size", 11.5).attr("font-weight", 600).attr("fill", col).text(fSent(t.tone_w));
+      g.append("rect").attr("x", 0).attr("y", y0).attr("width", W).attr("height", rowH).attr("fill", "transparent");
+      const h = () => '<div class="h">' + esc(t.topic) + "</div>" + tipRow(col, "Nada berbobot", fSent(t.tone_w)) + tipRow("#e6edf3", "Nada biasa", fSent(t.tone_plain)) + tipRow(null, "Cuitan", fInt(t.n)) + tipRow(null, "Interaksi", fInt(t.interactions)) + tipRow(null, "Cuitan menekan", NF.format(".0f")(t.neg_share) + "%");
+      g.on("mousemove focus", (ev) => tipShow(ev, h())).on("mouseleave blur", tipHide);
+    });
+    // Catatan bila label nada berada di luar kanvas: pastikan teks tidak terpotong (−1 di kiri).
+    host.appendChild(svg.node());
+  }
+
+  // ---------- Nada harian (dua seri) ----------
+  function renderHarian() {
+    const host = document.getElementById("op-harian-c"); host.innerHTML = "";
+    const W = Math.max(280, host.clientWidth), H = W < 520 ? 250 : 290, m = { t: 14, r: W < 520 ? 74 : 92, b: 30, l: 40 };
+    const days = D.day_summary, x = d3.scalePoint().domain(days.map((d) => d.date)).range([m.l, W - m.r]).padding(0.3), y = d3.scaleLinear().domain([-1, 1]).range([H - m.b, m.t]);
+    const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Nada harian Indonesia dan Global");
+    svg.append("g").attr("class", "grid").selectAll("line").data([-1, -0.5, 0.5, 1]).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0));
+    const ya = svg.append("g").attr("class", "axis").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).tickValues([-1, -0.5, 0, 0.5, 1]).tickFormat((v) => v === 0 ? "0" : NF.format(".1f")(v).replace(/,0$/, "")).tickSize(0).tickPadding(8)); ya.select(".domain").remove();
+    const xa = svg.append("g").attr("class", "axis").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat((d) => W < 560 ? String(parse(d).getUTCDate()) : fTick(d)).tickSize(0).tickPadding(10)); xa.select(".domain").remove();
+    const S = [{ k: "id", n: "n_id", name: "Indonesia", col: "#63a1d3" }, { k: "gl", n: "n_gl", name: "Global", col: "#71c180" }];
+    const ends = [];
+    S.forEach((s) => {
+      const pts = days.filter((d) => d["tone_" + s.k] != null).map((d) => ({ date: d.date, v: d["tone_" + s.k], n: d[s.n] }));
+      if (!pts.length) return;
+      const path = svg.append("path").datum(pts).attr("fill", "none").attr("stroke", s.col).attr("stroke-width", 2).attr("stroke-linejoin", "round").attr("d", d3.line().x((d) => x(d.date)).y((d) => y(d.v)).curve(d3.curveMonotoneX));
+      if (!RM.matches) { const L = path.node().getTotalLength(); path.attr("stroke-dasharray", L + " " + L).attr("stroke-dashoffset", L).transition().duration(1100).attr("stroke-dashoffset", 0).on("end", () => path.attr("stroke-dasharray", null)); }
+      svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (d) => x(d.date)).attr("cy", (d) => y(d.v)).attr("r", (d) => 2.5 + Math.min(4.5, Math.sqrt(d.n))).attr("fill", s.col).attr("stroke", "#10161d").attr("stroke-width", 1.5);
+      const last = pts.at(-1); ends.push({ s, x: x(last.date) + 10, y: y(last.v) });
+    });
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    ends.forEach((e) => svg.append("text").attr("x", e.x).attr("y", e.y + 4).attr("fill", e.s.col).attr("font-size", 12).attr("font-weight", 700).text(e.s.name));
+    const rule = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "rgba(230,237,243,.35)").attr("stroke-dasharray", "3 3").attr("opacity", 0);
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("mousemove", (ev) => {
+        const [mx] = d3.pointer(ev), d = days.reduce((a, b) => Math.abs(x(b.date) - mx) < Math.abs(x(a.date) - mx) ? b : a);
+        rule.attr("x1", x(d.date)).attr("x2", x(d.date)).attr("opacity", 1);
+        tipShow(ev, '<div class="h">' + esc(fDay(d.date)) + "</div>" + tipRow("#63a1d3", "Indonesia (" + d.n_id + " cuitan)", fSent(d.tone_id)) + tipRow("#71c180", "Global (" + d.n_gl + " cuitan)", fSent(d.tone_gl)));
+      }).on("mouseleave", () => { rule.attr("opacity", 0); tipHide(); });
+    host.appendChild(svg.node());
+  }
+
+  // ---------- Grafik pasar ----------
+  function renderMkt(id, key, col, fmt, name) {
+    const host = document.getElementById(id); host.innerHTML = "";
+    const rows = D.mkt.rows.filter((r) => r[key] != null).map((r) => ({ d: parse(r.date), date: r.date, v: r[key] }));
+    if (rows.length < 2) { host.innerHTML = '<p class="op-fail">Data belum cukup untuk grafik.</p>'; return; }
+    const W = Math.max(260, host.clientWidth), H = 230, m = { t: 14, r: 14, b: 28, l: 58 };
+    const all = D.mkt.rows.map((r) => parse(r.date));
+    const x = d3.scaleUtc().domain(d3.extent(all)).range([m.l, W - m.r]);
+    const [lo, hi] = d3.extent(rows, (r) => r.v), pad = (hi - lo) * 0.12 || hi * 0.01;
+    const y = d3.scaleLinear().domain([lo - pad, hi + pad]).nice(5).range([H - m.b, m.t]);
+    const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", name + " dari " + fmt(rows[0].v) + " ke " + fmt(rows.at(-1).v));
+    // Rentang cuitan (teduh) agar mudah dibandingkan dengan nada.
+    const c0 = parse(D.dates[0]), c1 = parse(D.dates.at(-1));
+    if (c0 && c1) { const xa0 = Math.max(m.l, x(c0) - 6), xa1 = Math.min(W - m.r, x(c1) + 6); if (xa1 > xa0) svg.append("rect").attr("x", xa0).attr("y", m.t).attr("width", xa1 - xa0).attr("height", H - m.t - m.b).attr("fill", "rgba(104,173,177,.07)"); }
+    svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    const ya = svg.append("g").attr("class", "axis").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickFormat((v) => NF.format(",d")(v)).tickSize(0).tickPadding(8)); ya.select(".domain").remove();
+    const every = W < 640 ? 2 : 1;
+    const xa = svg.append("g").attr("class", "axis").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickValues(all.filter((_, i) => i % every === 0)).tickFormat((d) => fShort(d)).tickSize(0).tickPadding(10)); xa.select(".domain").remove();
+    const area = d3.area().x((r) => x(r.d)).y0(H - m.b).y1((r) => y(r.v));
+    const gr = svg.append("defs").append("linearGradient").attr("id", "op-a-" + id).attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", 1);
+    gr.append("stop").attr("offset", "0%").attr("stop-color", col).attr("stop-opacity", 0.22); gr.append("stop").attr("offset", "100%").attr("stop-color", col).attr("stop-opacity", 0);
+    svg.append("path").datum(rows).attr("fill", "url(#op-a-" + id + ")").attr("d", area);
+    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", col).attr("stroke-width", 2).attr("d", d3.line().x((r) => x(r.d)).y((r) => y(r.v)));
+    const dots = svg.append("g").selectAll("circle").data(rows).join("circle").attr("cx", (r) => x(r.d)).attr("cy", (r) => y(r.v)).attr("r", 3.2).attr("fill", col).attr("stroke", "#10161d").attr("stroke-width", 1.5);
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("mousemove", (ev) => {
+        const [mx] = d3.pointer(ev), r = rows.reduce((a, b) => Math.abs(x(b.d) - mx) < Math.abs(x(a.d) - mx) ? b : a), i = rows.indexOf(r);
+        dots.attr("r", (q) => q === r ? 5.5 : 3.2);
+        const ch = i > 0 ? (r.v / rows[i - 1].v - 1) * 100 : null;
+        tipShow(ev, '<div class="h">' + esc(fDay(r.date)) + "</div>" + tipRow(col, name, fmt(r.v)) + (ch != null ? tipRow(null, "Perubahan dari titik sebelumnya", fPct1(ch)) : ""));
+      }).on("mouseleave", () => { dots.attr("r", 3.2); tipHide(); });
+    host.appendChild(svg.node());
+  }
+
+  // ---------- Navigasi bagian ----------
+  function wireNav() {
+    const nav = root.querySelector(".op-nav");
+    nav.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (!b) return; document.getElementById("op-" + b.dataset.go)?.scrollIntoView({ behavior: RM.matches ? "auto" : "smooth", block: "start" }); });
+    const secs = ["orbit", "radar", "cuitan", "pasar"].map((k) => document.getElementById("op-" + k)).filter(Boolean);
+    const seen = new Map();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+      const act = secs.find((s) => seen.get(s.id)) || null;
+      if (act) nav.querySelectorAll("[data-go]").forEach((b) => b.setAttribute("aria-current", String("op-" + b.dataset.go === act.id)));
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    secs.forEach((s) => io.observe(s));
+  }
+
+  // ---------- Muat ----------
+  function loadD3() {
+    if (window.d3 && window.d3.timer) return Promise.resolve(window.d3);
+    return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = D3_URL; s.async = true; s.onload = () => window.d3 ? ok(window.d3) : bad(new Error("d3")); s.onerror = () => bad(new Error("d3")); document.head.appendChild(s); });
+  }
+  const getJ = (u) => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
+  function fail() {
+    root.querySelectorAll("#op-lede,#op-kpis,#op-orbit-svg,#op-panel,#op-radar-svg,#op-nada-c,#op-posts,#op-harian-c,#op-days,#op-ihsg,#op-fx").forEach((el) => { el.innerHTML = '<p class="op-fail">Bagian ini gagal dimuat.</p>'; });
+    root.querySelector("#op-table").innerHTML = '<p class="op-fail">Tabel ini gagal dimuat.</p>';
+    root.querySelector("#op-scrub").innerHTML = ""; const b = root.querySelector("#op-badge"); if (b) b.lastChild.textContent = "Data tidak tersedia";
+  }
+  function renderWide() { scrubSync(); renderOrbit(); renderRadar(); renderNada(); renderHarian(); renderMkt("op-ihsg", "ihsg", "#63a1d3", fDec2, "IHSG"); renderMkt("op-fx", "usdidr", "#71c180", fInt, "USD/IDR"); }
+  async function boot() {
+    root = document.getElementById("ps-sm"); if (!root) return;
+    root.classList.add("op"); root.setAttribute("data-no-i18n", ""); root.setAttribute("translate", "no"); root.setAttribute("lang", "id");
+    root.innerHTML = shell();
+    tip = document.createElement("div"); tip.className = "op-tip"; tip.hidden = true; tip.setAttribute("data-no-i18n", ""); tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+    ST = { topic: null, day: null, hover: null, motion: !RM.matches, playing: false };
+    root.classList.toggle("op-still", !ST.motion);
+    wireNav();
+    let posts, mkt;
+    try { [d3, posts, mkt] = await Promise.all([loadD3(), getJ(FILES.posts), getJ(FILES.mkt)]); if (!Array.isArray(posts) || !posts.length) throw new Error("kosong"); }
+    catch (e) { fail(); return; }
+    try {
+      initFormats();
+      toneColor = d3.scaleLinear().domain([-1, 0, 1]).range(["#e8705f", "#e9b44c", "#71c180"]).interpolate(d3.interpolateRgb).clamp(true);
+      D = derive(posts, Array.isArray(mkt) ? mkt : []);
+      ST.topic = D.theme_summary.slice().sort((a, b) => b.interactions - a.interactions)[0]?.topic || null;
+      renderHero(); renderPosts(); renderTable(); renderScrub(); renderPanel(); renderRadarList(); renderWide();
+    } catch (e) { console.error("Orbit Pasar", e); fail(); return; }
+    const mb = document.getElementById("op-motion");
+    const syncMotion = () => { mb.setAttribute("aria-pressed", String(!ST.motion)); mb.textContent = ST.motion ? "Jeda gerak" : "Putar gerak"; root.classList.toggle("op-still", !ST.motion); };
+    syncMotion();
+    mb.addEventListener("click", () => { setST({ motion: !ST.motion }); syncMotion(); syncLoops(); });
+    // Gambar ulang grafik saat lebar berubah.
+    let lastW = root.clientWidth, rt = null;
+    new ResizeObserver(() => { const w = root.clientWidth; if (!w || Math.abs(w - lastW) < 8) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => { tipHide(); renderWide(); }, 160); }).observe(root);
+  }
+  window.__opOpen = function () {
+    if (!started) { started = true; boot(); return; }
+    if (d3 && loops.size) syncLoops();
+    if (D && root) { const w = root.clientWidth; const svg = root.querySelector("#op-orbit-svg svg"); if (svg && Math.abs(+svg.getAttribute("width") - root.querySelector("#op-orbit-svg").clientWidth) > 8) renderWide(); }
+  };
+})();
+</script>
+<!-- OP-JS-END -->
