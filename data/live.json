@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-21T07:30:08+07:00",
+ "updated": "2026-12-21T07:33:09+07:00",
  "window": {
-  "start": "2026-12-20T07:30:08+07:00",
-  "end": "2026-12-21T07:30:08+07:00",
+  "start": "2026-12-20T07:33:09+07:00",
+  "end": "2026-12-21T07:33:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 125
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 38
+   "items": 40
   },
   "Investor.id": {
    "via": "google",
-   "items": 73
+   "items": 75
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -434,6 +437,28 @@
      "time": "2026-12-21T06:05:51+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZTZvaGVWcVhDRnlLMVJybHEwNDFXNy1CSnVEY29UU2pCbzVqZFhDQU9TUDhZaXR3MG9yS19kWFE4VzNtbkFhOHd4ZzJYUC12VWltdi1UUjdkU0xCd01MR0ljZUNiLVg4V3lCX2ZLVWp4eXJKTFowdFBYczBIanpjdWptM01iMTFOdDMxNmN4NlhZSkRoNUHSAY4BQVVfeXFMT2VYU1pQNm9hMmNmMGJlNkZfTlBZb0NBbHpZdUhSYWUzckV6eXZIa1Ria3dsU1FDZkRNTW5sM3FDWEtaUFJ6dnlULW44UENrWmN3TFRnNzF4QUR1UWNVZ21JblFBRTJLa0xtamNOUF9VdnRLUUxvOXZCQ3ZkbG5mWGc2S3dMa3c0OVpGZy12dw?oc=5",
      "title": "Tren Suku Bunga Tinggi, Begini Strategi Pendanaan Emiten"
+    }
+   ]
+  },
+  {
+   "id": "f1dbc1e26995",
+   "title": "Yield SBN Melonjak, Beban APBN Bengkak",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T05:30:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBsRVEzRHA0eXRIbDgzZmZkVGVndnpkQ3Fvd2ZfZnRMb2d3RmdmVmN1aE5hQnZFNFJSd3BVUjZmUV85c1NwbTYzZXFLbGt2VW9xcTRBRk1MRVRUSFZURmlVcHNvOXhGV3JINkoxOGdCM2tFNG5rOG13emxjRQ?oc=5",
+     "title": "Yield SBN Melonjak, Beban APBN Bengkak"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T05:30:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQzZFNXlkdXRtOFFmUjBkR3BxeHZ4cGcwNkZUa2ZjaXNEamVSRXFHM1JDSXJIV1hiOFZwUWV2NDd0OURzZW94VC0yODVCenVnemU0RlgxR1U3UThOM3phR3YwakFubU1mSFFxeXlKWGlkbWVvR2E3alFuMUJncC1DZXBIUmxZZGxtSUUzLUtWNVdQVzlGbVE?oc=5",
+     "title": "Yield SBN Melonjak, Beban APBN Bengkak"
     }
    ]
   },
@@ -886,6 +911,24 @@
    ]
   },
   {
+   "id": "4b18c1a11c4a",
+   "title": "MPMX Intip Peluang Pertumbuhan Penjualan Mobil Bekas 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "MPMX"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T07:27:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWUJmZllVN2UxMW1ERUo2Ym9kWjItemtTVm01ZTlMWFRMamgyVG9heWZZeVExZi1Xcm5zVGFGN1JyNFNKaDZPWlJQRzBjdklCdDFsNzRZTFVtMlgxeHNybnI5TmFSaWN1V1FhV1FJVDdZUzNTLVlCMWduZFhTckZJNjhEWFlmc3pKV0xRbkFSWWwzMjR6NUE?oc=5",
+     "title": "MPMX Intip Peluang Pertumbuhan Penjualan Mobil Bekas 2027"
+    }
+   ]
+  },
+  {
    "id": "dbc693e422aa",
    "title": "Siasat INTA Mendongkrak Kinerja di 2027",
    "category": "Kinerja",
@@ -1195,6 +1238,22 @@
    ]
   },
   {
+   "id": "ef6c9a215fc7",
+   "title": "Nestapa Saham Pegangan Arsari",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-21T07:28:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBHeWdyQ2JPNFVyOEY5MnJNRHlZOHpJa1ZBOWJzX05OQ3M4NkJIaXlwT294dU5HbHgwc1lBV3dOcWpKZWdlM1RUTkl4VGktQklwX2JEQ3NjbHctVzNDZlN0NjctaGMxZ1Z5OXNkQmM0WEE?oc=5",
+     "title": "Nestapa Saham Pegangan Arsari"
+    }
+   ]
+  },
+  {
    "id": "8e053dccbd5c",
    "title": "Dana Asing Kabur Rp3,9 Triliun Selama Sepekan, Lepas 10 Saham Ini",
    "category": "Makro",
@@ -1271,22 +1330,6 @@
      "time": "2026-12-21T05:48:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObHE1NEt6dmtmSmdJZHB1d19nd3Vldm11RDJKeFVmSXREeTZNR19EM0xVQmlyb1JtbXlLVmtQYVlfN0d4S3pRT082VzZPSlNOQlhVSXl6cHBzYjVKS0NTbjZwOGJJWHpTdm5lTUVjOV8wM1h1b2R1UkhmbE1icG1Ha3hOaDNCc2ZxczJhUVNLdko0b3I4MktMMlJCeUdnci1FQmtfUnQ5QjJYNzhzZlNYTjZn0gGqAUFVX3lxTE9FWGxPQXFoOWFwalNUQ3Z6clM0MnJUZk9pUUI4bzNtQnhwTlIxMS1haXoyZkJnS2lZTldFemdFbUdQQmhuS1A0YnJRd25rUzJvQWFxYUo1ZmJVYUdwc1cxeDMtWVVwbHdLRUROYmxjbWkyZl9xc2JKUVJmV19mX0hkMTg3a3hGNDdXaXIxRjRrbVpvaW5iYncwckJmYTJDM2RHQlpIU0I3SURn?oc=5",
      "title": "​Prospek 4 Saham Properti 2027 Saat BI Rate 6,25%, Manakah Saham Layak Beli / Jual?"
-    }
-   ]
-  },
-  {
-   "id": "f1dbc1e26995",
-   "title": "Yield SBN Melonjak, Beban APBN Bengkak",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T05:30:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBsRVEzRHA0eXRIbDgzZmZkVGVndnpkQ3Fvd2ZfZnRMb2d3RmdmVmN1aE5hQnZFNFJSd3BVUjZmUV85c1NwbTYzZXFLbGt2VW9xcTRBRk1MRVRUSFZURmlVcHNvOXhGV3JINkoxOGdCM2tFNG5rOG13emxjRQ?oc=5",
-     "title": "Yield SBN Melonjak, Beban APBN Bengkak"
     }
    ]
   },
