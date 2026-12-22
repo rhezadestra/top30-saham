@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T08:03:42+07:00",
+ "updated": "2026-12-22T08:06:41+07:00",
  "window": {
-  "start": "2026-12-21T08:03:42+07:00",
-  "end": "2026-12-22T08:03:42+07:00",
+  "start": "2026-12-21T08:06:41+07:00",
+  "end": "2026-12-22T08:06:41+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 208
+   "items": 157,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,14 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 62,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 77
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 177
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2736,6 +2736,22 @@
      "time": "2026-12-21T08:20:11+07:00",
      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMkN3VFVzRlZ1R09SQWFCVGVlcTcwTWlXSTlSOWs1dnVDV3BFTEExMFFNVEdiSzRyc0RMa1FxaVo4c1YwcGNFdDNSSkdsQ0g5eU0zdWtScGNGMGg5RUhFcGw4VnlLd080U09ibkdhSllTTFJ3c2FhWEpjd2tROGFiakl3?oc=5",
      "title": "BRIS, ADRO hingga RAJA Masuk Radar Hari Ini"
+    }
+   ]
+  },
+  {
+   "id": "a2439b585d67",
+   "title": "Malaysia Dilanda Krisis Politik, Bursa Saham dan Ringgit Tertekan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-22T08:02:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNmFoUzduS1h6QlpKNzRvQWxQSnZKNmVzNlFnNHR0eUdrbTlBekNyQk4ydHJ4d1k0d21lblVBZ0FwODZ4ODhEb21FQmlrOGhMOHdKSXZHbnhadlFnd0s1VDVOTmNuM0ZCZXFGNl9oNURWY0ctVUx1a2FRR00xTXZ4QzBzVGRXVEtZa2V2NU1oWUtpaC1uTXNpajBYMkRPOWs?oc=5",
+     "title": "Malaysia Dilanda Krisis Politik, Bursa Saham dan Ringgit Tertekan"
     }
    ]
   },
