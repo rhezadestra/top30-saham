@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T18:07:53+07:00",
+ "updated": "2026-12-22T18:10:52+07:00",
  "window": {
-  "start": "2026-12-21T18:07:53+07:00",
-  "end": "2026-12-22T18:07:53+07:00",
+  "start": "2026-12-21T18:10:52+07:00",
+  "end": "2026-12-22T18:10:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 224
+   "items": 173,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 181
+   "items": 11,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2863,22 +2870,6 @@
      "time": "2026-12-21T18:17:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE85WWp5RW12TnhTaEdyMTZEd1ZBLUNkTDBuTktJUVlTQVdrMzdYWmMzVmVHUEd0UWl0SlVadEVvODc0QkpaNFRFUTF2aXEwcGMxYUFHemZjRmUyTHNDWFd6T1RsR05tV19CX1RBRVY4V1Fyb0l2OWpkWVNtZGNKSlU?oc=5",
      "title": "Waskita Karya (WSKT) Dapat Proyek Rp 899 M"
-    }
-   ]
-  },
-  {
-   "id": "6cdece64e302",
-   "title": "Bank Berburu Pertumbuhan Kredit dari Kredit Pensiunan",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T18:09:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUXFybVNiZFM0RmxYYWg5VzI4aTlPc1J4Qy0tVTMyNjZaQVkza2NEclVZbXhHb19WQlVUcGV0QWFBSDVCU1dkZDR4TjlGSFZ6NUVXU2FkdGEwU0FHTFlsMGFRMVEyWFFxTDM1UE1aR3VtdVdKQTBiUnRaMFdOTDkwdlpHZGpqNTBvU0RZS3F1U0ctd9IBiwFBVV95cUxPaUtrZEREQ1lkVEM4Tkd5Z0JuM3hNTGNRUnRHbUNNUmdzemhMTWszQzY1eWNvdy1DS2szRjRjdFB5T09ZRzNOejFjbWRiMVkwR2Zlb0NkODVHWERRY1loakpTS081WjJDOHlVZjdnUmRrMzdDNFEtSVNyMlVXcFlJdV80LUpVY05Hb1dN?oc=5",
-     "title": "Bank Berburu Pertumbuhan Kredit dari Kredit Pensiunan"
     }
    ]
   },
