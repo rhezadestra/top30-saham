@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T20:52:15+07:00",
+ "updated": "2026-12-22T20:55:15+07:00",
  "window": {
-  "start": "2026-12-21T20:52:15+07:00",
-  "end": "2026-12-22T20:52:15+07:00",
+  "start": "2026-12-21T20:55:15+07:00",
+  "end": "2026-12-22T20:55:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 239
+   "items": 240
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 91
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 50,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -1112,6 +1115,36 @@
    ]
   },
   {
+   "id": "58b9d451ff0d",
+   "title": "Waskita Karya (WSKT) Garap Proyek Sekolah Rakyat Rp899,74 Miliar di Sulawesi Selatan",
+   "category": "Kinerja",
+   "tickers": [
+    "WSKT"
+   ],
+   "summary": "PT Waskita Karya (Persero) Tbk (WSKT) menggarap proyek Sekolah Rakyat Tahap IIIb di Sulawesi Selatan dengan nilai kontrak Rp899,74 miliar. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T19:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/waskita-karya-wskt-garap-proyek-sekolah-rakyat-rp89974-miliar-di-sulawesi-selatan",
+     "title": "Waskita Karya (WSKT) Garap Proyek Sekolah Rakyat Rp899,74 Miliar di Sulawesi Selatan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T19:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWlc1SGt5NzhMdHk1c3FubnRtMGFmSDBObWxmQ21UTVZPZ0hwcU5IN003YzFEN0hVTDJYOFg1c0RkRzQyNXFUTy1jSFh3T2MtLWZ1emhZb0dwOXJrT2s1QS1IMG5Ob1FIR2Q2Ulh3UEhWb1huZmlOUGdvbE5ZSEY3VmJRNlNGS2NDYW4ydE5HWVJuSzl6NE03Sm1FRzE1OE91em9BeGo0TS1LWkhrYjVONlhoTHhBTVpvazc5Q9IBwgFBVV95cUxQT0RscXlTc2N5b285Q0QzZWU4UzFWR1F4ZDU4c21OUjB0TmJfNDlVdk5OaUotUjl6TzFMbG1haHU2M1pLYjlUSjZiVXlGajhCcVVIVVIwZ1BlbXIyUHJfRnVjRGl1NzhkcnlheFhieVV4SmtEaEdaWXhyVHU1OVpvZVNlcEFON1QwMmR2MzExa2hhWmE1NkwzZ3hIUkY3UmN4RmF6ckFXRGl3OUtBVWQ4c2pUYTNMNmZUZjZrNm9HZmV5UQ?oc=5",
+     "title": "Waskita Karya (WSKT) Garap Proyek Sekolah Rakyat Rp899,74 Miliar di Sulawesi Selatan"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T19:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMWNlaUZZMzVYTktqT3lKLVdvMVF4TE1pNE93M0NDNThkcjhHOWlWbXFKWHRDY3RxUkNUZ0lrZFNiY3kxTFVDemdVdzh6QnZNSFdvVkJ1SDdHOFo1ZmdTeUVXT3lsZ29EeklYWFBGaXhCNll4b1Rram43eWtydDgyLW5CRHhWT0F4OEdVY0NyMmdtM0RPc1B4WXlQMEJhdDk0clIxTlZWZXRiRGk3Rm92azNLRlZXb1ctOVh3WTI1c9IBwgFBVV95cUxQT0RscXlTc2N5b285Q0QzZWU4UzFWR1F4ZDU4c21OUjB0TmJfNDlVdk5OaUotUjl6TzFMbG1haHU2M1pLYjlUSjZiVXlGajhCcVVIVVIwZ1BlbXIyUHJfRnVjRGl1NzhkcnlheFhieVV4SmtEaEdaWXhyVHU1OVpvZVNlcEFON1QwMmR2MzExa2hhWmE1NkwzZ3hIUkY3UmN4RmF6ckFXRGl3OUtBVWQ4c2pUYTNMNmZUZjZrNm9HZmV5UQ?oc=5",
+     "title": "Waskita Karya (WSKT) Garap Proyek Sekolah Rakyat Rp899,74 Miliar di Sulawesi Selatan"
+    }
+   ]
+  },
+  {
    "id": "e5452f39c730",
    "title": "Defisit APBN 2026 Diproyeksi 2,85 Persen PDB, Peringkat RI Bertahan di BBB+",
    "category": "Makro",
@@ -1394,6 +1427,28 @@
    ]
   },
   {
+   "id": "2c0280867fa6",
+   "title": "Kemenkeu dan Kemenkum Siapkan Percepatan Regulasi untuk APBN 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Kemenkeu dan Kemenkum Siapkan Percepatan Regulasi untuk APBN 2026 (Foto: Doc Kemenkeu)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T19:43:00+07:00",
+     "url": "https://www.idxchannel.com/economics/kemenkeu-dan-kemenkum-siapkan-percepatan-regulasi-untuk-apbn-2026",
+     "title": "Kemenkeu dan Kemenkum Siapkan Percepatan Regulasi untuk APBN 2026"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T19:43:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnNzQjUwOWZTUzVwVXI0SzN2VjJ6ekd3ZU9sb0RDRGpVQmFVVjJXNEtPcFdFcGJzOEVTekpXMUVEcGlRZFR5T21ZSkxYWktxc0FiY1JwZnktNWI3US1nV3ViMmZzSGtFb3NVcER4VFFIUkNJZ0ROd1hfblB1UnZjZTdxRVJhOVM1N3JUclFfcUdGSEJSOUpGRmtuY1N4eXpXZDh1NHBvWdIBqgFBVV95cUxPRXc1STgwUHlyMWJxVnU3MkppYzRfYXhIZ1U1dUZSajJjd0Rnc2VlVFZsakxZWl9SYVAwQXVTeGVlSkVldVZwLXBiUzVEM0JuSDNBOHhwMU9vdGNDcmpCWlVfd1RQODdaXzFpeXlrMXBDLXE1Q1dtMngwNjVPOWkyNG0yb1BLSFdncERUWTMzU2w5STR6Z3Z3NUZzU2hONUI5V1JLOFY0M1hndw?oc=5",
+     "title": "Kemenkeu dan Kemenkum Siapkan Percepatan Regulasi untuk APBN 2026"
+    }
+   ]
+  },
+  {
    "id": "cddddbf6739c",
    "title": "Ekonomi Dinamis, OJK Sesuaikan Roadmap Asuransi",
    "category": "Regulasi",
@@ -1412,30 +1467,6 @@
      "time": "2026-12-22T04:15:47+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYkVLall2NlBMeVBNM3A3MDlJckFNU09xWUFONldTNVVUSzVET0I1ajRRa0pCelJDblptbDZNbW5feUxyOEVXSEQzZDBjanpwcERrRkg3TzBCV2hHN09VVDdBQV9DemM2Ylk5VWNjWDJhSDRBRmtPOXdUWkt1TTJfWi1uMHBCdlR4NkZMWHVnWkZmZjZmaGxyaWx4SU1uMlByQ3c?oc=5",
      "title": "Ekonomi Dinamis, OJK Sesuaikan Roadmap Asuransi"
-    }
-   ]
-  },
-  {
-   "id": "58b9d451ff0d",
-   "title": "Waskita Karya (WSKT) Garap Proyek Sekolah Rakyat Rp899,74 Miliar di Sulawesi Selatan",
-   "category": "Kinerja",
-   "tickers": [
-    "WSKT"
-   ],
-   "summary": "PT Waskita Karya (Persero) Tbk (WSKT) menggarap proyek Sekolah Rakyat Tahap IIIb di Sulawesi Selatan dengan nilai kontrak Rp899,74 miliar. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T19:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/waskita-karya-wskt-garap-proyek-sekolah-rakyat-rp89974-miliar-di-sulawesi-selatan",
-     "title": "Waskita Karya (WSKT) Garap Proyek Sekolah Rakyat Rp899,74 Miliar di Sulawesi Selatan"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T19:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWlc1SGt5NzhMdHk1c3FubnRtMGFmSDBObWxmQ21UTVZPZ0hwcU5IN003YzFEN0hVTDJYOFg1c0RkRzQyNXFUTy1jSFh3T2MtLWZ1emhZb0dwOXJrT2s1QS1IMG5Ob1FIR2Q2Ulh3UEhWb1huZmlOUGdvbE5ZSEY3VmJRNlNGS2NDYW4ydE5HWVJuSzl6NE03Sm1FRzE1OE91em9BeGo0TS1LWkhrYjVONlhoTHhBTVpvazc5Q9IBwgFBVV95cUxQT0RscXlTc2N5b285Q0QzZWU4UzFWR1F4ZDU4c21OUjB0TmJfNDlVdk5OaUotUjl6TzFMbG1haHU2M1pLYjlUSjZiVXlGajhCcVVIVVIwZ1BlbXIyUHJfRnVjRGl1NzhkcnlheFhieVV4SmtEaEdaWXhyVHU1OVpvZVNlcEFON1QwMmR2MzExa2hhWmE1NkwzZ3hIUkY3UmN4RmF6ckFXRGl3OUtBVWQ4c2pUYTNMNmZUZjZrNm9HZmV5UQ?oc=5",
-     "title": "Waskita Karya (WSKT) Garap Proyek Sekolah Rakyat Rp899,74 Miliar di Sulawesi Selatan"
     }
    ]
   },
@@ -2231,22 +2262,6 @@
      "time": "2026-12-22T19:58:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVW9QdTA4T1dMME42YzdmV1dUbVd0Y0pLR1dwOEpnMF9ZMFliREg2RWhCR3dWS3lvdzF0ZUFmSTZFY1NLOHVJRXFsM1BZSzRhU0hHZkJxeGpraVZpOUNXQWpva1E2VWoxalYwdU5xeEJxcG9tVEZtaTlGVTRfSUpqU2RoV1Y4eGRwQXZfUWNxdkRlVkNoTGRRdE1qbG1Lc3ZWanMwVmx6VFLSAaIBQVVfeXFMTzdZWW9nTW1na1ZsRVByRVc3TS0tbVRJQkZublhtOUY1X25SZnpUZGo2cmJVTWk4cHNzWFlOazhDVm05Tjloak1leXVjbEhsT3hnZDZ4TUZyM25FVWVIYUktRXd1LXI2cmp5MmhTaUY0bTlvSWxTZXUybDkwM3A2UDk1eFRHZEF1bnJHMDFweXlLZTBtMmdqYkUyN2NrNVJEdTNn?oc=5",
      "title": "Aturan Ekspor 2027 Berubah, Eksportir Batubara dan Sawit Perlu Tahu Ini"
-    }
-   ]
-  },
-  {
-   "id": "2c0280867fa6",
-   "title": "Kemenkeu dan Kemenkum Siapkan Percepatan Regulasi untuk APBN 2026",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Kemenkeu dan Kemenkum Siapkan Percepatan Regulasi untuk APBN 2026 (Foto: Doc Kemenkeu)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T19:43:00+07:00",
-     "url": "https://www.idxchannel.com/economics/kemenkeu-dan-kemenkum-siapkan-percepatan-regulasi-untuk-apbn-2026",
-     "title": "Kemenkeu dan Kemenkum Siapkan Percepatan Regulasi untuk APBN 2026"
     }
    ]
   },
@@ -4116,22 +4131,6 @@
      "time": "2026-12-21T22:12:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ETDgtMG1va05aZFQySXUzLXN6Rjd1VWQ0QnBVUmFzRUJhTWNRR1IycjlFTVY3cDM0Zm9yVnlienVwdndPa3hFbjlIRmU1a3RiUl96N1NxYncyNHN2YVZSLWNuQy14U21kU1AtazVyZHNjcTRzYTdMdGFkeG03QQ?oc=5",
      "title": "Kereta Terakhir Berburu Saham Potensial"
-    }
-   ]
-  },
-  {
-   "id": "736e72173a83",
-   "title": "Saham Murah 4 Emiten Pelat Merah",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-21T20:53:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5qYUU2aTVGa19OUkRxZVhaajZ3TjZsOVg3OHMzLWpJczNlVnh0T2txV3VZTW5VY2szRkVhaTE4aG9BZlROWHFPbjJmTDhlU3dfQ054d25uR1l6dUhPZS01LWlCYmVuY0RtUGNnWGNpYUJvYnRC?oc=5",
-     "title": "Saham Murah 4 Emiten Pelat Merah"
     }
    ]
   }
