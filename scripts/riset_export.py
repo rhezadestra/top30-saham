@@ -522,6 +522,11 @@ def main():
         if want_docx:
             to_docx(r, os.path.join(DIR, i + ".docx"))
         print("ok", i, os.path.getsize(os.path.join(DIR, i + ".pdf")), "infografis:", len(pics))
+    try:  # ringkasan kecil untuk peta, tabel, dan agenda di halaman Research
+        import riset_ix
+        riset_ix.main()
+    except Exception as e:  # noqa: BLE001
+        print("ix dilewati:", e)
 
 
 if __name__ == "__main__":

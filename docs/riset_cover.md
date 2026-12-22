@@ -4,6 +4,10 @@
 (minimal diagram `alur`; `tren` dan `porsi` bila datanya ada) sebelum menjalankan `riset_export.py`. Grafik lain dibuat otomatis
 dari tabel laporan.
 
+**Urutan:** tambahkan entri laporan ke `data/riset/index.json` SEBELUM menjalankan `riset_export.py`. Skrip itu mengisi kunci `ix`
+(skor, status tesis, angka kunci, agenda) di entri tersebut untuk peta dan tabel halaman Research. Bila entri ditulis belakangan,
+jalankan `python3 scripts/riset_ix.py` sesudahnya. Jangan mengisi `ix` dengan tangan.
+
 Setiap laporan di data/riset/<ID>.json punya kunci `"cover"` berisi JSON di bawah. Aplikasi (claude/proto.html) dan
 PDF (scripts/riset_export.py → scripts/riset_cover.py) merender cover dari JSON ini memakai template dan ilustrasi yang
 sama (blok `/*RCOVER*/` di proto.html). Jangan menulis HTML di JSON.
