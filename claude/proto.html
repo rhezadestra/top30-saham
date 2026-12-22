@@ -4,7 +4,7 @@
 <meta name="description" content="Topik berita saham 24 jam terakhir dari enam media, diperbarui otomatis, tanpa berita pergerakan harga.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
 <style>
 /* Layout: satu kolom untuk dibaca pagi di HP (maks 680px). Bilah atas lengket, kepala edisi dengan meter 30 slot, filter, daftar berperingkat, lalu aturan hitung. */
 :root {
@@ -2823,6 +2823,55 @@ html.mo-q1 .mo-stage .mo-card { -webkit-backdrop-filter: none; backdrop-filter: 
 .o3.tw .o3-tl { position: relative; left: auto; right: auto; bottom: auto; max-width: none; margin: 0; border-width: 1px 0 0; border-radius: 0; } .o3.tw .o3-pan { position: relative; right: auto; top: auto; width: auto; max-height: 400px; border-width: 1px 0 0; border-radius: 0; background: rgba(14, 22, 37, .82); } .o3.tw.full .o3-pan { max-height: none; }
 @media (prefers-reduced-motion: reduce) { .o3-pan.in > *, .o3-pan.in .o3-r s, .o3-ld i { animation: none; } }
 /* ===== /O3D ===== */
+/* ===== Halaman Berita ===== */
+.nd-v { --nd-ac: var(--accent-blue); --nd-on: var(--surface); --nc-aksi: color-mix(in srgb, #b79cff 58%, var(--navy)); --nc-kin: color-mix(in srgb, #6fe0f2 52%, var(--navy)); --nc-mak: color-mix(in srgb, #ffd479 58%, var(--navy)); --nc-reg: color-mix(in srgb, #ffb27a 60%, var(--badge-down-text)); --nd-ln: color-mix(in srgb, var(--navy) 11%, transparent); --nd-f: color-mix(in srgb, var(--navy) 6%, transparent); --nd-se: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif; }
+.is-dark .nd-v { --nd-ac: #7fdff0; --nd-on: #0b1422; --nc-aksi: #b79cff; --nc-kin: #6fe0f2; --nc-mak: #ffd479; --nc-reg: #ffb27a; }
+.nd { padding-block: 22px 0; color: var(--text); font-family: var(--font-ui); }
+.nd h1, .nd h2, .nd h3, .nd-ov h2, .nd-ov h3 { text-transform: none; letter-spacing: 0; margin: 0; color: var(--navy); } .nd button:focus-visible, .nd a:focus-visible, .nd-ov button:focus-visible, .nd-ov a:focus-visible, .nd canvas:focus-visible { outline: 2px solid var(--nd-ac); outline-offset: 2px; }
+.nd-top { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 16px; } .nd-ti { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; } .nd-ti h1 { font: 650 34px/1.12 var(--nd-se); letter-spacing: -.4px; } .nd-ti p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; } #nd-new2 { display: none; }
+.nd-tools { display: flex; align-items: center; gap: 12px; } #nd-sb { display: none; } .nd-up { display: flex; gap: 4px; } .nd-up button { all: unset; box-sizing: border-box; min-height: 40px; padding: 0 10px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--nd-ac); } .nd-up button[hidden] { display: none; } .nd-up button:hover { background: var(--nd-f); } .nd-up button:disabled { color: var(--muted); cursor: default; }
+.nd-q { width: 240px; } .nd-q input { width: 100%; height: 44px; box-sizing: border-box; border-radius: 99px !important; padding: 0 16px 0 42px !important; font-size: 14.5px !important; background: var(--nd-f) !important; border-color: transparent !important; } .nd-q { position: relative; display: block; } .nd-q::before { content: ""; position: absolute; left: 17px; top: 15px; width: 10px; height: 10px; border: 2px solid var(--muted); border-radius: 50%; } .nd-q::after { content: ""; position: absolute; left: 28px; top: 27px; width: 7px; height: 2px; border-radius: 2px; background: var(--muted); transform: rotate(45deg); }
+.nd-seg { display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: var(--nd-f); } .nd-seg button { all: unset; box-sizing: border-box; min-height: 38px; padding: 0 17px; border-radius: 99px; display: grid; place-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; transition: background .2s, color .2s; } .nd-seg button:hover { color: var(--navy); } .nd-seg button[aria-pressed="true"] { background: var(--nd-ac); color: var(--nd-on); }
+.nd-pulse { display: grid; grid-template-columns: 216px minmax(0, 1fr) 118px; gap: 20px; align-items: start; margin-bottom: 26px; } .nd-pi h2, .nd-lh h2, .nd-s h2, .nd-r h3, .nd-ov h3, .nd .nd-px h2, .nd-ov .nd-px h2 { font: 700 15px/1.4 var(--font-ui); } .nd-pi p { margin: 3px 0 10px; font-size: 13px; line-height: 1.5; color: var(--muted); } .nd-lg { display: grid; gap: 0; margin-inline: -8px; } .nd-lg button { all: unset; box-sizing: border-box; min-height: 28px; padding: 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--navy); cursor: pointer; transition: opacity .2s, background .2s; } .nd-lg button:hover { background: var(--nd-f); } .nd-lg i { width: 9px; height: 9px; border-radius: 9px; } .nd-lg b { margin-left: auto; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; } .nd-lg.f button[aria-pressed="false"] { opacity: .45; } .nd-lg button[aria-pressed="true"] { background: var(--nd-f); }
+.nd-cw { position: relative; min-width: 0; } .nd-cw canvas { display: block; width: 100%; height: 222px; touch-action: pan-y; border-radius: 10px; } .nd-tip { position: absolute; z-index: 3; max-width: 290px; padding: 9px 13px; border-radius: 12px; pointer-events: none; background: var(--surface); border: 1px solid var(--nd-ln); box-shadow: var(--shadow-hover); font-size: 12.5px; } .nd-tip .m { display: flex; align-items: center; gap: 7px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .nd-tip .m i { width: 8px; height: 8px; border-radius: 8px; } .nd-tip b { display: block; margin-top: 3px; font: 600 15px/1.35 var(--nd-se); color: var(--navy); }
+.nd-ih { text-align: right; font-variant-numeric: tabular-nums; } .nd-ih span { display: block; font-size: 13px; color: var(--muted); } .nd-ih b { display: block; font-size: 23px; line-height: 1.25; font-weight: 700; color: var(--navy); } .nd-ih i { font-style: normal; font-weight: 600; font-size: 14.5px; } .nd-v i.up { color: var(--badge-up-text); } .nd-v i.dn { color: var(--badge-down-text); }
+.nd-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr) minmax(0, 390px); gap: 34px; align-items: start; } .nd-r, .nd-s { position: sticky; top: calc(var(--bar-h, 64px) + 12px); max-height: calc(100vh - var(--bar-h, 64px) - 24px); overflow: auto; overscroll-behavior: auto; scrollbar-width: none; } .nd-r::-webkit-scrollbar, .nd-s::-webkit-scrollbar { display: none; }
+.nd-lh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 0 6px; } .nd-lh span { font-size: 13px; font-weight: 600; color: var(--nd-ac); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nd-ol, .nd-tl, .nd-src, .nd-rel, .nd-sl { list-style: none; margin: 0; padding: 0; } .nd-l > .nd-ol { margin-inline: -14px; }
+.nd-row { position: relative; border-radius: 14px; } .nd-op { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 13px 14px; border-radius: 14px; cursor: pointer; transition: background .18s; } .nd-row + .nd-row::before { content: ""; position: absolute; left: 72px; right: 14px; top: 0; height: 1px; background: var(--nd-ln); } .nd-op:hover { background: var(--nd-f); }
+.nd-row time { font-size: 13px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; } .nd-row time small { display: block; font-size: 11px; line-height: 1.2; } .nd-b { display: block; min-width: 0; } .nd-t { display: block; font: 600 16.5px/1.36 var(--nd-se); color: var(--navy); overflow-wrap: anywhere; transition: color .2s; } .nd-row.rd:not(.on) .nd-t { color: var(--muted); font-weight: 500; }
+.nd-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 7px; font-size: 12.5px; color: var(--muted); } .nd-c { font-weight: 600; color: var(--c); font-size: 13px; } .nd-tk { display: inline-flex; gap: 6px; padding: 2px 8px; border-radius: 7px; background: var(--nd-f); font-size: 12.5px; font-weight: 700; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; } .nd-tk i { font-style: normal; font-weight: 600; } .nd-md { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; } .nd-md s { display: inline-flex; gap: 3px; text-decoration: none; } .nd-md u { width: 4px; height: 11px; border-radius: 2px; background: color-mix(in srgb, var(--navy) 15%, transparent); } .nd-md u.f { background: var(--accent-blue); } .nd-m .nw { font-style: normal; font-weight: 700; color: var(--nd-ac); } .nd-ai, .nd-sv { display: inline-flex; color: var(--nd-ac); } .nd-sv svg { width: 13px; height: 13px; fill: currentColor; }
+.nd-row.on > .nd-op { background: linear-gradient(90deg, color-mix(in srgb, var(--nd-ac) 17%, transparent), color-mix(in srgb, var(--nd-ac) 4%, transparent)); } .nd-row.on::after { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--nd-ac); box-shadow: 0 0 12px var(--nd-ac); animation: nd-gy .35s var(--g-ease); } .nd-row.on::before, .nd-row.on + .nd-row::before { opacity: 0; } @keyframes nd-gy { from { transform: scaleY(0); } }
+.nd-pk { all: unset; box-sizing: border-box; position: absolute; right: 4px; bottom: 6px; width: 40px; height: 36px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; color: var(--muted); } .nd-pk:hover { color: var(--nd-ac); background: var(--nd-f); } .nd-pk[aria-pressed="true"] { background: var(--nd-ac); color: var(--nd-on); }
+.nd-ol.an > li { animation: nd-up .42s var(--g-ease) both; animation-delay: calc(var(--i) * 38ms); } @keyframes nd-up { from { opacity: 0; transform: translateY(12px); } }
+.nd-fl { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; } .nd-fl[hidden] { display: none; } .nd-fl .tabs { background: var(--nd-f); border: 0; border-radius: 99px; padding: 3px; gap: 1px; } .nd-fl .tab { min-height: 34px; border-radius: 99px; padding: 0 12px; font-size: 13px; } .nd-fl .chips { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; } .nd-fl .chip { min-height: 34px; padding: 0 12px; font-size: 13px; border-radius: 99px; background: transparent; border: 1px solid var(--nd-ln); color: var(--text); } .nd-fl .tab[aria-pressed="true"], .nd-fl .chip[aria-pressed="true"] { background: var(--nd-ac); color: var(--nd-on); border-color: transparent; box-shadow: none; } .nd-fl .chip[aria-pressed="true"] .n { color: inherit; } .nd-fl .btn { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.nd-btn { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 19px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--nd-ac); color: var(--nd-on); white-space: nowrap; transition: transform .15s, filter .2s, background .2s; } .nd-btn:hover:not(:disabled) { filter: brightness(1.07); } .nd-btn:active:not(:disabled) { transform: scale(.97); } .nd-btn.g { background: color-mix(in srgb, var(--navy) 9%, transparent); color: var(--navy); } .nd-btn.ic { padding: 0; width: 44px; flex: none; } .nd-btn:disabled { opacity: .35; cursor: default; } .nd-btn[hidden] { display: none; } .nd-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .nd-btn.sv { color: var(--nd-ac); } .nd-btn.sv svg { fill: currentColor; } #nd-more { width: 100%; margin-top: 10px; }
+.nd-st > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 13px 14px; border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; gap: 2px 10px; align-items: center; transition: background .18s; } .nd-st > button:hover { background: var(--nd-f); } .nd-st + .nd-st { border-top: 1px solid var(--nd-ln); } .nd-st .n, .nd-sl .n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .nd-st > button > svg { width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; } .nd-st.op > button > svg { transform: rotate(180deg); } .nd-st .nd-dl, .nd-lt { grid-column: 1 / -1; } .nd-lt { font-size: 13px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .nd-st.op .nd-lt { display: none; } .nd-st.op > button .nd-t { color: var(--nd-ac); } .nd-tl { padding-bottom: 10px; } .nd-st.op .nd-tl > li { animation: nd-up .35s var(--g-ease) both; animation-delay: calc(var(--i) * 30ms); } .nd-tl .nd-t { font-size: 15.5px; }
+.nd-dl { position: relative; display: block; height: 22px; } .nd-dl::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 1px; background: var(--nd-ln); } .nd-dl i { position: absolute; top: 7px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 9px; opacity: .92; } .nd-dl i.l::after { content: ""; position: absolute; inset: 0; border-radius: 9px; border: 1.5px solid currentColor; color: var(--nd-ac); animation: nd-pg 2.4s ease-out infinite; } @keyframes nd-pg { from { transform: scale(1); opacity: .9; } to { transform: scale(2.7); opacity: 0; } }
+.nd-in.an > * { animation: nd-sx .42s var(--g-ease) both; } .nd-in.an > :nth-child(2) { animation-delay: .04s; } .nd-in.an > :nth-child(3) { animation-delay: .08s; } .nd-in.an > :nth-child(n+4) { animation-delay: .12s; } @keyframes nd-sx { from { opacity: 0; transform: translateX(calc(var(--d) * 18px)); } } .nd-in.sl { animation: nd-sl .3s var(--g-ease) both; } @keyframes nd-sl { from { opacity: 0; transform: translateX(calc(var(--d) * 60%)); } }
+.nd-rm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; } .nd .nd-h, .nd-ov .nd-h { font: 650 clamp(26px, 2.25vw, 34px)/1.18 var(--nd-se); letter-spacing: -.35px; margin: 9px 0 0; text-wrap: balance; overflow-wrap: anywhere; } .nd-p, .nd-sum ul { font: 400 18.5px/1.58 var(--nd-se); color: color-mix(in srgb, var(--navy) 84%, transparent); max-width: 66ch; } .nd-p { margin: 13px 0 0; } .nd-p span { font: 400 13px var(--font-ui); color: var(--muted); white-space: nowrap; margin-left: 4px; } .nd-sum { margin-top: 14px; } .nd-ah { display: flex; align-items: center; gap: 7px; margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--nd-ac); } .nd-sum ul { margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 17.5px; line-height: 1.52; } .nd-sum li::marker { color: var(--nd-ac); } .nd-wt { display: flex; align-items: center; gap: 7px; margin: 12px 0 0; font-size: 13.5px; color: var(--nd-ac); }
+.nd-kf { display: flex; flex-wrap: wrap; gap: 0 34px; margin-top: 18px; border-block: 1px solid var(--nd-ln); padding-block: 12px; } .nd-kf div { min-width: 0; padding-block: 2px; } .nd-kf b { display: block; font-size: 23px; line-height: 1.25; font-weight: 700; letter-spacing: -.3px; color: var(--navy); font-variant-numeric: tabular-nums; } .nd-kf span { font-size: 13.5px; color: var(--muted); }
+.nd-r h3, .nd-ov h3 { margin: 20px 0 4px; } .nd-src li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 26px; } .nd-src li::before { content: ""; position: absolute; left: 53px; top: 16px; width: 8px; height: 8px; border-radius: 8px; background: var(--accent-blue); } .nd-src li::after { content: ""; position: absolute; left: 56.5px; top: 27px; bottom: -13px; width: 1px; background: color-mix(in srgb, var(--accent-blue) 35%, transparent); } .nd-src li:last-child::after { display: none; } .nd-src time, .nd-rel time { padding-top: 9px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; } .nd-src a, .nd-src li > div { display: block; padding: 8px 10px; margin-left: -10px; border-radius: 10px; text-decoration: none; transition: background .18s; } .nd-src a:hover, .nd-rel button:hover { background: var(--nd-f); } .nd-src b { display: block; font-size: 13px; font-weight: 700; color: var(--accent-blue); } .nd-src span { font: 400 15.5px/1.42 var(--nd-se); color: var(--navy); overflow-wrap: anywhere; }
+.nd-rel button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 0 10px 9px 0; border-radius: 10px; transition: background .18s; } .nd-rel span { padding-top: 8px; font: 500 15.5px/1.42 var(--nd-se); color: var(--navy); }
+.nd-act { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 9px; padding: 26px 0 4px; background: linear-gradient(transparent, var(--bg) 34%); } .nd-act .sp { flex: 1; } 
+.nd-s section + section, .nd-s div + section { margin-top: 22px; } .nd-pxh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; } .nd-pxh b { font-size: 19px; color: var(--navy); } .nd-pxh i { font-style: normal; font-weight: 700; font-size: 15px; } .nd-px svg { display: block; max-width: 100%; margin-top: 6px; } .nd-px p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); } .nd-r .nd-px, .nd-ov .nd-px { margin-top: 18px; }
+.nd-px .ar { opacity: .16; } .nd-px .ln { fill: none; stroke-width: 2.2; stroke-linejoin: round; } .nd-px .bs { stroke: var(--muted); stroke-dasharray: 3 4; opacity: .5; } .nd-px .ax { font: 500 11.5px var(--font-ui); fill: var(--muted); } .nd-px .mk path { stroke: var(--accent-blue); opacity: .6; } .nd-px .mk circle { fill: var(--bg); stroke: var(--accent-blue); stroke-width: 2.5; } .nd-px .en { fill: var(--navy); } .an .nd-px .ln, .nd-in.sl .nd-px .ln { stroke-dasharray: 1; animation: nd-dr .9s ease-out both; } @keyframes nd-dr { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } .an .nd-px .mk, .an .nd-px .en { animation: nd-fd .4s .55s both; } @keyframes nd-fd { from { opacity: 0; } }
+.nd-sl li + li { border-top: 1px solid var(--nd-ln); } .nd-sl button { all: unset; box-sizing: border-box; width: calc(100% + 20px); margin-inline: -10px; padding: 9px 10px 5px; border-radius: 10px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: baseline; transition: background .18s; } .nd-sl button:hover { background: var(--nd-f); } .nd-sl .nd-dl { grid-column: 1 / -1; } .nd-sl .on .nd-t { color: var(--nd-ac); } .nd-ax { display: flex; justify-content: space-between; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.nd-go { display: flex; align-items: center; gap: 12px; position: sticky; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); z-index: 4; margin-top: 12px; padding: 10px 10px 10px 18px; border-radius: 18px; background: color-mix(in srgb, var(--surface) 95%, var(--nd-ac)); border: 1px solid color-mix(in srgb, var(--nd-ac) 34%, transparent); box-shadow: var(--shadow-hover); } .nd-go[hidden] { display: none; } .nd-go span { flex: 1; } .nd-go b { display: block; font-size: 14.5px; line-height: 1.3; color: var(--navy); } .nd-go small { font-size: 12.5px; color: var(--muted); } html[data-nav="pinned"] .nd-go { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.nd .later { padding-top: 34px; } .nd .rules { margin-top: 44px; } .nd .rules .tally { margin: 14px 0; }
+/* tablet: daftar dan pembaca; grafik harga pindah ke dalam pembaca */
+.nd.md .nd-grid { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; } .nd.md .nd-s { position: static; max-height: none; grid-column: 1 / -1; } .nd.md .nd-pulse { grid-template-columns: 200px minmax(0, 1fr); } .nd.md .nd-ih { display: none; } .nd.md .nd-top { flex-wrap: wrap; } .nd.md .nd-ti { flex: 1 0 100%; } .nd.md .nd-tools { width: 100%; } .nd.md .nd-q { flex: 1; }
+/* HP */
+.nd.tw { padding-top: 14px; } .nd.tw { display: flex; flex-direction: column; } .nd.tw > * { order: 5; min-width: 0; } .nd.tw .nd-top { display: contents; } .nd.tw .nd-ti { order: 0; flex: none; } .nd.tw > .upd-status, .nd.tw > .state { order: 1; margin-top: 10px; } .nd.tw .nd-pulse { order: 2; } .nd.tw .nd-seg { order: 3; } .nd.tw .nd-grid { order: 4; } .nd.tw .nd-ti { display: block; } .nd.tw .nd-ti h1 { font-size: 26px; } .nd.tw #ed-window { display: none; } .nd.tw #nd-new2 { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 600; color: var(--nd-ac); } .nd.tw .nd-tools { display: contents; } .nd.tw .nd-up { position: absolute; right: 48px; top: 12px; } .nd.tw #nd-sb { all: unset; box-sizing: border-box; position: absolute; right: 0; top: 12px; width: 44px; height: 44px; border-radius: 99px; display: grid; place-items: center; background: var(--nd-f); cursor: pointer; } #nd-sb svg { width: 20px; height: 20px; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linecap: round; } .nd.tw.sq #nd-sb { background: color-mix(in srgb, var(--nd-ac) 24%, transparent); } .nd.tw { position: relative; } .nd.tw .nd-up button { min-height: 44px; } .nd.tw .nd-ti h1 { padding-right: 130px; } .nd.tw:has(#update-now:not([hidden])) .nd-up #refresh { display: none; } .nd.tw .nd-q { order: 1; display: none; width: 100%; margin-top: 12px; } .nd.tw.sq .nd-q { display: block; } .nd.tw .nd-q input { font-size: 16px !important; } .nd.tw .nd-seg button { flex: 1; min-height: 40px; padding: 0 4px; }
+.nd.tw .nd-pulse { display: flex; flex-direction: column; gap: 2px; margin: 12px 0 8px; } .nd.tw[data-mode="cari"] .nd-pulse { display: none; } .nd.tw .nd-pi { display: contents; } .nd.tw .nd-pi h2, .nd.tw .nd-pi p { display: none; } .nd.tw .nd-ih { order: -1; display: flex; align-items: baseline; gap: 7px; } .nd.tw .nd-ih span { font-size: 13px; } .nd.tw .nd-ih b { font-size: 14px; } .nd.tw .nd-ih i { font-size: 13.5px; } .nd.tw .nd-cw { align-self: stretch; margin-inline: -16px; } .nd.tw .nd-cw canvas { height: 176px; } .nd.tw .nd-lg { order: 3; display: flex; justify-content: space-between; margin: 0; } .nd.tw .nd-lg button { min-height: 38px; padding: 0 5px; font-size: 12.5px; gap: 6px; } .nd.tw .nd-lg b { display: none; }
+.nd.tw .nd-grid { display: block; margin-top: 16px; } .nd.tw[data-mode="ringkas"] .nd-lh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .nd.tw .nd-r { display: none; } .nd.tw .nd-s { position: static; max-height: none; margin-top: 30px; } .nd.tw .nd-l > .nd-ol { margin-inline: -10px; } .nd.tw .nd-op, .nd.tw .nd-st > button { padding-inline: 10px; } .nd.tw .nd-row + .nd-row::before { left: 68px; right: 10px; } .nd.tw .nd-row.on:not(:focus-within) > .nd-op { background: none; } .nd.tw .nd-row.on::after { display: none; }
+.nd.tw .lead { margin: 2px 6px 8px; } .nd.tw .lead > .nd-op { grid-template-columns: minmax(0, 1fr); padding: 15px 18px 16px; border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 20%, transparent), color-mix(in srgb, var(--accent-blue) 7%, transparent) 60%) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 32%, transparent); position: relative; } .nd.tw .lead time { position: absolute; right: 18px; top: 16px; display: flex; gap: 5px; align-items: baseline; } .nd.tw .lead .nd-t { font-size: 23px; line-height: 1.22; margin-top: 5px; } .nd.tw .lead .nd-m { margin-top: 11px; } .nd.tw .lead + .nd-row::before { display: none; } .nd:not(.tw) .lead .nd-b > .nd-c { display: none; }
+.nd-ov { position: fixed; top: 0; bottom: 0; z-index: 2000; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--font-ui); overflow: hidden; } .is-dark .nd-ov { background: radial-gradient(120% 46% at 10% 0, color-mix(in srgb, var(--accent-blue) 17%, transparent), transparent 70%), var(--bg); } .nd-ov.in { animation: nd-ovi .32s var(--g-ease) both; } .nd-ov.out { transition: transform .22s ease-in, opacity .22s; transform: translateY(40px); opacity: 0; } @keyframes nd-ovi { from { transform: translateY(56px); opacity: 0; } } html.nd-lock, html.nd-lock body { overflow: hidden; }
+.nd-oh { padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 0; } .nd-oh .sg { display: flex; gap: 4px; margin-inline: -2px; } .nd-oh .sg i { flex: 1; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--navy) 16%, transparent); overflow: hidden; } .nd-oh .sg i.f { background: var(--nd-ac); } .nd-oh .sg u { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--nd-ac); } .nd-oh .tp { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; } .nd-oh button { all: unset; width: 44px; height: 44px; margin-right: -12px; display: grid; place-items: center; cursor: pointer; } .nd-oh svg { width: 22px; height: 22px; stroke: var(--navy); stroke-width: 2; stroke-linecap: round; }
+.nd-ob { flex: 1; min-height: 0; overflow: hidden auto; padding: 2px 18px 28px; outline: none; touch-action: pan-y; overscroll-behavior: contain; } .nd-ov .nd-h { font-size: 27px; } .nd-ov .nd-p { font-size: 18px; } .nd-ov .nd-kf { gap: 6px 28px; } .nd-ov .nd-kf b { font-size: 21px; }
+.nd-of { display: flex; gap: 9px; padding: 10px 14px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--nd-ln); } .nd-of .nd-btn { min-height: 48px; } .nd-of .nd-btn.ic { width: 50px; } .nd-of .nd-btn:not(.ic) { flex: 1; padding: 0 8px; }
+@media (prefers-reduced-motion: reduce) { .nd *, .nd *::before, .nd *::after, .nd-ov, .nd-ov * { animation: none !important; transition: none !important; } }
+/* ===== /ND ===== */
 /* Live Feed */
 .mo-feed ul { position: relative; }
 .mo-feed li { transition: transform var(--dur-base) var(--ease-out); }
@@ -3224,57 +3273,43 @@ body.op-r3-lock { overflow: hidden; }
 </main>
 
 <main id="view-news" hidden>
-  <section class="gutter edition" aria-labelledby="ed-date">
-    <p class="eyebrow" id="ed-eyebrow">Live</p>
-    <h1 id="ed-date">Loading News…</h1>
-    <p class="window" id="ed-window"></p>
-    <div class="live-row" id="live-row">
-      <p class="hint" id="live-hint"></p>
-      <div class="live-btns">
-        <button class="btn" id="update-now" type="button" title="Fetch the latest data and refresh this card so the status returns to Live">Update</button>
-        <button class="btn ghost" id="ai-new" type="button" hidden title="Select the newest topics that have no AI summary yet (max 10)">Select unsummarized</button>
-        <button class="btn ghost" id="refresh" type="button">Reload</button>
+  <div class="gutter"><div class="nd nd-v" id="nd">
+    <i id="nd-probe" hidden></i>
+    <header class="nd-top">
+      <div class="nd-ti" data-no-i18n><h1 id="ed-date">&nbsp;</h1><p id="ed-window"></p><p id="nd-new2"></p></div>
+      <div class="nd-tools">
+        <button id="nd-sb" type="button" data-no-i18n aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/></svg></button><span class="nd-up"><button id="update-now" type="button" title="Fetch the latest data and refresh this card so the status returns to Live">Update</button><button id="refresh" type="button">Reload</button></span>
+        <label class="search nd-q"><span class="sr-only">Cari</span><input id="q" type="search" data-no-i18n autocomplete="off" enterkeyhint="search"></label>
+        <div class="nd-seg" id="nd-mode" role="group" aria-label="News" data-no-i18n><button type="button" data-ndm="ringkas" aria-pressed="true">Ringkas</button><button type="button" data-ndm="alur" aria-pressed="false">Alur cerita</button><button type="button" data-ndm="semua" aria-pressed="false">Semua</button></div>
       </div>
-    </div>
+    </header>
     <p class="upd-status" id="upd-status" role="status" hidden></p>
     <div class="aibar" id="aibar" role="status" hidden></div>
-    <p class="sample" id="ed-sample" hidden></p>
-    <div class="meter" id="meter" role="img" aria-label=""></div>
-    <div class="meter-meta"><span id="meter-label"></span><span id="ed-totals"></span></div>
-    <ul class="tally" id="tally" aria-label="Jumlah artikel per media"></ul>
-    <div class="install" id="install-row" hidden>
-      <button class="btn" id="install-btn" type="button" hidden>Pasang aplikasi</button>
-      <p class="hint" id="ios-hint" hidden>Di iPhone: ketuk Bagikan, lalu Tambahkan ke Layar Utama.</p>
-    </div>
-  </section>
-
-  <div class="controls">
-    <div class="gutter" style="display:grid;gap:10px">
-      <label class="search"><span class="sr-only">Cari</span>
-        <input id="q" type="search" placeholder="Search ticker or keyword, e.g. AADI" autocomplete="off" enterkeyhint="search">
-      </label>
-      <div class="sortbar">
-        <div class="tabs" id="sort" role="group" aria-label="Urutkan">
-          <button class="tab" type="button" data-sort="pop" aria-pressed="true">Popular</button>
-          <button class="tab" type="button" data-sort="new" aria-pressed="false">Latest</button>
-        </div>
-        <div class="tabs range" id="range" role="group" aria-label="Rentang waktu">
-          <button class="tab" type="button" data-h="3" aria-pressed="false">3h</button>
-          <button class="tab" type="button" data-h="6" aria-pressed="false">6h</button>
-          <button class="tab" type="button" data-h="12" aria-pressed="true">12h</button>
-          <button class="tab" type="button" data-h="24" aria-pressed="false">24h</button>
-        </div>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter"></div>
-    </div>
-  </div>
-
-  <div class="gutter">
-    <ol class="topics" id="topics" aria-live="polite"></ol>
-    <p class="empty" id="empty" hidden>Tidak ada topik yang cocok. Hapus pencarian atau pilih filter lain.</p>
     <div class="state" id="error" hidden>
       <p style="margin:0">Berita belum bisa dimuat. Periksa koneksi, lalu coba lagi.</p>
       <button class="btn" id="retry" type="button">Coba lagi</button>
+    </div>
+    <section class="nd-pulse" aria-labelledby="nd-pd" data-no-i18n>
+      <div class="nd-pi"><h2 id="nd-pd">Detak pasar</h2><p id="nd-pp"></p><div class="nd-lg" id="nd-lg"></div></div>
+      <div class="nd-cw"><canvas id="nd-cv" tabindex="0" role="img"></canvas><div class="nd-tip" id="nd-tip" hidden></div></div>
+      <div class="nd-ih" id="nd-ih"></div>
+    </section>
+    <div class="nd-grid">
+      <section class="nd-l" aria-labelledby="nd-lt">
+        <div class="nd-lh" data-no-i18n><h2 id="nd-lt"></h2><span id="nd-new"></span></div>
+        <div class="nd-fl" id="nd-fl" hidden>
+          <div class="tabs" id="sort" role="group" aria-label="Urutkan"><button class="tab" type="button" data-sort="pop" aria-pressed="true">Popular</button><button class="tab" type="button" data-sort="new" aria-pressed="false">Latest</button></div>
+          <div class="tabs range" id="range" role="group" aria-label="Rentang waktu"><button class="tab" type="button" data-h="3" aria-pressed="false">3h</button><button class="tab" type="button" data-h="6" aria-pressed="false">6h</button><button class="tab" type="button" data-h="12" aria-pressed="true">12h</button><button class="tab" type="button" data-h="24" aria-pressed="false">24h</button></div>
+          <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+          <button class="btn ghost" id="ai-new" type="button" hidden title="Select the newest topics that have no AI summary yet (max 10)">Select unsummarized</button>
+        </div>
+        <ol class="nd-ol" id="topics" data-no-i18n></ol>
+        <p class="empty" id="empty" data-no-i18n hidden></p>
+        <button class="nd-btn g" id="nd-more" type="button" data-no-i18n hidden></button>
+        <div class="nd-go" id="nd-go" data-no-i18n hidden></div>
+      </section>
+      <article class="nd-r" id="nd-read" data-no-i18n></article>
+      <aside class="nd-s" id="nd-side" data-no-i18n></aside>
     </div>
 
     <section class="later" id="later" hidden aria-labelledby="later-h">
@@ -3285,24 +3320,30 @@ body.op-r3-lock { overflow: hidden; }
 
     <details class="rules" id="rules">
       <summary>How It Works</summary>
+      <p class="sample" id="ed-sample" hidden></p>
+      <ul class="tally" id="tally" aria-label="Jumlah artikel per media"></ul>
       <dl>
-        <div><dt>Rentang waktu</dt><dd>Pilih 3, 6, 12 (bawaan), atau 24 jam terakhir. Topik dihitung hanya dari artikel di rentang itu, jadi berita lama tersisih otomatis. Tidak ada edisi final.</dd></div>
+        <div><dt>Ringkas</dt><dd>Delapan berita penting dalam 24 jam. Urutannya dari jumlah media yang menulis, kategori, kesegaran, gerak harga saham terkait, dan ukuran ceritanya.</dd></div>
+        <div><dt>Alur cerita</dt><dd>Berita dikelompokkan otomatis dari kata kunci atau kode saham di judulnya, jadi satu berita bisa masuk lebih dari satu cerita.</dd></div>
+        <div><dt>Semua</dt><dd>Semua topik di rentang 3, 6, 12 (bawaan), atau 24 jam terakhir, urut terpopuler atau terbaru.</dd></div>
+        <div><dt>Angka kunci</dt><dd>Diambil apa adanya dari judul berita. Persentase lebih murah atau lebih mahal dihitung dari harga saham terakhir. Kalau judul tidak memuat angka, bagian ini tidak tampil.</dd></div>
         <div><dt>Pembaruan</dt><dd>Berita diambil otomatis dari RSS kira-kira tiap 3 menit. Aplikasi mengecek data baru tiap menit selama terbuka.</dd></div>
         <div><dt>Sumber</dt><dd>Kontan, CNBC Indonesia, IDX Channel, Bisnis, Investor.id, Bloomberg Technoz, dan Stockbit Snips. Jika RSS sebuah media tidak bisa diambil server, dipakai Google News RSS untuk situs media itu.</dd></div>
         <div><dt>Dibuang</dt><dd>Berita pergerakan harga (IHSG, top gainer dan loser, analisis teknikal), net buy dan sell asing, serta harga emas dan kurs. Penyaringan otomatis memakai kata kunci di judul.</dd></div>
         <div><dt>Satu topik</dt><dd>Satu peristiwa. Artikel digabung otomatis jika menyebut kode saham atau jenis aksi yang sama dengan judul mirip; topik kembar yang masih lolos digabung AI tiap jam. Tiap topik melampirkan satu artikel saja: tautan langsung ke media jika ada, yang terbit paling awal.</dd></div>
-        <div><dt>Popular</dt><dd>Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.</dd></div>
-        <div><dt>Panah dan Baru</dt><dd>"Baru" berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.</dd></div>
-        <div><dt>Ringkasan AI</dt><dd>Poin-poin ditulis Claude dari artikel sumber. Otomatis tiap 6 jam (±00.17, 06.17, 12.17, 18.17 WIB, maksimal 8 topik baru per putaran). Manual: tekan Ringkasan AI pada topik atau Pilih yang belum diringkas (maksimal 10), lalu Ringkas dengan AI; hasil muncul ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.</dd></div>
+        <div><dt>Ringkasan AI</dt><dd>Poin-poin ditulis Claude dari artikel sumber. Otomatis tiap 6 jam (±00.17, 06.17, 12.17, 18.17 WIB, maksimal 8 topik baru per putaran). Manual: buka berita lalu tekan Ringkas dengan AI, atau pilih beberapa di tab Semua (maksimal 10); hasil muncul ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.</dd></div>
         <div><dt>Cuplikan</dt><dd>Sebelum ringkasan AI tersedia, tampil cuplikan pembuka dari RSS media jika ada.</dd></div>
       </dl>
     </details>
-
+    <div class="install" id="install-row" hidden>
+      <button class="btn" id="install-btn" type="button" hidden>Pasang aplikasi</button>
+      <p class="hint" id="ios-hint" hidden>Di iPhone: ketuk Bagikan, lalu Tambahkan ke Layar Utama.</p>
+    </div>
     <footer>
       <p>Bahan riset, bukan rekomendasi beli atau jual.</p>
       <p>Judul dan cuplikan milik media sumber. Ringkasan AI ditulis ulang oleh Claude dan bisa keliru; baca artikel lengkapnya lewat tautan sumber.</p>
     </footer>
-  </div>
+  </div></div>
 </main>
 
 <main id="view-research" hidden>
@@ -3583,8 +3624,8 @@ body.op-r3-lock { overflow: hidden; }
     try { const h = Number(localStorage.getItem(RANGE_KEY)); return RANGES.includes(h) ? h : 12; } catch (e) { return 12; }
   }
   // Awal rentang yang dipilih (3/6/12/24 jam sebelum data terakhir diperbarui).
-  function rangeStart(ed) {
-    return Math.max(Date.parse(ed.window.start), Date.parse(ed.updated) - state.hours * 3600000);
+  function rangeStart(ed, hrs) {
+    return Math.max(Date.parse(ed.window.start), Date.parse(ed.updated) - (hrs || state.hours) * 3600000);
   }
 
   function readSaved() {
@@ -3604,8 +3645,8 @@ body.op-r3-lock { overflow: hidden; }
   }
 
   // Hitung ulang dari artikel di dalam jendela 24 jam; peringkat populer = jumlah media, artikel, kategori, terbaru.
-  function build(ed) {
-    const start = rangeStart(ed);
+  function build(ed, hrs) {
+    const start = rangeStart(ed, hrs);
     const ord = (c) => (CATS[c] ? CATS[c].order : 9);
     const rows = [];
     // Topik kembar yang ditandai AI (merge: {idKembar: idUtama}) digabung ke topik utamanya.
@@ -3634,33 +3675,13 @@ body.op-r3-lock { overflow: hidden; }
     return rows.map((t, i) => ({ ...t, rank: i + 1 }));
   }
 
-  // Top 30 populer memakai kuota per kategori agar corporate action tidak tertutup earnings: 10 earnings, 10 aksi korporasi, 5 makro, 5 regulasi.
-  // Kuota yang tidak terisi diberikan ke topik terbaik berikutnya; urutan akhir tetap menurut peringkat populer.
-  function quotaPick(all, target) {
-    const Q = { "Kinerja": 1 / 3, "Aksi korporasi": 1 / 3, "Makro": 1 / 6, "Regulasi": 1 / 6 }, left = {}, pick = new Set();
-    Object.keys(Q).forEach((k) => { left[k] = Math.round(target * Q[k]); });
-    for (const t of all) { if (pick.size >= target) break; if (left[t.category] > 0) { left[t.category]--; pick.add(t); } }
-    for (const t of all) { if (pick.size >= target) break; pick.add(t); }
-    return all.filter((t) => pick.has(t)).map((t, i) => ({ ...t, rank: i + 1 }));
-  }
-
   function renderHead() {
-    const ed = state.ed, target = ed.target || 30, n = state.ranked.length;
+    const ed = state.ed;
     // Kartu Claude diperbarui tiap ±2 jam (dan lewat tombol reload), jadi batas "Delayed" di kartu lebih longgar.
     const inCard = !!(window.claude && typeof window.claude.use === "function") && !document.querySelector('link[rel="manifest"]');
     const stale = Date.now() - Date.parse(ed.updated) > (inCard ? CARD_STALE_MIN : STALE_MIN) * 60000;
     $("live-pill").classList.toggle("stale", stale);
     $("live-pill").lastChild.textContent = stale ? "Delayed" : "Live";
-    $("ed-eyebrow").innerHTML = '<span class="dot" aria-hidden="true"></span>Updated ' + esc(fmtTime(ed.updated)) + " WIB · " + esc(ago(ed.updated));
-    const st = new Date(rangeStart(ed)).toISOString();
-    $("ed-date").innerHTML = 'Stock News · <span class="kw">Last ' + Number(state.hours) + " Hours</span>";
-    $("ed-window").textContent = fmtDay(st) + " " + fmtTime(st) + " – " + fmtDay(ed.window.end) + " " + fmtTime(ed.window.end) + " WIB";
-    // Di kartu Claude data hanya berganti saat kartu dipublikasikan ulang; di GitHub Pages halaman mengecek sendiri.
-    const inClaude = !!(window.claude && typeof window.claude.use === "function") && !document.querySelector('link[rel="manifest"]');
-    $("live-hint").textContent = inClaude
-      ? (stale ? "This card shows data from " + ago(ed.updated) + ". Reload to check for newer news." : "Data is fresh. News refreshes automatically every few minutes.")
-      : (stale ? "Auto-update is delayed. Showing the last data fetched." : "Auto-updates every ~3 minutes. This page checks for new data itself.");
-
     // Media yang gagal diambil pada pembaruan terakhir.
     const failed = Object.entries(ed.feeds || {}).filter(([, f]) => !f.items).map(([k]) => k);
     const box = $("ed-sample");
@@ -3668,22 +3689,14 @@ body.op-r3-lock { overflow: hidden; }
     box.className = "sample info";
     if (failed.length) box.innerHTML = "<strong>Catatan.</strong> " + esc(failed.join(", ")) + " belum berhasil diambil pada pembaruan terakhir, jadi jumlah media bisa lebih rendah.";
 
-    $("meter").innerHTML = Array.from({ length: target }, (_, i) => '<span class="' + (i < n ? "on" : "") + '"></span>').join("");
-    $("meter").setAttribute("aria-label", n + " of " + target + " slots filled");
-    $("meter-label").innerHTML = "<b>" + n + "</b> of " + target + " topics";
-    const arts = state.ranked.reduce((a, t) => a + t.nArt, 0);
-    const usedMedia = new Set(state.ranked.flatMap((t) => [...t.media]));
-    $("ed-totals").textContent = arts + " articles · " + usedMedia.size + " of " + ed.media.length + " media";
-
     const per = Object.fromEntries(ed.media.map((m) => [m.name, 0]));
-    state.ranked.forEach((t) => t.sources.forEach((s) => { per[s.media] = (per[s.media] || 0) + 1; }));
+    state.all.forEach((t) => t.sources.forEach((s) => { per[s.media] = (per[s.media] || 0) + 1; }));
     $("tally").innerHTML = ed.media.map((m) => "<li>" + esc(m.name) + " <b>" + per[m.name] + "</b></li>").join("");
   }
 
   function renderSort() {
     document.querySelectorAll("#sort .tab").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort)));
     document.querySelectorAll("#range .tab").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.h) === state.hours)));
-    $("topics").classList.toggle("by-new", state.sort === "new");
   }
 
   const CAT_EN = { Semua: "All", "Aksi korporasi": "Corporate Action", Regulasi: "Regulation", Kinerja: "Earnings", Makro: "Macro" };
@@ -3707,92 +3720,22 @@ body.op-r3-lock { overflow: hidden; }
     return [t.title, t.summary, ...(t.tickers || []), ...t.sources.map((s) => s.title || ""), ...(ai ? ai.points : [])].join(" ").toLowerCase().includes(q);
   }
 
-  function moveHTML(t) {
-    const prev = state.ed.prevRanks;
-    if (state.sort !== "pop" || !prev || !Object.keys(prev).length) return "";
-    if (!(t.id in prev)) return '<span class="move new" aria-label="Topik baru">Baru</span>';
-    // Peringkat sebelumnya tercatat untuk 24 jam; di rentang lebih pendek panahnya menyesatkan, jadi hanya "Baru".
-    if (state.hours !== 24) return "";
-    // Peringkat sebelumnya dihitung ulang hanya di antara topik yang tampil di rentang ini.
-    const shownPrev = state.ranked.filter((x) => x.id in prev).sort((a, b) => prev[a.id] - prev[b.id]);
-    const prevRank = shownPrev.findIndex((x) => x.id === t.id) + 1;
-    const nowRank = state.ranked.filter((x) => x.id in prev).findIndex((x) => x.id === t.id) + 1;
-    const d = prevRank - nowRank;
-    if (d > 0) return '<span class="move up" aria-label="Naik ' + d + '">▲' + d + "</span>";
-    if (d < 0) return '<span class="move down" aria-label="Turun ' + -d + '">▼' + -d + "</span>";
-    return "";
-  }
-
-  function when(iso) {
-    const today = fmtDay(new Date().toISOString()) === fmtDay(iso);
-    return (today ? "" : fmtDay(iso) + " ") + fmtTime(iso);
-  }
-
   // Satu artikel per topik: utamakan tautan langsung ke media (bukan Google News), lalu yang terbit paling awal.
   function pickSource(t) {
     return t.sources.slice().sort((a, b) =>
       (/news\.google\./.test(a.url) - /news\.google\./.test(b.url)) || Date.parse(a.time) - Date.parse(b.time))[0];
   }
 
-  function topicHTML(t) {
-    const cat = CATS[t.category] || CATS.Makro;
-    const tickers = (t.tickers || []).map((k) => '<span class="tk">' + esc(k) + "</span>").join("");
-    const cov = state.ed.media.map((m) => '<span class="' + (t.media.has(m.name) ? "on" : "") + '" title="' + esc(m.name) + '">' + esc(m.abbr) + "</span>").join("");
-    const covLabel = "Covered by " + t.nMedia + " of " + state.ed.media.length + " media: " + [...t.media].join(", ");
-    const saved = !!state.saved[t.id];
-    const one = pickSource(t);
-    const src = '<a class="read" href="' + esc(one.url) + '" target="_blank" rel="noopener"><span class="s-main"><b>Read on ' + esc(one.media) + ' ↗</b><span>' + esc(one.title || t.title) + '</span></span><span class="when">' + esc(when(one.time)) + "</span></a>";
-    const lead = state.sort === "new"
-      ? '<div class="rank time" aria-label="Pertama muncul pukul ' + fmtTime(t.first) + '">' + esc(fmtTime(t.first)) + "</div>"
-      : '<div class="rank" aria-label="Peringkat ' + t.rank + '">' + t.rank + moveHTML(t) + "</div>";
-    const ai = aiFor(t);
-    const sum = ai
-      ? '<div class="ai"><p class="ai-h">' + SPARK + 'AI Summary</p><ul>' + ai.points.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>"
-      : (t.summary ? '<p class="t-sum">' + esc(t.summary) + (t.summaryFrom ? ' <span class="from">— ' + esc(t.summaryFrom) + "</span>" : "") + "</p>" : "") +
-        '<p class="ai-wait">' + SPARK + (aiPend[t.id] ? "Meringkas dengan AI… biasanya 2–5 menit." : "Belum ada ringkasan AI. Pilih topik ini lalu tekan Ringkas dengan AI.") + "</p>";
-    return '<li class="topic">' + lead +
-      '<div class="t-body">' +
-        '<div class="t-meta"><span class="cat ' + cat.cls + '">' + esc(catLabel(t.category)) + "</span>" + tickers + '<span class="tag">' + esc(ago(new Date(t.latest).toISOString())) + "</span></div>" +
-        '<h2 class="t-title">' + esc(t.title) + "</h2>" + sum +
-        '<div class="t-foot">' +
-          '<div class="cov" role="img" aria-label="' + esc(covLabel) + '">' + cov + "</div>" +
-          '<span class="counts">Covered by ' + t.nMedia + " media</span>" +
-          (aiCanFire && !aiPend[t.id] ? '<button class="aisel" type="button" data-ai="' + esc(t.id) + '" aria-pressed="' + aiSel.has(t.id) + '">' + SPARK + (ai ? "Re-summarize" : "AI summary") + "</button>" : "") +
-          '<button class="save" type="button" data-id="' + esc(t.id) + '" aria-pressed="' + saved + '">' + STAR + (saved ? "Saved" : "Save idea") + "</button>" +
-        "</div>" + src +
-      "</div></li>";
-  }
-
-  function renderList() {
-    aiPend = aiPendRead();
-    // Saat mencari, cari di semua topik dalam rentang, bukan hanya 30 yang tampil.
-    let shown = (state.q.trim() ? state.all : state.ranked).filter(matches);
-    if (state.sort === "new") shown = shown.slice().sort((a, b) => b.first - a.first);
-    $("topics").innerHTML = shown.map(topicHTML).join("");
-    $("empty").hidden = shown.length > 0 || (state.cat === "Tersimpan" && Object.keys(state.saved).length > 0);
-    if (!state.ranked.length) $("empty").textContent = "Belum ada berita dalam " + state.hours + " jam terakhir. Pilih rentang yang lebih panjang.";
-    else if (state.cat === "Tersimpan" && !state.q) $("empty").textContent = "Belum ada ide tersimpan. Ketuk Simpan ide pada topik yang ingin Anda riset.";
-    else $("empty").textContent = "Tidak ada topik yang cocok. Hapus pencarian atau pilih filter lain.";
-
-    // Ide tersimpan yang topiknya sudah keluar dari 24 jam terakhir.
-    const live = new Set(state.all.map((t) => t.id));
-    const old = state.cat === "Tersimpan" ? Object.entries(state.saved).filter(([id]) => !live.has(id)) : [];
-    $("later").hidden = !old.length;
-    $("later-list").innerHTML = old.sort((a, b) => (b[1].time || "").localeCompare(a[1].time || "")).map(([id, s]) =>
-      '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener"><span class="tk">' + esc((s.tickers || [])[0] || "") + "</span><span>" + esc(s.title) + '</span><span class="when">' + esc(s.time ? fmtDay(s.time) : "") + '</span></a> <button class="save" type="button" data-id="' + esc(id) + '" aria-pressed="true" style="margin:6px 0 0">' + STAR + "Hapus</button></li>").join("");
-  }
+  // Daftar dan pembaca digambar oleh modul ND (halaman Berita).
+  function renderList() { aiPend = aiPendRead(); ND.list(); }
 
   function show(ed) {
     state.ed = ed;
     state.all = build(ed);
-    const target = ed.target || 30;
-    // Terpopuler: 30 topik dengan media terbanyak. Terbaru: 30 topik yang PERTAMA muncul paling akhir,
-    // jadi topik lama yang mendapat artikel susulan tidak naik lagi ke atas.
-    state.ranked = state.sort === "new"
-      ? state.all.slice().sort((a, b) => b.first - a.first).slice(0, target)
-      : quotaPick(state.all, target);
+    ND.data(ed);
+    state.ranked = state.sort === "new" ? state.all.slice().sort((a, b) => b.first - a.first) : state.all;
     if (state.cat !== "Semua" && state.cat !== "Tersimpan" && !state.ranked.some((t) => t.category === state.cat)) state.cat = "Semua";
-    renderSort(); renderHead(); renderChips(); renderList();
+    aiPend = aiPendRead(); renderSort(); renderHead(); renderChips(); ND.sync();
   }
 
   // Ringkasan AI: dicocokkan lewat id topik, atau lewat URL artikel jika pengelompokan berubah.
@@ -3821,7 +3764,7 @@ body.op-r3-lock { overflow: hidden; }
       if (force || !state.ed || ed.updated !== state.ed.updated || aiChanged) show(ed);
       else renderHead();
     } catch (e) {
-      if (!state.ed) { $("ed-date").textContent = "Berita belum tersedia"; $("error").hidden = false; }
+      if (!state.ed) { $("error").hidden = false; }
     }
     btn.disabled = false; btn.textContent = "Reload";
   }
@@ -3829,9 +3772,9 @@ body.op-r3-lock { overflow: hidden; }
   function toggleSave(id) {
     if (state.saved[id]) delete state.saved[id];
     else {
-      const t = state.all.find((x) => x.id === id);
+      const t = state.all.find((x) => x.id === id) || ND.find(id);
       if (!t) return;
-      const s = t.sources[0];
+      const s = pickSource(t);
       state.saved[id] = { title: t.title, url: s.url, media: s.media, time: new Date(t.latest).toISOString(), tickers: t.tickers || [], category: t.category };
     }
     writeSaved(); renderChips(); renderList();
@@ -3985,9 +3928,6 @@ body.op-r3-lock { overflow: hidden; }
     const b = e.target.closest(".chip"); if (!b) return;
     state.cat = b.dataset.cat; renderChips(); renderList();
   });
-  document.querySelector("main").addEventListener("click", (e) => {
-    const b = e.target.closest(".save"); if (b) toggleSave(b.dataset.id);
-  });
   $("view-news").addEventListener("click", (e) => {
     const a = e.target.closest(".aisel"); if (a) { const id = a.dataset.ai; if (aiSel.has(id)) aiSel.delete(id); else if (aiSel.size < AI_MAX) aiSel.add(id); else setStatus("Maksimal " + AI_MAX + " topik per permintaan.", ""); a.setAttribute("aria-pressed", String(aiSel.has(id))); aiBar(); return; }
     if (e.target.closest("#ai-new")) {
@@ -4047,7 +3987,7 @@ body.op-r3-lock { overflow: hidden; }
 
   // ===== Harga (Yahoo, tertunda ±10 menit) =====
   let PX = null;
-  async function loadPx() { try { PX = await getJSON("data/harga.json"); } catch (e) {} if (!$("view-research").hidden) renderResearch(); }
+  async function loadPx() { try { PX = await getJSON("data/harga.json"); ND.px(); } catch (e) {} if (!$("view-research").hidden) renderResearch(); }
   const fmtPx = (v) => v == null ? "–" : new Intl.NumberFormat("id-ID").format(v);
   const cls = (p) => p > 0 ? "up" : p < 0 ? "dn" : "flat";
   const pctTxt = (p) => p == null ? "" : (p > 0 ? "+" : "") + p.toFixed(2).replace(".", ",") + "%";
@@ -7746,6 +7686,240 @@ body.op-r3-lock { overflow: hidden; }
     return { sync, go(k, id) { if (!ow.o3 && state >= 0) go(k, id); }, seen() { if (state !== 2) return false; const r = stage.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.35; }, _: () => ({ C, cur, gal, core, tr, R, W, H }) };
   })();
   // O3D-END
+  // ND-START
+  // ===================== Halaman Berita: Detak pasar (kanvas), daftar, pembaca, cerita berkembang. Data: live.json, ringkasan.json, harga.json. =====================
+  const ND = (() => {
+    const L = (a, b) => moT(a, b), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), HR = 3600000, OFF = 7 * HR, NS = "destranomic.news.";
+    const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(NS + k)); return v == null ? d : v; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} };
+    const CK = { "Aksi korporasi": "aksi", Kinerja: "kin", Makro: "mak", Regulasi: "reg" }, CN = { "Aksi korporasi": ["Aksi korporasi", "Corporate action"], Kinerja: ["Kinerja", "Earnings"], Makro: ["Makro", "Macro"], Regulasi: ["Regulasi", "Regulation"] };
+    const ck = (t) => CK[t.category] || "mak", cn = (c) => { const x = CN[c] || [c, c]; return L(x[0], x[1]); };
+    // Cerita: topik dikelompokkan dari kata kunci di judulnya. Hanya tampil bila ada minimal tiga topik.
+    const TH = [
+      ["dsi", "Ekspor lewat satu pintu (DSI)", "Exports through one gate (DSI)", /\bDSI\b|ekspor satu pintu|portal nadi|aturan baru ekspor/i],
+      ["dana", "Emiten cari dana lewat saham baru", "Issuers raising money with new shares", /rights? issue|private placement|HMETD/i],
+      ["ipo", "Antrean IPO", "The IPO queue", /\bIPO\b|emiten baru/i],
+      ["dividen", "Musim dividen", "Dividend season", /dividen/i],
+      ["akuisisi", "Akuisisi dan pelepasan saham", "Acquisitions and stake sales", /akuisisi|caplok|divestasi|ambil alih|tender (wajib|offer)|merger|(lepas|dilepas)\b.*\bsaham|saham\b.*\bdilepas|pemilik baru/i],
+      ["mineral", "Bursa Mineral bersiap", "The minerals exchange gets ready", /bursa mineral|\bBMKS\b/i],
+      ["float", "Free float dan keluar dari bursa", "Free float and delistings", /free float|\bHSC\b|delisting|(cabut|keluar) dari bursa/i],
+      ["bunga", "BI Rate dan suku bunga", "BI Rate and interest rates", /\bBI rate\b|suku bunga|bunga acuan|naikkan bunga|the fed\b/i],
+      ["apbn", "Anggaran dan pajak negara", "State budget and taxes", /\bAPBN\b|\bSAL\b|\bPPN\b|\bPNBP\b|royalti|cukai/i],
+      ["batubara", "Batu bara dan kuota produksi", "Coal and production quotas", /batu ?bara|\bRKAB\b|\bDMO\b/i],
+      ["danantara", "Danantara", "Danantara", /danantara/i],
+      ["utang", "Obligasi dan utang emiten", "Corporate bonds and debt", /obligasi|sukuk|gagal bayar|\butang\b|pefindo/i],
+      ["dagang", "Dagang AS, China, dan chip", "US, China and chips", /\btrump\b|\bchips?\b|\bcip\b|tarif \d+ ?(persen|%)/i],
+      ["sawit", "Sawit dan CPO", "Palm oil and CPO", /\bCPO\b|sawit|\bB[45]0\b/i],
+      ["migas", "Minyak dan gas", "Oil and gas", /\bminyak\b|migas|\bLNG\b|lapangan gas/i],
+      ["emas", "Emas dan perak", "Gold and silver", /\bemas\b|\bperak\b/i],
+      ["nataru", "Libur akhir tahun", "Year-end holidays", /nataru|libur (bursa|natal|akhir tahun)/i],
+      ["siber", "Keamanan siber", "Cyber security", /siber|peretasan/i]
+    ];
+    const A = { all: [], by: new Map(), st: [], mode: get("mode", "ringkas"), sel: null, story: null, seq: [], n: 40, since: null, fresh: new Set(), read: new Set(get("read", [])), auto: true };
+    if (!["ringkas", "alur", "semua"].includes(A.mode)) A.mode = "ringkas";
+    let tw = false, md = false, shown = false, rsig = "", ov = null, ovBack = null;
+    const box = () => $("nd"), still = () => moReduced(), on = () => !$("view-news").hidden;
+    const ttl = (s) => String(s || "").replace(/\bRp\s+(?=\d)/g, "Rp").replace(/^[^\p{L}\p{N}"'“‘(]+/u, ""), hm = (ms) => fmtTime(new Date(ms).toISOString()).replace(":", "."), dk = (ms) => Math.floor((ms + OFF) / 864e5), now = () => (state.ed ? Date.parse(state.ed.updated) : Date.now());
+    const dayName = (ms, long) => new Intl.DateTimeFormat(moLang() === "en" ? "en-GB" : "id-ID", long ? { weekday: "long", day: "numeric", month: tw ? "short" : "long", ...tz } : { weekday: "short", day: "numeric", month: "short", ...tz }).format(new Date(ms));
+    const rel = (ms) => { const d = dk(now()) - dk(ms); return d <= 0 ? "" : d === 1 ? L("kemarin", "yesterday") : dayName(ms); };
+    const num = (v, d = 0) => Number(v).toLocaleString(moLang() === "en" ? "en-US" : "id-ID", { minimumFractionDigits: d, maximumFractionDigits: d }), pct = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 2) + "%", dir = (v) => (v > 0 ? "up" : v < 0 ? "dn" : "");
+    const quote = (k) => { const q = PX && PX.tickers && PX.tickers[k]; return q && q.price != null && q.pct != null ? q : null; };
+    const tkChip = (k) => { const q = quote(k); return '<span class="nd-tk">' + esc(k) + (q ? '<i class="' + dir(q.pct) + '">' + pct(q.pct) + "</i>" : "") + "</span>"; };
+    const bars = (n) => { const N = Math.max(5, ((state.ed && state.ed.media) || []).length); return '<span class="nd-md"><s aria-hidden="true">' + Array.from({ length: N }, (_, i) => "<u" + (i < n ? ' class="f"' : "") + "></u>").join("") + "</s>" + n + L(" media", n > 1 ? " outlets" : " outlet") + "</span>"; };
+    const url = (u) => (/^https?:\/\//i.test(u || "") ? u : ""), IC = { save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>', prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.500 6.500"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg>', x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>', chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>' };
+
+    // ---------- data turunan ----------
+    function mkStories() {
+      const out = [], tk = {}, add = (id, a, b, ts, k) => { ts = ts.slice().sort((x, y) => y.latest - x.latest); const age = (now() - ts[0].latest) / HR; out.push({ id, n: [a, b], ts, k, s: Math.min(12, ts.length) + Math.max(0, 3 - age) + (/^(dsi|mineral|float|dana|ipo)$/.test(id) ? 4 : 0) - (k ? 4 : 0) }); };
+      TH.forEach(([id, a, b, re]) => { const ts = A.all.filter((t) => re.test(t.title)); if (ts.length >= 3) add(id, a, b, ts); });
+      A.all.forEach((t) => (t.tickers || []).forEach((k) => { (tk[k] = tk[k] || []).push(t); })); Object.keys(tk).forEach((k) => { if (tk[k].length >= 2) add("tk-" + k, k, k, tk[k], k); });
+      return out.sort((a, b) => b.s - a.s);
+    }
+    const inStory = (t) => A.st.filter((s) => s.ts.includes(t)), themeOf = (t) => inStory(t).filter((s) => !s.k).sort((a, b) => b.ts.length - a.ts.length)[0];
+    // Skor penting: jumlah media + bobot kategori + kesegaran + gerak harga saham terkait + ukuran cerita.
+    function top(cat, max) {
+      const n0 = now(), sc = (t) => { const q = (t.tickers || []).map(quote).filter(Boolean).map((x) => Math.abs(x.pct)), th = themeOf(t), o = CATS[t.category] ? CATS[t.category].order : 3; return t.nMedia + (3 - o) * 0.5 + Math.max(0, 1 - (n0 - t.latest) / HR / 12) + (q.length ? Math.min(1.5, Math.max(...q) / 5) : 0) + (th ? Math.min(1.5, (th.ts.length - 2) * 0.2) : 0); };
+      const L0 = A.all.filter((t) => !cat || t.category === cat).map((t) => [sc(t), t]).sort((a, b) => b[0] - a[0] || b[1].latest - a[1].latest), out = [], tk = new Set(), th = {}, ct = {};
+      for (const pass of [0, 1]) for (const [, t] of L0) { if (out.length >= max) break; if (out.includes(t)) continue; const h = themeOf(t); if (!pass && ((t.tickers || []).some((k) => tk.has(k)) || (h && th[h.id] >= 2) || (!cat && ct[t.category] >= Math.ceil(max / 2)))) continue; out.push(t); (t.tickers || []).forEach((k) => tk.add(k)); if (h) th[h.id] = (th[h.id] || 0) + 1; ct[t.category] = (ct[t.category] || 0) + 1; }
+      return out;
+    }
+    // Angka kunci: diambil apa adanya dari judul, keterangannya kata-kata di judul yang sama. Tidak ada angka = tidak tampil.
+    function figs(t) {
+      const s = ttl(t.title), out = [], re = /((?:US\$|S\$|HK\$|Rp)\s?\d[\d.,]*(?:\s?(?:triliun|miliar|juta|ribu|T|M)(?![\p{L}]))?)|(\d[\d.,]*\s?(?:%|persen\b))/giu; let m, last = 0;
+      while ((m = re.exec(s)) && out.length < 3) {
+        const v = m[0].replace(/[.,]$/, "").replace(/\s?triliun/i, L(" T", " tn")).replace(/\s?miliar/i, L(" M", " bn")).replace(/\s?juta/i, L(" jt", " mn")).replace(/\s?persen/i, "%").replace(/[.,]/g, (x) => (moLang() === "en" ? (x === "," ? "." : ",") : x));
+        let b = s.slice(last, m.index).split(/[:;,?!–—]\s*/).pop().replace(/^.*\)/, "").trim().split(/\s+/).filter(Boolean); while (b.length && /^(di|ke|hingga|sebesar|senilai|jadi|menjadi|capai|mencapai|sampai|tembus|dan|atau|dari|per|lebih|sekitar|rp|naik|turun|dengan)$/i.test(b[b.length - 1]) && b.length > 1) b.pop(); b = b.slice(-4); while (b.length > 1 && /^(di|ke|dan|atau|dari|yang|dengan|ini|siap)$/i.test(b[0])) b.shift();
+        if (!b.length) b = s.slice(m.index + m[0].length).split(/[:;,?!–—]/)[0].trim().split(/\s+/).filter(Boolean).slice(0, 3);
+        last = m.index + m[0].length; if (!b.length || !/\p{L}/u.test(b.join(""))) continue; const k = b.join(" "); out.push([v, k.charAt(0).toUpperCase() + k.slice(1)]);
+      }
+      const h = /harga\s+(?:pelaksanaan|rights issue|ipo|tender|penawaran)[^\d]{0,14}Rp\s?([\d.]+)(?!\s?(?:triliun|miliar|juta)|[\d.,]*\d)/i.exec(s), q = quote((t.tickers || [])[0]);
+      if (h && q) { const p = Number(h[1].replace(/\./g, "")), d = Math.round((p / q.price - 1) * 100); if (p > 0 && d) out.splice(2, 1, [Math.abs(d) + "% " + (d < 0 ? L("lebih murah", "cheaper") : L("lebih mahal", "dearer")), L("dari harga sekarang, Rp", "than the price now, Rp") + num(q.price)]); }
+      return out.slice(0, 3);
+    }
+
+    // ---------- Detak pasar ----------
+    const P = { pts: [], lab: [], seg: [], w: 0, h: 0, it: 0, raf: 0, last: 0, vis: true, hov: null, ring: null, rip: [], col: null, sig: "", spr: {} };
+    function colors() {
+      const pr = $("nd-probe"); if (!pr) return; const g = (v) => { pr.style.color = "var(" + v + ")"; return getComputedStyle(pr).color; };
+      P.col = { aksi: g("--nc-aksi"), kin: g("--nc-kin"), mak: g("--nc-mak"), reg: g("--nc-reg"), up: g("--badge-up-text"), dn: g("--badge-down-text"), tx: g("--navy"), mu: g("--muted"), ac: g("--nd-ac"), bg: g("--bg") }; P.fn = getComputedStyle(document.body).fontFamily; P.dark = document.documentElement.classList.contains("is-dark"); P.spr = {};
+    }
+    function glow(k) { if (P.spr[k]) return P.spr[k]; const c = document.createElement("canvas"); c.width = c.height = 96; const g = c.getContext("2d"), q = g.createRadialGradient(48, 48, 0, 48, 48, 48); q.addColorStop(0, "rgba(0,0,0,1)"); q.addColorStop(0.35, "rgba(0,0,0,.42)"); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(0, 0, 96, 96); g.globalCompositeOperation = "source-in"; g.fillStyle = P.col[k]; g.fillRect(0, 0, 96, 96); return (P.spr[k] = c); }
+    function win() { const n = now(), d5 = dk(n) * 864e5 - OFF + 5 * HR, t0 = Math.max(n - 24 * HR, Math.min(d5, n - 9 * HR)); return [t0, n + (n - t0) * 0.03]; }
+    const X = (t) => P.l + ((t - P.t0) / (P.t1 - P.t0)) * (P.w - P.l - P.r);
+    function layout() {
+      const c = $("nd-cv"); if (!c || !state.ed) return; const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; if (!P.col) colors();
+      const d = Math.min(2, window.devicePixelRatio || 1); if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } P.d = d; P.w = w; P.h = h; P.l = tw ? 16 : 14; P.r = tw ? 16 : 14; [P.t0, P.t1] = win();
+      const I = PX && PX.ihsg, ih = I && I.c ? I.t.map((t, i) => [t * 1000, I.c[i]]).filter((p) => p[1] != null && p[0] >= P.t0 && p[0] <= P.t1) : []; P.yb = h - 24; P.ch = ih.length > 1 ? (tw ? 42 : 60) : 10; P.seg = []; P.bk = null; P.dirc = "dn";
+      if (ih.length > 1) { const ys = ih.map((p) => p[1]).concat(I.prev || []), lo = Math.min(...ys), hi = Math.max(...ys), Y = (v) => P.yb - 6 - ((v - lo) / (hi - lo || 1)) * P.ch; let s = []; ih.forEach((p, i) => { if (i && p[0] - ih[i - 1][0] > 25 * 60000) { P.seg.push(s); s = []; } s.push({ x: X(p[0]), y: Y(p[1]), t: p[0], v: p[1] }); }); P.seg.push(s); P.bk = I.prev ? Y(I.prev) : null; P.dirc = I.pct >= 0 ? "up" : "dn"; }
+      const R = tw ? [0, 2.3, 4, 5.3, 6.6, 8] : [0, 3.1, 5.2, 7, 9, 11], old = new Map(P.pts.map((p) => [p.t.id, p])), base = P.yb - P.ch - 16, pts = [];
+      const L1 = A.all.map((t) => { const s = t.sources.map((x) => Date.parse(x.time)).filter((x) => x >= P.t0); return s.length ? { t, at: Math.min(...s) } : null; }).filter(Boolean).sort((a, b) => b.t.nMedia - a.t.nMedia || a.at - b.at);
+      const G = {}; for (const { t, at } of L1) { const r = R[Math.min(5, t.nMedia)], x = X(at); let y = base - r, n = 0; const near = []; for (let g = Math.floor((x - 24) / 24); g <= Math.floor((x + 24) / 24); g++) if (G[g]) near.push(...G[g]); while (n++ < 260 && near.some((p) => Math.hypot(p.x - x, p.y - y) < p.r + r + 1.6)) y -= 1.5; const o = old.get(t.id), p = { t, at, x, y, r, k: ck(t), a: o ? o.a : 1, b: o ? o.b : P.pts.length ? performance.now() : 0, big: t.nMedia >= 3 }; pts.push(p); (G[Math.floor(x / 24)] = G[Math.floor(x / 24)] || []).push(p); }
+      P.pts = pts.filter((p) => p.y > 6 || p.big);
+      // label: saham atau potongan judul, ditempatkan tanpa saling menimpa
+      const c2 = c.getContext("2d"); c2.font = "600 " + (tw ? 11.5 : 13) + "px " + P.fn; const rows = tw ? [22, 38] : [20, 40, 60], used = [], lab = [], pick = top(null, 12).map((t) => P.pts.find((p) => p.t === t)).filter((p) => p && p.y > rows[0] + 14).slice(0, tw ? 4 : 8);
+      for (const p of pick) { const s = short(p.t), w2 = c2.measureText(s).width; let ok = null; for (const y of rows) { if (p.y - p.r - 8 < y) continue; for (const sd of [1, -1]) { const x0 = sd > 0 ? p.x + 12 : p.x - 12 - w2; if (x0 < 6 || x0 + w2 > w - 6) continue; if (used.some((u) => u.y === y && x0 < u.b + 14 && x0 + w2 > u.a - 14) || used.some((u) => u.y !== y && p.x > u.a - 5 && p.x < u.b + 5 && y < u.y) || lab.some((q) => q.p.x > x0 - 6 && q.p.x < x0 + w2 + 6 && q.y < y) || P.pts.some((q) => q.x > x0 - q.r && q.x < x0 + w2 + q.r && Math.abs(q.y - y + 4) < q.r + 9)) continue; ok = { p, s, x: x0, y, sd }; used.push({ y, a: x0, b: x0 + w2 }); break; } if (ok) break; } if (ok) lab.push(ok); if (lab.length >= (tw ? 3 : 6)) break; }
+      P.lab = lab; wake();
+    }
+    const ACT = [[/rights? issue/i, "rights issue"], [/private placement/i, "private placement"], [/\bIPO\b/i, "IPO"], [/dividen/i, "dividen", "dividend"], [/divestasi|lepas/i, "jual aset", "asset sale"], [/akuisisi|ambil alih|caplok/i, "akuisisi", "acquisition"], [/buyback/i, "buyback"], [/capex/i, "capex"], [/obligasi|utang/i, "utang", "debt"], [/kontrak|tender|proyek/i, "kontrak", "contract"], [/rups/i, "RUPS", "AGM"], [/tambang/i, "tambang", "mining"], [/ekspansi/i, "ekspansi", "expansion"], [/\blaba\b/i, "laba", "profit"]];
+    function short(t) { const k = (t.tickers || []).find(quote) || (t.tickers || [])[0]; if (k) { const a = ACT.find((x) => x[0].test(t.title)); return tw || !a ? k : k + " " + L(a[1], a[2] || a[1]); } const w = ttl(t.title).split(/\s+/); let s = w[0]; for (let i = 1; i < w.length && (s + " " + w[i]).length <= (tw ? 15 : 24); i++) s += " " + w[i]; return s.replace(/[,:;]$/, "") + (s.length < ttl(t.title).length ? "…" : ""); }
+    const back = (x) => { x = clamp(x, 0, 1) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; }, ease = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+    function lit(p) { if (A.story && A.mode === "alur") { const s = A.st.find((x) => x.id === A.story); if (s) return s.ts.includes(p.t); } if (state.q.trim()) return matches(p.t); return !CK[state.cat] || p.t.category === state.cat; }
+    function draw(ts) {
+      const c = $("nd-cv"); if (!c || !P.w) return; const g = c.getContext("2d"), dt = Math.min(0.05, (ts - P.last) / 1000 || 0.016), q = still(), C = P.col, w = P.w, yb = P.yb; P.last = ts; if (P.it < 1) P.it = q ? 1 : Math.min(1, P.it + dt / 2.1);
+      const fr = P.it >= 1 ? w + 40 : P.l + (w - P.l) * (P.it < 0.5 ? 2 * P.it * P.it : 1 - Math.pow(-2 * P.it + 2, 2) / 2); g.setTransform(P.d, 0, 0, P.d, 0, 0); g.clearRect(0, 0, w, P.h);
+      g.fillStyle = C.ac; g.globalAlpha = P.dark ? 0.05 : 0.07; P.seg.forEach((s) => { const x = s[0].x; g.beginPath(); g.roundRect(x, 8, Math.max(2, Math.min(fr, s[s.length - 1].x) - x), yb - 8, 8); if (fr > x) g.fill(); });
+      g.font = "500 11.5px " + P.fn; g.textAlign = "center"; const sp = (P.t1 - P.t0) / HR, stp = tw ? (sp > 14 ? 4 : 2) : sp > 16 ? 2 : 1; for (let t = Math.ceil((P.t0 + OFF) / (stp * HR)) * stp * HR - OFF; t < P.t1; t += HR * stp) { const x = X(t); g.globalAlpha = 0.14; g.fillStyle = C.mu; g.fillRect(x, 8, 1, yb - 8); g.globalAlpha = 1; g.fillText(hm(t), clamp(x, 18, w - 18), P.h - 6); }
+      // IHSG
+      if (P.bk != null) { g.globalAlpha = 0.4; g.strokeStyle = C.mu; g.lineWidth = 1; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(P.seg[0][0].x, P.bk); g.lineTo(X(now()), P.bk); g.stroke(); g.setLineDash([]); }
+      g.save(); g.beginPath(); g.rect(0, 0, fr, P.h); g.clip(); const lc = C[P.dirc]; P.seg.forEach((s) => { if (s.length < 2) return; const pa = new Path2D(); s.forEach((p, i) => (i ? pa.lineTo(p.x, p.y) : pa.moveTo(p.x, p.y))); const ar = new Path2D(pa); ar.lineTo(s[s.length - 1].x, yb); ar.lineTo(s[0].x, yb); g.globalAlpha = 0.15; g.fillStyle = lc; g.fill(ar); g.strokeStyle = lc; g.lineJoin = "round"; if (P.dark) { g.globalAlpha = 0.2; g.lineWidth = 7; g.stroke(pa); } g.globalAlpha = 1; g.lineWidth = 2; g.stroke(pa); }); g.restore();
+      const fl = P.seg.flat(); if (fl.length > 1 && P.it >= 1) { const e = fl[fl.length - 1], u = q ? 0 : (ts / 1900) % 1; g.globalAlpha = (1 - u) * 0.6; g.strokeStyle = lc; g.lineWidth = 1.5; if (!q) { g.beginPath(); g.arc(e.x, e.y, 4 + u * 13, 0, 7); g.stroke(); const f = ((ts / 5200) % 1) * (fl.length - 1), i = Math.floor(f), a = fl[i], b = fl[i + 1]; if (b && b.t - a.t < 25 * 60000) { const x = a.x + (b.x - a.x) * (f - i), y = a.y + (b.y - a.y) * (f - i); g.globalAlpha = 0.8; g.drawImage(glow(P.dirc), x - 11, y - 11, 22, 22); g.fillStyle = C.tx; g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); } } g.globalAlpha = 1; g.fillStyle = C.tx; g.beginPath(); g.arc(e.x, e.y, 3.6, 0, 7); g.fill(); }
+      // berita
+      for (const p of P.pts) { const tgt = lit(p) ? 1 : 0.13; p.a += (tgt - p.a) * (q ? 1 : 1 - Math.exp(-dt * 9)); let s = P.it >= 1 ? 1 : back((fr - p.x) / 70), y = p.y; if (fr < p.x) continue; if (p.b && !q) { const k = (ts - p.b) / 900; if (k < 1) { s = back(k); y = p.y - (1 - ease(k)) * 46; } }
+        const c0 = C[p.k], hv = P.hov === p; if (p.big) { const br = q ? 1 : 1 + 0.12 * Math.sin(ts / 900 + p.x), z = p.r * 3.3 * br * s; g.globalAlpha = p.a * (P.dark ? 0.62 : 0.34); g.drawImage(glow(p.k), p.x - z, y - z, z * 2, z * 2); g.globalAlpha = p.a * 0.42; g.strokeStyle = c0; g.lineWidth = 1; g.beginPath(); g.moveTo(p.x, y + p.r * s); g.lineTo(p.x, yb); g.stroke(); if (!q && P.it >= 1) { const u = (ts / 2600 + p.x * 0.37) % 1; g.globalAlpha = p.a * Math.sin(u * Math.PI) * 0.95; g.fillStyle = c0; g.beginPath(); g.arc(p.x, y + p.r + (yb - y - p.r) * u, 1.7, 0, 7); g.fill(); } }
+        g.globalAlpha = p.a * (p.t.nMedia > 1 || hv ? 1 : 0.66); g.fillStyle = c0; g.beginPath(); g.arc(p.x, y, Math.max(0, p.r * s * (hv ? 1.35 : 1)), 0, 7); g.fill(); }
+      const sel = P.pts.find((p) => p.t.id === A.sel); if (sel && P.it >= 1) { const r = P.ring || (P.ring = { x: sel.x, y: sel.y, r: sel.r + 26 }), k = q ? 1 : 1 - Math.exp(-dt * 11); r.x += (sel.x - r.x) * k; r.y += (sel.y - r.y) * k; r.r += (sel.r + 4.5 - r.r) * k; g.globalAlpha = 1; g.strokeStyle = C.tx; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.stroke(); }
+      P.rip = P.rip.filter((r) => { const k = (ts - r.t) / 800; if (k >= 1 || q) return false; g.globalAlpha = (1 - k) * 0.8; g.strokeStyle = r.c; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, 6 + ease(k) * 34, 0, 7); g.stroke(); return true; });
+      g.textAlign = "left"; g.font = "600 " + (tw ? 11.5 : 13) + "px " + P.fn; for (const b of P.lab) { const a = P.it >= 1 ? 1 : clamp((fr - b.p.x) / 120, 0, 1); if (!a) continue; g.globalAlpha = a * b.p.a * 0.75; g.strokeStyle = C[b.p.k]; g.lineWidth = 1.2; g.beginPath(); g.moveTo(b.p.x, b.p.y - b.p.r - 1); g.lineTo(b.p.x, b.y - 4); g.lineTo(b.p.x + b.sd * 7, b.y - 4); g.stroke(); g.globalAlpha = a * b.p.a; g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = C.bg; g.strokeText(b.s, b.x, b.y); g.fillStyle = C.tx; g.fillText(b.s, b.x, b.y); }
+      if (P.hx != null) { g.globalAlpha = 0.6; g.strokeStyle = C.ac; g.lineWidth = 1; g.beginPath(); g.moveTo(P.hx, 8); g.lineTo(P.hx, yb); g.stroke(); const n = fl.length ? fl.reduce((a, b) => (Math.abs(b.x - P.hx) < Math.abs(a.x - P.hx) ? b : a)) : null; if (n && Math.abs(n.x - P.hx) < 8) { g.globalAlpha = 1; g.fillStyle = C.ac; g.beginPath(); g.arc(n.x, n.y, 4, 0, 7); g.fill(); } } g.globalAlpha = 1;
+    }
+    function loop(ts) { P.raf = 0; if (!on() || !P.vis || document.hidden) return; draw(ts); if (!still() || P.it < 1) P.raf = requestAnimationFrame(loop); }
+    function wake() { if (!P.raf && on()) P.raf = requestAnimationFrame(loop); }
+    function hover(e, tap) {
+      const r = $("nd-cv").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, lim = tap ? 26 : 22; let b = null, bd = 1e9; for (const p of P.pts) { if (p.a < 0.4) continue; const d = Math.hypot(p.x - x, p.y - y) - p.r; if (d < bd) { bd = d; b = p; } } if (bd > lim) { b = null; const lb = P.lab.find((q) => Math.abs(q.y - 4 - y) < 12 && x > Math.min(q.x, q.p.x) - 6 && x < q.x + 150 && x < (q.sd > 0 ? 1e9 : q.p.x + 6)); if (lb) b = lb.p; }
+      P.hov = b; P.hx = clamp(x, P.l, P.w - P.r); const tip = $("nd-tip"), t = P.t0 + ((P.hx - P.l) / (P.w - P.l - P.r)) * (P.t1 - P.t0), fl = P.seg.flat(), n = fl.length ? fl.reduce((a, q) => (Math.abs(q.x - P.hx) < Math.abs(a.x - P.hx) ? q : a)) : null, ih = n && Math.abs(n.x - P.hx) < 8 ? "IHSG " + num(n.v, 2) : "";
+      tip.innerHTML = b ? '<span class="m"><i style="background:var(--nc-' + b.k + ')"></i>' + hm(b.at) + " · " + b.t.nMedia + L(" media", b.t.nMedia > 1 ? " outlets" : " outlet") + (ih ? " · " + ih : "") + "</span><b>" + esc(ttl(b.t.title)) + "</b>" : '<span class="m">' + hm(t) + (ih ? " · " + ih : "") + "</span>"; tip.hidden = false; const wd = tip.offsetWidth, px = b ? b.x : P.hx; tip.style.left = clamp(px + (px > P.w * 0.6 ? -wd - 16 : 16), 4, P.w - wd - 4) + "px"; tip.style.top = (b ? clamp(b.y + 14, 4, P.h - tip.offsetHeight) : 10) + "px"; $("nd-cv").style.cursor = b ? "pointer" : "crosshair"; wake();
+    }
+    function unhover() { P.hov = null; P.hx = null; const t = $("nd-tip"); if (t) t.hidden = true; wake(); }
+
+    // ---------- grafik harga dengan tanda berita ----------
+    function chart(t, w, h) {
+      const k = (t.tickers || []).find((x) => { const q = quote(x); return q && q.c && q.c.filter((v) => v != null).length > 3; }); if (!k) return ""; const q = quote(k), pt = q.t.map((x, i) => [x * 1000, q.c[i]]).filter((p) => p[1] != null), d = dk(pt[0][0]), t0 = d * 864e5 - OFF + 9 * HR, t1 = Math.max(pt[pt.length - 1][0] + 6 * 60000, t0 + HR), yb = h - 22, ys = pt.map((p) => p[1]).concat(q.prev || []), lo = Math.min(...ys), hi = Math.max(...ys), x = (v) => ((v - t0) / (t1 - t0)) * (w - 6) + 1, y = (v) => 16 + ((hi - v) / (hi - lo || 1)) * (yb - 30), col = q.pct < 0 ? "var(--badge-down-text)" : q.pct > 0 ? "var(--badge-up-text)" : "var(--muted)";
+      const seg = [[]]; pt.forEach((p, i) => { if (i && p[0] - pt[i - 1][0] > 40 * 60000) seg.push([]); seg[seg.length - 1].push(p); }); const f = (n) => n.toFixed(1); let s = ""; seg.forEach((g) => { const m = g.map((p) => f(x(p[0])) + " " + f(y(p[1]))).join("L"); s += '<path class="ar" d="M' + f(x(g[0][0])) + " " + yb + "L" + m + "L" + f(x(g[g.length - 1][0])) + " " + yb + 'Z" fill="' + col + '"/><path class="ln" pathLength="1" d="M' + m + '" stroke="' + col + '"/>'; });
+      if (q.prev) s = '<path class="bs" d="M0 ' + f(y(q.prev)) + "H" + w + '"/><text class="ax" x="' + (w - 2) + '" y="' + f(y(q.prev) - 5) + '" text-anchor="end">' + L("kemarin ", "prev. close ") + num(q.prev) + "</text>" + s;
+      const st = (t1 - t0) / HR > 5.4 && w < 380 ? 2 : 1; for (let u = t0; u < t1; u += HR * st) s += '<text class="ax" x="' + f(clamp(x(u), 15, w - 15)) + '" y="' + (h - 4) + '" text-anchor="middle">' + hm(u) + "</text>";
+      let nm = 0; const seen = new Set(); t.sources.forEach((a) => { const u = Date.parse(a.time); if (u < t0 || u > t1 || seen.has(Math.round(u / 6e5))) return; seen.add(Math.round(u / 6e5)); const n = pt.reduce((p, c) => (Math.abs(c[0] - u) < Math.abs(p[0] - u) ? c : p)); nm++; s += '<g class="mk"><title>' + esc(a.media + " " + hm(u)) + '</title><path d="M' + f(x(u)) + " 4V" + yb + '"/><circle cx="' + f(x(u)) + '" cy="' + f(y(n[1])) + '" r="5"/></g>'; });
+      const e = pt[pt.length - 1]; s += '<circle class="en" cx="' + f(x(e[0])) + '" cy="' + f(y(e[1])) + '" r="4"/>'; const same = d === dk(now());
+      return '<section class="nd-px"><div class="nd-pxh"><h2>' + esc(k) + " " + (same ? L("hari ini", "today") : dayName(pt[0][0])) + "</h2><span><b>Rp" + num(q.price) + '</b> <i class="' + dir(q.pct) + '">' + pct(q.pct) + '</i></span></div><svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(k + " Rp" + num(q.price) + " " + pct(q.pct)) + '">' + s + "</svg><p>" + (nm ? L("Lingkaran menandai jam berita terbit. Bergerak bersamaan, belum tentu sebab-akibat.", "Circles mark when the news came out. Moving together does not prove cause.") + " " : "") + L("Harga tertunda ±10 menit.", "Prices delayed about 10 minutes.") + "</p></section>";
+    }
+
+    // ---------- daftar ----------
+    function row(t, i, o = {}) {
+      const newer = A.since && t.first > A.since, tm = o.first ? t.first : t.latest, rd = rel(tm), sel = aiSel.has(t.id);
+      return '<li class="nd-row' + (t.id === A.sel ? " on" : "") + (A.read.has(t.id) ? " rd" : "") + (o.lead ? " lead" : "") + '" style="--i:' + Math.min(i, 12) + ";--c:var(--nc-" + ck(t) + ')"><button type="button" class="nd-op" data-nd="' + esc(t.id) + '"' + (t.id === A.sel ? ' aria-current="true"' : "") + '><time datetime="' + new Date(tm).toISOString() + '">' + hm(tm) + (rd ? "<small>" + rd + "</small>" : "") + '</time><span class="nd-b">' + (o.lead ? '<span class="nd-c">' + cn(t.category) + "</span>" : "") + '<span class="nd-t">' + esc(ttl(t.title)) + '</span><span class="nd-m">' + (newer ? '<em class="nw">' + L("Baru", "New") + "</em>" : "") + ((t.tickers || []).length ? t.tickers.slice(0, 2).map(tkChip).join("") + (t.tickers.length > 2 ? "<span>+" + (t.tickers.length - 2) + "</span>" : "") : '<span class="nd-c">' + cn(t.category) + "</span>") + bars(t.nMedia) + (aiFor(t) ? '<span class="nd-ai" title="' + L("Sudah ada ringkasan AI", "Has an AI summary") + '">' + SPARK + "</span>" : "") + (state.saved[t.id] ? '<span class="nd-sv" title="' + L("Tersimpan", "Saved") + '">' + IC.save + "</span>" : "") + "</span></span></button>" +
+        (o.pick && aiCanFire && !aiFor(t) && !aiPend[t.id] ? '<button type="button" class="nd-pk aisel" data-ai="' + esc(t.id) + '" aria-pressed="' + sel + '" title="' + L("Pilih untuk diringkas AI", "Select for AI summary") + '">' + SPARK + "</button>" : "") + "</li>";
+    }
+    const dots = (s) => { const n = now(); return '<span class="nd-dl" aria-hidden="true">' + s.ts.map((t) => '<i style="left:' + clamp(98 - ((n - t.latest) / HR / 24) * 96, 2, 98).toFixed(1) + "%;background:var(--nc-" + ck(t) + ')"' + (t === s.ts[0] ? ' class="l"' : "") + "></i>").join("") + "</span>"; };
+    const news = (n) => n + L(" berita", " stories");
+    function list(anim) {
+      const q = state.q.trim(), ol = $("topics"), cat = CK[state.cat] ? state.cat : null, mode = q ? "cari" : A.mode; let h = "", ts = [], more = 0;
+      box().dataset.mode = mode; $("nd-fl").hidden = mode !== "semua"; document.querySelectorAll("#nd-mode [data-ndm]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.ndm === A.mode)); b.textContent = { ringkas: L("Ringkas", "Brief"), alur: L("Alur cerita", "Storylines"), semua: L("Semua", "All") }[b.dataset.ndm]; });
+      if (mode === "alur") { const S = A.st.filter((s) => !cat || s.ts.some((t) => t.category === cat)); S.slice(0, 24).forEach((s, i) => { const op = s.id === A.story; if (op) ts = s.ts; h += '<li class="nd-st' + (op ? " op" : "") + '" style="--i:' + Math.min(i, 12) + '"><button type="button" data-nds="' + esc(s.id) + '" aria-expanded="' + op + '"><span class="nd-t">' + esc(L(s.n[0], s.n[1])) + '</span><span class="n">' + news(s.ts.length) + "</span>" + IC.chev + dots(s) + '<span class="nd-lt">' + L("Terbaru ", "Latest ") + hm(s.ts[0].latest) + (rel(s.ts[0].latest) ? " " + rel(s.ts[0].latest) : "") + ": " + esc(ttl(s.ts[0].title)) + "</span></button>" + (op ? '<ol class="nd-tl">' + s.ts.map((t, j) => row(t, j)).join("") + "</ol>" : "") + "</li>"; }); if (!ts.length) ts = []; }
+      else { ts = mode === "ringkas" ? top(cat, 8) : mode === "cari" ? A.all.filter(matches).sort((a, b) => b.latest - a.latest) : state.ranked.filter(matches); const by = mode === "semua" && state.sort === "new"; if (by) ts = ts.slice().sort((a, b) => b.first - a.first); more = Math.max(0, ts.length - (mode === "ringkas" ? 99 : A.n)); h = ts.slice(0, mode === "ringkas" ? 99 : A.n).map((t, i) => row(t, i, { lead: mode === "ringkas" && !i, pick: mode !== "ringkas", first: by })).join(""); }
+      A.seq = ts.map((t) => t.id); ol.className = "nd-ol" + (anim && !still() ? " an" : ""); ol.innerHTML = h;
+      $("nd-lt").textContent = mode === "cari" ? L(ts.length + " hasil untuk “" + q + "”", ts.length + " results for “" + q + "”") : mode === "alur" ? L("Cerita yang sedang berkembang", "Developing stories") : mode === "semua" ? L(ts.length + " berita", ts.length + " stories") : cat ? L("Yang penting: ", "Key news: ") + cn(cat).toLowerCase() : L("Yang penting sekarang", "What matters now");
+      const nn = A.since ? A.all.filter((t) => t.first > A.since).length : 0, sn = nn ? nn + L(" baru sejak ", " new since ") + hm(A.since) + (rel(A.since) ? " " + rel(A.since) : "") : ""; $("nd-new").textContent = mode === "ringkas" && !tw ? sn : ""; $("nd-new2").textContent = sn || L("Diperbarui ", "Updated ") + hm(now());
+      const m = $("nd-more"); m.hidden = !more; m.textContent = L("Tampilkan " + Math.min(40, more) + " lagi", "Show " + Math.min(40, more) + " more"); const saved = mode === "semua" && state.cat === "Tersimpan", em = $("empty"); em.hidden = !!h || (saved && Object.keys(state.saved).length > 0); em.textContent = saved ? L("Belum ada ide tersimpan. Buka berita, lalu tekan Simpan ide.", "No saved ideas yet. Open a story, then press Save idea.") : q ? L("Tidak ada berita yang cocok. Coba kode saham atau kata lain.", "No matching news. Try a ticker or another word.") : L("Belum ada berita di pilihan ini. Coba rentang yang lebih panjang.", "No news in this selection yet. Try a longer range.");
+      const go = $("nd-go"); go.hidden = !tw || mode !== "ringkas" || !ts.length; if (!go.hidden) go.innerHTML = "<span><b>" + L("Baca " + ts.length + " berita penting", "Read " + ts.length + " key stories") + "</b><small>" + L("Geser satu per satu", "Swipe one by one") + '</small></span><button type="button" class="nd-btn" data-ndgo>' + L("Mulai", "Start") + "</button>";
+    }
+
+    // ---------- pembaca ----------
+    function body(t, w) {
+      const ai = aiFor(t), F = figs(t), th = inStory(t), S = [], seen = new Set(); t.sources.slice().sort((a, b) => Date.parse(a.time) - Date.parse(b.time)).forEach((s) => { const k = s.media + "|" + (s.title || "").slice(0, 24); if (!seen.has(k)) { seen.add(k); S.push(s); } });
+      const rel2 = [], add = (x) => { if (x !== t && !rel2.includes(x)) rel2.push(x); }; th.filter((s) => s.k).forEach((s) => s.ts.forEach(add)); const th1 = themeOf(t); if (th1) th1.ts.forEach(add);
+      return '<div class="nd-rm"><span class="nd-c">' + cn(t.category) + "</span><span>" + L("diperbarui ", "updated ") + hm(t.latest) + (rel(t.latest) ? " " + rel(t.latest) : "") + "</span>" + bars(t.nMedia) + '</div><h2 class="nd-h">' + esc(ttl(t.title)) + "</h2>" +
+        (ai ? '<div class="nd-sum"><p class="nd-ah">' + SPARK + L("Ringkasan AI", "AI summary") + "</p><ul>" + ai.points.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" : t.summary ? '<p class="nd-p">' + esc(ttl(t.summary)) + (/[.!?…]$/.test(t.summary.trim()) ? "" : "…") + (t.summaryFrom ? " <span>" + esc(t.summaryFrom) + "</span>" : "") + "</p>" : "") + (aiPend[t.id] ? '<p class="nd-wt">' + SPARK + L("Claude sedang meringkas, biasanya 2–5 menit.", "Claude is summarizing, usually 2–5 minutes.") + "</p>" : "") +
+        (F.length ? '<div class="nd-kf">' + F.map((f) => "<div><b>" + esc(f[0]) + "</b><span>" + esc(f[1]) + "</span></div>").join("") + "</div>" : "") + (w ? chart(t, w, 150) : "") +
+        "<h3>" + (S.length > 1 ? L("Cara tiap media menulisnya", "How each outlet wrote it") : L("Sumber", "Source")) + '</h3><ol class="nd-src">' + S.map((s) => { const u = Date.parse(s.time), a = url(s.url); return "<li><time>" + hm(u) + "</time>" + (a ? '<a href="' + esc(a) + '" target="_blank" rel="noopener">' : "<div>") + "<b>" + esc(s.media) + (rel(u) ? " · " + rel(u) : "") + "</b><span>" + esc(ttl(s.title || t.title)) + "</span>" + (a ? "</a>" : "</div>") + "</li>"; }).join("") + "</ol>" +
+        (rel2.length ? "<h3>" + (th1 && !th.some((s) => s.k) ? L("Masih satu cerita: ", "Same story: ") + esc(L(th1.n[0], th1.n[1])) : L("Berita terkait", "Related news")) + '</h3><ol class="nd-rel">' + rel2.slice(0, 4).map((x) => '<li><button type="button" data-nd="' + esc(x.id) + '" data-keep><time>' + hm(x.latest) + "</time><span>" + esc(ttl(x.title)) + "</span></button></li>").join("") + "</ol>" : "");
+    }
+    function acts(t, m) {
+      const sv = !!state.saved[t.id], src = url(pickSource(t).url), can = aiCanFire && !aiFor(t) && !aiPend[t.id], i = A.seq.indexOf(t.id), last = i < 0 || i >= A.seq.length - 1, bs = '<button type="button" class="nd-btn g' + (m ? " ic" : "") + (sv ? " sv" : "") + '" data-ndsv="' + esc(t.id) + '" aria-pressed="' + sv + '"' + (m ? ' aria-label="' + L("Simpan ide", "Save idea") + '"' : "") + ">" + IC.save + (m ? "" : sv ? L("Tersimpan", "Saved") : L("Simpan ide", "Save idea")) + "</button>", ba = can ? '<button type="button" class="nd-btn' + (m ? " g" : "") + '" data-ndai="' + esc(t.id) + '"' + (aiBusy ? " disabled" : "") + ">" + (m ? L("Ringkas AI", "AI brief") : L("Ringkas dengan AI", "Summarize with AI")) + "</button>" : "", bo = src ? '<a class="nd-btn' + (can || m ? " g" : "") + '" href="' + esc(src) + '" target="_blank" rel="noopener">' + L("Buka sumber", "Open source") + "</a>" : "";
+      return m ? bs + (ba || bo) + '<button type="button" class="nd-btn" data-ndp="1">' + (last ? L("Selesai", "Done") : L("Berikutnya", "Next")) + "</button>" : ba + bs + bo + '<span class="sp"></span><button type="button" class="nd-btn g ic" data-ndp="-1" aria-label="' + L("Berita sebelumnya", "Previous story") + '"' + (i > 0 ? "" : " disabled") + ">" + IC.prev + '</button><button type="button" class="nd-btn g ic" data-ndp="1" aria-label="' + L("Berita berikutnya", "Next story") + '"' + (last ? " disabled" : "") + ">" + IC.next + "</button>";
+    }
+    const cur = () => A.by.get(A.sel);
+    function reader(force, dir2) {
+      const t = cur(), el = $("nd-read"), sg = [t && t.id, t && t.nArt, t && t.latest, t && !!aiFor(t), t && !!aiPend[t.id], t && !!state.saved[t.id], aiCanFire, aiBusy, moLang(), PX && PX.updated, A.seq.length, tw, md, el.clientWidth].join("|"); if (!force && sg === rsig) return; const chg = !rsig.startsWith(A.sel + "|"); rsig = sg;
+      if (tw) { el.innerHTML = ""; } else if (t) { const y = el.scrollTop; el.innerHTML = '<div class="nd-in' + (chg && !still() ? " an" : "") + '" style="--d:' + (dir2 || 1) + ";--c:var(--nc-" + ck(t) + ')">' + body(t, md ? Math.max(240, el.clientWidth - 8) : 0) + '</div><div class="nd-act">' + acts(t) + "</div>"; el.scrollTop = chg ? 0 : y; }
+      side(chg); if (ov) ovFill(0);
+    }
+    function side(chg) {
+      const t = cur(), el = $("nd-side"), w = Math.max(240, el.clientWidth), px = !tw && !md && t ? chart(t, w, 150) : "", mine = t ? inStory(t) : [], S = A.st.filter((s) => !s.k).slice(0, 5);
+      el.innerHTML = (px ? '<div class="' + (chg && !still() ? "an" : "") + '">' + px + "</div>" : "") + (S.length && !(tw && A.mode !== "ringkas") ? "<section><h2>" + L("Cerita yang sedang berkembang", "Developing stories") + '</h2><ol class="nd-sl">' + S.map((s) => '<li><button type="button" data-nds="' + esc(s.id) + '" data-to' + (mine.includes(s) ? ' class="on"' : "") + '><span class="nd-t">' + esc(L(s.n[0], s.n[1])) + '</span><span class="n">' + news(s.ts.length) + "</span>" + dots(s) + "</button></li>").join("") + '</ol><p class="nd-ax"><span>' + L("24 jam lalu", "24 hours ago") + "</span><span>" + L("sekarang", "now") + "</span></p></section>" : "");
+    }
+    function select(id, o = {}) {
+      const t = A.by.get(id); if (!t) return; const a = A.seq.indexOf(A.sel), b = A.seq.indexOf(id); A.sel = id; A.auto = !!o.auto; if (!o.auto) { A.read.add(id); put("read", [...A.read].slice(-500)); const p = P.pts.find((x) => x.t.id === id); if (p) P.rip.push({ x: p.x, y: p.y, t: performance.now(), c: P.col[p.k] }); }
+      document.querySelectorAll("#topics .nd-row").forEach((r) => { const bt = r.querySelector("[data-nd]"), hit = bt && bt.dataset.nd === id; r.classList.toggle("on", hit); if (hit) { bt.setAttribute("aria-current", "true"); if (!o.auto) r.classList.add("rd"); if (o.scroll) { const q = r.getBoundingClientRect(), y0 = document.querySelector(".bar").offsetHeight; if (q.top < y0 + 8 || q.bottom > innerHeight - 8) r.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); } } else if (bt) bt.removeAttribute("aria-current"); });
+      if (tw && !o.auto && !ov) ovOpen(); reader(false, b < a ? -1 : 1); if (ov && o.dir) ovFill(o.dir); wake();
+    }
+    function step(d) { const i = A.seq.indexOf(A.sel), n = A.seq[i + d]; if (n) select(n, { scroll: !tw, dir: d }); else if (ov && d > 0) ovClose(); }
+
+    // ---------- mode baca HP: satu layar satu berita, geser kiri/kanan ----------
+    function ovOpen() {
+      ovBack = document.activeElement; ov = document.createElement("div"); ov.className = "nd-v nd-ov"; ov.dataset.noI18n = ""; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", L("Baca berita", "Read news")); ov.innerHTML = '<div class="nd-oh"><div class="sg" aria-hidden="true"></div><div class="tp"><span></span><button type="button" data-ndx aria-label="' + L("Tutup", "Close") + '">' + IC.x + '</button></div></div><div class="nd-ob" tabindex="-1"></div><div class="nd-of"></div>';
+      const f = () => { const b = document.body.getBoundingClientRect(); ov.style.left = Math.max(0, b.left) + "px"; ov.style.width = Math.min(innerWidth, b.width) + "px"; }; f(); ov._f = f; addEventListener("resize", f); document.documentElement.appendChild(ov); document.documentElement.classList.add("nd-lock"); if (!still()) ov.classList.add("in"); ov.addEventListener("click", click); const ob = ov.querySelector(".nd-ob"); ob.addEventListener("scroll", prog, { passive: true });
+      let s = null; ob.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") s = { x: e.clientX, y: e.clientY, id: e.pointerId, go: false }; }); ob.addEventListener("pointermove", (e) => { if (!s || e.pointerId !== s.id) return; const dx = e.clientX - s.x, dy = e.clientY - s.y; if (!s.go) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return; s.go = true; try { ob.setPointerCapture(s.id); } catch (er) {} } const i = A.seq.indexOf(A.sel), edge = (dx > 0 && i <= 0) || (dx < 0 && i >= A.seq.length - 1); s.dx = edge ? dx * 0.25 : dx; const c = ob.firstElementChild; if (c) { c.style.transition = "none"; c.style.transform = "translateX(" + s.dx + "px)"; c.style.opacity = 1 - Math.min(0.5, Math.abs(s.dx) / 500); } });
+      const end = () => { if (!s) return; const z = s; s = null; if (!z.go) return; const c = ob.firstElementChild, i = A.seq.indexOf(A.sel); ob._sw = performance.now(); if (z.dx < -64 && i < A.seq.length - 1) step(1); else if (z.dx > 64 && i > 0) step(-1); else if (c) { c.style.transition = "transform .25s, opacity .25s"; c.style.transform = ""; c.style.opacity = ""; } }; ob.addEventListener("pointerup", end); ob.addEventListener("pointercancel", end);
+      ovFill(0); ob.focus({ preventScroll: true });
+    }
+    function ovFill(d) {
+      const t = cur(); if (!ov || !t) return; const i = A.seq.indexOf(t.id), n = A.seq.length, ob = ov.querySelector(".nd-ob"), sg = ov.querySelector(".sg"), y = ob.scrollTop, k = t.id + (d ? performance.now() : ""), same = ob.dataset.id === t.id;
+      sg.innerHTML = i < 0 ? "" : n <= 12 ? A.seq.map((_, j) => "<i" + (j < i ? ' class="f"' : j === i ? ' class="c"' : "") + "><u></u></i>").join("") : '<i class="c"><u></u></i>'; ov.querySelector(".tp span").textContent = i < 0 ? "" : i + 1 + L(" dari ", " of ") + n; ob.innerHTML = '<div class="nd-in' + (d && !still() ? " sl" : "") + '" style="--d:' + (d || 1) + ";--c:var(--nc-" + ck(t) + ')">' + body(t, Math.max(240, ob.clientWidth - 36)) + "</div>"; ob.dataset.id = t.id; ob.scrollTop = same && !d ? y : 0; ov.querySelector(".nd-of").innerHTML = acts(t, true); prog();
+    }
+    function prog() { if (!ov) return; const b = ov.querySelector(".nd-ob"), u = ov.querySelector(".sg .c u"), n = A.seq.length, i = A.seq.indexOf(A.sel); if (u) u.style.width = (n > 12 ? ((i + 1) / n) * 100 : clamp((b.scrollTop + 40) / Math.max(40, b.scrollHeight - b.clientHeight + 40), 0.15, 1) * 100) + "%"; }
+    function ovClose() { if (!ov) return; const o = ov; ov = null; removeEventListener("resize", o._f); document.documentElement.classList.remove("nd-lock"); if (still()) o.remove(); else { o.classList.remove("in"); o.classList.add("out"); setTimeout(() => o.remove(), 240); } list(); const r = document.querySelector("#topics .nd-row.on [data-nd]") || ovBack; if (r && r.focus) r.focus({ preventScroll: true }); }
+
+    // ---------- kejadian ----------
+    function setMode(m) { A.mode = m; put("mode", m); A.n = 40; if (m === "alur" && !A.story && A.st[0]) A.story = A.st[0].id; if (state.cat === "Tersimpan" && m !== "semua") state.cat = "Semua"; if (state.q) { state.q = ""; $("q").value = ""; } renderChips(); list(true); later(); legend(); const f = A.seq[0]; if (!tw && f && !A.seq.includes(A.sel)) select(f, { auto: true }); else reader(true); wake(); }
+    function click(e) {
+      const c = (s) => e.target.closest(s); let b; const ob = c(".nd-ob"); if (ob && ob._sw && performance.now() - ob._sw < 350) { e.preventDefault(); return; }
+      if (c("[data-ndx]")) return ovClose(); if ((b = c("[data-ndp]"))) return step(Number(b.dataset.ndp)); if ((b = c("[data-ndsv]"))) return toggleSave(b.dataset.ndsv); if ((b = c("[data-ndai]"))) { aiSel.add(b.dataset.ndai); b.disabled = true; return aiGo(); }
+      if ((b = c("[data-nds]"))) { const id = b.dataset.nds; if ("to" in b.dataset) { A.story = id; setMode("alur"); const s = A.st.find((x) => x.id === id); if (s && !tw) select(s.ts[0].id, { auto: true }); const li = document.querySelector("#topics .nd-st.op"); if (li) { const y = li.getBoundingClientRect().top; if (y < 80 || y > innerHeight * 0.6) li.scrollIntoView({ block: tw ? "start" : "nearest", behavior: still() ? "auto" : "smooth" }); } } else { A.story = A.story === id ? null : id; list(); const s = A.st.find((x) => x.id === A.story); if (s && !tw) select(s.ts[0].id, { auto: true }); const f = document.querySelector('#topics [data-nds="' + CSS.escape(id) + '"]'); if (f) f.focus({ preventScroll: true }); wake(); } return; }
+      if ((b = c("[data-ndm]"))) return setMode(b.dataset.ndm); if ((b = c("[data-ndc]"))) { state.cat = state.cat === b.dataset.ndc ? "Semua" : b.dataset.ndc; renderChips(); list(true); legend(); return wake(); }
+      if (c("[data-ndgo]")) { if (A.seq[0]) select(A.seq[0]); return; } if (c("#nd-more")) { A.n += 40; return list(); } if ((b = c("[data-nd]"))) { const k = "keep" in b.dataset; if (k && !A.seq.includes(b.dataset.nd)) { const i = A.seq.indexOf(A.sel); A.seq.splice(i + 1, 0, b.dataset.nd); } return select(b.dataset.nd, { dir: ov ? 1 : 0 }); }
+    }
+    function legend() { const el = $("nd-lg"); el.innerHTML = Object.keys(CN).map((c) => { const n = A.all.filter((t) => t.category === c).length; return n ? '<button type="button" data-ndc="' + esc(c) + '" aria-pressed="' + (state.cat === c) + '"><i style="background:var(--nc-' + CK[c] + ')"></i>' + cn(c) + "<b>" + n + "</b></button>" : ""; }).join(""); el.classList.toggle("f", !!CK[state.cat]); }
+    function later() { const live = new Set(A.all.map((t) => t.id)), old = A.mode === "semua" && state.cat === "Tersimpan" ? Object.entries(state.saved).filter(([id]) => !live.has(id)) : []; $("later").hidden = !old.length; $("later-list").innerHTML = old.sort((a, b) => (b[1].time || "").localeCompare(a[1].time || "")).map(([id, s]) => { const u = url(s.url), h = '<span class="tk">' + esc((s.tickers || [])[0] || "") + "</span><span>" + esc(s.title) + '</span><span class="when">' + esc(s.time ? fmtDay(s.time) : "") + "</span>"; return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + h + "</a>" : "<div>" + h + "</div>") + '<button class="save" type="button" data-ndsv="' + esc(id) + '" aria-pressed="true" style="margin:6px 0 0">' + STAR + "Hapus</button></li>"; }).join(""); }
+    function head() {
+      const ed = state.ed; if (!ed) return; const n = now(), I = PX && PX.ihsg; $("ed-date").textContent = dayName(n, true); $("ed-window").textContent = A.all.length + L(" topik dari ", " topics from ") + new Set(A.all.flatMap((t) => [...t.media])).size + L(" media dalam 24 jam, diperbarui ", " outlets in 24 hours, updated ") + hm(n);
+      $("nd-ih").innerHTML = I && I.price != null ? "<span>IHSG " + (dk(Date.parse(I.asof)) === dk(n) ? hm(Date.parse(I.asof)) : dayName(Date.parse(I.asof))) + "</span><b>" + num(I.price, 2) + '</b><i class="' + dir(I.pct) + '">' + pct(I.pct) + "</i>" : ""; $("nd-pd").textContent = L("Detak pasar", "Market pulse"); $("nd-pp").textContent = L("Setiap titik satu berita. Makin besar, makin banyak media yang menulis.", "Each dot is one story. The bigger it is, the more outlets covered it."); $("nd-cv").setAttribute("aria-label", L("Berita hari ini menurut jam terbit, di atas garis IHSG", "Today's news by time, above the IHSG line")); $("nd-sb").setAttribute("aria-label", L("Cari berita", "Search news")); $("q").placeholder = L("Cari saham atau kata", "Search ticker or word");
+    }
+    function data(ed) { A.all = build(ed, 24); A.by = new Map(A.all.map((t) => [t.id, t])); A.st = mkStories(); if (A.story && !A.st.some((s) => s.id === A.story)) A.story = null; if (A.mode === "alur" && !A.story && A.st[0]) A.story = A.st[0].id; }
+    function sync(anim) { if (!state.ed || !shown) return; head(); legend(); list(anim); later(); if (!A.sel || !A.by.has(A.sel) || (A.auto && !A.seq.includes(A.sel))) { A.sel = null; const f = A.seq[0]; if (f && !ov) { select(f, { auto: true }); } else if (ov) ovClose(); } else reader(); layout(); }
+    function size() { const w = box().clientWidth; if (!w) return; const a = w < 760, b = !a && w < 1180, ch = a !== tw || b !== md; tw = a; md = b; box().classList.toggle("tw", tw); box().classList.toggle("md", md); if (!tw && ov) ovClose(); if (ch && state.ed) { head(); list(); } if (state.ed) { reader(ch); layout(); } }
+    let bound = false;
+    function bind() {
+      if (bound) return; bound = true; const cv = $("nd-cv"); let down = null; colors(); cv.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || down) hover(e); }); cv.addEventListener("pointerleave", unhover); cv.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; if (e.pointerType !== "mouse") hover(e, true); }); cv.addEventListener("pointercancel", () => { down = null; unhover(); });
+      cv.addEventListener("pointerup", (e) => { const d = down; down = null; if (!d || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 8) { if (e.pointerType !== "mouse") unhover(); return; } hover(e, true); const p = P.hov; if (p) { if (!A.seq.includes(p.t.id)) A.seq = P.pts.slice().sort((a, b) => a.at - b.at).map((x) => x.t.id); unhover(); select(p.t.id, { scroll: true }); } });
+      cv.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); e.stopPropagation(); step(d); } });
+      new ResizeObserver(() => size()).observe(box()); new IntersectionObserver((en) => { P.vis = en[0].isIntersecting; if (P.vis) wake(); }).observe(cv); document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+      new MutationObserver((m) => { if (m.some((x) => x.attributeName === "lang")) { rsig = ""; sync(); } if (m.some((x) => x.attributeName !== "lang")) requestAnimationFrame(() => { colors(); wake(); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "class", "data-theme"] }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout());
+      document.addEventListener("keydown", (e) => { if (!on() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "Escape" && ov) return ovClose(); if (ov && e.key === "Tab") { const f = [...ov.querySelectorAll("button:not([disabled]),a[href]")], a = f[0], z = f[f.length - 1]; if (e.shiftKey && (e.target === a || e.target.classList.contains("nd-ob"))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && e.target === z) { e.preventDefault(); a.focus(); } } if (e.key === "ArrowRight" || e.key === "j") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft" || e.key === "k") { e.preventDefault(); step(-1); } });
+      $("view-news").addEventListener("click", click); $("nd-sb").addEventListener("click", () => { const o = box().classList.toggle("sq"); $("nd-sb").setAttribute("aria-expanded", String(o)); if (o) $("q").focus(); else if (state.q) { state.q = ""; $("q").value = ""; renderList(); } });
+    }
+    let lastOpen = 0;
+    function open() { const t = Date.now(); if (!shown || t - lastOpen > 6e5) { A.since = get("seen", null); if (A.since && t - A.since > 24 * HR) A.since = null; } put("seen", t); lastOpen = t; const first = !shown; shown = true; bind(); size(); P.it = still() ? 1 : 0; P.ring = null; sync(true); if (first) requestAnimationFrame(size); wake(); }
+    return { data, sync, list: () => { if (shown && state.ed) { list(); later(); reader(); wake(); } }, open, hide() { if (ov) ovClose(); if (shown) { put("seen", Date.now()); lastOpen = Date.now(); } }, px() { if (shown && state.ed && on()) { head(); reader(); layout(); } }, find: (id) => A.by.get(id), _: () => ({ A, P }) };
+  })();
+  // ND-END
   function moBuild() {
     if (M3.want()) { M3.boot(); return; }
     if (MO.built) return; const svg = $("mo-svg");
@@ -9196,6 +9370,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-fundamental").hidden = v !== "fundamental"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
     document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" || v === "fundamental" || v === "gameplan" ? "research" : v) ? "page" : "false"));
+    if (v === "news") ND.open(); else ND.hide();
     if (v === "research") renderResearch();
     document.body.classList.toggle("psych-on", v === "psych");
     if (v === "psych") showFng();
@@ -9959,9 +10134,14 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     ["Bahan riset, bukan rekomendasi beli atau jual.", "Research material, not a buy or sell recommendation."], ["Bukan rekomendasi investasi.", "Not investment advice."],
     ["Jumlah media yang memberitakan, lalu jumlah artikel, lalu kategori (aksi korporasi, regulasi, kinerja, makro), lalu artikel terbaru. Maksimal 30 topik.", "Ranked by number of outlets covering it, then number of articles, then category (corporate action, regulation, earnings, macro), then newest article. Up to 30 topics."],
     ["Pilih 3, 6, 12 (bawaan), atau 24 jam terakhir. Topik dihitung hanya dari artikel di rentang itu, jadi berita lama tersisih otomatis. Tidak ada edisi final.", "Choose the last 3, 6, 12 (default) or 24 hours. Topics are counted only from articles in that window, so old news drops out automatically. There is no final edition."],
-    ["Poin-poin ditulis Claude dari artikel sumber. Otomatis tiap 6 jam (±00.17, 06.17, 12.17, 18.17 WIB, maksimal 8 topik baru per putaran). Manual: tekan Ringkasan AI pada topik atau Pilih yang belum diringkas (maksimal 10), lalu Ringkas dengan AI; hasil muncul ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.", "Points are written by Claude from the source articles. Automatically every 6 hours (about 00:17, 06:17, 12:17, 18:17 WIB, at most 8 new topics per round). Manually: press AI summary on a topic or Select unsummarized (max 10), then Summarize with AI; results appear in about 2–5 minutes. AI can be wrong; check key figures in the original article."],
+    ["Poin-poin ditulis Claude dari artikel sumber. Otomatis tiap 6 jam (±00.17, 06.17, 12.17, 18.17 WIB, maksimal 8 topik baru per putaran). Manual: buka berita lalu tekan Ringkas dengan AI, atau pilih beberapa di tab Semua (maksimal 10); hasil muncul ±2–5 menit. AI bisa keliru; cek angka penting di artikel aslinya.", "Points are written by Claude from the source articles. Automatically every 6 hours (about 00:17, 06:17, 12:17, 18:17 WIB, at most 8 new topics per round). Manually: open a story and press Summarize with AI, or pick several in the All tab (max 10); results appear in about 2–5 minutes. AI can be wrong; check key figures in the original article."],
     ["“Baru” berarti topik belum ada sekitar satu jam sebelumnya. Panah naik/turun hanya tampil di rentang 24 jam.", "“New” means the topic did not exist about an hour earlier. Up/down arrows only show in the 24-hour window."],
-    ["How It Works", "Cara Kerja"], ["Arrows and New", "Panah dan Baru"], ["Pasang aplikasi", "Install the app"], ["Di iPhone: ketuk Bagikan, lalu Tambahkan ke Layar Utama.", "On iPhone: tap Share, then Add to Home Screen."],
+    ["Ringkas", "Brief"], ["Alur cerita", "Storylines"], ["Angka kunci", "Key figures"], ["Hapus", "Remove"],
+    ["Delapan berita penting dalam 24 jam. Urutannya dari jumlah media yang menulis, kategori, kesegaran, gerak harga saham terkait, dan ukuran ceritanya.", "Eight key stories from the last 24 hours, ranked by number of outlets, category, freshness, the related stock's price move, and how big the story is."],
+    ["Berita dikelompokkan otomatis dari kata kunci atau kode saham di judulnya, jadi satu berita bisa masuk lebih dari satu cerita.", "Stories are grouped automatically by keywords or tickers in their headlines, so one story can belong to more than one storyline."],
+    ["Semua topik di rentang 3, 6, 12 (bawaan), atau 24 jam terakhir, urut terpopuler atau terbaru.", "Every topic from the last 3, 6, 12 (default) or 24 hours, sorted by popular or latest."],
+    ["Diambil apa adanya dari judul berita. Persentase lebih murah atau lebih mahal dihitung dari harga saham terakhir. Kalau judul tidak memuat angka, bagian ini tidak tampil.", "Taken as written from the headline. The cheaper or dearer percentage is computed from the latest share price. If the headline has no figures, this part is not shown."],
+    ["How It Works", "Cara Kerja"], ["Pasang aplikasi", "Install the app"], ["Di iPhone: ketuk Bagikan, lalu Tambahkan ke Layar Utama.", "On iPhone: tap Share, then Add to Home Screen."],
     // Research
     ["Stock Research", "Riset Saham"], ["Create Research", "Buat Riset"], ["Search ticker or company, e.g. KRAS or Krakatau", "Cari kode atau perusahaan, mis. KRAS atau Krakatau"], ["Search IDX stocks by ticker or company", "Cari saham IDX berdasarkan kode atau perusahaan"],
     ["Trending Stocks", "Saham Trending"], ["Most Mentioned Stocks", "Saham Paling Disebut"], ["My Research List", "Daftar Riset Saya"], ["Research History", "Riwayat Riset"], ["Research History pages", "Halaman Riwayat Riset"], ["Watchlist", "Daftar Pantau"], ["Markets", "Pasar"],
@@ -10015,7 +10195,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     ["Sumber data", "Data sources"], ["Belum ada pembanding", "No comparison yet"], ["File ≥1% hanya memuat satu periode, jadi perubahan belum bisa dihitung. Impor file periode sebelumnya (mis. bulan lalu) lewat tombol Impor, lalu impor lagi file terbaru; perubahan dihitung otomatis dari dua file itu.", "The ≥1% file contains only one period, so changes cannot be computed yet. Import the previous period's file (e.g. last month) with the Import button, then import the latest file again; changes are computed automatically from the two files."], ["Pilih sumber data", "Choose data source"], ["Hapus sumber ini", "Remove this source"], ["Impor file Excel/CSV/JSON…", "Import Excel/CSV/JSON file…"], ["Ganti sumber lewat pilihan di pojok kanan atas.", "Switch source using the selector at the top right."], ["otomatis", "automatic"], ["Server · pemegang ≥5% harian", "Server · daily holders ≥5%"], ["Pakai data server", "Use server data"], ["Kembali ke data server", "Back to server data"], ["Afiliasi", "Affiliate"],
   ];
   const IDFIRST = new Set(["Jumlah artikel per media", "Satu topik", "Ringkasan AI", "Cuplikan", "Indeks Harga Saham Gabungan", "Takut", "Ketakutan Ekstrem", "Netral", "Institusi Asing", "Institusi Domestik", "Ritel & Kripto", "Pasang aplikasi"]);
-  const IDLONG = /^(Belum ada ide|Ide yang Anda|Tidak ada topik|Berita belum|Ringkasan AI menyusul|Sebelum ringkasan|Berita diambil|Bahan riset|Bukan rekomendasi|Jumlah media|Pilih 3|Poin-poin|\u201cBaru|Di iPhone|Skor tiap)/;
+  const IDLONG = /^(Belum ada ide|Ide yang Anda|Tidak ada topik|Berita belum|Ringkasan AI menyusul|Ringkas$|Alur cerita$|Angka kunci$|Hapus$|Delapan berita|Berita dikelompokkan|Semua topik di|Diambil apa adanya|Sebelum ringkasan|Berita diambil|Bahan riset|Bukan rekomendasi|Jumlah media|Pilih 3|Poin-poin|\u201cBaru|Di iPhone|Skor tiap)/;
   let owSec = false;
   const TO = { en: new Map(), id: new Map() };
   for (let [e, i] of P) {
