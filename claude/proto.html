@@ -9437,6 +9437,11 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const FILES = { posts: "data/sosmed/cuitan.json", mkt: "data/sosmed/pasar.json", meta: "data/sosmed/meta.json" };
   const ORDER = ["Jual asing & panik", "Rupiah & arus modal", "Rebound & beli murah", "Gelembung AI", "Fed & suku bunga", "Geopolitik & minyak", "Komoditas strategis"];
   const CODE = { "Jual asing & panik": "JA", "Rupiah & arus modal": "RP", "Rebound & beli murah": "RB", "Gelembung AI": "AI", "Fed & suku bunga": "FD", "Geopolitik & minyak": "GM", "Komoditas strategis": "KS" };
+  // Ikon tiap tema (path 24x24, garis): jual asing, rupiah/arus modal, rebound, AI, Fed, minyak, komoditas.
+  const ICON = { "Jual asing & panik": "M3 7l6 6 4-4 8 8M15 17h6v-6", "Rupiah & arus modal": "M4 8h15l-4-4M20 16H5l4 4", "Rebound & beli murah": "M3 6l6 12 4-8 3 3 5-8M15.5 5H21v5.5",
+    "Gelembung AI": "M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4", "Fed & suku bunga": "M3 9l9-5 9 5zM5 11v7M9.7 11v7M14.3 11v7M19 11v7M3 21h18",
+    "Geopolitik & minyak": "M12 3c3.5 4.5 6 7.7 6 11.5a6 6 0 0 1-12 0C6 10.7 8.5 7.5 12 3zM9 15a3 3 0 0 0 3 3", "Komoditas strategis": "M8.5 5h7l2 6h-11zM4 13.5h6L12 20H2zM14 13.5h6l2 6.5H12z" };
+  const icon = (t) => ICON[t] || "M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0";
   const RINGED = new Set(["Rupiah & arus modal", "Gelembung AI"]);
   const AMP = 30;
   const RM = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
@@ -9781,8 +9786,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const moons = [0, 1, 2].map(() => s.append("circle").attr("r", 1.7).attr("fill", "#cfd9e4").attr("opacity", 0.8).node());
       const sel = s.append("circle").attr("class", "op-spin").attr("r", r + 7).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 1.4).attr("stroke-dasharray", "3 4").attr("opacity", 0);
       const lab = gLab.append("text").attr("aria-hidden", "true");
-      const ln = lab.append("tspan").text(mob ? t.code : TN(t.topic)), lv = lab.append("tspan").attr("class", "v").attr("dx", 6);
-      const o = { t, i, r, rad: R(t.tone_w), ang: (i / TS.length) * 2 * Math.PI + 0.5, node: g.node(), s: s.node(), orb: orb.node(), moons, sel, lab: lab.node(), lv, front: false, born: t0 + 250 + i * 160, w: 0, x: 0, y: 0, side: 1 };
+      const ln = lab.append("tspan").text(mob ? "\u2003" : TN(t.topic)), lv = lab.append("tspan").attr("class", "v").attr("dx", 6);
+      const ic = mob ? gLab.append("path").attr("d", icon(t.topic)).attr("fill", "none").attr("stroke", toneColor(t.tone_w)).attr("stroke-width", 2.2).attr("stroke-linecap", "round").attr("stroke-linejoin", "round").attr("aria-hidden", "true").node() : null;
+      const o = { ic, t, i, r, rad: R(t.tone_w), ang: (i / TS.length) * 2 * Math.PI + 0.5, node: g.node(), s: s.node(), orb: orb.node(), moons, sel, lab: lab.node(), lv, front: false, born: t0 + 250 + i * 160, w: 0, x: 0, y: 0, side: 1 };
       g.on("mouseenter", (ev) => { hov = o; tipShow(ev, planetTip(o)); }).on("mousemove", (ev) => tipShow(ev, planetTip(o)))
         .on("mouseleave", () => { hov = null; tipHide(); }).on("focus", (ev) => tipShow(ev, planetTip(o))).on("blur", tipHide)
         .on("click", () => setST({ topic: t.topic })).on("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setST({ topic: t.topic }); } });
@@ -9815,6 +9821,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         for (const c of opts) { const b = { x0: c.x0 - 2, x1: c.x0 + o.w + 2, y0: c.y - hgt + 3, y1: c.y + 4 }; const hit = (q) => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0; if (!placed.some(hit) && !bodies.some((q) => q.q !== o && hit(q))) { best = c; break; } }
         placed.push({ x0: best.x0 - 2, x1: best.x0 + o.w + 2, y0: best.y - hgt + 3, y1: best.y + 4 });
         o.lab.setAttribute("x", best.x0.toFixed(1)); o.lab.setAttribute("y", best.y.toFixed(1));
+        if (o.ic) o.ic.setAttribute("transform", "translate(" + best.x0.toFixed(1) + " " + (best.y - 11).toFixed(1) + ") scale(.54)");
       });
     }
     measure();
@@ -9844,7 +9851,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         const dd = dayT(o), on = ST.topic === o.t.topic, dim = ST.day && !dd;
         o.sel.attr("opacity", on ? 0.9 : 0); o.node.setAttribute("aria-pressed", String(on)); o.node.style.opacity = dim ? 0.25 : 1;
         o.lv.text(fSent(dd ? dd.tone_w : (ST.day ? null : o.t.tone_w))).attr("fill", toneColor(dd ? dd.tone_w : o.t.tone_w));
-        o.lab.classList.toggle("dimtxt", !!dim);
+        o.lab.classList.toggle("dimtxt", !!dim); if (o.ic) o.ic.style.opacity = dim ? 0.35 : 1;
       });
       measure(); if (!L.t) frame(0, true);
     });
@@ -10003,9 +10010,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         if (selB === b) { c.save(); c.globalAlpha = 1; c.strokeStyle = "#ffffff"; c.lineWidth = 2; c.beginPath(); c.arc(top[0], top[1], R + 7 + 1.5 * Math.sin(t / 220), 0, 6.2832); c.stroke(); c.restore(); }
         if (b.top) { c.save(); c.globalAlpha = a * 0.9; c.strokeStyle = "#ffffff"; c.lineWidth = 1; c.setLineDash([2, 3]); c.lineDashOffset = -t / 60; c.beginPath(); c.ellipse(top[0], top[1], R + 5, (R + 5) * 0.55, 0, 0, 6.2832); c.stroke(); c.restore(); }
       });
-      // kode tema di tepi
-      c.font = "700 11px " + getComputedStyle(cv).getPropertyValue("--mono") + ", ui-monospace, monospace"; c.textAlign = "center"; c.textBaseline = "middle";
-      D.topics.forEach((tp, i) => { const a = rad(i * SEC + SEC / 2), q = prj(1.16 * Math.sin(a), -1.16 * Math.cos(a), 0.02); c.globalAlpha = i === sel ? 1 : 0.85; c.fillStyle = tCol[i]; c.fillText(D.code(tp), q[0], q[1]); });
+      // ikon tema di tepi
+      D.topics.forEach((tp, i) => { const a = rad(i * SEC + SEC / 2), q = prj(1.16 * Math.sin(a), -1.16 * Math.cos(a), 0.02); c.globalAlpha = i === sel ? 1 : 0.85; c.strokeStyle = tCol[i]; c.lineWidth = 2.2; c.lineCap = "round"; c.lineJoin = "round"; c.save(); c.translate(q[0] - 8, q[1] - 8); c.scale(2 / 3, 2 / 3); c.stroke(new Path2D(icon(tp))); c.restore(); });
       const o = prj(0, 0, 0); c.globalAlpha = 1; c.fillStyle = "#bff3ee"; c.beginPath(); c.arc(o[0], o[1], 3.5, 0, 6.2832); c.fill();
       c.globalAlpha = 1;
     }
@@ -10076,7 +10082,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const host = document.getElementById("op-rlist"), tot = D.kpis.interactions || 1, mx = d3.max(D.theme_summary, (t) => t.interactions) || 1;
     host.innerHTML = D.topics.map((t) => { const s = D.byTopic.get(t), sh = 100 * s.interactions / tot;
       return '<button class="op-ritem" type="button" data-t="' + esc(t) + '" aria-pressed="false" title="' + esc(TN(t) + ": " + s.n + T(" cuitan, ", " posts, ") + fInt(s.interactions) + T(" interaksi (", " interactions (") + NF.format(".0f")(sh) + T("% dari total)", "% of total)")) + '">' +
-        '<span class="c" style="background:' + toneColor(s.tone_w) + '">' + esc(D.code(t)) + '</span><span class="n">' + esc(TN(t)) + '</span><span class="t ' + sentCls(s.tone_w) + '">' + fSent(s.tone_w) + '</span><span class="b"><i style="width:' + (100 * s.interactions / mx).toFixed(1) + '%"></i></span></button>'; }).join("");
+        '<span class="c" style="background:' + toneColor(s.tone_w) + '"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + icon(t) + '"/></svg></span><span class="n">' + esc(TN(t)) + '</span><span class="t ' + sentCls(s.tone_w) + '">' + fSent(s.tone_w) + '</span><span class="b"><i style="width:' + (100 * s.interactions / mx).toFixed(1) + '%"></i></span></button>'; }).join("");
     document.getElementById("op-legend").hidden = false;
     host.addEventListener("click", (e) => { const b = e.target.closest(".op-ritem"); if (b) setST({ topic: b.dataset.t }); });
     sub(host, ["topic"], () => host.querySelectorAll(".op-ritem").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === ST.topic))));
