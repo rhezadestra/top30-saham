@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T12:14:29+07:00",
+ "updated": "2026-12-22T12:17:29+07:00",
  "window": {
-  "start": "2026-12-21T12:14:29+07:00",
-  "end": "2026-12-22T12:14:29+07:00",
+  "start": "2026-12-21T12:17:29+07:00",
+  "end": "2026-12-22T12:17:29+07:00",
   "hours": 24
  },
  "target": 30,
@@ -45,15 +45,21 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 71
+   "items": 72
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 50,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 92
+   "items": 53,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -3018,24 +3024,6 @@
    ]
   },
   {
-   "id": "3905ac469acd",
-   "title": "Kinerja Daaz Bara (DAAZ) Tumbuh Dobel Digit hingga Kuartal III-2026, Ini Pendorongnya",
-   "category": "Kinerja",
-   "tickers": [
-    "DAAZ"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T12:16:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdXNtMHpaRFQ1bmVTVzY1d2NwcjVDU3Roelh4RmdDVFp5RU4zMnRWVEpheXhDakNkelBidjNJaUxXVVI0a3JBTFRYcWFiR3V4Tm43RlJZNlRZdlJlcXJ5a0dzb0ppeXNqTDJvcVpEWHFIenZCOWZoVU1wLTBRaHVBQUpMTEx3QTZJeUM5R1JXd29oUU9IcFRNMG5heHBFVHRlamlPcGc2ZDRsMjRQZk5fVEFqZDVGVU1veWfSAbIBQVVfeXFMUElGeXY0Rkt4WUl0LU9uRE1VQndCdWpaNzdOT0JoLXd4blc2NlNrZDA4M01wVVhwclhxVE5fMW9Ra2NHM09DSlRGX1hzSDRBT3ZHekRBNHlzMWIyTDJIaFJGYkVFOURaOVVSaV9sN1V6dTBXRFU4R2pWUU55ZzhvSGhGT2ROTzJkd3NpNkxhUEJpQmxlWVBzWE1CQ1lFY1c3c3EtN05qSm5iam1JRmg5U29mQQ?oc=5",
-     "title": "Kinerja Daaz Bara (DAAZ) Tumbuh Dobel Digit hingga Kuartal III-2026, Ini Pendorongnya"
-    }
-   ]
-  },
-  {
    "id": "76051a1898a3",
    "title": "Jangan Asal Serok Saham! Kenali Dulu Emitennya",
    "category": "Makro",
@@ -4056,22 +4044,6 @@
      "time": "2026-12-21T13:00:02+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261221105302-17-795923/investor-kakap-asing-kepincut-bank-bank-ri-ini-alasannya",
      "title": "Investor Kakap Asing Kepincut Bank-Bank RI, Ini Alasannya"
-    }
-   ]
-  },
-  {
-   "id": "77f9f7b4fb07",
-   "title": "7.871 Orang Jadi Korban Penipuan Robot Trading NET89, Rp1,5 T Lenyap",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Sebanyak 7.871 orang menjadi korban investasi robot trading NET89 yang telah diverifikasi oleh Lembaga Perlindungan Saksi dan Korban (LPSK).",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-21T12:15:52+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261221102154-17-795902/7871-orang-jadi-korban-penipuan-robot-trading-net89-rp15-t-lenyap",
-     "title": "7.871 Orang Jadi Korban Penipuan Robot Trading NET89, Rp1,5 T Lenyap"
     }
    ]
   }
