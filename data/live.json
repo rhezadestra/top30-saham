@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T18:13:53+07:00",
+ "updated": "2026-12-22T18:16:52+07:00",
  "window": {
-  "start": "2026-12-21T18:13:53+07:00",
-  "end": "2026-12-22T18:13:53+07:00",
+  "start": "2026-12-21T18:16:52+07:00",
+  "end": "2026-12-22T18:16:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 225
+   "items": 226
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 63
+   "items": 31,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -834,6 +837,31 @@
      "time": "2026-12-21T19:37:02+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc2ZuT3daM0o4NHlhUENPRDNTcG8xRktITk1xWE9lY0lkQmlQUFNJMG1zY0dydkYzRjBoOG5OclRsa0NWUV9fZU1KMEpCZmkyYkVqTnA0LUp1OWV5bjNCb0JZMDNnenhReUVGZ21POUVsQnhMQ1N3MEUxN2hLOEYweDcwYkpWMC1l?oc=5",
      "title": "OJK Seragamkan Aturan Pelaporan Keuangan Emiten"
+    }
+   ]
+  },
+  {
+   "id": "6b5bc181da77",
+   "title": "DEWA Bakal Kantongi Rp 850 Miliar per Tahun dari Proyek PTBA",
+   "category": "Kinerja",
+   "tickers": [
+    "DEWA",
+    "PTBA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-22T13:58:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWTBUaGd5Y1ZwRW1PdEs4YkFncW01X2NnZTdHWm5aeUZwb3YzYnNQU0tCNDhMdzVTRnFHSmx3TlVCN3BSdkp3ck04TUxvc0ZxN2x5M1NFaXZiWkRXcHFZbGpmbVoyMEo0cFVlQ2pQand6QUY0M1M2VFhzWURvczdaa0RST1AxcnJ3Z041LVRwY05YSVEwWG5NMkhR?oc=5",
+     "title": "DEWA Bakal Kantongi Rp 850 Miliar per Tahun dari Proyek PTBA"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T18:05:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTm5XeFFObVVSM1BiSVFxTXJTamdXNlNzRnJpMWs4QV9fLURXbWxPWl96Z21jWXNHRzJDNEg3SmRQU0FYYWhNM2tVNTc1VzlxY2Fyd2NFSEdveHg5SnFqWm1wZWEwcXJBRkJsbjVFcGw0S3NkdndQelViR1dwYTBUNUt6NzRRUkMyUHZDbDFrbmlFN3k1ajBPOHQ5Sk5WUWJ3SDE40gGbAUFVX3lxTE0wQXJHM0J2ZWlzNkdTQ2FRSG1MOFdKM3NYd2lYem11YlM2LVFLYlJ1RW1UVWZtcTZDRUJXbEJxbWxLWjRoRmI3T0J0Z3pDUDY1b3F0eVZZM25JQzFhYUwxZjFNV2VVZHZfLTJrRE5lUG5FUkFzRWgwYldIQUpYT1pWSHNPY3E0a3BHTmRvUzR0MTM4VWxCWWlaNnBF?oc=5",
+     "title": "Darma Henwa (DEWA) Perkuat Digitalisasi untuk Kelola Proyek Tambang"
     }
    ]
   },
@@ -2329,25 +2357,6 @@
      "time": "2026-12-22T16:20:32+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261222150532-17-796384/laba-bersih-cimb-niaga-turun-rp184-t-di-november-2026",
      "title": "Laba Bersih CIMB Niaga Turun Rp1,84 T di November 2026"
-    }
-   ]
-  },
-  {
-   "id": "6b5bc181da77",
-   "title": "DEWA Bakal Kantongi Rp 850 Miliar per Tahun dari Proyek PTBA",
-   "category": "Kinerja",
-   "tickers": [
-    "DEWA",
-    "PTBA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T13:58:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWTBUaGd5Y1ZwRW1PdEs4YkFncW01X2NnZTdHWm5aeUZwb3YzYnNQU0tCNDhMdzVTRnFHSmx3TlVCN3BSdkp3ck04TUxvc0ZxN2x5M1NFaXZiWkRXcHFZbGpmbVoyMEo0cFVlQ2pQand6QUY0M1M2VFhzWURvczdaa0RST1AxcnJ3Z041LVRwY05YSVEwWG5NMkhR?oc=5",
-     "title": "DEWA Bakal Kantongi Rp 850 Miliar per Tahun dari Proyek PTBA"
     }
    ]
   },
@@ -3961,22 +3970,6 @@
      "time": "2026-12-21T18:20:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1pTEN0VGJPQ1lJVEQyc2FNYlpCRkZ1SEJ1UW1VLUI1cWRFbEt4ZFMydi11QWFNZzJiMWF1YllqWjRISjEwR0hxbXkzZHp6NlFfckRMN2RVaExYdDh6S293eA?oc=5",
      "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    }
-   ]
-  },
-  {
-   "id": "5becb489bdf3",
-   "title": "Dampak Kenaikan BI Rate Berpotensi Menekan Konsumsi Pada Tahun 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T18:14:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYldDVE5Wb05oWmpxUF9oaHNCOW9iLUlEcHdwZFNiLU00RTUzQlpWRktST3JpMmxKeW9Fd3N0NHVMckNPWXJhU0Y4QzdXbTlJNFo3UHlmT24wd19LZF84Si05X3Q5MXYwSEk4SGhBS2FEZTVFa3RSRGNOUnpmSUJpc0dSZjlIMWV5MVRHQl85Ty03TWtvSnlNYm9HOHhNQmZwbk4xR9IBngFBVV95cUxPT0xMSUlSQ1NTY0FXT2QyQUpqdkM3TUtnRkhwQTMtZUNMeVFILVoxVHVLamdBaTg4dVZFa0hTd0pHaFcwZUQ1WVljUFBINGV4a19tQUQ0YkF6eTNrOFFjdndOMGI5MjFmdmx2VDlLTFpVQkQ2ZVdoVTE0S0VSUlByVE5nWFlIa2dSaEtXYlJGakZHQ2R4NTlUa21CVm9iUQ?oc=5",
-     "title": "Dampak Kenaikan BI Rate Berpotensi Menekan Konsumsi Pada Tahun 2027"
     }
    ]
   }
