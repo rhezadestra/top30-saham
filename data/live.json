@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T08:55:44+07:00",
+ "updated": "2026-12-22T09:01:44+07:00",
  "window": {
-  "start": "2026-12-21T08:55:44+07:00",
-  "end": "2026-12-22T08:55:44+07:00",
+  "start": "2026-12-21T09:01:44+07:00",
+  "end": "2026-12-22T09:01:44+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 212
+   "items": 145,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 57
+   "items": 58
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 82
+   "items": 49,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -670,6 +676,28 @@
      "time": "2026-12-21T11:52:46+07:00",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSG9TelBQMm1PQTByN3U1ZW5qYkNxWHpUV3puMlMzT1dvYVVmLTdlZkVWMlBtYlk2MGlRZzZLSXQ2NWNpY3FSeXVLR05fYXlnVTVaRzBzWlJsQWFCQmlyQWpVaXRpTXB2X0duaFFHWW4xR0l3U0MtX2ZmZ1pvOEJuWkJLQW9FeV9aUXJCMFhiYUl1VnZuYjdCRVJRVi3SAZYBQVVfeXFMT3RsQWV6SDBhMjUtVmJtMkVnQ1M2cmIwV0ZYVGR5WENmT1V4emQxU2tCQzloQXN5R0Nkdm53bXRaTlduMy1XQTM0enpnU3doTkhYcnFGYXd2dlVzYWJONTUzR0dyd2txSkk4eC0ybHN6dE95QVdZb0VBYW9ld2t6ejM4bkxyTW41Z1FvSnNoQndXVlhORVB3?oc=5",
      "title": "MUFG Perpanjang Fasilitas Pinjaman Rp 2,5 Triliun ke Grup TOWR"
+    }
+   ]
+  },
+  {
+   "id": "aa0d3e1a4bf9",
+   "title": "Bursa Asia Melemah, Saham Chip Tertekan Kekhawatiran Pembatasan Ekspor AS",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Bursa Asia Melemah, Saham Teknologi Tertekan Kekhawatiran Regulasi AI AS. (Foto: Reuters)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T08:43:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdEY1RklwelEzUDhSbV9sS3p1OWYyckk5MlNPb3RRS3lWSHVKaGdCeG8xRC14U2hGU3JiX0JUUGlKR2R4UVpZcE5Pb0NHS3YyVm5rOVo0S0JYZWl5SG1XMHdndEl3LUw5OTh3dDZRZVdkRzBxVm1ISnRJMG5qdHhwdkpUcnM0NGc1RTlUVXY3cGlyZG1LY09tN2ppdXI3VWhfMmJ5WFlvR2V0d0o40gGkAUFVX3lxTFBTaThuajRRdE5uTVh3UkxWcGNkcDNUaWxNVElaSEhrUFd6cFNmazdmZ1VOelFZZllTaGlXc291b0ZFUWhxcWNuMU56ZS1mcVhJck1IczNQemJnN1c1ejdFZnNWWnk5N19DOVVpRGx1SVNweklXbjAxVUxwTUR0S1VQU2xxakpVTGhTcUcwWjlVWnVld255TnFhUlhFSGhHMmctUjFC?oc=5",
+     "title": "Bursa Asia Melemah, Saham Chip Tertekan Kekhawatiran Pembatasan Ekspor AS"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T08:58:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bursa-asia-melemah-saham-teknologi-tertekan-kekhawatiran-regulasi-ai-as",
+     "title": "Bursa Asia Melemah, Saham Teknologi Tertekan Kekhawatiran Regulasi AI AS"
     }
    ]
   },
@@ -2076,6 +2104,26 @@
    ]
   },
   {
+   "id": "add07d3389ce",
+   "title": "Rekomendasi 8 Saham Hari Ini, Ada BMRI, GOTO, dan TLKM",
+   "category": "Kinerja",
+   "tickers": [
+    "BMRI",
+    "GOTO",
+    "TLKM"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-22T08:56:58+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORjBTeWxPc2kzME15eDJNT04zYmFpcVpTZ0loRlVJU3ZtdmZyRFlzQThTWko2Zmt5a2ZmbFpLOENyWnd6R1RnMW1JRXhCdGJjb1pLbVYyS0pjOHhsRENBZ3YtS2xCOElINzFaUVNXazFUNkYyV0k1VTVIWV9PdlpXYUdlWGszLS1uUVR5MHRn?oc=5",
+     "title": "Rekomendasi 8 Saham Hari Ini, Ada BMRI, GOTO, dan TLKM"
+    }
+   ]
+  },
+  {
    "id": "8fb98e7a0648",
    "title": "Turunkan Emisi, Astra Agro (AALI) Ubah POME Sawit Jadi Energi Terbarukan",
    "category": "Kinerja",
@@ -2734,6 +2782,22 @@
    ]
   },
   {
+   "id": "8b4e2f69c6d6",
+   "title": "DEN: Skema CPE 60 Hari Bangun Pakai APBN atau Joint Stockpiling",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "DEN membeberkan dua mekanisme yang tengah dipertimbangkan untuk membangun Cadangan Penyangga Energi (CPE) agar ketahanan energi hingga 60 hari.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-22T09:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131311/den-skema-cpe-60-hari-bangun-pakai-apbn-atau-joint-stockpiling",
+     "title": "DEN: Skema CPE 60 Hari Bangun Pakai APBN atau Joint Stockpiling"
+    }
+   ]
+  },
+  {
    "id": "317428c7cd4f",
    "title": "Target PPN-PPnBM 2027 Tembus Rp1.000 Triliun Pertama Kalinya, tapi Tanpa Kenaikan Tarif",
    "category": "Makro",
@@ -2746,22 +2810,6 @@
      "time": "2026-12-22T08:49:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNLWt4YnczcVVrUlF2MEV1T1h0Yms2YXhvUEl2UDV6VTdxc0ZzWlpKVkpHd2ZTUy1fYkNQTFdRZy0xZGhLdmVVb29jUGNjRDZ0cUUwUkJoNlZYTWhaS24xZXh3MHVIZHFIYVp1WWFkcEFpNFVFRGtHNzhPY0FEUTFGZEpMVGRnNk5meFo0UXE5WXkyMVQ4M2NjUWx0UEhtV0dld0ZJQ21taEs0bG56aFg1bW0tRGQ4X18xQzgzcTJTUV9xOEZ1Tkg2UV91dTE1cGhIeXZ0TA?oc=5",
      "title": "Target PPN-PPnBM 2027 Tembus Rp1.000 Triliun Pertama Kalinya, tapi Tanpa Kenaikan Tarif"
-    }
-   ]
-  },
-  {
-   "id": "aa0d3e1a4bf9",
-   "title": "Bursa Asia Melemah, Saham Chip Tertekan Kekhawatiran Pembatasan Ekspor AS",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T08:43:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdEY1RklwelEzUDhSbV9sS3p1OWYyckk5MlNPb3RRS3lWSHVKaGdCeG8xRC14U2hGU3JiX0JUUGlKR2R4UVpZcE5Pb0NHS3YyVm5rOVo0S0JYZWl5SG1XMHdndEl3LUw5OTh3dDZRZVdkRzBxVm1ISnRJMG5qdHhwdkpUcnM0NGc1RTlUVXY3cGlyZG1LY09tN2ppdXI3VWhfMmJ5WFlvR2V0d0o40gGkAUFVX3lxTFBTaThuajRRdE5uTVh3UkxWcGNkcDNUaWxNVElaSEhrUFd6cFNmazdmZ1VOelFZZllTaGlXc291b0ZFUWhxcWNuMU56ZS1mcVhJck1IczNQemJnN1c1ejdFZnNWWnk5N19DOVVpRGx1SVNweklXbjAxVUxwTUR0S1VQU2xxakpVTGhTcUcwWjlVWnVld255TnFhUlhFSGhHMmctUjFC?oc=5",
-     "title": "Bursa Asia Melemah, Saham Chip Tertekan Kekhawatiran Pembatasan Ekspor AS"
     }
    ]
   },
