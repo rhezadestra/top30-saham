@@ -9435,8 +9435,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   "use strict";
   const D3_URL = "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js";
   const FILES = { posts: "data/sosmed/cuitan.json", mkt: "data/sosmed/pasar.json", meta: "data/sosmed/meta.json" };
-  const ORDER = ["Jual asing & panik", "Rupiah & arus modal", "Rebound & beli murah", "Gelembung AI", "Fed & suku bunga", "Geopolitik & minyak"];
-  const CODE = { "Jual asing & panik": "JA", "Rupiah & arus modal": "RP", "Rebound & beli murah": "RB", "Gelembung AI": "AI", "Fed & suku bunga": "FD", "Geopolitik & minyak": "GM" };
+  const ORDER = ["Jual asing & panik", "Rupiah & arus modal", "Rebound & beli murah", "Gelembung AI", "Fed & suku bunga", "Geopolitik & minyak", "Komoditas strategis"];
+  const CODE = { "Jual asing & panik": "JA", "Rupiah & arus modal": "RP", "Rebound & beli murah": "RB", "Gelembung AI": "AI", "Fed & suku bunga": "FD", "Geopolitik & minyak": "GM", "Komoditas strategis": "KS" };
   const RINGED = new Set(["Rupiah & arus modal", "Gelembung AI"]);
   const AMP = 30;
   const RM = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
@@ -9447,7 +9447,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   let LANG = "id";
   const T = (id, en) => LANG === "en" ? en : id;
   const curLang = () => { let l = ""; try { l = (window.destraLang && window.destraLang.get()) || ""; } catch (e) {} l = l || document.documentElement.lang || "id"; return /^en/i.test(l) ? "en" : "id"; };
-  const TOPIC_EN = { "Jual asing & panik": "Foreign selling & panic", "Rupiah & arus modal": "Rupiah & capital flows", "Rebound & beli murah": "Rebound & bargain buying", "Gelembung AI": "AI bubble", "Fed & suku bunga": "Fed & interest rates", "Geopolitik & minyak": "Geopolitics & oil" };
+  const TOPIC_EN = { "Jual asing & panik": "Foreign selling & panic", "Rupiah & arus modal": "Rupiah & capital flows", "Rebound & beli murah": "Rebound & bargain buying", "Gelembung AI": "AI bubble", "Fed & suku bunga": "Fed & interest rates", "Geopolitik & minyak": "Geopolitics & oil", "Komoditas strategis": "Strategic commodities" };
   const EMO_EN = { "Cemas": "Anxious", "Waspada": "Wary", "Takut": "Fearful", "Ragu": "Hesitant", "Harap": "Hopeful", "Tenang": "Calm", "Marah": "Angry", "Optimis": "Optimistic", "Panik": "Panicked", "Lega": "Relieved" };
   const TN = (t) => LANG === "en" ? (TOPIC_EN[t] || t) : t;
   const EMO = (e) => LANG === "en" ? (EMO_EN[e] || e) : e;
@@ -9602,8 +9602,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         '<aside class="op-panel" id="op-panel" aria-live="polite">' + SKL("40%") + '<span class="op-sk" style="height:22px;margin:10px 0"></span>' + SKL("100%") + "</aside></div></section>" +
       '<section class="op-card op-space op-r" id="op-radar" style="--i:4" aria-labelledby="op-radar-h">' +
         '<div class="op-head"><div><p class="op-eyebrow">' + T("Radar cuitan", "Post radar") + '</p><h2 class="op-h2" id="op-radar-h">' + T("Setiap pilar satu cuitan", "Every pillar is one post") + '</h2></div></div>' +
-        '<p class="op-note">' + T("Enam sektor untuk enam tema. Makin dekat ke pusat, makin tinggi interaksi cuitan itu (suka + repost + balasan, skala logaritmik), dan pilarnya makin tinggi. Warna mengikuti nada. Titik menyala saat dilewati sapuan radar. Arahkan kursor untuk ringkasannya, klik untuk memilih temanya di peta orbit. Bila satu hari dipilih di garis waktu, cuitan hari lain diredupkan.",
-          "Six sectors for six themes. The closer to the center, the higher the post's interactions (likes + reposts + replies, log scale), and the taller its pillar. Color follows the tone. Dots light up as the radar sweep passes. Hover for the summary, click to select its theme on the orbit map. When a day is picked on the timeline, posts from other days are dimmed.") + '</p>' +
+        '<p class="op-note">' + T("Satu sektor untuk tiap tema. Makin dekat ke pusat, makin tinggi interaksi cuitan itu (suka + repost + balasan, skala logaritmik), dan pilarnya makin tinggi. Warna mengikuti nada. Titik menyala saat dilewati sapuan radar. Arahkan kursor untuk ringkasannya, klik untuk memilih temanya di peta orbit. Bila satu hari dipilih di garis waktu, cuitan hari lain diredupkan.",
+          "One sector per theme. The closer to the center, the higher the post's interactions (likes + reposts + replies, log scale), and the taller its pillar. Color follows the tone. Dots light up as the radar sweep passes. Hover for the summary, click to select its theme on the orbit map. When a day is picked on the timeline, posts from other days are dimmed.") + '</p>' +
         '<div class="op-radar-grid"><div class="op-radar-svg" id="op-radar-svg"><span class="op-sk" style="height:320px;width:100%"></span></div><div><div class="op-rlist" id="op-rlist"></div><div class="op-legend" id="op-legend" hidden><span class="g"></span><span>' + T("menekan → optimis", "bearish → optimistic") + '</span><span>' + T("batang = porsi interaksi", "bar = share of interactions") + '</span><span>' + T("cincin putus-putus = 3 cuitan teratas", "dashed ring = top 3 posts") + '</span></div></div></div></section>' +
       sec("op-nada", 5, T("Nada per tema", "Tone by theme"), T("Nada cuitan per tema", "Post tone by theme"),
         T("Batang: rata-rata nada ditimbang interaksi, dari −1 (menekan) sampai +1 (optimis). Garis tipis: rata-rata tanpa bobot, agar terlihat bila satu cuitan viral mendominasi. Angka dalam kurung adalah jumlah cuitan yang dicatat. ID = Indonesia.",
@@ -9985,7 +9985,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       // pilar, diurutkan dari belakang ke depan
       B.forEach((b) => { const q = prj(b.x, b.y, 0); b.d = q[2]; });
       B.slice().sort((u, v) => u.d - v.d).forEach((b) => {
-        const off = ST.day && b.p.posted !== ST.day, selT = b.p.topic === ST.topic, rise = still0() ? 1 : ease((cam.intro * 1.6) - b.idx * 0.012);
+        const off = ST.day && b.p.posted !== ST.day, selT = b.p.topic === ST.topic, rise = still0() ? 1 : ease((cam.intro * 1.6) - b.idx * (0.6 / B.length));
         if (rise <= 0) return;
         const z = b.hgt * rise * (selT ? 1.12 : 1), base = prj(b.x, b.y, 0), top = prj(b.x, b.y, z);
         let a = off ? 0.14 : (ST.topic && !selT ? 0.45 : 0.75); a = Math.min(1, a + b.lit * 0.5); if (hov === b) a = 1;

@@ -27,6 +27,7 @@ TOPICS = {
     "Gelembung AI": "Global",
     "Fed & suku bunga": "Global",
     "Geopolitik & minyak": "Global",
+    "Komoditas strategis": ("Indonesia", "Global"),  # batu bara, nikel, sawit, emas, tembaga
 }
 PER_TOPIC = 12
 MIN_TOPICS = 4
@@ -56,7 +57,7 @@ def main():
             why = "duplikat"
         elif p.get("topic") not in TOPICS:
             why = "tema tidak dikenal"
-        elif p.get("region") != TOPICS.get(p.get("topic")):
+        elif p.get("region") not in ((TOPICS[p["topic"]],) if isinstance(TOPICS[p["topic"]], str) else TOPICS[p["topic"]]):
             why = "wilayah tidak cocok dengan tema"
         elif p.get("tone") not in (-1, 0, 1):
             why = "nada harus -1, 0, atau 1"

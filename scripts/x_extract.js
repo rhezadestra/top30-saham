@@ -20,7 +20,7 @@ window.__xe = async (maxScrolls) => {
     const promoted = /(^|\s)(Ad|Promoted|Iklan)(\s|$)/.test(head);
     let body = lines.slice(hi >= 0 ? hi + 2 : 2);
     while (body.length && /^[\d.,]+\s*([KMBkmb]|rb|jt)?$/.test(body[body.length - 1])) body.pop();
-    seen.set(m[2], { id: m[2], handle: m[1], name: lines[0] || "", likes: count(label, "likes?|suka|menyukai"), reposts: count(label, "reposts?|retweets?|posting ulang|repost"), replies: count(label, "repl(?:y|ies)|balasan"), time: iso(m[2]), text: body.join(" ").replace(/\s+/g, " ").trim(), promoted }); }); };
+    seen.set(m[2], { id: m[2], handle: m[1], name: (lines[0] || "").replace(/\|/g, "/"), likes: count(label, "likes?|suka|menyukai"), reposts: count(label, "reposts?|retweets?|posting ulang|repost"), replies: count(label, "repl(?:y|ies)|balasan"), time: iso(m[2]), text: body.join(" ").replace(/\|/g, "/").replace(/\s+/g, " ").trim(), promoted }); }); };
   grab();
   for (let i = 0; i < (maxScrolls || 8); i++) { window.scrollBy(0, Math.round(window.innerHeight * 0.85)); await new Promise((r) => setTimeout(r, 1400)); grab(); }
   window.scrollTo(0, 0);
