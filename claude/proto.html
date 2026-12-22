@@ -822,6 +822,27 @@ a { color: var(--accent-blue); }
 .rx[data-sz="s"] .rx-lr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; padding: 12px 16px; margin: 0 -16px; } .rx[data-sz="s"] .rx-lr.h { display: flex; overflow-x: auto; gap: 16px; scrollbar-width: none; padding-block: 0; } .rx[data-sz="s"] .rx-lr.h > :first-child, .rx[data-sz="s"] .rx-lr.h > :nth-child(2), .rx[data-sz="s"] .rx-lr.h > :nth-child(6), .rx[data-sz="s"] .rx-lr.h > :last-child { display: none; } .rx[data-sz="s"] .rx-lr.h button { min-height: 40px; white-space: nowrap; } .rx[data-sz="s"] .rx-lr.on { border-radius: 0; } .rx[data-sz="s"] .rx-lr > .k { grid-column: 1; grid-row: 1; font-size: 17px; } .rx[data-sz="s"] .rx-lr .nm { grid-column: 1 / -1; grid-row: 2; margin-top: -8px; } .rx[data-sz="s"] .rx-lr .nm b { font-weight: 500; font-size: 13px; color: var(--text); } .rx[data-sz="s"] .rx-lr .nm span, .rx[data-sz="s"] .rx-lr > .rx-sq { display: none; } .rx[data-sz="s"] .rx-lr > .dt { grid-column: 2; grid-row: 1; justify-self: start; } .rx[data-sz="s"] .rx-lr:not(.h) .rx-ra { grid-column: 3; grid-row: 1; margin-right: -10px; } .rx[data-sz="s"] .rx-mt { grid-row: 3; gap: 6px; font-size: 12px; } .rx[data-sz="s"] .rx-mt > .l { display: block; } .rx[data-sz="s"] .rx-mt .rx-bar { grid-column: 1 / -1; grid-row: 2; height: 6px; } .rx[data-sz="s"] .rx-ex { padding: 4px 0 18px; }
 @media (prefers-reduced-motion: reduce) { .rx-mp > canvas, .rx-ly, .rx-t, .rx-bar i { transition: none; } }
 /* RX-CSS-END */
+/* Laporan riset format 2: posisi harga hari ini dan kalkulator nilai */
+.rh { margin: 0; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); min-width: 0; color: var(--text); font-size: 14.5px; line-height: 1.55; }
+.md .rh { box-shadow: none; margin: 18px 0 22px; border-radius: 14px; padding: 20px; }
+.rh h3, .md .rh h3 { margin: 0 0 4px; font-family: var(--font-ui); font-weight: 700; font-size: 17px; color: var(--navy); } .rh p, .md .rh p { margin: 0; max-width: 78ch; } .rh small { font-size: 13px; color: var(--muted); }
+.rh-p { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 30px; align-items: center; } .rh-b { display: block; font: 800 34px/1.15 var(--font-kpi); letter-spacing: -.8px; color: var(--navy); white-space: nowrap; }
+.rh-l { position: relative; height: 62px; margin: 0 26px; } .rh-l > i { position: absolute; left: 0; right: 0; top: 26px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--accent-blue) 26%, var(--border)); } .rh-l > span { position: absolute; top: 42px; transform: translateX(-50%); font-size: 12.5px; white-space: nowrap; color: var(--text); } .rh-l > span::before { content: ""; position: absolute; left: 50%; top: -18px; width: 2px; height: 14px; background: var(--surface); } .rh-l > b { position: absolute; top: 18px; width: 4px; height: 26px; margin-left: -2px; border-radius: 2px; background: var(--badge-down-text); } .rh-l > em { position: absolute; top: -2px; transform: translateX(-50%); font: 700 12.5px/1.2 var(--font-ui); color: var(--navy); white-space: nowrap; }
+.rh-f { margin-top: 12px !important; padding-top: 12px; border-top: 1px solid var(--border); } .rh-f b { color: var(--navy); } .rh-new { color: var(--badge-down-text); font-weight: 700; }
+.rh-sk { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; } .rh-sk button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--navy); font: 600 14px var(--font-ui); cursor: pointer; } .rh-sk button[aria-pressed="true"] { background: var(--accent-blue); border-color: var(--accent-blue); color: var(--surface); }
+.rh-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 34px; } .rh-g > div { min-width: 0; } .rh-g label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; } .rh-g label output { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; } .rh-g input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: var(--accent-blue); }
+.rh-o { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; } .rh-old { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+@media (max-width: 700px) { .rh, .md .rh { padding: 18px 16px; } .md .rh { margin-inline: -8px; } .rh-p, .rh-g { grid-template-columns: minmax(0, 1fr); } .rh-l { margin-top: 10px; } } html[data-view="hp"] .rh-p, html[data-view="hp"] .rh-g { grid-template-columns: minmax(0, 1fr); } html[data-view="hp"] .rh-l { margin-top: 10px; }
+.tbl.tn table { font-variant-numeric: tabular-nums; }
+.rep .md details.rtd { background: none; border: 0; box-shadow: none; padding: 0; margin: -8px 0 20px; } .rep .md details.rtd > summary { min-height: 44px; display: flex; align-items: center; padding: 0 2px; border: 0; margin: 0; font: 600 14.5px var(--font-ui); color: var(--accent-blue); } .rep .md details.rtd > summary::before { content: "+"; width: 22px; font-size: 19px; } .rep .md details.rtd[open] > summary::before { content: "\2212"; } .rep .md details.rtd > summary::-webkit-details-marker { display: none; }
+@media (max-width: 700px) {
+  .md .tbl.tc { border: 0; background: none; overflow: visible; } .md .tbl.tc table, .md .tbl.tc tbody { display: block; min-width: 0; width: 100%; } .md .tbl.tc thead { display: none; }
+  .md .tbl.tc tr { display: block; padding: 13px 14px 11px; margin: 0 0 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .md .tbl.tc td { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; width: auto; min-width: 0; padding: 4px 0; border: 0; font-size: 14px; line-height: 1.45; } .md .tbl.tc td::before { content: attr(data-l); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  .md .tbl.tc td:first-child { display: block; font-weight: 700; color: var(--navy); font-size: 15px; } .md .tbl.tc td:first-child::before { content: none; }
+  .md .tbl.tc td[data-l="#"] { display: none; } .md .tbl.tc td[data-l="#"] + td { display: block; font-weight: 700; color: var(--navy); font-size: 15px; } .md .tbl.tc td[data-l="#"] + td::before { content: none; }
+  .md .tbl.tn table { min-width: 100%; width: max-content; } .md .tbl.tn th, .md .tbl.tn td { min-width: 0; width: auto; padding: 9px 10px; white-space: nowrap; font-size: 13.5px; } .md .tbl.tn th:first-child, .md .tbl.tn td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); white-space: normal; width: 118px; max-width: 118px; }
+}
 /* Infografis laporan riset */
 .ri { margin: 18px 0 22px; padding: 18px 20px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
 .ri figcaption { font-family: var(--font-ui); font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--navy); margin: 0 0 14px; }
@@ -10507,44 +10528,46 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const NEG_COL = (h) => NEG_RE.test(h) && !/(naik|upside|bull)/i.test(h);
   function mdParse(src, secId) {
     const L = String(src || "").replace(/\r/g, "").split("\n"), out = []; let i = 0;
-    const all = secId === "redflag", calm = secId === "tesis"; let region = false; // Matriks Tesis: sinyal lewat status 🟢🟡🔴, paragraf tanpa kotak merah
+    const q = /~$/.test(secId || ""), all = secId === "redflag", calm = q || secId === "tesis"; let region = false; const isN = (t) => !q && isNeg(t); // "~": laporan format 2, merah hanya di bawah subjudul peringatan. // Matriks Tesis: sinyal lewat status 🟢🟡🔴, paragraf tanpa kotak merah
     const cells = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
     const isSep = (r) => /^\s*\|?\s*:?-{2,}/.test(r) && /^[\s|:-]+$/.test(r);
     const special = /^\s*(#{1,6}\s|\||[-*•]\s|\d+[.)]\s)/;
     while (i < L.length) {
       const l = L[i]; let m;
       if (/^\s*$/.test(l)) { i++; continue; }
-      if ((m = l.match(/^\s*(#{1,6})\s+(.*)$/))) { region = isNeg(m[2]) && !/bull/i.test(m[2]); out.push({ t: "h", lv: m[1].length, v: m[2], neg: all || region }); i++; continue; }
+      if ((m = l.match(/^\s*(#{1,6})\s+(.*)$/))) { region = q ? /berhati-hati|membatalkan/i.test(m[2]) : isNeg(m[2]) && !/bull/i.test(m[2]); out.push({ t: "h", lv: m[1].length, v: m[2], neg: all || region }); i++; continue; }
       if (/^\s*\|/.test(l)) {
         const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]);
         const data = rows.filter((r) => !isSep(r)).map(cells); const head = data[0] || [];
-        const negCols = head.map((h) => NEG_COL(h));
-        const negRows = data.map((r, ri) => ri > 0 && (all || region || isNeg(r[0] || "")));
+        const negCols = head.map((h) => !q && NEG_COL(h));
+        const negRows = data.map((r, ri) => ri > 0 && (all || region || isN(r[0] || "")));
         out.push({ t: "table", rows: data, negCols, negRows, neg: all || region });
         continue;
       }
       for (const [t, re] of [["ul", /^\s*[-*•]\s+/], ["ol", /^\s*\d+[.)]\s+/]]) {
-        if (re.test(l)) { const items = []; while (i < L.length && re.test(L[i])) { const v = L[i++].replace(re, ""); items.push({ v, neg: !calm && (all || region || isNeg(v)) }); } out.push({ t, items }); m = true; break; }
+        if (re.test(l)) { const items = []; while (i < L.length && re.test(L[i])) { const v = L[i++].replace(re, ""); items.push({ v, neg: q ? region : !calm && (all || region || isNeg(v)) }); } out.push({ t, items }); m = true; break; }
       }
       if (m === true) continue;
       // Paragraf: baris yang diawali label tebal ("**Bear:**") memulai paragraf baru.
       const p = [L[i++]];
       while (i < L.length && !/^\s*$/.test(L[i]) && !special.test(L[i]) && !/^\s*\*\*[^*]{1,40}:?\*\*/.test(L[i])) p.push(L[i++]);
       const v = p.join(" ");
-      out.push({ t: "p", v, neg: !calm && (all || region || isNeg(v)) });
+      out.push({ t: "p", v, neg: q ? region : !calm && (all || region || isNeg(v)) });
     }
     return out;
   }
+  const rhQ = (r, id) => (id || "") + (r && r.format === 2 ? "~" : "");
   function mdToHtml(src, secId, rep) {
     const nc = (b) => (b ? ' class="neg"' : "");
-    const bls = mdParse(src, secId), figs = {}; riOf(rep, secId).forEach((s) => { const k = riAt(bls, s); figs[k] = (figs[k] || "") + riFig(s); });
+    const bls = mdParse(src, rhQ(rep, secId)), figs = {}; riOf(rep, secId).forEach((s) => { const k = riAt(bls, s); figs[k] = (figs[k] || "") + riFig(s); });
     return bls.map((b, bi) => (figs[bi] || "") + (() => {
       if (b.t === "h") { const h = b.lv <= 3 ? "h3" : "h4"; return "<" + h + nc(b.neg) + ">" + inlineMd(b.v) + "</" + h + ">"; }
       if (b.t === "p") return "<p" + nc(b.neg) + ">" + inlineMd(b.v) + "</p>";
       if (b.t === "ul" || b.t === "ol") return "<" + b.t + ">" + b.items.map((x) => "<li" + nc(x.neg) + ">" + inlineMd(x.v) + "</li>").join("") + "</" + b.t + ">";
-      const [head, ...rest] = b.rows;
-      return '<div class="tbl' + (b.neg ? " neg-tbl" : "") + '"><table><thead><tr>' + head.map((c, ci) => "<th" + nc(b.negCols[ci]) + ">" + inlineMd(c) + "</th>").join("") + "</tr></thead><tbody>" +
-        rest.map((r, ri) => "<tr" + nc(b.negRows[ri + 1]) + ">" + head.map((_, ci) => "<td" + nc(b.negCols[ci]) + ">" + inlineMd(r[ci] || "") + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+      const [head, ...rest] = b.rows, f2 = rep && rep.format === 2, plain = (v) => String(v || "").replace(/\[\d+\]|\*\*/g, ""), avg = (k) => rest.reduce((q, w) => q + plain(w[k]).length, 0) / Math.max(1, rest.length), kind = !f2 ? "" : head.some((_, k) => avg(k) > 20 && k) ? " tc" : " tn"; // HP: tabel teks jadi kartu, tabel angka digeser dengan kolom pertama tetap
+      const fold = f2 && figs[bi] && (matchMedia("(max-width: 700px)").matches || document.documentElement.dataset.view === "hp"); // HP: tabel yang sudah digambar di grafik dibuka bila perlu
+      return (fold ? '<details class="rtd"><summary data-no-i18n>' + moT("Lihat tabel lengkap", "Show the full table") + "</summary>" : "") + '<div class="tbl' + kind + (b.neg ? " neg-tbl" : "") + '"><table><thead><tr>' + head.map((c, ci) => "<th" + nc(b.negCols[ci]) + ">" + inlineMd(c) + "</th>").join("") + "</tr></thead><tbody>" +
+        rest.map((r, ri) => "<tr" + nc(b.negRows[ri + 1]) + ">" + head.map((_, ci) => "<td" + nc(b.negCols[ci]) + (f2 ? ' data-l="' + esc(plain(head[ci])) + '"' : "") + (f2 ? "><span>" + inlineMd(r[ci] || "") + "</span></td>" : ">" + inlineMd(r[ci] || "") + "</td>")).join("") + "</tr>").join("") + "</tbody></table></div>" + (fold ? "</details>" : "");
     })()).join("") + (figs[bls.length] || "");
   }
   const fmtFull = (iso) => fmtDay(iso) + " " + new Date(iso).toLocaleDateString("en-GB", { year: "numeric", timeZone: "Asia/Jakarta" }) + ", " + fmtTime(iso) + " WIB";
@@ -10552,7 +10575,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
 
   const SEC_EN = { laporan: "Full Stock Research Report", kinerja: "Earnings Call Breakdown", redflag: "Red Flag Detector", moat: "Competitive Moat Analysis",
     valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist", kepemilikan: "Analisa Transaksi Kepemilikan Saham", tesis: "Matriks Tesis" };
-  const secTitle = (x) => SEC_EN[x.id] || x.judul;
+  const secTitle = (x) => x.tj ? x.judul : SEC_EN[x.id] || x.judul;
   async function getReport(it) {
     if (repCache[it.id]) return repCache[it.id];
     const r = await getJSON(it.file || ("data/riset/" + it.id + ".json"));
@@ -10770,9 +10793,53 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         for (let i = 0; i < s.rows.length; i += c) { const row = s.rows.slice(i, i + c).map((r) => ({ q: wrap(r.n, w - 26, 12, 0, 2), a: wrap(r.t, w - 26, 14.5, 1, 3) })), lq = Math.max(...row.map((r) => r.q.length)), h = lq * 15 + Math.max(...row.map((r) => r.a.length)) * 18 + 24; row.forEach((r, j) => { const X = j * (w + gp); R(X, y, w, h, C.soft, 9); TL(X + 13, y + 20, r.q, 15, { z: 12 }); TL(X + 13, y + 24 + lq * 15, r.a, 18, { z: 14.5, b: 1, c: C.ink }); }); y += h + gp; }
         return y;
       },
+      // Kisaran nilai (pesimis - dasar - optimis) terhadap harga pasar
+      nilai(s) {
+        const nar = W < 560, h = s.harga, V = s.rows.flatMap((r) => [r.a, r.c]).concat(h.v), hi = Math.max(...V) * 1.1, lx = nar ? 0 : Math.min(230, W * .32), x0 = lx + 8, X = (v) => x0 + (W - x0 - 8) * v / hi;
+        const hx = X(h.v), ht = h.n + ": " + h.t, hw = mw(ht, 12.5, 1); T(Math.max(0, Math.min(W - hw, hx - hw / 2)), 13, ht, { z: 12.5, b: 1, c: C.ink }); let y = 28; const at = out.length;
+        s.rows.forEach((r) => {
+          const L = wrap(r.n, nar ? W : lx - 14, 12.5, 1, 2), top = nar ? L.length * 16 + 4 : 0, hh = top + 50, by = y + top + 8, a = X(r.a), b = X(r.b), c = X(r.c), col = r.f || s.rows.length === 1 ? C.blue : C.gray;
+          G(r.n + ": pesimis " + r.ta + ", dasar " + r.tb + ", optimis " + r.tc, 0, y, W, hh, () => {
+            TL(0, nar ? y + 13 : by + 11 - (L.length - 1) * 8, L, 16, { z: 12.5, b: 1, c: C.ink });
+            R(x0, by + 5, W - x0 - 8, 4, C.track, 2); R(a, by, c - a, 14, col, 7, ' opacity=".55"'); P('<circle cx="' + r1(b) + '" cy="' + r1(by + 7) + '" r="8" fill="' + col + '" stroke="' + C.surf + '" stroke-width="2"/>');
+            const wa = mw(r.ta, 12), wb = mw(r.tb, 12, 1), wc = mw(r.tc, 12), xb = b - wb / 2, xa = Math.max(x0 - 6, Math.min(a - wa / 2, xb - wa - 8)), xc = Math.min(W - wc, Math.max(c - wc / 2, xb + wb + 8));
+            T(xa, by + 32, r.ta, { z: 12 }); T(xb, by + 32, r.tb, { z: 12, b: 1, c: C.ink }); T(xc, by + 32, r.tc, { z: 12 });
+          });
+          y += hh + 8;
+        });
+        const g = out.length; Ln(hx, 19, hx, y - 6, C.red, 2, ' stroke-dasharray="4 3"'); out.splice(at, 0, ...out.splice(g));
+        return legend(y + 10, [[C.red, "Harga pasar"], [(a, b) => P('<circle cx="' + r1(a) + '" cy="' + r1(b) + '" r="6" fill="' + C.blue + '"/>'), "Skenario dasar"], [C.gray, "Pesimis sampai optimis"]]) + 6;
+      },
+      // Kepekaan: seberapa besar tiap perubahan menggeser hasil, ke dua arah
+      sens(s) {
+        const nar = W < 560, lx = nar ? 0 : Math.min(300, W * .42), hi = Math.max(...s.rows.map((r) => r.v)), tw = Math.max(...s.rows.map((r) => mw(r.t, 12.5, 1))) + 12, aw = (W - lx - tw) / 2, z = lx + aw, sc = aw / hi; let y = 2;
+        T(z - 6, y + 12, "turun", { z: 12, c: C.muted, a: "end" }); T(z + 6, y + 12, "naik", { z: 12, c: C.muted }); y += 20; const y0 = y;
+        s.rows.forEach((r) => {
+          const L = wrap(r.n, nar ? W : lx - 14, 12.5, 0, 2), top = nar ? L.length * 16 + 3 : 0, h = Math.max(top + 18, nar ? 0 : L.length * 16 + 4);
+          G(r.n + ": " + r.t + " per saham", 0, y, W, h + 4, () => { const by = nar ? y + top : y + (h - 16) / 2; TL(0, nar ? y + 13 : y + (h - L.length * 16) / 2 + 13, L, 16, { z: 12.5, c: C.ink }); Bar(z - r.v * sc, by, r.v * sc, 16, C.gray, true); Bar(z, by, r.v * sc, 16, C.blue); if (nar) Ln(z, by - 2, z, by + 18, C.ink, 1.5); T(W, by + 12.5, r.t, { z: 12.5, b: 1, c: C.ink, a: "end" }); });
+          y += h + 9;
+        });
+        if (!nar) Ln(z, y0 - 2, z, y - 5, C.ink, 1.5); return y;
+      },
+      // Riwayat rasio dengan pita kebiasaan (seperempat bawah - atas) dan nilai tengah
+      pita(s) {
+        const c = W < 620 ? 1 : Math.min(2, s.seri.length), gp = 34, w = (W - gp * (c - 1)) / c, h = 150; let y = 0;
+        for (let i = 0; i < s.seri.length; i += c) {
+          s.seri.slice(i, i + c).forEach((q, j) => {
+            const X0 = j * (w + gp), n = q.v.length, tw = Math.max(...q.tq.map((t) => mw(t, 11.5))) + 8, aw = w - tw, hi = Math.max(...q.v) * 1.12, X = (k) => X0 + 6 + (aw - 12) * k / (n - 1), Y = (v) => y + 30 + h - h * v / hi;
+            T(X0, y + 13, q.n, { z: 13, b: 1, c: C.ink }); R(X0, Y(q.q[2]), aw, Y(q.q[0]) - Y(q.q[2]), C.track, 3); Ln(X0, Y(q.q[1]), X0 + aw, Y(q.q[1]), C.muted, 1.2, ' stroke-dasharray="4 3"'); Ln(X0, Y(0), X0 + aw, Y(0), C.line, 1.5);
+            const ys = q.q.map(Y); for (let k = 1; k < 3; k++) if (ys[k - 1] - ys[k] < 14) ys[k] = ys[k - 1] - 14; q.tq.forEach((t, k) => T(X0 + aw + 6, ys[k] + 4, t, { z: 11.5, b: k === 1, c: k === 1 ? C.ink : C.muted }));
+            P('<path d="' + q.v.map((v, k) => (k ? "L" : "M") + r1(X(k)) + " " + r1(Y(v))).join("") + '" fill="none" stroke="' + C.blue + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+            const st = Math.max(1, Math.ceil(n * 62 / aw)); q.v.forEach((v, k) => { const l = k === n - 1; G(s.label[k] + " · " + q.n + ": " + q.t[k], X(k) - (aw / n) / 2, y + 22, aw / n, h + 12, () => { P('<circle cx="' + r1(X(k)) + '" cy="' + r1(Y(v)) + '" r="' + (l ? 5 : 3) + '" fill="' + (l ? C.red : C.blue) + '" stroke="' + C.surf + '" stroke-width="1.5"/>'); }); if (l || k % st === 0 && k < n - 1 - st * .6) T(l ? X0 + aw : X(k), y + 30 + h + 16, s.label[k], { z: 11.5, c: l ? C.ink : C.muted, b: l, a: l ? "end" : k ? "middle" : "start" }); });
+            const mx = q.v.indexOf(Math.max(...q.v)); T(Math.min(X(mx), X0 + aw - 18), Y(q.v[mx]) - 8, q.t[mx], { z: 11.5, a: "middle", h: 1 }); T(X(n - 1), Y(q.v[n - 1]) + 18, q.t[n - 1], { z: 12.5, b: 1, c: C.ink, a: "end", h: 1 });
+          });
+          y += h + 66;
+        }
+        return y - 10;
+      },
       // Nilai antar-periode: satu panel per ukuran, tidak pernah dua skala dalam satu panel
       tren(s) {
-        const c = W < 520 ? 1 : Math.min(s.seri.length, 3), gp = 34, w = (W - gp * (c - 1)) / c, h = 150; let y = 0;
+        const c = W < 520 ? 1 : Math.min(s.seri.length, s.kol || 3), gp = 34, w = (W - gp * (c - 1)) / c, h = 150; let y = 0;
         for (let i = 0; i < s.seri.length; i += c) {
           s.seri.slice(i, i + c).forEach((q, j) => {
             const X = j * (w + gp), n = q.v.length, cw = w / n, bw = Math.min(46, cw * .56), hi = Math.max(0, ...q.v), lo = Math.min(0, ...q.v), sc = (h - 46) / (hi - lo || 1), z0 = y + 42 + hi * sc;
@@ -10890,14 +10957,46 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   // Skala cover proporsional mengikuti lebar kolom (ponsel ikut mengecil).
   function rcFit(root) { (root || document).querySelectorAll(".rcv").forEach((w) => { const s = Math.min(1, w.clientWidth / 794); w.style.setProperty("--rcs", s); w.style.height = Math.round(1123 * s) + "px"; }); }
   window.addEventListener("resize", () => rcFit());
+  // RH-START: laporan format 2. Posisi harga hari ini terhadap kisaran nilai, tanda laporan keuangan baru, dan kalkulator nilai.
+  // Semua masukan dari kunci "hitung" di laporan; harga dari data/harga.json atau data/mcap.json; tanggal laporan terbaru dari data/mcap.json ("lk").
+  let rhM = null, rhR = null; const rhF = (v, d) => Number(v).toLocaleString("id-ID", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }), rhPc = (v) => (v < 0 ? "\u2212" : "+") + rhF(Math.abs(v)) + "%";
+  const rhNum = (v) => typeof v === "number" && isFinite(v) && v > 0;
+  function rhPx(r) { const a = PX && PX.tickers && PX.tickers[r.kode], m = rhM && rhM.items && rhM.items[r.kode]; const L = []; if (a && rhNum(+a.price)) L.push([+a.price, a.asof]); if (m && rhNum(+m.harga)) L.push([+m.harga, rhM.updated]); L.sort((x, y) => new Date(y[1]) - new Date(x[1])); return L[0] ? { v: L[0][0], t: rxDay(L[0][1]) } : { v: r.hitung.harga, t: r.hitung.tgl }; }
+  // Pertumbuhan laba setahun selama n tahun yang membuat nilai kini sama dengan harga pasar (dua tahap, dicari dengan bagi dua).
+  function rhImp(b, e0, cap, ke) { const pv = (g) => { let v = 0, e = e0; for (let t = 1; t <= b.n; t++) { e *= 1 + g; v += e * b.bagi / Math.pow(1 + ke, t); } return v + e * (1 + b.akhir) * b.bagiAkhir / (ke - b.akhir) / Math.pow(1 + ke, b.n); }; let lo = -.5, hi = 1; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (pv(m) < cap) lo = m; else hi = m; } return (lo + hi) / 2; }
+  function rhPos() {
+    const r = rhR, el = $("rh-pos"); if (!r || !el) return; const h = r.hitung, p = rhPx(r), [a, b, c] = h.rentang, lo = Math.min(a, p.v), hi = Math.max(c, p.v), X = (v) => ((v - lo) / (hi - lo || 1) * 100).toFixed(2) + "%", d = (p.v / b - 1) * 100, bl = moT("Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des", "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(" "), tg = (s) => { const q = s.split("-"); return +q[2] + " " + bl[q[1] - 1] + " " + q[0]; }, lk = rhM && rhM.lk && rhM.lk[r.kode], baru = lk && /^\d{4}-\d\d-\d\d$/.test(lk) && lk > h.lk;
+    const zone = p.v < a ? moT("di bawah skenario pesimis", "below the bear case") : p.v > c ? moT("di atas skenario optimis", "above the bull case") : Math.abs(d) < 2 ? moT("hampir sama dengan skenario dasar", "close to the base case") : rhF(Math.abs(d)) + "% " + (d > 0 ? moT("di atas skenario dasar", "above the base case") : moT("di bawah skenario dasar", "below the base case"));
+    el.innerHTML = '<div class="rh-p"><div><small>' + moT("Harga ", "Price ") + esc(p.t || "") + '</small><b class="rh-b">Rp' + rhF(p.v) + '</b></div><div class="rh-l" role="img" aria-label="' + esc("Rp" + rhF(p.v) + ", " + zone + ". Rp" + a + ", Rp" + b + ", Rp" + c) + '"><i></i>' + [a, b, c].map((v) => '<span style="left:' + X(v) + '">Rp' + rhF(v) + "</span>").join("") + '<b style="left:' + X(p.v) + '"></b><em style="left:' + X(p.v) + '">' + moT("Harga", "Price") + "</em></div></div><p>" + moT("Harga sekarang ", "The price is ") + zone + moT(". Tiga angka di garis: pesimis, dasar, optimis menurut asumsi laporan ini, bukan target harga.", ". The three marks are the bear, base, and bull cases under this report's assumptions, not price targets.") + '</p><p class="rh-f">' + (baru ? '<span class="rh-new">' + moT("Laporan keuangan baru sudah keluar (" + tg(lk) + "). Riset ini masih memakai " + tg(h.lk) + ", jadi tesis dan perkiraannya perlu diperbarui.", "New financials are out (" + tg(lk) + "). This report still uses " + tg(h.lk) + ", so its thesis and forecasts need an update.") + "</span>" : moT("Laporan keuangan yang dipakai: ", "Financials used: ") + "<b>" + tg(h.lk) + "</b>. " + moT("Berikutnya: ", "Next: ") + esc(h.berikut) + ".") + "</p>";
+  }
+  function rhCalc() {
+    const r = rhR, box = $("rh-calc"); if (!r || !box) return; const h = r.hitung, v = (k) => +box.querySelector('[data-h="' + k + '"]').value, L = v("laba"), P = v("pe"), K = v("kurs"), ke = v("ke") / 100, sh = h.saham, px = rhPx(r), n = L * 1e6 * P * K / sh, d = (n / px.v - 1) * 100, cap = px.v * sh / K / 1e6, g = rhImp(h.balik, L, cap, ke) * 100;
+    const O = { laba: "US$" + rhF(L, 1) + moT(" juta", " million"), pe: rhF(P, 1) + "x", kurs: "Rp" + rhF(K), ke: rhF(ke * 100, 1) + "%" }; Object.keys(O).forEach((k) => { box.querySelector('[data-o="' + k + '"]').textContent = O[k]; });
+    box.querySelectorAll("[data-sk]").forEach((b) => { const q = h.sk[+b.dataset.sk]; b.setAttribute("aria-pressed", String(Math.abs(q.laba - L) < .05 && Math.abs(q.pe - P) < .05 && K === h.kurs)); });
+    $("rh-n").innerHTML = "<small>" + moT("Nilai per saham", "Value per share") + '</small><b class="rh-b">Rp' + rhF(n) + "</b><p>" + rhPc(d) + moT(" dibanding harga Rp", " versus the price of Rp") + rhF(px.v) + "</p>";
+    $("rh-g").innerHTML = "<small>" + moT("Pertumbuhan laba yang dituntut harga", "Profit growth the price requires") + '</small><b class="rh-b">' + (g < 0 ? "\u2212" : "") + rhF(Math.abs(g)) + "%</b><p>" + moT("per tahun selama " + h.balik.n + " tahun, pada harga Rp", "per year for " + h.balik.n + " years, at a price of Rp") + rhF(px.v) + "</p>";
+  }
+  function rhCalcHTML(r) {
+    const h = r.hitung, sl = (k, t, mn, mx, st, v) => "<label><span>" + t + '</span><output data-o="' + k + '"></output><input type="range" data-h="' + k + '" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + v + '" aria-label="' + esc(t) + '"></label>';
+    return '<div class="rh" id="rh-calc" data-no-i18n><h3>' + moT("Coba asumsi Anda sendiri", "Try your own assumptions") + "</h3><p>" + moT("Geser angkanya. Kalkulator ini memakai cara pertama (laba inti dikali PER).", "Move the sliders. This uses the first method (core profit times P/E).") + '</p><div class="rh-sk" role="group" aria-label="' + moT("Skenario", "Scenarios") + '">' + h.sk.map((q, i) => '<button type="button" data-sk="' + i + '">' + esc(moLang() === "en" ? ["Bear", "Base", "Bull"][i] : q.n) + "</button>").join("") + '</div><div class="rh-g"><div>' + sl("laba", moT("Laba inti pemegang saham setahun", "Core profit to shareholders, per year"), Math.round(h.laba * .4), Math.round(h.laba * 2), .1, h.laba) + sl("pe", moT("PER yang dibayar pasar", "P/E the market pays"), 4, 32, .1, h.pe) + "</div><div>" + sl("kurs", moT("Kurs rupiah per US$", "Rupiah per US$"), Math.round(h.kurs * .8 / 100) * 100 + h.kurs % 100, Math.round(h.kurs * 1.2 / 100) * 100 + h.kurs % 100, 1, h.kurs) + sl("ke", moT("Imbal hasil setahun yang Anda minta", "Yearly return you require"), 8, 18, .5, 12) + '</div></div><div class="rh-g rh-o" aria-live="polite"><div id="rh-n"></div><div id="rh-g"></div></div></div>';
+  }
+  function rhMount(r) {
+    rhR = r && r.hitung ? r : null; if (!rhR) return; rhPos(); rhCalc(); const box = $("rh-calc");
+    if (box) { box.addEventListener("input", rhCalc); box.addEventListener("click", (e) => { const b = e.target.closest("[data-sk]"); if (!b) return; const q = rhR.hitung.sk[+b.dataset.sk]; box.querySelector('[data-h="laba"]').value = q.laba; box.querySelector('[data-h="pe"]').value = q.pe; box.querySelector('[data-h="kurs"]').value = rhR.hitung.kurs; rhCalc(); }); }
+    getJSON("data/mcap.json").then((d) => { rhM = d; if (rhR === r) { rhPos(); if ($("rh-calc")) rhCalc(); } }).catch(() => {});
+  }
+  const rhSec = (r, id, html) => { if (id !== "valuasi" || !r.hitung) return html; const i = html.indexOf("<h3", html.indexOf("<h3") + 3); return i < 0 ? html + rhCalcHTML(r) : html.slice(0, i) + rhCalcHTML(r) + html.slice(i); };
+  // Laporan lama yang sudah punya versi lebih baru: tunjukkan jalannya.
+  function rhNewer(r) { const t = (x) => new Date(x.updated || x.at).getTime(), L = (RISET.items || []).filter((x) => x.kode === r.kode && x.id !== r.id && t(x) > t(r)).sort((a, b) => t(b) - t(a)); return L.length ? '<div class="rh rh-old" data-no-i18n><span>' + moT("Ada riset ", "There is a newer ") + esc(r.kode) + moT(" yang lebih baru, ", " report, ") + esc(rxDay(L[0].updated || L[0].at)) + '.</span><button class="btn" type="button" data-open="' + esc(L[0].id) + '">' + moT("Buka versi terbaru", "Open the latest version") + "</button></div>" : ""; }
+  // RH-END
   function reportHTML(r) {
     setCite(r);
     const sc = r.skor || {};
     const scores = (sc.redflag != null ? "<span>Red flag score " + esc(sc.redflag) + "/10</span>" : "") + (sc.manajemen != null ? "<span>Management score " + esc(sc.manajemen) + "/5</span>" : "") + (sc.orangdalam != null ? "<span>Insider signal score " + esc(sc.orangdalam) + "/5</span>" : "");
-    const secs = (r.sections || []).map((x, i) => "<details open" + (x.id === "redflag" ? ' class="neg-sec"' : "") + "><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + mdToHtml(x.md, x.id, r) + "</div></details>").join("");
+    const secs = (r.sections || []).map((x, i) => "<details open" + (x.id === "redflag" && !x.tj ? ' class="neg-sec"' : "") + "><summary>" + (i + 1) + ". " + esc(secTitle(x)) + '</summary><div class="md">' + rhSec(r, x.id, mdToHtml(x.md, x.id, r)) + "</div></details>").join("");
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
-    return coverHTML(r) + '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(atLabel(r)) + " · " + esc("AI Research") + "</p></div>" +
-      ((r.takeaways || []).length ? '<section class="kt"><h3>Key Takeaways</h3><ol>' + r.takeaways.map((t) => "<li" + (isNeg(t) ? ' class="neg"' : "") + ">" + inlineMd(t) + "</li>").join("") + "</ol></section>" : "") +
+    return coverHTML(r) + '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(atLabel(r)) + " · " + esc("AI Research") + "</p></div>" + rhNewer(r) + (r.hitung ? '<div class="rh" id="rh-pos" data-no-i18n></div>' : "") +
+      ((r.takeaways || []).length ? '<section class="kt"><h3>Key Takeaways</h3><ol>' + r.takeaways.map((t) => "<li" + (r.format !== 2 && isNeg(t) ? ' class="neg"' : "") + ">" + inlineMd(t) + "</li>").join("") + "</ol></section>" : "") +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (riOf(r, "ringkas").map(riFig).join("") || (scores ? '<div class="scores">' + scores + "</div>" : "")) + '<p class="neg-key"><i></i>Red box = bearish view, risk, or negative sentiment</p>' + secs +
       (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
       '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Back</button></div>' +
@@ -10906,7 +11005,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   async function openReport(id) {
     const it = (RISET.items || []).find((x) => x.id === id); if (!it) return;
     openId = id; if (!$("view-research").hidden) rx.y = window.scrollY; setView("report"); $("rs-report").innerHTML = '<p class="hint">Loading report…</p>';
-    try { const rr = await getReport(it); if (openId !== id) return; $("rs-report").innerHTML = reportHTML(rr); rcFit($("rs-report")); riMount($("rs-report"), rr); }
+    try { const rr = await getReport(it); if (openId !== id) return; $("rs-report").innerHTML = reportHTML(rr); rcFit($("rs-report")); riMount($("rs-report"), rr); rhMount(rr); }
     catch (e) { $("rs-report").innerHTML = '<p class="hint">Laporan belum bisa dimuat. Coba lagi sebentar lagi.</p>'; }
     window.scrollTo(0, 0);
   }
@@ -10985,7 +11084,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     body.push(para(run(atLabel(r) + " · AI Research" + (sc.redflag != null ? " · Red flag score " + sc.redflag + "/10" : "") + (sc.manajemen != null ? " · Management score " + sc.manajemen + "/5" : "") + (sc.orangdalam != null ? " · Insider signal score " + sc.orangdalam + "/5" : ""), { c: "4A586A", sz: 18 })));
     if ((r.takeaways || []).length) {
       body.push(para(run("Key Takeaways", { b: true, c: "2447C7", sz: 28 }), "Heading1"));
-      r.takeaways.forEach((t, k) => body.push(para(run((k + 1) + ".\t", { b: true, c: "2447C7" }) + inl(t, isNeg(t) ? { c: "B13A22" } : {}), null, '<w:spacing w:after="80"/><w:ind w:left="360" w:hanging="360"/>')));
+      r.takeaways.forEach((t, k) => body.push(para(run((k + 1) + ".\t", { b: true, c: "2447C7" }) + inl(t, r.format !== 2 && isNeg(t) ? { c: "B13A22" } : {}), null, '<w:spacing w:after="80"/><w:ind w:left="360" w:hanging="360"/>')));
     }
     if (r.ringkas) body.push(para(inl(r.ringkas, { i: true }), null, '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>'));
     riOf(r, "ringkas").forEach(fig);
@@ -10997,9 +11096,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const MAR = '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>';
     const SECT_P = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' + MAR + "</w:sectPr>", SECT_L = '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' + MAR + "</w:sectPr>";
     const mdBlocks = (src, secId) => {
-      const bls = mdParse(src, secId), lStart = new Set(), lEnd = new Set();
+      const bls = mdParse(src, rhQ(r, secId)), lStart = new Set(), lEnd = new Set();
       bls.forEach((b, k) => {
-        if (b.t !== "table" || Math.max(...b.rows.map((q) => q.length)) < 8) return;
+        if (b.t !== "table" || r.format === 2 || Math.max(...b.rows.map((q) => q.length)) < 8) return;
         lStart.add(k && bls[k - 1].t === "h" ? k - 1 : k);
         let e = bls.length; for (let j = k + 1; j < bls.length; j++) if (bls[j].t === "h") { e = j; break; }
         lEnd.add(e);
@@ -11032,7 +11131,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       if (inLand) body.push(para("", null, SECT_L));
       (figs[bls.length] || []).forEach(fig);
     };
-    (r.sections || []).forEach((s2, n) => { body.push(para(run((n + 1) + ". " + secTitle(s2)), "Heading1", s2.id === "redflag" ? negP : "")); mdBlocks(s2.md, s2.id); });
+    (r.sections || []).forEach((s2, n) => { body.push(para(run((n + 1) + ". " + secTitle(s2)), "Heading1", s2.id === "redflag" && !s2.tj ? negP : "")); mdBlocks(s2.md, s2.id); });
     body.push(para(run("Sources"), "Heading1"));
     (r.sumber || []).forEach((s2, n) => {
       const u = safeUrl(s2.url), extra = [s2.media, s2.tanggal].filter(Boolean).join(" · ");
@@ -11387,7 +11486,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const rxWhen = (e) => { const M = rxMo(), f = (i) => M[(e.m0 + i) % 12], y = (i) => e.y0 + Math.floor((e.m0 + i) / 12); return e.day ? e.day + " " + f(0) : e.a === e.b ? f(e.a) + " " + y(e.a) : f(e.a) + "–" + f(e.b) + " " + y(e.b); };
   function rxItems() {
     return (RISET.items || []).map((it) => { const x = it.ix || rx.ix[it.id + (it.updated || "")] || {}, s = x.s || [], ev = (x.e || []).map(rxEv).filter(Boolean).sort((a, b) => a.a - b.a || (a.day || 40) - (b.day || 40) || a.b - b.b), live = PX && PX.tickers && PX.tickers[it.kode], m = rx.mc && rx.mc.items && rx.mc.items[it.kode];
-      return { id: it.id, k: it.kode, n: it.nama || it.kode, at: it.updated || it.at, sum: it.ringkas || "", r: s[0] == null ? null : +s[0], m: s[1] == null ? null : +s[1], o: s[2] == null ? null : +s[2], c: rxC(s[0] == null ? null : +s[0]), t: x.t || [], kp: x.k || [], ev, px: live && live.price ? ["Rp" + fmtPx(live.price), rxDay(live.asof)] : m && m.harga ? ["Rp" + fmtPx(m.harga), rxDay(rx.mc.updated)] : x.h && x.h[0] ? [x.h[0], x.h[1], 1] : null, f: LY[it.id] && lyName(LY[it.id]) ? LY[it.id] : "un" }; });
+      return { id: it.id, k: it.kode, n: it.nama || it.kode, at: it.updated || it.at, sum: it.ringkas || "", r: s[0] == null ? null : +s[0], m: s[1] == null ? null : +s[1], o: s[2] == null ? null : +s[2], c: rxC(s[0] == null ? null : +s[0]), t: x.t || [], kp: x.k || [], ev, px: live && live.price ? ["Rp" + fmtPx(live.price), rxDay(live.asof)] : m && m.harga ? ["Rp" + fmtPx(m.harga), rxDay(rx.mc.updated)] : x.h && x.h[0] ? [x.h[0], x.h[1], 1] : null, f: LY[it.id] && lyName(LY[it.id]) ? LY[it.id] : "un" }; }).map((x, i, A) => A.some((y) => y !== x && y.k === x.k) ? { ...x, n: rxName(x.n) + " · " + rxDay(x.at) } : x); // dua riset saham yang sama dibedakan dengan tanggal
   }
   const rxBy = (id) => rx.items.find((x) => x.id === id), rxIn = (f) => rx.items.filter((x) => x.f === f).sort((a, b) => (b.r == null ? -1 : b.r) - (a.r == null ? -1 : a.r) || a.k.localeCompare(b.k)), rxFName = (f) => f === "un" ? moT("Belum masuk folder", "Not in a folder") : lyName(f), rxUs = (s) => '<span data-no-i18n>' + esc(s) + "</span>", rxRep = (n) => n + moT(" riset", n === 1 ? " report" : " reports");
   function rxSync() {
@@ -11543,6 +11642,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     });
   }
   $("view-report").addEventListener("click", (e) => {
+    const nw = e.target.closest(".rh-old [data-open]"); if (nw) { openReport(nw.dataset.open); return; }
     const d = e.target.closest("[data-dlmenu]"); if (d) { openDl(d.dataset.dlmenu); return; }
     if (e.target.closest("[data-close-rep]")) { openId = null; setView("research"); setTimeout(() => window.scrollTo(0, rx.y || 0), 50); }
   });
