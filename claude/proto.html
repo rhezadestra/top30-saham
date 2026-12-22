@@ -2912,6 +2912,28 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
 .op-r3-ov { position: fixed; inset: 0; z-index: 2000; background: #10161d; overflow: hidden; }
 .op-radar-svg.op-r3-full { width: 100%; height: 100%; justify-content: flex-start; padding: 16px; overflow: auto; }
 body.op-r3-lock { overflow: hidden; }
+.op-r4 { width: 100%; min-width: 0; }
+.op-r4-head { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px; margin-bottom: 8px; }
+.op-r4 .op-r3-ctl { position: static; flex-direction: row; gap: 4px; } .op-r4 .op-r3-ctl button { width: 34px; height: 36px; background: transparent; }
+.op-r4-side { margin-top: 18px; } .op-r4-side .op-r3-card { max-width: none; } .op-r3-card { scroll-margin: 90px 0 110px; }
+.op-r4-t b { display: block; font-size: 19px; line-height: 1.25; } .op-r4-t span { font-size: 13px; color: var(--dim); } .op-r4 em, .op-r4-info em { font-style: normal; font-weight: 700; }
+.op-r4-seg { grid-column: 1 / -1; display: flex; gap: 2px; padding: 3px; border-radius: 99px; border: 1px solid var(--line); background: rgba(21,30,42,.82); }
+.op-r4-seg button { flex: 1; min-height: 38px; padding: 0 15px; border: 0; border-radius: 99px; background: transparent; color: var(--dim); font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; transition: background .25s, color .25s; }
+.op-r4-seg button[aria-pressed="true"] { background: var(--teal); color: #10161d; }
+.op-r4-tl { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 18px; background: rgba(21,30,42,.72); }
+.op-r4-tl .op-play { flex: none; } .op-r4-tl > div { flex: 1; min-width: 0; display: flex; }
+.op-r4-d { flex: 1; min-width: 0; min-height: 52px; padding: 5px 0; border: 0; border-radius: 12px; background: transparent; color: var(--dim); font: 600 12px/1.2 inherit; font-family: inherit; cursor: pointer; transition: background .2s, color .2s, opacity .3s; }
+.op-r4-d span { display: flex; height: 27px; align-items: flex-end; justify-content: center; margin-bottom: 4px; } .op-r4-d i { width: 9px; border-radius: 4px; }
+.op-r4-d:hover { background: rgba(255,255,255,.05); } .op-r4-d[aria-pressed="true"] { background: rgba(104,173,177,.24); color: var(--fg); } .op-r4-d.off { opacity: .3; }
+.op-r4 button:focus-visible, .op-r4-side button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.op-r4-info { margin-top: 12px; } .op-r4-info p { margin: 6px 0; font-size: 13px; color: var(--dim); } .op-r4-info p.op-eyebrow { margin: 14px 0 2px; color: var(--blue); }
+.op-r4-split { display: flex; gap: 3px; height: 7px; } .op-r4-split i { border-radius: 7px; }
+.op-r4-k { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .op-r4-k button { text-align: left; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); color: var(--fg); font: inherit; cursor: pointer; } .op-r4-k button:hover { border-color: rgba(99,161,211,.45); }
+.op-r4-k small { display: block; font-size: 12px; color: var(--dim); } .op-r4-k b { display: block; margin: 3px 0; font-size: 16px; line-height: 1.3; }
+.op-r4-row { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.op-r4-row i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 12px; color: #10161d; } .op-r4-row span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; } .op-r4-row b { font-family: var(--mono); font-size: 12.5px; }
+.op-r4-acc { font-size: 12.5px; color: var(--blue); overflow-wrap: anywhere; }
+.op-r4-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; } .op-r4-foot span { display: flex; align-items: center; gap: 8px; font-size: 12.5px; white-space: nowrap; } .op-r4-foot button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.03); color: var(--fg); font-size: 19px; cursor: pointer; }
 .op-r3-hint { margin: 6px 0 0; font-size: 12px; color: var(--dim); text-align: center; }
 .op-rlist { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .op-ritem { display: grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 6px; align-items: center; text-align: left; border: 1px solid var(--line); background: rgba(255,255,255,.02); color: var(--fg); border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; transition: transform .2s, background .2s, border-color .2s; }
@@ -9606,10 +9628,10 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         '<div class="op-orbit-grid"><div style="min-width:0"><div class="op-orbit-svg" id="op-orbit-svg"><span class="op-sk" style="height:360px"></span></div><div id="op-scrub"></div></div>' +
         '<aside class="op-panel" id="op-panel" aria-live="polite">' + SKL("40%") + '<span class="op-sk" style="height:22px;margin:10px 0"></span>' + SKL("100%") + "</aside></div></section>" +
       '<section class="op-card op-space op-r" id="op-radar" style="--i:4" aria-labelledby="op-radar-h">' +
-        '<div class="op-head"><div><p class="op-eyebrow">' + T("Radar cuitan", "Post radar") + '</p><h2 class="op-h2" id="op-radar-h">' + T("Setiap pilar satu cuitan", "Every pillar is one post") + '</h2></div></div>' +
-        '<p class="op-note">' + T("Satu sektor untuk tiap tema. Makin dekat ke pusat, makin tinggi interaksi cuitan itu (suka + repost + balasan, skala logaritmik), dan pilarnya makin tinggi. Warna mengikuti nada. Titik menyala saat dilewati sapuan radar. Arahkan kursor untuk ringkasannya, klik untuk memilih temanya di peta orbit. Bila satu hari dipilih di garis waktu, cuitan hari lain diredupkan.",
-          "One sector per theme. The closer to the center, the higher the post's interactions (likes + reposts + replies, log scale), and the taller its pillar. Color follows the tone. Dots light up as the radar sweep passes. Hover for the summary, click to select its theme on the orbit map. When a day is picked on the timeline, posts from other days are dimmed.") + '</p>' +
-        '<div class="op-radar-grid"><div class="op-radar-svg" id="op-radar-svg"><span class="op-sk" style="height:320px;width:100%"></span></div><div><div class="op-rlist" id="op-rlist"></div><div class="op-legend" id="op-legend" hidden><span class="g"></span><span>' + T("menekan → optimis", "bearish → optimistic") + '</span><span>' + T("batang = porsi interaksi", "bar = share of interactions") + '</span><span>' + T("cincin putus-putus = 3 cuitan teratas", "dashed ring = top 3 posts") + '</span></div></div></div></section>' +
+        '<div class="op-head"><div><p class="op-eyebrow">' + T("Radar cuitan", "Post radar") + '</p><h2 class="op-h2" id="op-radar-h">' + T("Menara 4D: satu lapisan, satu hari", "4D tower: one layer, one day") + '</h2></div></div>' +
+        '<p class="op-note">' + T("Ruang 3D ditambah waktu. Tiap lapisan radar adalah satu hari, dari yang terlama di bawah sampai yang terbaru di atas. Satu sektor untuk tiap tema; makin dekat ke pusat dan makin besar titiknya, makin tinggi interaksi cuitan itu (suka + repost + balasan). Warna mengikuti nada. Garis tegak menghubungkan tema yang sama dari hari ke hari. Hari dengan sedikit cuitan perlu dibaca hati-hati.",
+          "3D space plus time. Each radar layer is one day, oldest at the bottom and newest on top. One sector per theme; the closer to the center and the larger the dot, the higher the post's interactions (likes + reposts + replies). Color follows the tone. Vertical lines link the same theme from day to day. Read days with few posts with care.") + '</p>' +
+        '<div class="op-radar-grid"><div class="op-radar-svg" id="op-radar-svg"><span class="op-sk" style="height:320px;width:100%"></span></div><div><div class="op-rlist" id="op-rlist"></div><div class="op-legend" id="op-legend" hidden><span class="g"></span><span>' + T("menekan → optimis", "bearish → optimistic") + '</span><span>' + T("batang = porsi interaksi", "bar = share of interactions") + '</span><span>' + T("garis tegak = tema antarhari", "vertical line = theme across days") + '</span></div><div class="op-r4-side" id="op-r4-side"></div></div></div></section>' +
       sec("op-nada", 5, T("Nada per tema", "Tone by theme"), T("Nada cuitan per tema", "Post tone by theme"),
         T("Batang: rata-rata nada ditimbang interaksi, dari −1 (menekan) sampai +1 (optimis). Garis tipis: rata-rata tanpa bobot, agar terlihat bila satu cuitan viral mendominasi. Angka dalam kurung adalah jumlah cuitan yang dicatat. ID = Indonesia.",
           "Bars: interaction-weighted average tone, from −1 (bearish) to +1 (optimistic). Thin line: unweighted average, so you can see when one viral post dominates. The number in brackets is how many posts were recorded. ID = Indonesia."), '<div class="op-chart" id="op-nada-c">' + SKL("100%") + "</div>") +
@@ -9860,6 +9882,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   // ---------- Scrubber garis waktu ----------
   let playT = null, scrubSync = () => {};
   function stopPlay() { clearTimeout(playT); playT = null; }
+  const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>';
   function renderScrub() {
     const host = document.getElementById("op-scrub");
     const maxN = d3.max(D.day_summary, (d) => d.n) || 1;
@@ -9867,7 +9890,6 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       '<button class="op-week" type="button" aria-pressed="true">' + T("Sepekan", "Week") + '</button><div class="op-track" role="group" aria-label="' + T("Pilih hari", "Pick a day") + '"><span class="op-prog"></span>' +
       D.day_summary.map((d) => { const sz = 9 + Math.sqrt(d.n) * 2.6; return '<button class="op-day" type="button" data-d="' + d.date + '" aria-pressed="false" title="' + esc(fLong(d.date) + " · " + d.n + T(" cuitan · nada ", " posts · tone ") + fSent(d.tone_all)) + '"><span class="op-dd"><i style="width:' + sz.toFixed(1) + "px;height:" + sz.toFixed(1) + "px;background:" + (d.n ? toneColor(d.tone_all) : "#5a6575") + '"></i></span>' + esc(fTick(d.date)) + "</button>"; }).join("") + "</div></div>";
     const play = host.querySelector(".op-play"), week = host.querySelector(".op-week"), track = host.querySelector(".op-track"), prog = host.querySelector(".op-prog");
-    const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>';
     const step = () => {
       const i = D.dates.indexOf(ST.day);
       if (i + 1 >= D.dates.length) { stopPlay(); setST({ playing: false, day: null }); return; }
@@ -9915,7 +9937,6 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   }
 
   // ---------- Radar ----------
-  function hashId(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 10007; return h / 10007; }
   let radarEsc = null, radarHome = null, radarOv = null;
   // Layar penuh: host dipindah ke lapisan di body (elemen fixed di dalam kartu terpotong oleh efek kartu).
   function toggleFull() {
@@ -9930,152 +9951,234 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     }
     renderRadar();
   }
+  // Menara 4D: tiap hari satu lapisan radar, ditumpuk menurut waktu. Mode: week (menara), day (satu lapisan terbuka), theme (satu tema menembus semua hari).
+  const RV = { mode: "week", day: null, sel: null, seen: false }; let radarGo = null;
   function renderRadar() {
     const host = document.getElementById("op-radar-svg"); host.innerHTML = "";
-    const full = host.classList.contains("op-r3-full"), W = full ? Math.max(300, Math.min(innerWidth - 32, (innerHeight - 150) / 0.86, 1100)) : Math.max(280, Math.min(640, host.clientWidth || 560)), H = Math.round(W * 0.86), DPR = Math.min(2, window.devicePixelRatio || 1);
-    const N = D.topics.length, SEC = 360 / N, RR = W * 0.36, CX = W / 2, CY = H * 0.5, rad = (d) => d * Math.PI / 180;
-    const cv = document.createElement("canvas"); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    cv.style.cssText = "width:" + W + "px;height:" + H + "px;max-width:100%;touch-action:pan-y;cursor:grab;display:block";
-    cv.tabIndex = 0; cv.setAttribute("role", "img");
-    cv.setAttribute("aria-label", T("Radar cuitan 3D: ", "3D post radar: ") + D.P.length + T(" cuitan dalam ", " posts across ") + N + T(" tema. Seret atau tombol panah untuk memutar, + dan - untuk zoom, PageUp/PageDown untuk berpindah cuitan.", " themes. Drag or arrow keys to rotate, + and - to zoom, PageUp/PageDown to move between posts."));
-    const hint = document.createElement("p"); hint.className = "op-r3-hint"; hint.textContent = T("Seret untuk memutar · Shift+seret atau dua jari untuk menggeser · cubit/Ctrl+roda untuk zoom · klik pilar untuk melihat cuitannya", "Drag to rotate · Shift+drag or two fingers to pan · pinch/Ctrl+wheel to zoom · click a pillar to read the post");
-    const wrap = document.createElement("div"); wrap.className = "op-r3-wrap"; wrap.style.width = W + "px";
-    const bt = (id, ic, lb) => '<button type="button" data-z="' + id + '" aria-label="' + lb + '" title="' + lb + '">' + ic + "</button>";
-    const ctl = document.createElement("div"); ctl.className = "op-r3-ctl";
-    ctl.innerHTML = bt("in", "+", T("Perbesar", "Zoom in")) + bt("out", "−", T("Perkecil", "Zoom out")) + bt("reset", "⟲", T("Setel ulang tampilan", "Reset view")) + bt("full", full ? "✕" : "⛶", full ? T("Tutup layar penuh", "Exit full screen") : T("Layar penuh", "Full screen"));
-    const card = document.createElement("div"); card.className = "op-r3-card"; card.hidden = true;
-    wrap.appendChild(cv); wrap.appendChild(ctl); host.appendChild(wrap); host.appendChild(hint); host.appendChild(card);
-    const c = cv.getContext("2d");
-    // ---- data: setiap cuitan = pilar; tinggi = interaksi, jarak dari pusat = peringkat, warna = nada ----
-    const n = D.P.length, engMax = d3.max(D.P, (p) => p.engagement) || 1;
-    const top3 = new Set(D.P.slice().sort((a, b) => b.engagement - a.engagement).slice(0, 3).map((p) => p.id));
-    const B = D.P.map((p, idx) => {
-      const i = D.topics.indexOf(p.topic), h = hashId(p.id), rk = D.rank.get(p.id);
-      const a = ((i * SEC + SEC / 2 + (h - 0.5) * (SEC - 14)) % 360 + 360) % 360;
-      const e = Math.log(p.engagement + 1) / Math.log(engMax + 1), r = 0.07 + 0.9 * Math.pow(1 - e, 0.9);
-      return { p, a, r, x: r * Math.sin(rad(a)), y: -r * Math.cos(rad(a)), hgt: 0.06 + 0.5 * e, rk, core: 2.4 + 4 * e, col: toneColor(p.tone), top: top3.has(p.id), idx, lit: 0, ring: -1, sx: 0, sy: 0, d: 0 };
+    const full = host.classList.contains("op-r3-full"), n = D.dates.length, N = D.topics.length; if (!n || !N) return;
+    const W = Math.round(full ? Math.max(290, Math.min(innerWidth - 32, 900)) : Math.max(280, Math.min(640, host.clientWidth || 560))), DPR = Math.min(2.5, window.devicePixelRatio || 1);
+    const H = Math.round(full ? Math.max(340, Math.min(innerHeight - 330, 860)) : Math.max(410, Math.min(560, W * 1.24)));
+    const S = 360 / N, rad = (d) => d * Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k, ACC = "#68adb1", LT = "#bff3ee";
+    const LAB = 62, R0 = Math.min((W - LAB - 46) / 2, H * 0.31), CXW = LAB + (W - LAB) / 2, TOP = 34;
+    // ---- data ----
+    const engMax = d3.max(D.P, (p) => p.engagement) || 1, e01 = (p) => Math.log(p.engagement + 1) / Math.log(engMax + 1);
+    const byE = (a, b) => b.p.engagement - a.p.engagement, all = [];
+    const LY = D.dates.map((d, i) => {
+      const o = D.P.filter((p) => p.posted === d).map((p) => ({ p, day: i, i: D.topics.indexOf(p.topic), e: e01(p) })).sort(byE);
+      D.topics.forEach((_, k) => { const g = o.filter((q) => q.i === k); g.forEach((q, j) => { q.a = k * S + S * (j + 1) / (g.length + 1); }); });
+      o.forEach((q, j) => { q.r = 0.16 + 0.78 * Math.pow(1 - q.e, 0.62); q.rw = o.length > 1 ? 0.24 + 0.66 * Math.pow(j / (o.length - 1), 0.8) : 0.45; q.rk = j; all.push(q); });
+      o.forEach((q) => { q.aw = q.a; });
+      for (let z = 0; z < 160; z++) for (let u = 0; u < o.length; u++) for (let v = u + 1; v < o.length; v++) { const A = o[u], B = o[v], x = B.rw * Math.sin(rad(B.aw)) - A.rw * Math.sin(rad(A.aw)), y = B.rw * Math.cos(rad(B.aw)) - A.rw * Math.cos(rad(A.aw)); if (Math.hypot(x, y) > 0.19) continue;
+        const sg = ((B.aw - A.aw + 540) % 360) - 180 >= 0 ? 1 : -1, w = (q, k) => { q.aw = clamp(q.aw + k * 0.9, q.i * S + 5, (q.i + 1) * S - 5); }; w(A, -sg); w(B, sg); B.rw = Math.min(0.93, B.rw + 0.004); }
+      const s = D.day_summary[i]; return { d, i, posts: o, tone: s.tone_all, inter: s.interactions, st: null, v: 1 };
     });
-    const tCol = D.topics.map((t) => toneColor(D.byTopic.get(t).tone_w));
-    // ---- kamera ----
-    const cam = { zoom: 1, px: 0, py: 0, yaw: -18, tilt: 58, vy: 0, intro: still0() ? 1 : 0, idle: 0 };
-    let sw = 0, hov = null, drag = null, t = 0, selB = null; const pts = new Map(); let pin = null;
-    function prj(x, y, z) { // x,y pada bidang (satuan RR), z ke atas
-      const cy = Math.cos(rad(cam.yaw)), sy = Math.sin(rad(cam.yaw)), tl = rad(cam.tilt * (0.25 + 0.75 * ease(cam.intro)));
-      const X = x * cy - y * sy, Y = x * sy + y * cy, sc = Y * Math.cos(tl) - z * Math.sin(tl), dp = Y * Math.sin(tl) + z * Math.cos(tl), f = 3.2 / (3.2 - dp);
-      return [CX + cam.px + X * RR * cam.zoom * f, CY + cam.py + sc * RR * cam.zoom * f, dp, f];
+    all.sort(byE);
+    const td = (k, i) => D.theme_day.get(D.topics[k] + "|" + D.dates[i]), col = (v) => v == null ? "#8d9aab" : toneColor(v), tCol = D.topics.map((t) => toneColor(D.byTopic.get(t).tone_w));
+    const segMax = d3.max(D.topics, (_, k) => d3.max(d3.range(1, n), (i) => ((td(k, i - 1) || {}).interactions || 0) + ((td(k, i) || {}).interactions || 0))) || 1;
+    const tip4 = (d) => fTick(d), dayIdx = (d) => D.dates.indexOf(d);
+    // ---- elemen ----
+    const bt = (id, ic, lb) => '<button type="button" data-z="' + id + '" aria-label="' + lb + '" title="' + lb + '">' + ic + "</button>";
+    const box = document.createElement("div"); box.className = "op-r4"; box.style.maxWidth = W + "px";
+    box.innerHTML = '<div class="op-r4-head"><div class="op-r4-t" aria-live="polite"><b></b><span></span></div><div class="op-r3-ctl">' + bt("in", "+", T("Perbesar", "Zoom in")) + bt("out", "−", T("Perkecil", "Zoom out")) + bt("reset", "⟲", T("Setel ulang tampilan", "Reset view")) + bt("full", full ? "✕" : "⛶", full ? T("Tutup layar penuh", "Exit full screen") : T("Layar penuh", "Full screen")) + '</div><div class="op-r4-seg" role="group" aria-label="' + T("Mode radar", "Radar mode") + '">' +
+      [["week", T("Minggu", "Week")], ["day", T("Hari", "Day")], ["theme", T("Tema", "Theme")]].map((m) => '<button type="button" data-m="' + m[0] + '">' + m[1] + "</button>").join("") + '</div></div>' +
+      '<div class="op-r3-wrap" style="width:' + W + 'px"><canvas tabindex="0" role="img"></canvas></div>' +
+      '<div class="op-r4-tl"><button class="op-play" type="button"></button><div>' + LY.map((l) => '<button type="button" class="op-r4-d" data-d="' + l.d + '" title="' + esc(fDay(l.d) + " · " + l.posts.length + T(" cuitan", " posts")) + '"><span><i style="height:' + Math.max(4, 26 * l.inter / (d3.max(LY, (x) => x.inter) || 1)).toFixed(1) + "px;background:" + col(l.tone) + '"></i></span>' + +l.d.slice(8) + "</button>").join("") + "</div></div>" +
+      '<p class="op-r3-hint"></p><div class="op-r3-card" hidden></div><div class="op-r4-info"></div>';
+    host.appendChild(box);
+    const $ = (s) => box.querySelector(s), cv = $("canvas"), wrap = $(".op-r3-wrap"), card = $(".op-r3-card"), info = $(".op-r4-info"), play = $(".op-play"), hint = $(".op-r3-hint");
+    const side = document.getElementById("op-r4-side"); if (side) { side.innerHTML = ""; const rl = document.getElementById("op-rlist"); if (!full && rl && rl.getBoundingClientRect().left > host.getBoundingClientRect().right - 4) { side.appendChild(card); side.appendChild(info); } }
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.cssText = "width:" + W + "px;height:" + H + "px;max-width:100%;touch-action:" + (full ? "none" : "pan-y") + ";cursor:grab;display:block";
+    cv.setAttribute("aria-label", T("Menara radar 4D: ", "4D radar tower: ") + D.P.length + T(" cuitan dalam ", " posts across ") + n + T(" hari dan ", " days and ") + N + T(" tema. Panah kiri/kanan memutar, atas/bawah memiringkan, + dan - zoom, PageUp/PageDown berpindah cuitan.", " themes. Left/right arrows rotate, up/down tilt, + and - zoom, PageUp/PageDown move between posts."));
+    const c = cv.getContext("2d"), FF = getComputedStyle(box).fontFamily || "sans-serif";
+    // bola bercahaya digambar sekali per nada
+    const spr = {}; [-1, 0, 1].forEach((v) => { const q = document.createElement("canvas"); q.width = q.height = 192; const g = q.getContext("2d"), k = toneColor(v), dk = d3.interpolateRgb(k, "#10161d")(0.5);
+      let G = g.createRadialGradient(96, 96, 0, 96, 96, 96); const rc = d3.rgb(k); G.addColorStop(0, `rgba(${rc.r},${rc.g},${rc.b},.62)`); G.addColorStop(1, `rgba(${rc.r},${rc.g},${rc.b},0)`); g.fillStyle = G; g.fillRect(0, 0, 192, 192);
+      G = g.createRadialGradient(83, 81, 2, 96, 96, 36); G.addColorStop(0, "#ffffff"); G.addColorStop(0.32, k); G.addColorStop(1, dk); g.fillStyle = G; g.beginPath(); g.arc(96, 96, 36, 0, 6.2832); g.fill(); spr[v] = q; });
+    const icoP = D.topics.map((t) => new Path2D(icon(t)));
+    // ---- keadaan tampilan ----
+    let mode = RV.mode, fd = dayIdx(RV.day); if (fd < 0) fd = LY.reduce((b, l) => l.inter > LY[b].inter ? l.i : b, 0);
+    let selB = all.find((q) => q.p.id === RV.sel) || null, hov = null, hovL = -1, drag = null, pin = null, pd = n - 1, playT = null, t = 0, sw = 200, th = mode === "day" ? 0 : 1; const pts = new Map();
+    const cam = { zoom: 1, px: 0, py: 0, yaw: 14, yawT: null, tl: 0.27, vy: 0, idle: 0 };
+    const kT = () => Math.max(0, D.topics.indexOf(ST.topic));
+    function target(i) {
+      if (mode === "day") {
+        const np = fd, nf = n - 1 - fd, gs = 11, up = nf ? nf * gs + 14 : 0, dn = np ? np * gs + 14 : 0, R = Math.min(W / 2 - 34, H * 0.4), room = (H - up - dn - 74) / 2, tl = clamp(Math.min(room / R, 0.84) * (cam.tl / 0.27), 0.3, room / R), cy = up + 40 + R * tl;
+        if (i === fd) return { cx: W / 2, cy, R, tl, a: 1, f: 1 };
+        const k = Math.abs(i - fd), r = R * (0.8 - k * 0.07);
+        return i > fd ? { cx: W / 2, cy: up + 10 - k * gs, R: r, tl: 0.15, a: 0.6 - k * 0.07, f: 0 } : { cx: W / 2, cy: cy + R * tl + 30 + k * gs, R: r, tl: 0.15, a: 0.6 - k * 0.07, f: 0 };
+      }
+      const co = Math.sqrt(1 - cam.tl * cam.tl) / Math.sqrt(1 - 0.27 * 0.27), span = H - TOP - 26 - 2 * R0 * 0.27, gap = n > 1 ? Math.min(span / (n - 1), R0 * 0.62) * co : 0;
+      const mid = TOP + R0 * 0.27 + span / 2, dim = mode === "week" && ST.day && LY[i].d !== ST.day;
+      return { cx: CXW, cy: mid + ((n - 1) / 2 - i) * gap, R: R0, tl: cam.tl, a: dim ? 0.35 : 0.74 + 0.26 * (n > 1 ? i / (n - 1) : 1), f: 0 };
     }
-    const ease = (v) => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
-    function ellipse(r, z, fill, stroke, lw, a) { c.beginPath(); for (let k = 0; k <= 72; k++) { const q = prj(r * Math.sin(k / 72 * 6.2832), -r * Math.cos(k / 72 * 6.2832), z || 0); k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }
-      c.globalAlpha = a; if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } }
-    function wedge(a0, a1, r, z) { c.beginPath(); const o = prj(0, 0, z); c.moveTo(o[0], o[1]); for (let k = 0; k <= 16; k++) { const a = rad(a0 + (a1 - a0) * k / 16), q = prj(r * Math.sin(a), -r * Math.cos(a), z); c.lineTo(q[0], q[1]); } c.closePath(); }
-    function draw(still) {
-      c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H); c.globalCompositeOperation = "source-over";
-      const k0 = ease(cam.intro), sel = D.topics.indexOf(ST.topic);
-      // cahaya di bawah piringan
-      const g = c.createRadialGradient(CX, CY + RR * 0.15, 0, CX, CY + RR * 0.15, RR * 1.3); g.addColorStop(0, "rgba(104,173,177,.20)"); g.addColorStop(1, "rgba(104,173,177,0)"); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
-      // ketebalan piringan (sisi) + permukaan
-      for (let z = -0.05; z < 0; z += 0.01) ellipse(1.04, z, null, "#68adb1", 1, 0.08);
-      ellipse(1.04, 0, "rgba(16,22,29,.85)", "#68adb1", 1.6, 1);
-      // sektor tema berwarna nada; yang dipilih terangkat
-      D.topics.forEach((tp, i) => { const lift = i === sel ? 0.035 : 0; wedge(i * SEC, (i + 1) * SEC, 1, lift); c.globalAlpha = i === sel ? 0.30 : 0.07 + (hov && hov.p.topic === tp ? 0.08 : 0); c.fillStyle = tCol[i]; c.fill(); if (i === sel) { c.globalAlpha = 0.9; c.strokeStyle = tCol[i]; c.lineWidth = 1.4; c.stroke(); } });
-      [0.25, 0.5, 0.75, 1].forEach((f) => ellipse(f, 0.001, null, "#68adb1", f === 1 ? 1.4 : 1, f === 1 ? 0.6 : 0.24));
-      c.globalAlpha = 0.25; c.strokeStyle = "#68adb1"; c.lineWidth = 1; c.beginPath(); for (let i = 0; i < N; i++) { const o = prj(0, 0, 0), q = prj(Math.sin(rad(i * SEC)), -Math.cos(rad(i * SEC)), 0); c.moveTo(o[0], o[1]); c.lineTo(q[0], q[1]); } c.stroke();
-      // tanda derajat di tepi
-      c.beginPath(); for (let a = 0; a < 360; a += 5) { const L = a % 30 ? 1.025 : 1.05, p1 = prj(Math.sin(rad(a)), -Math.cos(rad(a)), 0), p2 = prj(L * Math.sin(rad(a)), -L * Math.cos(rad(a)), 0); c.moveTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); } c.globalAlpha = 0.5; c.stroke();
-      // sapuan radar
-      if (!still) { c.globalCompositeOperation = "lighter"; for (let k = 0; k < 14; k++) { wedge(sw - (k + 1) * 4, sw - k * 4, 1, 0.002); c.globalAlpha = 0.28 * Math.pow(1 - k / 14, 1.7) * k0; c.fillStyle = "#68adb1"; c.fill(); }
-        const e = prj(Math.sin(rad(sw)), -Math.cos(rad(sw)), 0.002), o = prj(0, 0, 0.002); c.globalAlpha = 0.95 * k0; c.strokeStyle = "#bff3ee"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(o[0], o[1]); c.lineTo(e[0], e[1]); c.stroke(); c.globalCompositeOperation = "source-over"; }
-      // gelombang di lantai saat titik tersapu
-      c.globalCompositeOperation = "lighter";
-      B.forEach((b) => { if (b.ring < 0) return; const k = b.ring, R = 0.015 + k * 0.09; c.beginPath(); for (let s = 0; s <= 24; s++) { const q = prj(b.x + R * Math.sin(s / 24 * 6.2832), b.y - R * Math.cos(s / 24 * 6.2832), 0.003); s ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.globalAlpha = 0.7 * (1 - k); c.strokeStyle = b.col; c.lineWidth = 1.3; c.stroke(); });
-      c.globalCompositeOperation = "source-over";
-      // pilar, diurutkan dari belakang ke depan
-      B.forEach((b) => { const q = prj(b.x, b.y, 0); b.d = q[2]; });
-      B.slice().sort((u, v) => u.d - v.d).forEach((b) => {
-        const off = ST.day && b.p.posted !== ST.day, selT = b.p.topic === ST.topic, rise = still0() ? 1 : ease((cam.intro * 1.6) - b.idx * (0.6 / B.length));
-        if (rise <= 0) return;
-        const z = b.hgt * rise * (selT ? 1.12 : 1), base = prj(b.x, b.y, 0), top = prj(b.x, b.y, z);
-        let a = off ? 0.14 : (ST.topic && !selT ? 0.45 : 0.75); a = Math.min(1, a + b.lit * 0.5); if (hov === b) a = 1;
-        b.sx = top[0]; b.sy = top[1];
-        // bayangan + batang
-        c.globalAlpha = a * 0.35; c.fillStyle = b.col; c.beginPath(); c.ellipse(base[0], base[1], 3.2 * base[3], 1.4 * base[3], 0, 0, 6.2832); c.fill();
-        const lg = c.createLinearGradient(base[0], base[1], top[0], top[1]); lg.addColorStop(0, b.col); lg.addColorStop(1, "#ffffff");
-        c.globalAlpha = a * 0.75; c.strokeStyle = lg; c.lineWidth = (hov === b ? 3 : 1.8) * top[3]; c.beginPath(); c.moveTo(base[0], base[1]); c.lineTo(top[0], top[1]); c.stroke();
-        // kepala bercahaya
-        const R = b.core * top[3] * (hov === b ? 1.5 : 1) * (1 + b.lit * 0.35);
-        c.globalCompositeOperation = "lighter"; const hg = c.createRadialGradient(top[0], top[1], 0, top[0], top[1], R * 3); hg.addColorStop(0, b.col); hg.addColorStop(1, "rgba(0,0,0,0)");
-        c.globalAlpha = a * (0.45 + b.lit * 0.5); c.fillStyle = hg; c.beginPath(); c.arc(top[0], top[1], R * 3, 0, 6.2832); c.fill(); c.globalCompositeOperation = "source-over";
-        c.globalAlpha = a; c.fillStyle = b.col; c.beginPath(); c.arc(top[0], top[1], R, 0, 6.2832); c.fill();
-        c.globalAlpha = a * 0.9; c.fillStyle = "#ffffff"; c.beginPath(); c.arc(top[0] - R * 0.3, top[1] - R * 0.3, R * 0.35, 0, 6.2832); c.fill();
-        if (selB === b) { c.save(); c.globalAlpha = 1; c.strokeStyle = "#ffffff"; c.lineWidth = 2; c.beginPath(); c.arc(top[0], top[1], R + 7 + 1.5 * Math.sin(t / 220), 0, 6.2832); c.stroke(); c.restore(); }
-        if (b.top) { c.save(); c.globalAlpha = a * 0.9; c.strokeStyle = "#ffffff"; c.lineWidth = 1; c.setLineDash([2, 3]); c.lineDashOffset = -t / 60; c.beginPath(); c.ellipse(top[0], top[1], R + 5, (R + 5) * 0.55, 0, 0, 6.2832); c.stroke(); c.restore(); }
+    const KEYS = ["cx", "cy", "R", "tl", "a", "f"];
+    function advance(dt, snap) { const k = snap ? 1 : 1 - Math.exp(-dt / 150);
+      LY.forEach((l) => { const g = target(l.i); if (!l.st) l.st = { ...g }; KEYS.forEach((q) => { l.st[q] += (g[q] - l.st[q]) * k; }); const v = l.i <= pd ? 1 : 0; l.v = snap ? v : l.v + (v - l.v) * (1 - Math.exp(-dt / 190)); });
+      th += ((mode === "day" ? 0 : 1) - th) * k; }
+    const pr = (L, a, r) => { const q = rad(a + cam.yaw), y = -Math.cos(q) * r; return [L.cx + Math.sin(q) * r * L.R, L.y + y * L.R * L.tl, y]; };
+    const ell = (L, r) => { c.beginPath(); c.ellipse(L.cx, L.y, L.R * r, L.R * L.tl * r, 0, 0, 6.2832); };
+    const wedge = (L, a0, a1, r) => { c.beginPath(); c.moveTo(L.cx, L.y); for (let k = 0; k <= 8; k++) { const q = pr(L, a0 + (a1 - a0) * k / 8, r); c.lineTo(q[0], q[1]); } c.closePath(); };
+    const txt = (s, x, y, f, k, al) => { c.font = f + " " + FF; c.fillStyle = k; c.textAlign = al || "left"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+    const ico = (k, x, y, s, a, on) => { c.save(); c.globalAlpha = a; c.beginPath(); c.arc(x, y, s, 0, 6.2832); c.fillStyle = on ? "rgba(26,37,51,.98)" : "rgba(16,22,29,.94)"; c.fill(); c.strokeStyle = tCol[k]; c.lineWidth = on ? 2 : 1; c.stroke(); const z = s * 1.2 / 24; c.translate(x - s * 0.6, y - s * 0.6); c.scale(z, z); c.lineWidth = 2.1; c.lineCap = c.lineJoin = "round"; c.stroke(icoP[k]); c.restore(); };
+    let icons = [];
+    function drawDisc(l, al, still) {
+      const L = l.st, sel = mode === "theme" ? kT() : -1, big = L.f > 0.5, rk = col(l.tone);
+      c.globalAlpha = al * 0.9; const g = c.createRadialGradient(L.cx, L.y, 0, L.cx, L.y, L.R); g.addColorStop(0, "rgba(104,173,177,.30)"); g.addColorStop(1, "rgba(26,37,51,.42)"); ell(L, 1); c.fillStyle = g; c.fill();
+      c.globalAlpha = al * 0.35; ell({ ...L, y: L.y + 4 }, 1); c.strokeStyle = rk; c.lineWidth = 1; c.stroke();
+      if (sel >= 0) { const x = td(sel, l.i); wedge(L, sel * S, (sel + 1) * S, 1); c.globalAlpha = al * (x ? 0.42 : 0.1); c.fillStyle = col(x && x.tone_w); c.fill(); }
+      c.globalAlpha = al * 0.24; c.strokeStyle = ACC; c.lineWidth = 0.8; c.beginPath(); for (let k = 0; k < N; k++) { const q = pr(L, k * S, 1); c.moveTo(L.cx, L.y); c.lineTo(q[0], q[1]); } c.stroke();
+      c.setLineDash([2, 4]); [0.36, 0.68].forEach((r) => { ell(L, r); c.stroke(); }); c.setLineDash([]);
+      if (!still && (big || mode !== "day")) { c.globalCompositeOperation = "lighter"; const m = big ? 16 : 7, w = big ? 3 : 5; for (let k = 0; k < m; k++) { wedge(L, sw - (k + 1) * w, sw - k * w, 1); c.globalAlpha = al * (big ? 0.26 : 0.17) * Math.pow(1 - k / m, 1.6); c.fillStyle = ACC; c.fill(); }
+        const e = pr(L, sw, 1); c.globalAlpha = al * (big ? 0.95 : 0.4); c.strokeStyle = LT; c.lineWidth = big ? 1.6 : 0.9; c.beginPath(); c.moveTo(L.cx, L.y); c.lineTo(e[0], e[1]); c.stroke(); c.globalCompositeOperation = "source-over"; }
+      const hot = hovL === l.i ? 1.5 : 1; ell(L, 1); c.strokeStyle = rk; [[9, 0.07], [5, 0.15], [1.7, 1]].forEach((q) => { c.globalAlpha = Math.min(1, al * q[1] * (q[1] < 1 ? hot * 1.2 : 1)); c.lineWidth = q[0] * (big ? 1.4 : 1) * (q[1] === 1 ? hot : 1); c.stroke(); });
+    }
+    function drawPosts(l, al, still) {
+      const L = l.st, sel = mode === "theme" ? kT() : -1, k0 = L.R / 124, ghost = mode === "day" && l.i !== fd, bk = d3.easeBackOut(clamp(l.v, 0, 1));
+      l.posts.forEach((q) => { const b = pr(L, mix(q.a, q.aw, L.f), mix(q.r, q.rw, L.f)); q.b = b; }); 
+      l.posts.slice().sort((u, v) => u.b[1] - v.b[1]).forEach((q) => {
+        const on = sel < 0 || q.i === sel, dl = ((sw - q.a) % 360 + 360) % 360, lit = still ? 0 : Math.exp(-dl / 34), hv = hov === q;
+        const h = mix(10, 25, L.f) * k0 * (0.35 + 0.9 * q.e * q.e) * bk, r = Math.max(0, mix(1.15, 1.6, L.f) * k0 * (2.1 + 4.4 * Math.pow(q.e, 2.4)) * bk * (hv ? 1.35 : 1) * (1 + lit * 0.22)), A = al * (ghost ? 0.4 : on ? 1 : 0.13), x = q.b[0], y = q.b[1], k = toneColor(q.p.tone);
+        q.X = x; q.Y = y - h; q.R = r; q.on = !ghost && on && l.v > 0.6;
+        if (r <= 0) return;
+        if (lit > 0.05 && on && !ghost) { c.globalAlpha = A * lit * 0.7; c.strokeStyle = k; c.lineWidth = 1.2; const rr = r * (1 + (1 - lit) * 3.2); c.beginPath(); c.ellipse(x, y, rr, rr * L.tl, 0, 0, 6.2832); c.stroke(); }
+        c.globalAlpha = A * 0.45; c.fillStyle = k; c.beginPath(); c.ellipse(x, y, r * 0.8, r * 0.8 * Math.max(0.25, L.tl * 0.6), 0, 0, 6.2832); c.fill();
+        c.globalAlpha = A * 0.7; c.strokeStyle = k; c.lineWidth = mix(1.2, 2, L.f); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h); c.stroke();
+        const z = r * 192 / 36; c.globalAlpha = A; c.drawImage(spr[clamp(Math.round(q.p.tone), -1, 1)], x - z / 2, y - h - z / 2, z, z);
+        if (lit > 0.3 && on && !ghost) { c.globalCompositeOperation = "lighter"; c.globalAlpha = A * (lit - 0.3) * 0.7; c.drawImage(spr[clamp(Math.round(q.p.tone), -1, 1)], x - z * 0.7, y - h - z * 0.7, z * 1.4, z * 1.4); c.globalCompositeOperation = "source-over"; }
       });
-      // ikon tema di tepi
-      D.topics.forEach((tp, i) => { const a = rad(i * SEC + SEC / 2), q = prj(1.16 * Math.sin(a), -1.16 * Math.cos(a), 0.02); c.globalAlpha = i === sel ? 1 : 0.85; c.strokeStyle = tCol[i]; c.lineWidth = 2.2; c.lineCap = "round"; c.lineJoin = "round"; c.save(); c.translate(q[0] - 8, q[1] - 8); c.scale(2 / 3, 2 / 3); c.stroke(new Path2D(icon(tp))); c.restore(); });
-      const o = prj(0, 0, 0); c.globalAlpha = 1; c.fillStyle = "#bff3ee"; c.beginPath(); c.arc(o[0], o[1], 3.5, 0, 6.2832); c.fill();
+      if (L.f > 0.6) l.posts.slice(0, 3).forEach((q, j) => { c.save(); c.globalAlpha = (L.f - 0.6) / 0.4; c.strokeStyle = "#ffffff"; c.lineWidth = 1.2; c.setLineDash([3, 3]); c.lineDashOffset = still ? 0 : -t / 60; c.beginPath(); c.arc(q.X, q.Y, q.R + 4, 0, 6.2832); c.stroke(); txt(String(j + 1), q.X, q.Y + 0.5, "800 12px", "#10161d", "center"); c.restore(); });
+    }
+    function drawThreads(i, front, still) {
+      if (th < 0.02) return; const A = LY[i - 1], B = LY[i], v = Math.min(A.v, B.v), only = mode === "theme" ? kT() : -1;
+      for (let k = 0; k < N; k++) {
+        if (only >= 0 && k !== only) continue; const p = pr(A.st, k * S + S / 2, 0.97), q = pr(B.st, k * S + S / 2, 0.97); if ((q[2] >= 0) !== front) continue;
+        const x = td(k, i - 1), y = td(k, i), both = x && y; if (!x && !y) continue;
+        const al = th * v * Math.min(1, B.st.a * 1.1) * (front ? 1 : 0.55); c.lineCap = "round";
+        if (both) { const g = c.createLinearGradient(p[0], p[1], q[0], q[1]); g.addColorStop(0, col(x.tone_w)); g.addColorStop(1, col(y.tone_w)); const w = 1.2 + 4.2 * Math.sqrt((x.interactions + y.interactions) / segMax) * (only >= 0 ? 1.25 : 1); c.strokeStyle = g; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.globalAlpha = al * 0.16; c.lineWidth = w + 7; c.stroke(); c.globalAlpha = al * 0.85; c.lineWidth = w; c.stroke(); }
+        else { c.globalAlpha = al * 0.4; c.strokeStyle = col((x || y).tone_w); c.lineWidth = 1; c.setLineDash([2, 4]); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); c.setLineDash([]); }
+        if (!still && both) for (let m = 0; m < (only >= 0 ? 2 : 1); m++) { const u = (t / 1500 + k * 0.37 + i * 0.21 + m * 0.5) % 1, X = mix(p[0], q[0], u), Y = mix(p[1], q[1], u); c.globalAlpha = al * Math.sin(u * Math.PI); c.fillStyle = "#ffffff"; c.beginPath(); c.arc(X, Y, 2, 0, 6.2832); c.fill(); c.globalAlpha *= 0.3; c.beginPath(); c.arc(X, Y, 5, 0, 6.2832); c.fill(); }
+      }
+    }
+    function draw(still) {
+      c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+      const g = c.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, W * 0.62); g.addColorStop(0, "rgba(104,173,177,.15)"); g.addColorStop(1, "rgba(104,173,177,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = LT; for (let i = 0; i < 46; i++) { c.globalAlpha = 0.1 + 0.16 * (0.5 + 0.5 * Math.sin((still ? 0 : t / 900) + i * 1.7)); c.beginPath(); c.arc((i * 97.3) % W, ((i * 53.7 - (still ? 0 : t * 0.004 * (1 + i % 3))) % H + H) % H, 0.5 + (i % 3) * 0.35, 0, 6.2832); c.fill(); }
+      c.translate(W / 2 + cam.px, H / 2 + cam.py); c.scale(cam.zoom, cam.zoom); c.translate(-W / 2, -H / 2);
+      LY.forEach((l) => { l.st.y = l.st.cy - (1 - clamp(l.v, 0, 1)) * 46 + (still ? 0 : Math.sin(t / 1300 + l.i * 0.6) * 1.3); });
+      const ord = mode === "day" ? LY.slice().sort((a, b) => Math.abs(b.i - fd) - Math.abs(a.i - fd)) : LY;
+      ord.forEach((l) => { const al = l.st.a * clamp(l.v, 0, 1); if (al < 0.01) return; if (l.i && mode !== "day") drawThreads(l.i, false, still); drawDisc(l, al, still); drawPosts(l, al, still); if (l.i && mode !== "day") drawThreads(l.i, true, still); });
+      // sumbu waktu + cincin pindai yang naik dari hari terlama ke terbaru
+      if (th > 0.05 && mode !== "day" && n > 1) { const a = LY[0].st, z = LY[Math.max(0, Math.min(n - 1, pd))].st; if (!still && pd === n - 1) { const u = (t / 5200) % 1, y = mix(a.y, z.y, u); c.globalAlpha = th * 0.55 * Math.sin(u * Math.PI); c.strokeStyle = LT; c.lineWidth = 1.4; c.beginPath(); c.ellipse(z.cx, y, z.R * 1.05, z.R * 1.05 * z.tl, 0, 0, 6.2832); c.stroke(); } }
+      // label hari
+      if (th > 0.05) LY.forEach((l) => { const on = l.i <= pd, x = mode === "theme" ? td(kT(), l.i) : null, v = mode === "theme" ? (x ? x.tone_w : null) : l.tone; c.globalAlpha = th * (on ? (l.st.a < 0.5 ? 0.45 : 1) : 0.2); txt(tip4(l.d), 2, l.st.cy - 8, "700 12.5px", hovL === l.i ? LT : "#e6edf3"); txt(v == null ? (l.posts.length && mode === "theme" ? T("kosong", "none") : "—") : fSent(v), 2, l.st.cy + 8, "600 12px", col(v)); });
+      // ikon tema di tepi lapisan teratas (atau lapisan yang terbuka)
+      const L = LY[mode === "day" ? fd : Math.max(0, pd)].st, sel = mode === "theme" ? kT() : -1; icons = [];
+      D.topics.forEach((_, k) => { const q = pr(L, k * S + S / 2, 1.18), s = W < 420 ? 11 : 13, x = clamp(q[0], s + 1, W - s - 1); icons.push([x, q[1], k]); ico(k, x, q[1], s, (sel < 0 || sel === k ? 1 : 0.4) * clamp(LY[mode === "day" ? fd : Math.max(0, pd)].v, 0, 1), sel === k); });
+      // bidikan cuitan terpilih
+      if (selB && selB.on) { const q = selB, r = q.R + 7; c.save(); c.translate(q.X, q.Y); c.rotate(still ? 0 : t / 1400); c.globalAlpha = 1; c.strokeStyle = "#ffffff"; c.lineWidth = 1.7; for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(0, 0, r, k * 1.5708 + 0.25, k * 1.5708 + 1.32); c.stroke(); } c.globalAlpha = 0.4 + (still ? 0 : 0.3 * Math.sin(t / 260)); c.strokeStyle = LT; c.lineWidth = 1; c.beginPath(); c.arc(0, 0, r + 5, 0, 6.2832); c.stroke(); c.restore(); }
       c.globalAlpha = 1;
     }
     function frame(dt, still) {
-      t += dt;
-      if (cam.intro < 1) cam.intro = Math.min(1, cam.intro + dt / 1600);
-      if (!still) {
-        const prev = sw; sw = (sw + dt * 0.075) % 360;
-        if (!drag) { cam.idle += dt; cam.yaw += cam.vy * dt; cam.vy *= Math.pow(0.994, dt); if (cam.idle > 2500) cam.yaw += dt * 0.006; }
-        B.forEach((b) => { const dl = ((sw - b.a) % 360 + 360) % 360, crossed = ((b.a - prev + 360) % 360) <= ((sw - prev + 360) % 360);
-          if (crossed && !(ST.day && b.p.posted !== ST.day)) b.ring = 0; b.lit = Math.exp(-dl / 40);
-          if (b.ring >= 0) { b.ring += dt / 1300; if (b.ring >= 1) b.ring = -1; } });
-      } else B.forEach((b) => { b.lit = 0; b.ring = -1; });
-      draw(still);
+      if (still) { advance(0, true); draw(true); return; }
+      if (!RV.seen) { RV.seen = true; LY.forEach((l) => { l.v = 0; }); pd = -1; startPlay(260); }
+      t += dt; sw = (sw + dt * 0.07) % 360;
+      if (!drag && !pin) { cam.idle += dt;
+        if (cam.yawT != null) { const d = ((cam.yawT - cam.yaw) % 360 + 540) % 360 - 180; cam.yaw += d * (1 - Math.exp(-dt / 260)); if (Math.abs(d) < 0.4) cam.yawT = null; }
+        else { cam.yaw += cam.vy * dt; cam.vy *= Math.pow(0.994, dt); if (cam.idle > 2600) cam.yaw += mode === "week" ? dt * 0.0045 : Math.cos(t / 2600) * dt * 0.0022; } }
+      advance(dt, false); draw(false);
     }
-    const redraw = () => { if (!(ST.motion && !RM.matches)) draw(true); };
-    // ---- interaksi ----
-    const pick = (ev) => { const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * H / r.height; let best = null, bd = 14;
-      B.forEach((b) => { const d = Math.hypot(b.sx - x, b.sy - y); if (d < bd) { bd = d; best = b; } }); return best; };
-    const tipH = (b) => { const p = b.p; return '<div class="h">' + accName(p) + '</div><div class="note" style="margin:0 0 6px">' + esc(SUM(p)) + "</div>" + tipRow(toneColor(D.byTopic.get(p.topic).tone_w), T("Tema", "Theme"), TN(p.topic)) +
-      tipRow(toneColor(p.tone), T("Nada", "Tone"), toneLbl(p.tone)) + tipRow(null, T("Suka / repost / balasan", "Likes / reposts / replies"), fInt(p.likes) + " / " + fInt(p.reposts) + " / " + fInt(p.replies)) + tipRow(null, T("Tanggal", "Date"), fShort(p.posted)); };
-    const clampPan = () => { const m = (cam.zoom - 1) * W * 0.6; cam.px = Math.max(-m, Math.min(m, cam.px)); cam.py = Math.max(-m, Math.min(m, cam.py)); };
-    const zoomAt = (z2, mx, my) => { z2 = Math.max(1, Math.min(4, z2)); const o = [mx - CX, my - CY], k = z2 / cam.zoom; cam.px = o[0] - (o[0] - cam.px) * k; cam.py = o[1] - (o[1] - cam.py) * k; cam.zoom = z2; if (z2 === 1) { cam.px = cam.py = 0; } clampPan(); cam.idle = 0; redraw(); };
+    const live = () => ST.motion && !RM.matches, redraw = () => { if (!live()) { advance(0, true); draw(true); } };
+    // ---- putar waktu ----
+    function stopPlay4() { clearTimeout(playT); playT = null; paintPlay(); paint(); }
+    function startPlay(ms) { clearTimeout(playT); const run = () => { if (!box.isConnected) return; if (mode === "day") { if (fd >= n - 1) return stopPlay4(); setDay(fd + 1); } else { if (pd >= n - 1) return stopPlay4(); pd++; paint(); redraw(); } playT = setTimeout(run, ms); }; playT = setTimeout(run, ms > 500 ? 350 : 60); paintPlay(); }
+    function paintPlay() { play.innerHTML = playT ? ICON_PAUSE : ICON_PLAY; play.setAttribute("aria-pressed", String(!!playT)); play.setAttribute("aria-label", playT ? T("Jeda putar waktu", "Pause time playback") : T("Putar hari demi hari", "Play day by day")); }
+    play.addEventListener("click", () => { if (playT) { pd = n - 1; stopPlay4(); paint(); redraw(); return; } if (mode === "day") { if (fd >= n - 1) setDay(0); } else { pd = -1; } startPlay(mode === "day" ? 1900 : 900); });
+    // ---- pindah mode ----
+    function setDay(i) { fd = clamp(i, 0, n - 1); RV.day = D.dates[fd]; if (selB && selB.day !== fd) pickPost(null); setST({ day: D.dates[fd] }); paint(); redraw(); }
+    function go(m, o) {
+      o = o || {}; if (!o.keep) { clearTimeout(playT); playT = null; pd = n - 1; } mode = RV.mode = m; cam.zoom = 1; cam.px = cam.py = 0; cam.idle = 0; cam.vy = 0; hov = null; hovL = -1; tipHide();
+      if (m === "day") { setDay(o.day != null ? o.day : fd); }
+      else { if (ST.day) setST({ day: null });
+        if (m === "theme") { if (o.topic) setST({ topic: o.topic }); else if (!ST.topic) setST({ topic: D.topics[0] }); focusTheme(); if (!selB || selB.p.topic !== D.topics[kT()]) pickPost(all.find((q) => q.i === kT())); } else pickPost(null); }
+      paint(); paintPlay(); redraw();
+    }
+    const focusTheme = () => { cam.yawT = 158 - (kT() * S + S / 2); if (!live()) { cam.yaw = cam.yawT; cam.yawT = null; } };
+    radarGo = (t0) => go("theme", { topic: t0 });
+    // ---- teks, kartu, daftar ----
+    const listOf = () => mode === "day" ? LY[fd].posts : mode === "theme" ? all.filter((q) => q.i === kT()) : all;
+    function pickPost(b) {
+      selB = b || null; RV.sel = b ? b.p.id : null; if (!b) { card.hidden = true; return; } const p = b.p, L = listOf(), j = L.indexOf(b);
+      card.innerHTML = '<button type="button" class="op-r3-x" aria-label="' + T("Tutup", "Close") + '">×</button><div class="top">' + tchip(p.topic) + tone(p.tone) + '</div><p class="op-r4-acc">' + accName(p) + " · " + fTick(p.posted) + "</p><p>" + esc(SUM(p)) + "</p>" + stats(p, true) +
+        '<div class="op-r4-foot">' + link(p) + '<span><button type="button" data-n="-1" aria-label="' + T("Cuitan sebelumnya", "Previous post") + '">‹</button><b>' + (j + 1) + " / " + L.length + '</b><button type="button" data-n="1" aria-label="' + T("Cuitan berikutnya", "Next post") + '">›</button></span></div>';
+      card.hidden = false;
+    }
+    function choose(b) { if (!b) return; if (mode === "week" && ST.day && D.dates[b.day] !== ST.day) setST({ day: null }); selB = b; if (ST.topic !== b.p.topic) setST({ topic: b.p.topic }); pickPost(b); redraw(); }
+    const stepPost = (d) => { const L = listOf(); if (!L.length) return; const i = selB ? L.indexOf(selB) : -1; choose(L[i < 0 ? 0 : (i + d + L.length) % L.length]); };
+    card.addEventListener("click", (ev) => { const b = ev.target.closest("[data-n]"); if (b) { const d = +b.dataset.n; stepPost(d); const f = card.querySelector('[data-n="' + d + '"]'); if (f) f.focus({ preventScroll: true }); return; } if (ev.target.closest(".op-r3-x")) { pickPost(null); redraw(); } });
+    info.addEventListener("click", (ev) => { const b = ev.target.closest("[data-id]"); if (b) return choose(all.find((q) => q.p.id === b.dataset.id)); const g = ev.target.closest("[data-go4]"); if (g) go(g.dataset.go4, { day: g.dataset.i != null ? +g.dataset.i : null, topic: g.dataset.t }); });
+    const spl = (ps) => { const k = [[-1, T("menekan", "bearish")], [0, T("netral", "neutral")], [1, T("optimis", "optimistic")]].map((x) => [ps.filter((q) => q.p.tone === x[0]).length, x[0], x[1]]).filter((x) => x[0]); return '<div class="op-r4-split">' + k.map((x) => '<i style="flex:' + x[0] + ";background:" + toneColor(x[1]) + '"></i>').join("") + "</div><p>" + k.map((x) => x[0] + " " + x[2]).join(" · ") + "</p>"; };
+    function paint() {
+      const h = $(".op-r4-t b"), s = $(".op-r4-t span"), sc = (v) => '<em style="color:' + col(v) + '">' + fSent(v) + "</em>", pw = T(" cuitan · nada ", " posts · tone ");
+      box.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === mode)));
+      box.querySelectorAll(".op-r4-d").forEach((b, i) => { b.setAttribute("aria-pressed", String(mode === "day" ? i === fd : (playT ? i === pd : ST.day === b.dataset.d))); b.classList.toggle("off", mode !== "day" && i > pd); });
+      if (mode === "week") { h.textContent = T("Menara ", "Tower, ") + n + T(" hari", " days"); s.innerHTML = D.P.length + pw + sc(D.kpis.tone_w); hint.textContent = T("Ketuk lapisan untuk membuka harinya, ikon untuk temanya, titik untuk cuitannya. Seret untuk memutar.", "Tap a layer to open its day, an icon for its theme, a dot for its post. Drag to rotate.");
+        const bz = LY.reduce((b, l) => l.inter > b.inter ? l : b, LY[0]), w = D.theme_summary[0];
+        info.innerHTML = '<div class="op-r4-k"><button type="button" data-go4="day" data-i="' + bz.i + '"><small>' + T("Hari teramai", "Busiest day") + "</small><b>" + fTick(bz.d) + "</b><small>" + fInt(bz.inter) + T(" interaksi", " interactions") + '</small></button><button type="button" data-go4="theme" data-t="' + esc(w.topic) + '"><small>' + T("Tema paling menekan", "Most bearish theme") + '</small><b>' + esc(TN(w.topic)) + "</b><small>" + T("nada ", "tone ") + sc(w.tone_w) + "</small></button></div>"; }
+      else if (mode === "day") { const l = LY[fd]; h.textContent = fDay(l.d); s.innerHTML = l.posts.length + pw + sc(l.tone); hint.textContent = T("Hari lain ada di atas dan bawah lapisan ini. Ketuk lapisan itu atau garis waktu untuk berpindah.", "Other days sit above and below this layer. Tap one, or use the timeline, to switch.");
+        info.innerHTML = l.posts.length ? spl(l.posts) + '<p class="op-eyebrow">' + T("Paling ramai", "Most active") + "</p>" + l.posts.slice(0, 3).map((q, j) => '<button type="button" class="op-r4-row" data-id="' + esc(q.p.id) + '"><i style="background:' + toneColor(q.p.tone) + '">' + (j + 1) + "</i><span>" + esc(SUM(q.p)) + "</span><b>" + fInt(q.p.engagement) + "</b></button>").join("") : "<p>" + T("Tidak ada cuitan yang dicatat pada hari ini.", "No posts recorded on this day.") + "</p>"; }
+      else { const k = kT(), ps = all.filter((q) => q.i === k), m = D.byTopic.get(D.topics[k]); h.textContent = TN(D.topics[k]); s.innerHTML = ps.length + pw + sc(m.tone_w); hint.textContent = T("Garis tegak menghubungkan hari yang punya cuitan tema ini. Makin tebal, makin ramai. Ketuk ikon lain untuk ganti tema.", "The vertical line links days with posts on this theme. Thicker means busier. Tap another icon to switch theme."); info.innerHTML = spl(ps); }
+    }
+    box.querySelector(".op-r4-seg").addEventListener("click", (ev) => { const b = ev.target.closest("[data-m]"); if (b) go(b.dataset.m); });
+    box.querySelector(".op-r4-tl").addEventListener("click", (ev) => { const b = ev.target.closest(".op-r4-d"); if (b) go("day", { day: dayIdx(b.dataset.d) }); });
+    // ---- interaksi kanvas ----
     const loc = (ev) => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
+    const world = (m) => [(m[0] - W / 2 - cam.px) / cam.zoom + W / 2, (m[1] - H / 2 - cam.py) / cam.zoom + H / 2];
+    const hit = (ev) => { const [x, y] = world(loc(ev)), z = 1 / cam.zoom, touch = ev.pointerType === "touch";
+      let b = null, bd = (touch ? 17 : 12) * z; const ord = mode === "day" ? [LY[fd]] : LY; ord.forEach((l) => l.posts.forEach((q) => { if (!q.on) return; const d = Math.max(0, Math.hypot(q.X - x, q.Y - y) - q.R * 0.5); if (d < bd) { bd = d; b = q; } }));
+      const ic = icons.map((q) => [Math.hypot(q[0] - x, q[1] - y), q[2]]).sort((u, v) => u[0] - v[0])[0]; if (ic && ic[0] < (touch ? 20 : 14) && (!b || ic[0] < 12)) return { k: ic[1] }; if (b) return { b };
+      const inL = (l) => { const L = l.st, dx = (x - L.cx) / L.R, dy = (y - L.y) / (L.R * L.tl); return dx * dx + dy * dy <= 1.06; };
+      if (mode === "day") { if (inL(LY[fd])) return {}; const o = LY.filter((l) => l.i !== fd && Math.abs(x - l.st.cx) < l.st.R * 1.05).map((l) => [Math.abs(y - l.st.y - l.st.R * l.st.tl * (l.i > fd ? -0.4 : 0.8)), l.i]).sort((u, v) => u[0] - v[0])[0]; return o && o[0] < 26 ? { l: o[1] } : {}; }
+      if (x < LAB) { const o = LY.map((l) => [Math.abs(y - l.st.cy), l.i]).sort((u, v) => u[0] - v[0])[0]; return o[0] < 26 ? { l: o[1] } : {}; }
+      for (let i = n - 1; i >= 0; i--) if (LY[i].v > 0.5 && inL(LY[i])) return { l: i }; return {}; };
+    const tipH = (q) => { const p = q.p; return '<div class="h">' + accName(p) + '</div><div class="note" style="margin:0 0 6px">' + esc(SUM(p)) + "</div>" + tipRow(tCol[q.i], T("Tema", "Theme"), TN(p.topic)) + tipRow(toneColor(p.tone), T("Nada", "Tone"), toneLbl(p.tone)) + tipRow(null, T("Interaksi", "Interactions"), fInt(p.engagement)) + tipRow(null, T("Tanggal", "Date"), fShort(p.posted)); };
+    const tipL = (l) => '<div class="h">' + fDay(l.d) + "</div>" + tipRow(null, T("Cuitan", "Posts"), fInt(l.posts.length)) + tipRow(null, T("Interaksi", "Interactions"), fInt(l.inter)) + tipRow(col(l.tone), T("Nada", "Tone"), fSent(l.tone));
+    const clampPan = () => { const m = (cam.zoom - 1) * W * 0.6; cam.px = clamp(cam.px, -m, m); cam.py = clamp(cam.py, -m, m); };
+    const zoomAt = (z2, mx, my) => { z2 = clamp(z2, 1, 4); const o = [mx - W / 2, my - H / 2], k = z2 / cam.zoom; cam.px = o[0] - (o[0] - cam.px) * k; cam.py = o[1] - (o[1] - cam.py) * k; cam.zoom = z2; if (z2 === 1) cam.px = cam.py = 0; clampPan(); cam.idle = 0; redraw(); };
     cv.addEventListener("pointerdown", (ev) => {
-      pts.set(ev.pointerId, loc(ev)); cv.setPointerCapture(ev.pointerId); tipHide();
+      pts.set(ev.pointerId, loc(ev)); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} tipHide(); cam.yawT = null;
       if (pts.size === 2) { const [p1, p2] = [...pts.values()]; pin = { d: Math.hypot(p1[0] - p2[0], p1[1] - p2[1]), z: cam.zoom, m: [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2] }; drag = null; return; }
-      drag = { x: ev.clientX, y: ev.clientY, yaw: cam.yaw, tilt: cam.tilt, mv: 0, lx: ev.clientX, lt: performance.now(), pan: ev.shiftKey || ev.button === 2, px: cam.px, py: cam.py }; cv.style.cursor = "grabbing";
+      drag = { x: ev.clientX, y: ev.clientY, yaw: cam.yaw, tl: cam.tl, mv: 0, lx: ev.clientX, lt: performance.now(), pan: ev.shiftKey || ev.button === 2, px: cam.px, py: cam.py }; cv.style.cursor = "grabbing";
     });
     cv.addEventListener("pointermove", (ev) => {
       if (pts.has(ev.pointerId)) pts.set(ev.pointerId, loc(ev));
-      if (pin && pts.size >= 2) { const [p1, p2] = [...pts.values()], d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]), m = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
-        cam.px += m[0] - pin.m[0]; cam.py += m[1] - pin.m[1]; pin.m = m; zoomAt(pin.z * d / Math.max(10, pin.d), m[0], m[1]); return; }
-      if (drag) { const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; drag.mv = Math.max(drag.mv, Math.hypot(dx, dy));
+      if (pin && pts.size >= 2) { const [p1, p2] = [...pts.values()], d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]), m = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2]; cam.px += m[0] - pin.m[0]; cam.py += m[1] - pin.m[1]; pin.m = m; zoomAt(pin.z * d / Math.max(10, pin.d), m[0], m[1]); return; }
+      if (drag) { const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; drag.mv = Math.max(drag.mv, Math.hypot(dx, dy)); if (drag.mv < 5) return;
         if (drag.pan) { cam.px = drag.px + dx; cam.py = drag.py + dy; clampPan(); cam.idle = 0; redraw(); return; }
-        cam.yaw = drag.yaw + dx * 0.35; cam.tilt = Math.max(35, Math.min(78, drag.tilt - dy * 0.25));
-        const now = performance.now(); cam.vy = (ev.clientX - drag.lx) * 0.35 / Math.max(8, now - drag.lt); drag.lx = ev.clientX; drag.lt = now; cam.idle = 0; redraw(); return; }
-      const b = pick(ev); if (b !== hov) { hov = b; redraw(); } cv.style.cursor = b ? "pointer" : "grab"; if (b) tipShow(ev, tipH(b)); else tipHide();
+        cam.yaw = drag.yaw - dx * 0.4; cam.tl = clamp(drag.tl + dy * 0.0016, 0.14, 0.42); const now = performance.now(); cam.vy = clamp(-(ev.clientX - drag.lx) * 0.4 / Math.max(8, now - drag.lt), -0.4, 0.4); drag.lx = ev.clientX; drag.lt = now; cam.idle = 0; redraw(); return; }
+      if (ev.pointerType === "touch") return;
+      const h = hit(ev), b = h.b || null, l = h.l != null ? h.l : -1; if (b !== hov || l !== hovL) { hov = b; hovL = l; redraw(); }
+      cv.style.cursor = b || l >= 0 || h.k != null ? "pointer" : "grab"; if (b) tipShow(ev, tipH(b)); else if (l >= 0) tipShow(ev, tipL(LY[l])); else if (h.k != null) tipShow(ev, '<div class="h">' + esc(TN(D.topics[h.k])) + "</div>" + tipRow(tCol[h.k], T("Nada", "Tone"), fSent(D.byTopic.get(D.topics[h.k]).tone_w))); else tipHide();
     });
-    const up = (ev) => { pts.delete(ev.pointerId); if (pts.size < 2) pin = null; if (!drag) return; const d = drag; drag = null; cv.style.cursor = "grab"; if (d.mv < 5) { const b = pick(ev); if (b) choose(b); } };
-    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", (ev) => { pts.delete(ev.pointerId); pin = null; drag = null; });
-    cv.addEventListener("pointerleave", () => { if (!drag && hov) { hov = null; tipHide(); redraw(); } });
+    cv.addEventListener("pointerup", (ev) => { pts.delete(ev.pointerId); if (pts.size < 2) pin = null; if (!drag) return; const d = drag; drag = null; cv.style.cursor = "grab"; if (d.mv >= 5) { if (performance.now() - d.lt > 80) cam.vy = 0; return; } cam.vy = 0;
+      const h = hit(ev); if (h.b) { choose(h.b); if (!full || host.scrollHeight > host.clientHeight) card.scrollIntoView({ block: "nearest", behavior: live() ? "smooth" : "auto" }); } else if (h.k != null) go("theme", { topic: D.topics[h.k] }); else if (h.l != null) go("day", { day: h.l }); });
+    cv.addEventListener("pointercancel", (ev) => { pts.delete(ev.pointerId); pin = null; drag = null; });
+    cv.addEventListener("pointerleave", () => { if (!drag && (hov || hovL >= 0)) { hov = null; hovL = -1; redraw(); } tipHide(); });
     cv.addEventListener("contextmenu", (ev) => ev.preventDefault());
     cv.addEventListener("wheel", (ev) => { if (!(ev.ctrlKey || ev.metaKey || full)) return; ev.preventDefault(); const m = loc(ev); zoomAt(cam.zoom * Math.exp(-ev.deltaY * 0.0016), m[0], m[1]); }, { passive: false });
-    cv.addEventListener("dblclick", (ev) => { const m = loc(ev); zoomAt(cam.zoom > 1.5 ? 1 : 2.2, m[0], m[1]); });
-    // kartu cuitan: sumber akun, ringkasan, interaksi, tautan ke X
-    function choose(b) { selB = b; setST({ topic: b.p.topic }); showCard(b); redraw(); }
-    function showCard(b) {
-      if (!b) { card.hidden = true; return; } const p = b.p;
-      card.innerHTML = '<button type="button" class="op-r3-x" aria-label="' + T("Tutup", "Close") + '">×</button><div class="top">' + tchip(p.topic) + tone(p.tone) + '<span class="acc">' + accName(p) + "</span></div><p>" + esc(SUM(p)) + "</p>" + stats(p, true) +
-        '<div class="op-r3-meta"><span>' + T("Peringkat interaksi", "Interaction rank") + " <b>#" + (b.rk + 1) + "</b> / " + n + "</span><span>" + fShort(p.posted) + "</span></div>" + link(p);
-      card.hidden = false;
-    }
-    card.addEventListener("click", (ev) => { if (ev.target.closest(".op-r3-x")) { selB = null; card.hidden = true; redraw(); } });
-    ctl.addEventListener("click", (ev) => { const z = ev.target.closest("button"); if (!z) return;
-      if (z.dataset.z === "in") zoomAt(cam.zoom * 1.4, CX, CY); else if (z.dataset.z === "out") zoomAt(cam.zoom / 1.4, CX, CY);
-      else if (z.dataset.z === "reset") { cam.zoom = 1; cam.px = cam.py = 0; cam.yaw = -18; cam.tilt = 58; redraw(); }
-      else toggleFull(); });
+    $(".op-r3-ctl").addEventListener("click", (ev) => { const z = ev.target.closest("button"); if (!z) return;
+      if (z.dataset.z === "in") zoomAt(cam.zoom * 1.4, W / 2, H / 2); else if (z.dataset.z === "out") zoomAt(cam.zoom / 1.4, W / 2, H / 2);
+      else if (z.dataset.z === "reset") { cam.zoom = 1; cam.px = cam.py = 0; cam.tl = 0.27; cam.vy = 0; if (mode === "theme") focusTheme(); else { cam.yawT = 14; if (!live()) cam.yaw = 14; } redraw(); } else toggleFull(); });
     if (radarEsc) document.removeEventListener("keydown", radarEsc);
     radarEsc = (ev) => { if (ev.key === "Escape" && host.classList.contains("op-r3-full")) toggleFull(); };
     document.addEventListener("keydown", radarEsc);
-    cv.addEventListener("keydown", (ev) => { if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); return zoomAt(cam.zoom * 1.4, CX, CY); } if (ev.key === "-") { ev.preventDefault(); return zoomAt(cam.zoom / 1.4, CX, CY); } if (ev.key === "PageDown" || ev.key === "PageUp") { ev.preventDefault(); const L = B.slice().sort((u, v) => u.rk - v.rk), i = selB ? L.indexOf(selB) : -1; choose(L[(i + (ev.key === "PageDown" ? 1 : -1) + L.length) % L.length]); return; } const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[ev.key]; if (!k) return; ev.preventDefault(); cam.yaw += k[0]; cam.tilt = Math.max(35, Math.min(78, cam.tilt + k[1])); cam.idle = 0; redraw(); });
-    sub(wrap, ["topic", "day", "motion"], () => draw(!ST.motion || RM.matches));
-    makeLoop(wrap, frame);
+    cv.addEventListener("keydown", (ev) => { const K = { "+": () => zoomAt(cam.zoom * 1.4, W / 2, H / 2), "=": () => zoomAt(cam.zoom * 1.4, W / 2, H / 2), "-": () => zoomAt(cam.zoom / 1.4, W / 2, H / 2), PageDown: () => stepPost(1), PageUp: () => stepPost(-1), ArrowLeft: () => { cam.yaw += 12; }, ArrowRight: () => { cam.yaw -= 12; }, ArrowUp: () => { cam.tl = clamp(cam.tl - 0.03, 0.14, 0.42); }, ArrowDown: () => { cam.tl = clamp(cam.tl + 0.03, 0.14, 0.42); } }[ev.key]; if (!K) return; ev.preventDefault(); cam.yawT = null; cam.idle = 0; K(); redraw(); });
+    if (mode === "theme") focusTheme(); if (selB) pickPost(selB);
+    sub(box, ["topic", "day", "motion"], (s, keys) => {
+      if (keys.includes("day") && mode === "day" && ST.day && dayIdx(ST.day) !== fd) { fd = dayIdx(ST.day); RV.day = ST.day; if (selB && selB.day !== fd) pickPost(null); }
+      if (keys.includes("topic") && mode === "theme") { focusTheme(); if (!selB || selB.i !== kT()) pickPost(all.find((q) => q.i === kT())); }
+      paint(); redraw(); });
+    paintPlay(); makeLoop(wrap, frame);
   }
   const still0 = () => !ST.motion || RM.matches;
   function renderRadarList() {
@@ -10084,7 +10187,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       return '<button class="op-ritem" type="button" data-t="' + esc(t) + '" aria-pressed="false" title="' + esc(TN(t) + ": " + s.n + T(" cuitan, ", " posts, ") + fInt(s.interactions) + T(" interaksi (", " interactions (") + NF.format(".0f")(sh) + T("% dari total)", "% of total)")) + '">' +
         '<span class="c" style="background:' + toneColor(s.tone_w) + '"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + icon(t) + '"/></svg></span><span class="n">' + esc(TN(t)) + '</span><span class="t ' + sentCls(s.tone_w) + '">' + fSent(s.tone_w) + '</span><span class="b"><i style="width:' + (100 * s.interactions / mx).toFixed(1) + '%"></i></span></button>'; }).join("");
     document.getElementById("op-legend").hidden = false;
-    host.addEventListener("click", (e) => { const b = e.target.closest(".op-ritem"); if (b) setST({ topic: b.dataset.t }); });
+    host.addEventListener("click", (e) => { const b = e.target.closest(".op-ritem"); if (b) { if (radarGo) radarGo(b.dataset.t); else setST({ topic: b.dataset.t }); } });
     sub(host, ["topic"], () => host.querySelectorAll(".op-ritem").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === ST.topic))));
   }
 
