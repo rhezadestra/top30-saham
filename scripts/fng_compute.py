@@ -7,11 +7,15 @@ Skrip ini membaca skor tiap indikator (yang ditetapkan analis sesuai aturan), la
 - sub-indeks = rata-rata skor indikator yang tersedia (score bukan null) di kelompoknya,
 - komposit = 0,45 x Asing + 0,30 x Domestik + 0,25 x Ritel&Kripto,
 - zona untuk tiap indikator, sub-indeks, dan komposit,
-- validasi: setiap indikator bertanggal, bersumber, dan ber-URL https.
+- validasi: setiap indikator bertanggal, bersumber, dan ber-URL https,
+- riwayat ("history"): satu titik per tanggal data berisi skor komposit, sub-indeks, dan tiap
+  indikator. Titik lama dipertahankan (diambil dari file ini atau dari versi terakhir di git).
 Hasil ditulis kembali ke file yang sama.
 """
 import json
+import os
 import re
+import subprocess
 import sys
 
 ZONES = [(0, 19, "Ketakutan Ekstrem"), (20, 39, "Takut"), (40, 59, "Netral"), (60, 79, "Serakah"), (80, 100, "Serakah Ekstrem")]
@@ -24,6 +28,23 @@ def zone(score):
         if lo <= s <= hi:
             return name
     raise ValueError(f"skor di luar 0-100: {score}")
+
+
+def past(path, d):
+    """Riwayat edisi sebelumnya: gabungan dari file kerja dan versi terakhir di git."""
+    old = {}
+    try:
+        folder, name = os.path.split(os.path.abspath(path))
+        out = subprocess.run(["git", "show", "HEAD:./" + name], cwd=folder, capture_output=True, text=True, timeout=20)
+        old = json.loads(out.stdout) if out.returncode == 0 else {}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    pts = {}
+    for src in (old.get("history") or [], d.get("history") or []):
+        for h in src:
+            if isinstance(h, dict) and h.get("d") and h.get("i"):
+                pts[h["d"]] = h
+    return pts
 
 
 def main(path):
@@ -71,6 +92,12 @@ def main(path):
     if len(d.get("insight", [])) != 3:
         print("GAGAL: insight harus tepat 3 poin")
         sys.exit(1)
+    pts = past(path, d)
+    pts[d["as_of"]] = {
+        "d": d["as_of"], "s": round(comp, 2), "g": {k: round(v, 2) for k, v in subs.items()},
+        "i": {ind["name"]: ind["score"] for g in d["groups"] for ind in g["indicators"] if ind.get("score") is not None},
+    }
+    d["history"] = [pts[k] for k in sorted(pts)][-60:]
     json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"OK komposit {comp:.2f} -> {round(comp)} ({d['composite']['zone']}); " +
           ", ".join(f"{k} {subs[k]:.2f}" for k in WEIGHTS))
