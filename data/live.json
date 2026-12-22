@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T16:26:59+07:00",
+ "updated": "2026-12-22T16:30:00+07:00",
  "window": {
-  "start": "2026-12-21T16:26:59+07:00",
-  "end": "2026-12-22T16:26:59+07:00",
+  "start": "2026-12-21T16:30:00+07:00",
+  "end": "2026-12-22T16:30:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 220
+   "items": 153,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 78
+   "items": 67,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1077,30 +1083,6 @@
    ]
   },
   {
-   "id": "ba3cef8ac734",
-   "title": "Bos Danantara Titip Pesan untuk Bank Mandiri, Begini Isinya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "Kepala BP BUMN Dony Oskaria mengingatkan Bank Mandiri untuk terus berinovasi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-21T16:28:25+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261221162249-17-796063/bos-danantara-titip-pesan-untuk-bank-mandiri-begini-isinya",
-     "title": "Bos Danantara Titip Pesan untuk Bank Mandiri, Begini Isinya"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-22T14:55:55+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261222144610-17-796380/ketemu-direksi-bank-mandiri--bmri--bos-danantara-kasih-pesan-ini",
-     "title": "Ketemu Direksi Bank Mandiri (BMRI), Bos Danantara Kasih Pesan Ini"
-    }
-   ]
-  },
-  {
    "id": "db1f5f75ed6d",
    "title": "BEI Perketat Aturan Free Float, 6 Emiten Ini Pilih Keluar dari Bursa",
    "category": "Aksi korporasi",
@@ -1580,6 +1562,22 @@
    ]
   },
   {
+   "id": "8a6777964643",
+   "title": "Resmi Berganti Dirut, Bank JTrust Perkuat Transformasi 2027–2028",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T16:20:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVDlqQXI5NHF3emhIc0RtR3NyYUFIanRiODlfYk1BcHRpRkZjdDhJcUV6bTNTU2lGMU9Ga21waHA4RV84VFlxd283SzNuYmlIamdkNk9YVzVodmRYM2FjR1Z1NU5VSkZZYk1HT3pobGNRZll1V01BY2ZnSWhzcTNoalBlblFWX19mZS1FLUFRcWI2eUJ3ZHBNV2dJamlqUdIBlwFBVV95cUxQcFdDNkRPUjFuQjEySFdIZkZtSFd1SEduWkxyM2pUQ2p6TU9PdTdNQlFUT0IyTE1nUDlEWTJ4UUN2WDZobDZ6RTE1LTdOU1ZCeWdVdVdDMXZCa3JvUTNqUTRoLV9VeXdiaXoyRFZFdDU3OGZ3ak9WZFM0VEVtY3J0MEpOWkQxZ285ei1OeG5JRE1uVnBmaHRv?oc=5",
+     "title": "Resmi Berganti Dirut, Bank JTrust Perkuat Transformasi 2027–2028"
+    }
+   ]
+  },
+  {
    "id": "37b305c43d8f",
    "title": "KB Bukopin Finance Berganti Nama Jadi JB Finance usai Diakuisisi JB Woori Capital",
    "category": "Aksi korporasi",
@@ -1608,6 +1606,24 @@
      "time": "2026-12-22T15:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9IQk43LUNwTmVpZVBkb0dHYTY4RnhCVUgzU1FuTXhCOGRCZzQ5VFRFeV9JeDllQ2NsTnZFc0xmRTZVTmJqSzhCN1lwSVl4YURpR2hxcnFGQXJrTTZiM2E0cmZZcGFISVR2Z2c?oc=5",
      "title": "Semangat IPO Belum Pupus"
+    }
+   ]
+  },
+  {
+   "id": "f0bf7ed7578c",
+   "title": "Ketemu Direksi Bank Mandiri (BMRI), Bos Danantara Kasih Pesan Ini",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BMRI"
+   ],
+   "summary": "Kepala BP BUMN sekaligus COO Danantara Dony Oskaria mengingatkan PT Bank Mandiri (Persero) Tbk. (BMRI) agar tidak terlena dengan capaiannya.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-22T14:55:55+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261222144610-17-796380/ketemu-direksi-bank-mandiri--bmri--bos-danantara-kasih-pesan-ini",
+     "title": "Ketemu Direksi Bank Mandiri (BMRI), Bos Danantara Kasih Pesan Ini"
     }
    ]
   },
@@ -4055,22 +4071,6 @@
      "time": "2026-12-21T16:38:00+07:00",
      "url": "https://www.idxchannel.com/news/jasa-marga-mulai-berlakukan-diskon-tarif-tol-30-persen-di-sembilan-ruas",
      "title": "Jasa Marga Mulai Berlakukan Diskon Tarif Tol 30 Persen di Sembilan Ruas"
-    }
-   ]
-  },
-  {
-   "id": "06e6cdf3c47a",
-   "title": "Bos Danantara Minta Bank Mandiri Inovatif, Tak Terlena di Comfort Zone",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kepala BP BUMN Dony Oskaria mengingatkan Bank Mandiri untuk terus berinovasi dan tidak terlena dengan posisi pemimpin pasar.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-21T16:28:25+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261221162249-17-796063/bos-danantara-minta-bank-mandiri-inovatif-tak-terlena-di-comfort-zone",
-     "title": "Bos Danantara Minta Bank Mandiri Inovatif, Tak Terlena di Comfort Zone"
     }
    ]
   }
