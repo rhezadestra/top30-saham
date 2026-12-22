@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T12:53:29+07:00",
+ "updated": "2026-12-22T12:56:29+07:00",
  "window": {
-  "start": "2026-12-21T12:53:29+07:00",
-  "end": "2026-12-22T12:53:29+07:00",
+  "start": "2026-12-21T12:56:29+07:00",
+  "end": "2026-12-22T12:56:29+07:00",
   "hours": 24
  },
  "target": 30,
@@ -45,14 +45,11 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 73
+   "items": 74
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 48,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
@@ -60,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 180
+   "items": 109,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -626,36 +626,6 @@
      "time": "2026-12-21T13:33:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNLWVreXFqT0Y3cld0bU5GVzRfV0dXc3VpbjJPN3RLcWhTSDYyY24yNGVqclR6dmFIc2RoZGdfMDk4WFVqSW01U1pKZ21YRG9tRDlaSTkyVmlLRmRRMUx5WlVyM29fSC1STHowUXZfLVl4UFgtaFNIOFB6RDNYYUhrd251QnB3TlZkejgyeThPSmI4Yzg2akREUGF5dzlmMldOY0VIVm11ZW8ycGNZQm9xcktob1RRa2fSAbwBQVVfeXFMT28yczdMLVVuR1ZwaUZHZDAzamREMzdpQXhpM0lyNVI1TWpYcHE1S0NidWY3Nm5LRFN1aWhfMmNsc2RoNjl0cnV0YUZYeXptZlo2aGM1WWdBcV93TFI4WWRyYlY1UnRiYmFPXy1KT2ZTMG85a1lLRkM1QnNDUVFPSG1TWmZCdV9BSl9wX2hQcy1JaXpuRm9oY08teDlxTXBpa0hTdmdrOTd5ODd3TWRZWGlnWjNYUnFKZXo5a3E?oc=5",
      "title": "Semacom (SEMA) Raup Pendanaan USD10 Juta, Siap Bangun Proyek Listrik Data Center"
-    }
-   ]
-  },
-  {
-   "id": "fc352ec12ed8",
-   "title": "NexAI (MGLV) Buka Opsi Hentikan Layanan Imbas Aturan Ekspor Chip AS",
-   "category": "Regulasi",
-   "tickers": [
-    "MGLV"
-   ],
-   "summary": "PT NexAI Digital Infrastruktur Tbk (MGLV) meninjau hubungan dengan para pelanggan menyusul terkait aturan pengendalian ekspor AS. (Foto: Dok. Magnify)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-21T12:56:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSFZIMDc0ekpfYzZIV0p5T1VFMXRQeHNzamJLaU55aDJlc00wcDQ4M2ZJQ183MTAxVFlPenlFOEFDNzc5Sy03cFVSLTBxdEVnTjlyMXBwRDZ4TnZtaGlyX1ZRbVhhbWlDb0VTRlV4UEpWYVdsaGI4Qzk1X050dEJyV2FiOW95VWZTTTc1bEtkNjRCUTBKZTNZV19pSmgtZHdSQ2xaRkZVQW1aZVIyNXRfYUY1bm10Yml2?oc=5",
-     "title": "NexAI (MGLV) Buka Opsi Hentikan Layanan Imbas Aturan Ekspor Chip AS"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-21T13:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/nexai-mglv-tinjau-hubungan-bisnis-dengan-pelanggan-imbas-aturan-ekspor-as",
-     "title": "NexAI (MGLV) Tinjau Hubungan Bisnis dengan Pelanggan Imbas Aturan Ekspor AS"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-21T13:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNam1nbkE4SmQ5TXFpU0Zwdy1QZnB3RUlXdDlzTmZkbWVxX29QcFhlZkJ4ZHlHNDVaeEwxTmgtRHpNNGdOb0VzeGpoMUlfc3d3VDdZU09veW53d3piUG1HQTVjcVVPQWoweFpPSnFkbXFSeGRVTmtwcWVTUHFDaEdheXFpMk85QnZVTlcxdnhQWEpqWUstcG9KaWlfd25sMW1jdllRZjlHelh6aWxVcHNKOGlR0gG3AUFVX3lxTFA5eUI0MTdnc00xQndLVl9UcjAtY1BkdEFjWk1pWWV0SjN4MTZiN2xQeDJMQ3JWUTJGSjdGaTVoeE5paV9ZRGg2em1YdG44cFc5QjhGeldXVGx1anExa3FNaEFnWjNibC0zN1o5NmRaN0htcF9idzItSWtmd3pEOG5XWUgxUHZtbXAzcnIxTTZqMWZ5R1dGNjdEOWRNeEpFenJnWkZVekRqTlVILTZlcE9hUldlN0ZlSQ?oc=5",
-     "title": "NexAI (MGLV) Tinjau Hubungan Bisnis dengan Pelanggan Imbas Aturan Ekspor AS"
     }
    ]
   },
@@ -1486,6 +1456,30 @@
      "time": "2026-12-21T13:48:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPd3hjUFh6UTU2dzdDcmc4TzBpeTVMQ21JX3VpTkdBMFZXbWR5ODJMSW1VMGRIT0s0clFRRzNYT25kc1U0eXNDUGMtd0ctaFVtbWtROXNBWUZkdl9kcFBWSXVrNkVaSjZYZklxeXg5NEZ3aU9pWFVaVE9zVHpnYzg0M0hqdllHZVJFY28zQ2JnUDVtWnZ5UkhrUU5obXIwUGpRd0F1STFyMzFvY0g2ZGdraw?oc=5",
      "title": "Bidik Peluang di Peta Jalan OJK 2027, Asuransi Asei Fokus Garap Bisnis Ekspor"
+    }
+   ]
+  },
+  {
+   "id": "6600d6e97bbe",
+   "title": "NexAI (MGLV) Tinjau Hubungan Bisnis dengan Pelanggan Imbas Aturan Ekspor AS",
+   "category": "Regulasi",
+   "tickers": [
+    "MGLV"
+   ],
+   "summary": "PT NexAI Digital Infrastruktur Tbk (MGLV) meninjau hubungan dengan para pelanggan menyusul terkait aturan pengendalian ekspor AS. (Foto: Dok. Magnify)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-21T13:20:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/nexai-mglv-tinjau-hubungan-bisnis-dengan-pelanggan-imbas-aturan-ekspor-as",
+     "title": "NexAI (MGLV) Tinjau Hubungan Bisnis dengan Pelanggan Imbas Aturan Ekspor AS"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-21T13:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNam1nbkE4SmQ5TXFpU0Zwdy1QZnB3RUlXdDlzTmZkbWVxX29QcFhlZkJ4ZHlHNDVaeEwxTmgtRHpNNGdOb0VzeGpoMUlfc3d3VDdZU09veW53d3piUG1HQTVjcVVPQWoweFpPSnFkbXFSeGRVTmtwcWVTUHFDaEdheXFpMk85QnZVTlcxdnhQWEpqWUstcG9KaWlfd25sMW1jdllRZjlHelh6aWxVcHNKOGlR0gG3AUFVX3lxTFA5eUI0MTdnc00xQndLVl9UcjAtY1BkdEFjWk1pWWV0SjN4MTZiN2xQeDJMQ3JWUTJGSjdGaTVoeE5paV9ZRGg2em1YdG44cFc5QjhGeldXVGx1anExa3FNaEFnWjNibC0zN1o5NmRaN0htcF9idzItSWtmd3pEOG5XWUgxUHZtbXAzcnIxTTZqMWZ5R1dGNjdEOWRNeEpFenJnWkZVekRqTlVILTZlcE9hUldlN0ZlSQ?oc=5",
+     "title": "NexAI (MGLV) Tinjau Hubungan Bisnis dengan Pelanggan Imbas Aturan Ekspor AS"
     }
    ]
   },
