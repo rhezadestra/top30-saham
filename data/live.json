@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T18:31:52+07:00",
+ "updated": "2026-12-22T18:34:52+07:00",
  "window": {
-  "start": "2026-12-21T18:31:52+07:00",
-  "end": "2026-12-22T18:31:52+07:00",
+  "start": "2026-12-21T18:34:52+07:00",
+  "end": "2026-12-22T18:34:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 225
+   "items": 184,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 96
+   "items": 97
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,14 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 60
+   "items": 59
   },
   "Investor.id": {
    "via": "google",
-   "items": 168,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 179
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2319,6 +2319,22 @@
      "time": "2026-12-21T20:06:26+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261221200038-17-796143/libur-akhir-tahun-ojk-minta-bank-perkuat-benteng-siber",
      "title": "Libur Akhir Tahun, OJK Minta Bank Perkuat Benteng Siber"
+    }
+   ]
+  },
+  {
+   "id": "28ff759474c9",
+   "title": "Perkuat Aset Nasabah, BSI Raih Best Islamic Wealth Management",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "CNBC Indonesia Awards 2026 menghargai PT Bank Syariah Indonesia Tbk sebagai Best Islamic Wealth Management. BSI fokus pada solusi investasi syariah.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-22T18:32:01+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261222182628-17-796467/perkuat-aset-nasabah-bsi-raih-best-islamic-wealth-management",
+     "title": "Perkuat Aset Nasabah, BSI Raih Best Islamic Wealth Management"
     }
    ]
   },
