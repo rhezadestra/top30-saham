@@ -8297,7 +8297,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       "Rules: base \"now\", risks and SWOT on the RECENT NEWS below when it is given; numbers are allowed only if they appear in that news, never invent figures; if there is no recent news, say in \"now\" that the app has no recent news on it and describe only what you are confident is still true; reflect recent changes such as spin-offs, mergers, new businesses or a return to profit; no advice to buy or sell; each list point under 16 words. If you do not recognise this company, reply exactly {\"unknown\":true}." +
       (ctx ? "\n\nRECENT NEWS from the app (newest first):\n" + ctx : "\n\nRECENT NEWS: none in the app.");
     try {
-      const r = await sm(prompt, { modelTier: "default" }), t = String(r && r.text || ""), a = t.indexOf("{"), b = t.lastIndexOf("}");
+      const r = await sm(prompt, { model: "claude-sonnet-5-6", modelTier: "default" }), t = String(r && r.text || ""), a = t.indexOf("{"), b = t.lastIndexOf("}");
       if (a < 0 || b < a) throw new Error("bad");
       const o = JSON.parse(t.slice(a, b + 1));
       if (o.unknown) { gw.aiBusy = null; gw.editBiz = tk; gwMsg("AI does not recognise " + tk + ". Write the description by hand.", true); return gwRender(); }
@@ -9710,7 +9710,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
           let sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sm = null; }
           if (sm) for (const w of wk) {
             if (!alive()) return; fsrImpUI(f, 5, "Halaman " + w.k + " sulit dibaca aturan tetap (" + w.why + "), dibaca ulang dengan Claude…");
-            try { const rep = await sm(fsrAiPrompt(w), { modelTier: "default" }); if (fsrAiApply(R, w, rep && rep.text)) R.ai.push(w.k); } catch (e) { /* ditolak/offline: tetap hasil aturan tetap */ }
+            try { const rep = await sm(fsrAiPrompt(w), { model: "claude-sonnet-5-6", modelTier: "default" }); if (fsrAiApply(R, w, rep && rep.text)) R.ai.push(w.k); } catch (e) { /* ditolak/offline: tetap hasil aturan tetap */ }
           }
         }
       } catch (e) { /* cadangan gagal: lanjut dengan hasil aturan tetap */ }
@@ -9730,7 +9730,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       try { // rasio: baris yang tidak dikenali aturan tetap dipetakan oleh Claude (hanya memilih baris yang sudah terbaca)
         const miss = fsrFmapMissing(D); D.fixed = true;
         if (miss.length) { let sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { sm = null; }
-          if (sm && alive()) { fsrImpUI(f, 6, "Mencocokkan baris untuk rasio keuangan dengan Claude…"); const rep = await sm(fsrFmapPrompt(D, miss), { modelTier: "default" }); if (fsrFmapApply(D, miss, rep && rep.text)) R.ai.push("rasio"); } }
+          if (sm && alive()) { fsrImpUI(f, 6, "Mencocokkan baris untuk rasio keuangan dengan Claude…"); const rep = await sm(fsrFmapPrompt(D, miss), { model: "claude-sonnet-5-6", modelTier: "default" }); if (fsrFmapApply(D, miss, rep && rep.text)) R.ai.push("rasio"); } }
       } catch (e) { /* cadangan gagal: rasio tetap dari aturan tetap */ }
       if (!alive()) return;
       fsr.rv = { D, tab: "neraca", how: tkGuess.how, scanned, ai: R.ai, pages, eng: R.eng };
@@ -9764,11 +9764,11 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const pages = V && V.pages;
       if (pages) { // halaman PDF masih ada (layar tinjauan): baca ulang laporan yang bermasalah
         D.key = fsrKeysD(D); const Rw = { meta: { unit: BigInt(D.unit || "1") }, st: D.st, notes: D.notes, key: D.key, per: D.date, eng: V.eng || {} };
-        for (const w of fsrAiWeak(Rw, pages)) { try { const rep = await sm(fsrAiPrompt(w), { modelTier: "default" }); if (fsrAiApply(Rw, w, rep && rep.text)) did.push(w.k); } catch (e) { /* lanjut */ } }
+        for (const w of fsrAiWeak(Rw, pages)) { try { const rep = await sm(fsrAiPrompt(w), { model: "claude-sonnet-5-6", modelTier: "default" }); if (fsrAiApply(Rw, w, rep && rep.text)) did.push(w.k); } catch (e) { /* lanjut */ } }
         if (!D.date && Rw.per) D.date = Rw.per;
       }
       const miss = fsrFmapMissing(D);
-      if (miss.length) { try { const rep = await sm(fsrFmapPrompt(D, miss), { modelTier: "default" }); if (fsrFmapApply(D, miss, rep && rep.text)) did.push("rasio"); } catch (e) { /* lanjut */ } }
+      if (miss.length) { try { const rep = await sm(fsrFmapPrompt(D, miss), { model: "claude-sonnet-5-6", modelTier: "default" }); if (fsrFmapApply(D, miss, rep && rep.text)) did.push("rasio"); } catch (e) { /* lanjut */ } }
       D.fixed = true; D.key = fsrKeysD(D); D.checks = fsrChecks(D);
       if (!V && D.src === "local") { const loc = fsrLocalRead(); loc[D.id] = fsrDehydrate(D); try { localStorage.setItem(FSR_LIBKEY, JSON.stringify(loc)); } catch (e) {} }
       const open = D.checks.filter((c) => c.ok === false).length;
@@ -9781,7 +9781,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (!sm) { fsr.fixing = false; toast("Fix needs this page opened as the Destranomic artifact in Claude."); return; }
     fsrFixUI(true); let ok = false;
     try {
-      const rep = await sm("Di bawah ini baris laporan keuangan yang sudah terbaca (format: KODE | akun | angka berjalan / pembanding). KODE diawali N (neraca), L (laba rugi), A (arus kas). Pilih satu KODE untuk: " + FSR_KF[k][1] + ". Pilih hanya baris yang benar-benar tepat; bila tidak ada, isi null. Balas HANYA JSON {\"kode\": \"KODE\" | null}.\n\nBaris:\n" + fsrFmapRows(D), { modelTier: "default" });
+      const rep = await sm("Di bawah ini baris laporan keuangan yang sudah terbaca (format: KODE | akun | angka berjalan / pembanding). KODE diawali N (neraca), L (laba rugi), A (arus kas). Pilih satu KODE untuk: " + FSR_KF[k][1] + ". Pilih hanya baris yang benar-benar tepat; bila tidak ada, isi null. Balas HANYA JSON {\"kode\": \"KODE\" | null}.\n\nBaris:\n" + fsrFmapRows(D), { model: "claude-sonnet-5-6", modelTier: "default" });
       const t = String(rep && rep.text || ""), a = t.indexOf("{"), b = t.lastIndexOf("}"), J = a >= 0 && b > a ? JSON.parse(t.slice(a, b + 1)) : null, id = J && J.kode, m = { N: "neraca", L: "lr", A: "ak" };
       const r = typeof id === "string" && /^[NLA]\d+$/.test(id) && id[0] === FSR_KF[k][0] ? D.st[m[id[0]]].rows[+id.slice(1)] : null;
       if (r && r.v[0] != null) { D.kfix = { ...(D.kfix || {}), [k]: id }; ok = true; }
