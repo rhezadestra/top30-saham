@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T09:32:47+07:00",
+ "updated": "2026-12-22T09:38:48+07:00",
  "window": {
-  "start": "2026-12-21T09:32:47+07:00",
-  "end": "2026-12-22T09:32:47+07:00",
+  "start": "2026-12-21T09:38:48+07:00",
+  "end": "2026-12-22T09:38:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 222
+   "items": 223
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 61
+   "items": 62
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 180
+   "items": 79,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -780,6 +783,30 @@
      "time": "2026-12-21T16:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131273/aturan-baru-ekspor-batu-bara-dkk-resmi-terbit-npi-wajib-vpte",
      "title": "Aturan Baru Ekspor Batu Bara Dkk Resmi Terbit, NPI Wajib VPTE"
+    }
+   ]
+  },
+  {
+   "id": "93df1110b065",
+   "title": "Perusahaan Tommy Soeharto Cabut dari Bursa",
+   "category": "Kinerja",
+   "tickers": [
+    "HITS"
+   ],
+   "summary": "Emiten milik pengusaha Hutomo Mandala Putra (Tommy Soeharto) PT Humpuss Intermoda Transportasi Tbk (HITS) delisting.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-21T17:23:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQczZPQTVqWWtLVkdOVjBHQnFTbF9TRG5YbXFhVzJ1TjhZQUVWeVJ6b1ZoRGFLbFpxWkVBZF9fOWt3WXFPaXBkMElXQlA2N2VVeVcyTmRieHN3MExqX2VsLTBGbXdUR1QtVUd1Z1lXbEZXZWhhdGhhZXV6SlBhQ2RMdVpB?oc=5",
+     "title": "Perusahaan Tommy Soeharto Cabut dari Bursa"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-22T09:35:39+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261222090025-17-796217/emiten-tommy-soeharto--hits--cabut-dari-bursa-ri-alasannya-terungkap",
+     "title": "Emiten Tommy Soeharto (HITS) Cabut Dari Bursa RI, Alasannya Terungkap"
     }
    ]
   },
@@ -3504,22 +3531,6 @@
      "time": "2026-12-21T17:44:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcXROOUVqbUFFdFpRYkJRZDdLdThweHp6V2U2TmFQRWs3Q0F2aDFENEp4b3R3blUtTHVYaUNjbzFNejh0bFRscjJkdnZKNkkxSnZMV3otVTdac1JHNzFqeVNvVERZX2pkOWdpQWVnVHhDTVg0NVB5WF9la1VqbDZiTnZoQUpXU1NBeWE0a2JBYndHWHBY?oc=5",
      "title": "Diskon Tarif Tol 30% Saat Libur Nataru, Catat Tanggalnya!"
-    }
-   ]
-  },
-  {
-   "id": "93df1110b065",
-   "title": "Perusahaan Tommy Soeharto Cabut dari Bursa",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-21T17:23:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQczZPQTVqWWtLVkdOVjBHQnFTbF9TRG5YbXFhVzJ1TjhZQUVWeVJ6b1ZoRGFLbFpxWkVBZF9fOWt3WXFPaXBkMElXQlA2N2VVeVcyTmRieHN3MExqX2VsLTBGbXdUR1QtVUd1Z1lXbEZXZWhhdGhhZXV6SlBhQ2RMdVpB?oc=5",
-     "title": "Perusahaan Tommy Soeharto Cabut dari Bursa"
     }
    ]
   },
