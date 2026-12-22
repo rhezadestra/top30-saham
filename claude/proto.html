@@ -2899,6 +2899,40 @@ html[data-view="hp"] .fg-top.v4 { display: flex; flex-direction: column; } html[
 html[data-view="hp"] .gv { height: 540px; } html[data-view="hp"] .gp-grid.v4 { grid-template-columns: minmax(0, 1fr); } html[data-view="hp"] .gp-fc.v4 { padding: 12px; }
 @media (prefers-reduced-motion: reduce) { .gv * { transition: none !important; } }
 /* ===== /Gameplan 4D ===== */
+/* ===== Lebar penuh: satu ukuran tepi untuk semua halaman ===== */
+:root { --edge: clamp(24px, 2.2vw, 56px); }
+@media (min-width: 1024px) {
+  html:not([data-view="hp"]) .bar .gutter, html:not([data-view="hp"]) main .gutter, html:not([data-view="hp"]) .controls > .gutter { max-width: none !important; padding-inline: max(var(--edge), env(safe-area-inset-left, 0px)) max(var(--edge), env(safe-area-inset-right, 0px)) !important; }
+  html:not([data-view="hp"]) .sx { max-width: none; }
+  html:not([data-view="hp"]) .rules, html:not([data-view="hp"]) footer, html:not([data-view="hp"]) .later, html:not([data-view="hp"]) .fg-foot, html:not([data-view="hp"]) .gp-foot { max-width: none; }
+  html:not([data-view="hp"]) .mc-pick:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:not([data-view="hp"]) .mc-pick .mc-art { height: clamp(260px, calc(100vh - 470px), 760px); } html:not([data-view="hp"]) .mc-pick .mc-art svg { height: 100%; aspect-ratio: auto; }
+  /* saham trending: baris terakhir ikut mengisi penuh */
+  html:not([data-view="hp"]) .trend { display: flex !important; flex-wrap: wrap; } html:not([data-view="hp"]) .trend > * { flex: 1 1 clamp(190px, 15%, 420px); min-width: 0; }
+  /* panggung mengikuti tinggi layar */
+  html:not([data-view="hp"]) .gv { height: clamp(520px, calc(100vh - 230px), 1240px); } html:not([data-view="hp"]) .o3-box { height: clamp(560px, calc(100vh - 190px), 1240px); }
+}
+@media (min-width: 1800px) {
+  html:not([data-view="hp"]) .gp-grid.v4 { grid-template-columns: minmax(0, 1fr) clamp(420px, 24vw, 600px); } html:not([data-view="hp"]) .fg-main > .g4 { width: min(100%, 34vh + 330px); } html:not([data-view="hp"]) .fg-sub > .g4 { width: min(300px, 100%); } html:not([data-view="hp"]) .fg-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  /* Fear & Greed: baris kartu selalu penuh, kolom kanan setinggi kolom kiri */
+  html:not([data-view="hp"]) .fg-group:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr); } html:not([data-view="hp"]) .fg-group:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } html:not([data-view="hp"]) .fg-top.v4 { align-items: stretch; } html:not([data-view="hp"]) .fg-top.v4 > div { display: flex; flex-direction: column; } html:not([data-view="hp"]) .fg-top.v4 .sb, html:not([data-view="hp"]) .fg-top.v4 .fg-main { flex: 1; } html:not([data-view="hp"]) .fg-top.v4 .sb { display: flex; flex-direction: column; } html:not([data-view="hp"]) .fg-top.v4 .sb .fg-subs { margin-block: auto; }
+  /* Makro: kartu mengisi baris, kesimpulan berdampingan dengan sumbernya */
+  html:not([data-view="hp"]) .mc-kpis { grid-template-columns: repeat(auto-fit, minmax(max(200px, 17%), 1fr)); } html:not([data-view="hp"]) .mc-mean { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 48px; } html:not([data-view="hp"]) .mc-mean > p:first-child { grid-row: 1 / span 2; max-width: none; } html:not([data-view="hp"]) .mc-mean > ul { columns: 2; }
+  /* Riset: riwayat memakai lebar penuh */
+  html:not([data-view="hp"]) .rs-grid { grid-template-areas: "trend trend" "mention list" "hist hist"; } html:not([data-view="hp"]) #rs-history { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; } html:not([data-view="hp"]) #rs-history > :not(.hist) { grid-column: 1 / -1; }
+}
+html[data-view="hp"] main .gutter, html[data-view="hp"] .bar .gutter { padding-inline: 16px !important; }
+/* Pratinjau HP di PC: susunan satu kolom seperti di HP asli */
+html[data-view="hp"] main h1 { font-size: 29px !important; line-height: 1.15 !important; }
+html[data-view="hp"] .mc-pick, html[data-view="hp"] .ow-grid, html[data-view="hp"] .fg-group, html[data-view="hp"] .rs-head, html[data-view="hp"] .fd-grid, html[data-view="hp"] .fd-main { grid-template-columns: minmax(0, 1fr) !important; } html[data-view="hp"] .ow-grid > *, html[data-view="hp"] .fd-grid > * { min-width: 0; }
+html[data-view="hp"] .fd-kpis, html[data-view="hp"] .ow-kpis, html[data-view="hp"] .mc-kpis, html[data-view="hp"] .trend { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html[data-view="hp"] .rs-head > * { grid-column: 1 !important; grid-row: auto !important; }
+html[data-view="hp"] .rs-grid { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "trend" "mention" "list" "hist" !important; }
+html[data-view="hp"] .ihsg { flex-direction: column; align-items: stretch; gap: 14px; } html[data-view="hp"] .ihsg-chart { flex: none; } html[data-view="hp"] .ihsg-stats { display: grid !important; grid-template-columns: auto 1fr auto 1fr !important; }
+@media (min-width: 1024px) { html:not([data-view="hp"]) .mc-kpis:has(> :nth-child(10):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* ===== /Lebar penuh ===== */
 /* Live Feed */
 .mo-feed ul { position: relative; }
 .mo-feed li { transition: transform var(--dur-base) var(--ease-out); }
