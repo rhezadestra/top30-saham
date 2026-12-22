@@ -386,6 +386,6 @@ f"**{f(E['stake']/mc*100,0)}% harga RAJA adalah saham RATU.** Membeli RAJA sebag
 'hitung':{'harga':462,'tgl':'22 Des 2026','saham':21061699000,'kurs':18379,'laba':rd(L['dasar'],1),'pe':15,'sk':[{'n':'Pesimis','laba':rd(L['pes'],1),'pe':10},{'n':'Dasar','laba':rd(L['dasar'],1),'pe':15},{'n':'Optimis','laba':rd(L['opt'],1),'pe':rd(M['opt'],1)}],'rentang':[HR['pes'],HR['dasar'],HR['opt']],'balik':{'n':10,'bagi':.5,'akhir':.03,'bagiAkhir':.75},'lk':'2026-09-30','berikut':'Laporan tahun 2026, perkiraan akhir Maret 2027'},
 'sumber':[{'n':i+1,'judul':a,'media':b,'tanggal':c,'url':d} for i,(a,b,c,d) in enumerate(SRC)],'infografis':inf}
 if __name__=='__main__':
-    p=fROOT+'/data/riset/{RID}.json'
+    p=ROOT+f'/data/riset/{RID}.json'
     json.dump(rep,open(p,'w'),ensure_ascii=False,indent=1);print(RID,sum(len(s['md']) for s in secs))
     if '-p' in sys.argv: print('\n\n'.join('## '+s['judul']+'\n'+s['md'] for s in secs))
