@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T16:14:59+07:00",
+ "updated": "2026-12-22T16:21:00+07:00",
  "window": {
-  "start": "2026-12-21T16:14:59+07:00",
-  "end": "2026-12-22T16:14:59+07:00",
+  "start": "2026-12-21T16:21:00+07:00",
+  "end": "2026-12-22T16:21:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 225
+   "items": 153,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 84
+   "items": 77
   },
   "Investor.id": {
    "via": "google",
-   "items": 182
+   "items": 181
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -971,34 +974,6 @@
    ]
   },
   {
-   "id": "a060844a3610",
-   "title": "Askrindo Syariah Kantongi Laba Rp 248,69 Miliar hingga November 2026",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T16:20:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZktOVTR6UWlnWDA1Tlc0VXctSTEtVjVpcHJxZTh5alRETWl3eGpkZ1VRaTdLYXAzcVZpZS1CQk9pLUgwdDQwZ3c5T1laZXBVbVk3bzhJaWZtcUNfcmtFTXBINmc5bE5sTlNWUnVxa05samhJajE2NEFlYnhDTU9aTmphZEZKYlVRTmE4N2g2al9kamQxMHRWeFRtdG91UzRCZmFYMNIBngFBVV95cUxPVlk2VzZJcXRjTjhEaE1GY3pVSjJHVmdmQWVaeHZmaG9ra05Ca1ZYdjg5TU1VSWRaWWFreEJvcXM3QmZjdlRheFNRWWVreUNiNG5vR2lXaFQ3Z3N0amY3WmlucTQ2LUNNRWFHR3VHajN3Y2tRSFZlSDJGWlg3VXg0ckQzTzJscEZKTmpKR2FsWk9lMW1qOFBoV0s3X3BOQQ?oc=5",
-     "title": "Askrindo Syariah Kantongi Laba Rp 248,69 Miliar hingga November 2026"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T08:59:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOVRIYTUycm5pQi1KQlFLTlNSUVl1X19sWWE0ZHRKTEs3elhwM2pzZnlSalNsaXNhTWNvVUlPNEV5MXNRSUpGRWllMFpJcnZTV1RBLXpsZzZzb0t6TFNTcHlmRjBmT3d0cW5GNndyaTViaEFsQUxpV2VWNTU2U21ITWZ2dVZfUWwyTXpHMFVfd2stT1FIa21xVjFWNmJ4V1VKUW5keERtUC1vMElXY0lVeWhvTHY5UdIBrwFBVV95cUxOSmtsQ2hOb3J5X3M0NklkOXFwYTl6S3VmaXptVlNTaDNBU3VWZU1ueWNiVmJrSVJSZG5yS1hWQlRBak9tb1pMQTJiRm1ZOEJYSWVWY1RfcXdyYWNOZEZsbjlCQlZrbWU0bGpoeGhzcTloeHJWa0pDcjF6SThITHFZYXZOV1QyTTF4Z0VIX2FQcXZCNDFCcER5bEtpb1Y1Wkp4RXdnOWYtNnZONVdZRVFZ?oc=5",
-     "title": "Askrindo Kantongi Laba Rp 859 Miliar hingga November, Hasil Underwriting Naik 81,5%"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T08:59:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOVRIYTUycm5pQi1KQlFLTlNSUVl1X19sWWE0ZHRKTEs3elhwM2pzZnlSalNsaXNhTWNvVUlPNEV5MXNRSUpGRWllMFpJcnZTV1RBLXpsZzZzb0t6TFNTcHlmRjBmT3d0cW5GNndyaTViaEFsQUxpV2VWNTU2U21ITWZ2dVZfUWwyTXpHMFVfd2stT1FIa21xVjFWNmJ4V1VKUW5keERtUC1vMElXY0lVeWhvTHY5UQ?oc=5",
-     "title": "Askrindo Kantongi Laba Rp 859 Miliar hingga November, Hasil Underwriting Naik 81,5%"
-    }
-   ]
-  },
-  {
    "id": "e5452f39c730",
    "title": "Defisit APBN 2026 Diproyeksi 2,85 Persen PDB, Peringkat RI Bertahan di BBB+",
    "category": "Makro",
@@ -1425,6 +1400,28 @@
      "time": "2026-12-22T04:15:47+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYkVLall2NlBMeVBNM3A3MDlJckFNU09xWUFONldTNVVUSzVET0I1ajRRa0pCelJDblptbDZNbW5feUxyOEVXSEQzZDBjanpwcERrRkg3TzBCV2hHN09VVDdBQV9DemM2Ylk5VWNjWDJhSDRBRmtPOXdUWkt1TTJfWi1uMHBCdlR4NkZMWHVnWkZmZjZmaGxyaWx4SU1uMlByQ3c?oc=5",
      "title": "Ekonomi Dinamis, OJK Sesuaikan Roadmap Asuransi"
+    }
+   ]
+  },
+  {
+   "id": "5a64b6140dc1",
+   "title": "Askrindo Kantongi Laba Rp 859 Miliar hingga November, Hasil Underwriting Naik 81,5%",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T08:59:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOVRIYTUycm5pQi1KQlFLTlNSUVl1X19sWWE0ZHRKTEs3elhwM2pzZnlSalNsaXNhTWNvVUlPNEV5MXNRSUpGRWllMFpJcnZTV1RBLXpsZzZzb0t6TFNTcHlmRjBmT3d0cW5GNndyaTViaEFsQUxpV2VWNTU2U21ITWZ2dVZfUWwyTXpHMFVfd2stT1FIa21xVjFWNmJ4V1VKUW5keERtUC1vMElXY0lVeWhvTHY5UdIBrwFBVV95cUxOSmtsQ2hOb3J5X3M0NklkOXFwYTl6S3VmaXptVlNTaDNBU3VWZU1ueWNiVmJrSVJSZG5yS1hWQlRBak9tb1pMQTJiRm1ZOEJYSWVWY1RfcXdyYWNOZEZsbjlCQlZrbWU0bGpoeGhzcTloeHJWa0pDcjF6SThITHFZYXZOV1QyTTF4Z0VIX2FQcXZCNDFCcER5bEtpb1Y1Wkp4RXdnOWYtNnZONVdZRVFZ?oc=5",
+     "title": "Askrindo Kantongi Laba Rp 859 Miliar hingga November, Hasil Underwriting Naik 81,5%"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T08:59:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOVRIYTUycm5pQi1KQlFLTlNSUVl1X19sWWE0ZHRKTEs3elhwM2pzZnlSalNsaXNhTWNvVUlPNEV5MXNRSUpGRWllMFpJcnZTV1RBLXpsZzZzb0t6TFNTcHlmRjBmT3d0cW5GNndyaTViaEFsQUxpV2VWNTU2U21ITWZ2dVZfUWwyTXpHMFVfd2stT1FIa21xVjFWNmJ4V1VKUW5keERtUC1vMElXY0lVeWhvTHY5UQ?oc=5",
+     "title": "Askrindo Kantongi Laba Rp 859 Miliar hingga November, Hasil Underwriting Naik 81,5%"
     }
    ]
   },
