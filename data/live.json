@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T17:12:49+07:00",
+ "updated": "2026-12-22T17:15:49+07:00",
  "window": {
-  "start": "2026-12-21T17:12:49+07:00",
-  "end": "2026-12-22T17:12:49+07:00",
+  "start": "2026-12-21T17:15:49+07:00",
+  "end": "2026-12-22T17:15:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 226
+   "items": 227
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 66
+   "items": 65
   },
   "Investor.id": {
    "via": "google",
-   "items": 181
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -613,6 +617,42 @@
    ]
   },
   {
+   "id": "ce21858d6f18",
+   "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri",
+   "category": "Regulasi",
+   "tickers": [
+    "ECII"
+   ],
+   "summary": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri (Foto: dok ECII)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T10:18:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/penuhi-aturan-free-float-ecii-alihkan-11945-juta-saham-treasuri",
+     "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T10:18:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdzYyU2FRMXBPOG5TOFlodlFndktCdjZaMzJQN1I0bDh3Y2FPaEthWGU3eXdjeHdoQm1jN3gxZ1drUkswSGpNNERBTk93RTJYM2dPVF9NU3pIaW5yM28xd0U0RUFLLTBPbmxnVTJFNHdHQ1VZRnZpR1FMaVprNFpKYkx0SHhlX3hLZ3YyS2ZQa1ZYR0JzSW9RVGsxamhUQ3RHb3o1TtIBqgFBVV95cUxQdlRuTTNBNHpoVXB1T3gtT21kckoyQzFZeWpWTjdCOHVzOTBocTE1YXJzYjZSa0ttaFVjSkQxd09xOThsOWZsUG0zUjFOYWJycmE4dzVPU0xTalQycEdnNmM4X0N5T1NlS2x3R2VFenJsXzd4Qm9CclZTN3hjU1VzNVlnQ2FlTTdCMjB3empBX3QtaFgxd2tnYmwxY3c3WDRoaVF0d3Axa2dTQQ?oc=5",
+     "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T17:03:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZXoyYndIQ2RnWGJKODNkUGd5dWhZSjFKOWdZdGJVMjJZYlVBYkRMSW5Qck5DR2JaMjVtamtyNnNLd0J3RUhITzJPTXkzUGZEV1RtdnV1ZnNDYkF2ME5TOV9uVEE3WFpxUmYyc0JsQS13TWI2QldJOXpMV3NBdzQtU1FUZXpXQ2NBMEwyeTI1R1VwWXdpU254TnVtQjhpWmJBWVUxemZOdUVRX1R3M0lDN3ZxVHEtVm9QRXNyWEJvb1gzZw?oc=5",
+     "title": "Electronic City (ECII) Alihkan 119 Juta Saham Treasuri, Cek Prospeknya"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T17:03:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONkxTV3dreHBNVjRhc09HN1htZFhGWkRjM1dzZjNZa0lrb1F1d2xGNjhwYVVqSnlkbWpFbThtZmhORHp4OUlzYjY1Sll1OE5yUzM5Zk9MXzdESlhBbDlJWndRQTkyR2JRLVVtclA0aEJYUlFfRjFiY3pOTXNWbU43WXpWbWc0dnM3YzQ5azJxazlkSHJmMXhCWGpDMFg4aDJoQmktTlZn0gGeAUFVX3lxTE9ncXI2RlBhQjdfLTFDTWtvTjRoRks0VFZqRmlTT3VtemxGOHRPMFNvdVRyODhlMTlCWHVzS3JfMkVhamd2S0VoOWJjcnA4T0NYVVB6c2tqWG54c2JTYVV2VGRfbDJycmdhemdYWGFZQnh0dTREdTBHeG9WVllLMS00MkZrVU02aEo4Zk9Rd1RhVjhjQk5wMHNXVFA3YUxB?oc=5",
+     "title": "Electronic City (ECII) Alihkan 119 Juta Saham Treasuri, Cek Prospeknya"
+    }
+   ]
+  },
+  {
    "id": "aa0d3e1a4bf9",
    "title": "Bursa Asia Melemah, Saham Chip Tertekan Kekhawatiran Pembatasan Ekspor AS",
    "category": "Regulasi",
@@ -703,36 +743,6 @@
      "time": "2026-12-22T09:35:39+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261222090025-17-796217/emiten-tommy-soeharto-hits-delisting-dari-bursa-ini-alasannya",
      "title": "Emiten Tommy Soeharto HITS Delisting dari Bursa, Ini Alasannya"
-    }
-   ]
-  },
-  {
-   "id": "ce21858d6f18",
-   "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri",
-   "category": "Regulasi",
-   "tickers": [
-    "ECII"
-   ],
-   "summary": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri (Foto: dok ECII)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T10:18:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/penuhi-aturan-free-float-ecii-alihkan-11945-juta-saham-treasuri",
-     "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T10:18:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdzYyU2FRMXBPOG5TOFlodlFndktCdjZaMzJQN1I0bDh3Y2FPaEthWGU3eXdjeHdoQm1jN3gxZ1drUkswSGpNNERBTk93RTJYM2dPVF9NU3pIaW5yM28xd0U0RUFLLTBPbmxnVTJFNHdHQ1VZRnZpR1FMaVprNFpKYkx0SHhlX3hLZ3YyS2ZQa1ZYR0JzSW9RVGsxamhUQ3RHb3o1TtIBqgFBVV95cUxQdlRuTTNBNHpoVXB1T3gtT21kckoyQzFZeWpWTjdCOHVzOTBocTE1YXJzYjZSa0ttaFVjSkQxd09xOThsOWZsUG0zUjFOYWJycmE4dzVPU0xTalQycEdnNmM4X0N5T1NlS2x3R2VFenJsXzd4Qm9CclZTN3hjU1VzNVlnQ2FlTTdCMjB3empBX3QtaFgxd2tnYmwxY3c3WDRoaVF0d3Axa2dTQQ?oc=5",
-     "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T17:03:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZXoyYndIQ2RnWGJKODNkUGd5dWhZSjFKOWdZdGJVMjJZYlVBYkRMSW5Qck5DR2JaMjVtamtyNnNLd0J3RUhITzJPTXkzUGZEV1RtdnV1ZnNDYkF2ME5TOV9uVEE3WFpxUmYyc0JsQS13TWI2QldJOXpMV3NBdzQtU1FUZXpXQ2NBMEwyeTI1R1VwWXdpU254TnVtQjhpWmJBWVUxemZOdUVRX1R3M0lDN3ZxVHEtVm9QRXNyWEJvb1gzZw?oc=5",
-     "title": "Electronic City (ECII) Alihkan 119 Juta Saham Treasuri, Cek Prospeknya"
     }
    ]
   },
