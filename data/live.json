@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T16:33:00+07:00",
+ "updated": "2026-12-22T16:35:59+07:00",
  "window": {
-  "start": "2026-12-21T16:33:00+07:00",
-  "end": "2026-12-22T16:33:00+07:00",
+  "start": "2026-12-21T16:35:59+07:00",
+  "end": "2026-12-22T16:35:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 222
+   "items": 156,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 78
+   "items": 75
   },
   "Investor.id": {
    "via": "google",
@@ -877,28 +880,6 @@
      "time": "2026-12-22T08:40:25+07:00",
      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA0MUprSzRDR3VRcm1iMWVmMTh0ZEx3c3J1XzJzTVphY2RRbGRrb2ktREluVGZ2czN5VWlYT3VUQVJwZFg5Z1BlQkN3Q0hENE5JVW1QQV9BWDd4NlRUZUltNjJNNWFuME8xNnJfWk1wWHdJZ2NIV1FIMnFB?oc=5",
      "title": "Arus Deras Saham Bumi Resources (BUMI)"
-    }
-   ]
-  },
-  {
-   "id": "7cf1d925fb45",
-   "title": "Mubadala Putuskan Investasi Lapangan Gas Tangkulo, Target Produksi 2029",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "Mubadala Energy mengumumkan Final Investment Decision (FID) sebagai operator lapangan gas Tangkulo di Blok South Andaman.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-21T16:35:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZ3BXRS02dVpUVFFJZ0t2NU00RWZpbURjS3ZvSjJ5MmswRVcxVDN4TzhVeDZKbXdnSjc4VTJFby1KRkN3bkxZV0lQTzBUeHVwN2hEWjRkaXFETm5XNnpnS0tHT3JNZWJYOUVPWlY4QV9wMlNmNmxwNlNEYll6ajlQVHRWSFBES0Z4NnBVV0dYMU5mY0RobEZPRURxdjl1Q2xxWUp4MXh6YXEyeDFJT0JHLUJvWmlRaW5sOFluQ09kVQ?oc=5",
-     "title": "Mubadala Putuskan Investasi Lapangan Gas Tangkulo, Target Produksi 2029"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-21T19:10:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131289/mubadala-umumkan-fid-lapangan-gas-tangkulo-produksi-awal-2029",
-     "title": "Mubadala Umumkan FID Lapangan Gas Tangkulo, Produksi Awal 2029"
     }
    ]
   },
@@ -2810,6 +2791,22 @@
      "time": "2026-12-21T19:11:32+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQamVDWjdqRzJFSV81bVBZRTRlZ3NOWlNkcHBCYU1XRHpJd2JFcEphMzhaQ01xZVlHNUNfa2lJY3BETGYxd2tGcWVhUmV6N00tZkZzc0xJUnZXVUt2dDRYNE1pbWlMZTV0M3VONWNpSUR2R0JlSHEyUVFCWU9oWHk5QmttUkpxblE4R3FOcjBKdTFTbVNodWhmeUxKX2lpQ3piRTlBdVBPc1BrNnBId0o3QjU3NW7SAawBQVVfeXFMUFJ5SFRyYmpCRkZZOURuVEdpN3NlZHNlQzFTZjR1VzVSdDc3NHpzZDRub2J4c1NWdWtnSkVDd21sTzZpd01oZ3g1TUxXSFd3UWIwQ0dpS0ZLbkhKTzJjd3Nkakpwd3BUWnMwVFBOdjZZa0pBbWh1SFdySjYySWdWdU5xb3dOaExjdjJEOEJVRDlrX0o0SFUtN3Zxb25yaDV0SDhWWTNqZm1SMTZOdA?oc=5",
      "title": "Lippo Karawaci (LPKR) Resmi Hapus 20,7 Juta Saham Treasuri, Jumlah Saham Berkurang"
+    }
+   ]
+  },
+  {
+   "id": "309cba593e68",
+   "title": "Mubadala Umumkan FID Lapangan Gas Tangkulo, Produksi Awal 2029",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "Mubadala Energy mengumumkan Final Investment Decision (FID) sebagai operator lapangan gas Tangkulo di Blok South Andaman.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-21T19:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131289/mubadala-umumkan-fid-lapangan-gas-tangkulo-produksi-awal-2029",
+     "title": "Mubadala Umumkan FID Lapangan Gas Tangkulo, Produksi Awal 2029"
     }
    ]
   },
