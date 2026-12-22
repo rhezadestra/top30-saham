@@ -1,5 +1,9 @@
 # Cover riset (halaman 1 laporan)
 
+**WAJIB juga: infografis.** Setelah cover, baca `docs/riset_infografis.md` dan tulis kunci `"infografis"` di JSON yang sama
+(minimal diagram `alur`; `tren` dan `porsi` bila datanya ada) sebelum menjalankan `riset_export.py`. Grafik lain dibuat otomatis
+dari tabel laporan.
+
 Setiap laporan di data/riset/<ID>.json punya kunci `"cover"` berisi JSON di bawah. Aplikasi (claude/proto.html) dan
 PDF (scripts/riset_export.py → scripts/riset_cover.py) merender cover dari JSON ini memakai template dan ilustrasi yang
 sama (blok `/*RCOVER*/` di proto.html). Jangan menulis HTML di JSON.

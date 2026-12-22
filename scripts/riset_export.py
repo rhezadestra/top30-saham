@@ -245,7 +245,36 @@ def to_docx(r, path):
 
 
 # ---------- PDF ----------
-def to_pdf(r, path):
+def fig_at(bls, s):
+    """Letak grafik, sama dengan riAt() di claude/proto.html."""
+    p = next((k for k, b in enumerate(bls) if b["t"] == "h" and b["v"] == s.get("di")), -1) if s.get("di") else -1
+    for k in range(p + 1, len(bls)):
+        if bls[k]["t"] == "h":
+            break
+        if bls[k]["t"] == "table":
+            return k
+    return p + 1
+
+
+def infografis(r, path):
+    """Segarkan grafik otomatis dari tabel laporan, simpan ke JSON, lalu buat gambarnya. Gagal di sini tidak menggagalkan PDF."""
+    try:
+        import riset_infografis as ri
+        ri.derive(r)
+        err = ri.check(r)
+        if err:
+            bad = {int(re.search(r"\d+", e).group()) for e in err}
+            print("infografis dilewati (perbaiki lalu ulangi):\n  - " + "\n  - ".join(err))
+            r["infografis"] = [x for i, x in enumerate(r["infografis"]) if i not in bad]
+        ri.simpan(r, path)
+        return ri.png(r)
+    except Exception as e:  # noqa: BLE001
+        print("infografis tidak masuk PDF:", e)
+        return {}
+
+
+def to_pdf(r, path, pics=None):
+    pics = pics or {}
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_LEFT
     from reportlab.lib.pagesizes import A4
@@ -254,7 +283,7 @@ def to_pdf(r, path):
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.lib.pagesizes import landscape
-    from reportlab.platypus import (BaseDocTemplate, Frame, ListFlowable, ListItem, NextPageTemplate, PageBreak, PageTemplate,
+    from reportlab.platypus import (BaseDocTemplate, Frame, CondPageBreak, Image, KeepTogether, ListFlowable, ListItem, NextPageTemplate, PageBreak, PageTemplate,
                                     Paragraph, Spacer, Table, TableStyle)
 
     base, bold = "Helvetica", "Helvetica-Bold"
@@ -325,6 +354,24 @@ def to_pdf(r, path):
                 out.append(f)
         flush()
         return out
+
+    def figs(sec):
+        return [x for x in r.get("infografis") or [] if x.get("sec") == sec and x.get("id") in pics]
+
+    def figure(x):
+        import io
+        data, w, h = pics[x["id"]]
+        k = min(width / w, 610 / h)
+        note = (x.get("catatan") or "") + (" Sumber: " + " ".join(f"[{n}]" for n in x["sumber"]) if x.get("sumber") else "")
+        im = Image(io.BytesIO(data), w * k, h * k)
+        im.hAlign = "LEFT"
+        return KeepTogether([Spacer(1, 5), Paragraph(escape(x["judul"]), ParagraphStyle("figt", parent=S["h2"], textColor=accent, spaceAfter=6)), im, Spacer(1, 3), Paragraph(inline(note), ParagraphStyle("fign", parent=S["note"], spaceBefore=2, spaceAfter=9))])
+
+    # Judul tidak boleh tertinggal sendirian di dasar halaman: minta ruang untuk isi atau grafik sesudahnya.
+    def ruang(L):
+        x = L[0] if L else None
+        return CondPageBreak(min(640, 95 + min(width / pics[x["id"]][1] * pics[x["id"]][2], 610)) if x else 70)
+
     story = [Paragraph(escape(f"{r['kode']} Research Report · {r.get('nama', '')}"), S["title"])]
     sk = r.get("skor") or {}
     meta = at_label(r) + " · AI Research" + (f" · Red flag score {sk.get('redflag', '-')}/10 · Management score {sk.get('manajemen', '-')}/5" if sk else "") + (f" · Insider signal score {sk['orangdalam']}/5" if sk.get("orangdalam") is not None else "")
@@ -340,10 +387,11 @@ def to_pdf(r, path):
         story.append(Spacer(1, 6))
     if r.get("ringkas"):
         story.append(Paragraph(inline(r["ringkas"]), S["sum"]))
+    story += [figure(x) for x in figs("ringkas")]
     if tk:
         story.append(PageBreak())
     for n, s in enumerate(r.get("sections", []), 1):
-        story.append(Paragraph(escape(f"{n}. {title_of(s)}"), S["h1"]))
+        judul = Paragraph(escape(f"{n}. {title_of(s)}"), S["h1"])
         sec_flow = []
         bls = blocks(s.get("md", ""), s.get("id", ""))
         # Tabel sangat lebar (>= 8 kolom, mis. Matriks Tesis) dicetak di halaman mendatar: dari subjudulnya
@@ -355,15 +403,24 @@ def to_pdf(r, path):
                 en = next((j for j in range(k + 1, len(bls)) if bls[j]["t"] == "h"), len(bls))
                 land_start.add(st)
                 land_end.add(en)
+        # Grafik tetap di halaman tegak: bila tabelnya di halaman mendatar, grafik diletakkan sebelum halaman itu.
+        fig_k = {}
+        for x in figs(s.get("id", "")):
+            k = fig_at(bls, x)
+            fig_k.setdefault(k - 1 if k - 1 in land_start else k, []).append(x)
+        story += [ruang(fig_k.get(0) or (fig_k.get(1) if bls and bls[0]["t"] == "h" else None)), judul]
         in_land = False
         for k, bl in enumerate(bls):
             if k in land_end and in_land:
                 sec_flow += [(NextPageTemplate("port"), False), (PageBreak(), False)]
                 in_land = False
+            sec_flow += [(figure(x), False) for x in fig_k.get(k, [])]
             if k in land_start and not in_land:
                 sec_flow += [(NextPageTemplate("land"), False), (PageBreak(), False)]
                 in_land = True
             if bl["t"] == "h":
+                if not in_land and not bl["neg"]:
+                    sec_flow.append((ruang(fig_k.get(k + 1)), False))
                 sec_flow.append((Paragraph(inline(bl["v"]), S["h2"]), bl["neg"]))
             elif bl["t"] == "p":
                 sec_flow.append((Paragraph(inline(bl["v"]), S["p"]), bl["neg"]))
@@ -391,6 +448,7 @@ def to_pdf(r, path):
                 sec_flow.append((Spacer(1, 6), False))
         if in_land:
             sec_flow += [(NextPageTemplate("port"), False), (PageBreak(), False)]
+        sec_flow += [(figure(x), False) for x in fig_k.get(len(bls), [])]
         story += redline(sec_flow)
     story.append(Paragraph("Sources", S["h1"]))
     src = []
@@ -455,13 +513,15 @@ def main():
         ids = [f[:-5] for f in os.listdir(DIR) if f.endswith(".json") and f != "index.json"
                and not os.path.exists(os.path.join(DIR, f[:-5] + ".pdf"))]
     for i in ids:
-        r = json.load(open(os.path.join(DIR, i + ".json"), encoding="utf-8"))
+        src = os.path.join(DIR, i + ".json")
+        r = json.load(open(src, encoding="utf-8"))
         out = os.path.join(DIR, i + ".pdf")
-        to_pdf(r, out)
+        pics = infografis(r, src)
+        to_pdf(r, out, pics)
         add_cover(r, out)
         if want_docx:
             to_docx(r, os.path.join(DIR, i + ".docx"))
-        print("ok", i, os.path.getsize(os.path.join(DIR, i + ".pdf")))
+        print("ok", i, os.path.getsize(os.path.join(DIR, i + ".pdf")), "infografis:", len(pics))
 
 
 if __name__ == "__main__":
