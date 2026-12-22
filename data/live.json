@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-22T10:17:47+07:00",
+ "updated": "2026-12-22T10:20:47+07:00",
  "window": {
-  "start": "2026-12-21T10:17:47+07:00",
-  "end": "2026-12-22T10:17:47+07:00",
+  "start": "2026-12-21T10:20:47+07:00",
+  "end": "2026-12-22T10:20:47+07:00",
   "hours": 24
  },
  "target": 30,
@@ -53,11 +53,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 87
+   "items": 86
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -769,33 +773,6 @@
      "time": "2026-12-21T16:53:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaHVCSmpwSXl0dFoxX19RZnZlMU1rc0c5UzNrMDN2dUVES2k0a2hqN01VS0FvNlhXRmN3RjM2a29wYjlPc3gzZkhVcDdEUk82MkZ3aUsxY2VBbE53QkFBa2lBdlRwZndGcFVOWUdsS1l5MWx0ZlVKenN2MWU1b1V6VGxiUFYwZE5nRjgxREVXUzZxV2dGVms5eWJCVEw5WXQ2Wmcya3kwMVY0OUF3Y3Rz?oc=5",
      "title": "Machbramindo Harum Abadi (WANG) IPO, Incar Dana Rp108,3 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "946c1fdf71a7",
-   "title": "SMBC (BTPN) dan Grup Djarum TOWR Sepakati Ubah Fasilitas Kredit Jadi Rp2 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMBC",
-    "BTPN",
-    "TOWR",
-    "MUFG"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-21T10:19:23+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNThuTmJ4SzAyRlpneUI0N0h5bVJKSlpZM3BTbHBRM2ZkdW5jblcySnZRNmQ3NWZSQnRqTVowYjMwbWVJcG5kcVgzX0w4RHgza0t2VFcxT0Z5Rm9HOXpURzd4Uk5pNHVmQkwzQ3E4dy0tNHBQUHowQVJxbWdVTHJsXzFJLVFjWlY3Rk9kSzZ1RmFUb29QaEtLOFJtVm5DX1hjRV9pZ2lOYVE4eFdSNi1xcXg3c3FuN1Vla3FBRzljUGJLYzd6anIzRzI3Yzc?oc=5",
-     "title": "SMBC (BTPN) dan Grup Djarum TOWR Sepakati Ubah Fasilitas Kredit Jadi Rp2 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-21T11:52:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSG9TelBQMm1PQTByN3U1ZW5qYkNxWHpUV3puMlMzT1dvYVVmLTdlZkVWMlBtYlk2MGlRZzZLSXQ2NWNpY3FSeXVLR05fYXlnVTVaRzBzWlJsQWFCQmlyQWpVaXRpTXB2X0duaFFHWW4xR0l3U0MtX2ZmZ1pvOEJuWkJLQW9FeV9aUXJCMFhiYUl1VnZuYjdCRVJRVi3SAZYBQVVfeXFMT3RsQWV6SDBhMjUtVmJtMkVnQ1M2cmIwV0ZYVGR5WENmT1V4emQxU2tCQzloQXN5R0Nkdm53bXRaTlduMy1XQTM0enpnU3doTkhYcnFGYXd2dlVzYWJONTUzR0dyd2txSkk4eC0ybHN6dE95QVdZb0VBYW9ld2t6ejM4bkxyTW41Z1FvSnNoQndXVlhORVB3?oc=5",
-     "title": "MUFG Perpanjang Fasilitas Pinjaman Rp 2,5 Triliun ke Grup TOWR"
     }
    ]
   },
@@ -2052,6 +2029,25 @@
    ]
   },
   {
+   "id": "e1d6c16ac44b",
+   "title": "MUFG Perpanjang Fasilitas Pinjaman Rp 2,5 Triliun ke Grup TOWR",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MUFG",
+    "TOWR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-21T11:52:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSG9TelBQMm1PQTByN3U1ZW5qYkNxWHpUV3puMlMzT1dvYVVmLTdlZkVWMlBtYlk2MGlRZzZLSXQ2NWNpY3FSeXVLR05fYXlnVTVaRzBzWlJsQWFCQmlyQWpVaXRpTXB2X0duaFFHWW4xR0l3U0MtX2ZmZ1pvOEJuWkJLQW9FeV9aUXJCMFhiYUl1VnZuYjdCRVJRVi3SAZYBQVVfeXFMT3RsQWV6SDBhMjUtVmJtMkVnQ1M2cmIwV0ZYVGR5WENmT1V4emQxU2tCQzloQXN5R0Nkdm53bXRaTlduMy1XQTM0enpnU3doTkhYcnFGYXd2dlVzYWJONTUzR0dyd2txSkk4eC0ybHN6dE95QVdZb0VBYW9ld2t6ejM4bkxyTW41Z1FvSnNoQndXVlhORVB3?oc=5",
+     "title": "MUFG Perpanjang Fasilitas Pinjaman Rp 2,5 Triliun ke Grup TOWR"
+    }
+   ]
+  },
+  {
    "id": "3719f708e17c",
    "title": "SMGR Jual Saham Anak Usaha Rp3,5 M, Koperasi dan BUMDes Jadi Pembeli",
    "category": "Aksi korporasi",
@@ -2066,6 +2062,22 @@
      "time": "2026-12-21T10:56:17+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261221105252-17-795921/smgr-jual-saham-anak-usaha-rp35-m-koperasi-bumdes-jadi-pembeli",
      "title": "SMGR Jual Saham Anak Usaha Rp3,5 M, Koperasi dan BUMDes Jadi Pembeli"
+    }
+   ]
+  },
+  {
+   "id": "ce21858d6f18",
+   "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri (Foto: dok ECII)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T10:18:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/penuhi-aturan-free-float-ecii-alihkan-11945-juta-saham-treasuri",
+     "title": "Penuhi Aturan Free Float, ECII Alihkan 119,45 Juta Saham Treasuri"
     }
    ]
   },
@@ -2292,22 +2304,6 @@
      "time": "2026-12-21T10:42:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPakhrVktWR0xDMzFHWVdOQ05wWVBncEFiUUh0VEt2RlczYkJwNXVZLXVWQXhnV2VqYU15eThOaFhFcDNGaUF3ZkZhNE5Ta25CaEV5dzg3VWZTQVlGbWVYektBRlg2UkZmaE9XVU9JRi1LWWJHTDRZZUUtNkFjUUhRQzZ6ZHc0RlZ0VGc1U05lTTRWV1ZHN0N3UDJmTWQ5UzJrbkplWTlIUzNuVERzUkV0WVVGMNIBrAFBVV95cUxORm54M2hicmViRWNDNF95bXdUMi1hUF9sb2tNZFZFUVB6X1psYk04WlRUWjRvOV9pMlVWMHVMN2VoeFJ4SS1TRnpMb0xZQ0ZRMGFzR0ZuVzRMc3cxZU9LYWlwWWk2RXV4UXlhaUgzVk9VYWdWYkZ0bDMwcFNwNW5pWUo2ZUxYekNkb1oyRWhldkhoS2VmbDc1LXVvaVF1N21WMGVZdVkySUFiaTFQ?oc=5",
      "title": "Masih Tinggi, OJK Catat BOPO Industri Modal Ventura Capai 94,80% per Oktober 2026"
-    }
-   ]
-  },
-  {
-   "id": "3b77504d0d25",
-   "title": "OJK Perpanjang Masa Penyehatan Bank Bermasalah Jadi 2 Tahun",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Otoritas Jasa Keuangan (OJK) menerbitkan dua peraturan baru untuk memperkuat pengawasan dan penanganan permasalahan perbankan, yakni POJK Nomor 22 Tah",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-21T10:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131236/ojk-perpanjang-masa-penyehatan-bank-bermasalah-jadi-2-tahun",
-     "title": "OJK Perpanjang Masa Penyehatan Bank Bermasalah Jadi 2 Tahun"
     }
    ]
   },
