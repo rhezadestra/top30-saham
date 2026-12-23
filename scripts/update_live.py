@@ -57,9 +57,9 @@ MEDIA = [
      "direct": ["https://www.bloombergtechnoz.com/rss"],
      "google": [gnews("site:bloombergtechnoz.com/detail-news saham OR emiten OR IPO OR dividen OR rights issue"),
                 gnews("site:bloombergtechnoz.com saham OR emiten OR bursa OR OJK")]},
-    {"name": "Stockbit Snips", "abbr": "SNIP", "domains": ["snips.stockbit.com"],
-     "direct": ["https://snips.stockbit.com/snips-terbaru?format=rss"],  # situs Squarespace: ?format=rss
-     "google": [gnews("site:snips.stockbit.com")]},
+    {"name": "Mikirduit", "abbr": "MIKIR", "domains": ["mikirduit.com"],
+     "direct": ["https://www.mikirduit.com/rss/"],  # situs Ghost: /rss/ bawaan
+     "google": [gnews("site:mikirduit.com")]},
 ]
 
 CATS = ["Aksi korporasi", "Regulasi", "Kinerja", "Makro"]
@@ -201,7 +201,7 @@ def host_ok(url, domains):
     return any(h == d or h.endswith("." + d) for d in domains)
 
 
-MEDIA_SUFFIX = re.compile(r"\s+[-–|]\s+(bisnis|kontan|investor|investortrust|idx\s?channel|idxchannel|cnbc|bloomberg\s?technoz|bloombergtechnoz)[\w.]*\.{0,3}\s*$", re.I)
+MEDIA_SUFFIX = re.compile(r"\s+[-–|]\s+(bisnis|kontan|investor|investortrust|idx\s?channel|idxchannel|cnbc|bloomberg\s?technoz|bloombergtechnoz|mikirduit)[\w.]*\.{0,3}\s*$", re.I)
 
 
 def strip_source_suffix(title, m):
@@ -393,7 +393,8 @@ def main():
     now = datetime.now(WIB).replace(microsecond=0)
     start, end = now - timedelta(hours=WINDOW_H), now
 
-    store = {a["url"]: a for a in load(STORE, {"articles": []}).get("articles", [])}
+    aktif = {m["name"] for m in MEDIA}  # artikel dari media yang sudah dicabut ikut dibuang
+    store = {a["url"]: a for a in load(STORE, {"articles": []}).get("articles", []) if a["media"] in aktif}
     feeds = {}
     for m in MEDIA:
         arts, st = collect(m, now)
@@ -411,7 +412,7 @@ def main():
     for a in articles:
         KNOWN_TICKERS.update(re.findall(r"\(([A-Z]{4})\)", a["title"]))
     for a in articles:
-        if a["media"] in ("Bisnis", "Kontan", "Investor.id", "IDX Channel", "CNBC Indonesia", "Bloomberg Technoz", "Stockbit Snips"):
+        if a["media"] in ("Bisnis", "Kontan", "Investor.id", "IDX Channel", "CNBC Indonesia", "Bloomberg Technoz", "Mikirduit"):
             a["title"] = MEDIA_SUFFIX.sub("", a["title"]).strip()
     kept = [a for a in articles if keep_article(a) and datetime.fromisoformat(a["time"]) >= start]
     topics = cluster([dict(a) for a in kept])
