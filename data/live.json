@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T15:02:02+07:00",
+ "updated": "2026-12-23T15:11:02+07:00",
  "window": {
-  "start": "2026-12-22T15:02:02+07:00",
-  "end": "2026-12-23T15:02:02+07:00",
+  "start": "2026-12-22T15:11:02+07:00",
+  "end": "2026-12-23T15:11:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,14 +41,15 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 168,
+   "items": 110,
    "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 87
+   "items": 88
   },
   "IDX Channel": {
    "via": "rss",
@@ -2206,6 +2207,24 @@
      "time": "2026-12-22T15:40:40+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261222143220-17-796377/ojk-tambah-masa-penyehatan-bank-sakit-jadi-2-tahun-risiko-ini-muncul",
      "title": "OJK Tambah Masa Penyehatan Bank Sakit Jadi 2 Tahun, Risiko Ini Muncul"
+    }
+   ]
+  },
+  {
+   "id": "ec3f3addcbf9",
+   "title": "Petrosea (PTRO), Engineering The Future of Mining",
+   "category": "Kinerja",
+   "tickers": [
+    "PTRO"
+   ],
+   "summary": "Petrosea (PTRO), Engineering The Future of Mining (Foto: dok PTRO)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T15:07:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/petrosea-ptro-engineering-the-future-of-mining",
+     "title": "Petrosea (PTRO), Engineering The Future of Mining"
     }
    ]
   },
