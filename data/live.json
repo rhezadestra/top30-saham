@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T06:21:59+07:00",
+ "updated": "2026-12-24T06:30:59+07:00",
  "window": {
-  "start": "2026-12-23T06:21:59+07:00",
-  "end": "2026-12-24T06:21:59+07:00",
+  "start": "2026-12-23T06:30:59+07:00",
+  "end": "2026-12-24T06:30:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,23 +41,33 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 215
+   "items": 110,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 60
+   "items": 58
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 49,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 96
+   "items": 94
   },
   "Investor.id": {
    "via": "google",
-   "items": 189
+   "items": 173,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -254,8 +264,8 @@
  },
  "topics": [
   {
-   "id": "61dd91e9b743",
-   "title": "BEI Denda 3 Sekuritas Terkait Kelalaian Pengawasan Transaksi",
+   "id": "ad565939f568",
+   "title": "BEI Denda Valbury hingga Samuel Sekuritas Total Rp1,22 M",
    "category": "Aksi korporasi",
    "tickers": [
     "DSSA"
@@ -263,12 +273,6 @@
    "summary": "Bursa Efek Indonesia (BEI) menjatuhkan sanksi peringatan tertulis dan denda dengan total nilai Rp1,22 miliar kepada tiga anggota bursa (AB).",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T06:30:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTFVPeHV1bWtoSkdFVGdaSzd4UDdILXM5NGdoeXlHSmtQcG9SX3RqcVhab0VXcXRrbkY2RDZvR1R6NGJ0cGdDZTBhelRTZFZPMUF0YlpUMkVMb21EODRpTUxpUVJmYVRtSU93UHVNOUd0eXdlbThJdkNkSnJBYkVneTRFRGxTY3Y5S2dUX1lhWE12UVE4LV9wbHpHdTNLLXFSa0hRNjM0NER2dlFkZS1r?oc=5",
-     "title": "BEI Denda 3 Sekuritas Terkait Kelalaian Pengawasan Transaksi"
-    },
     {
      "media": "Bloomberg Technoz",
      "time": "2026-12-23T08:00:00+07:00",
@@ -1404,6 +1408,28 @@
    ]
   },
   {
+   "id": "1a90b983f348",
+   "title": "Perdagangan RI-China USD146,47 Miliar, Ekspor Durian Segar Dibuka",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Perdagangan RI-China USD146,47 Miliar, Ekspor Durian Segar Dibuka. (foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T23:17:00+07:00",
+     "url": "https://www.idxchannel.com/economics/perdagangan-ri-china-usd14647-miliar-ekspor-durian-segar-dibuka",
+     "title": "Perdagangan RI-China USD146,47 Miliar, Ekspor Durian Segar Dibuka"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T23:17:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVG4td0JoZW4xZWRHYTV1UVJkTm10YXotRmx6eGxObUxMMDhFZFdIaDlzRVMweG5GQV9VeWNISzNycGc3U2dZb0pBdDRsTnRnN1lyNmhsZWlfcy1FczFRX0VTNVliMG5VVmxtcUE5Ym9DY0RPcEpoeGxrSXhrMWh4SG52UEFzSFJDa2JHTFZOQlN1TkxMNWJ4SG9TN3JKLUkwaWfSAacBQVVfeXFMTU0wN0NZTFNVWTE1dWJmOXMzQzUxcy12ZXVPaWZlZHlQNnJBM0U1X1hhVzAxdlhXOFRWT1d4cjljemVLbkxYTWZuRE9ndmVfOXhUZDBmRmRzSlJ4bWlFNGx1eWYwSEEzLUtWOUo0bjJCUmlUeHhaLVlfSHNOdzZiWDR0NzZyVTZiY2ZsdXh1N1Z5YmNTS0dXbFdjeTUyZHRrUXItOTExQXc?oc=5",
+     "title": "Perdagangan RI-China USD146,47 Miliar, Ekspor Durian Segar Dibuka"
+    }
+   ]
+  },
+  {
    "id": "b59e63f40d83",
    "title": "CCB Indonesia Minta Pemegang Saham Warkat Konversi Saham Sebelum Mei 2030",
    "category": "Makro",
@@ -2001,24 +2027,6 @@
      "time": "2026-12-23T06:34:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOamZ4blVqZktTdUxpR2Z0UzcwUTJYcEtvMllTQ2ZDbnVjZjRPMXNRY05WZ3gyMnYxQVNOUmJCVXVRbU41UldPUWo0SFRxUXo2RVJNVDNNWkUzTGdoek13dmNPVlQ0X0JHYzUwTlJ1eGdfS2dJLS1tckczM3laSUg1NnJkRTBiODdEZWVUUWNBTjhUeEtkdXFyLXZpcHladmRJcWszVTRFcnE5aVQ2d3VVU3NKbjNHY2xEMDA1REJzd3AxampwSnZNRHVB?oc=5",
      "title": "Adhi Karya (ADHI) Alihkan Sisa Dana Rights Issue Rp378,69 Miliar Jadi Modal Kerja"
-    }
-   ]
-  },
-  {
-   "id": "e9f0566c9a63",
-   "title": "Transformasi Bisnis, TLKM Kembali Divestasi Aset",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TLKM"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T06:29:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeEhxdkExazdRVWdTU0hRRExpVXFMbnRCMDNXRWVBM0Y3RDFaMnZUS3IwYW00VHYwXzV3UjNQSXV2dFNlSU15SkJhdGpuVUlMM0hDdk5pM0lZTFg1c1hYTkcwQlBvb0diSmRmOGtpb2tuVXd1cFBjelgyVDlBVzd5Y2ZzanFWa1JO?oc=5",
-     "title": "Transformasi Bisnis, TLKM Kembali Divestasi Aset"
     }
    ]
   },
@@ -2795,24 +2803,6 @@
    ]
   },
   {
-   "id": "14c498b8e87a",
-   "title": "Bank Mandiri (BMRI) Bidik Laba Konsolidasian Rp62,1 Triliun pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T06:30:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWWNXU1NDWkNwTTIxcGlsRVJQSVJvOS1qXzZRalh0YkVRZnE3bDE4ODRGenZaZ3dtMkhTd1R2Vjk1cTFtZjF5Z1c2c1VuZzRaaFViQ0J2dDRwejM4ZGdUUUx1LVpQMXVhN3dONkNEV3I4bWFPXzlTNlRlUnBFcDV3Tkh0SFF3aVVndFJQUHNzQTJ2ZDB4dUxKWE9XSS1YbDU2OWd5SkdfZHprTG9QWmVUOGRLQmZlSGMzWU1JVQ?oc=5",
-     "title": "Bank Mandiri (BMRI) Bidik Laba Konsolidasian Rp62,1 Triliun pada 2027"
-    }
-   ]
-  },
-  {
    "id": "f9b31e7bd2b8",
    "title": "KSEI Bakal Boyong Danantara IM Penetrasi Produk Investasi ke Eropa",
    "category": "Makro",
@@ -2889,22 +2879,6 @@
      "time": "2026-12-24T02:00:00+07:00",
      "url": "https://www.idxchannel.com/news/hasil-survei-kedaikopi-598-persen-masyarakat-puas-dengan-kinerja-pemerintahan-prabowo",
      "title": "Hasil Survei KedaiKOPI: 59,8 Persen Masyarakat Puas dengan Kinerja Pemerintahan Prabowo"
-    }
-   ]
-  },
-  {
-   "id": "1a90b983f348",
-   "title": "Perdagangan RI-China USD146,47 Miliar, Ekspor Durian Segar Dibuka",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Perdagangan RI-China USD146,47 Miliar, Ekspor Durian Segar Dibuka. (foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-23T23:17:00+07:00",
-     "url": "https://www.idxchannel.com/economics/perdagangan-ri-china-usd14647-miliar-ekspor-durian-segar-dibuka",
-     "title": "Perdagangan RI-China USD146,47 Miliar, Ekspor Durian Segar Dibuka"
     }
    ]
   },
