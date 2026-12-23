@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T15:48:01+07:00",
+ "updated": "2026-12-23T15:51:01+07:00",
  "window": {
-  "start": "2026-12-22T15:48:01+07:00",
-  "end": "2026-12-23T15:48:01+07:00",
+  "start": "2026-12-22T15:51:01+07:00",
+  "end": "2026-12-23T15:51:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 225
+   "items": 166,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -445,42 +448,6 @@
    ]
   },
   {
-   "id": "65bdf5271e75",
-   "title": "Jasa Marga (JSMR) Gabung Anak Usaha, Nilai Transaksi Rp 4,17 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "JSMR"
-   ],
-   "summary": "Dua Anak Usaha JSMR Resmi Gabung ke Jasamarga Transjawa Tol (Foto: dok JSMR)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T15:49:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNazVpTEw4T2JuTjdJblJGcEotVmxsNGFEMFJtNW9qTEhQYTF0ME5UV3BybnFyVWtjN2hhUTBYdWloSkZOb3JaUHRiRTdkYmxFSEFkb1dGemk0TmgxOGRub25FMVFiZEJXYXlSVEF5Q0Z5N21hZm5VMTBGX0pfUjZRQTZGMExiVnI0RTU4ZmxYOGpDcXlySFcwY3dCcTZyaVpzSXfSAZoBQVVfeXFMTVg1WGVxWjB2UzZSN0dmc3F4c2NSTzg0dDl4eEc4TWFBeWhacUh0OTlKQmdXTjRvbl9UWG5MY0phUzNFYTVmLXpIWE1XOFI3RGkySWNUbkx5Xzl0RGlyRHJVa1Jpd19uT3lLVWV4VXJfUGl3TGk0eHZoRi1qYTlGeGNnbTBIM0ZjZG0yWmxmNGtnWFlVX09ScHd3QQ?oc=5",
-     "title": "Jasa Marga (JSMR) Gabung Anak Usaha, Nilai Transaksi Rp 4,17 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T16:08:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/dua-anak-usaha-jsmr-resmi-gabung-ke-jasamarga-transjawa-tol",
-     "title": "Dua Anak Usaha JSMR Resmi Gabung ke Jasamarga Transjawa Tol"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T16:08:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWUFRSTFJU0VoM3ZFYlYtWFpzUzQtelNvMTdIc3hQT1h1SGIzSUpPckpqeUhmX0tDNzdSeXJyNm9ZMUwzdGt2UmlqMmI5Nzl4dVpZYUhFLXlxc2EwTFNQUnVSQk5IVW1FdThNODg1OTJndzR0YVVTSUVXWWh1UW9XRFl2TGdtVTkyY2h2NVpVMnlxVV9vV2tkMW93TUNrN1XSAaQBQVVfeXFMUEtiWTlSb0VBRjgwMExwTXd2eExkWDE1cmRFOV9MOXo0ZGsySXkxM3Y1NGtVQjhxNUlGSDVMaDcyUF9MSVNFTWlvaDZrWU1CZ0ZJc000RHlqRDd5VmpXSENNbU1uMVNLMWR4R3BiQlkzdWhxSW9GaWowQzBVUmhPaVhtX2FJRmZzZlBHakVlLWxaYmlldmZPNHh0bi1MVmVvcUxzelk?oc=5",
-     "title": "Dua Anak Usaha JSMR Resmi Gabung ke Jasamarga Transjawa Tol"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T20:05:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUHVRRG4wTUxaQy12UFBZZHVkb3JBNGVBcEI0YlYxUFRkSUNYaTBtb29tS0dSZHR1d29Bam5OQ0p5M1BtNENlSEV3WENFWHdCdEs3SmV3SERITVdSMEJ4LWNUR1YyV09IYnVEd0xkOHJ3ampGbTNXWUpJaERPUkR0TGl4RHo2eXg2bVFMVWVvam5pazVm?oc=5",
-     "title": "JSMR Gabungkan Dua Anak Usaha ke Jasamarga Transjawa Tol"
-    }
-   ]
-  },
-  {
    "id": "d8f2ccc8d998",
    "title": "Chandra Asri (TPIA) Setop Buyback Saham Rp2 Triliun",
    "category": "Aksi korporasi",
@@ -639,6 +606,36 @@
      "time": "2026-12-22T18:41:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTlVBS1ZFMnczODFKTERfZ0tLS2UxV0liVW1JaVlwdWlXaTFNUmtMdnlNOGF0TmppWW5nREdYWFZuTmNqUTRjUXI1MFQwRUxNNldDQ2RrZ1Q1cS0xdk53UUFaeVNvc2JvLWdwbVNKd3JySjZJbE5DZzlVWUFLOThuQWNyb0I0VzBkQnRPakloV29nVjh3Q1ZJVWtR?oc=5",
      "title": "Mengintip Prospek Bisnis Macbramindo Harum (WANG) Jelang IPO"
+    }
+   ]
+  },
+  {
+   "id": "d1412d3e7b27",
+   "title": "Dua Anak Usaha JSMR Resmi Gabung ke Jasamarga Transjawa Tol",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "JSMR"
+   ],
+   "summary": "Dua Anak Usaha JSMR Resmi Gabung ke Jasamarga Transjawa Tol (Foto: dok JSMR)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T16:08:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dua-anak-usaha-jsmr-resmi-gabung-ke-jasamarga-transjawa-tol",
+     "title": "Dua Anak Usaha JSMR Resmi Gabung ke Jasamarga Transjawa Tol"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T16:08:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWUFRSTFJU0VoM3ZFYlYtWFpzUzQtelNvMTdIc3hQT1h1SGIzSUpPckpqeUhmX0tDNzdSeXJyNm9ZMUwzdGt2UmlqMmI5Nzl4dVpZYUhFLXlxc2EwTFNQUnVSQk5IVW1FdThNODg1OTJndzR0YVVTSUVXWWh1UW9XRFl2TGdtVTkyY2h2NVpVMnlxVV9vV2tkMW93TUNrN1XSAaQBQVVfeXFMUEtiWTlSb0VBRjgwMExwTXd2eExkWDE1cmRFOV9MOXo0ZGsySXkxM3Y1NGtVQjhxNUlGSDVMaDcyUF9MSVNFTWlvaDZrWU1CZ0ZJc000RHlqRDd5VmpXSENNbU1uMVNLMWR4R3BiQlkzdWhxSW9GaWowQzBVUmhPaVhtX2FJRmZzZlBHakVlLWxaYmlldmZPNHh0bi1MVmVvcUxzelk?oc=5",
+     "title": "Dua Anak Usaha JSMR Resmi Gabung ke Jasamarga Transjawa Tol"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-22T20:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUHVRRG4wTUxaQy12UFBZZHVkb3JBNGVBcEI0YlYxUFRkSUNYaTBtb29tS0dSZHR1d29Bam5OQ0p5M1BtNENlSEV3WENFWHdCdEs3SmV3SERITVdSMEJ4LWNUR1YyV09IYnVEd0xkOHJ3ampGbTNXWUpJaERPUkR0TGl4RHo2eXg2bVFMVWVvam5pazVm?oc=5",
+     "title": "JSMR Gabungkan Dua Anak Usaha ke Jasamarga Transjawa Tol"
     }
    ]
   },
@@ -2853,6 +2850,22 @@
      "time": "2026-12-22T16:15:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5DakZiLXNZamtHUGg5c0c5NVVaV2dXOEZPZkdrUGFEWThwdUtzVm96VTQtZm8tNHJSc2RqYW9KLTZCNFAyTXgxcGhvMDA5eWg0MkdWdFZOZjZuLWdFR3M4SjBTQ2pFazBwOEYwdFRHbGhvUDU5VjVGS2ZmaHI?oc=5",
      "title": "PT Macbramindo Harum Abadi Tbk (WANG)"
+    }
+   ]
+  },
+  {
+   "id": "8858cf8e32a2",
+   "title": "MK Batasi Swasta Bebaskan Lahan PSN, Proyek Hilirisasi Nikel Terancam Berubah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-23T15:40:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSmdzQ2xPTHBmYUR5RVl4R2RJRmZYMFg2OTgwQzIzc0hhZHRJV3UzRW1vcXFyazNoWmxJYmdfVFNnaTJQMFAwb0IySDZ3WkRZZzcyQkZVOHlCRGN2THRNajhpNnVvSXNiQmw2STlzLUdMUk9ua1A5VjRrSklFMGh1NVBva1M0NzVkZXhSZkQ1Y0RCd19WUEJ1NENZbGRGcFh2bU84amtFeUNVc2JvRzhibdIBqgFBVV95cUxQMGp5OWk2UWxFc25vUEdxMnF4VDJfT2dlQXZDZV9VcG5ndUd0WEVKRWZtOFJBQVRGSHREVDdjTmtCaEM2bW94Q09zTndiSDNOeW1UaGpRakFkdGRmTmJEbDV6aGdza25aSF9lOGRoQ1J3V3ZvZUlrWGVxRlJpWWlmTW5CMWFNRFQ0U2lXYjFPVC14Q1ZTSUFaWmlWaHpUWEJHanhkUWZfU2pxUQ?oc=5",
+     "title": "MK Batasi Swasta Bebaskan Lahan PSN, Proyek Hilirisasi Nikel Terancam Berubah"
     }
    ]
   },
