@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T13:58:18+07:00",
+ "updated": "2026-12-23T14:01:18+07:00",
  "window": {
-  "start": "2026-12-22T13:58:18+07:00",
-  "end": "2026-12-23T13:58:18+07:00",
+  "start": "2026-12-22T14:01:18+07:00",
+  "end": "2026-12-23T14:01:18+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 217
+   "items": 93,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +57,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 91
+   "items": 90
   },
   "Investor.id": {
    "via": "google",
-   "items": 181
+   "items": 9,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -830,31 +838,6 @@
      "time": "2026-12-22T22:30:29+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMWg3eWwyVDhMWE4xQVBqNmNUZkJOYjB4MXl3WHhJY0VhQXJaQ29XLUlzbl8yMHN2RGd4ZW4zaVZSRkg2cUFaVmNDaHJiVWQyWkpGUThubm1ZQ1AtQXd4bHdGWEdWYmc1ekJLcFdKdTFsMkw0YzJMVE1PT2toX0sxQnlSYXRwWlZRQkVuOGQ0UWM1SUFhMTlEbzNrMmozM1NMV2dPUU5xRWJldDhMRkNnbUxVRjNhZlBDTEIwag?oc=5",
      "title": "Jantra (KAQI) Siapkan Rp5 Miliar per Gerai untuk 4 Cabang Baru di 2027"
-    }
-   ]
-  },
-  {
-   "id": "6b5bc181da77",
-   "title": "DEWA Bakal Kantongi Rp 850 Miliar per Tahun dari Proyek PTBA",
-   "category": "Kinerja",
-   "tickers": [
-    "DEWA",
-    "PTBA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T13:58:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWTBUaGd5Y1ZwRW1PdEs4YkFncW01X2NnZTdHWm5aeUZwb3YzYnNQU0tCNDhMdzVTRnFHSmx3TlVCN3BSdkp3ck04TUxvc0ZxN2x5M1NFaXZiWkRXcHFZbGpmbVoyMEo0cFVlQ2pQand6QUY0M1M2VFhzWURvczdaa0RST1AxcnJ3Z041LVRwY05YSVEwWG5NMkhR?oc=5",
-     "title": "DEWA Bakal Kantongi Rp 850 Miliar per Tahun dari Proyek PTBA"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T18:05:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTm5XeFFObVVSM1BiSVFxTXJTamdXNlNzRnJpMWs4QV9fLURXbWxPWl96Z21jWXNHRzJDNEg3SmRQU0FYYWhNM2tVNTc1VzlxY2Fyd2NFSEdveHg5SnFqWm1wZWEwcXJBRkJsbjVFcGw0S3NkdndQelViR1dwYTBUNUt6NzRRUkMyUHZDbDFrbmlFN3k1ajBPOHQ5Sk5WUWJ3SDE40gGbAUFVX3lxTE0wQXJHM0J2ZWlzNkdTQ2FRSG1MOFdKM3NYd2lYem11YlM2LVFLYlJ1RW1UVWZtcTZDRUJXbEJxbWxLWjRoRmI3T0J0Z3pDUDY1b3F0eVZZM25JQzFhYUwxZjFNV2VVZHZfLTJrRE5lUG5FUkFzRWgwYldIQUpYT1pWSHNPY3E0a3BHTmRvUzR0MTM4VWxCWWlaNnBF?oc=5",
-     "title": "Darma Henwa (DEWA) Perkuat Digitalisasi untuk Kelola Proyek Tambang"
     }
    ]
   },
@@ -2775,6 +2758,24 @@
    ]
   },
   {
+   "id": "b79e8ffffd91",
+   "title": "Darma Henwa (DEWA) Perkuat Digitalisasi untuk Kelola Proyek Tambang",
+   "category": "Kinerja",
+   "tickers": [
+    "DEWA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T18:05:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTm5XeFFObVVSM1BiSVFxTXJTamdXNlNzRnJpMWs4QV9fLURXbWxPWl96Z21jWXNHRzJDNEg3SmRQU0FYYWhNM2tVNTc1VzlxY2Fyd2NFSEdveHg5SnFqWm1wZWEwcXJBRkJsbjVFcGw0S3NkdndQelViR1dwYTBUNUt6NzRRUkMyUHZDbDFrbmlFN3k1ajBPOHQ5Sk5WUWJ3SDE40gGbAUFVX3lxTE0wQXJHM0J2ZWlzNkdTQ2FRSG1MOFdKM3NYd2lYem11YlM2LVFLYlJ1RW1UVWZtcTZDRUJXbEJxbWxLWjRoRmI3T0J0Z3pDUDY1b3F0eVZZM25JQzFhYUwxZjFNV2VVZHZfLTJrRE5lUG5FUkFzRWgwYldIQUpYT1pWSHNPY3E0a3BHTmRvUzR0MTM4VWxCWWlaNnBF?oc=5",
+     "title": "Darma Henwa (DEWA) Perkuat Digitalisasi untuk Kelola Proyek Tambang"
+    }
+   ]
+  },
+  {
    "id": "ffb31b692e92",
    "title": "DEWA Andalkan Teknologi Pantau Operasional Tambang Secara Real Time",
    "category": "Kinerja",
@@ -3905,38 +3906,6 @@
      "time": "2026-12-22T14:10:00+07:00",
      "url": "https://www.idxchannel.com/market-news/pefindo-tetapkan-peringkat-ida-kepada-fore-dengan-prospek-stabil",
      "title": "PEFINDO Tetapkan Peringkat idA kepada FORE dengan Prospek Stabil"
-    }
-   ]
-  },
-  {
-   "id": "15f9d24a03b9",
-   "title": "Saham Emiten Boy Thohir Dihitung Ulang, Bisa Melonjak 85%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T14:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPQUlxM2tyRG1RUTdXR3FhdDg1aVliaFJXWGpZNThHODd2dE5Ccm40dDRtdFNGNUxRS2ZMLUcyS0NkME04VjlLZUFmMEwwUzdvbm5VQkhyRmlGeXZvZllmcHhvU2xEdVkzQXFoMm5TaFZpMDRvay1ieG1IdXJ3SmpYc2hSVTVUQTNWUWkzVUxvc1FwNUU?oc=5",
-     "title": "Saham Emiten Boy Thohir Dihitung Ulang, Bisa Melonjak 85%"
-    }
-   ]
-  },
-  {
-   "id": "eb649c0362e5",
-   "title": "Bank Digital Terbaik untuk Perusahaan di Indonesia, Ini Solusi dari DBS",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T14:00:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNGJuUTYwUXh5N0JGVHNGeU1DbDhMNm9ZZ1M3dW1UN1NEVElnODJxOU1RMHBtVTRCUUtmd0ZFaWNvUklmczZ2bnpzMW1QTWlJT3hYUDRCSUVvOUM4aGRaQzF2dVl4NEJoNEg3dWN0Z1pBTVR2Tm4yRjRWMGVuMHQzSTFtVU9fc0tmQ0VERk1nUUlLblJtUG93WkkyOWZpN3RLSTNiZzJCYnJWUdIBogFBVV95cUxQSGhkb05OS0E0c3NzeEduLWNXckpfbjZZaGlYRWgzbHphMWpUV1MtX2Q1VkVXOTZYZHNUMFRONGcxcnV1Z29icFlUZXB4Z1RPazF3em81djZVWVJBV2R2Zi1jLS1aOEFIRHFLcTVETldvT3VKV3p1SFIxd0tQX2NMSlRtQ1poSVNFMUZyaWNJUExadjFlV0tnczRkX3NmTDFZZWc?oc=5",
-     "title": "Bank Digital Terbaik untuk Perusahaan di Indonesia, Ini Solusi dari DBS"
     }
    ]
   }
