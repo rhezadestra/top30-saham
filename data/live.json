@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T21:03:46+07:00",
+ "updated": "2026-12-23T21:10:43+07:00",
  "window": {
-  "start": "2026-12-22T21:03:46+07:00",
-  "end": "2026-12-23T21:03:46+07:00",
+  "start": "2026-12-22T21:10:43+07:00",
+  "end": "2026-12-23T21:10:43+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 222
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 94
+   "items": 93
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 112
+   "items": 60,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -2895,6 +2898,22 @@
      "time": "2026-12-22T21:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQM2tYMnlKYzFMaktxWUViN0tLZ182d3JfVW01ZU1OdTk0UEhLU0NnNGt1Nm5rc0pveTlfcHMwbWlZTDItWTBHMnZqcEtjLXRjb3JjOUJXVEVNcXRIbUxwQVdmWGZ4M2x0NlFqWG9GcVFwdkluaTRsZVl4bEtTanpVQ0psQ1R2SUZKVnM5MXdtbEVBeUtuR1Y1ZGw1NGwxbGdBRmxoT1RIYklCTVBZNGlTUWM0cEhmNGZQMGc?oc=5",
      "title": "Rencana Bisnis Nexora (DOOH) Sambut Prospek Pasar Pusat Data di Asia"
+    }
+   ]
+  },
+  {
+   "id": "68e2529dd4e6",
+   "title": "BI Rate Naik: Gaji Rp 10 Juta, Berapa yang Tersisa Setelah Bayar Cicilan?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-23T21:05:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWlNmN1hvdzJ1M3ZJSFl0YjdfMkVwM3BkeFNNMjFGZFNHOTM1c1ZqN1JoUU5SYmJlTzNHdzZ6aVB6eGlvd2pOY3VHVzdhXzNDcndjSHhha2dmRFZNeXVycXdhT3NFTGJFWGI2c2lWZmd0bkgtNjZpel91SXBoLVJEN0VvUUZyOGQ0VUZmNVphS3R4UGUwLS0wb3dQdHhKakdvd2JSYWk2QjUwVzZCTGRr?oc=5",
+     "title": "BI Rate Naik: Gaji Rp 10 Juta, Berapa yang Tersisa Setelah Bayar Cicilan?"
     }
    ]
   },
