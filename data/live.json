@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T11:13:56+07:00",
+ "updated": "2026-12-23T11:19:55+07:00",
  "window": {
-  "start": "2026-12-22T11:13:56+07:00",
-  "end": "2026-12-23T11:13:56+07:00",
+  "start": "2026-12-22T11:19:55+07:00",
+  "end": "2026-12-23T11:19:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 225
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 177
+   "items": 168,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -437,6 +440,40 @@
    ]
   },
   {
+   "id": "1c523b110770",
+   "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "BNI membeli 67% saham PT BRI Danareksa Sekuritas senilai Rp770,5 miliar dari BRI dalam transaksi afiliasi.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-23T06:43:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMEFOSWI5a3RIVkxiY1hHWW5ienJEWEQ2VEdHbWtxc3BLbHhkMGUyS3IyNWs4QkRRQ09sTkJZTkJmZW5abElMcEVOdzJPMGFNZDQ2UzRQN0dQTlFFRHJPbE5Dakg5MVNKOHZlZkJia282N241UGJ1ZzFkaGx0UThCdmVoZ0I2SzlhNVd0bkswMlBIV2ZQWHlkSTlDVXNQWmdvWWYwQm5majZ6RzE5MU1Z?oc=5",
+     "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-23T08:05:38+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261223071738-17-796565/streamlining-bumn-bni-caplok-67-saham-sekuritas-milik-bri-rp770-m",
+     "title": "Streamlining BUMN, BNI Caplok 67% Saham Sekuritas Milik BRI Rp770 M"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-23T10:30:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV19yZVI0V0MtRjI1LXBJUk1lb1Bhc3k3eWp3eXVidHhBY3JEeDJaUjRtbVlVNEdyR1dqaU1IaFAxTzdDZ29WcUItc0tRZEJBQXJtLURTVHFuMHR5R2x3REcxT1h3UGNUVlZ3eEd2VmppVV8zSXMtblNlclcxTzhqbGQ4dC1uYWk2eklram1xdHhTUGY0Q1lYT1lUb2N6TXFSdnNzdVplLWxYNEU5WnE3NE0zNVh0OGs?oc=5",
+     "title": "BRI Jual 67% Saham BRI Danareksa Sekuritas ke BNI Rp770,5 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-23T11:11:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZC1qTTY1OHpmbFRldHRnajJzQndXSll6YnVhU1hZYzJQcXljSWotdGNkbkhEU3c2d0NacGNkRkY1al9jcEc4ZkdLRXR0bTItM3VQWG9Cb3c0SWExWGpxTjNfcWtmNy00S1BuQi0zc1NsdGhnVExkSWpUai1PZk41WmVGTHVjT3o2eW4zWjdqSzhDVzZ0R2xabW45VzVHSFpSU01LUEVzSHM1R1XSAaQBQVVfeXFMTW1lUnhEQXFRRGtRTE9BbTlxTnp5TTIzdXloc0xJa3BoR21mbzBPTkc3YWJmYnlmTVRHRkhURS1pQWxLNzRNSDE1THpzTWJlay1xS1QyLTF0djQ4Q0JZNmVHYVdjRER4WjBMRDdxWXY1RGVYdXBXdEF6NmxBb3VYcVdnZmlPaXRsZjA2dGhiWnowY29jcHh2a1lCeENtSHMyR0FZN1E?oc=5",
+     "title": "BNI Akuisisi 67% Saham BRI Danareksa Sekuritas, Total Nilai Rp 770,5 Miliar"
+    }
+   ]
+  },
+  {
    "id": "96d6b5f47012",
    "title": "Ancora (OKAS) Ungkap Raupan Kontrak hingga Katalis Pertumbuhan Baru",
    "category": "Aksi korporasi",
@@ -655,34 +692,6 @@
      "time": "2026-12-22T18:41:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTlVBS1ZFMnczODFKTERfZ0tLS2UxV0liVW1JaVlwdWlXaTFNUmtMdnlNOGF0TmppWW5nREdYWFZuTmNqUTRjUXI1MFQwRUxNNldDQ2RrZ1Q1cS0xdk53UUFaeVNvc2JvLWdwbVNKd3JySjZJbE5DZzlVWUFLOThuQWNyb0I0VzBkQnRPakloV29nVjh3Q1ZJVWtR?oc=5",
      "title": "Mengintip Prospek Bisnis Macbramindo Harum (WANG) Jelang IPO"
-    }
-   ]
-  },
-  {
-   "id": "1c523b110770",
-   "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "BNI membeli 67% saham PT BRI Danareksa Sekuritas senilai Rp770,5 miliar dari BRI dalam transaksi afiliasi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T06:43:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMEFOSWI5a3RIVkxiY1hHWW5ienJEWEQ2VEdHbWtxc3BLbHhkMGUyS3IyNWs4QkRRQ09sTkJZTkJmZW5abElMcEVOdzJPMGFNZDQ2UzRQN0dQTlFFRHJPbE5Dakg5MVNKOHZlZkJia282N241UGJ1ZzFkaGx0UThCdmVoZ0I2SzlhNVd0bkswMlBIV2ZQWHlkSTlDVXNQWmdvWWYwQm5majZ6RzE5MU1Z?oc=5",
-     "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-23T08:05:38+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261223071738-17-796565/streamlining-bumn-bni-caplok-67-saham-sekuritas-milik-bri-rp770-m",
-     "title": "Streamlining BUMN, BNI Caplok 67% Saham Sekuritas Milik BRI Rp770 M"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T10:30:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV19yZVI0V0MtRjI1LXBJUk1lb1Bhc3k3eWp3eXVidHhBY3JEeDJaUjRtbVlVNEdyR1dqaU1IaFAxTzdDZ29WcUItc0tRZEJBQXJtLURTVHFuMHR5R2x3REcxT1h3UGNUVlZ3eEd2VmppVV8zSXMtblNlclcxTzhqbGQ4dC1uYWk2eklram1xdHhTUGY0Q1lYT1lUb2N6TXFSdnNzdVplLWxYNEU5WnE3NE0zNVh0OGs?oc=5",
-     "title": "BRI Jual 67% Saham BRI Danareksa Sekuritas ke BNI Rp770,5 Miliar"
     }
    ]
   },
