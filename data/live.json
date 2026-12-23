@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T10:13:12+07:00",
+ "updated": "2026-12-23T10:16:12+07:00",
  "window": {
-  "start": "2026-12-22T10:13:12+07:00",
-  "end": "2026-12-23T10:13:12+07:00",
+  "start": "2026-12-22T10:16:12+07:00",
+  "end": "2026-12-23T10:16:12+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,26 +41,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 224
+   "items": 223
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 65
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 48,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
-   "items": 77
+   "items": 46,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 175
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1520,6 +1520,24 @@
    ]
   },
   {
+   "id": "9cf1df8b7dcc",
+   "title": "Catat Jadwal Stock Split Paragon Karya (PKPK) 1:10",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "PKPK"
+   ],
+   "summary": "Catat Jadwal Stock Split Paragon Karya (PKPK) 1:10 (Foto: dok PKPK)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T10:10:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/catat-jadwal-stock-split-paragon-karya-pkpk-110",
+     "title": "Catat Jadwal Stock Split Paragon Karya (PKPK) 1:10"
+    }
+   ]
+  },
+  {
    "id": "8ce1f57b474d",
    "title": "Harga Batubara & Ekspansi Logistik jadi Pendorong Kinerja Bukit Asam Tbk (PTBA)",
    "category": "Aksi korporasi",
@@ -1838,6 +1856,22 @@
      "time": "2026-12-22T10:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131338/tidak-ada-skema-lock-up-saham-dalam-ipo-maharum",
      "title": "Tidak Ada Skema Lock Up Saham dalam IPO Maharum"
+    }
+   ]
+  },
+  {
+   "id": "5410498440ae",
+   "title": "Dasco Bertemu Danantara dan OJK, Bahas Stabilitas Ekonomi Jelang Ganti Tahun",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Dasco Bertemu Danantara dan OJK, Bahas Stabilitas Ekonomi Jelang Ganti Tahun",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T09:44:00+07:00",
+     "url": "https://www.idxchannel.com/news/dasco-bertemu-danantara-dan-ojk-bahas-stabilitas-ekonomi-jelang-ganti-tahun",
+     "title": "Dasco Bertemu Danantara dan OJK, Bahas Stabilitas Ekonomi Jelang Ganti Tahun"
     }
    ]
   },
@@ -2766,22 +2800,6 @@
      "time": "2026-12-22T10:20:14+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261222095112-17-796238/anak-telkom--tlkm--jual-bisnis-teknologi-ini-ke-kanada-cuan-rp3049-m",
      "title": "Anak Telkom (TLKM) Jual Bisnis Teknologi Ini ke Kanada, Cuan Rp304,9 M"
-    }
-   ]
-  },
-  {
-   "id": "1380d2e1ed32",
-   "title": "Premi Asuransi Jiwa dari Kanal Bancassurance dan Keagenan Tumbuh per Kuartal III-2026",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T10:15:11+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTUJNT29GV1pxSjA3ZnA2Y09nMEVzRjRrcUZLUHF3a0RndDdHZ2k4Q1NKbTluSm0tY3NodzdzS1NiOTNYYzc1eXNwR0VtS2JfRG9pbHBtWGhZM0c0Q2xGSG5Idm13VkxIeDlKTFlKM0N1YWlIdGJYTV9uTld3MjZTWjhjUnVleFhBRzByUkt1cXlSX2F0V2Y5SHVBSjhfeVRaVGVaMDFyaG0tWXJFdTI0VzN6TGtDLXhIYXJXX9IBtgFBVV95cUxOQlpHQ3V3cEs2RDRkWG9zc2hZT3BwZVdGMjJrRjU1dmprVGg3ckd6RVlJVnRpXzZDUVJSVV9LRUlpZGhmSVhwcmFsTWQ5RG8wZ2xXRzNJZkFsQXZScFZNZmxzQjBJRHBMWVdJLU84dlRvTFNEdlppdmxrakNpZHhjM2c5TFMxQjFneURlS0hkdXBZM20zampCS2E0U2RlTkZsenNxdktYdkVmZVpiRmN2bTNyN1gzUQ?oc=5",
-     "title": "Premi Asuransi Jiwa dari Kanal Bancassurance dan Keagenan Tumbuh per Kuartal III-2026"
     }
    ]
   },
