@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T16:03:02+07:00",
+ "updated": "2026-12-23T16:06:02+07:00",
  "window": {
-  "start": "2026-12-22T16:03:02+07:00",
-  "end": "2026-12-23T16:03:02+07:00",
+  "start": "2026-12-22T16:06:02+07:00",
+  "end": "2026-12-23T16:06:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 232
+   "items": 172,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 91
+   "items": 92
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 100
+   "items": 98
   },
   "Investor.id": {
    "via": "google",
@@ -3811,22 +3814,6 @@
      "time": "2026-12-22T16:13:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0RQd2hQcHFoemJ4ajhieDRVVE50S08wRTZCazhVLTg3LUlocmpFZXNkU2tkcEU1cVhvODJOaHBWc3REQ094WTJMRnJTV1FmZlZrWXh6V0ktLW80OEJxMllvVi1PZUpuNmFRcEVjSEVndU9oTEtjazZRSEdfOUN4aU1OdHV6RFN1Xy1ma0JrR1lRd0dsdFN3VUk0cFNDQVByRjR6WVBheXV6ZlpPRTFRTUN3dXBpWFRKNXlOUjBR?oc=5",
      "title": "Antam (ANTM) Cermati Dampak Tarif Ekspor NADI terhadap Bisnis Feronikel"
-    }
-   ]
-  },
-  {
-   "id": "65257869f027",
-   "title": "Drama Politik Malaysia: Ringgit Ambruk, Saham Terendah Sejak Juni 2025",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Gejolak politik di Malaysia mengguncang pasar keuangan, menyebabkan ringgit anjlok dan saham merosot. Anwar Ibrahim berusaha redam kekhawatiran investor.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-22T16:05:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261222144832-17-796381/drama-politik-malaysia-ringgit-ambruk-saham-terendah-sejak-juni-2025",
-     "title": "Drama Politik Malaysia: Ringgit Ambruk, Saham Terendah Sejak Juni 2025"
     }
    ]
   }
