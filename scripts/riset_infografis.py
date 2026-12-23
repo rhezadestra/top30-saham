@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "data", "riset")
-JENIS = {"ringkas", "alur", "banding", "skor", "valuasi", "linimasa", "porsi", "perubahan", "status", "ubin", "tren", "nilai", "sens", "pita"}
+JENIS = {"ringkas", "alur", "banding", "skor", "valuasi", "linimasa", "porsi", "perubahan", "status", "ubin", "tren"}
 CITE = re.compile(r"\s*\[\d{1,3}(?:\s*[,;\u2013-]\s*\d{1,3})*\]")
 NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
 KOSONG = re.compile(r"data tidak ditemukan|tidak bermakna|^\s*(n/a|[-\u2013\u2014]|sama)\b|^\s*$", re.I)
@@ -118,7 +118,7 @@ def g_ringkas(r):
     if not g:
         return None
     return {"id": "ringkas", "sec": "ringkas", "jenis": "ringkas", "judul": "Laporan dalam satu layar", "skor": g, "status": st["rows"] if st else [], "kpi": kpi,
-            "catatan": "Skor adalah penilaian penulis laporan dari bukti di dalamnya." if r.get("format") == 2 else "Skor adalah penilaian penulis laporan dari bukti di bagian 3, 7, 10, dan 11."}
+            "catatan": "Skor adalah penilaian penulis laporan dari bukti di bagian 3, 7, 10, dan 11."}
 
 
 def g_kinerja(r):
@@ -206,13 +206,10 @@ def angka1(cell, sat):
 
 
 def g_valuasi(r):
-    for h, rows in tables(r, "valuasi"):
-        g = len(rows[0]) >= 4 and valuasi1(r, h, rows)
-        if g:
-            return g
-
-
-def valuasi1(r, h, rows):
+    T = [(h, rows) for h, rows in tables(r, "valuasi") if len(rows[0]) >= 4]
+    if not T:
+        return None
+    h, rows = T[0]
     hd = [clean(x) for x in rows[0]]
     per_metrik = bool(re.match("metrik", hd[0], re.I))
     if per_metrik:
@@ -269,7 +266,7 @@ def valuasi1(r, h, rows):
             panel.append({"n": n, "rows": R})
     if not panel:
         return None
-    nt = "Tiap panel punya skala sendiri; batang yang terpotong berarti nilainya jauh di luar skala." + (" Harga semua emiten dari tanggal yang sama." if r.get("format") == 2 else " Tanggal data tiap emiten bisa berbeda, lihat tabel.")
+    nt = "Tiap panel punya skala sendiri; batang yang terpotong berarti nilainya jauh di luar skala. Tanggal data tiap emiten bisa berbeda, lihat tabel."
     if adaasm:
         nt += " Sebagian angka adalah hitungan penulis (bertanda Asumsi atau dihitung di tabel)."
     if bed:

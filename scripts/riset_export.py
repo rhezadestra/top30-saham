@@ -20,7 +20,7 @@ SEC_EN = {"laporan": "Full Stock Research Report", "kinerja": "Earnings Call Bre
           "moat": "Competitive Moat Analysis", "valuasi": "Valuation Comparison", "katalis": "Stock Catalyst Calendar",
           "manajemen": "Management Quality Review", "debat": "Bull vs. Bear Debate", "pemula": "Beginner Stock Checklist",
           "kepemilikan": "Analisa Transaksi Kepemilikan Saham", "tesis": "Matriks Tesis"}
-title_of = lambda s: s["judul"] if s.get("tj") else SEC_EN.get(s.get("id"), s.get("judul", ""))
+title_of = lambda s: SEC_EN.get(s.get("id"), s.get("judul", ""))
 BULAN = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
 
 
@@ -44,11 +44,11 @@ STATUS_DOT = {"\U0001F7E2": "#1E8E5A", "\U0001F7E1": "#C99A06", "\U0001F534": "#
 ASTRAL = re.compile("[\U00010000-\U0010FFFF\uFE0F]")
 
 
-def col_widths(rows, total, min_w, char_w=4.7, pad=10, prop=False):
+def col_widths(rows, total, min_w, char_w=4.7, pad=10):
     """Lebar kolom: rata untuk tabel kecil; untuk tabel lebar (>= 6 kolom) proporsional ke panjang isi,
     dan tiap kolom minimal selebar kata terpanjangnya supaya kata tidak terpotong."""
     n = len(rows[0])
-    if n < 6 and not prop:
+    if n < 6:
         return [total / n] * n
     clean = lambda c: re.sub(r"\[([^\]]+)\]\(https?://[^)]+\)", r"\1", re.sub(r"\[\d+\]|\*\*", "", c))
     longest = [max((len(w) for r in rows for w in clean(r[ci]).split()), default=1) for ci in range(n)]
@@ -79,8 +79,6 @@ def blocks(md, sec_id=""):
     """Hasil: daftar dict. t: h/p/ul/ol/table; neg = bagian bernada negatif (diberi garis merah)."""
     L = (md or "").replace("\r", "").split("\n")
     out, i, allneg, region = [], 0, sec_id == "redflag", False
-    q = sec_id.endswith("~")  # laporan format 2: merah hanya di bawah subjudul peringatan (sama dengan mdParse di proto.html)
-    is_neg, neg_col = (lambda t: False, lambda h: False) if q else (globals()["is_neg"], globals()["neg_col"])
     calm = sec_id == "tesis"  # Matriks Tesis: sinyal lewat status 🟢🟡🔴, paragraf tidak diberi kotak merah
     is_sep = lambda r: re.match(r"^\s*\|?\s*:?-{2,}", r) and re.match(r"^[\s|:-]+$", r)
     cells = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
@@ -92,7 +90,7 @@ def blocks(md, sec_id=""):
             continue
         m = re.match(r"^\s*#{1,6}\s+(.*)$", l)
         if m:
-            region = bool(re.search("berhati-hati|membatalkan", m.group(1), re.I)) if q else is_neg(m.group(1)) and not re.search("bull", m.group(1), re.I)
+            region = is_neg(m.group(1)) and not re.search("bull", m.group(1), re.I)
             out.append({"t": "h", "v": m.group(1), "neg": allneg or region})
             i += 1
             continue
@@ -206,7 +204,7 @@ def to_docx(r, path):
 
     for n, s in enumerate(r.get("sections", []), 1):
         doc.add_heading(f"{n}. {title_of(s)}", 1)
-        for bl in blocks(s.get("md", ""), s.get("id", "") + ("~" if s.get("tj") else "")):
+        for bl in blocks(s.get("md", ""), s.get("id", "")):
             if bl["t"] == "h":
                 doc.add_heading(re.sub(r"\*\*", "", bl["v"]), 2)
             elif bl["t"] == "p":
@@ -383,7 +381,7 @@ def to_pdf(r, path, pics=None):
         story.append(Paragraph("Key Takeaways", ParagraphStyle("kt", parent=S["h1"], textColor=colors.HexColor("#2447C7"))))
         kst = ParagraphStyle("ktp", parent=S["p"], fontSize=10, leading=14.5, spaceAfter=5, leftIndent=14, firstLineIndent=-14)
         for i, x in enumerate(tk, 1):
-            neg = r.get("format") != 2 and bool(NEG_RE.search(x)) and not BULL_START.search(x)
+            neg = bool(NEG_RE.search(x)) and not BULL_START.search(x)
             col = ' color="#B13A22"' if neg else ""
             story.append(Paragraph(f'<font color="#2447C7"><b>{i}.</b></font>&nbsp;&nbsp;<font{col}>{inline(x)}</font>', kst))
         story.append(Spacer(1, 6))
@@ -395,12 +393,12 @@ def to_pdf(r, path, pics=None):
     for n, s in enumerate(r.get("sections", []), 1):
         judul = Paragraph(escape(f"{n}. {title_of(s)}"), S["h1"])
         sec_flow = []
-        bls = blocks(s.get("md", ""), s.get("id", "") + ("~" if s.get("tj") else ""))
+        bls = blocks(s.get("md", ""), s.get("id", ""))
         # Tabel sangat lebar (>= 8 kolom, mis. Matriks Tesis) dicetak di halaman mendatar: dari subjudulnya
         # sampai sebelum subjudul berikutnya, lalu kembali ke halaman tegak.
         land_start, land_end = set(), set()
         for k, bl in enumerate(bls):
-            if bl["t"] == "table" and len(bl["rows"][0]) >= 8 and not s.get("tj"):
+            if bl["t"] == "table" and len(bl["rows"][0]) >= 8:
                 st = k - 1 if k and bls[k - 1]["t"] == "h" else k
                 en = next((j for j in range(k + 1, len(bls)) if bls[j]["t"] == "h"), len(bls))
                 land_start.add(st)
@@ -436,7 +434,7 @@ def to_pdf(r, path, pics=None):
                 ch = ParagraphStyle("chw", parent=S["cellh"], fontSize=7.4, leading=9.4) if wide else S["cellh"]
                 cc = ParagraphStyle("cw", parent=S["cell"], fontSize=7.4, leading=9.4) if wide else S["cell"]
                 data = [[Paragraph(inline(c), ch if ri == 0 else cc) for c in row] for ri, row in enumerate(val)]
-                t = Table(data, colWidths=col_widths(val, (land_w if wide else width) - 18, 18, 5.1 if wide else 5.9 if s.get("tj") else 5.3, prop=bool(s.get("tj"))), repeatRows=1)
+                t = Table(data, colWidths=col_widths(val, (land_w if wide else width) - 18, 18, 5.1 if wide else 5.3), repeatRows=1)
                 ts = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE2EA")), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F3F5F8")),
                       ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]
                 for ci, nc in enumerate(bl["negcols"]):
@@ -446,7 +444,7 @@ def to_pdf(r, path, pics=None):
                     if nr:
                         ts += [("LINEBEFORE", (0, ri), (0, ri), 2.2, red)]
                 t.setStyle(TableStyle(ts))
-                sec_flow.append((KeepTogether([t]) if s.get("tj") and len(val) <= 9 else t, bl["neg"]))
+                sec_flow.append((t, bl["neg"]))
                 sec_flow.append((Spacer(1, 6), False))
         if in_land:
             sec_flow += [(NextPageTemplate("port"), False), (PageBreak(), False)]

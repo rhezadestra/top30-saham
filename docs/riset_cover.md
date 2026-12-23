@@ -1,7 +1,5 @@
 # Cover riset (halaman 1 laporan)
 
-**Laporan `"format": 2` (mis. RAJA 23 Des 2026):** jangan ditulis ulang dengan template lama. Baca `docs/riset_format2.md`.
-
 **WAJIB juga: infografis.** Setelah cover, baca `docs/riset_infografis.md` dan tulis kunci `"infografis"` di JSON yang sama
 (minimal diagram `alur`; `tren` dan `porsi` bila datanya ada) sebelum menjalankan `riset_export.py`. Grafik lain dibuat otomatis
 dari tabel laporan.
