@@ -12494,8 +12494,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       '<div class="sx-more op-r" style="--i:2"><section><h2>' + T("Nada per tema", "Tone by theme") + '</h2><p>' + T("Batang ditimbang interaksi. Garis tipis tanpa bobot, supaya terlihat bila satu cuitan viral mendominasi.", "Bars are weighted by interactions. The thin line is unweighted, so you can see when one viral post dominates.") + '</p><div class="op-chart" id="op-nada-c"></div></section><section><h2>' + T("Nada harian", "Daily tone") + '</h2><p id="sx-mk"></p><div class="op-chart" id="op-harian-c"></div></section></div>' +
       '<section class="sx-all op-r" style="--i:3"><h2>' + T("Semua cuitan", "All posts") + '</h2><p>' + T("Ringkasan ditulis ulang oleh Claude, bukan kutipan. Tautan membuka cuitan aslinya di X.", "Summaries are rewritten by Claude, not quotes. Links open the original post on X.") + '</p><div id="op-table"></div></section>' +
       '<details class="op-details op-r" style="--i:4"><summary>' + T("Cara pengambilan data, definisi, dan keterbatasan", "How the data is collected, definitions, and limitations") + '</summary><ul>' +
-        "<li><i>" + T("Pengambilan.", "Collection.") + "</i> " + T("Claude menjalankan pencarian “Top” di X lewat akun pengguna dengan kata kunci tiap tema (misalnya IHSG, rupiah, AI bubble, Fed rates, oil prices), membatasi rentang waktu ke tujuh hari terakhir (batas awal dan akhir ditetapkan seragam untuk semua tema) dan batas minimal suka, menggulir beberapa layar hasil, lalu mencatat cuitan beserta angka interaksinya. Cuitan yang tidak berkaitan dengan pasar atau ekonomi dibuang. Dari yang tercatat, paling banyak dua belas cuitan berinteraksi tertinggi per tema yang dipakai. Tanggal cuitan dihitung dari ID cuitan dan memakai waktu WIB.",
-          "Claude runs the “Top” search on X through the user's account with keywords for each theme (for example IHSG, rupiah, AI bubble, Fed rates, oil prices), limits the time range to the last seven days (the same start and end for every theme) and a minimum number of likes, scrolls through several screens of results, then records the posts with their interaction counts. Posts unrelated to markets or the economy are discarded. Of those recorded, at most twelve posts with the highest interactions per theme are used. Each post's date is derived from its ID and uses WIB time.") + "</li>" +
+        "<li><i>" + T("Pengambilan.", "Collection.") + "</i> " + T("Claude menjalankan pencarian “Top” di X lewat akun pengguna dengan kata kunci tiap tema (misalnya IHSG, rupiah, AI bubble, Fed rates, oil prices), membatasi rentang waktu ke tujuh hari terakhir (batas awal dan akhir ditetapkan seragam untuk semua tema) dan batas minimal suka, menggulir beberapa layar hasil, lalu mencatat cuitan beserta angka interaksinya. Cuitan yang tidak berkaitan dengan pasar atau ekonomi dibuang. Dari yang tercatat, paling banyak dua belas cuitan berinteraksi tertinggi per tema yang dipakai. Tanggal cuitan dihitung dari ID cuitan dan memakai waktu WIB. Tombol Update memakai mode cepat: hanya cuitan hari ini dan kemarin yang dicari lalu digabung dengan yang tersimpan (tiap tema menyisakan sampai empat tempat untuk cuitan baru), dan angka interaksi cuitan lama tetap seperti saat diambil. Jadwal harian pukul 06.00 WIB mengambil ulang seluruh tujuh hari.",
+          "Claude runs the “Top” search on X through the user's account with keywords for each theme (for example IHSG, rupiah, AI bubble, Fed rates, oil prices), limits the time range to the last seven days (the same start and end for every theme) and a minimum number of likes, scrolls through several screens of results, then records the posts with their interaction counts. Posts unrelated to markets or the economy are discarded. Of those recorded, at most twelve posts with the highest interactions per theme are used. Each post's date is derived from its ID and uses WIB time. The Update button runs a quick mode: only today's and yesterday's posts are searched and merged with the stored ones (each theme keeps up to four places for new posts), and the interaction counts of older posts stay as captured. The daily 06:00 WIB run collects all seven days again.") + "</li>" +
         "<li><i>" + T("Nama akun.", "Account names.") + "</i> " + T("Nama akun hanya ditampilkan untuk media, lembaga, agregator berita, dan tokoh publik; akun individu biasa tidak ditampilkan. Teks cuitan tidak disalin: ringkasan ditulis ulang oleh Claude, dan tautan membuka cuitan asli di X.",
           "Account names are shown only for media, institutions, news aggregators, and public figures; ordinary individual accounts are not shown. Post text is not copied: summaries are rewritten by Claude, and the link opens the original post on X.") + "</li>" +
         "<li><i>" + T("Tema dan nada.", "Themes and tone.") + "</i> " + T("Tema ditentukan dari kata kunci dan penilaian Claude; satu cuitan hanya masuk satu tema. Nada diberi Claude: −1 bila cuitan menekan atau pesimis terhadap pasar, 0 bila netral atau campuran, +1 bila optimis. Penilaian ini subjektif dan belum diuji pihak lain. Skor tema adalah rata-rata nada ditimbang interaksi (suka + repost + balasan), jadi satu cuitan viral bisa menentukan hasilnya; garis tipis pada grafik menunjukkan rata-rata tanpa bobot.",
@@ -12504,8 +12504,8 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
           "The total number of posts per theme, mentions per day, unique accounts, bot share, and Threads data. All of these need the X API or X search through xAI, plus keyword-search permission for Threads from Meta. Because the sample is only the top posts, the result leans toward the most viral posts and does not represent the whole conversation.") + "</li>" +
         "<li><i>" + T("Repost per 100 suka", "Reposts per 100 likes") + "</i> " + T("membandingkan sebaran ulang dengan apresiasi: angka tinggi berarti cuitan menyebar lebih jauh daripada disukai. Ini petunjuk, bukan bukti amplifikasi terorganisir.",
           "compares re-sharing with appreciation: a high number means a post spread further than it was liked. It is a hint, not proof of organized amplification.") + "</li>" +
-        "<li><i>" + T("Data pasar.", "Market data.") + "</i> " + T("Penutupan harian IHSG (^JKSE) dan kurs USD/IDR (IDR=X) dari Yahoo Finance, diambil otomatis pukul 05.30 WIB untuk sepuluh hari bursa terakhir; hari tanpa angka dibiarkan kosong. Cuitan diperbarui pukul 06.00 WIB. Selisih waktu antara cuitan dan pergerakan pasar belum membuktikan sebab-akibat.",
-          "Daily closes of the IHSG (^JKSE) and the USD/IDR rate (IDR=X) from Yahoo Finance, fetched automatically at 05:30 WIB for the last ten trading days; days without a figure are left blank. Posts are refreshed at 06:00 WIB. A timing overlap between posts and market moves does not prove cause and effect.") + "</li>" +
+        "<li><i>" + T("Data pasar.", "Market data.") + "</i> " + T("Penutupan harian IHSG (^JKSE) dan kurs USD/IDR (IDR=X) dari Yahoo Finance, diambil otomatis pukul 05.30 WIB untuk sepuluh hari bursa terakhir; hari tanpa angka dibiarkan kosong. Cuitan dijadwalkan diperbarui pukul 06.00 WIB dan bisa ditambah lewat tombol Update. Selisih waktu antara cuitan dan pergerakan pasar belum membuktikan sebab-akibat.",
+          "Daily closes of the IHSG (^JKSE) and the USD/IDR rate (IDR=X) from Yahoo Finance, fetched automatically at 05:30 WIB for the last ten trading days; days without a figure are left blank. Posts are scheduled to refresh at 06:00 WIB and can be topped up with the Update button. A timing overlap between posts and market moves does not prove cause and effect.") + "</li>" +
       "</ul></details>" +
       '<p class="op-foot op-r" id="op-foot" style="--i:5"></p></div>';
   }
@@ -13185,22 +13185,28 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   }
 
   // ---------- Tombol Update (hanya di kartu Claude) ----------
-  // Memicu tugas harian "Orbit Pasar" di luar jadwal. Tugas membaca X lewat Chrome di komputer pengguna,
-  // lalu memasang data/sosmed/*.json; halaman memuat ulang sendiri saat meta.json berganti.
-  const SM_TRIG = "trig_01Nv7fcP6tQ9ZAY1bRdCVvRW", SM_KEY = "destranomic.smFire", SM_WAIT = 45 * 60 * 1000;
-  let smApi = null, smSending = false, smTimer = null, smPolled = 0, smNote = null;
+  // Memicu tugas "cuitan X cepat": hanya cuitan hari ini dan kemarin, digabung dengan yang tersimpan. Tugas membaca X
+  // lewat Chrome di komputer pengguna, menulis data/sosmed/status.json saat mulai atau gagal, lalu memasang data baru.
+  const SM_TRIG = "trig_01XaaqJEHR95zviim1PMK8hj", SM_KEY = "destranomic.smFire2", SM_WAIT = 30 * 60 * 1000;
+  let smApi = null, smSending = false, smTimer = null, smNote = null, smStarted = false;
   const smFire = () => { try { const o = JSON.parse(localStorage.getItem(SM_KEY) || "null"); return o && o.t ? o : null; } catch (e) { return null; } };
   const smSave = (o) => { try { o ? localStorage.setItem(SM_KEY, JSON.stringify(o)) : localStorage.removeItem(SM_KEY); } catch (e) {} };
   const smPending = () => { const f = smFire(); return f && Date.now() - f.t < SM_WAIT ? f : null; };
   function smSync() {
     clearTimeout(smTimer);
     const b = document.getElementById("sm-upd"), st = document.getElementById("sm-upd-st"); if (!b || !st) return;
-    const f = smPending(), old = smFire();
+    let old = smFire(); if (old && META && META.cuitan_updated && META.cuitan_updated !== old.base) { smSave(null); old = null; }
+    const f = smPending();
     b.hidden = !smApi; b.disabled = smSending || !!f; b.textContent = smSending ? T("Mengirim…", "Sending…") : f ? T("Memperbarui…", "Updating…") : "Update";
-    b.title = T("Ambil cuitan terbaru sekarang lewat Claude", "Collect the latest posts now through Claude");
+    b.title = T("Ambil cuitan hari ini dan kemarin lewat Claude", "Collect today's and yesterday's posts through Claude");
     let msg = "", kind = "";
     if (smNote) { msg = smNote.m(); kind = smNote.k; }
-    else if (f) { const n = Math.floor((Date.now() - f.t) / 60000); msg = T("Claude sedang mengumpulkan cuitan lewat Chrome di komputer Anda" + (n ? " (" + n + " menit)" : "") + ". Biarkan komputer menyala dan Chrome terbuka. Halaman berganti sendiri saat data masuk.", "Claude is collecting posts through Chrome on your computer" + (n ? " (" + n + " min)" : "") + ". Keep the computer on and Chrome open. This page changes by itself when the data arrives."); }
+    else if (f) {
+      const n = Math.floor((Date.now() - f.t) / 60000), mn = n ? T(" (" + n + " menit)", " (" + n + " min)") : "";
+      if (smStarted) msg = T("Claude sudah mulai membaca X di Chrome komputer Anda" + mn + ". Biarkan komputer menyala. Halaman berganti sendiri saat data masuk; kalau tidak, muat ulang.", "Claude has started reading X in Chrome on your computer" + mn + ". Keep the computer on. This page changes by itself when the data arrives; if it does not, reload.");
+      else if (n >= 5) { msg = T("Claude belum mengabarkan mulai" + mn + ". Buka tugas terjadwal “cuitan X cepat” untuk melihat sebabnya.", "Claude has not reported starting" + mn + ". Open the scheduled task “cuitan X cepat” to see why."); kind = "err"; }
+      else msg = T("Permintaan terkirim, menunggu Claude mulai" + mn + ".", "Request sent, waiting for Claude to start" + mn + ".");
+    }
     else if (old && smApi) { msg = T("Permintaan update terakhir belum menghasilkan data baru. Pastikan komputer menyala, Chrome terbuka, dan X sudah login, lalu tekan Update lagi.", "The last update request has not produced new data. Check that the computer is on, Chrome is open and you are signed in to X, then press Update again."); kind = "err"; }
     st.hidden = !msg; st.textContent = msg; st.className = "sx-upd-st" + (kind ? " " + kind : "");
     if (f) { smTimer = setTimeout(smCheck, 20000); }
@@ -13212,18 +13218,25 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       if (m && m.cuitan_updated && m.cuitan_updated !== f.base) {
         const [posts, mkt] = await Promise.all([getJ(FILES.posts), getJ(FILES.mkt)]);
         if (Array.isArray(posts) && posts.length) {
-          smSave(null); META = m; POSTS = posts; MKT = Array.isArray(mkt) ? mkt : []; D = derive(POSTS, MKT);
+          smSave(null); smStarted = false; META = m; POSTS = posts; MKT = Array.isArray(mkt) ? mkt : []; D = derive(POSTS, MKT);
           ST.region = ""; ST.day = null; ST.all = false; ST.post = null; ST.playing = false; ST.topic = D.theme_summary.slice().sort((a, b) => b.interactions - a.interactions)[0]?.topic || null;
           smNote = { k: "ok", m: () => T("Sudah diperbarui: " + fInt(POSTS.length) + " cuitan.", "Updated: " + fInt(POSTS.length) + " posts.") };
           build(); return;
         }
       }
     } catch (e) { /* coba lagi pada putaran berikutnya */ }
+    try {
+      const st = await getJ("data/sosmed/status.json");
+      if (st && Date.parse(st.t) >= f.t - 120000) {
+        if (st.state === "gagal") { smSave(null); smNote = { k: "err", m: () => T("Update gagal: " + (st.pesan || "sebab tidak tercatat"), "Update failed: " + (st.pesan_en || st.pesan || "no reason recorded")) }; }
+        else if (st.state === "mulai") smStarted = true;
+      }
+    } catch (e) { /* berkas status belum ada */ }
     smSync();
   }
   async function smUpdate() {
     if (!smApi || smSending || smPending()) return;
-    smSending = true; smNote = null; smSync();
+    smSending = true; smNote = null; smStarted = false; smSync();
     try {
       await smApi.callTool("Claude Code Remote", "fire_trigger", { trigger_id: SM_TRIG }, { cache: false });
       smSave({ t: Date.now(), base: (META && META.cuitan_updated) || "" });
@@ -13265,7 +13278,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (!D) return;
     initFormats();
     sxSize(); renderHead(); renderLeft(); renderReader(); renderTime(); renderTable(); sxWire(); renderWide(); renderHead();
-    const lastM = D.mkt.rows.at(-1)?.date; el("op-foot").innerHTML = T("Cuitan dan interaksi diambil pada <i>" + esc(fLong(D.captured)) + "</i>. Data pasar sampai <i>" + esc(fLong(lastM)) + "</i>.", "Posts and interactions captured on <i>" + esc(fLong(D.captured)) + "</i>. Market data up to <i>" + esc(fLong(lastM)) + "</i>.");
+    const lastM = D.mkt.rows.at(-1)?.date; el("op-foot").innerHTML = (() => { const c0 = d3.min(D.P, (p) => p.captured), mix = c0 && c0 !== D.captured, a = "<i>" + esc(fLong(c0 || D.captured)) + "</i>", z = "<i>" + esc(fLong(D.captured)) + "</i>", mk = "<i>" + esc(fLong(lastM)) + "</i>"; return T("Cuitan dan interaksi diambil " + (mix ? "antara " + a + " dan " + z : "pada " + z) + ". Data pasar sampai " + mk + ".", "Posts and interactions captured " + (mix ? "between " + a + " and " + z : "on " + z) + ". Market data up to " + mk + "."); })();
     const mb = document.getElementById("op-motion");
     const syncMotion = () => { mb.setAttribute("aria-pressed", String(!ST.motion)); mb.innerHTML = ST.motion ? ICON_PAUSE : ICON_PLAY; mb.title = ST.motion ? T("Jeda gerak", "Pause motion") : T("Putar gerak", "Resume motion"); mb.setAttribute("aria-label", mb.title); mb.querySelector("svg").setAttribute("width", 16); root.classList.toggle("op-still", !ST.motion); };
     syncMotion();
