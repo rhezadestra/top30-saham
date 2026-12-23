@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T19:36:03+07:00",
+ "updated": "2026-12-23T19:42:03+07:00",
  "window": {
-  "start": "2026-12-22T19:36:03+07:00",
-  "end": "2026-12-23T19:36:03+07:00",
+  "start": "2026-12-22T19:42:03+07:00",
+  "end": "2026-12-23T19:42:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,8 +41,9 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 162,
+   "items": 99,
    "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
   },
@@ -51,8 +52,11 @@
    "items": 98
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 49,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -1124,6 +1128,58 @@
    ]
   },
   {
+   "id": "ccd83ddc7d8b",
+   "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T15:40:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-stok-tinggi-batasi-pergerakan-pasar",
+     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T15:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOGhfVXdLbnhENnloWG51bDJGVU5QRGFDSUFkc05JcUR1dHdDWnQzQ1pzeFNmVHNtRWxlYjVxSURVRE1JVkVaWGJPUHlFTW9OcHdlcHRxSDdHLWZJWkI5R3hCdlNkb3NuQnhZSDF5bElaeUs3cGxaMk1pMGtVUDU0WmZGWE81SDFNZkR0VHpUb2JMd0ZWRzQ5cEN30gGcAUFVX3lxTE94UUQ0RzBjQ3lkSWpWMk5xdTVlby1JMDhxQ0VCbzU4aFZsd0hJU0psRUxRcnhTemxnWUdETlhMZGticHBIcDB5bG9FWkd0MnVCRmo5LWZZTVhwcEczTHJrOGZuYzg4MVR5Rl82MzdhME44XzBlVnZmZUZyeENzY0pkRU5vc0Y5aUlMdkUwMDJubi1GVVBvMlhDLUowOQ?oc=5",
+     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T15:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZmUxTVJ5WFJQMjRENUoxa01CVUVFaHlkWEFIWWp3bXdZTVJkMnNDMWctRklZa1c4Q1FuTGtEbncyeFJUWXRJUTVsb1VrbE1BMUlpX0F2X3RLdW1vRmR6STJ3bjlaWldIUkYwVE1yYmpRWW5FTVRDQzVHb3h5a2FBY2VCWUhaaVg2ZHBNMUthdFp1OC1GdlUxaXBn?oc=5",
+     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
+    }
+   ]
+  },
+  {
+   "id": "3b1355dcc724",
+   "title": "Golden Energy Mines (GEMS) Perkuat Modal Tiga Anak Usaha, Suntik Dana Rp10,08 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "GEMS"
+   ],
+   "summary": "Golden Energy Mines (GEMS) Perkuat Modal Tiga Anak Usaha, Suntik Dana Rp10,08 Miliar. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T19:28:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/golden-energy-mines-gems-perkuat-modal-tiga-anak-usaha-suntik-dana-rp1008-miliar",
+     "title": "Golden Energy Mines (GEMS) Perkuat Modal Tiga Anak Usaha, Suntik Dana Rp10,08 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T19:28:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcXZCU29fTXgtMnhiTEZCUE9hZUZ5VnM0TEYteF9VbzIwWUVCcFNpeHlndVRQNVowOVk4b21fLU5GdVpaYV94LXlWQlNoR3lyeTRyeU03dS1lbU5iXzFZV2Zjb3N3UEtKUHBSdHQ4Z001cnhXdk0ydGFMd0hDaXFOVFdxbmRHWDZTODd5dm42a0l2a3hjRm11SUQ3RFFyeHhTRnJWSDBoM1JoNkxJdUI1bmpOZEwxM0RmUFJz0gHAAUFVX3lxTE44bTRoMVhfVzZCQ1Y2YVdIa3FLODdSaVRIU0JKdk5raFhqdTFvYU1OQXBaaFJnVUV6YVFwSzNiUmhtRUJqREJsQm15aEhqbXlEa0EzREI2Tjdtamx3WjZtNjBiUVNSQ1Rtbmk0V21VcDNvV1ZpZG5sTnJOUTEtcXlWMlRlQlU0U2pmdzZxSC1wZzBDWXFhVFZmNGxGV3lDUXhNZnpSX0d5aVFJcE1IZDM3N09IUWZteVpSQnhqdV9adg?oc=5",
+     "title": "Golden Energy Mines (GEMS) Perkuat Modal Tiga Anak Usaha, Suntik Dana Rp10,08 Miliar"
+    }
+   ]
+  },
+  {
    "id": "9cf1df8b7dcc",
    "title": "Catat Jadwal Stock Split Paragon Karya (PKPK) 1:10",
    "category": "Aksi korporasi",
@@ -1354,24 +1410,24 @@
    ]
   },
   {
-   "id": "ccd83ddc7d8b",
-   "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar",
+   "id": "af91beeb12d4",
+   "title": "Perkuat Distribusi Reksa Dana, MNC Asset Management Gandeng Reliance Sekuritas",
    "category": "Makro",
    "tickers": [],
-   "summary": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar. (Foto: Magnific)",
+   "summary": "PT MNC Asset Management menggandeng PT Reliance Sekuritas Indonesia Tbk untuk memperluas jaringan distribusi produk reksa dana. (Foto: IMG/Aziz Indra)",
    "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "IDX Channel",
-     "time": "2026-12-23T15:40:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-stok-tinggi-batasi-pergerakan-pasar",
-     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
+     "time": "2026-12-23T18:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perkuat-distribusi-reksa-dana-mnc-asset-management-gandeng-reliance-sekuritas",
+     "title": "Perkuat Distribusi Reksa Dana, MNC Asset Management Gandeng Reliance Sekuritas"
     },
     {
      "media": "IDX Channel",
-     "time": "2026-12-23T15:40:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOGhfVXdLbnhENnloWG51bDJGVU5QRGFDSUFkc05JcUR1dHdDWnQzQ1pzeFNmVHNtRWxlYjVxSURVRE1JVkVaWGJPUHlFTW9OcHdlcHRxSDdHLWZJWkI5R3hCdlNkb3NuQnhZSDF5bElaeUs3cGxaMk1pMGtVUDU0WmZGWE81SDFNZkR0VHpUb2JMd0ZWRzQ5cEN30gGcAUFVX3lxTE94UUQ0RzBjQ3lkSWpWMk5xdTVlby1JMDhxQ0VCbzU4aFZsd0hJU0psRUxRcnhTemxnWUdETlhMZGticHBIcDB5bG9FWkd0MnVCRmo5LWZZTVhwcEczTHJrOGZuYzg4MVR5Rl82MzdhME44XzBlVnZmZUZyeENzY0pkRU5vc0Y5aUlMdkUwMDJubi1GVVBvMlhDLUowOQ?oc=5",
-     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
+     "time": "2026-12-23T18:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWGxPZDBIUDlXbzRRSEZQeWludUV5V0E3eFQydUcxZFF0V2FNaG9vVUdBaVVPcWNCUGs5YmhIR1l4Vms0cnAwZmxKMWx5SkpaLTI4dFRvQjI5UW9QNW1nc2pEMTZhZ053MVdIZzQ2aklKSzhLc3I2QngwTnhEYUQwdkhpMWlVUFQ2MWJRMjZTTnRGZFJySi1KU2taaWF6d21NcWZwMy1LYzJOVFFSSmR5ZDJCRlp2VmfSAbwBQVVfeXFMTmpzR3lIaFQ4MU1mWXM4cWRWZUZRYkhnWEJmUDlabDlISkJfaF9QTjM2bXBzdFE3QkFrMVR0RWRqaDZRTHpNc0M1VmhUMUc5aEFJVV80dHhtWlRsY2xKXzk0N1VkY2ZwQWNfUVJPYUVyTk1PVnhBaVlWNFhVVVZVVFEtR3ppSnR3UlQ5eksxeUlWSV9uTy1kNGhEM0Zka01IZXdjN1AwQVdSRUh5M3BlVWpMVlhUMXUtZ24yVXU?oc=5",
+     "title": "Perkuat Distribusi Reksa Dana, MNC Asset Management Gandeng Reliance Sekuritas"
     }
    ]
   },
@@ -1592,24 +1648,6 @@
      "time": "2026-12-23T02:22:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQTRQZHlVMFh0OUN3cGVGM3lTT191UEVUaFF5MG4xenBSQ1dCVnZVSWlSOXhwdUpOSVJhMHJnYVEzTmduNnJadUJwUmhZNTJzbHNFZVNzbWhvb18zdldVUWVObXNTVU9WbV9nV0tfMjVLbVpQS0lwNTNKSnhTNnJwaWIwN2ZGSERkZlZSSDJVbVVmVFJyTmg2UTk3dEhBMl96bXNjcjB2NG12WjR3bWQ3UG1veGRpV3JpTW5F0gHAAUFVX3lxTE1MaTJERVlsNm9PSzlwZUNyWXVCMTVIaEt6d0hqVDB0MXVjT05sOTg1Ykd0TUxOOHdnQkxNQ0FYcWduLTBnX2V1ZEZLbUZoVTIxVUR4WVBieGxwNGs1SHYzTk5BV09RQV9HVzJEMm5WNE1QWThENHRWQlEyZGlWczYyVy1KdFFEOEFoNEdWeU5uZ0pBOTRvSHV5NDlNTXM5Uzd1YjBaZVVzNjUtRXVJRWtNcnlPYldTSmxYd25heUtENg?oc=5",
      "title": "Ekonomi Kreatif Tumbuh 6,86 Persen di Tahun 2025, Ekspor Masih Didominasi Pulau Jawa"
-    }
-   ]
-  },
-  {
-   "id": "3b1355dcc724",
-   "title": "Golden Energy Mines (GEMS) Perkuat Modal Tiga Anak Usaha, Suntik Dana Rp10,08 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "GEMS"
-   ],
-   "summary": "Golden Energy Mines (GEMS) Perkuat Modal Tiga Anak Usaha, Suntik Dana Rp10,08 Miliar. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-23T19:28:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/golden-energy-mines-gems-perkuat-modal-tiga-anak-usaha-suntik-dana-rp1008-miliar",
-     "title": "Golden Energy Mines (GEMS) Perkuat Modal Tiga Anak Usaha, Suntik Dana Rp10,08 Miliar"
     }
    ]
   },
@@ -2972,22 +3010,6 @@
      "time": "2026-12-23T18:35:02+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdG5POHg1ckFOWjA3VFUtbWtFUDNaNzZOTUhvSG55Z0h0enZOWnYzV0lRYXhPbnJWZ1Q5ZG9GQXc4TzlVM0lXN0JOdnhPODRKTHBRTjlqS2U2LXgwTi1VNDJGaERBTEt6MjdMOEFRV0Qta0pZQ2lWZm5odHBVQXltTkFvOXZGd2I1VVZz?oc=5",
      "title": "Emiten Grup Bakrie Diterawang Tak Seindah Harapan"
-    }
-   ]
-  },
-  {
-   "id": "af91beeb12d4",
-   "title": "Perkuat Distribusi Reksa Dana, MNC Asset Management Gandeng Reliance Sekuritas",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PT MNC Asset Management menggandeng PT Reliance Sekuritas Indonesia Tbk untuk memperluas jaringan distribusi produk reksa dana. (Foto: IMG/Aziz Indra)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-23T18:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-distribusi-reksa-dana-mnc-asset-management-gandeng-reliance-sekuritas",
-     "title": "Perkuat Distribusi Reksa Dana, MNC Asset Management Gandeng Reliance Sekuritas"
     }
    ]
   },
