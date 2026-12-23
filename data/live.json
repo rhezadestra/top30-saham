@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T11:28:55+07:00",
+ "updated": "2026-12-23T11:31:55+07:00",
  "window": {
-  "start": "2026-12-22T11:28:55+07:00",
-  "end": "2026-12-23T11:28:55+07:00",
+  "start": "2026-12-22T11:31:55+07:00",
+  "end": "2026-12-23T11:31:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 225
+   "items": 114,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -1224,30 +1228,6 @@
      "time": "2026-12-22T13:55:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQalhidHdyMy1jbTRsSkNyUTB1c3FGMGRrcEtDOGF6WmZSYURqVXhLVWtBcTJEWXpmYktDLVRUS2lHMTdQZGEzZXB2c3JCU01uZXlOYzVoTzhvZUJUMjFZOTIzZVk1aUM1bk9FeGtUaUdDeWR3dGJfczZMcE1PSmw5VklkNnZkaFk0d0x0TFhoTTdmWmZtV0tXaVk4VVhzaXdJYXFuSmQ2ZnJSZ2F3VzBUZGlTLWJuMllOTnJyS1laQ3FPUkk?oc=5",
      "title": "Teruskan Ekspansi Cabang, Jantro Grupo (KAQI) Bidik Pendapatan Tumbuh Dua Digit di 2027"
-    }
-   ]
-  },
-  {
-   "id": "0d2185faf795",
-   "title": "Ooredoo Tunda Caplok Data Center di Indonesia, Bagaimana Prospek Bisnis AI ISAT?",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ISAT"
-   ],
-   "summary": "Ooredoo Tunda Caplok Data Center di Indonesia, Bagaimana Prospek Bisnis AI ISAT? (Foto: Indosat)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T11:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ooredoo-tunda-caplok-data-center-di-indonesia-bagaimana-prospek-bisnis-ai-isat",
-     "title": "Ooredoo Tunda Caplok Data Center di Indonesia, Bagaimana Prospek Bisnis AI ISAT?"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T11:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQczVXZF8tcUlIbWQ3a2J5RjFSaE8tMGpoUDg0WEFuWVVQMEdMZHZXM05QcENYV3ZEVjFndGZWWWNJakRhQkY1Z1ZsQjhnZlVpc1BUYVlvbkZSOGE3eEI1cUcxUTYxY2RLOVhlejBKTE5XcjdTZ3d4eXFqdFBkRWgtRm85TzBPM2xXTVNXcTJ4Z0gwcnFaOUhZNHRnbFd5R0dLRlR5Wl9ka2ZKNFNyUGdPNEZ1bmRMQVdQ0gG-AUFVX3lxTE91QkZRckNRVXI1cEZaVExDTnFDZ1ozaVdjRHFfZFh1by00ck5RWWZVS0dZeWtJakowME5JU1Q5Qlg0R1BxVnBfNkd6VWxsTFN5dUNYOXZqajdUVVFpdUxQLVJ4TWpxLWI1NnFOVVdlX1pXcF9FU0V2cUhBZFRvUWFZcWU0WldKNWpmd0JDbnVYSmxLMEJ6VVpVWlJGMGs2azFLS3hGUzBGS2JGME9USnVWYVROemMzaE5IckZaMEE?oc=5",
-     "title": "Ooredoo Tunda Caplok Data Center di Indonesia, Bagaimana Prospek Bisnis AI ISAT?"
     }
    ]
   },
@@ -2776,22 +2756,6 @@
    ]
   },
   {
-   "id": "80fc9521fb34",
-   "title": "Premi Tunggal Menjadi Penopang Pertumbuhan Premi Asuransi Jiwa per Kuartal III-2026",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T11:31:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLXdEZWcxcXl1OUlpNldLUm9mSWZuMk1TQW5ubGdXRnBfTzRfd3RFUThUc01GQ1lvZHJsaU9wZ0FpdGlBS2lBN0QycGJpbGJPZ1pSS2YzdWFkN2ZsWDd6TmMxWkhkNVNOb0VHbURST3FFWERQWlN0VUtOVGJNcnlpTjg0Rl81ZG1FcGpfYWxUc0lkNVpVUjNFcjVMd3A0LWE4bjNZejVjWXVmekQtUGJsUUc3QzFXX1Eyb1HSAbMBQVVfeXFMT25rTWNVbm00Um54aU1KcnNrYWlXZXV4WjZrZUo5UlJtcGlNOXRJdS01cUNsZGphUzRwYno3X3piMnZjM3dFX21zMXNaZEEwaU9ldXVCWC1ibkd3WWZSQjhTNktDUDl4Wm51OXJHNXJoRndXNE5JT3Yxb2k3SGVVS3Z1WnZyUUZvMGU5al9nZDI4QUZneG83cFZBazhTZXBJUGRHOHMzQVY5VjJaaGVqd1NIblE?oc=5",
-     "title": "Premi Tunggal Menjadi Penopang Pertumbuhan Premi Asuransi Jiwa per Kuartal III-2026"
-    }
-   ]
-  },
-  {
    "id": "33036c9d4c8b",
    "title": "Emiten Hapus Piutang, Debitur dari Pailit hingga Tak Dapat Ditemukan",
    "category": "Makro",
@@ -3802,22 +3766,6 @@
      "time": "2026-12-22T12:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT2pCTVhONzVMLS1kU1U3NTl5WGV1QzdBSE9ERkI1WTZsN21jTmlGZzFKb2xwMGlvNlpsaFdUVHJCOTR5TWdRTVo5VmNCRVpubFVhOWI2ZDI0OFFadUVmNWdZQ2tMZWpYVGVPWTFLNjljRjhCTlQxa0RVa3BOMjd3TE5nSE1sMWxMS2Z6N0FKZ2tKMmhsVDlLcFZXbUJZdGpNMjRwVmpDam13clBkdmF6Rnd6bnpfMXNrNGFWWTZn0gHDAUFVX3lxTE9fbFE3RjNOZHQ4TncyV0wtUGZidHREbTlyd1lnUDQ1M3ZJWnYzbFVjcUUzcjR6QWJ2bVMycHlSUUlmT1ZiNjRncU16X21QSW4wcFhzcHF5LWZKZE5maWFvWXlqN3JNT2dINDRzY09xM0VSelhRc3lDZXg0WkNrREl1TWc3czFjdEg2R1VYRVk4N24zc0tlMFdwZTlDXzhkYkNDU3B6TFV4VGtxaWZxa0t1NnRGdDZnSGZDcjZmbXN4XzlZZw?oc=5",
      "title": "PT DSI Beroperasi 1 Januari 2027, Eksportir Dikenakan Fee 0,5 Persen dari Nilai Ekspor"
-    }
-   ]
-  },
-  {
-   "id": "76051a1898a3",
-   "title": "Jangan Asal Serok Saham! Kenali Dulu Emitennya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T11:30:09+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTnpZYXlQSU9ZcHZjWFZHWkIwUF9iVmpxRnBxU1I5S1E4c2JXc1JLT1hCTnk2M1BZUFpwaXdCaExUYWJDcnA1X19QR1VNWnA5TTExeUV3dTZ2WnEzX245cDlDMFVWVWRrd2d5RWFmWnhKMy1LcVNLLU9oMmthclFtX2Z4TG9Lb0h5UEE?oc=5",
-     "title": "Jangan Asal Serok Saham! Kenali Dulu Emitennya"
     }
    ]
   }
