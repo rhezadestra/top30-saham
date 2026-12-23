@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T15:39:01+07:00",
+ "updated": "2026-12-23T15:42:02+07:00",
  "window": {
-  "start": "2026-12-22T15:39:01+07:00",
-  "end": "2026-12-23T15:39:01+07:00",
+  "start": "2026-12-22T15:42:02+07:00",
+  "end": "2026-12-23T15:42:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 224
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 89
+   "items": 90
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 94
+   "items": 60,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -2199,22 +2202,6 @@
    ]
   },
   {
-   "id": "affef5077dc3",
-   "title": "OJK Tambah Masa Penyehatan Bank Sakit Jadi 2 Tahun, Risiko Ini Muncul",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Otoritas Jasa Keuangan (OJK) telah memperpanjang jangka waktu penyehatan bank bermasalah dari semula paling lama satu tahun menjadi dua tahun.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-22T15:40:40+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261222143220-17-796377/ojk-tambah-masa-penyehatan-bank-sakit-jadi-2-tahun-risiko-ini-muncul",
-     "title": "OJK Tambah Masa Penyehatan Bank Sakit Jadi 2 Tahun, Risiko Ini Muncul"
-    }
-   ]
-  },
-  {
    "id": "ec3f3addcbf9",
    "title": "Petrosea (PTRO), Engineering The Future of Mining",
    "category": "Kinerja",
@@ -2897,6 +2884,38 @@
      "time": "2026-12-22T16:15:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5DakZiLXNZamtHUGg5c0c5NVVaV2dXOEZPZkdrUGFEWThwdUtzVm96VTQtZm8tNHJSc2RqYW9KLTZCNFAyTXgxcGhvMDA5eWg0MkdWdFZOZjZuLWdFR3M4SjBTQ2pFazBwOEYwdFRHbGhvUDU5VjVGS2ZmaHI?oc=5",
      "title": "PT Macbramindo Harum Abadi Tbk (WANG)"
+    }
+   ]
+  },
+  {
+   "id": "ccd83ddc7d8b",
+   "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-23T15:40:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-stok-tinggi-batasi-pergerakan-pasar",
+     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
+    }
+   ]
+  },
+  {
+   "id": "1e99fbd212d9",
+   "title": "Empat Laporan Bank Dunia Soroti Masalah Ketenagakerjaan RI, Pemerintah Didorong Berbenah",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-23T15:37:09+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNNUItdUhfeDF0cllScUVvR2ZiNDk1aUthREFYOUx4T2RhNjdQbElPZC01NnF5VWRBMVZxdFJ2cmppaTl4YXIyVGhnTDFCdzloOEhRWXVhMTJZNlhBbDQ3TERVYWRuOUVibEc5WU9QazNHYzhhaVRxRGRMSG9JUklxQUdDdjFYUjF1Tm9EMVNON0RCdlI1dmtRN2FIYnUwckl0Yms2ZWVIdXFoRDZ4azJoOG9vWFVEeTZvMGlXSXpCcDhlNWpBRjAyNVA2XzM2SlFnNUROeQ?oc=5",
+     "title": "Empat Laporan Bank Dunia Soroti Masalah Ketenagakerjaan RI, Pemerintah Didorong Berbenah"
     }
    ]
   },
@@ -3813,22 +3832,6 @@
      "time": "2026-12-22T15:59:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPS285bFRiNklHQk81MGxGcXJHdV9WN2hrbU1HY0pCc0hGZlRLNDRBNGstUHZGUy1yRjI2d2JDS1pZWGFBS01WeWJDNnEydEJBeXBtcHJQUFNvbVlUM0gxYWU4UEE4cUUzSVpzZTNkWXpITTdzOWRVVXE2WGdKdERUeE92V1o0QmFtaWotSGx5SlhCTmhYRXQyczBjajNLdjZp0gGaAUFVX3lxTE83RzJucDlXRnVlUkd5cF9iTndYb1pIUm1tUTFuZjQ4N0NveG1ZVmpaQWMzOWRZVzNacmpkbXljeTNWelpubDlrY3pHYVNiejJlWGJWTloycW5VOGpraTdEMi11X1hjaDZhMTI1OHJmNnhwTG51U3JEcXQ3OXp3V2l0aXhGRlBac3lZdzNyVXJ2dWF2V0pwRnBLM3c?oc=5",
      "title": "Bank Digital Tak Cukup Andalkan Teknologi untuk Raih Kepercayaan"
-    }
-   ]
-  },
-  {
-   "id": "371561c3148e",
-   "title": "Alur Pendaftaran Ekspor SDA Satu Pintu via DSI per 1 Januari 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PT Danantara Sumberdaya Indonesia (DSI) menetapkan 30 Desember 2026 sebagai evaluasi akhir atau final checkpoint kesiapan sistem ekspor satu pintu.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-22T15:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131410/alur-pendaftaran-ekspor-sda-satu-pintu-via-dsi-per-1-januari-2027",
-     "title": "Alur Pendaftaran Ekspor SDA Satu Pintu via DSI per 1 Januari 2027"
     }
    ]
   }
