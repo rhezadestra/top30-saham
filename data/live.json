@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T13:36:37+07:00",
+ "updated": "2026-12-23T13:42:37+07:00",
  "window": {
-  "start": "2026-12-22T13:36:37+07:00",
-  "end": "2026-12-23T13:36:37+07:00",
+  "start": "2026-12-22T13:42:37+07:00",
+  "end": "2026-12-23T13:42:37+07:00",
   "hours": 24
  },
  "target": 30,
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 179
+   "items": 170,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -541,42 +544,6 @@
    ]
   },
   {
-   "id": "6282614fe236",
-   "title": "Kedawung Setia (KDSI) Umumkan Dividen Interim Rp40,5 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "KDSI"
-   ],
-   "summary": "PT Kedawung Setia Industrial Tbk (KDSI) mengumumkan pembagian dividen interim tunai kepada pemegang saham pada akhir tahun. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T13:40:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/kedawung-setia-kdsi-umumkan-dividen-interim-rp405-miliar",
-     "title": "Kedawung Setia (KDSI) Umumkan Dividen Interim Rp40,5 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T13:40:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQOVI4RHloWmtVSTNpQmJkWnpKUXdTc3Fsc0JjNFh2eVE4TVlrcHBSWENlZERCRWpham1oTFBGQnVldnJNa082bzJlUmw1eEhOUEVENDg1YjlPZjNteXdQZmQwV25xVGpmNzNlVXVuUkwzMzdNT19RN0JIZzQ0YUUxbEI2Q3NnckhtaEFnTmRfeVczRXhuVUFpSUdkSdIBoAFBVV95cUxPZ3Z5YlV1Q2RrU0kzbTNZMkNCc2lQNms2cW5JTmxuZG1xeUdfUEt0aktIR0JpaFVjTFpRazJQeTRZUFR3WG1INk04OFhKd3RIRmE5ZUNZeTZrZG5zYi1WYm8zNDl4dzNjTnVtbmdQdy1XejR3M1V0Q1hQNkJfYW1sUkU5cVJSY1JvaG5LTmppcjdETk4xXzNvbGlhRTBvTzlw?oc=5",
-     "title": "Kedawung Setia (KDSI) Umumkan Dividen Interim Rp40,5 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T14:06:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObDZKWWQ1TDFYeVhQaUhWeEEyR1E1eHFDNXlmb0QySjAyZV9rWloxZHg2MjFyNzdmcGZmd1JIRFdGc1IxYk43Mkp3S0c4bU9sTjF1NUVHMEQ3cXhYXzMxbExFV0wzRjdxNDZ5WnROTDctRjhmSFFFTF8ta291Sy00TEZ5bmF0cUotWklGMUZDY2FGWkg2cjFaem41VzlUV2p0dHhSR9IBnAFBVV95cUxNREc4dXRxZUpKSzh1UzczR0ZXQWJxS3NVdmg2aW5mV1dtSVhmVnd6bnVhRy0xX21RUVdkSXdUbmh5bjBvNG02NXRCdTRKeUlmWDd4WDByb3BaTGdBa2ZWUm5vTERoYjNVa0lXaV9RNlRqNlY1NEVBMk5UQlZaRVJTUVpSdXhSQjk3UTZzZnlwNWdtYXUtRmRJNEdqbHA?oc=5",
-     "title": "Kedawung Setia Industrial (KDSI) Tebar Dividen Interim Rp 40,5 Miliar"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T14:18:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZbDBQV1AtNTluMngyODRoUUlZYWFSQzk2WFY2SFRWUHFSdzVZVmZPdWxYMmMySGN1bW1LeDdXMVhxc2VxZWtoc2oxR3RvbWxNSGZ3dUtQREhvS0xCYldVMW9wRFdpVDRpMGNxVGlFaWtTSHJJSmlURGZqdGhRSFE?oc=5",
-     "title": "Kedawung (KDSI) Guyur Dividen 80% dari Laba"
-    }
-   ]
-  },
-  {
    "id": "a9eace29d2b0",
    "title": "Grup Lippo (MLPL) Kantongi Restu OJK Akuisisi Tokio Marine Life Insurance",
    "category": "Aksi korporasi",
@@ -765,6 +732,30 @@
      "time": "2026-12-23T06:55:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQa2V2LThNSHVRSVlMYV90VVVsOVRycE51RFdzZWNIcHlVeE1MX3gycExXMkF6dmo2ZUlDYWZoQUJ6YTRhTEFWeGVobWU3LUtPMTVaQm51QjVMT2ZiNktuSjhlUDJaa1JKTzBsUlVGUUI1WTFnRVRlWWxvZXJFT0YtdUJJcUVqTDBjaWtqQ1k5dVhoRGNrZHktQU9YcWdCRmQyYlZ0YW1tdTFNLW9KZFE?oc=5",
      "title": "Adhi Karya (ADHI) Gelar RUPSLB, Agendakan Perubahan Pengurus"
+    }
+   ]
+  },
+  {
+   "id": "862e419b5092",
+   "title": "Kedawung Setia Industrial (KDSI) Tebar Dividen Interim Rp 40,5 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "KDSI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T14:06:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObDZKWWQ1TDFYeVhQaUhWeEEyR1E1eHFDNXlmb0QySjAyZV9rWloxZHg2MjFyNzdmcGZmd1JIRFdGc1IxYk43Mkp3S0c4bU9sTjF1NUVHMEQ3cXhYXzMxbExFV0wzRjdxNDZ5WnROTDctRjhmSFFFTF8ta291Sy00TEZ5bmF0cUotWklGMUZDY2FGWkg2cjFaem41VzlUV2p0dHhSR9IBnAFBVV95cUxNREc4dXRxZUpKSzh1UzczR0ZXQWJxS3NVdmg2aW5mV1dtSVhmVnd6bnVhRy0xX21RUVdkSXdUbmh5bjBvNG02NXRCdTRKeUlmWDd4WDByb3BaTGdBa2ZWUm5vTERoYjNVa0lXaV9RNlRqNlY1NEVBMk5UQlZaRVJTUVpSdXhSQjk3UTZzZnlwNWdtYXUtRmRJNEdqbHA?oc=5",
+     "title": "Kedawung Setia Industrial (KDSI) Tebar Dividen Interim Rp 40,5 Miliar"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-22T14:18:58+07:00",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZbDBQV1AtNTluMngyODRoUUlZYWFSQzk2WFY2SFRWUHFSdzVZVmZPdWxYMmMySGN1bW1LeDdXMVhxc2VxZWtoc2oxR3RvbWxNSGZ3dUtQREhvS0xCYldVMW9wRFdpVDRpMGNxVGlFaWtTSHJJSmlURGZqdGhRSFE?oc=5",
+     "title": "Kedawung (KDSI) Guyur Dividen 80% dari Laba"
     }
    ]
   },
@@ -2826,6 +2817,22 @@
      "time": "2026-12-22T16:15:21+07:00",
      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5DakZiLXNZamtHUGg5c0c5NVVaV2dXOEZPZkdrUGFEWThwdUtzVm96VTQtZm8tNHJSc2RqYW9KLTZCNFAyTXgxcGhvMDA5eWg0MkdWdFZOZjZuLWdFR3M4SjBTQ2pFazBwOEYwdFRHbGhvUDU5VjVGS2ZmaHI?oc=5",
      "title": "PT Macbramindo Harum Abadi Tbk (WANG)"
+    }
+   ]
+  },
+  {
+   "id": "7d61e6744eca",
+   "title": "Antisipasi Libur Nataru, Bank Himbara Siapkan Uang Tunai",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Sejumlah bank Himbara menyiapkan uang tunai untuk mengantisipasi peningkatan kebutuhan masyarakat menjelang perayaan Natal 2026 dan Tahun Baru 2027 (N",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-23T13:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/130967/antisipasi-libur-nataru-bank-himbara-siapkan-uang-tunai",
+     "title": "Antisipasi Libur Nataru, Bank Himbara Siapkan Uang Tunai"
     }
    ]
   },
