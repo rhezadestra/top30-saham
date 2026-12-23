@@ -8,7 +8,11 @@ Skrip mengisi posted (tanggal WIB dari ID cuitan, bukan dari tebakan), captured 
 cuitan di luar jendela 7 hari (hari ini dan 6 hari sebelumnya), dan membatasi 12 cuitan per tema (interaksi tertinggi).
 Bila hasil tidak lolos pemeriksaan, berkas lama tidak diubah dan skrip keluar dengan kode 1.
 
-Pakai: python3 scripts/sosmed_build.py --in /tmp/judged.json [--dry]
+Mode cepat (--gabung): masukan hanya cuitan hari ini dan kemarin. Cuitan lama yang masih di dalam jendela 7 hari
+dipertahankan beserta tanggal pengambilannya (captured); cuitan dengan ID yang sama diganti angka barunya. Tiap tema
+menyisakan sampai 4 tempat untuk cuitan yang belum tersimpan, sisanya diisi interaksi tertinggi.
+
+Pakai: python3 scripts/sosmed_build.py --in /tmp/judged.json [--gabung] [--dry]
 """
 import argparse
 import json
@@ -30,6 +34,7 @@ TOPICS = {
     "Komoditas strategis": ("Indonesia", "Global"),  # batu bara, nikel, sawit, emas, tembaga
 }
 PER_TOPIC = 12
+NEW_SLOTS = 4  # mode --gabung: tempat per tema untuk cuitan yang belum tersimpan
 MIN_TOPICS = 4
 
 
@@ -42,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", required=True)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--gabung", action="store_true")
     a = ap.parse_args()
     raw = json.load(open(a.src, encoding="utf-8"))
     today = datetime.now(WIB).date()
@@ -81,9 +87,23 @@ def main():
             q["akun"] = str(p["akun"]).strip()
         rows.append(q)
     eng = lambda r: r["likes"] + r["reposts"] + r["replies"]
+    old_ids = set()
+    if a.gabung:
+        if not rows:
+            print("GAGAL: tidak ada cuitan baru yang lolos; berkas lama tidak diubah", file=sys.stderr)
+            return 1
+        with open(OUT, encoding="utf-8") as f:
+            old = json.load(f)
+        old_ids = {r["id"] for r in old}
+        print("baru:", sum(1 for r in rows if r["id"] not in old_ids), "diperbarui angkanya:", sum(1 for r in rows if r["id"] in old_ids),
+              "lewat 7 hari:", sum(1 for r in old if r["posted"] < lo))
+        rows += [r for r in old if r["id"] not in seen and lo <= r["posted"] <= hi]
     final = []
     for t in TOPICS:
-        final += sorted([r for r in rows if r["topic"] == t], key=eng, reverse=True)[:PER_TOPIC]
+        mine = sorted([r for r in rows if r["topic"] == t], key=eng, reverse=True)
+        fresh = [r for r in mine if r["id"] not in old_ids][:NEW_SLOTS] if a.gabung else []
+        keep = fresh + [r for r in mine if r not in fresh][:PER_TOPIC - len(fresh)]
+        final += sorted(keep, key=eng, reverse=True)
     got = {r["topic"] for r in final}
     for pid, why in drop:
         print("dibuang", pid, why, file=sys.stderr)
