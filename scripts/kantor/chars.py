@@ -3,7 +3,7 @@ import bpy,sys,pickle,math,os,numpy as np
 sys.path.insert(0,'/home/claude/mk');import people as PP
 from mathutils import Matrix,Quaternion
 C=np.array([[1,0,0],[0,0,1],[0,-1,0]],float) # Blender -> three
-AV={'news':'Professions/Business_Female_02','research':'Professions/Business_Male_05','macro':'Professions/Business_Male_06','psych':'Professions/Medical_Female_02','ownership':'Professions/Business_Male_02','orch':'Professions/Business_Male_03','mom':'Adults/Female_Adult_05'}
+AV={'news':'Professions/Business_Female_02','research':'Professions/Business_Male_05','macro':'Professions/Business_Male_06','psych':'Professions/Medical_Female_02','ownership':'Professions/Business_Male_02','orch':'Professions/Business_Male_03','mom':'Adults/Female_Adult_06'}
 CL={'f_pres':('static/f_gestic_presentation_left_01',10),'m_presR':('static/m_gestic_presentation_right_01',10),'m_presL':('static/m_gestic_presentation_left_01',10),'m_talk':('static/m_gestic_talk_relaxed_01',10),'f_sitR':('static/f_sit_chair_idle_relaxed_01',10),'m_sitT':('static/m_sit_table_idle_neutral_01',10),'m_sitG':('static/m_sit_table_gestic_thoughtful',10),'f_sitN':('static/f_sit_chair_idle_neutral_01',10),'m_idle':('static/m_idle_neutral_02',10),'f_idle':('static/f_idle_neutral_03',10),'m_walk':('xy/m_walk_neutral_01',15),'f_walk':('xy/f_walk_neutral_01',15)}
 USE={'news':['f_pres','f_idle','f_walk'],'research':['m_presR','m_idle','m_walk'],'macro':['m_presL','m_idle','m_walk'],'psych':['f_sitR'],'ownership':['m_sitT','m_sitG'],'orch':['m_talk','m_idle','m_walk'],'mom':['f_sitN']}
 BN=['Pelvis','Spine','Spine1','Spine2','Neck','Head']
@@ -50,6 +50,7 @@ for k,av in AV.items():
         if not T: continue
         a=np.array(P);parts.append((m.name.split('.')[0],dict(P=V[a[:,0]],N=ln[a[:,1]],UV=uv[a[:,1]],W=W[a[:,0]],T=np.array(T))))
     RO={nm(b.name):C@np.array(world(arm,b).to_3x3().normalized()) for b in arm.data.bones if nm(b.name) in bi};CH[k]=dict(ro=RO,mesh=parts,rest=np.array([rest[b] for b in BN]),parent=[-1 if par[b] is None else bi[par[b]] for b in BN]);print(k,'hilang',miss,[(n,len(p['P']),len(p['T'])) for n,p in parts],'tinggi',V[:,1].max().round(2),V[:,1].min().round(2),'pelvis',rest['Pelvis'].round(3),flush=True)
+import mommy;mommy.tekstur();CH['mom']['mesh']=mommy.bentuk(CH['mom']['mesh'])
 CLP={}
 for c,(f,fps) in CL.items():
     bpy.ops.wm.read_factory_settings(use_empty=True);A=PP.imp(PP.R+'Animations/all_animations_max_motextr_'+f+'.max.fbx') if 0 else PP.imp(PP.R+'Animations/'+('all_animations_max_motextr_static/' if f[0]=='s' else 'all_animations_max_motextr_xy/')+f.split('/')[1]+'.max.fbx');aa=next(o for o in A if o.type=='ARMATURE');f0,f1=aa.animation_data.action.frame_range;n=max(2,round((f1-f0)/30*fps));pb={nm(b.name):b for b in aa.pose.bones};Q=[];X=[]

@@ -1,7 +1,7 @@
 import bpy,sys,os,glob,math,subprocess
 from mathutils import Matrix,Vector
 R='/home/claude/microsoft/microsoft-rocketbox/Assets/';AN=R+'Animations/all_animations_max_motextr_static/'
-W=[('news','Professions/Business_Female_02','f_gestic_presentation_left_01'),('research','Professions/Business_Male_05','m_gestic_presentation_right_01'),('macro','Professions/Business_Male_06','m_gestic_presentation_left_01'),('psych','Professions/Medical_Female_02','f_sit_chair_idle_relaxed_01'),('ownership','Professions/Business_Male_02','m_sit_table_idle_neutral_01'),('orch','Professions/Business_Male_03','m_gestic_talk_relaxed_01'),('mom','Adults/Female_Adult_05','f_sit_chair_idle_neutral_01'),('baby','Children/Female_Child_01','f_idle_neutral_02')]
+W=[('news','Professions/Business_Female_02','f_gestic_presentation_left_01'),('research','Professions/Business_Male_05','m_gestic_presentation_right_01'),('macro','Professions/Business_Male_06','m_gestic_presentation_left_01'),('psych','Professions/Medical_Female_02','f_sit_chair_idle_relaxed_01'),('ownership','Professions/Business_Male_02','m_sit_table_idle_neutral_01'),('orch','Professions/Business_Male_03','m_gestic_talk_relaxed_01'),('mom','Adults/Female_Adult_06','f_sit_chair_idle_neutral_01'),('baby','Children/Female_Child_01','f_idle_neutral_02')]
 def quiet(fn,*a,**k):
     s=os.dup(1);e=os.dup(2);n=os.open('/dev/null',os.O_WRONLY);os.dup2(n,1);os.dup2(n,2)
     try: return fn(*a,**k)
