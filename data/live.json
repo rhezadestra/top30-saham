@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T09:27:24+07:00",
+ "updated": "2026-12-23T09:30:23+07:00",
  "window": {
-  "start": "2026-12-22T09:27:24+07:00",
-  "end": "2026-12-23T09:27:24+07:00",
+  "start": "2026-12-22T09:30:23+07:00",
+  "end": "2026-12-23T09:30:23+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 222
+   "items": 155,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 74
+   "items": 76
   },
   "Investor.id": {
    "via": "google",
@@ -2249,22 +2252,6 @@
    ]
   },
   {
-   "id": "ca445b7ba9de",
-   "title": "OJK Terbitkan Empat Aturan BMKS, Target Operasional Awal 2027",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Empat aturan BMKS dilampirkan dalam SP 262 OJK yang diterbitkan Selasa (22/12/2026).",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-22T09:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131325/ojk-terbitkan-empat-aturan-bmks-target-operasional-awal-2027",
-     "title": "OJK Terbitkan Empat Aturan BMKS, Target Operasional Awal 2027"
-    }
-   ]
-  },
-  {
    "id": "6076feb806f1",
    "title": "Laba Bersih SMBC Indonesia Tumbuh 35%",
    "category": "Kinerja",
@@ -2828,6 +2815,22 @@
      "time": "2026-12-22T09:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131330/den-ungkap-pltu-banjarsari-mati-efek-rkab-ptba-dipotong-50",
      "title": "DEN Ungkap PLTU Banjarsari Mati Efek RKAB PTBA Dipotong 50%"
+    }
+   ]
+  },
+  {
+   "id": "21d9d1264609",
+   "title": "Suahasil Pastikan Hitung Likuiditas Bank Sebelum Tarik SAL",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kementerian Keuangan (Kemenkeu) memastikan bakal memperhitungkan kondisi likuiditas perbankan sebelum melakukan penarikan dana Saldo Anggaran Lebih (S",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-23T09:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131477/suahasil-pastikan-hitung-likuiditas-bank-sebelum-tarik-sal",
+     "title": "Suahasil Pastikan Hitung Likuiditas Bank Sebelum Tarik SAL"
     }
    ]
   },
