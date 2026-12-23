@@ -3195,6 +3195,11 @@ main#view-psych.op-on { background: radial-gradient(900px 520px at 0% 0%, rgba(9
 .op-r3-ov { position: fixed; inset: 0; z-index: 2000; background: #10161d; overflow: hidden; }
 .op-radar-svg.op-r3-full { width: 100%; height: 100%; justify-content: flex-start; padding: 16px; overflow: auto; }
 body.op-r3-lock { overflow: hidden; }
+/* menara layar penuh di PC: kanvas mengisi layar, rincian di panel kanan */
+.op-radar-svg.op-r3-full.pc { padding: 14px 18px; overflow: hidden; box-sizing: border-box; } .pc > .op-r4 { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 440px); grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px 20px; height: 100%; }
+.pc .op-r4-head { grid-column: 1; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px) minmax(0, 1fr); margin: 0; } .pc .op-r4-seg { grid-column: 2; grid-row: 1; } .pc .op-r3-ctl { grid-column: 3; grid-row: 1; justify-self: end; }
+.pc .op-r3-wrap { grid-column: 1; grid-row: 2; min-height: 0; } .pc .op-r4-tl { grid-column: 1; grid-row: 3; margin: 0; padding: 4px 10px; } .pc .op-r3-hint { margin: 16px 0 4px; text-align: left; line-height: 1.5; }
+.op-r4-fs { grid-column: 2; grid-row: 1 / -1; min-height: 0; overflow: hidden auto; padding-left: 20px; border-left: 1px solid var(--line); } .op-r4-fs .op-r4-info { margin-top: 0; } .op-r4-fs .op-r3-card { max-width: none; margin: 0 0 16px; box-sizing: border-box; }
 .op-r4 { width: 100%; min-width: 0; }
 .op-r4-head { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px; margin-bottom: 8px; }
 .op-r4 .op-r3-ctl { position: static; flex-direction: row; gap: 4px; } .op-r4 .op-r3-ctl button { width: 34px; height: 36px; background: transparent; }
@@ -12491,15 +12496,19 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>';
 
   // ---------- Radar ----------
-  let radarEsc = null, radarHome = null, radarOv = null;
+  let radarEsc = null, radarHome = null, radarOv = null, radarFs = false, radarRz = 0;
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && radarFs && radarOv) { radarFs = false; toggleFull(); } });
+  addEventListener("resize", () => { if (!radarOv) return; clearTimeout(radarRz); radarRz = setTimeout(() => { if (radarOv) renderRadar(); }, 120); });
   // Layar penuh: host dipindah ke lapisan di body (elemen fixed di dalam kartu terpotong oleh efek kartu).
   function toggleFull() {
     const host = document.getElementById("op-radar-svg"); if (!host) return;
     if (!host.classList.contains("op-r3-full")) {
       radarHome = document.createComment("radar"); host.parentNode.insertBefore(radarHome, host);
       radarOv = document.createElement("div"); radarOv.className = "op op-r3-ov"; document.body.appendChild(radarOv); radarOv.appendChild(host); host.classList.add("op-r3-full"); document.body.classList.add("op-r3-lock");
+      const de = document.documentElement; if (innerWidth >= 1000 && de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().then(() => { radarFs = true; }).catch(() => {});
     } else {
-      host.classList.remove("op-r3-full"); document.body.classList.remove("op-r3-lock");
+      host.classList.remove("op-r3-full", "pc"); document.body.classList.remove("op-r3-lock");
+      if (radarFs) { radarFs = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
       if (radarHome && radarHome.parentNode) { radarHome.parentNode.insertBefore(host, radarHome); radarHome.remove(); }
       if (radarOv) radarOv.remove(); radarOv = radarHome = null;
     }
@@ -12507,13 +12516,15 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   }
   // Menara 4D: tiap hari satu lapisan radar, ditumpuk menurut waktu. Mode: week (menara), day (satu lapisan terbuka), theme (satu tema menembus semua hari).
   const RV = { mode: "week", day: null, sel: null, seen: false }; let radarGo = null;
+  const clamp0 = (v, a, b) => Math.max(a, Math.min(b, v));
   function renderRadar() {
     const host = document.getElementById("op-radar-svg"); host.innerHTML = "";
     const full = host.classList.contains("op-r3-full"), n = D.dates.length, N = D.topics.length; if (!n || !N) return;
-    const W = Math.round(full ? Math.max(290, Math.min(innerWidth - 32, 900)) : Math.max(280, Math.min(640, host.clientWidth || 560))), DPR = Math.min(2.5, window.devicePixelRatio || 1);
-    const H = Math.round(full ? Math.max(340, Math.min(innerHeight - 330, 860)) : Math.max(410, Math.min(560, W * 1.24)));
+    const pc = full && innerWidth >= 1000 && innerHeight >= 520, TL0 = pc ? 0.21 : 0.27; host.classList.toggle("pc", pc);
+    const W = Math.round(pc ? innerWidth - 36 - 20 - clamp0(innerWidth * 0.24, 320, 440) : full ? Math.max(290, Math.min(innerWidth - 32, 900)) : Math.max(280, Math.min(640, host.clientWidth || 560))), DPR = Math.min(2.5, window.devicePixelRatio || 1);
+    const H = Math.round(pc ? innerHeight - 28 - 20 - 46 - 66 : full ? Math.max(340, Math.min(innerHeight - 330, 860)) : Math.max(410, Math.min(560, W * 1.24)));
     const S = 360 / N, rad = (d) => d * Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k, ACC = "#68adb1", LT = "#bff3ee";
-    const LAB = 62, R0 = Math.min((W - LAB - 46) / 2, H * 0.31), CXW = LAB + (W - LAB) / 2, TOP = 34;
+    const LAB = 62, R0 = pc ? Math.min((W - 2 * LAB - 130) / 2, H * 0.5) : Math.min((W - LAB - 46) / 2, H * 0.31), CXW = pc ? W / 2 : LAB + (W - LAB) / 2, TOP = pc ? 42 : 34, LX = pc ? Math.max(2, CXW - R0 * 1.22 - 96) : 2;
     // ---- data ----
     const engMax = d3.max(D.P, (p) => p.engagement) || 1, e01 = (p) => Math.log(p.engagement + 1) / Math.log(engMax + 1);
     const byE = (a, b) => b.p.engagement - a.p.engagement, all = [];
@@ -12532,7 +12543,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const tip4 = (d) => fTick(d), dayIdx = (d) => D.dates.indexOf(d);
     // ---- elemen ----
     const bt = (id, ic, lb) => '<button type="button" data-z="' + id + '" aria-label="' + lb + '" title="' + lb + '">' + ic + "</button>";
-    const box = document.createElement("div"); box.className = "op-r4"; box.style.maxWidth = W + "px";
+    const box = document.createElement("div"); box.className = "op-r4"; if (!pc) box.style.maxWidth = W + "px";
     box.innerHTML = '<div class="op-r4-head"><div class="op-r4-t" aria-live="polite"><b></b><span></span></div><div class="op-r3-ctl">' + bt("in", "+", T("Perbesar", "Zoom in")) + bt("out", "−", T("Perkecil", "Zoom out")) + bt("reset", "⟲", T("Setel ulang tampilan", "Reset view")) + bt("full", full ? "✕" : "⛶", full ? T("Tutup layar penuh", "Exit full screen") : T("Layar penuh", "Full screen")) + '</div><div class="op-r4-seg" role="group" aria-label="' + T("Mode radar", "Radar mode") + '">' +
       [["week", T("Minggu", "Week")], ["day", T("Hari", "Day")], ["theme", T("Tema", "Theme")]].map((m) => '<button type="button" data-m="' + m[0] + '">' + m[1] + "</button>").join("") + '</div></div>' +
       '<div class="op-r3-wrap" style="width:' + W + 'px"><canvas tabindex="0" role="img"></canvas></div>' +
@@ -12541,6 +12552,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     host.appendChild(box);
     const $ = (s) => box.querySelector(s), cv = $("canvas"), wrap = $(".op-r3-wrap"), card = $(".op-r3-card"), info = $(".op-r4-info"), play = $(".op-play"), hint = $(".op-r3-hint");
     const side = document.getElementById("op-r4-side"); if (side) { side.innerHTML = ""; const rl = document.getElementById("op-rlist"); if (!full && rl && rl.getBoundingClientRect().left > host.getBoundingClientRect().right - 4) { side.appendChild(card); side.appendChild(info); } }
+    if (pc) { const fs = document.createElement("aside"); fs.className = "op-r4-fs"; fs.append(card, info, hint); box.appendChild(fs); }
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     cv.style.cssText = "width:" + W + "px;height:" + H + "px;max-width:100%;touch-action:" + (full ? "none" : "pan-y") + ";cursor:grab;display:block";
     cv.setAttribute("aria-label", T("Menara radar 4D: ", "4D radar tower: ") + D.P.length + T(" cuitan dalam ", " posts across ") + n + T(" hari dan ", " days and ") + N + T(" tema. Panah kiri/kanan memutar, atas/bawah memiringkan, + dan - zoom, PageUp/PageDown berpindah cuitan.", " themes. Left/right arrows rotate, up/down tilt, + and - zoom, PageUp/PageDown move between posts."));
@@ -12553,17 +12565,17 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     // ---- keadaan tampilan ----
     let mode = RV.mode, fd = dayIdx(RV.day); if (fd < 0) fd = LY.reduce((b, l) => l.inter > LY[b].inter ? l.i : b, 0);
     let selB = all.find((q) => q.p.id === RV.sel) || null, hov = null, hovL = -1, drag = null, pin = null, pd = n - 1, playT = null, t = 0, sw = 200, th = mode === "day" ? 0 : 1; const pts = new Map();
-    const cam = { zoom: 1, px: 0, py: 0, yaw: 14, yawT: null, tl: 0.27, vy: 0, idle: 0 };
+    const cam = { zoom: 1, px: 0, py: 0, yaw: 14, yawT: null, tl: TL0, vy: 0, idle: 0 };
     const kT = () => Math.max(0, D.topics.indexOf(ST.topic));
     function target(i) {
       if (mode === "day") {
-        const np = fd, nf = n - 1 - fd, gs = 11, up = nf ? nf * gs + 14 : 0, dn = np ? np * gs + 14 : 0, R = Math.min(W / 2 - 34, H * 0.4), room = (H - up - dn - 74) / 2, tl = clamp(Math.min(room / R, 0.84) * (cam.tl / 0.27), 0.3, room / R), cy = up + 40 + R * tl;
+        const np = fd, nf = n - 1 - fd, gs = 11, up = nf ? nf * gs + 14 : 0, dn = np ? np * gs + 14 : 0, R = Math.min(W / 2 - 34, H * (pc ? 0.66 : 0.4)), room = (H - up - dn - (pc ? 150 : 74)) / 2, tl = clamp(Math.min(room / R, 0.84) * (cam.tl / TL0), 0.3, room / R), cy = up + 40 + R * tl;
         if (i === fd) return { cx: W / 2, cy, R, tl, a: 1, f: 1 };
         const k = Math.abs(i - fd), r = R * (0.8 - k * 0.07);
         return i > fd ? { cx: W / 2, cy: up + 10 - k * gs, R: r, tl: 0.15, a: 0.6 - k * 0.07, f: 0 } : { cx: W / 2, cy: cy + R * tl + 30 + k * gs, R: r, tl: 0.15, a: 0.6 - k * 0.07, f: 0 };
       }
-      const co = Math.sqrt(1 - cam.tl * cam.tl) / Math.sqrt(1 - 0.27 * 0.27), span = H - TOP - 26 - 2 * R0 * 0.27, gap = n > 1 ? Math.min(span / (n - 1), R0 * 0.62) * co : 0;
-      const mid = TOP + R0 * 0.27 + span / 2, dim = mode === "week" && ST.day && LY[i].d !== ST.day;
+      const co = Math.sqrt(1 - cam.tl * cam.tl) / Math.sqrt(1 - TL0 * TL0), span = H - TOP - 26 - 2 * R0 * TL0, gap = n > 1 ? Math.min(span / (n - 1), R0 * 0.62) * co : 0;
+      const mid = TOP + R0 * TL0 + span / 2, dim = mode === "week" && ST.day && LY[i].d !== ST.day;
       return { cx: CXW, cy: mid + ((n - 1) / 2 - i) * gap, R: R0, tl: cam.tl, a: dim ? 0.35 : 0.74 + 0.26 * (n > 1 ? i / (n - 1) : 1), f: 0 };
     }
     const KEYS = ["cx", "cy", "R", "tl", "a", "f"];
@@ -12588,7 +12600,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const hot = hovL === l.i ? 1.5 : 1; ell(L, 1); c.strokeStyle = rk; [[9, 0.07], [5, 0.15], [1.7, 1]].forEach((q) => { c.globalAlpha = Math.min(1, al * q[1] * (q[1] < 1 ? hot * 1.2 : 1)); c.lineWidth = q[0] * (big ? 1.4 : 1) * (q[1] === 1 ? hot : 1); c.stroke(); });
     }
     function drawPosts(l, al, still) {
-      const L = l.st, sel = mode === "theme" ? kT() : -1, k0 = L.R / 124, ghost = mode === "day" && l.i !== fd, bk = d3.easeBackOut(clamp(l.v, 0, 1));
+      const L = l.st, sel = mode === "theme" ? kT() : -1, k0 = L.R / (pc ? 165 : 124), ghost = mode === "day" && l.i !== fd, bk = d3.easeBackOut(clamp(l.v, 0, 1));
       l.posts.forEach((q) => { const b = pr(L, mix(q.a, q.aw, L.f), mix(q.r, q.rw, L.f)); q.b = b; }); 
       l.posts.slice().sort((u, v) => u.b[1] - v.b[1]).forEach((q) => {
         const on = sel < 0 || q.i === sel, dl = ((sw - q.a) % 360 + 360) % 360, lit = still ? 0 : Math.exp(-dl / 34), hv = hov === q;
@@ -12625,10 +12637,10 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       // sumbu waktu + cincin pindai yang naik dari hari terlama ke terbaru
       if (th > 0.05 && mode !== "day" && n > 1) { const a = LY[0].st, z = LY[Math.max(0, Math.min(n - 1, pd))].st; if (!still && pd === n - 1) { const u = (t / 5200) % 1, y = mix(a.y, z.y, u); c.globalAlpha = th * 0.55 * Math.sin(u * Math.PI); c.strokeStyle = LT; c.lineWidth = 1.4; c.beginPath(); c.ellipse(z.cx, y, z.R * 1.05, z.R * 1.05 * z.tl, 0, 0, 6.2832); c.stroke(); } }
       // label hari
-      if (th > 0.05) LY.forEach((l) => { const on = l.i <= pd, x = mode === "theme" ? td(kT(), l.i) : null, v = mode === "theme" ? (x ? x.tone_w : null) : l.tone; c.globalAlpha = th * (on ? (l.st.a < 0.5 ? 0.45 : 1) : 0.2); txt(tip4(l.d), 2, l.st.cy - 8, "700 12.5px", hovL === l.i ? LT : "#e6edf3"); txt(v == null ? (l.posts.length && mode === "theme" ? T("kosong", "none") : "—") : fSent(v), 2, l.st.cy + 8, "600 12px", col(v)); });
+      if (th > 0.05) LY.forEach((l) => { const on = l.i <= pd, x = mode === "theme" ? td(kT(), l.i) : null, v = mode === "theme" ? (x ? x.tone_w : null) : l.tone; c.globalAlpha = th * (on ? (l.st.a < 0.5 ? 0.45 : 1) : 0.2); txt(tip4(l.d), LX, l.st.cy - 8, pc ? "700 15px" : "700 12.5px", hovL === l.i ? LT : "#e6edf3"); txt(v == null ? (l.posts.length && mode === "theme" ? T("kosong", "none") : "—") : fSent(v), LX, l.st.cy + (pc ? 11 : 8), pc ? "600 14px" : "600 12px", col(v)); });
       // ikon tema di tepi lapisan teratas (atau lapisan yang terbuka)
       const L = LY[mode === "day" ? fd : Math.max(0, pd)].st, sel = mode === "theme" ? kT() : -1; icons = [];
-      D.topics.forEach((_, k) => { const q = pr(L, k * S + S / 2, 1.18), s = W < 420 ? 11 : 13, x = clamp(q[0], s + 1, W - s - 1); icons.push([x, q[1], k]); ico(k, x, q[1], s, (sel < 0 || sel === k ? 1 : 0.4) * clamp(LY[mode === "day" ? fd : Math.max(0, pd)].v, 0, 1), sel === k); });
+      D.topics.forEach((_, k) => { const q = pr(L, k * S + S / 2, 1.18), s = W < 420 ? 11 : pc ? 17 : 13, x = clamp(q[0], s + 1, W - s - 1); icons.push([x, q[1], k]); ico(k, x, q[1], s, (sel < 0 || sel === k ? 1 : 0.4) * clamp(LY[mode === "day" ? fd : Math.max(0, pd)].v, 0, 1), sel === k); });
       // bidikan cuitan terpilih
       if (selB && selB.on) { const q = selB, r = q.R + 7; c.save(); c.translate(q.X, q.Y); c.rotate(still ? 0 : t / 1400); c.globalAlpha = 1; c.strokeStyle = "#ffffff"; c.lineWidth = 1.7; for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(0, 0, r, k * 1.5708 + 0.25, k * 1.5708 + 1.32); c.stroke(); } c.globalAlpha = 0.4 + (still ? 0 : 0.3 * Math.sin(t / 260)); c.strokeStyle = LT; c.lineWidth = 1; c.beginPath(); c.arc(0, 0, r + 5, 0, 6.2832); c.stroke(); c.restore(); }
       c.globalAlpha = 1;
@@ -12672,16 +12684,17 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     card.addEventListener("click", (ev) => { const b = ev.target.closest("[data-n]"); if (b) { const d = +b.dataset.n; stepPost(d); const f = card.querySelector('[data-n="' + d + '"]'); if (f) f.focus({ preventScroll: true }); return; } if (ev.target.closest(".op-r3-x")) { pickPost(null); redraw(); } });
     info.addEventListener("click", (ev) => { const b = ev.target.closest("[data-id]"); if (b) return choose(all.find((q) => q.p.id === b.dataset.id)); const g = ev.target.closest("[data-go4]"); if (g) go(g.dataset.go4, { day: g.dataset.i != null ? +g.dataset.i : null, topic: g.dataset.t }); });
     const spl = (ps) => { const k = [[-1, T("menekan", "bearish")], [0, T("netral", "neutral")], [1, T("optimis", "optimistic")]].map((x) => [ps.filter((q) => q.p.tone === x[0]).length, x[0], x[1]]).filter((x) => x[0]); return '<div class="op-r4-split">' + k.map((x) => '<i style="flex:' + x[0] + ";background:" + toneColor(x[1]) + '"></i>').join("") + "</div><p>" + k.map((x) => x[0] + " " + x[2]).join(" · ") + "</p>"; };
+    const rows = (A0, k) => A0.slice(0, k).map((q, j) => '<button type="button" class="op-r4-row" data-id="' + esc(q.p.id) + '"><i style="background:' + toneColor(q.p.tone) + '">' + (j + 1) + "</i><span>" + esc(SUM(q.p)) + "</span><b>" + fInt(q.p.engagement) + "</b></button>").join("");
     function paint() {
       const h = $(".op-r4-t b"), s = $(".op-r4-t span"), sc = (v) => '<em style="color:' + col(v) + '">' + fSent(v) + "</em>", pw = T(" cuitan · nada ", " posts · tone ");
       box.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === mode)));
       box.querySelectorAll(".op-r4-d").forEach((b, i) => { b.setAttribute("aria-pressed", String(mode === "day" ? i === fd : (playT ? i === pd : ST.day === b.dataset.d))); b.classList.toggle("off", mode !== "day" && i > pd); });
       if (mode === "week") { h.textContent = T("Menara ", "Tower, ") + n + T(" hari", " days"); s.innerHTML = D.P.length + pw + sc(D.kpis.tone_w); hint.textContent = T("Ketuk lapisan untuk membuka harinya, ikon untuk temanya, titik untuk cuitannya. Seret untuk memutar.", "Tap a layer to open its day, an icon for its theme, a dot for its post. Drag to rotate.");
         const bz = LY.reduce((b, l) => l.inter > b.inter ? l : b, LY[0]), w = D.theme_summary[0];
-        info.innerHTML = '<div class="op-r4-k"><button type="button" data-go4="day" data-i="' + bz.i + '"><small>' + T("Hari teramai", "Busiest day") + "</small><b>" + fTick(bz.d) + "</b><small>" + fInt(bz.inter) + T(" interaksi", " interactions") + '</small></button><button type="button" data-go4="theme" data-t="' + esc(w.topic) + '"><small>' + T("Tema paling menekan", "Most bearish theme") + '</small><b>' + esc(TN(w.topic)) + "</b><small>" + T("nada ", "tone ") + sc(w.tone_w) + "</small></button></div>"; }
+        info.innerHTML = '<div class="op-r4-k"><button type="button" data-go4="day" data-i="' + bz.i + '"><small>' + T("Hari teramai", "Busiest day") + "</small><b>" + fTick(bz.d) + "</b><small>" + fInt(bz.inter) + T(" interaksi", " interactions") + '</small></button><button type="button" data-go4="theme" data-t="' + esc(w.topic) + '"><small>' + T("Tema paling menekan", "Most bearish theme") + '</small><b>' + esc(TN(w.topic)) + "</b><small>" + T("nada ", "tone ") + sc(w.tone_w) + "</small></button></div>" + (pc ? '<p class="op-eyebrow">' + T("Paling ramai minggu ini", "Most active this week") + "</p>" + rows(all, 12) : ""); }
       else if (mode === "day") { const l = LY[fd]; h.textContent = fDay(l.d); s.innerHTML = l.posts.length + pw + sc(l.tone); hint.textContent = T("Hari lain ada di atas dan bawah lapisan ini. Ketuk lapisan itu atau garis waktu untuk berpindah.", "Other days sit above and below this layer. Tap one, or use the timeline, to switch.");
-        info.innerHTML = l.posts.length ? spl(l.posts) + '<p class="op-eyebrow">' + T("Paling ramai", "Most active") + "</p>" + l.posts.slice(0, 3).map((q, j) => '<button type="button" class="op-r4-row" data-id="' + esc(q.p.id) + '"><i style="background:' + toneColor(q.p.tone) + '">' + (j + 1) + "</i><span>" + esc(SUM(q.p)) + "</span><b>" + fInt(q.p.engagement) + "</b></button>").join("") : "<p>" + T("Tidak ada cuitan yang dicatat pada hari ini.", "No posts recorded on this day.") + "</p>"; }
-      else { const k = kT(), ps = all.filter((q) => q.i === k), m = D.byTopic.get(D.topics[k]); h.textContent = TN(D.topics[k]); s.innerHTML = ps.length + pw + sc(m.tone_w); hint.textContent = T("Garis tegak menghubungkan hari yang punya cuitan tema ini. Makin tebal, makin ramai. Ketuk ikon lain untuk ganti tema.", "The vertical line links days with posts on this theme. Thicker means busier. Tap another icon to switch theme."); info.innerHTML = spl(ps); }
+        info.innerHTML = l.posts.length ? spl(l.posts) + '<p class="op-eyebrow">' + T("Paling ramai", "Most active") + "</p>" + rows(l.posts, pc ? 12 : 3) : "<p>" + T("Tidak ada cuitan yang dicatat pada hari ini.", "No posts recorded on this day.") + "</p>"; }
+      else { const k = kT(), ps = all.filter((q) => q.i === k), m = D.byTopic.get(D.topics[k]); h.textContent = TN(D.topics[k]); s.innerHTML = ps.length + pw + sc(m.tone_w); hint.textContent = T("Garis tegak menghubungkan hari yang punya cuitan tema ini. Makin tebal, makin ramai. Ketuk ikon lain untuk ganti tema.", "The vertical line links days with posts on this theme. Thicker means busier. Tap another icon to switch theme."); info.innerHTML = spl(ps) + (pc ? '<p class="op-eyebrow">' + T("Paling ramai", "Most active") + "</p>" + rows(ps, 12) : ""); }
     }
     box.querySelector(".op-r4-seg").addEventListener("click", (ev) => { const b = ev.target.closest("[data-m]"); if (b) go(b.dataset.m); });
     box.querySelector(".op-r4-tl").addEventListener("click", (ev) => { const b = ev.target.closest(".op-r4-d"); if (b) go("day", { day: dayIdx(b.dataset.d) }); });
@@ -12722,7 +12735,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     cv.addEventListener("wheel", (ev) => { if (!(ev.ctrlKey || ev.metaKey || full)) return; ev.preventDefault(); const m = loc(ev); zoomAt(cam.zoom * Math.exp(-ev.deltaY * 0.0016), m[0], m[1]); }, { passive: false });
     $(".op-r3-ctl").addEventListener("click", (ev) => { const z = ev.target.closest("button"); if (!z) return;
       if (z.dataset.z === "in") zoomAt(cam.zoom * 1.4, W / 2, H / 2); else if (z.dataset.z === "out") zoomAt(cam.zoom / 1.4, W / 2, H / 2);
-      else if (z.dataset.z === "reset") { cam.zoom = 1; cam.px = cam.py = 0; cam.tl = 0.27; cam.vy = 0; if (mode === "theme") focusTheme(); else { cam.yawT = 14; if (!live()) cam.yaw = 14; } redraw(); } else toggleFull(); });
+      else if (z.dataset.z === "reset") { cam.zoom = 1; cam.px = cam.py = 0; cam.tl = TL0; cam.vy = 0; if (mode === "theme") focusTheme(); else { cam.yawT = 14; if (!live()) cam.yaw = 14; } redraw(); } else toggleFull(); });
     if (radarEsc) document.removeEventListener("keydown", radarEsc);
     radarEsc = (ev) => { if (ev.key === "Escape" && host.classList.contains("op-r3-full")) toggleFull(); };
     document.addEventListener("keydown", radarEsc);
