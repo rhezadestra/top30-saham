@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T12:17:42+07:00",
+ "updated": "2026-12-23T12:20:41+07:00",
  "window": {
-  "start": "2026-12-22T12:17:42+07:00",
-  "end": "2026-12-23T12:17:42+07:00",
+  "start": "2026-12-22T12:20:41+07:00",
+  "end": "2026-12-23T12:20:41+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 221
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
+   "items": 72,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 180
+   "items": 179
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -560,42 +563,6 @@
    ]
   },
   {
-   "id": "a36d7ed5e516",
-   "title": "Jantra Grupo (KAQI) Beberkan Strategi Tahun Depan",
-   "category": "Kinerja",
-   "tickers": [
-    "KAQI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T12:18:59+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQME1fS1llOTY0NFkxc09CM09UTUpUYV9JaURsVXBrN2RLUUJ5a2I5TURHd0p0WnRseUx5Sk9KdENHVGZ5NDVxZVlzeWpSTnplaGpaQS1oZmFjZlpza1dYYVQ5M2lfTDRUOGdHM3NDODVXME5TLTBKeVdfejlYSmVFVzZkZ0pVeGRl?oc=5",
-     "title": "Jantra Grupo (KAQI) Beberkan Strategi Tahun Depan"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T12:44:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZGVpWTdqbW5zLWVtMVZJOFRKSkUwUmNJZ3hwXzgxRVJ3T3MyUDN1VE9GTTIwaWYtUFBHVkMwM2NIaG82MjBqWWlCRmRLdW1ySldpUllZSUIyREVJVm8tYjQzOXBQbDZuZjhjSUIyS21vMzFYQ3NYVl93eGJJZXJUaFJYbkw0TmRuWnJiMGwtV2pyWk9Ud2ZyeEZZbFBUSVZseHRrM2xwRl_SAaABQVVfeXFMTnZ4dkVWRC1vTUI1aUlBTGVtOU16UWVSekhDTnJmNXJRNjVVT3N2VVVZZVJGOHJUUndzdDNlRjRMOTk0R1htVUxjOXRCSW5xU3d3bllGaGppSDlfMkVZRjU0S1BhSXJBRnlsYU1taTEwbUE5SVpSSE9mc2toUmsxb0E0OUtlMzRWSkwyU0hScXpDX2JSUDJRUjdLRTdBbE1Ecg?oc=5",
-     "title": "Operasikan 29 Cabang, KAQI Siapkan Lima Strategi Pertumbuhan pada 2027"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T19:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBmbnloaHJraXFkMlZILWJzVmxybGRiYllpa3pzQTUzTjFFd0JjS1NOa3Q3WUZPMngxd1d4SHRhUXV2d1paaURLcFBrRGlhczBFbUM1aWFNRkEwem5QdnJXeFhIUHcwRGVFU1VqZWJVTV90ZzN3?oc=5",
-     "title": "Target Jantra Grupo (KAQI) di 2027"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-22T22:30:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMWg3eWwyVDhMWE4xQVBqNmNUZkJOYjB4MXl3WHhJY0VhQXJaQ29XLUlzbl8yMHN2RGd4ZW4zaVZSRkg2cUFaVmNDaHJiVWQyWkpGUThubm1ZQ1AtQXd4bHdGWEdWYmc1ekJLcFdKdTFsMkw0YzJMVE1PT2toX0sxQnlSYXRwWlZRQkVuOGQ0UWM1SUFhMTlEbzNrMmozM1NMV2dPUU5xRWJldDhMRkNnbUxVRjNhZlBDTEIwag?oc=5",
-     "title": "Jantra (KAQI) Siapkan Rp5 Miliar per Gerai untuk 4 Cabang Baru di 2027"
-    }
-   ]
-  },
-  {
    "id": "a9eace29d2b0",
    "title": "Grup Lippo (MLPL) Kantongi Restu OJK Akuisisi Tokio Marine Life Insurance",
    "category": "Aksi korporasi",
@@ -858,6 +825,30 @@
      "time": "2026-12-23T06:30:25+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTFVPeHV1bWtoSkdFVGdaSzd4UDdILXM5NGdoeXlHSmtQcG9SX3RqcVhab0VXcXRrbkY2RDZvR1R6NGJ0cGdDZTBhelRTZFZPMUF0YlpUMkVMb21EODRpTUxpUVJmYVRtSU93UHVNOUd0eXdlbThJdkNkSnJBYkVneTRFRGxTY3Y5S2dUX1lhWE12UVE4LV9wbHpHdTNLLXFSa0hRNjM0NER2dlFkZS1r?oc=5",
      "title": "BEI Denda 3 Sekuritas Terkait Kelalaian Pengawasan Transaksi"
+    }
+   ]
+  },
+  {
+   "id": "95d7b0b2c798",
+   "title": "Operasikan 29 Cabang, KAQI Siapkan Lima Strategi Pertumbuhan pada 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "KAQI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T12:44:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZGVpWTdqbW5zLWVtMVZJOFRKSkUwUmNJZ3hwXzgxRVJ3T3MyUDN1VE9GTTIwaWYtUFBHVkMwM2NIaG82MjBqWWlCRmRLdW1ySldpUllZSUIyREVJVm8tYjQzOXBQbDZuZjhjSUIyS21vMzFYQ3NYVl93eGJJZXJUaFJYbkw0TmRuWnJiMGwtV2pyWk9Ud2ZyeEZZbFBUSVZseHRrM2xwRl_SAaABQVVfeXFMTnZ4dkVWRC1vTUI1aUlBTGVtOU16UWVSekhDTnJmNXJRNjVVT3N2VVVZZVJGOHJUUndzdDNlRjRMOTk0R1htVUxjOXRCSW5xU3d3bllGaGppSDlfMkVZRjU0S1BhSXJBRnlsYU1taTEwbUE5SVpSSE9mc2toUmsxb0E0OUtlMzRWSkwyU0hScXpDX2JSUDJRUjdLRTdBbE1Ecg?oc=5",
+     "title": "Operasikan 29 Cabang, KAQI Siapkan Lima Strategi Pertumbuhan pada 2027"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-22T22:30:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMWg3eWwyVDhMWE4xQVBqNmNUZkJOYjB4MXl3WHhJY0VhQXJaQ29XLUlzbl8yMHN2RGd4ZW4zaVZSRkg2cUFaVmNDaHJiVWQyWkpGUThubm1ZQ1AtQXd4bHdGWEdWYmc1ekJLcFdKdTFsMkw0YzJMVE1PT2toX0sxQnlSYXRwWlZRQkVuOGQ0UWM1SUFhMTlEbzNrMmozM1NMV2dPUU5xRWJldDhMRkNnbUxVRjNhZlBDTEIwag?oc=5",
+     "title": "Jantra (KAQI) Siapkan Rp5 Miliar per Gerai untuk 4 Cabang Baru di 2027"
     }
    ]
   },
@@ -2519,6 +2510,24 @@
    ]
   },
   {
+   "id": "5ee25ac2a366",
+   "title": "Target Jantra Grupo (KAQI) di 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "KAQI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-22T19:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBmbnloaHJraXFkMlZILWJzVmxybGRiYllpa3pzQTUzTjFFd0JjS1NOa3Q3WUZPMngxd1d4SHRhUXV2d1paaURLcFBrRGlhczBFbUM1aWFNRkEwem5QdnJXeFhIUHcwRGVFU1VqZWJVTV90ZzN3?oc=5",
+     "title": "Target Jantra Grupo (KAQI) di 2027"
+    }
+   ]
+  },
+  {
    "id": "7f5082ec0f27",
    "title": "Lionmesh Prima (LMSH) Perpanjang Fasilitas Kredit Maybank Rp 22 Miliar Cuma Sebulan",
    "category": "Kinerja",
@@ -2755,40 +2764,6 @@
      "time": "2026-12-22T13:01:24+07:00",
      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1mb2xVNG5MUVFERGlyMDFfdEtvalotSFZQc3NuNThyRVp4cHlmWFJmc2dIQVhtNlo0eWlyTVBHY2lzaDJ0M096X21FbWl1U3dZQkJ1QXdVbC1qVzFZYzBvbFZuQnRPenllUWtJa3EwUXJ1aGd0RTNTcW5B?oc=5",
      "title": "Modal Asing Masuk Lagi ke Saham BBCA"
-    }
-   ]
-  },
-  {
-   "id": "d2e90fdece35",
-   "title": "Haji Isam Dibayangi Dilusi Tajam Saham Bos CNGR (PACK)",
-   "category": "Kinerja",
-   "tickers": [
-    "PACK"
-   ],
-   "summary": "PT Abadi Nusantara Hijau Investama Tbk (PACK) akan menggelar rights issue jumbo dengan target dana segar Rp8,17 triliun.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-22T12:20:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131369/haji-isam-dibayangi-dilusi-tajam-saham-bos-cngr-pack",
-     "title": "Haji Isam Dibayangi Dilusi Tajam Saham Bos CNGR (PACK)"
-    }
-   ]
-  },
-  {
-   "id": "c419508e74b7",
-   "title": "Tokio Marine Life Catat Kinerja Positif Terkait Produk Asuransi Berbasis Valuta Asing",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T12:18:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQmZqejBYWnd5VWpKeFhPQlFmcWVzdERESUlJamtxWEIxZXpNYWZRRW5RMkZGUzB3dGZPWXB3ZlFxaDB1bS00UUo5ZG5DaHVOSnNfTVdsWENBcHkta3BpSUFyTWFxWHRpVnJWWEFDWENPTHQ4VVp3MkRKUFNNYUw5VGVZc3hySGVQVFY3b1lEVGdEbndKWjBIY3FzdWFGaWZUTTBXUmI2R29jNnJJVGZZQklnSzhLenhyYnRTZtIBtgFBVV95cUxNZlNfUHF0NTVraWJlWGFmbi1aN0gwbFlxOC1KaTZKMXF3TnJtRlk5WGREZUVNSnBEMEk4UlFWNDhYNUtsOVVaTy1pMnFtQ1ZybTRBd2hUMTVvZU1NdTZDMDd3aE1BakdXYUFmcUY2T2hsNGE0dXhIb1dCM1FBQ000OWh2ejFXYUt0eTFPSThpMFFEY1RKTWdHUWU3TXFWVnB6dUtlSVI4UlkxUVBNQnlEMlVadmhzdw?oc=5",
-     "title": "Tokio Marine Life Catat Kinerja Positif Terkait Produk Asuransi Berbasis Valuta Asing"
     }
    ]
   },
