@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T08:04:55+07:00",
+ "updated": "2026-12-23T08:07:55+07:00",
  "window": {
-  "start": "2026-12-22T08:04:55+07:00",
-  "end": "2026-12-23T08:04:55+07:00",
+  "start": "2026-12-22T08:07:55+07:00",
+  "end": "2026-12-23T08:07:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 205
+   "items": 161,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 55
+   "items": 56
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 72
+   "items": 74
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 179
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -793,6 +796,52 @@
    ]
   },
   {
+   "id": "1c523b110770",
+   "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "BNI membeli 67% saham PT BRI Danareksa Sekuritas senilai Rp770,5 miliar dari BRI dalam transaksi afiliasi.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-23T06:43:14+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMEFOSWI5a3RIVkxiY1hHWW5ienJEWEQ2VEdHbWtxc3BLbHhkMGUyS3IyNWs4QkRRQ09sTkJZTkJmZW5abElMcEVOdzJPMGFNZDQ2UzRQN0dQTlFFRHJPbE5Dakg5MVNKOHZlZkJia282N241UGJ1ZzFkaGx0UThCdmVoZ0I2SzlhNVd0bkswMlBIV2ZQWHlkSTlDVXNQWmdvWWYwQm5majZ6RzE5MU1Z?oc=5",
+     "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-23T08:05:38+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261223071738-17-796565/streamlining-bumn-bni-caplok-67-saham-sekuritas-milik-bri-rp770-m",
+     "title": "Streamlining BUMN, BNI Caplok 67% Saham Sekuritas Milik BRI Rp770 M"
+    }
+   ]
+  },
+  {
+   "id": "40bbfa2a292c",
+   "title": "Jual Bisnis Makanan ke McCormick, Unilever (UNVR) Gelar RUPSLB Januari 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNVR"
+   ],
+   "summary": "Unilever Indonesia akan menggelar RUPSLB pada 29 Januari 2027, membahas penjualan bisnis makanan ke McCormick dan perubahan susunan direksi.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T19:15:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSnBuTFNXaGZnZ2NxRk0zdTZEeVRFMFhacnd6MWFrT2V6bWdWTkM4WF9Md3Y2Z0JFWlBlS3ZzM01DUDB2SUdybGE1TnBrcWpfdmNjQXhKb0ZhMHhsUTRBMUtMRnk5YjBlVFBGZnBaV3ZxbGlXVlVEUzByUDhfU1FpQWlueDRFVWc2UGs2aGJjSDNCREU0b2o5TkstYTdVdmZvQW1aeElwMkthQURx0gGkAUFVX3lxTE4wTlNJem45NnVpcE5SME1KVFp1UGNtM2kwR01jaF9rS0x5RHV1MWJtMFljZDJoN250VnYtVXBfdkVBYTdvVzdEUm11NnJ5UDh2ckZtUUlXUmtvZlRKMW83bHIzR0JFT1YwWFd5NDc1cjIyZnh2RzFsVXBPcThmblpRMVhlMXVqa3RtNE5taWhUQ29aVHFmQW5pdk9CVHZzMUh5OVZH?oc=5",
+     "title": "Jual Bisnis Makanan ke McCormick, Unilever (UNVR) Gelar RUPSLB Januari 2027"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-23T08:04:45+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261223075723-17-796572/rupslb-unilever-awal-2027-lepas-bisnis-makanan-rombak-direksi",
+     "title": "RUPSLB Unilever Awal 2027, Lepas Bisnis Makanan dan Rombak Direksi"
+    }
+   ]
+  },
+  {
    "id": "633ce85353fd",
    "title": "Adhi Karya (ADHI) Mau Gelar RUPSLB, Ada Perubahan Pengurus",
    "category": "Aksi korporasi",
@@ -1514,22 +1563,6 @@
    ]
   },
   {
-   "id": "1c523b110770",
-   "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T06:43:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMEFOSWI5a3RIVkxiY1hHWW5ienJEWEQ2VEdHbWtxc3BLbHhkMGUyS3IyNWs4QkRRQ09sTkJZTkJmZW5abElMcEVOdzJPMGFNZDQ2UzRQN0dQTlFFRHJPbE5Dakg5MVNKOHZlZkJia282N241UGJ1ZzFkaGx0UThCdmVoZ0I2SzlhNVd0bkswMlBIV2ZQWHlkSTlDVXNQWmdvWWYwQm5majZ6RzE5MU1Z?oc=5",
-     "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar"
-    }
-   ]
-  },
-  {
    "id": "00f510bde77b",
    "title": "Maharaksa Biru (OASA) Patok Harga Private Placement Rp154 per Saham",
    "category": "Aksi korporasi",
@@ -1646,24 +1679,6 @@
      "time": "2026-12-22T20:25:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONHdpZXhtQlc5eW42cjdGOTlLUjJpMWhuV19xMUd4VjY3NWJBZ2ZEQWxpU0l0U2tUbEU1aElQZmRkd2ZsWmxJRUhWN3hVUy0yZVp3WGNPdWhuS0FJbXdnODJSaS01SUdOMkFJcmxfQzg1TVd4bzFxcG5RT1lQNkZIUFExTUxjaElUS0RRVkVrVWtvNVJ1d3FHRTZGb29PSF91UkNfQ3J6N03SAaIBQVVfeXFMTm43MXI0dFRzTHFoakFWQzIyRFpOZmhqWV91RmhxN3doamlka0VTZDU1SkxncjFXTm5qdUt5dFJFaDd1UGlIS3p0RHZaQWRKZVJ3X0RBak54Q1VNWFVFc3pBTklmdXpCcVhXOG9xanJUTkRSVzE3amRhRlVpTDFUWGRvQ2N2ZURWOEpyaVR3ZkNDS24xNktQSGpweVVZOHMwSkZ3?oc=5",
      "title": "FIF Siapkan Dana untuk Lunasi Obligasi Rp 890,56 Miliar pada April 2027"
-    }
-   ]
-  },
-  {
-   "id": "40bbfa2a292c",
-   "title": "Jual Bisnis Makanan ke McCormick, Unilever (UNVR) Gelar RUPSLB Januari 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNVR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T19:15:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSnBuTFNXaGZnZ2NxRk0zdTZEeVRFMFhacnd6MWFrT2V6bWdWTkM4WF9Md3Y2Z0JFWlBlS3ZzM01DUDB2SUdybGE1TnBrcWpfdmNjQXhKb0ZhMHhsUTRBMUtMRnk5YjBlVFBGZnBaV3ZxbGlXVlVEUzByUDhfU1FpQWlueDRFVWc2UGs2aGJjSDNCREU0b2o5TkstYTdVdmZvQW1aeElwMkthQURx0gGkAUFVX3lxTE4wTlNJem45NnVpcE5SME1KVFp1UGNtM2kwR01jaF9rS0x5RHV1MWJtMFljZDJoN250VnYtVXBfdkVBYTdvVzdEUm11NnJ5UDh2ckZtUUlXUmtvZlRKMW83bHIzR0JFT1YwWFd5NDc1cjIyZnh2RzFsVXBPcThmblpRMVhlMXVqa3RtNE5taWhUQ29aVHFmQW5pdk9CVHZzMUh5OVZH?oc=5",
-     "title": "Jual Bisnis Makanan ke McCormick, Unilever (UNVR) Gelar RUPSLB Januari 2027"
     }
    ]
   },
@@ -1914,22 +1929,6 @@
      "time": "2026-12-22T09:00:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOY1ExRkI2VkVnR2R0NktNUEx5QzBRV2xNM0l1MXFrOTZSNEVwOXJ0TzI2cDFWNkpqR2plaGl6NTQ1M0paWFRuODVUQnc0OVNTYmM0eFFzZWxKX3lNcVBDcUYtOV9xdkU5dnliMFVVa3d4ZlhQU2FrQVlqVHFnSWtJRWdTd05XSGZtRWQzdm1faDB5dnNBWUdZWmlwVjJRTk9ITFlaU01FS3pjem1yV1VEeXRRdkpiTzd0Nmw1NEhMYkdnVlBOZHc?oc=5",
      "title": "Kaleidoskop 2026: Deretan 47 Aksi Akuisisi Emiten, dari FORU, ULTJ hingga BUMI"
-    }
-   ]
-  },
-  {
-   "id": "64f416b9413d",
-   "title": "Investor Bisa Panen Cuan Dividen Akhir Tahun, Ini Daftar 8 Sahamnya",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Investor saham dapat meraih cuan tambahan menjelang tahun baru dengan dividen tunai dari delapan emiten.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-22T08:05:25+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261222065239-17-796182/investor-bisa-panen-cuan-dividen-akhir-tahun-ini-daftar-8-sahamnya",
-     "title": "Investor Bisa Panen Cuan Dividen Akhir Tahun, Ini Daftar 8 Sahamnya"
     }
    ]
   },
@@ -2943,6 +2942,54 @@
      "time": "2026-12-22T08:40:25+07:00",
      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA0MUprSzRDR3VRcm1iMWVmMTh0ZEx3c3J1XzJzTVphY2RRbGRrb2ktREluVGZ2czN5VWlYT3VUQVJwZFg5Z1BlQkN3Q0hENE5JVW1QQV9BWDd4NlRUZUltNjJNNWFuME8xNnJfWk1wWHdJZ2NIV1FIMnFB?oc=5",
      "title": "Arus Deras Saham Bumi Resources (BUMI)"
+    }
+   ]
+  },
+  {
+   "id": "c9a3452256f1",
+   "title": "BI Rate Naik dan Daya Beli Melemah, KPR-KPA Perbankan Tertekan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-23T08:03:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZTlXU0V3RGlVaV9xRHl3OXh0NnlpM2paV0NoX3hNVzIzeHNJLXBfaTNYalFZTXQtUmVfZHFPVl96Y3R0N3RYWUdJeTg1ajZuRmVyU1EzV191anRQdC1OYzA2MVV4Qm9ZbFgtcElmZThTSFJtb0dFZl9UZnhURTFTU1lYS19SdW5qSDFidmtGaXJhbUFrZ2pPYlhQUXdMZjRGWERkU2M3OXY1bnQ4UzBQNm9BLXpBQQ?oc=5",
+     "title": "BI Rate Naik dan Daya Beli Melemah, KPR-KPA Perbankan Tertekan"
+    }
+   ]
+  },
+  {
+   "id": "ca52c3ff847e",
+   "title": "Manuver Nego Saham Perusahaan Grup Salim",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-23T08:01:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5CNllyQUJuYUx6TUNyWFk3YjZPbFZ5R3kweEtkemtQVEY3a3JLemVZNTNPOWZPcTM0X3RNX0JOaHpRVmxOMS1xcTliN1BEVDJqRUFfZEhoSU9vRG0zOFFmNDM0aGdXWUhZcHZHT3F5d3gwWk95S21tY00wUnJyQQ?oc=5",
+     "title": "Manuver Nego Saham Perusahaan Grup Salim"
+    }
+   ]
+  },
+  {
+   "id": "4ad1a9df25a9",
+   "title": "Aksi Borong Happy Hapsoro Kerek Harga Saham, Ini Emiten Jagoan Analis",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-23T08:00:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNE5SVGhMX1F1WHE0Wm1aVmVpZFNuLUNxZkU5RnJ4YVBpRXhrUmlxSGFwUVFjYlZwY05xWFFQZTFJcXppajBELVQ1OGgyVWpzazgxc0E3eWhqcDVHUE4tWFUwZDhNZmU1SlJVZnJMd3RWdmZrNnRLaTJqeThBbUJxSjByMG94aEJFSTJWQzdDcjgtRE9XS0p6NGFFbHdGdzA3ZkkyTg?oc=5",
+     "title": "Aksi Borong Happy Hapsoro Kerek Harga Saham, Ini Emiten Jagoan Analis"
     }
    ]
   },
