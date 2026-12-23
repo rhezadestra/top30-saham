@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T07:18:51+07:00",
+ "updated": "2026-12-23T07:21:51+07:00",
  "window": {
-  "start": "2026-12-22T07:18:51+07:00",
-  "end": "2026-12-23T07:18:51+07:00",
+  "start": "2026-12-22T07:21:51+07:00",
+  "end": "2026-12-23T07:21:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 223
+   "items": 222
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 55
+   "items": 56
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 74
+   "items": 50,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 179
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1231,28 +1234,6 @@
      "time": "2026-12-22T09:35:39+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261222090025-17-796217/emiten-tommy-soeharto-hits-delisting-dari-bursa-ini-alasannya",
      "title": "Emiten Tommy Soeharto HITS Delisting dari Bursa, Ini Alasannya"
-    }
-   ]
-  },
-  {
-   "id": "fb7eeaee5c84",
-   "title": "Pengendali Emiten Serok Saham, Investor Tetap Perlu Selektif",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T07:21:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNc2FFVC1uVzZTQ0U5NlJCTkZiWVBzZU4xZTdtYVZnNUlzaDhvZmJidl9zV2h0ckVfeGNYMTJ2R1drc2QzT21xUGprMWY0anNkcmtfZ2FrRVAtb0hGc0tKQWJTNlN0c09iaE81X0ZBR1VONEFyR05DWE9LT0ZHNThKYjhheWNmc3B2NE13LTBJMmI3SkdYbXVN?oc=5",
-     "title": "Pengendali Emiten Serok Saham, Investor Tetap Perlu Selektif"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T07:21:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQX08zUUxtV2RkRGZqVEU2QXFmZlVPZGNhY2pOVU1QYnhUME5CeEw1X0V5NEJUbkRZUFlEZFo3aXAxZ25UNERiZHd0YUJxcUV5eU5ZTjB0VVlBRldNMEJFeWFoODQ4eE1uaW02bXFybGJCTVZtamJOSmRjbXVYMWZ6UXVUSWo0VjU2ZmJIYXNSYVJBeWVUaEJKVg?oc=5",
-     "title": "Pengendali Emiten Serok Saham, Investor Tetap Perlu Selektif"
     }
    ]
   },
@@ -4104,6 +4085,22 @@
      "time": "2026-12-22T08:25:13+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131303/pandangan-investor-atas-peretasan-yang-terjadi-di-australia",
      "title": "Pandangan Investor Atas Peretasan yang Terjadi di Australia"
+    }
+   ]
+  },
+  {
+   "id": "6f983d3885de",
+   "title": "Elon Musk Mulai Kirimkan Saham SpaceX untuk Anak-anak di AS Melalui Akun Trump",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Elon Musk Mulai Kirimkan Saham SpaceX untuk Anak-anak di AS Melalui Akun Trump. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-22T08:22:00+07:00",
+     "url": "https://www.idxchannel.com/technology/elon-musk-mulai-kirimkan-saham-spacex-untuk-anak-anak-di-as-melalui-akun-trump",
+     "title": "Elon Musk Mulai Kirimkan Saham SpaceX untuk Anak-anak di AS Melalui Akun Trump"
     }
    ]
   }
