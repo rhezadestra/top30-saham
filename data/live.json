@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T21:43:42+07:00",
+ "updated": "2026-12-23T21:46:43+07:00",
  "window": {
-  "start": "2026-12-22T21:43:42+07:00",
-  "end": "2026-12-23T21:43:42+07:00",
+  "start": "2026-12-22T21:46:43+07:00",
+  "end": "2026-12-23T21:46:43+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 221
+   "items": 160,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 101
+   "items": 65,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1686,6 +1692,24 @@
    ]
   },
   {
+   "id": "a576537fdd62",
+   "title": "United Tractors (UNTR) Kucurkan Pinjaman Bergulir US$ 25 Juta ke Anak Usaha",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNTR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-23T21:36:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOc1VGT2E4aGk4LUV1bDdUeWhkMWYzc0RiNmZNeXF2SE8xZVNtay1LNEE2MmR1Y25kNVJkVHNRZDdUb0pJWnBBVTdPM3JDZjRVd0x3NDZFa1ItR1luTXFZZ3AtN1Z1c1JVckFTcUdmLTNaeS1uRUNmdVh0N1QtZmxsVktrTXlrSUxHNlFCd3BrbFBEd3pHUzNFMlpUaFhUVEZYV2ZBdnBQSW9ZNmhx0gGkAUFVX3lxTFBiWEdOYktvTWZ1T2J5UTktNkdNY05aOWh2V2JFVHpHbEdUdFlzQjk3MGxvcndieHIyTWlMc3VVandQWVp1NUpsYWl4MmcySHo0cFFnQmduc3NWRFd6REdFSmNkT2hieXdsNV90NWNNSDNsM1JMZUN1NmxsYlhhbm9nekUxRm93YXRYQTRXZDJxd1hScUhaSzhrcEQzN3NnZHpZbHNQ?oc=5",
+     "title": "United Tractors (UNTR) Kucurkan Pinjaman Bergulir US$ 25 Juta ke Anak Usaha"
+    }
+   ]
+  },
+  {
    "id": "0ca217681204",
    "title": "Pramono Targetkan BUMD PAM Jaya Untuk IPO Tahun 2027 Jika Pasar Bersahabat",
    "category": "Aksi korporasi",
@@ -2875,24 +2899,6 @@
      "time": "2026-12-22T22:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5UNkJLVTdMQ1Q3M2haMnpTaG0wRkwzSEF1d3B2aTdWZXVDUUN6OWd1bjItYmpMMUtEX3k1X2F3QWR4R08zaU1yZFhpUnAxeGVPOFRBdFlnWFpSWmZXam1FZVFPbEJzNnJuTExQR1lSNzYtZw?oc=5",
      "title": "DOOH Bocorkan Rencana Terdekat"
-    }
-   ]
-  },
-  {
-   "id": "57667a178bb5",
-   "title": "Bank Syariah Indonesia (BRIS) Salurkan Beasiswa Rp5,61 Miliar ke ITB",
-   "category": "Kinerja",
-   "tickers": [
-    "BRIS"
-   ],
-   "summary": "Bank Syariah Indonesia (BRIS) Salurkan Beasiswa Rp5,61 Miliar ke ITB. (Foto: BRIS)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T21:46:00+07:00",
-     "url": "https://www.idxchannel.com/banking/bank-syariah-indonesia-bris-salurkan-beasiswa-rp561-miliar-ke-itb",
-     "title": "Bank Syariah Indonesia (BRIS) Salurkan Beasiswa Rp5,61 Miliar ke ITB"
     }
    ]
   },
