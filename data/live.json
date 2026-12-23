@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T14:59:02+07:00",
+ "updated": "2026-12-23T15:02:02+07:00",
  "window": {
-  "start": "2026-12-22T14:59:02+07:00",
-  "end": "2026-12-23T14:59:02+07:00",
+  "start": "2026-12-22T15:02:02+07:00",
+  "end": "2026-12-23T15:02:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 220
+   "items": 168,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 88
+   "items": 86
   },
   "Investor.id": {
    "via": "google",
-   "items": 181
+   "items": 179
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -411,54 +414,6 @@
    ]
   },
   {
-   "id": "f57c69945240",
-   "title": "PACK Siap Rights Issue Rp8,17 Triliun, Rp5,73 Triliun untuk Akuisisi",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PACK"
-   ],
-   "summary": "PACK Siap Rights Issue Rp8,17 Triliun, Rp5,73 Triliun untuk Akuisisi. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T15:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/pack-siap-rights-issue-rp817-triliun-rp573-triliun-untuk-akuisisi",
-     "title": "PACK Siap Rights Issue Rp8,17 Triliun, Rp5,73 Triliun untuk Akuisisi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-22T15:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS21fdFJSQ3lGQW4tR2dScUZOMzlmdHVEVnhNMUR0THZfdEZJTE5ldWhLSjFLSFNGZVNGSTdacEZ3Z0dzREYyS2Rla2tJc0w3blFaWS1wZUpPTTdDMDJlOHNuMG1Edzh3RHdTOVdUeWd0SERqaFZMUlduZWN5aDdONE9kajluakY0cnU3Q2ZONW10ckJVcGpiRUczRVkxUFBFR29NWmFEa9IBrAFBVV95cUxQS1o4am5acWRPVEZua05xU0dQVjlCVHhxZXZFY19pRjl0OWZSSDdkeG9SYkFrVm0ybno3aXZnSVgxc1lscDRZZmNEQ1Zvc3F6LUsxSFNwc3Q3SThPRTVSMUJpSTEySjY0WmdRX1FhS1pfRWo1Q3BMUnJTRUQ4VzEzdHN2UGlSMlNhZTF5NHFuTllxWGNvdk9MWnNhNklFNGVnTGxOQm9NcURRTjl3?oc=5",
-     "title": "PACK Siap Rights Issue Rp8,17 Triliun, Rp5,73 Triliun untuk Akuisisi"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T16:59:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZkh5TVpzUEdjX0NBZzFOSFZFdlRTWlNsLUhJTHBTZllBbTNxemd5aGdUTmt6ZnEyR2xZa3EteWY5emI1aWVGT1Z1ZmtXamY0dThfOGpVTTgzRXMwbG5RRFBFMm9iWXBlNHdyU1R6WjI3ZUd1a1FnNDlZdVBiOUhuUGw0bWNTY3hlY3E2VUZQVm44SGNWU2o1XzE0aDB0VnF0bXYxRHVhajc2Tm50alphRDltc9IBqwFBVV95cUxPTm1ldjFrdThETHVnYTNvaWY3M3EzOXRaVUNpMmM4QU1pcEdJSld2NjFGclVXelVELWtjbk1xN0tDVVNoakxXeW5PZjk0UTN5SGZXOVREdTRkSlZIVUxVWUg5Z2tESFQxS1Vicnp3WFpJVzNXZVJhSFgxZk5TanBPR2VMdC1NejVMOWxpdmRzeUpiQkZlYmh4Qk50Vlc1elVneHk1WXozU2YtU2s?oc=5",
-     "title": "Abadi Nusantara (PACK) Bakal Gelar Rights Issue, Cermati Prospek serta Risikonya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T16:59:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZkh5TVpzUEdjX0NBZzFOSFZFdlRTWlNsLUhJTHBTZllBbTNxemd5aGdUTmt6ZnEyR2xZa3EteWY5emI1aWVGT1Z1ZmtXamY0dThfOGpVTTgzRXMwbG5RRFBFMm9iWXBlNHdyU1R6WjI3ZUd1a1FnNDlZdVBiOUhuUGw0bWNTY3hlY3E2VUZQVm44SGNWU2o1XzE0aDB0VnF0bXYxRHVhajc2Tm50alphRDltcw?oc=5",
-     "title": "Abadi Nusantara (PACK) Bakal Gelar Rights Issue, Cermati Prospek serta Risikonya"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T06:34:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMTZ5V0FiZnZkb3B6OGp2d2VBeHY0UEFmNGRYdGw0TTNRNnVmT3F4ZEN5elVsZHhzZzJmQzNiUXl0NmVRVWNvSTFqbFVvRnVXVE9NYS1uOGNMZVdFeXNaWG1JY21Bd3BCeHNzaUl6WGtDTTVPN1E3aUdmQzRUMXUwMWxBU185UndZcnZUd29JZG8?oc=5",
-     "title": "Geber Ekspansi, PACK Gelar Rights Issue Rp 8,18 Triliun"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-23T12:26:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQeFFNZmtuRVg4Ui1rWHBrVWtUN2dWTW9QT0pLYlo5MFJoME5oMlBmSHBDYVJoOFVZb0NNOTdId1I3dUNkTDJTVmpsTFcwSG85end0S1p6UXlUaHRkcGJlandXbUg4ZVY0Ulh2YVEzVlRPdHBBYkpIWGh2bmdMSXRqdkZObDNMaEJzaFVNWi0yb3FUMUJQcWU4?oc=5",
-     "title": "Rights Issue Rp8,17 Triliun, Saham PACK Terancam Dilusi 61,46%"
-    }
-   ]
-  },
-  {
    "id": "1c523b110770",
    "title": "BNI Akuisisi 67% Saham BRIDS dari BRI Senilai Rp770,5 Miliar",
    "category": "Aksi korporasi",
@@ -643,32 +598,38 @@
    ]
   },
   {
-   "id": "3e325678598c",
-   "title": "Laba Bank Mandiri (BMRI) Bisa Tembus Rp 60 T, Muncul Hitungan Sahamnya",
-   "category": "Kinerja",
+   "id": "d902bb1c695c",
+   "title": "Abadi Nusantara (PACK) Bakal Gelar Rights Issue, Cermati Prospek serta Risikonya",
+   "category": "Aksi korporasi",
    "tickers": [
-    "BMRI"
+    "PACK"
    ],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-22T15:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSnZPVVRfQi1PMkpjQlFBTDNfNzlmMk1iN2xuYnlyZEpvWFd1d0ZETk1MQWJHZHZzbmdNeW1Yd290b1g2MkhsaXhvd0MwRXJLQVhKeW4wOXQ2bE9nTV9Tb1Z6N1RBMHU2dkRjbjh1eUZqZTdISG9WWGd4WTRqMnVTT3lkZ1F4Z25fRnRNcHFERnJObmVpSGoxM2gtOWFUcHBLYXBJ?oc=5",
-     "title": "Laba Bank Mandiri (BMRI) Bisa Tembus Rp 60 T, Muncul Hitungan Sahamnya"
+     "media": "Kontan",
+     "time": "2026-12-22T16:59:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZkh5TVpzUEdjX0NBZzFOSFZFdlRTWlNsLUhJTHBTZllBbTNxemd5aGdUTmt6ZnEyR2xZa3EteWY5emI1aWVGT1Z1ZmtXamY0dThfOGpVTTgzRXMwbG5RRFBFMm9iWXBlNHdyU1R6WjI3ZUd1a1FnNDlZdVBiOUhuUGw0bWNTY3hlY3E2VUZQVm44SGNWU2o1XzE0aDB0VnF0bXYxRHVhajc2Tm50alphRDltc9IBqwFBVV95cUxPTm1ldjFrdThETHVnYTNvaWY3M3EzOXRaVUNpMmM4QU1pcEdJSld2NjFGclVXelVELWtjbk1xN0tDVVNoakxXeW5PZjk0UTN5SGZXOVREdTRkSlZIVUxVWUg5Z2tESFQxS1Vicnp3WFpJVzNXZVJhSFgxZk5TanBPR2VMdC1NejVMOWxpdmRzeUpiQkZlYmh4Qk50Vlc1elVneHk1WXozU2YtU2s?oc=5",
+     "title": "Abadi Nusantara (PACK) Bakal Gelar Rights Issue, Cermati Prospek serta Risikonya"
     },
     {
      "media": "Kontan",
-     "time": "2026-12-22T15:22:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbHJ5NXNpNVRiZExkUWVaSUNKbWZfaDVMMXF5Q0lpZTNSVjdrQ19HbWgzdGpYcGxBR3lvQ2xCMmhHcFhSYXB3aXRRVDJVZC1Fc0pyM3F6VmlacVBrTTYwVTRxbG1YUjBrQkpFZDBBdkJRTE56a1d2eVNPbmRZTUVIY24zMlhsakhoZzZrNFlpUlZVaHZvT0ltazZsejdya09CMFNfNjE3NlU5WWtLMm5NZDhWVS1zQdIBrgFBVV95cUxNOUM3bGdOaTkzUU14SE5xVTd1a3ZmN0NmY0NqZDJoSm1XYXFpTUZHb2k3Nk9CbXgyZjN0REc5ZUZ5LXRIQjJzcDExLUQ0TlpGWlpyVldXalVLMHJWeFgzbExtN3VodWZUUUx0V0Mxa3hkMjhNeEwzczJ0aDFSR3lnbm9MLTVMUzczaFg2MG0yVTlBUnZSYTJyeE1fOGEtT3NST29xUUxjbWViN2JOTXc?oc=5",
-     "title": "Laba Bank Mandiri (BMRI) Tumbuh 15,83% hingga November 2026, Ini Prospek Tahun Depan"
+     "time": "2026-12-22T16:59:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZkh5TVpzUEdjX0NBZzFOSFZFdlRTWlNsLUhJTHBTZllBbTNxemd5aGdUTmt6ZnEyR2xZa3EteWY5emI1aWVGT1Z1ZmtXamY0dThfOGpVTTgzRXMwbG5RRFBFMm9iWXBlNHdyU1R6WjI3ZUd1a1FnNDlZdVBiOUhuUGw0bWNTY3hlY3E2VUZQVm44SGNWU2o1XzE0aDB0VnF0bXYxRHVhajc2Tm50alphRDltcw?oc=5",
+     "title": "Abadi Nusantara (PACK) Bakal Gelar Rights Issue, Cermati Prospek serta Risikonya"
     },
     {
-     "media": "Bisnis",
-     "time": "2026-12-23T06:30:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWWNXU1NDWkNwTTIxcGlsRVJQSVJvOS1qXzZRalh0YkVRZnE3bDE4ODRGenZaZ3dtMkhTd1R2Vjk1cTFtZjF5Z1c2c1VuZzRaaFViQ0J2dDRwejM4ZGdUUUx1LVpQMXVhN3dONkNEV3I4bWFPXzlTNlRlUnBFcDV3Tkh0SFF3aVVndFJQUHNzQTJ2ZDB4dUxKWE9XSS1YbDU2OWd5SkdfZHprTG9QWmVUOGRLQmZlSGMzWU1JVQ?oc=5",
-     "title": "Bank Mandiri (BMRI) Bidik Laba Konsolidasian Rp62,1 Triliun pada 2027"
+     "media": "Kontan",
+     "time": "2026-12-23T06:34:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMTZ5V0FiZnZkb3B6OGp2d2VBeHY0UEFmNGRYdGw0TTNRNnVmT3F4ZEN5elVsZHhzZzJmQzNiUXl0NmVRVWNvSTFqbFVvRnVXVE9NYS1uOGNMZVdFeXNaWG1JY21Bd3BCeHNzaUl6WGtDTTVPN1E3aUdmQzRUMXUwMWxBU185UndZcnZUd29JZG8?oc=5",
+     "title": "Geber Ekspansi, PACK Gelar Rights Issue Rp 8,18 Triliun"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-23T12:26:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQeFFNZmtuRVg4Ui1rWHBrVWtUN2dWTW9QT0pLYlo5MFJoME5oMlBmSHBDYVJoOFVZb0NNOTdId1I3dUNkTDJTVmpsTFcwSG85end0S1p6UXlUaHRkcGJlandXbUg4ZVY0Ulh2YVEzVlRPdHBBYkpIWGh2bmdMSXRqdkZObDNMaEJzaFVNWi0yb3FUMUJQcWU4?oc=5",
+     "title": "Rights Issue Rp8,17 Triliun, Saham PACK Terancam Dilusi 61,46%"
     }
    ]
   },
@@ -821,6 +782,30 @@
      "time": "2026-12-23T13:45:32+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQcHhnOXV0eG1EckdaMEhab1A3bnJWQ0dJakZiMlRTcGczUjRDSHk0bGF3anMxRVhOZWNyV3c5VXVUdVhKeEZheGhVcGc3bldLLXVLS0V2dXNRMW5TM0NkWFMyVVlCNEt4Vm0wbUJkSmoyVEgxTEZIdkZYS3A2UjdKYlZhTjJ2NUZta2VmZThidjQxc0NnZ1VtLTFqcEJ0MTZ4WmfSAZsBQVVfeXFMTkNfR2ZWN2ljdnFudWdfRWRTb3VMMk96Sm5fS0V0Z0VCTC05Sm5wZmZZalZsOXUyUlZqaVVJUC1sckZMWFpxcEtRMEpqYjJSMTlzVlpkYXFJWi1NOVdTbnB1Y0F4UU5iSVRFWHRWZ3VRYlJKbUFWUEFvTl9PU2hfUURTalN0aDFfQVFjRTZnTFIyeDdqT20zajdTVmM?oc=5",
      "title": "Transaksi Kartu Kredit Bank Mandiri Tumbuh 18% Jelang Libur Nataru"
+    }
+   ]
+  },
+  {
+   "id": "7ea02f4d2b01",
+   "title": "Laba Bank Mandiri (BMRI) Tumbuh 15,83% hingga November 2026, Ini Prospek Tahun Depan",
+   "category": "Kinerja",
+   "tickers": [
+    "BMRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-22T15:22:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbHJ5NXNpNVRiZExkUWVaSUNKbWZfaDVMMXF5Q0lpZTNSVjdrQ19HbWgzdGpYcGxBR3lvQ2xCMmhHcFhSYXB3aXRRVDJVZC1Fc0pyM3F6VmlacVBrTTYwVTRxbG1YUjBrQkpFZDBBdkJRTE56a1d2eVNPbmRZTUVIY24zMlhsakhoZzZrNFlpUlZVaHZvT0ltazZsejdya09CMFNfNjE3NlU5WWtLMm5NZDhWVS1zQdIBrgFBVV95cUxNOUM3bGdOaTkzUU14SE5xVTd1a3ZmN0NmY0NqZDJoSm1XYXFpTUZHb2k3Nk9CbXgyZjN0REc5ZUZ5LXRIQjJzcDExLUQ0TlpGWlpyVldXalVLMHJWeFgzbExtN3VodWZUUUx0V0Mxa3hkMjhNeEwzczJ0aDFSR3lnbm9MLTVMUzczaFg2MG0yVTlBUnZSYTJyeE1fOGEtT3NST29xUUxjbWViN2JOTXc?oc=5",
+     "title": "Laba Bank Mandiri (BMRI) Tumbuh 15,83% hingga November 2026, Ini Prospek Tahun Depan"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-23T06:30:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWWNXU1NDWkNwTTIxcGlsRVJQSVJvOS1qXzZRalh0YkVRZnE3bDE4ODRGenZaZ3dtMkhTd1R2Vjk1cTFtZjF5Z1c2c1VuZzRaaFViQ0J2dDRwejM4ZGdUUUx1LVpQMXVhN3dONkNEV3I4bWFPXzlTNlRlUnBFcDV3Tkh0SFF3aVVndFJQUHNzQTJ2ZDB4dUxKWE9XSS1YbDU2OWd5SkdfZHprTG9QWmVUOGRLQmZlSGMzWU1JVQ?oc=5",
+     "title": "Bank Mandiri (BMRI) Bidik Laba Konsolidasian Rp62,1 Triliun pada 2027"
     }
    ]
   },
@@ -1867,22 +1852,6 @@
      "time": "2026-12-22T15:30:00+07:00",
      "url": "https://www.idxchannel.com/banking/kb-bukopin-finance-berganti-nama-jadi-jb-finance-usai-diakuisisi-jb-woori-capital",
      "title": "KB Bukopin Finance Berganti Nama Jadi JB Finance usai Diakuisisi JB Woori Capital"
-    }
-   ]
-  },
-  {
-   "id": "8999e73bacf9",
-   "title": "Semangat IPO Belum Pupus",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T15:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9IQk43LUNwTmVpZVBkb0dHYTY4RnhCVUgzU1FuTXhCOGRCZzQ5VFRFeV9JeDllQ2NsTnZFc0xmRTZVTmJqSzhCN1lwSVl4YURpR2hxcnFGQXJrTTZiM2E0cmZZcGFISVR2Z2c?oc=5",
-     "title": "Semangat IPO Belum Pupus"
     }
    ]
   },
@@ -3851,38 +3820,6 @@
      "time": "2026-12-22T15:15:00+07:00",
      "url": "https://www.idxchannel.com/news/china-siapkan-balasan-jika-trump-perketat-pembatasan-ekspor-chip-as",
      "title": "China Siapkan Balasan Jika Trump Perketat Pembatasan Ekspor Chip AS"
-    }
-   ]
-  },
-  {
-   "id": "e296c36e9843",
-   "title": "Suku Bunga BI Sentuh 6,25%, Ini Dampaknya pada Cicilan KPR",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-22T15:00:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWjd1cjBXMGp2VElyT01YakFzNG1uSHJyNlM5QTF3NThRLV9pQVduUnFPRnVWLU9zUVNXbERpd2htSW9WM0hRSWw2ckU4bFV1ZHFYMm5JSDZqc3BpVnB3bDZHcnFpUkR6Y25XTWpyajRUQUV1c2ZqcVNwZmZ3SHJNcnl4WDg4WEp3b1dZUWJjM1AzQWNBSWY2Yw?oc=5",
-     "title": "Suku Bunga BI Sentuh 6,25%, Ini Dampaknya pada Cicilan KPR"
-    }
-   ]
-  },
-  {
-   "id": "c3bb52ffb421",
-   "title": "Uji Coba NADI Milik DSI Baru Sentuh 18 Transaksi Riil, Ada 4 BUMN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PT Danantara Sumberdaya Indonesia (DSI) membeberkan informasi terbaru mengenai uji coba NADI menjelang implementasi penuh pada 1 Januari 2027 nanti.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-22T15:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131397/uji-coba-nadi-milik-dsi-baru-sentuh-18-transaksi-riil-ada-4-bumn",
-     "title": "Uji Coba NADI Milik DSI Baru Sentuh 18 Transaksi Riil, Ada 4 BUMN"
     }
    ]
   }
