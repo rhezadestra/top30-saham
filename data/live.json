@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-23T16:42:49+07:00",
+ "updated": "2026-12-23T16:45:50+07:00",
  "window": {
-  "start": "2026-12-22T16:42:49+07:00",
-  "end": "2026-12-23T16:42:49+07:00",
+  "start": "2026-12-22T16:45:50+07:00",
+  "end": "2026-12-23T16:45:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 235
+   "items": 174,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,20 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 113
+   "items": 19,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
-   "via": "google",
-   "items": 175
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1825,24 +1837,6 @@
      "time": "2026-12-22T18:14:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZVBBLURRRWx6STZPQ2ZlX2toeUJkRDJXeFNoUG13RnBmZG5IdTJqMi1UanlwZ3FnSEdlUmgwSDlZbzlUNWhLS3VKQ0FuNnhsaGVhcVlRQUplMVVwZ1ItV3VaZnFheEVueDRiNzltTVRGTHVabVBQYl9KMW5jbkZJbUNxWmhiV2hQei1YMExnWHQtcVpmQWZUNHVKQUJLUFlWalpYa1lBRjFwZjFPdnFLcE5QS3dnby1HMFUtZ9IBtgFBVV95cUxPSjU0T0ZJQ2Y0alhuc25hcHFjd3VaX3RvRXUtM3FFNTNJazZmWV9hdWNhSGs0Rmt1bHNKNGcwMmdFdzd3SDJDRkozNkltekRjeFR4Q3pRbXpWcXgwWlY5MlR6dUxaN0ZWdWNtSHFyNTNKVVdhVHU5ZklRQ2JNTDdOR01lRUFtZHEybC1SVXpNTDV1V2huWDJ0SDd5Qk45ek1Bdnh4V3daS0F3emZQazBDSlYtLVRSUQ?oc=5",
      "title": "Bank Aladin Syariah Siapkan Rp 500 Miliar untuk Lunasi Sukuk Jatuh Tempo Januari 2027"
-    }
-   ]
-  },
-  {
-   "id": "0a536238c3e0",
-   "title": "Jaya Trishindo (HELI) Gelar Private Placement di Rp 183, Kepemilikan Alta Bertambah",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "HELI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-22T16:45:23+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORFRKUVk5ZDZnSi0zNjJhMHY1YWNmMmJVUjZWTE9vVmhpeFZOaDVLWDFIblFxSEwtSWI4QVpSN05ydC1UYXhHRUVES3d2T25fcGtpSXByUk9wM3hjSVFPZ1c1NUtwOS1HQXV3MGRKd1NoMDI5d3BXT25HVDU3WUlqdE1XT0ZORG1UXzRPT2tEeUpXNUtDNXFISWlCMXd5ay1DeGswaW5ZLVE2TmJPNUlHS1UxZUg5RUXSAa8BQVVfeXFMUDY2YzRLQTFXTlVNSDlFTnRXOTVadXJ4QUZJNERBR1cwSFZrc0hyeGlScjhOM25VTlFrZlZpM2twMVVlQWtlYjdqY09aakswT3d2RTZLMnJ4am9ZSmdMTDl3bUV4NjdPRWJJUGVySXp5MHBYWXVJdUlrVmx1UjBzdHdsUVltMUttTmJId2xXVEVDYnhRaVdZNW1XWWdNdzcybjlWeFU4a25CNS1fXzgtWQ?oc=5",
-     "title": "Jaya Trishindo (HELI) Gelar Private Placement di Rp 183, Kepemilikan Alta Bertambah"
     }
    ]
   },
