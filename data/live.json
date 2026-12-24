@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T19:55:02+07:00",
+ "updated": "2026-12-24T20:01:45+07:00",
  "window": {
-  "start": "2026-12-23T19:55:02+07:00",
-  "end": "2026-12-24T19:55:02+07:00",
+  "start": "2026-12-23T20:01:45+07:00",
+  "end": "2026-12-24T20:01:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 108
+   "items": 33,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +58,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 36
+   "items": 37
   },
   "Investor.id": {
    "via": "google",
-   "items": 131
+   "items": 123,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1559,6 +1567,22 @@
      "time": "2026-12-23T20:29:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jS2hkaFFLUS1rdWZOblAxalo3VWJueWlDX1ljOUFkV1hrbWNWeG9yOXZHOFRUbzB2VGRyWXFDd1RYclR2RkJ5TmR5Ym1iclhXUW5ISVd3VFI4cktkMFJzbVNwZVJ3Sk82YVNqQ3U3c2tESm5heVIzcA?oc=5",
      "title": "BRI (BBRI) Jadi Penyalur KPP Terbesar"
+    }
+   ]
+  },
+  {
+   "id": "d0868d1bf463",
+   "title": "Berlaku Mulai 1 Januari 2027, Mendag Jelaskan Mekanisme Ekspor 3 Komoditas Lewat DSI",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Berlaku Mulai 1 Januari 2027, Mendag Jelaskan Mekanisme Ekspor 3 Komoditas Lewat DSI. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-24T20:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/berlaku-mulai-1-januari-2027-mendag-jelaskan-mekanisme-ekspor-3-komoditas-lewat-dsi",
+     "title": "Berlaku Mulai 1 Januari 2027, Mendag Jelaskan Mekanisme Ekspor 3 Komoditas Lewat DSI"
     }
    ]
   },
