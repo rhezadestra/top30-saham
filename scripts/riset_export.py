@@ -19,7 +19,8 @@ NOTE = "Bahan riset dari sumber publik, bukan rekomendasi beli atau jual. Cek an
 SEC_EN = {"laporan": "Full Stock Research Report", "kinerja": "Earnings Call Breakdown", "redflag": "Red Flag Detector",
           "moat": "Competitive Moat Analysis", "valuasi": "Valuation Comparison", "katalis": "Stock Catalyst Calendar",
           "manajemen": "Management Quality Review", "debat": "Bull vs. Bear Debate", "pemula": "Beginner Stock Checklist",
-          "kepemilikan": "Analisa Transaksi Kepemilikan Saham", "tesis": "Matriks Tesis"}
+          "kepemilikan": "Analisa Transaksi Kepemilikan Saham", "tesis": "Matriks Tesis", "angka": "Financial Deep Dive", "harapan": "What the Price Implies", "industri": "Industry & Cycle Map",
+          "pantau": "Monitoring Plan & Questions for Management", "perubahan": "What Changed Since the Last Report"}
 title_of = lambda s: SEC_EN.get(s.get("id"), s.get("judul", ""))
 BULAN = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
 
@@ -385,6 +386,12 @@ def to_pdf(r, path, pics=None):
             col = ' color="#B13A22"' if neg else ""
             story.append(Paragraph(f'<font color="#2447C7"><b>{i}.</b></font>&nbsp;&nbsp;<font{col}>{inline(x)}</font>', kst))
         story.append(Spacer(1, 6))
+    if r.get("wawasan"):
+        story.append(Paragraph("Sharp Insights", ParagraphStyle("ww", parent=S["h1"], textColor=colors.HexColor("#2447C7"))))
+        for i, w in enumerate(r["wawasan"], 1):
+            q = [Paragraph(f'{i}. {inline(w["judul"])}', S["h2"]), Paragraph(inline(w["isi"]), S["p"])]
+            q += [Paragraph(f"<b>{a}:</b> {inline(w[b])}", S["cell"]) for a, b in (("Bukti", "bukti"), ("Salah bila", "salah")) if w.get(b)]
+            story.append(KeepTogether(q + [Spacer(1, 6)]))
     if r.get("ringkas"):
         story.append(Paragraph(inline(r["ringkas"]), S["sum"]))
     story += [figure(x) for x in figs("ringkas")]

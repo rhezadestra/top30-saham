@@ -750,6 +750,12 @@ a { color: var(--accent-blue); }
 /* Laporan riset */
 .rep-head h2 { font-family: var(--font-ui); font-weight: 700; font-size: clamp(26px, 4vw, 36px); color: var(--navy); }
 .rep-head p { color: var(--muted); font-size: 14px; }
+.ww { min-width: 0; } .ww h3 { margin: 0 0 12px; font-family: var(--font-ui); font-weight: 700; color: var(--accent-blue); font-size: 18px; }
+.ww-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.ww article { position: relative; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); padding: 18px 20px 16px; min-width: 0; }
+.ww-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-soft); color: var(--accent-blue); font-size: 13.5px; margin-bottom: 10px; }
+.ww h4 { margin: 0 0 8px; font-family: var(--font-ui); font-size: 16.5px; line-height: 1.35; color: var(--navy); text-wrap: balance; }
+.ww p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; color: var(--text); } .ww .ww-e { font-size: 13.5px; padding-top: 8px; border-top: 1px solid var(--border); margin: 0 0 8px; } .ww p:last-child { margin-bottom: 0; } .ww-e strong { color: var(--navy); }
 .rep-sum { background: var(--blue-soft); border-left: 3px solid var(--accent-blue); border-radius: 8px; padding: 16px 20px; color: var(--navy); font-size: 16px; }
 .kt { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface) var(--card-line) no-repeat top left / 100% 3px; box-shadow: var(--shadow); padding: 20px 24px; }
 .kt h3 { font-family: var(--font-ui); font-weight: 700; color: var(--accent-blue); font-size: 18px; }
@@ -844,6 +850,7 @@ a { color: var(--accent-blue); }
 .ri { margin: 18px 0 22px; padding: 18px 20px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
 .ri figcaption { font-family: var(--font-ui); font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--navy); margin: 0 0 14px; }
 .ri .ri-v { min-width: 0; } .ri svg { display: block; max-width: 100%; overflow: visible; font-family: var(--font-ui); }
+.ri .ri-p { opacity: 0; } .ri .ri-h.hot .ri-p { opacity: 1; }
 .md .ri .ri-n, .ri .ri-n { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 90ch; }
 .ri-h { cursor: default; } .ri-h > .ri-hit { transition: fill .15s; } .ri-h.hot > .ri-hit { fill: color-mix(in srgb, var(--accent-blue) 9%, transparent); }
 .ri-tip { position: fixed; z-index: 400; max-width: min(320px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 9px; background: var(--navy); color: var(--surface); font: 600 13px/1.4 var(--font-ui); pointer-events: none; box-shadow: var(--shadow-hover); }
@@ -10517,7 +10524,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   document.addEventListener("click", (e) => { const t = e.target.closest("[data-rsv]"); if (t) moNav(t.dataset.rsv); });
   document.querySelector(".tabbar").addEventListener("click", (e) => { const b = e.target.closest(".tb"); if (b) moNav(b.dataset.view); });
   $("rs-trend").addEventListener("click", (e) => { const b = e.target.closest(".rx-tw"); if (!b) return; rsTicker = rsTicker === b.dataset.tk ? null : b.dataset.tk; renderResearch(); $("rs-card").scrollIntoView({ behavior: "smooth", block: "start" }); });
-  // ===== Buat riset (Claude Opus 5.5) + riwayat =====
+  // ===== Buat riset (Claude Opus 5.6) + riwayat =====
   const RESEARCH_TRIGGER = "trig_01MGXsQbx3czZuv7WJofdtF2";
   const KIND_KEY = "destranomic.risetKind";
   const readKind = () => { try { return JSON.parse(localStorage.getItem(KIND_KEY) || "{}") || {}; } catch (e) { return {}; } };
@@ -10631,7 +10638,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   const safeUrl = (u) => /^https:\/\//.test(u || "") ? u : null;
 
   const SEC_EN = { laporan: "Full Stock Research Report", kinerja: "Earnings Call Breakdown", redflag: "Red Flag Detector", moat: "Competitive Moat Analysis",
-    valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist", kepemilikan: "Analisa Transaksi Kepemilikan Saham", tesis: "Matriks Tesis" };
+    valuasi: "Valuation Comparison", katalis: "Stock Catalyst Calendar", manajemen: "Management Quality Review", debat: "Bull vs. Bear Debate", pemula: "Beginner Stock Checklist", kepemilikan: "Analisa Transaksi Kepemilikan Saham", tesis: "Matriks Tesis", angka: "Financial Deep Dive", harapan: "What the Price Implies", industri: "Industry & Cycle Map", pantau: "Monitoring Plan & Questions for Management", perubahan: "What Changed Since the Last Report" };
   const secTitle = (x) => SEC_EN[x.id] || x.judul;
   async function getReport(it) {
     if (repCache[it.id]) return repCache[it.id];
@@ -10850,9 +10857,43 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         for (let i = 0; i < s.rows.length; i += c) { const row = s.rows.slice(i, i + c).map((r) => ({ q: wrap(r.n, w - 26, 12, 0, 2), a: wrap(r.t, w - 26, 14.5, 1, 3) })), lq = Math.max(...row.map((r) => r.q.length)), h = lq * 15 + Math.max(...row.map((r) => r.a.length)) * 18 + 24; row.forEach((r, j) => { const X = j * (w + gp); R(X, y, w, h, C.soft, 9); TL(X + 13, y + 20, r.q, 15, { z: 12 }); TL(X + 13, y + 24 + lq * 15, r.a, 18, { z: 14.5, b: 1, c: C.ink }); }); y += h + gp; }
         return y;
       },
+      // Kepekaan: seberapa besar tiap perubahan menggeser hasil, ke dua arah
+      sens(s) {
+        const nar = W < 560, lx = nar ? 0 : Math.min(300, W * .42), hi = Math.max(...s.rows.map((r) => r.v)), tw = Math.max(...s.rows.map((r) => mw(r.t, 12.5, 1))) + 12, aw = (W - lx - tw) / 2, z = lx + aw, sc = aw / hi; let y = 2;
+        T(z - 6, y + 12, "turun", { z: 12, c: C.muted, a: "end" }); T(z + 6, y + 12, "naik", { z: 12, c: C.muted }); y += 20; const y0 = y;
+        s.rows.forEach((r) => {
+          const L = wrap(r.n, nar ? W : lx - 14, 12.5, 0, 2), top = nar ? L.length * 16 + 3 : 0, h = Math.max(top + 18, nar ? 0 : L.length * 16 + 4);
+          G(r.n + ": " + r.t, 0, y, W, h + 4, () => { const by = nar ? y + top : y + (h - 16) / 2; TL(0, nar ? y + 13 : y + (h - L.length * 16) / 2 + 13, L, 16, { z: 12.5, c: C.ink }); Bar(z - r.v * sc, by, r.v * sc, 16, C.gray, true); Bar(z, by, r.v * sc, 16, C.blue); if (nar) Ln(z, by - 2, z, by + 18, C.ink, 1.5); T(W, by + 12.5, r.t, { z: 12.5, b: 1, c: C.ink, a: "end" }); });
+          y += h + 9;
+        });
+        if (!nar) Ln(z, y0 - 2, z, y - 5, C.ink, 1.5); return y;
+      },
+      // Garis antar-waktu dengan satu skala; garis utama ditonjolkan
+      garis(s) {
+        const n = s.label.length, h = W < 520 ? 190 : 240, u = s.satuan || "", V = s.seri.flatMap((q) => q.v), hi0 = Math.max(...V), lo0 = Math.min(...V, u === "%" ? 0 : hi0), st0 = niceMax((hi0 - lo0 || 1) / 4), lo = Math.floor(lo0 / st0) * st0, hi = Math.ceil(hi0 / st0) * st0, fm = (v) => String(Math.round(v * 10) / 10).replace(".", ",").replace("-", "\u2212") + u;
+        const col = [C.blue, C.gray, C.amber], K = s.seri.map((q, i) => q.f ? C.blue : col[i] === C.blue ? C.gray : col[i]), ax = Math.max(mw(fm(hi), 11.5), mw(fm(lo), 11.5)) + 8, tw = Math.max(...s.seri.map((q) => mw(fm(q.v[n - 1]), 12.5, 1))) + 12, y0 = legend(12, s.seri.map((q, i) => [K[i], q.n])) + 18, X = (k) => ax + (W - ax - tw) * (n > 1 ? k / (n - 1) : 0), Y = (v) => y0 + h - h * (v - lo) / (hi - lo || 1);
+        for (let v = lo; v <= hi + 1e-9; v += st0) { const z = Math.abs(v) < 1e-9 && lo < 0; Ln(ax, Y(v), W - tw, Y(v), z ? C.muted : C.line, z ? 1.2 : .8); T(ax - 6, Y(v) + 4, fm(v), { z: 11.5, a: "end", c: C.muted }); }
+        s.seri.map((q, i) => i).sort((a, b) => (s.seri[a].f ? 1 : 0) - (s.seri[b].f ? 1 : 0)).forEach((i) => { const q = s.seri[i]; P('<path d="' + q.v.map((v, k) => (k ? "L" : "M") + r1(X(k)) + " " + r1(Y(v))).join("") + '" fill="none" stroke="' + K[i] + '" stroke-width="' + (q.f ? 2.4 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"/>'); if (n <= 14) q.v.forEach((v, k) => P('<circle cx="' + r1(X(k)) + '" cy="' + r1(Y(v)) + '" r="3.2" fill="' + K[i] + '" stroke="' + C.surf + '" stroke-width="1.5"/>')); });
+        const E = s.seri.map((q, i) => ({ i, y: Y(q.v[n - 1]) + 4, t: fm(q.v[n - 1]) })).sort((a, b) => a.y - b.y); for (let k = 1; k < E.length; k++) if (E[k].y - E[k - 1].y < 15) E[k].y = E[k - 1].y + 15; E.forEach((e2) => T(W - tw + 7, e2.y, e2.t, { z: 12.5, b: s.seri[e2.i].f ? 1 : 0, c: C.ink }));
+        const lw = Math.max(...s.label.map((l) => mw(l, 11.5))) + 16, st = Math.max(1, Math.ceil(n * lw / (W - ax - tw))); let last = "";
+        for (let k = 0; k < n; k += st) { if (k > n - 1 - st * .7 && k !== n - 1) continue; if (s.label[k] === last || k && X(k) - lw / 2 < X(0) + lw) continue; last = s.label[k]; T(X(k), y0 + h + 17, last, { z: 11.5, a: k ? "middle" : "start", c: C.muted }); } if ((n - 1) % st) T(X(n - 1), y0 + h + 17, s.label[n - 1], { z: 11.5, a: "middle", c: C.muted });
+        const m = Math.min(n, 60), dw = (W - ax - tw) / m; for (let k = 0; k < m; k++) { const q = Math.round(k * (n - 1) / (m - 1 || 1)); G(s.label[q] + " \u00b7 " + s.seri.map((z) => z.n + ": " + fm(z.v[q])).join(" \u00b7 "), X(q) - dw / 2, y0, dw, h, () => { const f = s.seri.find((z) => z.f) || s.seri[0]; P('<circle class="ri-p" cx="' + r1(X(q)) + '" cy="' + r1(Y(f.v[q])) + '" r="4.5" fill="' + C.blue + '" stroke="' + C.surf + '" stroke-width="2"/>'); }); }
+        return y0 + h + 24;
+      },
+      // Peta dua ukuran: emiten yang diriset ditonjolkan, pembanding diberi nama
+      sebar(s) {
+        const h = W < 520 ? 250 : 320, P0 = s.titik, xs = P0.map((q) => q.x), ys = P0.map((q) => q.y), xh = Math.max(...xs) * 1.08, yl = Math.min(0, ...ys) * 1.1, yh = Math.max(...ys) * 1.12, ax = 40, y0 = legend(12, [[C.blue, "Emiten ini"], [C.ink, "Pembanding di laporan"], [C.gray, "Emiten sejenis lain"]]) + 20, X = (v) => ax + (W - ax - 10) * v / xh, Y = (v) => y0 + h - h * (v - yl) / (yh - yl || 1), fm = (v) => String(v).replace(".", ",").replace("-", "\u2212");
+        const med = (A) => { const q = [...A].sort((a, b) => a - b), k = q.length >> 1; return q.length % 2 ? q[k] : (q[k - 1] + q[k]) / 2; }, mx = med(xs), my = med(ys), sty = niceMax((yh - yl) / 4), stx = niceMax(xh / 5);
+        for (let v = Math.ceil(yl / sty) * sty; v <= yh; v += sty) { Ln(ax, Y(v), W - 10, Y(v), C.line, .8); T(ax - 6, Y(v) + 4, fm(Math.round(v)), { z: 11.5, a: "end", c: C.muted }); }
+        for (let v = 0; v <= xh; v += stx) T(X(v), y0 + h + 17, fm(Math.round(v * 10) / 10), { z: 11.5, a: "middle", c: C.muted });
+        Ln(X(mx), y0, X(mx), y0 + h, C.muted, 1, ' stroke-dasharray="4 3"'); Ln(ax, Y(my), W - 10, Y(my), C.muted, 1, ' stroke-dasharray="4 3"'); T(W - 12, Y(my) - 6, "nilai tengah", { z: 11.5, a: "end", c: C.muted, h: 1 });
+        const B = []; [...P0].sort((a, b) => (a.f ? 2 : a.p ? 1 : 0) - (b.f ? 2 : b.p ? 1 : 0)).forEach((q) => G(q.k + " \u00b7 " + s.sx + ": " + fm(q.x) + " \u00b7 " + s.sy + ": " + fm(q.y), X(q.x) - 10, Y(q.y) - 10, 20, 20, () => P('<circle cx="' + r1(X(q.x)) + '" cy="' + r1(Y(q.y)) + '" r="' + (q.f ? 8 : q.p ? 6 : 4.5) + '" fill="' + (q.f ? C.blue : q.p ? C.ink : C.gray) + '" stroke="' + C.surf + '" stroke-width="1.5"/>')));
+        P0.filter((q) => q.f || q.p).sort((a, b) => (b.f ? 1 : 0) - (a.f ? 1 : 0)).forEach((q) => { const w = mw(q.k, q.f ? 13 : 12, 1), cx2 = X(q.x), cy = Y(q.y); for (const [x, y] of [[cx2 + 11, cy + 4], [cx2 - w - 11, cy + 4], [cx2 - w / 2, cy - 13], [cx2 - w / 2, cy + 22]]) { if (x < ax || x + w > W - 2 || B.some((b) => x < b[2] + 4 && x + w > b[0] - 4 && y - 11 < b[3] && y + 3 > b[1])) continue; B.push([x, y - 11, x + w, y + 3]); T(x, y, q.k, { z: q.f ? 13 : 12, b: 1, c: q.f ? C.blue : C.ink, h: 1 }); break; } });
+        T(ax, y0 + h + 35, s.sx + " mendatar, " + s.sy + " tegak", { z: 12, c: C.text }); return y0 + h + 42;
+      },
       // Nilai antar-periode: satu panel per ukuran, tidak pernah dua skala dalam satu panel
       tren(s) {
-        const c = W < 520 ? 1 : Math.min(s.seri.length, 3), gp = 34, w = (W - gp * (c - 1)) / c, h = 150; let y = 0;
+        const c = W < 520 ? 1 : Math.min(s.seri.length, s.kol || 3), gp = 34, w = (W - gp * (c - 1)) / c, h = 150; let y = 0;
         for (let i = 0; i < s.seri.length; i += c) {
           s.seri.slice(i, i + c).forEach((q, j) => {
             const X = j * (w + gp), n = q.v.length, cw = w / n, bw = Math.min(46, cw * .56), hi = Math.max(0, ...q.v), lo = Math.min(0, ...q.v), sc = (h - 46) / (hi - lo || 1), z0 = y + 42 + hi * sc;
@@ -10978,6 +11019,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return coverHTML(r) + '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(atLabel(r)) + " · " + esc("AI Research") + "</p></div>" +
       ((r.takeaways || []).length ? '<section class="kt"><h3>Key Takeaways</h3><ol>' + r.takeaways.map((t) => "<li" + (isNeg(t) ? ' class="neg"' : "") + ">" + inlineMd(t) + "</li>").join("") + "</ol></section>" : "") +
+      ((r.wawasan || []).length ? '<section class="ww"><h3>Sharp Insights</h3><div class="ww-g">' + r.wawasan.map((w, i) => '<article><b class="ww-n">' + (i + 1) + "</b><h4>" + inlineMd(w.judul) + "</h4><p>" + inlineMd(w.isi) + "</p>" + (w.bukti ? '<p class="ww-e"><strong>Bukti</strong> ' + inlineMd(w.bukti) + "</p>" : "") + (w.salah ? '<p class="ww-e"><strong>Salah bila</strong> ' + inlineMd(w.salah) + "</p>" : "") + "</article>").join("") + "</div></section>" : "") +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (riOf(r, "ringkas").map(riFig).join("") || (scores ? '<div class="scores">' + scores + "</div>" : "")) + '<p class="neg-key"><i></i>Red box = bearish view, risk, or negative sentiment</p>' + secs +
       (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
       '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Back</button></div>' +
@@ -11067,6 +11109,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       body.push(para(run("Key Takeaways", { b: true, c: "2447C7", sz: 28 }), "Heading1"));
       r.takeaways.forEach((t, k) => body.push(para(run((k + 1) + ".\t", { b: true, c: "2447C7" }) + inl(t, isNeg(t) ? { c: "B13A22" } : {}), null, '<w:spacing w:after="80"/><w:ind w:left="360" w:hanging="360"/>')));
     }
+    if ((r.wawasan || []).length) { body.push(para(run("Sharp Insights", { b: true, c: "2447C7", sz: 28 }), "Heading1")); r.wawasan.forEach((w, k) => { body.push(para(run((k + 1) + ". ") + inl(w.judul), "Heading2")); [[w.isi, ""], [w.bukti, "Bukti: "], [w.salah, "Salah bila: "]].forEach(([t, l]) => { if (t) body.push(para((l ? run(l, { b: true }) : "") + inl(t))); }); }); }
     if (r.ringkas) body.push(para(inl(r.ringkas, { i: true }), null, '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>'));
     riOf(r, "ringkas").forEach(fig);
     if ((r.takeaways || []).length) body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');

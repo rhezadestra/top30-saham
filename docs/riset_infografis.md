@@ -35,3 +35,7 @@ Tulis di `"infografis"` SEBELUM menjalankan `riset_export.py`. Semua angka harus
 ## Pemeriksaan
 `python3 scripts/riset_infografis.py derive <ID>` harus mencetak OK. Setiap angka di grafik dicocokkan dengan isi laporan; yang
 tidak ada di laporan ditolak dan grafiknya tidak dipasang. Hasil hitungan diberi `"asm": 1`. Sertakan `.json` dan `.pdf` saat commit.
+
+## Grafik otomatis dari data keuangan (24 Des 2026)
+`tahunan`, `kuartalan`, `margin` (bagian `angka`), `harga`, `pe`, `mutu` (bagian `harapan`) diambil dari data/riset_angka.json dan
+data/riset_harga.json; `sens` dari tabel kepekaan 13.3. Jangan ditulis tangan. Isi `"pembanding"` supaya pesaing diberi nama di peta mutu.

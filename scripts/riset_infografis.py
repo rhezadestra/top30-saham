@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "data", "riset")
-JENIS = {"ringkas", "alur", "banding", "skor", "valuasi", "linimasa", "porsi", "perubahan", "status", "ubin", "tren"}
+JENIS = {"ringkas", "alur", "banding", "skor", "valuasi", "linimasa", "porsi", "perubahan", "status", "ubin", "tren", "sens", "garis", "sebar"}
 CITE = re.compile(r"\s*\[\d{1,3}(?:\s*[,;\u2013-]\s*\d{1,3})*\]")
 NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
 KOSONG = re.compile(r"data tidak ditemukan|tidak bermakna|^\s*(n/a|[-\u2013\u2014]|sama)\b|^\s*$", re.I)
@@ -452,12 +452,31 @@ def g_pemula(r):
         return {"id": "pemula", "sec": "pemula", "di": h, "jenis": "ubin", "judul": "Checklist sekilas", "rows": R, "catatan": "Penjelasan tiap jawaban ada di tabel."}
 
 
+def g_sens(r):
+    """Kepekaan laba dari tabel "Penggerak | Perubahan | Dampak % | ..." di bagian harapan."""
+    for h, rows in tables(r, "harapan"):
+        a, b = col(rows[0], r"penggerak|variabel"), col(rows[0], r"dampak.*%|%.*dampak")
+        if a is None or b is None:
+            continue
+        c, R = col(rows[0], r"perubahan"), []
+        for q in rows[1:]:
+            m = re.search(r"[\u00b1+\-\u2212]?\s*(" + NUM + r")\s*%", clean(q[b]))
+            if m:
+                R.append({"n": tidy_label(q[a], 60) + (" " + tidy_label(q[c], 30) if c is not None else ""), "v": num(m.group(1)), "t": "\u00b1" + m.group(1) + "%"})
+        if len(R) >= 2:
+            R.sort(key=lambda x: -x["v"])
+            return {"id": "sens", "sec": "harapan", "di": h, "jenis": "sens", "judul": "Apa yang paling menggeser laba", "rows": R[:8], "catatan": "Perubahan laba bersih setahun bila satu penggerak bergeser dan yang lain tetap. Semua hasil hitungan (Asumsi) di tabel bagian ini."}
+    return None
+
+
 def derive(r):
     """Grafik otomatis + grafik tulisan tangan yang sudah ada. Grafik tulisan tangan dengan id sama menggantikan yang otomatis."""
     L = [g_ringkas(r)] + g_kinerja(r) + [g_skor(r, "redflag", r"kekhawatiran|temuan", "Peta tanda bahaya", "neg"), g_skor(r, "moat", r"unsur|dimensi|faktor|moat", "Kekuatan moat"),
-         g_valuasi(r), g_katalis(r), g_skor(r, "manajemen", "area", "Skor kualitas manajemen"), g_pemula(r), g_pemegang(r)] + g_transaksi(r) + [g_tesis(r)]
+         g_valuasi(r), g_katalis(r), g_skor(r, "manajemen", "area", "Skor kualitas manajemen"), g_pemula(r), g_pemegang(r)] + g_transaksi(r) + [g_tesis(r), g_sens(r)]
     man = [x for x in r.get("infografis") or [] if not x.get("auto")]
     ids = {x.get("id") for x in man}
+    import riset_angka
+    L += riset_angka.grafik(r)
     auto = [dict(x, auto=True) for x in L if x and x["id"] not in ids]
     for x in auto:
         x["sumber"] = sorted(set(x.get("sumber") or []))
@@ -468,7 +487,7 @@ def derive(r):
 
 # ---------- pemeriksaan ----------
 def teks_laporan(r):
-    q = [str(r.get("ringkas", ""))] + [str(x) for x in r.get("takeaways") or []] + [s.get("md", "") for s in r.get("sections", [])] + [json.dumps(r.get("cover") or {}, ensure_ascii=False), json.dumps(r.get("skor") or {}).replace(".", ",")]
+    q = [str(r.get("ringkas", ""))] + [str(x) for x in r.get("takeaways") or []] + [" ".join(str(v) for v in w.values()) for w in r.get("wawasan") or []] + [s.get("md", "") for s in r.get("sections", [])] + [json.dumps(r.get("cover") or {}, ensure_ascii=False), json.dumps(r.get("skor") or {}).replace(".", ",")]
     return clean(" \n ".join(q))
 
 
@@ -507,11 +526,11 @@ def check(r):
         for n in s.get("sumber") or []:
             if n not in ns:
                 e.append(t + f"sumber [{n}] tidak ada")
-        for q in daun(s):
+        for q in [] if s.get("data") else daun(s):  # "data": angka langsung dari data/riset_angka.json
             for a in re.findall(NUM, q):
                 if a not in ada:
                     e.append(t + f"angka {a} (\"{q[:50]}\") tidak ada di isi laporan")
-        for g in s.get("seri") or []:
+        for g in [] if s.get("data") else s.get("seri") or []:
             if not (len(g["v"]) == len(g["t"]) == len(s.get("label") or [])):
                 e.append(t + "jumlah label, v, dan t harus sama")
             for v, w in zip(g["v"], g["t"]):

@@ -2,7 +2,7 @@
 
 **Tidak dipakai lagi.** Pemilik aplikasi memilih format awal (23 Des 2026). Kode tampilannya ada di commit 1cb508a3.
 
-Baru dipakai untuk RAJA (`RAJA-20261223-0301`). Emiten lain tetap memakai format lama sampai pemilik aplikasi memutuskan.
+Dulu dipakai untuk RAJA (`RAJA-20261223-0301`). Emiten lain tetap memakai format lama sampai pemilik aplikasi memutuskan.
 
 ## Isi wajib
 1. Sumber utama: laporan keuangan resmi di BEI (xlsx/PDF), bukan agregator. Berita hanya untuk kejadian.
