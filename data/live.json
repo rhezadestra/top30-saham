@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T13:34:05+07:00",
+ "updated": "2026-12-24T13:37:06+07:00",
  "window": {
-  "start": "2026-12-23T13:34:05+07:00",
-  "end": "2026-12-24T13:34:05+07:00",
+  "start": "2026-12-23T13:37:06+07:00",
+  "end": "2026-12-24T13:37:06+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 162
+   "items": 160
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 60
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 39,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -619,30 +622,6 @@
      "time": "2026-12-24T06:11:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQSEh5Y3JQckNVYkhsMm4tN3gzamxXWXczNGx6NWhhTVVLblBNb1pCWVRZVmN2X2RzNE9feGdxcXFkUTJ4d1ZraWxrR2pudVlROGV2MWkyMkZjTWdyOHMwUFh1Qkl6ZVhSWEMtbFk3aUdYVV9vUnlHMzBYTEQ5R1ktdF9vOEdNTHFJbmh3?oc=5",
      "title": "ASLC Bidik Penjualan Mobil Bekas Tumbuh Dua Digit"
-    }
-   ]
-  },
-  {
-   "id": "58bb39306a17",
-   "title": "BRI (BBRI) Siapkan Uang Tunai Rp27,55 Triliun Sepanjang Nataru",
-   "category": "Kinerja",
-   "tickers": [
-    "BBRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T13:34:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQenJkWjdiMGhBUmNnY3BHdWN6YzE1aGVXaTRzWkxCRlRfMW84STVacjU5UnFDV3p0MDI2MkNuUU4yZ3JUU3NiYUkzQy11UEFwWjUxa2Z3b2ltNW00T0k3eTdTMnpQdU5VeUx0WkVHeC14aEdMbFU2eHZYaV9rQ3h4aUtPQ0NhOFVfdkk2WU81SVpUTGgyM3kyMnJTcWdnUVF4ZTFDbnpSR0tsRU5yLWdkMkRxWQ?oc=5",
-     "title": "BRI (BBRI) Siapkan Uang Tunai Rp27,55 Triliun Sepanjang Nataru"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-23T20:29:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jS2hkaFFLUS1rdWZOblAxalo3VWJueWlDX1ljOUFkV1hrbWNWeG9yOXZHOFRUbzB2VGRyWXFDd1RYclR2RkJ5TmR5Ym1iclhXUW5ISVd3VFI4cktkMFJzbVNwZVJ3Sk82YVNqQ3U3c2tESm5heVIzcA?oc=5",
-     "title": "BRI (BBRI) Jadi Penyalur KPP Terbesar"
     }
    ]
   },
@@ -1942,6 +1921,24 @@
      "time": "2026-12-23T22:21:44+07:00",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcGx3TkdnWkJScFNNcVdPZzhkVW5yRXpBN1k4MGo4Y1ZRMnpJZGtzc1dNekM3RDREN19xTWxGMU9RaTNVRHVxUjdvaTRudE44N0toT2VJeHBxcU0tQWI0SC14S2dJWnNaS3lCUnZFZ2MtT2dxRFhILVlzb1lPOFp0cktlM25TbHZ1YjBWSNIBhgFBVV95cUxNSG5BcGhNTEQxZjd5bEVrMFUwd2dQMXFvRkZYaGZMUjQtY1dMblFlNE9GLVpYaFNFdFZVOXY0cmc4Z1BFbDFuaHZDdHh4THFDbnJ6MGdpR2VDRl9WUnc0UDczbE9GTFBBcUpha2NDYzlqT1B0VHdJdklNSFdMaDI5ZmFDeVhBZw?oc=5",
      "title": "Bank BSN Perkuat Pembiayaan Rumah Subsidi Syariah"
+    }
+   ]
+  },
+  {
+   "id": "7b67e4827f76",
+   "title": "BRI (BBRI) Jadi Penyalur KPP Terbesar",
+   "category": "Kinerja",
+   "tickers": [
+    "BBRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-23T20:29:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jS2hkaFFLUS1rdWZOblAxalo3VWJueWlDX1ljOUFkV1hrbWNWeG9yOXZHOFRUbzB2VGRyWXFDd1RYclR2RkJ5TmR5Ym1iclhXUW5ISVd3VFI4cktkMFJzbVNwZVJ3Sk82YVNqQ3U3c2tESm5heVIzcA?oc=5",
+     "title": "BRI (BBRI) Jadi Penyalur KPP Terbesar"
     }
    ]
   },
