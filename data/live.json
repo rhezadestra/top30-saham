@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T21:48:23+07:00",
+ "updated": "2026-12-24T21:51:24+07:00",
  "window": {
-  "start": "2026-12-23T21:48:23+07:00",
-  "end": "2026-12-24T21:48:23+07:00",
+  "start": "2026-12-23T21:51:24+07:00",
+  "end": "2026-12-24T21:51:24+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 102
+   "items": 69,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 119
+   "items": 117
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2071,22 +2074,6 @@
      "time": "2026-12-24T02:00:00+07:00",
      "url": "https://www.idxchannel.com/news/hasil-survei-kedaikopi-598-persen-masyarakat-puas-dengan-kinerja-pemerintahan-prabowo",
      "title": "Hasil Survei KedaiKOPI: 59,8 Persen Masyarakat Puas dengan Kinerja Pemerintahan Prabowo"
-    }
-   ]
-  },
-  {
-   "id": "8b51a5df2cca",
-   "title": "Avian Brands Tambah Saham Dextone",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-23T21:51:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OTzhRQjNVem1lMmU3NHQwTVlwUFZjb0VyVG54MFN4RlJkYUxTY2YwcGpPTDR3ajZfU3hrZ1JYRmhKdkV6LUZWZ0pPYmRLbmRaWm0yWW8tZEdRbWhtUzY4eHlEMzBMSTVESzNDNl8zUHgzN1N6MEE?oc=5",
-     "title": "Avian Brands Tambah Saham Dextone"
     }
    ]
   }
