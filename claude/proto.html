@@ -751,7 +751,7 @@ a { color: var(--accent-blue); }
 .rep-head h2 { font-family: var(--font-ui); font-weight: 700; font-size: clamp(26px, 4vw, 36px); color: var(--navy); }
 .rep-head p { color: var(--muted); font-size: 14px; }
 .ww { min-width: 0; } .ww h3 { margin: 0 0 12px; font-family: var(--font-ui); font-weight: 700; color: var(--accent-blue); font-size: 18px; }
-.ww-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.ww-g { --k: 3; display: flex; flex-wrap: wrap; gap: 14px; } .ww-g[data-n="4"] { --k: 4; } .ww-g > article { flex: 1 1 max(min(100%, 290px), calc(100% / var(--k) - 14px)); }
 .ww article { position: relative; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); padding: 18px 20px 16px; min-width: 0; }
 .ww-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-soft); color: var(--accent-blue); font-size: 13.5px; margin-bottom: 10px; }
 .ww h4 { margin: 0 0 8px; font-family: var(--font-ui); font-size: 16.5px; line-height: 1.35; color: var(--navy); text-wrap: balance; }
@@ -11019,7 +11019,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const src = (r.sumber || []).map((x) => { const u = safeUrl(x.url); return "<li>" + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.judul || u) + "</a>" : esc(x.judul || "")) + (x.media ? " · " + esc(x.media) : "") + (x.tanggal ? " · " + esc(x.tanggal) : "") + "</li>"; }).join("");
     return coverHTML(r) + '<div class="rep"><div class="rep-head"><p class="eyebrow">AI Research Report</p><h2>' + esc(r.kode) + " · " + esc(r.nama || "") + "</h2><p>" + esc(atLabel(r)) + " · " + esc("AI Research") + "</p></div>" +
       ((r.takeaways || []).length ? '<section class="kt"><h3>Key Takeaways</h3><ol>' + r.takeaways.map((t) => "<li" + (isNeg(t) ? ' class="neg"' : "") + ">" + inlineMd(t) + "</li>").join("") + "</ol></section>" : "") +
-      ((r.wawasan || []).length ? '<section class="ww"><h3>Sharp Insights</h3><div class="ww-g">' + r.wawasan.map((w, i) => '<article><b class="ww-n">' + (i + 1) + "</b><h4>" + inlineMd(w.judul) + "</h4><p>" + inlineMd(w.isi) + "</p>" + (w.bukti ? '<p class="ww-e"><strong>Bukti</strong> ' + inlineMd(w.bukti) + "</p>" : "") + (w.salah ? '<p class="ww-e"><strong>Salah bila</strong> ' + inlineMd(w.salah) + "</p>" : "") + "</article>").join("") + "</div></section>" : "") +
+      ((r.wawasan || []).length ? '<section class="ww"><h3>Sharp Insights</h3><div class="ww-g" data-n="' + r.wawasan.length + '">' + r.wawasan.map((w, i) => '<article><b class="ww-n">' + (i + 1) + "</b><h4>" + inlineMd(w.judul) + "</h4><p>" + inlineMd(w.isi) + "</p>" + (w.bukti ? '<p class="ww-e"><strong>Bukti</strong> ' + inlineMd(w.bukti) + "</p>" : "") + (w.salah ? '<p class="ww-e"><strong>Salah bila</strong> ' + inlineMd(w.salah) + "</p>" : "") + "</article>").join("") + "</div></section>" : "") +
       (r.ringkas ? '<p class="rep-sum">' + inlineMd(r.ringkas) + "</p>" : "") + (riOf(r, "ringkas").map(riFig).join("") || (scores ? '<div class="scores">' + scores + "</div>" : "")) + '<p class="neg-key"><i></i>Red box = bearish view, risk, or negative sentiment</p>' + secs +
       (src ? '<details><summary>Sources (' + (r.sumber || []).length + ')</summary><ol class="srcs">' + src + "</ol></details>" : "") +
       '<div class="hist-btns">' + dlButtons(r.id) + '<button class="btn ghost" type="button" data-close-rep>← Back</button></div>' +
