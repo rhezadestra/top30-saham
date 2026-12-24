@@ -1,0 +1,28 @@
+name: Angka untuk riset
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 10 * * 1-5"   # 17.50 WIB, setelah penutupan bursa
+    - cron: "20 3 * * 6"      # Sabtu 10.20 WIB: sekaligus harga mingguan 5 tahun
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_riset_angka.py"
+      - ".github/workflows/riset_angka.yml"
+permissions:
+  contents: write
+concurrency:
+  group: riset-angka
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_riset_angka.py --meta
+      - run: |
+          git config user.name "top30-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/riset_angka.json data/riset_harga.json
+          [ -f data/_meta.txt ] && git add data/_meta.txt
+          git diff --cached --quiet || { git commit -q -m "Angka untuk riset"; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done; }
