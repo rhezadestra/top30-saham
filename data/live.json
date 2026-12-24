@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T14:37:56+07:00",
+ "updated": "2026-12-24T14:40:55+07:00",
  "window": {
-  "start": "2026-12-23T14:37:56+07:00",
-  "end": "2026-12-24T14:37:56+07:00",
+  "start": "2026-12-23T14:40:55+07:00",
+  "end": "2026-12-24T14:40:55+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 153
+   "items": 30,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +58,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 70
+   "items": 49,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -319,6 +327,12 @@
      "time": "2026-12-23T21:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131564/jaringan-pengendali-nsss-casa-fuji-di-balik-manipulasi-saham",
      "title": "Jaringan Pengendali NSSS, CASA & FUJI di Balik Manipulasi Saham"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-24T08:33:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9RM0pZX3liV1pDNWlwNkxrV29TMmJiTldjcGQwUG9qdmgydWVrbTBiZ3pza3RmZzR5dWswTDBNYkFvMzJHMXdNRE1kLWdlMDdoMml2VzVkVVR2N0oyRjdKSlg0N0NHUl9zeFFCLV9PU19qRlpDejA2MjF3?oc=5",
+     "title": "Transaksi Manipulasi Kena Sanksi BEI"
     }
    ]
   },
@@ -453,34 +467,6 @@
      "time": "2026-12-23T17:10:01+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV0lCQlVzcGppNUFjMkpULVc2aU10MHVuWklSZzltVTdyQnYwdTBoaXpUMkdmV3hCbUJKRl9zN1g3YXV5emp2M21UenVBNTItREg5MlZDSUp6bkRWaVpWOVVqaEdTVFFndjEwbG5ELWZrclp0TkkwVzZ0RmpQNzJNU2EyNkNQTXZINzRCT0lTbXJLOVZvSUFGbGlKbDIxb2dEMHN4MWl3?oc=5",
      "title": "Perusahaan Prajogo Getol Tambah Saham Petrosea (PTRO)"
-    }
-   ]
-  },
-  {
-   "id": "8a648a3c81fd",
-   "title": "Profil 3 Broker Kena Sanksi BEI Usai Manipulasi Harga Saham",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI menjatuhkan sanksi denda administratif kepada 3 perusahaan sekuritas",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-23T14:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131514/profil-3-broker-kena-sanksi-bei-usai-manipulasi-harga-saham",
-     "title": "Profil 3 Broker Kena Sanksi BEI Usai Manipulasi Harga Saham"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-23T14:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131514/profil-samuel-cs-kena-sanksi-bei-usai-manipulasi-harga-saham",
-     "title": "Profil Samuel Cs Kena Sanksi BEI Usai Manipulasi Harga Saham"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-24T08:33:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9RM0pZX3liV1pDNWlwNkxrV29TMmJiTldjcGQwUG9qdmgydWVrbTBiZ3pza3RmZzR5dWswTDBNYkFvMzJHMXdNRE1kLWdlMDdoMml2VzVkVVR2N0oyRjdKSlg0N0NHUl9zeFFCLV9PU19qRlpDejA2MjF3?oc=5",
-     "title": "Transaksi Manipulasi Kena Sanksi BEI"
     }
    ]
   },
@@ -839,30 +825,6 @@
      "time": "2026-12-23T17:46:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOY2tVa3ZnRzdhWDdUMDZJbWxqQUhROVFUM1ZXZjhuSGt2aHlJODV4SXNDYmpOcWdreUd5YzRaeGFaaURiVVlMV2Z3Mkh3RGZtQ190Z293Vl9pQnBRZkxkN1Z6eTNRSXYtYWRDdUhNYnM2TXoweE9ZYTR0VUxfazYwUHdMclNNWHFLMWFYdU00bnd3MzFpYXhoYWtfR1d5azRfd1ljR0lPcDQ0bWkzbkNr?oc=5",
      "title": "Peluang Pindar Masih Besar, tetapi Kredit Macet dan Laba Jadi Tantangan 2027"
-    }
-   ]
-  },
-  {
-   "id": "c14d0995274b",
-   "title": "Medco Energi (MEDC) Mendapatkan Fasilitas Kredit US$ 400 Juta",
-   "category": "Kinerja",
-   "tickers": [
-    "MEDC"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T14:39:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcFdFN0duY3E0blFGX3NtQTRUeFdhMm9acTlsSDktVlJDN0dqVm4wVjZlOHU4enNKR0dPb1h4MEtWbEpHUG9MS1FCemV4UUMxd1B3dnV4U0dRZTJzNFgzMG9CbW53R2Y3QVd4NFRtVTRhVy1fRXB5YWFvNjVpaXp5OU4xSHIydVdIejE5bnZKNE0yZ0oybXNOM1pR0gGSAUFVX3lxTE9YMU5NdlVGZUlOZ3RYY05qLTZQeVBvLWQ3a2J0N3k3TEpVeXk1Zml0SGJMWWo0cGFINlBaYWxVbmtzT3U2VXl6ODBJaGFKRlNRNUFDdnFOSy1VRzAySlBiWFlKZ3lEZ2ZtRGphT2N5cDBHVXlZeGgtZF9lQnhodDBqek54RFhVclRQdnBOdEdVa0pn?oc=5",
-     "title": "Medco Energi (MEDC) Mendapatkan Fasilitas Kredit US$ 400 Juta"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T14:39:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcFdFN0duY3E0blFGX3NtQTRUeFdhMm9acTlsSDktVlJDN0dqVm4wVjZlOHU4enNKR0dPb1h4MEtWbEpHUG9MS1FCemV4UUMxd1B3dnV4U0dRZTJzNFgzMG9CbW53R2Y3QVd4NFRtVTRhVy1fRXB5YWFvNjVpaXp5OU4xSHIydVdIejE5bnZKNE0yZ0oybXNOM1pR?oc=5",
-     "title": "Medco Energi (MEDC) Mendapatkan Fasilitas Kredit US$ 400 Juta"
     }
    ]
   },
@@ -2695,22 +2657,6 @@
      "time": "2026-12-23T15:10:32+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQXJzcXBDckxGdnBoZU5tdFRVUW1BOWNOb0szNUhNcUFZYkRoMlAyMjZEZ1RzdWladTRrOEZ5UUpkUnROOHA2TmVNbkItR1dJMkNqNS12VXE5QVBoenBMeVBOYk5pa3VETjVCMU9PVTQwS1d2eDlmNnpjWVhyOE1DOTloWmtoWEpSUUR0Y0ozYkl5T0NrV3B1M19BcFJZNmtCYmZwU0dtT21KeEZ2QWtlVjkyY2JvUTdpRVJhUkVZaGsxVVps?oc=5",
      "title": "Laba Korporasi Belum Pulih, Target Pajak Badan 2027 Dipangkas Rp25 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "4ffb820bf1d8",
-   "title": "Bendung Serbuan Asing, AS Patok Tarif Impor Batu Bara Antrasit 100% Mulai Januari 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T14:40:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMjlBazdsMzItS0RoT2tMQ1dNSlg2cUh4SUdPa3huWmN2dnUwc0xnZGRnT2RIcWNPdnYtVjlvZmZPN2k3M00tTFl3T09NdS1kdXlKZm5SRmk0QV9yZnA4RmpfdlVRTWdIdGZOeG5uUkQyQk9wQkI2WlhwQVFSU3lLUzVSWkFrSV9HQTZ4S0g0bElWaXNPc0VUS05mbHRiUGdYcERRaGpXdmZmWHc2aVNjWnZ0MXh4TUtTeW5wRUtBSzJwOGI3VkwwTXZMZWpzanVOSE1z?oc=5",
-     "title": "Bendung Serbuan Asing, AS Patok Tarif Impor Batu Bara Antrasit 100% Mulai Januari 2027"
     }
    ]
   }
