@@ -750,6 +750,7 @@ a { color: var(--accent-blue); }
 /* Laporan riset */
 .rep-head h2 { font-family: var(--font-ui); font-weight: 700; font-size: clamp(26px, 4vw, 36px); color: var(--navy); }
 .rep-head p { color: var(--muted); font-size: 14px; }
+.md p.inti { background: var(--blue-soft); border-left: 3px solid var(--accent-blue); border-radius: 8px; padding: 12px 16px; color: var(--navy); }
 .ww { min-width: 0; } .ww h3 { margin: 0 0 12px; font-family: var(--font-ui); font-weight: 700; color: var(--accent-blue); font-size: 18px; }
 .ww-g { --k: 3; display: flex; flex-wrap: wrap; gap: 14px; } .ww-g[data-n="4"] { --k: 4; } .ww-g > article { flex: 1 1 max(min(100%, 290px), calc(100% / var(--k) - 14px)); }
 .ww article { position: relative; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); padding: 18px 20px 16px; min-width: 0; }
@@ -10568,7 +10569,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   // Penanda sentimen negatif (bear, risiko, tanda bahaya, devil's advocate, dll.) -> garis merah.
   const NEG_RE = /(bear|risiko(?!\s*naik)|\brisk|bahaya|red\s*flag|ancaman|threat|downside|kelemahan|kekhawatiran|khawatir|negatif|devil|advokat setan|pesimis|tantangan|hambatan|concern|penurunan|melemah|merosot|jebakan|kontra\b|waspada|dicermati|\bminus\b|\brugi\b|\blemah\b|melambat)/i;
   const BULL_START = /^\s*\**\s*(analis\s+)?(bull|upside|optimis|kekuatan|keunggulan)/i;
-  const isNeg = (t) => !/^\s*\u{1F7E2}/u.test(t) && !BULL_START.test(t) && NEG_RE.test(t); // legenda status 🟢🟡🔴 bukan kalimat negatif
+  const isInti = (t) => /^\s*\*\*Intinya:/.test(t), isNeg = (t) => !isInti(t) && !/^\s*\u{1F7E2}/u.test(t) && !BULL_START.test(t) && NEG_RE.test(t); // legenda status 🟢🟡🔴 bukan kalimat negatif
   // Lebar kolom tabel lebar (>= 6 kolom, mis. Matriks Tesis): proporsional ke panjang isi, minimal minW.
   function colWidths(rows, total, minW, charW, pad) {
     const n = Math.max(...rows.map((q) => q.length));
@@ -10618,7 +10619,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const p = [L[i++]];
       while (i < L.length && !/^\s*$/.test(L[i]) && !special.test(L[i]) && !/^\s*\*\*[^*]{1,40}:?\*\*/.test(L[i])) p.push(L[i++]);
       const v = p.join(" ");
-      out.push({ t: "p", v, neg: !calm && (all || region || isNeg(v)) });
+      out.push({ t: "p", v, inti: isInti(v), neg: !isInti(v) && !calm && (all || region || isNeg(v)) });
     }
     return out;
   }
@@ -10627,7 +10628,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const bls = mdParse(src, secId), figs = {}; riOf(rep, secId).forEach((s) => { const k = riAt(bls, s); figs[k] = (figs[k] || "") + riFig(s); });
     return bls.map((b, bi) => (figs[bi] || "") + (() => {
       if (b.t === "h") { const h = b.lv <= 3 ? "h3" : "h4"; return "<" + h + nc(b.neg) + ">" + inlineMd(b.v) + "</" + h + ">"; }
-      if (b.t === "p") return "<p" + nc(b.neg) + ">" + inlineMd(b.v) + "</p>";
+      if (b.t === "p") return "<p" + (b.inti ? ' class="inti"' : nc(b.neg)) + ">" + inlineMd(b.v) + "</p>";
       if (b.t === "ul" || b.t === "ol") return "<" + b.t + ">" + b.items.map((x) => "<li" + nc(x.neg) + ">" + inlineMd(x.v) + "</li>").join("") + "</" + b.t + ">";
       const [head, ...rest] = b.rows;
       return '<div class="tbl' + (b.neg ? " neg-tbl" : "") + '"><table><thead><tr>' + head.map((c, ci) => "<th" + nc(b.negCols[ci]) + ">" + inlineMd(c) + "</th>").join("") + "</tr></thead><tbody>" +
@@ -11122,7 +11123,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     const mdBlocks = (src, secId) => {
       const bls = mdParse(src, secId), lStart = new Set(), lEnd = new Set();
       bls.forEach((b, k) => {
-        if (b.t !== "table" || Math.max(...b.rows.map((q) => q.length)) < 8) return;
+        if (b.t !== "table") return; const nk = Math.max(...b.rows.map((q) => q.length)); if (nk < 10 && (nk < 8 || b.rows.flat().join("").length / b.rows.length <= 130)) return; // perlu halaman mendatar, sama dengan riset_export.py
         lStart.add(k && bls[k - 1].t === "h" ? k - 1 : k);
         let e = bls.length; for (let j = k + 1; j < bls.length; j++) if (bls[j].t === "h") { e = j; break; }
         lEnd.add(e);
@@ -11135,7 +11136,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
         (figs[k] || []).forEach(fig);
         if (lStart.has(k) && !inLand) { body.push(para("", null, SECT_P)); inLand = true; }
         if (b.t === "h") body.push(para(inl(b.v.replace(/\*\*/g, "")), "Heading2", b.neg ? negP : ""));
-        else if (b.t === "p") body.push(para(inl(b.v), null, b.neg ? negP : ""));
+        else if (b.t === "p") body.push(para(inl(b.v), null, b.inti ? '<w:shd w:val="clear" w:color="auto" w:fill="E5EAFB"/>' : b.neg ? negP : ""));
         else if (b.t === "ul" || b.t === "ol") b.items.forEach((x, k) => body.push(para(run(b.t === "ul" ? "•\t" : (k + 1) + ".\t") + inl(x.v), null, (x.neg ? negP : "") + ind)));
         else {
           const data = b.rows, n = Math.max(...data.map((q) => q.length)), ws = inLand ? colWidths(data, 14400, 400, 105, 230) : colWidths(data, 9000, 400, 115, 230), csz = inLand ? 16 : 18;

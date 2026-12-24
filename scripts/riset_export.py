@@ -39,7 +39,16 @@ def when(iso):
 NEG_RE = re.compile(r"(bear|risiko(?!\s*naik)|\brisk|bahaya|red\s*flag|ancaman|threat|downside|kelemahan|kekhawatiran|khawatir|negatif|devil|advokat setan|pesimis|tantangan|hambatan|concern|penurunan|melemah|merosot|jebakan|kontra\b|waspada|dicermati|\bminus\b|\brugi\b|\blemah\b|melambat)", re.I)
 BULL_START = re.compile(r"^\s*\**\s*(analis\s+)?(bull|upside|optimis|kekuatan|keunggulan)", re.I)
 STATUS_LEGEND = re.compile(r"^\s*\U0001F7E2")  # baris legenda status 🟢/🟡/🔴 bukan kalimat negatif
-is_neg = lambda t: not STATUS_LEGEND.match(t) and not BULL_START.match(t) and bool(NEG_RE.search(t))
+INTI = re.compile(r"^\s*\*\*Intinya:")  # kesimpulan pembuka bagian: ditonjolkan biru, bukan merah
+
+
+def lebar(rows):
+    """Tabel yang perlu halaman mendatar: >= 10 kolom, atau >= 8 kolom dengan isi panjang (mis. Matriks Tesis)."""
+    n = len(rows[0])
+    return n >= 10 or n >= 8 and sum(len(c) for r in rows for c in r) / len(rows) > 130
+
+
+is_neg = lambda t: not STATUS_LEGEND.match(t) and not INTI.match(t) and not BULL_START.match(t) and bool(NEG_RE.search(t))
 # Status Matriks Tesis: emoji tidak ada di font PDF, jadi diganti titik berwarna.
 STATUS_DOT = {"\U0001F7E2": "#1E8E5A", "\U0001F7E1": "#C99A06", "\U0001F534": "#C0392B"}
 ASTRAL = re.compile("[\U00010000-\U0010FFFF\uFE0F]")
@@ -405,7 +414,7 @@ def to_pdf(r, path, pics=None):
         # sampai sebelum subjudul berikutnya, lalu kembali ke halaman tegak.
         land_start, land_end = set(), set()
         for k, bl in enumerate(bls):
-            if bl["t"] == "table" and len(bl["rows"][0]) >= 8:
+            if bl["t"] == "table" and lebar(bl["rows"]):
                 st = k - 1 if k and bls[k - 1]["t"] == "h" else k
                 en = next((j for j in range(k + 1, len(bls)) if bls[j]["t"] == "h"), len(bls))
                 land_start.add(st)
@@ -430,7 +439,7 @@ def to_pdf(r, path, pics=None):
                     sec_flow.append((ruang(fig_k.get(k + 1)), False))
                 sec_flow.append((Paragraph(inline(bl["v"]), S["h2"]), bl["neg"]))
             elif bl["t"] == "p":
-                sec_flow.append((Paragraph(inline(bl["v"]), S["p"]), bl["neg"]))
+                sec_flow.append((Paragraph(inline(bl["v"]), S["sum"] if INTI.match(bl["v"]) else S["p"]), bl["neg"] and not INTI.match(bl["v"])))
             elif bl["t"] in ("ul", "ol"):
                 for k, it in enumerate(bl["items"], 1):
                     mark = "•" if bl["t"] == "ul" else f"{k}."
