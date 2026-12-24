@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T19:46:01+07:00",
+ "updated": "2026-12-24T19:52:01+07:00",
  "window": {
-  "start": "2026-12-23T19:46:01+07:00",
-  "end": "2026-12-24T19:46:01+07:00",
+  "start": "2026-12-23T19:52:01+07:00",
+  "end": "2026-12-24T19:52:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,22 +41,23 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 109
+   "items": 57,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 64
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 34,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
-   "items": 37
+   "items": 38
   },
   "Investor.id": {
    "via": "google",
@@ -1091,22 +1092,6 @@
      "time": "2026-12-23T20:40:55+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131566/kompensasi-rugi-investor-efek-manipulasi-pasar-dikirim-akhir-2026",
      "title": "Kompensasi Rugi Investor Efek Manipulasi Pasar Dikirim Akhir 2026"
-    }
-   ]
-  },
-  {
-   "id": "23323b841b71",
-   "title": "Dana Korban Manipulasi Saham Rp5-6 M Siap Cair, KSEI Tunggu Data OJK",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "KSEI siapkan Rp5-6 miliar untuk pengembalian dana investor korban manipulasi saham. Distribusi dana masih menunggu OJK.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-23T19:51:24+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261223194814-17-796942/dana-korban-manipulasi-saham-rp5-6-m-siap-cair-ksei-tunggu-data-ojk",
-     "title": "Dana Korban Manipulasi Saham Rp5-6 M Siap Cair, KSEI Tunggu Data OJK"
     }
    ]
   },
@@ -2332,22 +2317,6 @@
      "time": "2026-12-23T19:52:42+07:00",
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQREJFTmtiOGk3VTRIMXV2LUJqNG12V3FDM2dGSF9FS2VKckVJWXlvS0NPRHdHSmtmM2NRaUh5YnlSOUR1Tlh0ZlF5d2ZIUHAxQVBkU1RTTTd1Z2ZwTVdRT01CT24zS180RjY4NlBGQkZNRlBaS3NnTDhGczJWWDhId1NIZlFlQjhiT2haUWVkSUpzZEhpRUQtQjR0TG5QWUlYSXpHVG9mdWNGeXhMMzh1bFMwOVd4S3JFaThQWkhWLVJuU0kzZlNwUQ?oc=5",
      "title": "Kadin: Pelonggaran Pembatasan Truk Belum Cukup Efektif Jaga Kelancaran Ekspor"
-    }
-   ]
-  },
-  {
-   "id": "4bc0942ba8ac",
-   "title": "Penuhi Permintaan Ditjen Pajak, KSEI Beri Data Investor Penunggak Pajak",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T19:50:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOY0pMZFhQSFVYMm5lc0RSNkY1azdJN2I4TTFaQWtHSFdoeGN6ZHZWMmRVYnZMOVFNeXhEdUJWUTFqbnN1aXpsQTBZMTFCekdRVTdva09yYWloZXQ4Q2J1ZHplaThrOGRzaENoUE55eWRXdEY1YmJBWDBnLVdFbmZxRlJRSzJmV2F5WW40ZU1YMlpkcWEtbDhYMUw3SUlCdERvS0dpazhCaERtZ9IBogFBVV95cUxQbGdVWDZyMTQ1TzVOMEJjc1kzSzhNVDBZcmZnUmdadldYLVRrYnk2UHl3TXN1a2lMRzJjeG9neXV2NGpjc3Z2dzFXcW1WaS1ZaC1QOWRpcUtHTDkyaWlfSUpLajdwVUJmdk9aVVlINklRVmpiM29rUFk5ZVpsTXpCMHg5YVZaZnZSQ01KYjIwTEFDNS0xOGkxZXhTbnZmV0t3dUE?oc=5",
-     "title": "Penuhi Permintaan Ditjen Pajak, KSEI Beri Data Investor Penunggak Pajak"
     }
    ]
   }
