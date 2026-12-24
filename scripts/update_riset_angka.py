@@ -56,8 +56,10 @@ def angka():
     ada = {f["n"] for f in m["fields"]}
     if "--meta" in sys.argv:
         open(D("_meta.txt"), "w").write("\n".join(sorted(x for x in ada if not re.search(r"\|\d", x))))
-    kini = [c for c in KINI if c in ada]
+    kini = [c for c in KINI if c in ada or c in ("name", "description")]
     hist = [a + s for a in AKUN for s in ("_fy_h", "_fq_h") if a + s in ada]
+    if "--meta" in sys.argv:
+        print("H:", " ".join(sorted(x[:-5] for x in ada if x.endswith("_fy_h"))), "\nHQ:", " ".join(sorted(x[:-5] for x in ada if x.endswith("_fq_h"))))
     print("kolom", len(kini), "riwayat", len(hist), "tidak ada:", [c for c in KINI if c not in ada], [a for a in AKUN if a + "_fy_h" not in ada])
     items, cols = {}, kini + hist
     for i in range(0, 1200, 200):
