@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T20:10:45+07:00",
+ "updated": "2026-12-24T20:16:45+07:00",
  "window": {
-  "start": "2026-12-23T20:10:45+07:00",
-  "end": "2026-12-24T20:10:45+07:00",
+  "start": "2026-12-23T20:16:45+07:00",
+  "end": "2026-12-24T20:16:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 107
+   "items": 78,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 37
+   "items": 25,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 130
+   "items": 131
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -220,36 +226,6 @@
      "time": "2026-12-24T17:44:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZU5Mc3V6X0xkc0JMZkJYd2VTMWNTNnNaN3k3aXFfVjA1NUUxWm5IeVowU1Jqd1hSZzhVckdmVk9ZU3NNNVJOZnBCbmNlN0JvS09OODItUzh0bXp5TDF1cldsaTFYRWZVOUNBOTJkdjJRWlkySDFWSU90aUNtN3dnT3FqbmdUTmJKUnFrLVhrNUNyS3hVNFFYOXVJalk2WVgtU2U4djIzWUl3Y2pqMVc5TjF5aF_SAa4BQVVfeXFMTVRCZzFXSnVkUE5VZ0h4bnJMUzVZZEVtN0Z3cVpRY1lSYkVJaDZvTnVvT3JXZ0RQQW1TQURVbzJhX2o0bUp5NDctbG8wRUJDeGtGOWNHNHFrVjNSN0NUWkRoLXVUYlVKeFV6cER4WUlGcG8yZ2E2OWNhLWRNRTMxVUtJMWNrSUZJMVR4Z3djMFpoeUExLVlpaEx6QzNnM1FCQnc2aEJsNkZmOEdiWkx3?oc=5",
      "title": "OJK Restui Akuisisi Tokio Marine Life oleh Lippo Life, Transaksi Rampung 6 Bulan"
-    }
-   ]
-  },
-  {
-   "id": "4ecf3acd49c6",
-   "title": "OJK Jatuhkan Sanksi Kepada 3 Perusahaan Efek dan 8 Pihak Lain di Kasus Transaksi DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "OJK Denda Tiga Sekuritas Rp9,075 Miliar Terkait Transaksi Saham DSSA (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T20:15:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZHhGUElZYXFsT0xHWkxhQzFCZkJDSVB4bE91OHl0WEs1eEtWOXlSYklxRGFvUlotLTRLeVZpTHZZSURPRGo3dTBRak9EdFBVX29wendGSXJvVXRXa0hXQVBXVkw4UFlqSDVnbkhkd1ZDNXVmUXNtOUNYWTZ3eGpZNm56cFFWOTM1LVUtSmpJaV96M1ZQS3lBUUVOS1hlb2U1U0lLUk1ZSjNOYmsxekZBVEdKQ2NuOGNfajd1Q1Fn0gG2AUFVX3lxTE85U1BsRzhSV0FNaUY4U09qc1BSNUVVRGFHOGVjSWhhY1pUcVFMUl9MNEk1QnJJMjloeHhsV09xS2MyRlVuYkw0Q1dJRWZVaGljQ1U5YXJTa0c5X1RmdUJLazZiZnNuTUxyVUxPVW9ONlVhVy1DUzNrbzlMNHNtb2tfRGFKc2g3UnBkTVcxVkJGNlFCWC0tVW42OWVHcXZhQjVScEhBT01pYngwc3c0akVhRGpTN013?oc=5",
-     "title": "OJK Jatuhkan Sanksi Kepada 3 Perusahaan Efek dan 8 Pihak Lain di Kasus Transaksi DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T09:16:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-denda-tiga-sekuritas-rp9075-miliar-terkait-transaksi-saham-dssa",
-     "title": "OJK Denda Tiga Sekuritas Rp9,075 Miliar Terkait Transaksi Saham DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T09:16:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMUlBYUlMSS12LW9nbVZoMVREeHVIN1VSWFFsSF9tTllGYThEZjU2aFZDMzZRc3JBdjB4ZW03UFVXc2tCRm1IXzJBdE9lMUswd2hFeEJrR21iWkJhOWstS0M5NE93akt2TXhwXzlVcUdBeTg4Sm5SMzg4ZnR6aFVidEI4SHN6ZmIxMG1OUDVoQ3hrQ0d2VmRpZTc5aUY0SnAySzY2Y1ZOajJnQdIBrwFBVV95cUxPcmZBT1NNM1lHbWVqRHYtUTFBUmZSRFJSaXpyd0g4UTBZX2ZJVnNjX182MG1OcjZqVzV6M09lejNzSVRmYXlfOFEycnV4VEYwQmxvZWpZWWF2SzNybHlTMVAtVFpUblJHNHNZMWxHSHNOSEY4ampkejZJaVIwa3Bqdi0zcWhiZGp0VUF2SGtwN3dmS0FBUnpKMUZZclh3ZGM2SkZyc05UODlmUm4tUXM4?oc=5",
-     "title": "OJK Denda Tiga Sekuritas Rp9,075 Miliar Terkait Transaksi Saham DSSA"
     }
    ]
   },
@@ -466,6 +442,30 @@
      "time": "2026-12-24T15:25:04+07:00",
      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5aNVVsd3NPOHd4NmUxbTVfYkRaYXVtajRWN3hDM1UxeHBZVnRuVDVZa1IxM2Y1RkxTSXJieWEyRjM3aUExVC02Q3FtY05XWjVDeWh2QWVGOUpKeTh2VElhVHdEQnI0ZERLbkVkTUkzOW9SdDg?oc=5",
      "title": "Di Balik Sanksi Beruntun OJK: Begini Modus Manipulasi Perdagangan Saham"
+    }
+   ]
+  },
+  {
+   "id": "f4794c7b6126",
+   "title": "OJK Denda Tiga Sekuritas Rp9,075 Miliar Terkait Transaksi Saham DSSA",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "OJK Denda Tiga Sekuritas Rp9,075 Miliar Terkait Transaksi Saham DSSA (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-24T09:16:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-denda-tiga-sekuritas-rp9075-miliar-terkait-transaksi-saham-dssa",
+     "title": "OJK Denda Tiga Sekuritas Rp9,075 Miliar Terkait Transaksi Saham DSSA"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-24T09:16:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMUlBYUlMSS12LW9nbVZoMVREeHVIN1VSWFFsSF9tTllGYThEZjU2aFZDMzZRc3JBdjB4ZW03UFVXc2tCRm1IXzJBdE9lMUswd2hFeEJrR21iWkJhOWstS0M5NE93akt2TXhwXzlVcUdBeTg4Sm5SMzg4ZnR6aFVidEI4SHN6ZmIxMG1OUDVoQ3hrQ0d2VmRpZTc5aUY0SnAySzY2Y1ZOajJnQdIBrwFBVV95cUxPcmZBT1NNM1lHbWVqRHYtUTFBUmZSRFJSaXpyd0g4UTBZX2ZJVnNjX182MG1OcjZqVzV6M09lejNzSVRmYXlfOFEycnV4VEYwQmxvZWpZWWF2SzNybHlTMVAtVFpUblJHNHNZMWxHSHNOSEY4ampkejZJaVIwa3Bqdi0zcWhiZGp0VUF2SGtwN3dmS0FBUnpKMUZZclh3ZGM2SkZyc05UODlmUm4tUXM4?oc=5",
+     "title": "OJK Denda Tiga Sekuritas Rp9,075 Miliar Terkait Transaksi Saham DSSA"
     }
    ]
   },
@@ -829,22 +829,6 @@
      "time": "2026-12-23T21:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131564/jaringan-pengendali-nsss-casa-fuji-di-balik-manipulasi-saham",
      "title": "Jaringan Pengendali NSSS, CASA & FUJI di Balik Manipulasi Saham"
-    }
-   ]
-  },
-  {
-   "id": "0ca217681204",
-   "title": "Pramono Targetkan BUMD PAM Jaya Untuk IPO Tahun 2027 Jika Pasar Bersahabat",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Pramono Targetkan BUMD PAM Jaya Untuk IPO Tahun 2027 Jika Pasar Bersahabat. (Foto: Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-23T20:14:00+07:00",
-     "url": "https://www.idxchannel.com/news/pramono-targetkan-bumd-pam-jaya-untuk-ipo-tahun-2027-jika-pasar-bersahabat",
-     "title": "Pramono Targetkan BUMD PAM Jaya Untuk IPO Tahun 2027 Jika Pasar Bersahabat"
     }
    ]
   },
