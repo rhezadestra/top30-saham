@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T20:28:45+07:00",
+ "updated": "2026-12-24T20:31:45+07:00",
  "window": {
-  "start": "2026-12-23T20:28:45+07:00",
-  "end": "2026-12-24T20:28:45+07:00",
+  "start": "2026-12-23T20:31:45+07:00",
+  "end": "2026-12-24T20:31:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 106
+   "items": 79,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 36
+   "items": 27,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 134
+   "items": 44,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -220,30 +229,6 @@
      "time": "2026-12-24T17:44:36+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZU5Mc3V6X0xkc0JMZkJYd2VTMWNTNnNaN3k3aXFfVjA1NUUxWm5IeVowU1Jqd1hSZzhVckdmVk9ZU3NNNVJOZnBCbmNlN0JvS09OODItUzh0bXp5TDF1cldsaTFYRWZVOUNBOTJkdjJRWlkySDFWSU90aUNtN3dnT3FqbmdUTmJKUnFrLVhrNUNyS3hVNFFYOXVJalk2WVgtU2U4djIzWUl3Y2pqMVc5TjF5aF_SAa4BQVVfeXFMTVRCZzFXSnVkUE5VZ0h4bnJMUzVZZEVtN0Z3cVpRY1lSYkVJaDZvTnVvT3JXZ0RQQW1TQURVbzJhX2o0bUp5NDctbG8wRUJDeGtGOWNHNHFrVjNSN0NUWkRoLXVUYlVKeFV6cER4WUlGcG8yZ2E2OWNhLWRNRTMxVUtJMWNrSUZJMVR4Z3djMFpoeUExLVlpaEx6QzNnM1FCQnc2aEJsNkZmOEdiWkx3?oc=5",
      "title": "OJK Restui Akuisisi Tokio Marine Life oleh Lippo Life, Transaksi Rampung 6 Bulan"
-    }
-   ]
-  },
-  {
-   "id": "210773f3c0cd",
-   "title": "PIF Arab Saudi Bidik Penjualan Saham Dua Klub Bola Domestik",
-   "category": "Kinerja",
-   "tickers": [
-    "ASLC"
-   ],
-   "summary": "Arab Saudi semakin dekat untuk melepas kepemilikan saham di dua klub sepak bola domestik lainnya, menurut Asharq Bloomberg.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-23T20:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131559/pif-arab-saudi-bidik-penjualan-saham-dua-klub-bola-domestik",
-     "title": "PIF Arab Saudi Bidik Penjualan Saham Dua Klub Bola Domestik"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-24T06:11:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQSEh5Y3JQckNVYkhsMm4tN3gzamxXWXczNGx6NWhhTVVLblBNb1pCWVRZVmN2X2RzNE9feGdxcXFkUTJ4d1ZraWxrR2pudVlROGV2MWkyMkZjTWdyOHMwUFh1Qkl6ZVhSWEMtbFk3aUdYVV9vUnlHMzBYTEQ5R1ktdF9vOEdNTHFJbmh3?oc=5",
-     "title": "ASLC Bidik Penjualan Mobil Bekas Tumbuh Dua Digit"
     }
    ]
   },
@@ -1458,6 +1443,24 @@
    ]
   },
   {
+   "id": "b666a946580c",
+   "title": "ASLC Bidik Penjualan Mobil Bekas Tumbuh Dua Digit",
+   "category": "Kinerja",
+   "tickers": [
+    "ASLC"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-24T06:11:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQSEh5Y3JQckNVYkhsMm4tN3gzamxXWXczNGx6NWhhTVVLblBNb1pCWVRZVmN2X2RzNE9feGdxcXFkUTJ4d1ZraWxrR2pudVlROGV2MWkyMkZjTWdyOHMwUFh1Qkl6ZVhSWEMtbFk3aUdYVV9vUnlHMzBYTEQ5R1ktdF9vOEdNTHFJbmh3?oc=5",
+     "title": "ASLC Bidik Penjualan Mobil Bekas Tumbuh Dua Digit"
+    }
+   ]
+  },
+  {
    "id": "d233335cbb9a",
    "title": "LPEI Diversifikasi Pendanaan, Bank Mayapada Kucurkan Kredit Rp 300 Miliar",
    "category": "Kinerja",
@@ -1540,24 +1543,6 @@
      "time": "2026-12-23T20:35:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ0V4Z0Y5T3dLRFh2anZka1IxaXE5eUN3bm1PMC11MFVpUEh6YXZwTWh5SHRIamFySzlEWjBZZnh2QmdMNTl3ZklSaTg2V1haUUQxUThSTVg4a1kzQ2tYTVpRMkxDaVhPclViSi1BR194VVFWRlNCLWdqYzlPbHlTNVJGU2xxTV9qclFQcTdR?oc=5",
      "title": "Avian (AVIA) Tambah Modal ke Dextone, Kuasai 37,5% Saham"
-    }
-   ]
-  },
-  {
-   "id": "7b67e4827f76",
-   "title": "BRI (BBRI) Jadi Penyalur KPP Terbesar",
-   "category": "Kinerja",
-   "tickers": [
-    "BBRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-23T20:29:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jS2hkaFFLUS1rdWZOblAxalo3VWJueWlDX1ljOUFkV1hrbWNWeG9yOXZHOFRUbzB2VGRyWXFDd1RYclR2RkJ5TmR5Ym1iclhXUW5ISVd3VFI4cktkMFJzbVNwZVJ3Sk82YVNqQ3U3c2tESm5heVIzcA?oc=5",
-     "title": "BRI (BBRI) Jadi Penyalur KPP Terbesar"
     }
    ]
   },
