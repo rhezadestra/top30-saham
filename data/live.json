@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T10:28:03+07:00",
+ "updated": "2026-12-24T10:31:03+07:00",
  "window": {
-  "start": "2026-12-23T10:28:03+07:00",
-  "end": "2026-12-24T10:28:03+07:00",
+  "start": "2026-12-23T10:31:03+07:00",
+  "end": "2026-12-24T10:31:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 187
+   "items": 84,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +61,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 150
+   "items": 74,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -458,8 +465,8 @@
    ]
   },
   {
-   "id": "077a5bab8f64",
-   "title": "BRI Jual 67% Saham BRI Danareksa Sekuritas ke BNI Rp770,5 Miliar",
+   "id": "5d08b5c60b59",
+   "title": "BNI Akuisisi 67% Saham BRI Danareksa Sekuritas, Total Nilai Rp 770,5 Miliar",
    "category": "Aksi korporasi",
    "tickers": [
     "BBNI"
@@ -467,12 +474,6 @@
    "summary": "",
    "summaryFrom": null,
    "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-23T10:30:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNV19yZVI0V0MtRjI1LXBJUk1lb1Bhc3k3eWp3eXVidHhBY3JEeDJaUjRtbVlVNEdyR1dqaU1IaFAxTzdDZ29WcUItc0tRZEJBQXJtLURTVHFuMHR5R2x3REcxT1h3UGNUVlZ3eEd2VmppVV8zSXMtblNlclcxTzhqbGQ4dC1uYWk2eklram1xdHhTUGY0Q1lYT1lUb2N6TXFSdnNzdVplLWxYNEU5WnE3NE0zNVh0OGs?oc=5",
-     "title": "BRI Jual 67% Saham BRI Danareksa Sekuritas ke BNI Rp770,5 Miliar"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-23T11:11:37+07:00",
@@ -1651,24 +1652,6 @@
    ]
   },
   {
-   "id": "b313772a174e",
-   "title": "Era Graharealty (IPAC) Delisting, Ini Alasan, Pemilik dan Harga Sahamnya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "IPAC"
-   ],
-   "summary": "Perusahaan tercatat (emiten) yang bergerak di bidang agen properti, PT Era Graharealty Tbk (IPAC) mengajukan voluntary delisting.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-23T10:30:14+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261223092840-17-796624/era-graharealty--ipac--delisting-ini-alasan-pemilik-harga-sahamnya",
-     "title": "Era Graharealty (IPAC) Delisting, Ini Alasan, Pemilik dan Harga Sahamnya"
-    }
-   ]
-  },
-  {
    "id": "c373d164b6b1",
    "title": "Hari Ini Pasar Saham BEI Libur atau Buka? ​Cek Jadwal Libur Bursa Nataru 2026/2027",
    "category": "Regulasi",
@@ -1895,6 +1878,25 @@
      "time": "2026-12-23T11:01:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdEdwUjBrdTVmZU9xN242MElBeUpVN3M5dE50bGZJSXVmZ1RCMWRxSHlTZFNzVV9vcDZiTjhFNHVvZTdTOHlKWmU1RW5RaFdUaUFUbTVvZGFlSEZoRDU2Y0NiWFRqaERrWnNmdUI0Ynp2clk4OV9CN1JPREZpTEdXY0JTOFpFdERILU1r0gGDAUFVX3lxTFBCVDRIazBwMHg5ay1OUGc3NjF4bVFUbjlDZ21uZ3BUMHpfM0JveWJxX2gxdVJKNG9GMUJCa3NKdjdTbl9pVXlsWDdGbEk4SjlXTHNQdTNUMHpYSUdDMF9lZmJQX21zdWhOWU1zcnFhVndCN0YwOVpmSERrdk5KOTJGcXVF?oc=5",
      "title": "Suspensi Saham Waskita Karya (WSKT) Dicabut Bursa"
+    }
+   ]
+  },
+  {
+   "id": "c4adb3af78c4",
+   "title": "Saham Hapsoro (RATU) dan Prajogo (PTRO) Masuk Daftar Saham Paling Moncer",
+   "category": "Kinerja",
+   "tickers": [
+    "RATU",
+    "PTRO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-24T10:26:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZlZ2dHRWV1E5TVpoNEhBOEs4QUk2MF9BbzVJakZpVHhPUFY1emVqZlUyRGsyOUxZck9ucU9pMmM2aEV4OENUVGhUclhFX1piS3VOSlhFVlQwZm15Tm1CYl9VNmpzV2l1cDZSTDJfTTdfNGVUaV9xSkN2b0VkOE5Zd0xpNXJ0SWNJTS1VY0lnSjNlTlRnMkg2QWJ2aEFRdTgtY0NKcW5yaFlXMFlRUWstN3dmc0FiRDNQMkE?oc=5",
+     "title": "Saham Hapsoro (RATU) dan Prajogo (PTRO) Masuk Daftar Saham Paling Moncer"
     }
    ]
   },
@@ -2339,18 +2341,18 @@
    ]
   },
   {
-   "id": "13262108833d",
-   "title": "Membedah Prospek Kinerja dan Saham NSSS di Tengah Aksi Repo Jumbo Paradiso Resources",
-   "category": "Kinerja",
+   "id": "1598e3dc1afa",
+   "title": "B50 Tahun Depan Butuh Tambahan 4 Juta Ton CPO, Rp4 T Disiapkan",
+   "category": "Makro",
    "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "summary": "Program mandatori biodiesel 50% (B50) tahun depan membutuhkan minyak kelapa sawit (crude palm oil/CPO) tambahan sekitar 3 juta-4 juta metrik ton.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-23T10:30:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVGtFZUVoNk9kU0lxTHNTX1QyTldDTlFMZlltSlktM2lBNmdEX0NUMTF2ZGRFRVRVRUdlcVVfT1lBeDVVajVDbFBSbEdlNHNtdzRnYTUtRm5jVURrbUplNWYxTnZJanpRMUxBTy1vc091LTZxUTRINlFzQVhUNklYVDZhellzYy1SalJWcU9LSkVmOUNpN29ZV1BQN1VPTlpNWV9sRHNCQm13b2MyRHpoZWRGUnp4YjUzSGc?oc=5",
-     "title": "Membedah Prospek Kinerja dan Saham NSSS di Tengah Aksi Repo Jumbo Paradiso Resources"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-24T10:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131580/b50-tahun-depan-butuh-tambahan-4-juta-ton-cpo-rp4-t-disiapkan",
+     "title": "B50 Tahun Depan Butuh Tambahan 4 Juta Ton CPO, Rp4 T Disiapkan"
     }
    ]
   },
