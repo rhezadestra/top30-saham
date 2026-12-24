@@ -10592,7 +10592,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     return out.map(Math.floor);
   }
 
-  const NEG_COL = (h) => NEG_RE.test(h) && !/(naik|upside|bull)/i.test(h);
+  const NEG_COL = (h) => NEG_RE.test(h) && !/(naik|upside|bull|menghapus)/i.test(h);
   function mdParse(src, secId) {
     const L = String(src || "").replace(/\r/g, "").split("\n"), out = []; let i = 0;
     const all = secId === "redflag", calm = secId === "tesis"; let region = false; // Matriks Tesis: sinyal lewat status 🟢🟡🔴, paragraf tanpa kotak merah

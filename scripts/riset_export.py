@@ -82,7 +82,7 @@ def col_widths(rows, total, min_w, char_w=4.7, pad=10):
     return out
 
 
-neg_col = lambda h: bool(NEG_RE.search(h)) and not re.search(r"(naik|upside|bull)", h, re.I)
+neg_col = lambda h: bool(NEG_RE.search(h)) and not re.search(r"(naik|upside|bull|menghapus)", h, re.I)
 
 
 def blocks(md, sec_id=""):
