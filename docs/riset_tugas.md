@@ -78,7 +78,8 @@ BAGIAN BARU:
 
 Kunci lain:
 - `"pembanding": ["AAAA","BBBB","CCCC"]`: kode BEI pesaing yang dipakai (untuk grafik).
-- `"wawasan"`: 3–5 objek `{"judul","isi","bukti","salah"}`: temuan paling tajam di laporan yang TIDAK terlihat dari berita atau rasio dasar. judul = klaim lengkap ≤90 karakter; isi = 2–3 kalimat kenapa penting; bukti = angka dan hitungan dengan [n]; salah = kejadian atau angka yang membuktikan klaim itu keliru. Bukan pengulangan takeaways.
+- `"wawasan"`: 3–5 objek `{"judul","isi","bukti","salah"}`: temuan paling tajam di laporan yang TIDAK terlihat dari berita atau rasio dasar. judul = klaim lengkap ≤90 karakter; isi = 2–3 kalimat kenapa penting; bukti = angka dan hitungan dengan [n]; salah = kejadian atau angka yang membuktikan klaim itu keliru. Bukan pengulangan takeaways. Judul tidak boleh melebihi buktinya: "terbesar", "paling", "pertama" hanya bila semua pembandingnya benar-benar dicek.
+  Contoh mutu yang diharapkan: data/riset/AMMN-20261223-2046.json (versi 24 Des 2026).
 - `"takeaways"`: 6–7 poin, `**Kinerja:** ...` dst., terakhir `**Yang perlu dicek:**`.
 - `"ringkas"`: 2–3 kalimat. `"skor"`: `{"redflag":1–10,"manajemen":1–5 satu desimal,"orangdalam":1–5}`; ubah skor lama hanya bila ada bukti baru dan sebutkan alasannya.
 - `"cover"`: docs/riset_cover.md. `"infografis"`: docs/riset_infografis.md (wajib `alur`; `porsi` bila ada data segmen/pelanggan). Grafik tahunan, kuartalan, margin, harga vs IHSG, P/E, peta mutu, kepekaan, dan lainnya dibuat otomatis: jangan ditulis tangan dan jangan membuat `tren` tahunan/kuartalan lagi.
