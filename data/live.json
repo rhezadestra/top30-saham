@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T19:37:01+07:00",
+ "updated": "2026-12-24T19:46:01+07:00",
  "window": {
-  "start": "2026-12-23T19:37:01+07:00",
-  "end": "2026-12-24T19:37:01+07:00",
+  "start": "2026-12-23T19:46:01+07:00",
+  "end": "2026-12-24T19:46:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 110
+   "items": 109
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 64
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 34,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 129
+   "items": 131
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -329,6 +332,34 @@
    ]
   },
   {
+   "id": "c0c0462e5b4e",
+   "title": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-24T16:04:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mnc-asset-management-beberkan-tantangan-bisnis-2027-waspadai-dampak-isu-msci",
+     "title": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-24T16:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVHNNMUdJRThrTXBQbmRHeG93MUhQaDEyV3QtaktpUE0xdlhyZjA5ek5xcUF0Sm9vVzJMZUJZTVBlemxPOVRqdHJPV3VqeTkzM1U3c2ZGNVJnYUVfVHR2dHV2ejVacG5sZHhLa2otR3VPOEtPU1g1MkV5bnZ6Nm5VV3JXNW9VRVZGNk9TWlBlUURBNGppQUo1c3dSN0ZyeDF2aHoybk9JNWJGZUxrTjJYVTNSN3NZUdIBuwFBVV95cUxQM2ZwWlJvUFBkQmR2cS0wQTh5UEtYaHNwWkg5QUhTZ3ZaeFVyQ0hJbXYzSWpPcEFEd29QNEVzMmVjeFVlSWJhWG91M1VXYXk0RjlYNEFYWnZlNFRfZmloNTdjeDJpbzczS0tJZGswQnM5TU5kSlBVcHVoRUlvV2ZiQUdFVmVQZlJqcURzN09McW1TVkxrWkpMdXR1UWtQS3JEMGx1dS1FNXd4QTFrRHpUcld1WlJBRk1LVGcw?oc=5",
+     "title": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-24T16:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMmdhbWotT1M4T0tSbnR0anpXWUZ6YW1JdHJrZUFZb2NpRTUybjY5Wks5Z1VoV2d4Si0yS0tpTU8yY3VheUhXUXhrVDhpUEd6bDV0ZnZOMi0zbnNNWHlUeHNNaVpSNFhVLVcxT2l0TUY5Q1JjcldJdm8tTnlKTzllSlBXeUs0UUxEWXRrNk9pd00zUFllOWlTbTh3dUgyaTNoYndvc2NzdXNtSlBIR2REcG54YUE4d1VZ0gG7AUFVX3lxTFAzZnBaUm9QUGRCZHZxLTBBOHlQS1hoc3BaSDlBSFNndlp4VXJDSEltdjNJak9wQUR3b1A0RXMyZWN4VWVJYmFYb3UzVVdheTRGOVg0QVhadmU0VF9maWg1N2N4MmlvNzNLS0lkazBCczlNTmRKUFVwdWhFSW9XZmJBR0VWZVBmUmpxRHM3T0xxbVNWTGtaSkx1dHVRa1BLckQwbHV1LUU1d3hBMWtEelRyV3VaUkFGTUtUZzA?oc=5",
+     "title": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI"
+    }
+   ]
+  },
+  {
    "id": "a57f6e4d28ab",
    "title": "KKP Bangun Tambak Udang 2.000 Hektare di Waingapu, Target Produksi 52.000 Ton",
    "category": "Kinerja",
@@ -451,28 +482,6 @@
      "time": "2026-12-24T06:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPX2VGYVZJMGVETFFIY05RamxMNGRhelJhSDBmWmVMZkJSY1dyY0hTRl9qaTlBbzZYdVV0LWhtY1BFQnlNWHgxOTlhWVY5VzRCem1lUkxudndxLWFFRUVQVjNaTElOUFRBZGRzRnRMcS1qaG9za0x5cmxFV25oUFdPZUdwMUZLVkRaV0JoVXBod1dpdWh4ek0ybnNBWnpoQUF0TjMxNzloSlE2UEJQSVA0LWNWQkZPS1ZEbWEtcG80Y9IBxAFBVV95cUxOZll2d09pMXJReTBucjA4QXVkM29WeXNSdTkxaktzRmdYd1JsVFhhTEhYYlFXU2JaWXNPbnh6V2pXNXQ2SUgxdlJyWkVjM05MVUpDdzNEbkpvMFBNcDl1RENuQzl1eGx2bHFYb1ZuUHJWMlB2NnJ3Ym1zdFpvMzBuT2dzYVpKS3dqa2E0R2ZzX3h0UlBoZnM3OXBxWW1oc0xpakI0VE9NeV82bll3NlZGUUNaWVlIQlpXN1BnWlBuWmJKRTVs?oc=5",
      "title": "TOBA Teken Kontrak Jangka Panjang dengan PLN untuk PLTA Wado Senilai Rp10,38 Triliun"
-    }
-   ]
-  },
-  {
-   "id": "c0c0462e5b4e",
-   "title": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T16:04:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/mnc-asset-management-beberkan-tantangan-bisnis-2027-waspadai-dampak-isu-msci",
-     "title": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T16:04:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVHNNMUdJRThrTXBQbmRHeG93MUhQaDEyV3QtaktpUE0xdlhyZjA5ek5xcUF0Sm9vVzJMZUJZTVBlemxPOVRqdHJPV3VqeTkzM1U3c2ZGNVJnYUVfVHR2dHV2ejVacG5sZHhLa2otR3VPOEtPU1g1MkV5bnZ6Nm5VV3JXNW9VRVZGNk9TWlBlUURBNGppQUo1c3dSN0ZyeDF2aHoybk9JNWJGZUxrTjJYVTNSN3NZUdIBuwFBVV95cUxQM2ZwWlJvUFBkQmR2cS0wQTh5UEtYaHNwWkg5QUhTZ3ZaeFVyQ0hJbXYzSWpPcEFEd29QNEVzMmVjeFVlSWJhWG91M1VXYXk0RjlYNEFYWnZlNFRfZmloNTdjeDJpbzczS0tJZGswQnM5TU5kSlBVcHVoRUlvV2ZiQUdFVmVQZlJqcURzN09McW1TVkxrWkpMdXR1UWtQS3JEMGx1dS1FNXd4QTFrRHpUcld1WlJBRk1LVGcw?oc=5",
-     "title": "MNC Asset Management Beberkan Tantangan Bisnis 2027, Waspadai Dampak Isu MSCI"
     }
    ]
   },
@@ -1573,21 +1582,18 @@
    ]
   },
   {
-   "id": "36117c3f0440",
-   "title": "Arus Dana Terpecah di Saham BBCA dan BREN",
-   "category": "Kinerja",
-   "tickers": [
-    "BBCA",
-    "BREN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
+   "id": "116dd00c4acc",
+   "title": "Jagung Menguat Didorong Ekspor AS dan Produksi Etanol",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Harga kontrak berjangka jagung di Chicago mengalami kenaikan tipis, didorong angka ekspor AS yang melampaui ekspektasi.",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-23T19:45:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdENaekxmczk1WDNXRlNkSXhqbkV3d1RtS09ZRDFEMGdFdG5FazBQSVJMMVdqUy1fYjE5YUJYSnlrdE9QUnI1UlB0VjdvN1d6NlQzQTB0YzhieVgyc0hUMFlTQWx6ejhENy14VGlpNTMyejZicEV5OEE4eW9IMC1seg?oc=5",
-     "title": "Arus Dana Terpecah di Saham BBCA dan BREN"
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-24T19:45:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131616/jagung-menguat-didorong-ekspor-as-dan-produksi-etanol",
+     "title": "Jagung Menguat Didorong Ekspor AS dan Produksi Etanol"
     }
    ]
   },
