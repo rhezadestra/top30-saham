@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T05:58:46+07:00",
+ "updated": "2026-12-25T06:01:45+07:00",
  "window": {
-  "start": "2026-12-24T05:58:46+07:00",
-  "end": "2026-12-25T05:58:46+07:00",
+  "start": "2026-12-24T06:01:45+07:00",
+  "end": "2026-12-25T06:01:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 86
+   "items": 50,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +57,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 37
+   "items": 36
   },
   "Investor.id": {
    "via": "google",
-   "items": 79
+   "items": 80
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 73
+   "items": 72
   },
   "Mikirduit": {
    "via": "rss",
@@ -396,30 +400,6 @@
      "time": "2026-12-24T11:33:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZFVKNXRLaGU3YzM1R2RCZTFPUGFBR284clRveWxZS3AxdXluR2F5YnFRZk5yQ01VNWlJZUZnVDhUeU5HR2U5OWVvczBMSGdubUxzRnNGT1ZNbTRPaHNoQmZvOXFKMTRiN0ZEQ3lNSWlyRDI1T1F3VllRUEZQNkJ4TDBOMTZfYVZTRkxPMDJQX0hUOW9pVl8zQ19PeDlISk5TVkFyb1d3RjlrSFN6LWJNRGNJSDNJZ9IBuwFBVV95cUxQMmx5NHNnWXZ4MEtrQkhCSTIxcGpsWG1PZUQzRVY4aWtqLVlrRTloVS1RUlczV0RTUU53UDhWbHpaaHRINFpMOU9HRFRaUm1CYzM0RGloN3drLXF0djMyNl84a3FXN0ZFU1BJWDd3MGN1S3VpUzY2NmZ0dk5PTEFBMUV0WWthQV9LUnJfMHdyOU1xRUxNRXNWdC0zLUJZVXI4d3RwWVhYeUFiU1V0LW42WEpxX051SlBULVZR?oc=5",
      "title": "Kepemilikan Terdilusi Usai Rights Issue, Djajus Tak Lagi Jadi Pengendali YOII"
-    }
-   ]
-  },
-  {
-   "id": "26472e2ad1f3",
-   "title": "TOBA Teken Kontrak Jangka Panjang dengan PLN untuk PLTA Wado Senilai Rp10,38 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TOBA"
-   ],
-   "summary": "PT TBS Energi Utama Tbk (TOBA) melalui PT Tirta Sumedang Energi (TNSE) mengamankan kontrak jangka panjang untuk menyuplai energi dari PLTA Wado. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T06:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/toba-teken-kontrak-jangka-panjang-dengan-pln-untuk-plta-wado-senilai-rp1038-triliun",
-     "title": "TOBA Teken Kontrak Jangka Panjang dengan PLN untuk PLTA Wado Senilai Rp10,38 Triliun"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPX2VGYVZJMGVETFFIY05RamxMNGRhelJhSDBmWmVMZkJSY1dyY0hTRl9qaTlBbzZYdVV0LWhtY1BFQnlNWHgxOTlhWVY5VzRCem1lUkxudndxLWFFRUVQVjNaTElOUFRBZGRzRnRMcS1qaG9za0x5cmxFV25oUFdPZUdwMUZLVkRaV0JoVXBod1dpdWh4ek0ybnNBWnpoQUF0TjMxNzloSlE2UEJQSVA0LWNWQkZPS1ZEbWEtcG80Y9IBxAFBVV95cUxOZll2d09pMXJReTBucjA4QXVkM29WeXNSdTkxaktzRmdYd1JsVFhhTEhYYlFXU2JaWXNPbnh6V2pXNXQ2SUgxdlJyWkVjM05MVUpDdzNEbkpvMFBNcDl1RENuQzl1eGx2bHFYb1ZuUHJWMlB2NnJ3Ym1zdFpvMzBuT2dzYVpKS3dqa2E0R2ZzX3h0UlBoZnM3OXBxWW1oc0xpakI0VE9NeV82bll3NlZGUUNaWVlIQlpXN1BnWlBuWmJKRTVs?oc=5",
-     "title": "TOBA Teken Kontrak Jangka Panjang dengan PLN untuk PLTA Wado Senilai Rp10,38 Triliun"
     }
    ]
   },
@@ -858,6 +838,24 @@
    ]
   },
   {
+   "id": "2d65fc75bfd3",
+   "title": "BBCA Diburu pada Desember, Ada Saham Lain yang Diborong sepanjang 2026",
+   "category": "Kinerja",
+   "tickers": [
+    "BBCA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-25T06:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOT2dpOGdxYTdvUXptcU5WN2RsektMZHMtNHlkWTQ0aFBDTUtDMjBwNXRTZUs1TjZ3TVI0dDlWS05tODR4TXBEa1Z5TjNOQlBIdm45ekFMbGZpX0ZOMDRrSVVuaVBvLTdiRTZkRWp5V2tpeHBPdURxbE9pNUpnOGZtNHE4Z1lVVVJaMDhiQXlmMklMeU8xeG92eTFpdEk3YUNXY3BfTmFB?oc=5",
+     "title": "BBCA Diburu pada Desember, Ada Saham Lain yang Diborong sepanjang 2026"
+    }
+   ]
+  },
+  {
    "id": "fcdc7008ebf1",
    "title": "Astrindo (BIPI) Mundurkan Penjualan Aset Rp 1,79 Triliun, Target Rampung Juni 2027",
    "category": "Kinerja",
@@ -1287,24 +1285,6 @@
      "time": "2026-12-24T06:11:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcXpwTW5GNkh4Tzh3aWhBRFZEeGlWcmhIRjNUdVNzZXZ3NEs0cDZWMFFxT3JwUlBjNUFpS3dhYXd5RDU4STIyQTEwcUJOaHRYdDJrWFFkR2prSzdaem5aaUpWUHlXVjE0UUYyWUo0VHdCTk11MmpsdktpWlZaSUdIVE41bjVkVWpSQ2dPaUxSQXdGTDdXSmxLREdNSGotZVo3aDFKYU5SQXRiaGhUbE13Nk9weER1QWpLRUEwRmRBc3hNTzhf?oc=5",
      "title": "LPEI Diversifikasi Pendanaan, Bank Mayapada Kucurkan Kredit Rp 300 Miliar"
-    }
-   ]
-  },
-  {
-   "id": "6f3a70583971",
-   "title": "Kendala Pasokan Batubara dan Daya Beli Tekan PT Semen Indonesia Tbk (SMGR)",
-   "category": "Kinerja",
-   "tickers": [
-    "SMGR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-24T06:00:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObE5WMm1fYlBNSkxpUGtwbVR5eHFjbEkzemFfTERocVdWR2h6c2YzeDVWWV9oU1ZlVEVYS1BmRUp1VDRKOXJRZE9VRkgwaXNKUFBpVWhWdnZTY2RPUXdtLUtJNDBaOVRRWmw5RE96d0Rncmw3SVVPWFY4ZzVzbUdtLXJYVjNTaVc2dVFtYkdEU1BLX1hzcFphTUdQNlAzMjFpZ21UQ3cwQ25MZw?oc=5",
-     "title": "Kendala Pasokan Batubara dan Daya Beli Tekan PT Semen Indonesia Tbk (SMGR)"
     }
    ]
   },
@@ -1963,22 +1943,6 @@
      "time": "2026-12-24T06:08:41+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOaDhlVmpLQUYwVEEtVGJ2dS0wekIwWFpLSTZoUXNPMzZlMHQySWRHNF9qdTE5R1k4MUxaaXJRWXRTTnV1LWM1MFE2OTB3TGZjV2cyUm12VFFBUFNDOHhJQlFIOVdsS1FDS2FnNThOOVBvUjNZdnlnenZSUWJWTVBoY0ZOZHV3LUZESHpTcXNteENaNzZMU29zSlNjUElKNzVNZW1SMFR4MklDTHptelp1STlWU2JlSmFI?oc=5",
      "title": "KSEI Bakal Boyong Danantara IM Penetrasi Produk Investasi ke Eropa"
-    }
-   ]
-  },
-  {
-   "id": "4f8cb7a0f093",
-   "title": "Soal Pengembalian Dana Investor Korban Goreng Saham, Ini Kata KSEI",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-24T05:59:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQa1g5Z2l1b1M5LUpGdzNub29tM3Z2b3huMUZBM2RRTEtBN3lsRkpWWGJxQmpUTUFkZXpGUDJlbHVsX0VseGUyWGtuOFd4cTkweVF6cm90UnFITUMxR21DNWtDZ3RKWW1vTTI5OWFjOW50c0F0NGU1VUhBc0NRek9DTGdaNkRlVnpmV1VfdnY0T1V3TExLeC1WSEttZHVaTUpEc0xwWncybnk2aHpWZFVqeVNFZGREQQ?oc=5",
-     "title": "Soal Pengembalian Dana Investor Korban Goreng Saham, Ini Kata KSEI"
     }
    ]
   }
