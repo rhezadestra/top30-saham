@@ -122,7 +122,13 @@ def grafik(r):
         return []
     tv, yh = sumber(r)
     A, out = muat("riset_angka.json"), []
-    S = lambda **o: out.append(dict(o, data=1))
+    import re
+    letak = {"tahunan": "12.2", "kuartalan": "12.3", "margin": "12.3", "harga": "13.1", "pe": "13.5", "mutu": "13.5"}
+
+    def S(**o):  # grafik diletakkan di bawah subjudul yang bernomor sama
+        md = next(s["md"] for s in r["sections"] if s["id"] == o["sec"])
+        m = re.search(r"(?m)^#{1,6}\s+(" + re.escape(letak[o["id"]]) + r"\b.*?)\s*$", md)
+        out.append(dict(o, data=1, di=m.group(1) if m else ""))
     per = "Data per " + tgl(A["updated"]) + "."
     T, Q = x.get("tahun", {}), x.get("kuartal", {})
 
