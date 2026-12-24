@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T16:34:46+07:00",
+ "updated": "2026-12-24T16:40:46+07:00",
  "window": {
-  "start": "2026-12-23T16:34:46+07:00",
-  "end": "2026-12-24T16:34:46+07:00",
+  "start": "2026-12-23T16:40:46+07:00",
+  "end": "2026-12-24T16:40:46+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 138
+   "items": 136
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 58
+   "items": 57
   },
   "Investor.id": {
    "via": "google",
-   "items": 128
+   "items": 83,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -785,6 +788,24 @@
      "time": "2026-12-23T18:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWGxPZDBIUDlXbzRRSEZQeWludUV5V0E3eFQydUcxZFF0V2FNaG9vVUdBaVVPcWNCUGs5YmhIR1l4Vms0cnAwZmxKMWx5SkpaLTI4dFRvQjI5UW9QNW1nc2pEMTZhZ053MVdIZzQ2aklKSzhLc3I2QngwTnhEYUQwdkhpMWlVUFQ2MWJRMjZTTnRGZFJySi1KU2taaWF6d21NcWZwMy1LYzJOVFFSSmR5ZDJCRlp2VmfSAbwBQVVfeXFMTmpzR3lIaFQ4MU1mWXM4cWRWZUZRYkhnWEJmUDlabDlISkJfaF9QTjM2bXBzdFE3QkFrMVR0RWRqaDZRTHpNc0M1VmhUMUc5aEFJVV80dHhtWlRsY2xKXzk0N1VkY2ZwQWNfUVJPYUVyTk1PVnhBaVlWNFhVVVZVVFEtR3ppSnR3UlQ5eksxeUlWSV9uTy1kNGhEM0Zka01IZXdjN1AwQVdSRUh5M3BlVWpMVlhUMXUtZ24yVXU?oc=5",
      "title": "Perkuat Distribusi Reksa Dana, MNC Asset Management Gandeng Reliance Sekuritas"
+    }
+   ]
+  },
+  {
+   "id": "858d16f7bef3",
+   "title": "SIG (SMGR) Resmi Merger 12 Anak Usaha ke Dua Lini Bisnis",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SMGR"
+   ],
+   "summary": "SIG (SMGR) Resmi Merger 12 Anak Usaha ke Dua Lini Bisnis (foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-24T16:34:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/sig-smgr-resmi-merger-12-anak-usaha-ke-dua-lini-bisnis",
+     "title": "SIG (SMGR) Resmi Merger 12 Anak Usaha ke Dua Lini Bisnis"
     }
    ]
   },
@@ -2564,38 +2585,6 @@
      "time": "2026-12-23T16:49:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVjl5bWJzMENWZll4ZUZBWEo5YWxZR1lHeEI2eHAxSnE5ekNDV0NXNHlrTW1oWHozakpmdW9CcDN2QVg2c2ZCTThsYU5LdnpOVW1vMDJ6XzhqVkV3V1d1UWM2c2ZVbmxwNlh2MDMtVGptRDJCWHF6TGVaWnRmNTFMUVpkVGIxc2x1UVFzNW1kVWU4bjNlZk82WVRCaHFLc3FBV1Z1UTAyTHVFLVNBdkhiRGxOQjBreFFlUzNvbGVPbTBkSlFkOHlDVw?oc=5",
      "title": "Piter Abdullah: Kenaikan BI Rate Berpotensi Tekan Pembiayaan dan Investasi UMKM"
-    }
-   ]
-  },
-  {
-   "id": "0f6d1eb5abe9",
-   "title": "Waspada! Dolar AS Diprediksi Menggila di 2027, Ini Pemicunya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Dolar AS diprediksi tetap kuat hingga 2027, didorong pertumbuhan ekonomi dan kebijakan hawkish The Fed. Namun, ada risiko pelemahan di tahun depan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-23T16:39:02+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261223163140-17-796861/waspada-dolar-as-diprediksi-menggila-di-2027-ini-pemicunya",
-     "title": "Waspada! Dolar AS Diprediksi Menggila di 2027, Ini Pemicunya"
-    }
-   ]
-  },
-  {
-   "id": "81b5bbaf1b3e",
-   "title": "Dukung Program 3 Juta Rumah, BTN Salurkan 102.479 KPR Subsidi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "PT Bank BTN mempercepat pembiayaan perumahan untuk MBR. Dalam akad massal, BTN salurkan 71.080 unit KPR subsidi.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-23T16:38:58+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261223223544-17-796958/dukung-program-3-juta-rumah-btn-salurkan-102479-kpr-subsidi",
-     "title": "Dukung Program 3 Juta Rumah, BTN Salurkan 102.479 KPR Subsidi"
     }
    ]
   }
