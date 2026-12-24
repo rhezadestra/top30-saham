@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T07:58:43+07:00",
+ "updated": "2026-12-24T08:01:43+07:00",
  "window": {
-  "start": "2026-12-23T07:58:43+07:00",
-  "end": "2026-12-24T07:58:43+07:00",
+  "start": "2026-12-23T08:01:43+07:00",
+  "end": "2026-12-24T08:01:43+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 194
+   "items": 193
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 56
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 49,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 164
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -242,26 +245,20 @@
  },
  "topics": [
   {
-   "id": "ad565939f568",
-   "title": "BEI Denda Valbury hingga Samuel Sekuritas Total Rp1,22 M",
+   "id": "9db6d55c2d38",
+   "title": "BEI Endus Dugaan Manipulasi Saham FUJI, CASA, dan NSSS",
    "category": "Aksi korporasi",
    "tickers": [
     "DSSA"
    ],
-   "summary": "Bursa Efek Indonesia (BEI) menjatuhkan sanksi peringatan tertulis dan denda dengan total nilai Rp1,22 miliar kepada tiga anggota bursa (AB).",
+   "summary": "BEI mengungkap indikasi pelanggaran peraturan perundang-undangan di bidang pasar modal berupa dugaan manipulasi transaksi saham.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-23T08:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131467/bei-denda-valbury-hingga-samuel-sekuritas-total-rp1-22-m",
-     "title": "BEI Denda Valbury hingga Samuel Sekuritas Total Rp1,22 M"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T08:37:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWWs2YkpKLXVTMFpUQWFJUnJjcE0wc2phX3ZDa3ZzX083ZjM5VWcwbmMtdTZrV09VeXFHUm5wbThBYmVrQWxMeVdUdks0ZkxDdi1JcnY5OGZIZW5FTi1vS2xuWHdtSEFHNkFXMGpJVGd6clpISmVNMXhreFB5VXpPVE9vb0ZiemgtVnNMWnE2YjNUSHNXamtwWTY2LXRtVHVQd2I5ZWVNTkpLRm1URkt5d1NLVDBmd3PSAa8BQVVfeXFMTk1vTHlRcGxQQjZpTGN4bXVEd2VyYzExOXk4NHFxTWxmeFRzMk9Fak1vYUZvN2daNkYwNGp4azE3TW90czdxcWFTdUN2VEtvRk13a083T1lZSWh4MEdpc243WkZwYjVaWC10aFJZb29NLVUyOWo5WFVVa0ZBdFVrNFplRjRPX2RKYlRsUW9KQU5IU25JZVhjRGd1SzBtbmhaRDVBRWN4MWltSzdRU2RGNA?oc=5",
-     "title": "BEI Jatuhkan Denda Rp 225 Juta ke Valbury Sekuritas Terkait Transaksi Saham FUJI"
+     "media": "Investor.id",
+     "time": "2026-12-23T08:09:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZDQtdll5SVlvVWdDLWpFa0xmSVN2dkQ5b3VrcWdEcmwtRllaMmdOUHNMVjcxRGlFTldPQXphSFRYcVZ5TXEwNi1CTVU0aldMY2VRUmNldlZBbU5RTmM3dWRGMWsxekJhR2ZzVlRzbFNMZmdlOFFYYjR1YlBuZm1PUl9IaEUweExtSXBONmV1dw?oc=5",
+     "title": "BEI Endus Dugaan Manipulasi Saham FUJI, CASA, dan NSSS"
     },
     {
      "media": "Bloomberg Technoz",
@@ -2093,6 +2090,22 @@
    ]
   },
   {
+   "id": "7ebc85ca60ae",
+   "title": "BEI Jatuhkan Denda Rp 225 Juta ke Valbury Sekuritas Terkait Transaksi Saham FUJI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-23T08:37:46+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWWs2YkpKLXVTMFpUQWFJUnJjcE0wc2phX3ZDa3ZzX083ZjM5VWcwbmMtdTZrV09VeXFHUm5wbThBYmVrQWxMeVdUdks0ZkxDdi1JcnY5OGZIZW5FTi1vS2xuWHdtSEFHNkFXMGpJVGd6clpISmVNMXhreFB5VXpPVE9vb0ZiemgtVnNMWnE2YjNUSHNXamtwWTY2LXRtVHVQd2I5ZWVNTkpLRm1URkt5d1NLVDBmd3PSAa8BQVVfeXFMTk1vTHlRcGxQQjZpTGN4bXVEd2VyYzExOXk4NHFxTWxmeFRzMk9Fak1vYUZvN2daNkYwNGp4azE3TW90czdxcWFTdUN2VEtvRk13a083T1lZSWh4MEdpc243WkZwYjVaWC10aFJZb29NLVUyOWo5WFVVa0ZBdFVrNFplRjRPX2RKYlRsUW9KQU5IU25JZVhjRGd1SzBtbmhaRDVBRWN4MWltSzdRU2RGNA?oc=5",
+     "title": "BEI Jatuhkan Denda Rp 225 Juta ke Valbury Sekuritas Terkait Transaksi Saham FUJI"
+    }
+   ]
+  },
+  {
    "id": "75b7feb4e9c5",
    "title": "Bursa Lagi Galak-galaknya, 5 Sekuritas Kena Sanksi dan Denda Miliaran",
    "category": "Regulasi",
@@ -2105,22 +2118,6 @@
      "time": "2026-12-23T08:26:46+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261223082038-17-796586/bursa-lagi-galak-galaknya-5-sekuritas-kena-sanksi-denda-miliaran",
      "title": "Bursa Lagi Galak-galaknya, 5 Sekuritas Kena Sanksi dan Denda Miliaran"
-    }
-   ]
-  },
-  {
-   "id": "9db6d55c2d38",
-   "title": "BEI Endus Dugaan Manipulasi Saham FUJI, CASA, dan NSSS",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-23T08:09:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZDQtdll5SVlvVWdDLWpFa0xmSVN2dkQ5b3VrcWdEcmwtRllaMmdOUHNMVjcxRGlFTldPQXphSFRYcVZ5TXEwNi1CTVU0aldMY2VRUmNldlZBbU5RTmM3dWRGMWsxekJhR2ZzVlRzbFNMZmdlOFFYYjR1YlBuZm1PUl9IaEUweExtSXBONmV1dw?oc=5",
-     "title": "BEI Endus Dugaan Manipulasi Saham FUJI, CASA, dan NSSS"
     }
    ]
   },
@@ -3574,22 +3571,6 @@
      "time": "2026-12-23T08:01:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5CNllyQUJuYUx6TUNyWFk3YjZPbFZ5R3kweEtkemtQVEY3a3JLemVZNTNPOWZPcTM0X3RNX0JOaHpRVmxOMS1xcTliN1BEVDJqRUFfZEhoSU9vRG0zOFFmNDM0aGdXWUhZcHZHT3F5d3gwWk95S21tY00wUnJyQQ?oc=5",
      "title": "Manuver Nego Saham Perusahaan Grup Salim"
-    }
-   ]
-  },
-  {
-   "id": "4ad1a9df25a9",
-   "title": "Aksi Borong Happy Hapsoro Kerek Harga Saham, Ini Emiten Jagoan Analis",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T08:00:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNE5SVGhMX1F1WHE0Wm1aVmVpZFNuLUNxZkU5RnJ4YVBpRXhrUmlxSGFwUVFjYlZwY05xWFFQZTFJcXppajBELVQ1OGgyVWpzazgxc0E3eWhqcDVHUE4tWFUwZDhNZmU1SlJVZnJMd3RWdmZrNnRLaTJqeThBbUJxSjByMG94aEJFSTJWQzdDcjgtRE9XS0p6NGFFbHdGdzA3ZkkyTg?oc=5",
-     "title": "Aksi Borong Happy Hapsoro Kerek Harga Saham, Ini Emiten Jagoan Analis"
     }
    ]
   }
