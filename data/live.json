@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-24T15:38:55+07:00",
+ "updated": "2026-12-24T15:41:56+07:00",
  "window": {
-  "start": "2026-12-23T15:38:55+07:00",
-  "end": "2026-12-24T15:38:55+07:00",
+  "start": "2026-12-23T15:41:56+07:00",
+  "end": "2026-12-24T15:41:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 146
+   "items": 147
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 62
+   "items": 63
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 66
+   "items": 50,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 126
+   "items": 113,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -565,34 +571,6 @@
    ]
   },
   {
-   "id": "ccd83ddc7d8b",
-   "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-23T15:40:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-melemah-stok-tinggi-batasi-pergerakan-pasar",
-     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-23T15:40:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOGhfVXdLbnhENnloWG51bDJGVU5QRGFDSUFkc05JcUR1dHdDWnQzQ1pzeFNmVHNtRWxlYjVxSURVRE1JVkVaWGJPUHlFTW9OcHdlcHRxSDdHLWZJWkI5R3hCdlNkb3NuQnhZSDF5bElaeUs3cGxaMk1pMGtVUDU0WmZGWE81SDFNZkR0VHpUb2JMd0ZWRzQ5cEN30gGcAUFVX3lxTE94UUQ0RzBjQ3lkSWpWMk5xdTVlby1JMDhxQ0VCbzU4aFZsd0hJU0psRUxRcnhTemxnWUdETlhMZGticHBIcDB5bG9FWkd0MnVCRmo5LWZZTVhwcEczTHJrOGZuYzg4MVR5Rl82MzdhME44XzBlVnZmZUZyeENzY0pkRU5vc0Y5aUlMdkUwMDJubi1GVVBvMlhDLUowOQ?oc=5",
-     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-23T15:40:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZmUxTVJ5WFJQMjRENUoxa01CVUVFaHlkWEFIWWp3bXdZTVJkMnNDMWctRklZa1c4Q1FuTGtEbncyeFJUWXRJUTVsb1VrbE1BMUlpX0F2X3RLdW1vRmR6STJ3bjlaWldIUkYwVE1yYmpRWW5FTVRDQzVHb3h5a2FBY2VCWUhaaVg2ZHBNMUthdFp1OC1GdlUxaXBn?oc=5",
-     "title": "Harga CPO Melemah, Stok Tinggi Batasi Pergerakan Pasar"
-    }
-   ]
-  },
-  {
    "id": "37030eeb3d7c",
    "title": "Kepemilikan Terdilusi Usai Rights Issue, Djajus Tak Lagi Jadi Pengendali YOII",
    "category": "Aksi korporasi",
@@ -727,28 +705,6 @@
      "time": "2026-12-23T17:46:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOY2tVa3ZnRzdhWDdUMDZJbWxqQUhROVFUM1ZXZjhuSGt2aHlJODV4SXNDYmpOcWdreUd5YzRaeGFaaURiVVlMV2Z3Mkh3RGZtQ190Z293Vl9pQnBRZkxkN1Z6eTNRSXYtYWRDdUhNYnM2TXoweE9ZYTR0VUxfazYwUHdMclNNWHFLMWFYdU00bnd3MzFpYXhoYWtfR1d5azRfd1ljR0lPcDQ0bWkzbkNr?oc=5",
      "title": "Peluang Pindar Masih Besar, tetapi Kredit Macet dan Laba Jadi Tantangan 2027"
-    }
-   ]
-  },
-  {
-   "id": "8858cf8e32a2",
-   "title": "MK Batasi Swasta Bebaskan Lahan PSN, Proyek Hilirisasi Nikel Terancam Berubah",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-23T15:40:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSmdzQ2xPTHBmYUR5RVl4R2RJRmZYMFg2OTgwQzIzc0hhZHRJV3UzRW1vcXFyazNoWmxJYmdfVFNnaTJQMFAwb0IySDZ3WkRZZzcyQkZVOHlCRGN2THRNajhpNnVvSXNiQmw2STlzLUdMUk9ua1A5VjRrSklFMGh1NVBva1M0NzVkZXhSZkQ1Y0RCd19WUEJ1NENZbGRGcFh2bU84amtFeUNVc2JvRzhibdIBqgFBVV95cUxQMGp5OWk2UWxFc25vUEdxMnF4VDJfT2dlQXZDZV9VcG5ndUd0WEVKRWZtOFJBQVRGSHREVDdjTmtCaEM2bW94Q09zTndiSDNOeW1UaGpRakFkdGRmTmJEbDV6aGdza25aSF9lOGRoQ1J3V3ZvZUlrWGVxRlJpWWlmTW5CMWFNRFQ0U2lXYjFPVC14Q1ZTSUFaWmlWaHpUWEJHanhkUWZfU2pxUQ?oc=5",
-     "title": "MK Batasi Swasta Bebaskan Lahan PSN, Proyek Hilirisasi Nikel Terancam Berubah"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-24T14:24:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNk9oNF9nYkMyQ0tGZzBtNTdiNWJNczFySXZDcFFMZS1lMmdXd0N0RGlOenNrYVMzbFgxcVcwNm1HX29zOXphVW1LNFQzT1F2eFZBZXFHa1hRelNqdU4taVpFR3pWdkI4RC1BZnYxeF9MeTFLMTJYeUFjTXp0NXg5MnlYcmJsUnRSSFVRdVZZZTllTVdaTjZLZ3cweHYyVHVuVmlrb05icGlSODZ4VlNNZlNoYmxIcWpZNnfSAbMBQVVfeXFMT2NZWGJkaVU1eHRYOWVPMjRBNzdiYkx2bktBcXR0YjZwYkpET0oyeDJFM2NJYVNibEo5RWpXaVFaVmI0QVZQMFlqb1FyNEdWOUxCZkJ1ei1RQlJ0SWJoSVVIZVlYT3pTdjdlLW03b29xZWgzY09zUWtoY2M2a3RTXzhVQndNMG1VUENXTWFmRWEtRTg0Y0N6SXhlWVRuNHN2MDhicXpSRUlrTHlxS0UydmxyVlk?oc=5",
-     "title": "MK Batasi Swasta Bebaskan Lahan PSN, Ekonom Ingatkan Risiko Investasi Nikel Rp 118 T"
     }
    ]
   },
@@ -1240,6 +1196,22 @@
      "time": "2026-12-23T15:59:21+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261223155417-17-796847/ada-yang-bunuh-diri-karena-pinjaman-online-ini-tindakan-polri-dan-ojk",
      "title": "Ada yang Bunuh Diri karena Pinjaman Online, Ini Tindakan Polri dan OJK"
+    }
+   ]
+  },
+  {
+   "id": "7aaaf4787f74",
+   "title": "Aturan Terbaru Saldo Minimum Bank Mandiri-BRI-BNI, Berlaku 2027",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Nasabah perbankan perlu memahami ketentuan saldo minimum rekening. Setiap bank memiliki batas berbeda. Simak!",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-24T15:40:00+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261224110418-17-797002/aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-berlaku-2027",
+     "title": "Aturan Terbaru Saldo Minimum Bank Mandiri-BRI-BNI, Berlaku 2027"
     }
    ]
   },
@@ -1988,6 +1960,22 @@
      "time": "2026-12-24T14:50:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261224104540-17-796999/bi-checking-sudah-ganti-begini-cara-cek-utang-sendiri-di-internet",
      "title": "BI Checking Sudah Ganti, Begini Cara Cek Utang Sendiri di Internet"
+    }
+   ]
+  },
+  {
+   "id": "76d5875d347d",
+   "title": "MK Batasi Swasta Bebaskan Lahan PSN, Ekonom Ingatkan Risiko Investasi Nikel Rp 118 T",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-24T14:24:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNk9oNF9nYkMyQ0tGZzBtNTdiNWJNczFySXZDcFFMZS1lMmdXd0N0RGlOenNrYVMzbFgxcVcwNm1HX29zOXphVW1LNFQzT1F2eFZBZXFHa1hRelNqdU4taVpFR3pWdkI4RC1BZnYxeF9MeTFLMTJYeUFjTXp0NXg5MnlYcmJsUnRSSFVRdVZZZTllTVdaTjZLZ3cweHYyVHVuVmlrb05icGlSODZ4VlNNZlNoYmxIcWpZNnfSAbMBQVVfeXFMT2NZWGJkaVU1eHRYOWVPMjRBNzdiYkx2bktBcXR0YjZwYkpET0oyeDJFM2NJYVNibEo5RWpXaVFaVmI0QVZQMFlqb1FyNEdWOUxCZkJ1ei1RQlJ0SWJoSVVIZVlYT3pTdjdlLW03b29xZWgzY09zUWtoY2M2a3RTXzhVQndNMG1VUENXTWFmRWEtRTg0Y0N6SXhlWVRuNHN2MDhicXpSRUlrTHlxS0UydmxyVlk?oc=5",
+     "title": "MK Batasi Swasta Bebaskan Lahan PSN, Ekonom Ingatkan Risiko Investasi Nikel Rp 118 T"
     }
    ]
   },
