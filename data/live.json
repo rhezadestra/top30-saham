@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T19:18:07+07:00",
+ "updated": "2026-12-25T19:21:08+07:00",
  "window": {
-  "start": "2026-12-24T19:18:07+07:00",
-  "end": "2026-12-25T19:18:07+07:00",
+  "start": "2026-12-24T19:21:08+07:00",
+  "end": "2026-12-25T19:21:08+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 60
+   "items": 37,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 81
+   "items": 77,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1389,22 +1395,6 @@
      "time": "2026-12-24T21:10:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261224181707-17-797066/10-hal-yang-bikin-orang-miskin-susah-kaya-menurut-warren-buffett",
      "title": "10 Hal yang Bikin Orang Miskin Susah Kaya Menurut Warren Buffett"
-    }
-   ]
-  },
-  {
-   "id": "5fe051339cca",
-   "title": "Saham Jos Boy Thohir, Diam-diam Bisa Naik 37%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-24T19:20:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdERwcGdwN0pHalFZNFFuZm94aVRMYWJMVnIzUElRMUtCcTc5bndpZUQ1V1EyOGpYQzdqWGxUWWVLLUd2LWF0SmhlVTlmUzh2X05zMWQyVzdpNTl0ZVZka01MdDNmaUlZMEo4UkRDRTBmZFBySWNnbnhFNjUtd05iRHB3?oc=5",
-     "title": "Saham Jos Boy Thohir, Diam-diam Bisa Naik 37%"
     }
    ]
   }
