@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T06:22:41+07:00",
+ "updated": "2026-12-26T06:31:42+07:00",
  "window": {
-  "start": "2026-12-25T06:22:41+07:00",
-  "end": "2026-12-26T06:22:41+07:00",
+  "start": "2026-12-25T06:31:42+07:00",
+  "end": "2026-12-26T06:31:42+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 57
+   "items": 53,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 29
+   "items": 24,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -566,22 +572,6 @@
      "time": "2026-12-25T08:11:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMlpONzRlUDFpVWQ4M3dUUWhmT3RoeGpfMUhmWmgtTVp4NU5vRjg5N1ZxeUxLZU52bUo1QU5RbGRjQ0NDZkh5c043dFdlQnRNQlFNN1huRUR6bkpfQ293X01oak51b3NMMDZLS2NtTjJYaDd5T1RQeHN2ZVhkTThpSW10Q05DVWFoVC1ETEFTaTJxOGpwZnJWWVc4NDlCWTBuMFJ4MVFKMGN6MFJCX25lRQ?oc=5",
      "title": "BEI Buka Gembok Saham Waskita (WSKT) Setelah 3 Tahun Suspensi"
-    }
-   ]
-  },
-  {
-   "id": "bbcad3182d9e",
-   "title": "Transaksi Saham di BEI Lesu Jelang Akhir Tahun, Nilai Harian Turun 9,82%",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-25T06:30:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZDh1TEYybXVJc3hlNUlxbjkzYlVvdzdqYm9IUlplTkxqaXh2SkxCNVlKdVpUaGd2S3BTMXBMSWlwelJ1SmVHeU5qSlNzbl9kc0RQeFN5a0lGQ3VULWoyeklsZlZQVi1NLUdpSWdXUHBwdkhyNWxBOHRUS1had1dJNGU3NG8tb0ZXY2lRalhKRGI4Rk00TTdCbER4ZGdtNEpMdS0yQ0FNR3fSAaABQVVfeXFMTW1Gd21nRGQ2cXFGSGlzcllhckc5SEJOM3lOZ292UHVMU3Q1QlNVNURNNFp5RGY2YUpWVEo2YU9MM1BxZURsLW5hWmZmOC1acThNaHA3RXdVdGk2QmhDckkzdVktbDlUcmowbjlSZFBzdkF2ejdKT3paMUhXOUlMUXVJSEdDbGhMck9HYWs3VHNqLWJBVEhtVHctcEJNUkN4UA?oc=5",
-     "title": "Transaksi Saham di BEI Lesu Jelang Akhir Tahun, Nilai Harian Turun 9,82%"
     }
    ]
   },
