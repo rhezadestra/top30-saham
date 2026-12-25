@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T16:54:55+07:00",
+ "updated": "2026-12-25T17:01:37+07:00",
  "window": {
-  "start": "2026-12-24T16:54:55+07:00",
-  "end": "2026-12-25T16:54:55+07:00",
+  "start": "2026-12-24T17:01:37+07:00",
+  "end": "2026-12-25T17:01:37+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 58
+   "items": 43,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 84
+   "items": 82,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -448,28 +454,6 @@
      "time": "2026-12-24T20:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQM3V6UDgtRi1KeVlmaHJfeGVVek1CQjFocEFENW1NM2x0RlpTRHlzM0d1OTFqMzJaamd4bEdkSTIzVHhTZmJGTU9mc0ctRS1JWXN6emRlZmFFam1uQjB5bWZHazdQZGtDQVdWTUNwX0F0ZFdjbnptajMtWURvTFRibFgxOVRLcEFqQlFNLUpGTGV0QUJ5aEN1OUkybkdIOVp6QXAtR0xlenJtRWVORHF2LWxJYVZ2eUh4LXl0QdIBwgFBVV95cUxOQWtQZGIyLWVkLVBCMnVFMlVmNkQzVE9yampqR3dWMnVNRkF3UG11Q3RSTEk3U05HWE5QMGFuS1ltRndJc1h3VEJsY2FmMVJqTzdpaG1hQXJNSkg2QWY5TXlxOVZtNS0xRDdKcHpKakd2Y0ZOVnBIVlVsc0hsalFqREtadkRCaVoxQ2wtUkdTU0Y0bnhoYlRLbnZ5eWdpZzFWTE45RVIwSEFnSURLZm8zU0tCQV9PTEpRbUJRbEJuNWZJdw?oc=5",
      "title": "Berlaku Mulai 1 Januari 2027, Mendag Jelaskan Mekanisme Ekspor 3 Komoditas Lewat DSI"
-    }
-   ]
-  },
-  {
-   "id": "4fee00d07796",
-   "title": "Saham McDonald's Tertinggal dari S&P 500, Ini Prospek Sahamnya di 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Saham McDonald's Tertinggal dari S&P 500, Ini Prospek Sahamnya di 2027 (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T17:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/saham-mcdonalds-tertinggal-dari-sp-500-ini-prospek-sahamnya-di-2027",
-     "title": "Saham McDonald's Tertinggal dari S&P 500, Ini Prospek Sahamnya di 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-24T17:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQnBEYmNGUDEwUTVKdTFvOFFkVy0xajJFNUNkTlJVemhsYjVqY3FfX3lNdW1qb0VTTTF2S3ctWVVXRUQ2MERKc1o1UElVLW9YRlJ2RjFTVFkyVGJ5X3VuUlZBWDFKb1BENmY5dVlOTEJPSWF5Zno2WkRwYUVSQ3NIMW1NZzUtcU9oY0NPZW9oODNqVmFPLV9WYUJSTVJ5WERYLTNyNzhremtnZ9IBrwFBVV95cUxOMjBZemZoNWVrWFRCSnhQeU1DMThGb29WSVd2QmVYMldRV0UzV0MzLXhoZWtUT1E2cmlqUjlyalZPM25qakZ5cXVoVG1rZmVhaXEyaWFycjdQeGRET1R4dUY3WG1wVUY1UUdyZmVMTFE2YVNnTy0wY0FqeWNUamVXcUVhY2RubF9FQXN4bjg0dTZKRXBtUzF1U3BPeGF5SEVFdGZFZGRDM1p5alMybFRV?oc=5",
-     "title": "Saham McDonald's Tertinggal dari S&P 500, Ini Prospek Sahamnya di 2027"
     }
    ]
   },
@@ -867,22 +851,6 @@
      "time": "2026-12-24T20:10:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZ0VYcTh0R2dTS01FS3VzRUVsVEhBYUlLNXdTN2VsZm9haHNPUVdsb2dqRUg2WTlPeWZ6clhaZE8tN1l2NnBHZ3ZVUW1vQkRGb2I2SGpzNkYwaGRUc2M5OHJfdTRLYi1vYkdMSktBYWRRQ3VJekswRjE0NHkxQzd0aUFsb1hxNnFWMHpfQlRDSms5YWoxUnExS3N3NXFUMkR5S1Nhd1JsSDdBWGNTU1RtSDVFNVhNZ0w2djF30gG0AUFVX3lxTFBuNFQ2Um5vVHVwQUJQTGV2OGhEZzFHd2Rqa3UyUHd6M1gteE1ZRzExeEJORjFxTGZCSm96RU1Pdkc1WGVkSGpVT1E5dmxHa0o4NlZockRzaUd0Y01OajVnck1STjlsVFc1SHZFTm5oc04xQWt5aHJ5YS1NTTVJejBLVTdFZW5aSjJCb05xaDJXdXI3ZTlKVEwxb1JkOXRYNWlwSHlSdkpWV1lfR2pYN0VzY1pjZw?oc=5",
      "title": "RUU EBET Ditargetkan Rampung Sebelum Kuartal I-2027, Sewa Jaringan Masih Jadi Bahasan"
-    }
-   ]
-  },
-  {
-   "id": "7b425e08515b",
-   "title": "Sejumlah Saham yang Menyeret Investor ke Pusaran Kerugian",
-   "category": "Kinerja",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-24T17:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQmFfWmc1N0hfeVd1UXZUOGpJQ3JDa1lpT2xsSnllNXN4ek9rZEJFMDA0VGVhSmNyZXZaOEFKazJ4UVZGVk4yMWVpT0dQSFpvTHAyQTY1bncyQXdQekp1Q1l2cDliOXBoekxsaWJNQUtZQThxaVNpYUhMZUFwSS16YWg4N1ltd0R5aExZakJuanVRcmJNaEE?oc=5",
-     "title": "Sejumlah Saham yang Menyeret Investor ke Pusaran Kerugian"
     }
    ]
   },
@@ -1447,22 +1415,6 @@
      "time": "2026-12-24T17:15:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131605/penjualan-toyota-turun-10-bulan-beruntun-dampak-pasar-china",
      "title": "Penjualan Toyota Turun 10 Bulan Beruntun, Dampak Pasar China"
-    }
-   ]
-  },
-  {
-   "id": "2cb9a194e3be",
-   "title": "Cari Utang Sampai ke Negeri China: RI Terbitkan Panda Bond",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Pemerintah Indonesia resmi terbitkan Panda Bond di China, meraup CNY17 miliar untuk APBN.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-24T17:00:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261223205427-17-796954/cari-utang-sampai-ke-negeri-china-ri-terbitkan-panda-bond",
-     "title": "Cari Utang Sampai ke Negeri China: RI Terbitkan Panda Bond"
     }
    ]
   }
