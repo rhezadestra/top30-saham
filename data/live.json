@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T12:58:07+07:00",
+ "updated": "2026-12-25T13:01:08+07:00",
  "window": {
-  "start": "2026-12-24T12:58:07+07:00",
-  "end": "2026-12-25T12:58:07+07:00",
+  "start": "2026-12-24T13:01:08+07:00",
+  "end": "2026-12-25T13:01:08+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 67
+   "items": 56,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 27
+   "items": 20,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -61,7 +67,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 70
+   "items": 71
   },
   "Mikirduit": {
    "via": "rss",
@@ -601,22 +607,6 @@
      "time": "2026-12-24T16:00:33+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261224090133-17-796976/cetak-rekor-terbanyak-ini-daftar-saham-delisting-dari-bei-tahun-2026",
      "title": "Cetak Rekor Terbanyak, Ini Daftar Saham Delisting dari BEI Tahun 2026!"
-    }
-   ]
-  },
-  {
-   "id": "d8a89b104ff1",
-   "title": "Proyeksi Dividen Himbara di Tengah Ancaman Suku Bunga Hawkish",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Sejumlah analis memproyeksikan bank-bank besar (big banks) masih mampu membagikan dividen yang tinggi untuk tahun buku 2026.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-24T13:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131589/proyeksi-dividen-himbara-di-tengah-ancaman-suku-bunga-hawkish",
-     "title": "Proyeksi Dividen Himbara di Tengah Ancaman Suku Bunga Hawkish"
     }
    ]
   },
