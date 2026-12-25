@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T09:12:51+07:00",
+ "updated": "2026-12-25T09:15:51+07:00",
  "window": {
-  "start": "2026-12-24T09:12:51+07:00",
-  "end": "2026-12-25T09:12:51+07:00",
+  "start": "2026-12-24T09:15:51+07:00",
+  "end": "2026-12-25T09:15:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -48,8 +48,11 @@
    "items": 17
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 28,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 85
+   "items": 83
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -68,7 +71,7 @@
    "items": 0
   }
  },
- "prevAt": "2026-12-25T08:15:11+07:00",
+ "prevAt": "2026-12-25T09:15:51+07:00",
  "prevRanks": {
   "08374cb2e185": 1,
   "cb24a2d9b4ff": 2,
@@ -89,82 +92,79 @@
   "9c3f09e8cfc0": 17,
   "d0868d1bf463": 18,
   "4fee00d07796": 19,
-  "2cf01ae903c4": 20,
-  "1598e3dc1afa": 21,
-  "c8ff70ead286": 22,
-  "ae949079ac0d": 23,
-  "92894cab320a": 24,
-  "d8a89b104ff1": 25,
-  "f5413b86df56": 26,
-  "b2efd7293a62": 27,
-  "695430828d18": 28,
-  "a36169209f76": 29,
-  "bbcad3182d9e": 30,
-  "7aaaf4787f74": 31,
-  "43396385a112": 32,
-  "9ad7cce0ab12": 33,
-  "249067fbbce2": 34,
-  "0965b84d3965": 35,
-  "6c01d0118326": 36,
-  "9dbd3a5b949c": 37,
-  "f7391d982eb7": 38,
-  "2d65fc75bfd3": 39,
-  "fcdc7008ebf1": 40,
-  "279be835a991": 41,
-  "7b425e08515b": 42,
-  "05a5d9ed2e83": 43,
-  "a2cabf90e9a1": 44,
-  "899341506c96": 45,
-  "0be297843970": 46,
-  "f4f1c14b98e2": 47,
-  "5d63e1ed4b35": 48,
-  "44fb57cb2831": 49,
-  "bef9fa6650c3": 50,
-  "33242d4fad81": 51,
-  "6cf144d5c86c": 52,
-  "c4adb3af78c4": 53,
-  "88078dd18928": 54,
-  "adcca81b0e37": 55,
-  "dcf59983134e": 56,
-  "f59cb5ce64b3": 57,
-  "5db5434bb799": 58,
-  "a9f4ce302e01": 59,
-  "5005b68177f7": 60,
-  "f4ce2177eb91": 61,
-  "e7a36d015d68": 62,
-  "0234bca9d44c": 63,
-  "f3bd1865fffa": 64,
-  "f1466c6df5be": 65,
-  "c35fcafcc753": 66,
-  "5fe051339cca": 67,
-  "0fbfbd8f214e": 68,
-  "83272ee8e758": 69,
-  "0879cfc986ac": 70,
-  "e873b65c0a93": 71,
-  "ff301f1e4f85": 72,
-  "eef48f5eb1cb": 73,
-  "58da5670eb8a": 74,
-  "2cb9a194e3be": 75,
-  "f8dfd802e3f4": 76,
-  "3e09db7fb499": 77,
-  "013c40dda8d4": 78,
-  "3c22e9cddeed": 79,
-  "b3d606951ee5": 80,
-  "70761c837fc7": 81,
-  "fa2d9908cd78": 82,
-  "21a0cc9faf24": 83,
-  "b0c41900d8f8": 84,
-  "76d5875d347d": 85,
-  "9d3fbdd591ad": 86,
-  "991e8650d84d": 87,
-  "77bad6cba720": 88,
-  "3f710ed26c6e": 89,
-  "7ed80613a192": 90,
-  "8313d6c8f497": 91,
-  "d2e1ce7c494e": 92,
-  "c97a934390d4": 93,
-  "e473c27d8f05": 94,
-  "5033a16fada2": 95
+  "1598e3dc1afa": 20,
+  "c8ff70ead286": 21,
+  "ae949079ac0d": 22,
+  "92894cab320a": 23,
+  "d8a89b104ff1": 24,
+  "f5413b86df56": 25,
+  "9fd1d1bcc79c": 26,
+  "a89a5cf102f5": 27,
+  "bbcad3182d9e": 28,
+  "7aaaf4787f74": 29,
+  "43396385a112": 30,
+  "9ad7cce0ab12": 31,
+  "249067fbbce2": 32,
+  "0965b84d3965": 33,
+  "ebd31fdec788": 34,
+  "6be64bc627a2": 35,
+  "9dbd3a5b949c": 36,
+  "f7391d982eb7": 37,
+  "2d65fc75bfd3": 38,
+  "fcdc7008ebf1": 39,
+  "279be835a991": 40,
+  "7b425e08515b": 41,
+  "05a5d9ed2e83": 42,
+  "a2cabf90e9a1": 43,
+  "899341506c96": 44,
+  "0be297843970": 45,
+  "f4f1c14b98e2": 46,
+  "5d63e1ed4b35": 47,
+  "44fb57cb2831": 48,
+  "bef9fa6650c3": 49,
+  "33242d4fad81": 50,
+  "6cf144d5c86c": 51,
+  "c4adb3af78c4": 52,
+  "1dcac8fd5aa8": 53,
+  "7b5405cdb246": 54,
+  "5db5434bb799": 55,
+  "a9f4ce302e01": 56,
+  "5005b68177f7": 57,
+  "f4ce2177eb91": 58,
+  "e7a36d015d68": 59,
+  "0234bca9d44c": 60,
+  "f3bd1865fffa": 61,
+  "f1466c6df5be": 62,
+  "c35fcafcc753": 63,
+  "5fe051339cca": 64,
+  "0fbfbd8f214e": 65,
+  "83272ee8e758": 66,
+  "0879cfc986ac": 67,
+  "e873b65c0a93": 68,
+  "ff301f1e4f85": 69,
+  "eef48f5eb1cb": 70,
+  "58da5670eb8a": 71,
+  "2cb9a194e3be": 72,
+  "f8dfd802e3f4": 73,
+  "3e09db7fb499": 74,
+  "013c40dda8d4": 75,
+  "3c22e9cddeed": 76,
+  "b3d606951ee5": 77,
+  "70761c837fc7": 78,
+  "fa2d9908cd78": 79,
+  "21a0cc9faf24": 80,
+  "b0c41900d8f8": 81,
+  "76d5875d347d": 82,
+  "9d3fbdd591ad": 83,
+  "991e8650d84d": 84,
+  "c0b4d68047cc": 85,
+  "77bad6cba720": 86,
+  "3f710ed26c6e": 87,
+  "7ed80613a192": 88,
+  "8313d6c8f497": 89,
+  "d2e1ce7c494e": 90,
+  "c97a934390d4": 91,
+  "e473c27d8f05": 92
  },
  "topics": [
   {
@@ -358,6 +358,30 @@
      "time": "2026-12-24T09:40:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdHppbUd3RDVfOHlZcm9URzBKYkNHUEZDVDlJUHNsZTBDOWxWZWRHbTBmcnk1SzR5OEh3ZEwwQkVOMFFTWEhpWFNQY0NIUElNQTVfaFJkLTRDWFhzeWU0Z2V1YTFDejB2a183Z3dlUFJ1em43OUZEX0dnN2RGOUR4X25Zc2xKU3E4ZkhtZWxSOGhoYXZsNkVUNlcwSDdGa3p1TjNF0gGoAUFVX3lxTE9jT05URUJBRnZHREI1QkVWa1AwMUhJRGF4YVF2LTBSTi1BenMyejY3TVM3NkFhTHJvQnBZb3RFM3VoMnJIQ2pqYlJJRHFHdFhpOC1kOFdHZEhtUmNWRU94NVg3eGtFMk5RRTRHRjlUVE5hR05kQzRaeHhTOEFNTm9WSlpyNE9PR1phc0Z4cThONDh4Smw4SS1pZGZmUGNhN2tQdFZOWm9hbw?oc=5",
      "title": "10 Saham Paling Tertekan Sepekan, FILM Catat Penurunan Terdalam"
+    }
+   ]
+  },
+  {
+   "id": "c8ff70ead286",
+   "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BUVA"
+   ],
+   "summary": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T07:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/emiten-happy-hapsoro-buva-injeksi-modal-rp5-miliar-ke-anak-usaha",
+     "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T07:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRzVQSVE5WFVyWVhvaUdHNmRqYjRtTzZyUHpUX0Q2a1BMbExsdmYzZzJrZmZlOWg4bTdQelhUOFF6Z2RKel8waU1pTkNEWXJHaEhaR0kzaFE4cGZoT0tfamVBeGpUdFdRcUZKTDdsTE5XZlRzSWpJNUlPSWxLelJ6dUlPSTVfNjU0U211UWgzU2FsUFYwRV9KNGdMTURtWW1BTkdmSklia0vSAasBQVVfeXFMTXhNZ0lFWVpMdm9yRlVON2wzREpJY2xZeDRhRXFzZFhNYU5kMHVkNDJlSDlsdmFYX0ltSFNiVi1pU0ZTbld3YnRIZmkyM2hlVDlKeUg3VmlTUmpHeFpTaU9selEwM1FQZjBwWm5fYWd5WXFGUmQtSW5MSFhyTlRSWUlHb3RSbG1UWWZPNFBJMXR3S0h1aFpOOXFGcHV0QXByRFBJUDNUTEdjNnI0?oc=5",
+     "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha"
     }
    ]
   },
@@ -652,24 +676,6 @@
      "time": "2026-12-24T10:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131580/b50-tahun-depan-butuh-tambahan-4-juta-ton-cpo-rp40-t-disiapkan",
      "title": "B50 Tahun Depan Butuh Tambahan 4 Juta Ton CPO, Rp40 T Disiapkan"
-    }
-   ]
-  },
-  {
-   "id": "c8ff70ead286",
-   "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUVA"
-   ],
-   "summary": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-25T07:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/emiten-happy-hapsoro-buva-injeksi-modal-rp5-miliar-ke-anak-usaha",
-     "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha"
     }
    ]
   },
@@ -1242,6 +1248,22 @@
      "time": "2026-12-25T06:48:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQSkZCY18xN0kxWFdrVkxnV0lMNlk0WTJybnI5Wi10ZUFxMl9fQi1JWTJOb3hDbTRrRGpWc21fWG1iTzl6cmdSM0xoaXFjbzU0VTA5c1pRN1lpZy1BMzFqQVhiTGJORE85NS1jNVQyYUZIdnZPd2o4V0NPSk1EYzlMckZFMUJZWjk1OVVfc0VXbzVRUDdPU2M5ZWtuYw?oc=5",
      "title": "Harga Batu Bara Terbelah, Pasar Asia Dibayangi Masalah Pasokan"
+    }
+   ]
+  },
+  {
+   "id": "1e4bc637bced",
+   "title": "Sambut Natal, Wall Street Ditutup Melejit Berkat Kenaikan Saham Berkapitalisasi Jumbo",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T06:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU0lscVlJaTE2eEd1dXNvSzZuR01sVUZNNVpGNFFtdmtJdWZ1RzR0WmZtcmVKd0dYazhRSG80NlBBMUJZMzZ1SExvb0duSndJa2x4UjdqUzJkOUI3S1VXLVZxei1wTUJDLVNSOXU4dERlRzVEcUwyTXZjd2tiX3FlOWhBQ0pHRS1pWU5yeVN0X0pIVUJjd1RaWllDUEFQOTBGWXBpVm1xSDJObkVENkI2V213SF9GR1RhOFd4M19rSHnSAcYBQVVfeXFMUGVVM0t4eEhLMlQtekdJOWhRQjg5WWNLT2hUWnpPUDMxTVdzNmlCVlJRVzhhM1RVMTZOMnV2SUFoZ0I0bWNmWExYc0JRcDFDNUE3bUxIcUJUNEVraTQ2WnJPSUwwUWJtbWlvMXhtUTZwTXRMTDJIaGdTUHlWVGYwS29SVTVrTi0yRUl1U0FJV1ZpSGRYY2xOVzBGWV9VMkVEdmJpWVN1N3U3TENuUjEwZk5SSHU3X2FiUEhBX1pWNG9qN2ZDaGlR?oc=5",
+     "title": "Sambut Natal, Wall Street Ditutup Melejit Berkat Kenaikan Saham Berkapitalisasi Jumbo"
     }
    ]
   },
@@ -1820,22 +1842,6 @@
      "time": "2026-12-24T10:06:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaVI3QUNpLTc0Y3JGaVZVeTRHUVAwYWFTQUNNc3d6akk1bTV2bF81Wkp2bi1IeW82ZjdaVHBnMTNjeDFYOGQ0ckhubjBzOUJZLVpqVHkycmhQTzF4OWpYYl90bkpBVUM3SFhxMXJjbDNHOGwxYXNXcXlxMUlYSFNMb1BRcUxMTmpWcTVpdHcyZVpOdmFxUjk1WkplNU5UMnBiWVYyd3dXY0NtdE83S2NaZFBWOFBJbEtBRHRpMHQwQQ?oc=5",
      "title": "BP Tapera Berpeluang Putus Kerja Sama dengan Bank Penyalur KPR Subsidi"
-    }
-   ]
-  },
-  {
-   "id": "e473c27d8f05",
-   "title": "Bursa Asia Menguat Berkat Saham Teknologi dan Gencatan Dagang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Saham-saham di Bursa Asia menguat karena lonjakan saham teknologi AS dan perpanjangan gencatan perdagangan AS-China.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-24T09:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131576/bursa-asia-menguat-berkat-saham-teknologi-dan-gencatan-dagang",
-     "title": "Bursa Asia Menguat Berkat Saham Teknologi dan Gencatan Dagang"
     }
    ]
   }
