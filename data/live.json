@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T17:16:38+07:00",
+ "updated": "2026-12-25T17:31:37+07:00",
  "window": {
-  "start": "2026-12-24T17:16:38+07:00",
-  "end": "2026-12-25T17:16:38+07:00",
+  "start": "2026-12-24T17:31:37+07:00",
+  "end": "2026-12-25T17:31:37+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 59
+   "items": 47,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +56,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 30
+   "items": 24,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 85
+   "items": 83
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 79
+   "items": 81
   },
   "Mikirduit": {
    "via": "rss",
@@ -845,6 +851,22 @@
      "time": "2026-12-24T20:10:55+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZ0VYcTh0R2dTS01FS3VzRUVsVEhBYUlLNXdTN2VsZm9haHNPUVdsb2dqRUg2WTlPeWZ6clhaZE8tN1l2NnBHZ3ZVUW1vQkRGb2I2SGpzNkYwaGRUc2M5OHJfdTRLYi1vYkdMSktBYWRRQ3VJekswRjE0NHkxQzd0aUFsb1hxNnFWMHpfQlRDSms5YWoxUnExS3N3NXFUMkR5S1Nhd1JsSDdBWGNTU1RtSDVFNVhNZ0w2djF30gG0AUFVX3lxTFBuNFQ2Um5vVHVwQUJQTGV2OGhEZzFHd2Rqa3UyUHd6M1gteE1ZRzExeEJORjFxTGZCSm96RU1Pdkc1WGVkSGpVT1E5dmxHa0o4NlZockRzaUd0Y01OajVnck1STjlsVFc1SHZFTm5oc04xQWt5aHJ5YS1NTTVJejBLVTdFZW5aSjJCb05xaDJXdXI3ZTlKVEwxb1JkOXRYNWlwSHlSdkpWV1lfR2pYN0VzY1pjZw?oc=5",
      "title": "RUU EBET Ditargetkan Rampung Sebelum Kuartal I-2027, Sewa Jaringan Masih Jadi Bahasan"
+    }
+   ]
+  },
+  {
+   "id": "5144dfdb1fef",
+   "title": "Trump Berencana Teken UU Pembatasan Ekspor Cip",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Trump Menyatakan Akan Menandatangani Undang-Undang Pengendalian Ekspor Cip",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-25T17:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131647/trump-berencana-teken-uu-pembatasan-ekspor-cip",
+     "title": "Trump Berencana Teken UU Pembatasan Ekspor Cip"
     }
    ]
   },
