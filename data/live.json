@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T18:14:22+07:00",
+ "updated": "2026-12-25T18:23:23+07:00",
  "window": {
-  "start": "2026-12-24T18:14:22+07:00",
-  "end": "2026-12-25T18:14:22+07:00",
+  "start": "2026-12-24T18:23:23+07:00",
+  "end": "2026-12-25T18:23:23+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 65
+   "items": 64
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 25
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 16,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 84
+   "items": 83
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -178,6 +181,36 @@
    ]
   },
   {
+   "id": "0683b45ce768",
+   "title": "SMGR Lebur 12 Anak Usaha, Perkuat Bisnis Beton dan Distribusi",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SMGR"
+   ],
+   "summary": "SIG merampingkan struktur bisnis dengan menggabungkan 12 anak perusahaan ke dalam dua klaster usaha, yakni Anak Usaha Beton & Anak Usaha Distribusi. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-25T14:47:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNEFHbkIyTmcyTEtYSmhDb3JnZzVaQ3hxVFdVX24zSEQzSGJjemhFRmQ1MmVINW43Nm13QmFrSmFEMXNPUFBOSTBXWUNIQUZZZ05SR1NpVkp1YnFhRGVONHF1RDdadkFSZ0plQkppWjlCaWdFemhjTFIwb2NOU3ZHbVBfRXNCWUQwdEtBaUMydzM3eHJwbE5RenlJeHMtMFhEN09za1VIWmNhSDNBcXVLYnl3?oc=5",
+     "title": "SMGR Lebur 12 Anak Usaha, Perkuat Bisnis Beton dan Distribusi"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T16:10:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/sig-smgr-merger-12-anak-usaha-ke-dalam-dua-klaster-bisnis",
+     "title": "SIG (SMGR) Merger 12 Anak Usaha ke Dalam Dua Klaster Bisnis"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T16:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNd2RtUEtlVlFfdmFSQVJQak92WWVrU1lveUgwZ3JIbU9jU1pLcWFHQTIwaFh0WGdLMmgtSVVhejN2ZVcxZ09PUEdyWm9ZMHVXdXJYNGp2N2R5UUduOWZjTW1aMVlSSXVMdFpLWkhWTjVBTERuSzdzU3RGUVVpV1NJdTl1b0puZnhtOGRrejdDc2VXQU9kVFJ6S0R3WXrSAaIBQVVfeXFMTXJlQ3Z1Z2NhQ0ViWWtWcTVGOVR4SnlvYVJnbkpWMHRYaDJSdmljRFFOaVFpT21JTDBmbnF1Z3ktNVAtanI3ZkRwTTdfdTF5VjQtc3ZGVDUwWVYyYkxvY0pNU1B6bTJ6UDFFTWhIRWMwZm01bXE3ZWg0Nk5xSEZkUjRRVkxqYW92TVpSb3h5cWxNTE1RYi04bjlVenlDY3JQeWdn?oc=5",
+     "title": "SIG (SMGR) Merger 12 Anak Usaha ke Dalam Dua Klaster Bisnis"
+    }
+   ]
+  },
+  {
    "id": "2809b6278f55",
    "title": "PLN Gandeng Bank Tanah Siapkan Lahan Proyek PLTS 100 GWp",
    "category": "Makro",
@@ -202,30 +235,6 @@
      "time": "2026-12-25T11:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR0djRkx6TXp1TDZmcGZ6VzZUYlU3TVJuQ2NrT0xHSVJ6SVFZT29kWFlVajNJNHhFbkotdXhyZzdpRGppWTJsNXdIZmJXZlJmVkUwZ0tERHNjUmFrMzA3TUw1djJHRTFHdlFPNXRFeklwZXllMHJVMVg3TWhncVpGME1RM1FLRzFVaGNJMzF6UGZVQllTbG80NWg4b1BNd2pQa2VvS1M4a1huVFdlbFHSAbMBQVVfeXFMUFZIMXNHVm5rQ2gzOFNFdHN1Vzh6MUNjcVI4TFJwbGdweUdNb2FWMC0xUjB1Tk5ReEtkOWlwdTZqMmRvaml0X3hzXzBFZ3JncjVaLWN2THNJLWlSbFNCUmJ5S2YyZmdkcEV2WTkwOTd4d1FjS0IyUDZCUFJCelFPWkxmbDZpZC13cVZ6bWlpMGw4d3VFbElrLUdMMVBCVklseVlmVHBoZE5RUHRLNmxJSUwxdWc?oc=5",
      "title": "PLN Gandeng Bank Tanah Cari Lahan untuk Proyek Pengembangan PLTS 100 GWp"
-    }
-   ]
-  },
-  {
-   "id": "0683b45ce768",
-   "title": "SMGR Lebur 12 Anak Usaha, Perkuat Bisnis Beton dan Distribusi",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMGR"
-   ],
-   "summary": "SIG merampingkan struktur bisnis dengan menggabungkan 12 anak perusahaan ke dalam dua klaster usaha, yakni Anak Usaha Beton & Anak Usaha Distribusi. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-25T14:47:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNEFHbkIyTmcyTEtYSmhDb3JnZzVaQ3hxVFdVX24zSEQzSGJjemhFRmQ1MmVINW43Nm13QmFrSmFEMXNPUFBOSTBXWUNIQUZZZ05SR1NpVkp1YnFhRGVONHF1RDdadkFSZ0plQkppWjlCaWdFemhjTFIwb2NOU3ZHbVBfRXNCWUQwdEtBaUMydzM3eHJwbE5RenlJeHMtMFhEN09za1VIWmNhSDNBcXVLYnl3?oc=5",
-     "title": "SMGR Lebur 12 Anak Usaha, Perkuat Bisnis Beton dan Distribusi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-25T16:10:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/sig-smgr-merger-12-anak-usaha-ke-dalam-dua-klaster-bisnis",
-     "title": "SIG (SMGR) Merger 12 Anak Usaha ke Dalam Dua Klaster Bisnis"
     }
    ]
   },
@@ -372,6 +381,28 @@
      "time": "2026-12-24T20:03:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ0ZHbkJXRUtXcVNBdmY1aVBmQjgzSU1QRlVWd2FXSzFBelN5bnhVOE9YVHF0M3gtOHpkVk9ScGhQLWRtV0F2YWlOaTZnRXpMX2l0el9GVDBra2hMRkRYRGpUZi1Nd2FGR0hzMi04cWdPX2dYX2E3VVpDWTh5ODlZWWJodWFlZ2lPaS1IaHhGa0VOd3dISTBNLUNvT29IaWdseXVJ0gGoAUFVX3lxTE9PaGJjZVlxTTBnaDBweW1lZzJYLXpOYzFmX0s0T0pnTGIwd3VvS3lZVjVGUHhWUjlUcW02dVhkbXk0TFlLYzdNMmNlMXhPaC1yRHBvdEZPTVNETnJxQ0FObFhvUnRrR3JWV0pLbGotZlREZkk0bV9SZ0lPMERURkRhaUZDXzBxVmNfZEhpbnhQVV9xNkJQakJ2M3FYTUNZVkd3VWE2RWpxYQ?oc=5",
      "title": "Anak Usaha Garuda (GIAA) Gabungkan Bisnis Travel hingga Logistik"
+    }
+   ]
+  },
+  {
+   "id": "e37b0ae337a3",
+   "title": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T16:04:00+07:00",
+     "url": "https://www.idxchannel.com/economics/suahasil-atur-ulang-tarif-angkutan-perkotaan-bts-di-lima-kota-cek-rinciannya",
+     "title": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T16:04:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMGFPY0RidmlmQjJIaTRHZ003c3VRZ0ttRWtEU1ZnSlRFV3ZGdWZ6dktfd1pFdjR1c3VIa0pHbWNwSkM0Y1BUNTZpS0NOcU9zVGhlWEs3VU1vaFNJVUc1YW5fUnhIZC1CY19lcnFPcU5NOGtIWnZXZXdMandqNVRTNzk0aGlLSHZ3TjQ0V3E4bk1NRkFZcWhlenB0VWN2Qk1zb2ljWGJaVUwwcUNqM0lHLTh3d1p5QdIBuAFBVV95cUxPcUNVV1JXVHloVVY3a015VWVQbWFwalYtSldSVU9SZUhWMlBtLThOTTJvYl9tY0lTLXExcVUteDBzZmp3bE00RlpGTWs3Yk05eUlVZnBCWlpkakhySlhaNk5YcWoxZTZiQnQ5T0FaWTJvUE95OWF4RFl0UzJIT0N3NzFRTjZaQXBWcERsbFVzWEREaFlnUDYzMC1rSnpTVVJQbjAxQnhQVWd2YWhCa24xdTZBbEhkYUcy?oc=5",
+     "title": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya"
     }
    ]
   },
@@ -588,6 +619,26 @@
      "time": "2026-12-25T06:30:45+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZDh1TEYybXVJc3hlNUlxbjkzYlVvdzdqYm9IUlplTkxqaXh2SkxCNVlKdVpUaGd2S3BTMXBMSWlwelJ1SmVHeU5qSlNzbl9kc0RQeFN5a0lGQ3VULWoyeklsZlZQVi1NLUdpSWdXUHBwdkhyNWxBOHRUS1had1dJNGU3NG8tb0ZXY2lRalhKRGI4Rk00TTdCbER4ZGdtNEpMdS0yQ0FNR3fSAaABQVVfeXFMTW1Gd21nRGQ2cXFGSGlzcllhckc5SEJOM3lOZ292UHVMU3Q1QlNVNURNNFp5RGY2YUpWVEo2YU9MM1BxZURsLW5hWmZmOC1acThNaHA3RXdVdGk2QmhDckkzdVktbDlUcmowbjlSZFBzdkF2ejdKT3paMUhXOUlMUXVJSEdDbGhMck9HYWs3VHNqLWJBVEhtVHctcEJNUkN4UA?oc=5",
      "title": "Transaksi Saham di BEI Lesu Jelang Akhir Tahun, Nilai Harian Turun 9,82%"
+    }
+   ]
+  },
+  {
+   "id": "8e8c4d382ab8",
+   "title": "Barisan Saham Paling Aktif Ditransaksikan Sepekan Sebelum Libur Natal: BBRI, RATU, hingga PTRO",
+   "category": "Kinerja",
+   "tickers": [
+    "BBRI",
+    "RATU",
+    "PTRO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-25T15:57:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPendZdUViSHk2NUNncnpEcTh4MmlNNVh1bWxSeEdacEluYndxcWxJMVRrN2ZCcXNxQVFfYTFTdFB2SnBLRTNFRk1sNFdjUEpMUUFCeWQzb0tqVi1YNTdWaHU0eUtvNEVrTXF0QlQxUG14SXdVRThQdVV2RDNVQ1l3aXFqekYyTGdLYkRHdlE0T2tRV3puajB6ZzlTTW8yUmdfTU52ZHExUlA1Y1JLQzNUcU40RExHMUtKV0M1bTMtbTNwSnlBMkhVTFJn0gHPAUFVX3lxTE9sVnZPeGlPSVdpanlmVnJyc0h3NnZPSk9zMmpaaFQtQWtrVmQ5TVpCdFlobHh2cjh1aTM1TzNPVmxJR3FKMktLajgybWJkVVdFTnlsaWsxckZyc3l2bDZ3VG4tWlo2NjZCbzdJOERnWlB1cGhhbDE2OEV6SXNuZmVQbE1McEhUc0pELU1Ebmh2S2dtYUhHSVVsNmxoVE9qdXN3OGFMUnJDN3VqS2ZPZVo3bUZMWXJWZ3RVei1ObmZuTDZjTzB6N3RmOE1JRmpSUQ?oc=5",
+     "title": "Barisan Saham Paling Aktif Ditransaksikan Sepekan Sebelum Libur Natal: BBRI, RATU, hingga PTRO"
     }
    ]
   },
@@ -915,22 +966,6 @@
      "time": "2026-12-25T16:38:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNd2x4Z3J2TkJSNG5FTVpFZkJSeWI0VVFiSUpBSWk1ZDJscERNRkN2elBnRmVSa2VtZ2hwN20wYUZpRlZFakpkTWJQakpXVmZrZDY5V1Awclp1T3JtMDJvQV94bGlQTTE4OGZNR1RBMjVOWXZZVDZDSmtvUHdYcFVHSGhOVjExc19WcU1kbjZrX2o0a2M?oc=5",
      "title": "Duet Saham Murah Grup Salim di Pusaran Arus Dana Global"
-    }
-   ]
-  },
-  {
-   "id": "e37b0ae337a3",
-   "title": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-25T16:04:00+07:00",
-     "url": "https://www.idxchannel.com/economics/suahasil-atur-ulang-tarif-angkutan-perkotaan-bts-di-lima-kota-cek-rinciannya",
-     "title": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya"
     }
    ]
   },
