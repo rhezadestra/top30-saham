@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-25T16:36:56+07:00",
+ "updated": "2026-12-25T16:42:56+07:00",
  "window": {
-  "start": "2026-12-24T16:36:56+07:00",
-  "end": "2026-12-25T16:36:56+07:00",
+  "start": "2026-12-24T16:42:56+07:00",
+  "end": "2026-12-25T16:42:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 57
+   "items": 60
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 31
+   "items": 30
   },
   "Investor.id": {
    "via": "google",
-   "items": 82
+   "items": 83,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 78
+   "items": 79
   },
   "Mikirduit": {
    "via": "rss",
@@ -893,6 +896,22 @@
    ]
   },
   {
+   "id": "682b62f57c49",
+   "title": "Duet Saham Murah Grup Salim di Pusaran Arus Dana Global",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-25T16:38:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNd2x4Z3J2TkJSNG5FTVpFZkJSeWI0VVFiSUpBSWk1ZDJscERNRkN2elBnRmVSa2VtZ2hwN20wYUZpRlZFakpkTWJQakpXVmZrZDY5V1Awclp1T3JtMDJvQV94bGlQTTE4OGZNR1RBMjVOWXZZVDZDSmtvUHdYcFVHSGhOVjExc19WcU1kbjZrX2o0a2M?oc=5",
+     "title": "Duet Saham Murah Grup Salim di Pusaran Arus Dana Global"
+    }
+   ]
+  },
+  {
    "id": "e37b0ae337a3",
    "title": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya",
    "category": "Makro",
@@ -1453,22 +1472,6 @@
      "time": "2026-12-24T17:00:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261223205427-17-796954/cari-utang-sampai-ke-negeri-china-ri-terbitkan-panda-bond",
      "title": "Cari Utang Sampai ke Negeri China: RI Terbitkan Panda Bond"
-    }
-   ]
-  },
-  {
-   "id": "f8dfd802e3f4",
-   "title": "Ekspor Sawit ke Uni Eropa Bebas Pungutan Lewat IEU-CEPA, Ini Kuotanya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-24T16:40:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNalg0NkFPdmhpMXNyWml0Y2ZQeEtSSkdLMC16VUMzMmRlcEtNd3pCYzNuX3ptd1V2VnRpMnBydHhYT0lwT1VaTmVpYUlsOTh2aHFJcWdkZlgzNWV5YUtkdzQwMDR3ajlmYWRGUU9sMU5IcWhrU2toVGpTUThJbHdCUm9wQkRMZmFtdlRwTXFreTl6Uk4xMkd2eUZHX0ZUY0ljM0xIbHFpc3BMUmJKX3NNTWh6SS00RTZqdzNUOQ?oc=5",
-     "title": "Ekspor Sawit ke Uni Eropa Bebas Pungutan Lewat IEU-CEPA, Ini Kuotanya"
     }
    ]
   }
