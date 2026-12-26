@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T20:34:13+07:00",
+ "updated": "2026-12-26T20:40:13+07:00",
  "window": {
-  "start": "2026-12-25T20:34:13+07:00",
-  "end": "2026-12-26T20:34:13+07:00",
+  "start": "2026-12-25T20:40:13+07:00",
+  "end": "2026-12-26T20:40:13+07:00",
   "hours": 24
  },
  "target": 30,
@@ -57,14 +57,14 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 53
+   "items": 52,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
-   "via": "google",
-   "items": 20,
-   "errors": [
-    "rss: HTTPError HTTP Error 502: Bad Gateway"
-   ]
+   "via": "rss",
+   "items": 57
   },
   "Mikirduit": {
    "via": "rss",
@@ -205,36 +205,6 @@
    ]
   },
   {
-   "id": "64b25ac053bf",
-   "title": "Penjualan Toyota Anjlok 7,8%, Tergilas Pasar Mobil EV China",
-   "category": "Kinerja",
-   "tickers": [
-    "ASII"
-   ],
-   "summary": "Penjualan global Toyota turun 7,8% pada November 2026, tertekan oleh dominasi kendaraan listrik di China. Toyota rencanakan pabrik EV Lexus di Shanghai.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-25T20:40:08+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261225161422-17-797219/penjualan-toyota-anjlok-78-tergilas-pasar-mobil-ev-china",
-     "title": "Penjualan Toyota Anjlok 7,8%, Tergilas Pasar Mobil EV China"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-26T11:13:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/penjualan-mobil-astra-belum-sekencang-pasar-bagaimana-prospek-asii-pada-2027",
-     "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-26T11:13:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTTZmM29idzdRUmZOU09LNTdoLWJLbTBYbTFDUEh6a0NGS1FPVlVpOFR1R1QtelJCSDdIUWRITHlJUXJ0eTdkYVVYRXlZU3VTV05kWGRFTXNtVFdrY0Z3a0cwX21WWEd5b3VBT1RJeFRwQ3NVMjRxTnZSclpjd1NGRGZLNldzTTZCZVdad1Fhel9GaW8xV0FqLWh2S1RWMlYtRDZfY0lSQWxGLUxBMzUzQVlBeFZGQdIBuwFBVV95cUxOVWh2TDZqVlg5QkZpdVQ2R1l6V1VNYk56eC04ckItRE56ZndjbDRZcFgtNkcwSl90eXJrN0dYVUpNNTRZT1dvM1prZVhlRUlIT19rOWhGb21ZTEFHY0cwRjZGXzVhLVlhLUZGMjdWN0dNOFVzVW9YNUxCT1NkVGJ0VXE0cGZ2WGpvNUljTGluZVdBaDczOWtoTU0xdU1rcHFvYTVYUVJSRmo1VDQ5TlhJNjFsMnFmLUxKZ1c4?oc=5",
-     "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?"
-    }
-   ]
-  },
-  {
    "id": "af892505407f",
    "title": "Brigit Biofarmaka (OBAT) Lepas 51% Saham Anak Usaha",
    "category": "Aksi korporasi",
@@ -325,6 +295,30 @@
      "time": "2026-12-26T09:01:07+07:00",
      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1iUzQ5VXJOWFlJR0ljZTh3RHNURXdYQWtVamliVjBfb1JEdWFxQlZTRVBRUmpNQ3hmcU9uZlBYdHdVT0UycDVHT1FhS3pwdDdLNlR1SjZuMzh5Y25JYWV1X2VqV3RLWmxBSlE?oc=5",
      "title": "Tripar Multivision Plus (RAAM) Ekspansi Jaringan Bioskop"
+    }
+   ]
+  },
+  {
+   "id": "3c6f5f0c7aad",
+   "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?",
+   "category": "Kinerja",
+   "tickers": [
+    "ASII"
+   ],
+   "summary": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027? (Foto: Astra)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-26T11:13:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/penjualan-mobil-astra-belum-sekencang-pasar-bagaimana-prospek-asii-pada-2027",
+     "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-26T11:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTTZmM29idzdRUmZOU09LNTdoLWJLbTBYbTFDUEh6a0NGS1FPVlVpOFR1R1QtelJCSDdIUWRITHlJUXJ0eTdkYVVYRXlZU3VTV05kWGRFTXNtVFdrY0Z3a0cwX21WWEd5b3VBT1RJeFRwQ3NVMjRxTnZSclpjd1NGRGZLNldzTTZCZVdad1Fhel9GaW8xV0FqLWh2S1RWMlYtRDZfY0lSQWxGLUxBMzUzQVlBeFZGQdIBuwFBVV95cUxOVWh2TDZqVlg5QkZpdVQ2R1l6V1VNYk56eC04ckItRE56ZndjbDRZcFgtNkcwSl90eXJrN0dYVUpNNTRZT1dvM1prZVhlRUlIT19rOWhGb21ZTEFHY0cwRjZGXzVhLVlhLUZGMjdWN0dNOFVzVW9YNUxCT1NkVGJ0VXE0cGZ2WGpvNUljTGluZVdBaDczOWtoTU0xdU1rcHFvYTVYUVJSRmo1VDQ5TlhJNjFsMnFmLUxKZ1c4?oc=5",
+     "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?"
     }
    ]
   },
