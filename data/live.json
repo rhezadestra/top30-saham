@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T18:08:05+07:00",
+ "updated": "2026-12-26T18:11:05+07:00",
  "window": {
-  "start": "2026-12-25T18:08:05+07:00",
-  "end": "2026-12-26T18:08:05+07:00",
+  "start": "2026-12-25T18:11:05+07:00",
+  "end": "2026-12-26T18:11:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 41
+   "items": 38,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 21
+   "items": 12,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -1264,22 +1270,6 @@
      "time": "2026-12-25T19:27:47+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVlZsa2NlMU5TVGVWR0dsTmxKYzR2SEY2bWpWVVpqRE41VTV1aFQyc0Z2clh6U2tQQVRWaWxuMThNbXVBNGZJQkdnWUkxS0pxdi15LThuSW9iWWg0Y0VuRE9KQmhzcndKdktTWnh0QTJTQjU0TGdITXNzaGUxUzRtVkRodDRPMEhoMVR2b1F0aDZQNjZfcXcwOTdlb2xyYmpIUERzaUxjcGY1SG5LNE96UUJzdFA?oc=5",
      "title": "Biaya Ekspor NADI Dipersoalkan, IMEF Usul Pemerintah yang Bayar"
-    }
-   ]
-  },
-  {
-   "id": "992fe50ad2d4",
-   "title": "BI Siapkan Kemudahan Beli Valas Buat Eksportir, Berlaku Februari 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "BI siapkan fasilitas pembelian kembali valas tanpa dokumen untuk eksportir terpilih. Ini untuk stabilisasi nilai tukar rupiah dan mendorong penjualan valas.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-25T18:10:49+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261225145149-17-797197/bi-siapkan-kemudahan-beli-valas-buat-eksportir-berlaku-februari-2027",
-     "title": "BI Siapkan Kemudahan Beli Valas Buat Eksportir, Berlaku Februari 2027"
     }
    ]
   }
