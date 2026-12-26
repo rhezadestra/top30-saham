@@ -13939,9 +13939,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   }
 
   // ---------- Tombol Update (hanya di kartu Claude) ----------
-  // Memicu tugas "cuitan X cepat": hanya cuitan hari ini dan kemarin, digabung dengan yang tersimpan. Tugas membaca X
+  // Mengirim pesan otomatis ke obrolan Claude proyek APPS: hanya cuitan hari ini dan kemarin, digabung dengan yang tersimpan. Tugas membaca X
   // lewat Chrome di komputer pengguna, menulis data/sosmed/status.json saat mulai atau gagal, lalu memasang data baru.
-  const SM_TRIG = "trig_01XaaqJEHR95zviim1PMK8hj", SM_KEY = "destranomic.smFire2", SM_WAIT = 30 * 60 * 1000;
+  const SM_TRIG = "trig_0116GBUFzFtktgFk3PE93c6Z", SM_KEY = "destranomic.smFire3", SM_WAIT = 30 * 60 * 1000;
   let smApi = null, smSending = false, smTimer = null, smNote = null, smStarted = false;
   const smFire = () => { try { const o = JSON.parse(localStorage.getItem(SM_KEY) || "null"); return o && o.t ? o : null; } catch (e) { return null; } };
   const smSave = (o) => { try { o ? localStorage.setItem(SM_KEY, JSON.stringify(o)) : localStorage.removeItem(SM_KEY); } catch (e) {} };
@@ -13958,7 +13958,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     else if (f) {
       const n = Math.floor((Date.now() - f.t) / 60000), mn = n ? T(" (" + n + " menit)", " (" + n + " min)") : "";
       if (smStarted) msg = T("Claude sudah mulai membaca X di Chrome komputer Anda" + mn + ". Biarkan komputer menyala. Halaman berganti sendiri saat data masuk; kalau tidak, muat ulang.", "Claude has started reading X in Chrome on your computer" + mn + ". Keep the computer on. This page changes by itself when the data arrives; if it does not, reload.");
-      else if (n >= 5) { msg = T("Claude belum mengabarkan mulai" + mn + ". Buka tugas terjadwal “cuitan X cepat” untuk melihat sebabnya.", "Claude has not reported starting" + mn + ". Open the scheduled task “cuitan X cepat” to see why."); kind = "err"; }
+      else if (n >= 5) { msg = T("Claude belum mengabarkan mulai" + mn + ". Buka obrolan proyek APPS di Claude untuk melihat prosesnya.", "Claude has not reported starting" + mn + ". Open the APPS project chat in Claude to see progress."); kind = "err"; }
       else msg = T("Permintaan terkirim, menunggu Claude mulai" + mn + ".", "Request sent, waiting for Claude to start" + mn + ".");
     }
     else if (old && smApi) { msg = T("Permintaan update terakhir belum menghasilkan data baru. Pastikan komputer menyala, Chrome terbuka, dan X sudah login, lalu tekan Update lagi.", "The last update request has not produced new data. Check that the computer is on, Chrome is open and you are signed in to X, then press Update again."); kind = "err"; }
