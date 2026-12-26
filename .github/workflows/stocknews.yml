@@ -1,0 +1,31 @@
+name: STOCKNEWS (berita per saham)
+# Mengumpulkan arsip berita per emiten bergiliran, tiap 2 jam. Tanpa AI.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */2 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_stocknews.py"
+      - "scripts/update_harga_harian.py"
+      - "data/alias_emiten.json"
+      - ".github/workflows/stocknews.yml"
+permissions:
+  contents: write
+concurrency:
+  group: stocknews
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_harga_harian.py || echo "::warning::harga harian gagal, dicoba lagi putaran berikutnya"
+      - run: python3 scripts/update_stocknews.py
+      - run: |
+          git config user.name "top30-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/stocknews.json data/harga_harian.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || { git commit -q -m "STOCKNEWS $(TZ=Asia/Jakarta date +'%d %b %H.%M') WIB"; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done; }
