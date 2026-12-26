@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T15:21:01+07:00",
+ "updated": "2026-12-26T15:33:01+07:00",
  "window": {
-  "start": "2026-12-25T15:21:01+07:00",
-  "end": "2026-12-26T15:21:01+07:00",
+  "start": "2026-12-25T15:33:01+07:00",
+  "end": "2026-12-26T15:33:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,19 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 20,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 60
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 20
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 24,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -156,6 +155,12 @@
      "title": "Perkuat Industri Gas Nasional, BP BUMN Siapkan Penggabungan PGN (PGAS) dan Pertagas"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-26T11:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQ2dNV0hCUzlYRm1SdnRaOWFPWFZGbUg0S0hZdGdHRExiWVhGc0M1WExZcWMtU1lIVmdPSDZHRlBndEhZQzV1UWRUR0ZWYy1MYThGc2lxT05JS0U1bWJxdjJRSnlOeUJaS0hfY3hxUmYySE1VclN1MGhRUkNCTEZPTEVxZW5kMmVjbkpwT2Z6cGYyWHYyVWI3WVBsdTlzMnhQdjVLQUowWklNdUtVQ3ZVcE5LaWloNGJ20gG-AUFVX3lxTFB1ZnlheGVQUHJLU0NQZFUxVlFlT05yYUdPSzQ2UE9Cbk1CQm1YRnM3aHkzNm91bEJncExxeGJQbnJIZWxJQnNYazZQV2FjZTZDbUFHVDFpN3N1N1JtOUgwUHppa2xIcEY5Mm1pdU1wX3o2dHRJWUpOVllsRFRwVTFTcFdCVnkyalphMlo0MURpcHhKcmN0LUZuenlqaEJERnhOYkM1UW11OGVadXF2QWJINVlydXlNVmhFalpFMGc?oc=5",
+     "title": "Perkuat Industri Gas Nasional, BP BUMN Siapkan Penggabungan PGN (PGAS) dan Pertagas"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-26T15:00:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVFMyU2lfLVpZSlh2UWk0RHpIa2NRY2NwUFdCTks2Y3ZESWtLWFg3UHdHTjFVdWdaMFU3Unk5T2dRb3VvSk4tdzBhZWprcmw2RjZxemZwR3k2c0JXeWtiWXVMQ1ZWVnJ6N3o3U2tLRHo1azl2Wk0zeDNnUkxWSzFKUUpkV3pUYy1rRU1UOEtRQnBVWVo2Y3hOMU5xSk5wOGZ2TFQ4MldwOF9hYmtlUzEtcU9zcUk5Z9IBrgFBVV95cUxNOWJhb0R0R0puaUM0UkxsWnE3eVVFZmY4Yk9FTFVVT2hzNDFCMkdtR0l2bFZuMjE0V0g2RF9WN1ljcE1jS3BIWlJLSFlGVlZzVm5adWpqcXNtcUF5djEwaDRXZVVlS1ZZdnV0TDJkWFFraGs3c25ZVVp3Rlc4bGRIbW82b1BWRkZ6b3FQQ0JRRmI2NGJzNnVUQ1VsdlRTZEVxalg1b1dweWVTc1NUR2c?oc=5",
@@ -183,6 +188,12 @@
      "media": "IDX Channel",
      "time": "2026-12-26T11:13:00+07:00",
      "url": "https://www.idxchannel.com/market-news/penjualan-mobil-astra-belum-sekencang-pasar-bagaimana-prospek-asii-pada-2027",
+     "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-26T11:13:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTTZmM29idzdRUmZOU09LNTdoLWJLbTBYbTFDUEh6a0NGS1FPVlVpOFR1R1QtelJCSDdIUWRITHlJUXJ0eTdkYVVYRXlZU3VTV05kWGRFTXNtVFdrY0Z3a0cwX21WWEd5b3VBT1RJeFRwQ3NVMjRxTnZSclpjd1NGRGZLNldzTTZCZVdad1Fhel9GaW8xV0FqLWh2S1RWMlYtRDZfY0lSQWxGLUxBMzUzQVlBeFZGQdIBuwFBVV95cUxOVWh2TDZqVlg5QkZpdVQ2R1l6V1VNYk56eC04ckItRE56ZndjbDRZcFgtNkcwSl90eXJrN0dYVUpNNTRZT1dvM1prZVhlRUlIT19rOWhGb21ZTEFHY0cwRjZGXzVhLVlhLUZGMjdWN0dNOFVzVW9YNUxCT1NkVGJ0VXE0cGZ2WGpvNUljTGluZVdBaDczOWtoTU0xdU1rcHFvYTVYUVJSRmo1VDQ5TlhJNjFsMnFmLUxKZ1c4?oc=5",
      "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?"
     }
    ]
