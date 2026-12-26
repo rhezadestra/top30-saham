@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T06:50:24+07:00",
+ "updated": "2026-12-26T07:02:23+07:00",
  "window": {
-  "start": "2026-12-25T06:50:24+07:00",
-  "end": "2026-12-26T06:50:24+07:00",
+  "start": "2026-12-25T07:02:23+07:00",
+  "end": "2026-12-26T07:02:23+07:00",
   "hours": 24
  },
  "target": 30,
@@ -45,11 +45,14 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 15
+   "items": 16
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 18,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,25 +60,25 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 39
+   "items": 38
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 43
+   "items": 42
   },
   "Mikirduit": {
    "via": "rss",
    "items": 0
   }
  },
- "prevAt": "2026-12-26T05:52:41+07:00",
+ "prevAt": "2026-12-26T07:02:23+07:00",
  "prevRanks": {
   "0c28bc0610cf": 1,
   "9ff382cd596a": 2,
   "0683b45ce768": 3,
-  "600cad96cba5": 4,
-  "d9f526314136": 5,
-  "c8ff70ead286": 6,
+  "d9f526314136": 4,
+  "c8ff70ead286": 5,
+  "3e6cdc3aeacd": 6,
   "01b44d847810": 7,
   "d41083d67d08": 8,
   "e37b0ae337a3": 9,
@@ -86,59 +89,51 @@
   "147457b4a228": 14,
   "2a98fe564bc8": 15,
   "4d4711fdf194": 16,
-  "ae949079ac0d": 17,
-  "b36c840c0c41": 18,
-  "141d10fc6ef9": 19,
-  "9fd1d1bcc79c": 20,
-  "a89a5cf102f5": 21,
-  "bbcad3182d9e": 22,
-  "dc3db9e90e3c": 23,
-  "96a6e5c9a302": 24,
-  "ebddee62f8ba": 25,
-  "dcac139b4b24": 26,
-  "5ed1fb647e6e": 27,
-  "0935cff97056": 28,
-  "8e8c4d382ab8": 29,
-  "b71f58aa2f8b": 30,
-  "a3a33ab064e5": 31,
-  "768c27a2e8cc": 32,
-  "dbbaf0f91be0": 33,
-  "3e6cdc3aeacd": 34,
-  "d464546dfec2": 35,
-  "ebd31fdec788": 36,
-  "6be64bc627a2": 37,
-  "9dbd3a5b949c": 38,
-  "f7391d982eb7": 39,
-  "2d65fc75bfd3": 40,
-  "6ffbe1f39b81": 41,
-  "664feebb5e25": 42,
-  "eb5332a4511f": 43,
-  "64b25ac053bf": 44,
-  "62c6ebcd3b22": 45,
-  "992fe50ad2d4": 46,
-  "c9d9f9dba971": 47,
-  "76ac0d7ad537": 48,
-  "5144dfdb1fef": 49,
-  "682b62f57c49": 50,
-  "2cf962ea498d": 51,
-  "055887e94823": 52,
-  "32912129a941": 53,
-  "64519570fde0": 54,
-  "bf83054fd277": 55,
-  "bca2dae2bc1c": 56,
-  "bf329dbf6a53": 57,
-  "29ca12f81023": 58,
-  "1e2d4ec3c1dc": 59,
-  "f5424a2a46fc": 60,
-  "be61da4ca5c5": 61,
-  "27b145322107": 62,
-  "bcfa921480ce": 63,
-  "1dcac8fd5aa8": 64,
-  "5db5434bb799": 65,
-  "1e4bc637bced": 66,
-  "2b16195d3255": 67,
-  "360d30b27d61": 68,
-  "a9f4ce302e01": 69
+  "b36c840c0c41": 17,
+  "141d10fc6ef9": 18,
+  "9fd1d1bcc79c": 19,
+  "a89a5cf102f5": 20,
+  "dc3db9e90e3c": 21,
+  "96a6e5c9a302": 22,
+  "ebddee62f8ba": 23,
+  "dcac139b4b24": 24,
+  "5ed1fb647e6e": 25,
+  "0935cff97056": 26,
+  "8e8c4d382ab8": 27,
+  "cb428c987c6e": 28,
+  "b71f58aa2f8b": 29,
+  "a3a33ab064e5": 30,
+  "768c27a2e8cc": 31,
+  "dbbaf0f91be0": 32,
+  "d464546dfec2": 33,
+  "ebd31fdec788": 34,
+  "6be64bc627a2": 35,
+  "9dbd3a5b949c": 36,
+  "f7391d982eb7": 37,
+  "6ffbe1f39b81": 38,
+  "664feebb5e25": 39,
+  "eb5332a4511f": 40,
+  "64b25ac053bf": 41,
+  "62c6ebcd3b22": 42,
+  "992fe50ad2d4": 43,
+  "c9d9f9dba971": 44,
+  "76ac0d7ad537": 45,
+  "5144dfdb1fef": 46,
+  "682b62f57c49": 47,
+  "2cf962ea498d": 48,
+  "055887e94823": 49,
+  "32912129a941": 50,
+  "64519570fde0": 51,
+  "bf83054fd277": 52,
+  "bca2dae2bc1c": 53,
+  "bf329dbf6a53": 54,
+  "29ca12f81023": 55,
+  "1e2d4ec3c1dc": 56,
+  "f5424a2a46fc": 57,
+  "be61da4ca5c5": 58,
+  "27b145322107": 59,
+  "bcfa921480ce": 60,
+  "1dcac8fd5aa8": 61
  },
  "topics": [
   {
@@ -276,30 +271,6 @@
      "time": "2026-12-25T22:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMzNLVTE5SWY5cnpyOU0yX19LZHgxbFBoTzI1QjVjR19Bbi1uUlprS01YUTZteXNCTWZ2NGpMWk8zc2pVcVl5TWJqZEs0eG95TUlua2F3eXZ2enRiVzNTY3R0SjgzdzhZRVVoSFJyMXFhVUd1LU9kNzZpWnNnUFJnekphMldSZzlBMnRwZXFEVVdNY0Q3OHFkbXY5WDUwbDIxR2lUUkhwX0U2cTFvNExoc9IBtgFBVV95cUxOck9zZnZ4VzFWb3ZaSUtYckdzeEktb3ItZ2tublBnblc3ZnNzdUZBN2F2a0hJVTRKMXdlVFNCb0Q2aW5YNlZlTmZNWFFsak1GQVRYb2pJT0ROd3BlOHhLQXU4aGdob1NLN3RMLXBCT0ptNUNXQ1BfbkVwbEtCZHREdkRuMkpZOW9OdVI0U2hEX2Y5UlhhR19yb2lWLVY4SER6Wks1aUJCdVF6b3l6T1VtdFQ0bWxPUQ?oc=5",
      "title": "MMIX Jajaki Kerja Sama dengan Brookland sebagai Calon Investor Strategis"
-    }
-   ]
-  },
-  {
-   "id": "c8ff70ead286",
-   "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "BUVA"
-   ],
-   "summary": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-25T07:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/emiten-happy-hapsoro-buva-injeksi-modal-rp5-miliar-ke-anak-usaha",
-     "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-25T07:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRzVQSVE5WFVyWVhvaUdHNmRqYjRtTzZyUHpUX0Q2a1BMbExsdmYzZzJrZmZlOWg4bTdQelhUOFF6Z2RKel8waU1pTkNEWXJHaEhaR0kzaFE4cGZoT0tfamVBeGpUdFdRcUZKTDdsTE5XZlRzSWpJNUlPSWxLelJ6dUlPSTVfNjU0U211UWgzU2FsUFYwRV9KNGdMTURtWW1BTkdmSklia0vSAasBQVVfeXFMTXhNZ0lFWVpMdm9yRlVON2wzREpJY2xZeDRhRXFzZFhNYU5kMHVkNDJlSDlsdmFYX0ltSFNiVi1pU0ZTbld3YnRIZmkyM2hlVDlKeUg3VmlTUmpHeFpTaU9selEwM1FQZjBwWm5fYWd5WXFGUmQtSW5MSFhyTlRSWUlHb3RSbG1UWWZPNFBJMXR3S0h1aFpOOXFGcHV0QXByRFBJUDNUTEdjNnI0?oc=5",
-     "title": "Emiten Happy Hapsoro (BUVA) Injeksi Modal Rp5 Miliar ke Anak Usaha"
     }
    ]
   },
