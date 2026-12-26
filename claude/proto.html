@@ -127,6 +127,7 @@ button, input, select { font: inherit; color: inherit; }
 /* Tab: Hari ini (sementara) dan Edisi final */
 .ps-tabs { margin: 14px 0 -6px; }
 .rs-tabs { margin: 14px 0 20px; }
+.nw-tabs { margin-bottom: 4px; }
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); width: fit-content; max-width: 100%; }
 .tab { border: 0; background: transparent; color: var(--ink-2); border-radius: 9px; padding: 7px 14px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
@@ -1302,7 +1303,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
 
 /* ---------- Lebar konten proporsional: bilah atas, judul, dan bilah hijau sejajar ---------- */
 @media (min-width: 1024px) {
-  .bar .gutter, #view-news .gutter, #view-research .gutter, #view-macro .gutter, #view-psych .gutter, .controls > .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); }
+  .bar .gutter, #view-news .gutter, #view-stocknews .gutter, #view-research .gutter, #view-macro .gutter, #view-psych .gutter, .controls > .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); }
   .controls > .gutter { margin: 0 auto; }
 }
 
@@ -3572,8 +3573,12 @@ main#view-psych.op-on { background: radial-gradient(46% 720px at 50% 420px, rgba
   </div>
 </main>
 
+<main id="view-stocknews" hidden>
+  <div class="gutter"><div class="tabs rs-tabs nw-tabs" role="tablist" aria-label="News" data-no-i18n><button class="tab" type="button" role="tab" data-rsv="news" aria-selected="false">News</button><button class="tab" type="button" role="tab" data-rsv="stocknews" aria-selected="true">STOCKNEWS</button></div></div>
+</main>
+
 <main id="view-news" hidden>
-  <div class="gutter"><div class="nd nd-v" id="nd">
+  <div class="gutter"><div class="tabs rs-tabs nw-tabs" role="tablist" aria-label="News" data-no-i18n><button class="tab" type="button" role="tab" data-rsv="news" aria-selected="true">News</button><button class="tab" type="button" role="tab" data-rsv="stocknews" aria-selected="false">STOCKNEWS</button></div><div class="nd nd-v" id="nd">
     <i id="nd-probe" hidden></i>
     <header class="nd-top">
       <div class="nd-ti" data-no-i18n><h1 id="ed-date">&nbsp;</h1><p id="ed-window"></p><p id="nd-new2"></p></div>
@@ -7764,7 +7769,7 @@ main#view-psych.op-on { background: radial-gradient(46% 720px at 50% 420px, rgba
   }
   // Ke halaman modul: kamera terbang ke ruangan (700 ms), lalu cross-fade (400 ms).
   async function moNav(v) {
-    if (MO.nav) return; const rv = v === "report" ? "research" : v, r = MO_ROOMS.find((x) => x.v === rv);
+    if (MO.nav) return; const rv = v === "report" ? "research" : v === "stocknews" ? "news" : v, r = MO_ROOMS.find((x) => x.v === rv);
     if (M3.on && moOfficeOn() && r) { MO.nav = true; try { await M3.leave(r.k); await moSwap(v); } finally { MO.nav = false; } return; }
     if (!moOfficeOn() || !r || !MO.built) { await moSwap(v); return; }
     MO.nav = true; const tip = $("mo-tip"); if (tip) tip.classList.remove("on");
@@ -10822,9 +10827,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   new MutationObserver(() => { if (fsr.bound && !$("view-fundamental").hidden) fsrRender(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   function fsrShow() { fsrBind(); fsrRender(); fsrLoad(); }
   function setView(v) {
-    $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-fundamental").hidden = v !== "fundamental"; $("view-report").hidden = v !== "report";
+    $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-stocknews").hidden = v !== "stocknews"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-fundamental").hidden = v !== "fundamental"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
-    document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" || v === "fundamental" || v === "gameplan" ? "research" : v) ? "page" : "false"));
+    document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" || v === "fundamental" || v === "gameplan" ? "research" : v === "stocknews" ? "news" : v) ? "page" : "false"));
     if (v === "news") ND.open(); else ND.hide();
     if (v === "research") { renderResearch(); rxMap(); } else { RX3.show(false); RW3.show(false); }
     document.body.classList.toggle("psych-on", v === "psych");
