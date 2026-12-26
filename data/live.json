@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T08:21:10+07:00",
+ "updated": "2026-12-26T08:31:04+07:00",
  "window": {
-  "start": "2026-12-25T08:21:10+07:00",
-  "end": "2026-12-26T08:21:10+07:00",
+  "start": "2026-12-25T08:31:04+07:00",
+  "end": "2026-12-26T08:31:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 55
+   "items": 42,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +57,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 25
+   "items": 23,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -361,28 +368,6 @@
      "time": "2026-12-25T16:04:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMGFPY0RidmlmQjJIaTRHZ003c3VRZ0ttRWtEU1ZnSlRFV3ZGdWZ6dktfd1pFdjR1c3VIa0pHbWNwSkM0Y1BUNTZpS0NOcU9zVGhlWEs3VU1vaFNJVUc1YW5fUnhIZC1CY19lcnFPcU5NOGtIWnZXZXdMandqNVRTNzk0aGlLSHZ3TjQ0V3E4bk1NRkFZcWhlenB0VWN2Qk1zb2ljWGJaVUwwcUNqM0lHLTh3d1p5QdIBuAFBVV95cUxPcUNVV1JXVHloVVY3a015VWVQbWFwalYtSldSVU9SZUhWMlBtLThOTTJvYl9tY0lTLXExcVUteDBzZmp3bE00RlpGTWs3Yk05eUlVZnBCWlpkakhySlhaNk5YcWoxZTZiQnQ5T0FaWTJvUE95OWF4RFl0UzJIT0N3NzFRTjZaQXBWcERsbFVzWEREaFlnUDYzMC1rSnpTVVJQbjAxQnhQVWd2YWhCa24xdTZBbEhkYUcy?oc=5",
      "title": "Suahasil Atur Ulang Tarif Angkutan Perkotaan BTS di Lima Kota, Cek Rinciannya"
-    }
-   ]
-  },
-  {
-   "id": "7b5405cdb246",
-   "title": "Kaleidoskop 2026: Rapor Perdana Danantara dan Perombakan Besar Bisnis BUMN",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-25T08:30:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNWpTVmRnc25lZTd1TUFkTUVmakgwd0JFUFhzM2xQSlVvM2pDMmtzbUxNMzVObTJac2NyV2twNkllQXZXSjg0eDdnU1o4MkhWVGstWkVmODF0MTJLMmhQeV9DZGk4TnZjOExfNXBwSFdwQURPT2Y5YjdxNy0wUE4xMDFCSVZjT3VMWnJNbGV6bXltMDVJTGtQUTAyVXF1UGJhVWJNLWVmTVZjOXJBNmc?oc=5",
-     "title": "Kaleidoskop 2026: Rapor Perdana Danantara dan Perombakan Besar Bisnis BUMN"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-25T15:33:22+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VS01URldPN3RVMWN1M2x4dTNNZUxMVUZuMGk2SzdzeW1DQVhKRHFyaFlCWDdfVVozX2Z0Z1AxdWJyWDdMekk4bUxMWTU0c0ZUREVLX2luOXdQNVk0b3BLQw?oc=5",
-     "title": "Kaleidoskop 2026: Rapor Perdana Danantara dan Perombakan Besar Bisnis BUMN"
     }
    ]
   },
@@ -1020,6 +1005,22 @@
      "time": "2026-12-25T16:38:35+07:00",
      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNd2x4Z3J2TkJSNG5FTVpFZkJSeWI0VVFiSUpBSWk1ZDJscERNRkN2elBnRmVSa2VtZ2hwN20wYUZpRlZFakpkTWJQakpXVmZrZDY5V1Awclp1T3JtMDJvQV94bGlQTTE4OGZNR1RBMjVOWXZZVDZDSmtvUHdYcFVHSGhOVjExc19WcU1kbjZrX2o0a2M?oc=5",
      "title": "Duet Saham Murah Grup Salim di Pusaran Arus Dana Global"
+    }
+   ]
+  },
+  {
+   "id": "aa450108fdfa",
+   "title": "Kaleidoskop 2026: Rapor Perdana Danantara dan Perombakan Besar Bisnis BUMN",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-25T15:33:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VS01URldPN3RVMWN1M2x4dTNNZUxMVUZuMGk2SzdzeW1DQVhKRHFyaFlCWDdfVVozX2Z0Z1AxdWJyWDdMekk4bUxMWTU0c0ZUREVLX2luOXdQNVk0b3BLQw?oc=5",
+     "title": "Kaleidoskop 2026: Rapor Perdana Danantara dan Perombakan Besar Bisnis BUMN"
     }
    ]
   },
