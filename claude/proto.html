@@ -131,6 +131,8 @@ button, input, select { font: inherit; color: inherit; }
 /* Tab: Hari ini (sementara) dan Edisi final */
 .ps-tabs { margin: 14px 0 -6px; }
 .rs-tabs { margin: 14px 0 20px; }
+@media (max-width: 480px) { .rs-tabs:not(.nw-tabs) .tab { padding-inline: 10px; font-size: 13px; } html body .rs-tabs:not(.nw-tabs) .tab[data-rsv] { padding-inline: 10px; font-size: 13px; } }
+@media (max-width: 374px) { html body .rs-tabs:not(.nw-tabs) .tab[data-rsv] { padding-inline: 7px; font-size: 12.5px; } }
 .nw-tabs { margin-bottom: 4px; }
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); width: fit-content; max-width: 100%; }
 .tab { border: 0; background: transparent; color: var(--ink-2); border-radius: 9px; padding: 7px 14px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -1308,7 +1310,7 @@ html[data-nav="auto"].nav-open .tabbar, html[data-nav="auto"] .tabbar:focus-with
 
 /* ---------- Lebar konten proporsional: bilah atas, judul, dan bilah hijau sejajar ---------- */
 @media (min-width: 1024px) {
-  .bar .gutter, #view-news .gutter, #view-stocknews .gutter, #view-research .gutter, #view-macro .gutter, #view-psych .gutter, .controls > .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); }
+  .bar .gutter, #view-index .gutter, #view-news .gutter, #view-stocknews .gutter, #view-research .gutter, #view-macro .gutter, #view-psych .gutter, .controls > .gutter { max-width: 1760px; padding-inline: clamp(24px, 3.2vw, 56px); }
   .controls > .gutter { margin: 0 auto; }
 }
 
@@ -3767,7 +3769,7 @@ main#view-psych.op-on { background: radial-gradient(46% 720px at 50% 420px, rgba
 
 <main id="view-research" hidden>
   <div class="gutter rx" id="rx-root">
-    <div class="tabs rs-tabs" role="tablist" aria-label="Research"><button class="tab" type="button" role="tab" data-rsv="research" aria-selected="true">Research</button><button class="tab" type="button" role="tab" data-rsv="fundamental" aria-selected="false">Fundamental</button><button class="tab" type="button" role="tab" data-rsv="gameplan" aria-selected="false">Gameplan</button></div>
+    <div class="tabs rs-tabs" role="tablist" aria-label="Research"><button class="tab" type="button" role="tab" data-rsv="research" aria-selected="true">Research</button><button class="tab" type="button" role="tab" data-rsv="fundamental" aria-selected="false">Fundamental</button><button class="tab" type="button" role="tab" data-rsv="gameplan" aria-selected="false">Gameplan</button><button class="tab" type="button" role="tab" data-rsv="index" aria-selected="false">INDEX</button></div>
     <section class="rx-top">
       <h1 id="rx-h1" data-no-i18n>Riset Saham</h1>
       <div class="ac-wrap" id="ac-wrap">
@@ -3831,7 +3833,7 @@ main#view-psych.op-on { background: radial-gradient(46% 720px at 50% 420px, rgba
 
 <main id="view-gameplan" hidden>
   <div class="gutter gp" id="gp-root">
-    <div class="tabs rs-tabs" role="tablist" aria-label="Research"><button class="tab" type="button" role="tab" data-rsv="research" aria-selected="false">Research</button><button class="tab" type="button" role="tab" data-rsv="fundamental" aria-selected="false">Fundamental</button><button class="tab" type="button" role="tab" data-rsv="gameplan" aria-selected="true">Gameplan</button></div>
+    <div class="tabs rs-tabs" role="tablist" aria-label="Research"><button class="tab" type="button" role="tab" data-rsv="research" aria-selected="false">Research</button><button class="tab" type="button" role="tab" data-rsv="fundamental" aria-selected="false">Fundamental</button><button class="tab" type="button" role="tab" data-rsv="gameplan" aria-selected="true">Gameplan</button><button class="tab" type="button" role="tab" data-rsv="index" aria-selected="false">INDEX</button></div>
     <header class="gp-head">
       <div><p class="gp-eyebrow">Watchlist</p><h1>Watchlist Formation</h1>
         <p class="gw-sub">Arrange the stocks you follow like a football line-up: one goalkeeper, then defence, midfield and attack. Tap a slot, add a ticker, tap another slot to swap.</p>
@@ -3917,10 +3919,14 @@ main#view-psych.op-on { background: radial-gradient(46% 720px at 50% 420px, rgba
   </div>
 </main>
 
+<main id="view-index" hidden>
+  <div class="gutter"><div class="tabs rs-tabs" role="tablist" aria-label="Research" data-no-i18n><button class="tab" type="button" role="tab" data-rsv="research" aria-selected="false">Research</button><button class="tab" type="button" role="tab" data-rsv="fundamental" aria-selected="false">Fundamental</button><button class="tab" type="button" role="tab" data-rsv="gameplan" aria-selected="false">Gameplan</button><button class="tab" type="button" role="tab" data-rsv="index" aria-selected="true">INDEX</button></div></div>
+</main>
+
 <main id="view-fundamental" hidden>
   <div class="gutter ow fd fd4 nd-v" id="fd-root">
     <div class="fx-r1">
-      <div class="tabs rs-tabs" role="tablist" aria-label="Research"><button class="tab" type="button" role="tab" data-rsv="research" aria-selected="false">Research</button><button class="tab" type="button" role="tab" data-rsv="fundamental" aria-selected="true">Fundamental</button><button class="tab" type="button" role="tab" data-rsv="gameplan" aria-selected="false">Gameplan</button></div>
+      <div class="tabs rs-tabs" role="tablist" aria-label="Research"><button class="tab" type="button" role="tab" data-rsv="research" aria-selected="false">Research</button><button class="tab" type="button" role="tab" data-rsv="fundamental" aria-selected="true">Fundamental</button><button class="tab" type="button" role="tab" data-rsv="gameplan" aria-selected="false">Gameplan</button><button class="tab" type="button" role="tab" data-rsv="index" aria-selected="false">INDEX</button></div>
       <div class="fx-pk">
         <label class="fd-pk"><span class="fd-pk-l">Emiten</span><select id="fd-tk" aria-label="Pilih emiten"></select></label>
         <label class="fd-pk"><span class="fd-pk-l">Periode</span><select id="fd-per" aria-label="Pilih periode"></select></label>
@@ -7897,7 +7903,7 @@ main#view-psych.op-on { background: radial-gradient(46% 720px at 50% 420px, rgba
   }
   // Ke halaman modul: kamera terbang ke ruangan (700 ms), lalu cross-fade (400 ms).
   async function moNav(v) {
-    if (MO.nav) return; const rv = v === "report" ? "research" : v === "stocknews" ? "news" : v, r = MO_ROOMS.find((x) => x.v === rv);
+    if (MO.nav) return; const rv = v === "report" || v === "index" ? "research" : v === "stocknews" ? "news" : v, r = MO_ROOMS.find((x) => x.v === rv);
     if (M3.on && moOfficeOn() && r) { MO.nav = true; try { await M3.leave(r.k); await moSwap(v); } finally { MO.nav = false; } return; }
     if (!moOfficeOn() || !r || !MO.built) { await moSwap(v); return; }
     MO.nav = true; const tip = $("mo-tip"); if (tip) tip.classList.remove("on");
@@ -11362,9 +11368,9 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   new MutationObserver(() => { if (fsr.bound && !$("view-fundamental").hidden) fsrRender(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   function fsrShow() { fsrBind(); fsrRender(); fsrLoad(); }
   function setView(v) {
-    $("view-home").hidden = v !== "home"; $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-stocknews").hidden = v !== "stocknews"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-fundamental").hidden = v !== "fundamental"; $("view-report").hidden = v !== "report";
+    $("view-home").hidden = v !== "home"; $("view-office").hidden = v !== "office"; $("view-news").hidden = v !== "news"; $("view-stocknews").hidden = v !== "stocknews"; $("view-research").hidden = v !== "research"; $("view-psych").hidden = v !== "psych"; $("view-macro").hidden = v !== "macro"; $("view-ownership").hidden = v !== "ownership"; $("view-gameplan").hidden = v !== "gameplan"; $("view-fundamental").hidden = v !== "fundamental"; $("view-index").hidden = v !== "index"; $("view-report").hidden = v !== "report";
     document.querySelector(".bar").hidden = false;
-    document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" || v === "fundamental" || v === "gameplan" ? "research" : v === "stocknews" ? "news" : v) ? "page" : "false"));
+    document.querySelectorAll(".tb").forEach((b) => b.setAttribute("aria-current", b.dataset.view === (v === "report" || v === "fundamental" || v === "gameplan" || v === "index" ? "research" : v === "stocknews" ? "news" : v) ? "page" : "false"));
     if (v === "home") HOME.show();
     if (v === "news") ND.open(); else ND.hide();
     if (v === "stocknews") SNW.open(); else SNW.hide();
