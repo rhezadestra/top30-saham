@@ -54,7 +54,7 @@ BUKAN = {"NATO", "NASA", "IATA", "IPTV"}       # dalam kurung pun belum tentu em
 BUANG = re.compile(r"""harga\ (emas|perak|buyback)|emas\ (antam|batangan|perhiasan)|buyback\ emas|\bkurs\b|tabel\ (angsuran|kur)|\bkur\ (bri|bni|mandiri)|
  lowongan|magang|super\ league|\bliga\ (1|2|champions|voli)|proliga|pegadaian\ championship|prediksi\ skor|jadwal\ (bola|siaran|kapal|buka|operasional|libur)|klasemen|
  cara\ (daftar|cek|buka|tarik|transfer|bayar|top\ up|aktivasi|blokir)|kode\ (bank|swift)|\bpromo\b|diskon|\bvoucher\b|biaya\ admin|\bsaldo\ dana\b|
- ^\s*(video|foto|podcast|infografis)\b|kumpulan\ berita|berita\ (terkini|populer)""", re.I | re.X)
+ ^\s*(video|foto|podcast|infografis|populer|terpopuler)\b|kumpulan\ berita|berita\ (terkini|populer)""", re.I | re.X)
 
 LABEL = [
     ("N", re.compile(r"rekomendasi|target harga|price target|\banalis\b|overweight|underweight|\bsekuritas\b.*\b(beli|buy|hold)\b|layak (beli|dikoleksi)|prospek saham", re.I)),
