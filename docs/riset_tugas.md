@@ -89,9 +89,10 @@ Kunci lain:
 1. Laporan baru: ID = XXXX-YYYYMMDD-HHMM (WIB). Tulis data/riset/ID.json, lalu entri `{"id","kode","nama","at","ringkas","file"}` di PALING ATAS items data/riset/index.json.
 2. `python3 scripts/riset_cover.py check ID` dan `python3 scripts/riset_infografis.py derive ID` sampai OK.
 3. `python3 scripts/riset_mutu.py ID` sampai LULUS. Perbaiki isinya, jangan mengakali pemeriksa. Lalu baca ulang laporan sekali sebagai penyunting yang galak: hitung ulang setiap "Asumsi:", cocokkan angka antarbagian, buang kalimat kosong.
+3a. Bangunan 3D: ikuti docs/riset_bangunan.md (resep di data/dunia/resep/KODE.json, lalu `python3 scripts/dunia/situs/rakit.py KODE`).
 4. `python3 scripts/riset_export.py ID` (pip install --break-system-packages reportlab pypdf playwright bila perlu; `python3 -m playwright install chromium`). PDF harus ada dan memuat cover serta grafik.
 5. `python3 scripts/riset_kirim.py ID "Riset XXXX HH.MM WIB"`: menyimpan ke repo dengan aman walau ada tugas lain yang mengirim bersamaan.
-6. mcp__claude-artifacts__get_artifact (slug 32928b43-fa38-42d1-a19b-a870fae5fc84) untuk `version`, lalu mcp__claude-artifacts__publish_files: slug itu, base_version = version tadi, mode patch, files HANYA data/riset/index.json, data/riset/ID.json, data/riset/ID.pdf. Jangan kirim index.html, capabilities, icon, atau contract. Bila ditolak karena versi lebih baru: `git pull --rebase`, ambil version lagi, ulangi (maks 5 kali).
+6. mcp__claude-artifacts__get_artifact (slug 32928b43-fa38-42d1-a19b-a870fae5fc84) untuk `version`, lalu mcp__claude-artifacts__publish_files: slug itu, base_version = version tadi, mode patch, files HANYA data/riset/index.json, data/riset/ID.json, data/riset/ID.pdf, serta bila bangunan dirakit: data/dunia/k_KODE.json, data/dunia/k_KODE.webp, data/dunia/k_KODE_k.webp. Jangan kirim index.html, capabilities, icon, atau contract. Bila ditolak karena versi lebih baru: `git pull --rebase`, ambil version lagi, ulangi (maks 5 kali).
 
 ## 6. Mode PERBARUI
 1. Dasar = data/riset/<ID>.json terbaru di repo. Salin dulu ke /tmp. Catat tanggal lama (`updated` atau `at`), skor, angka kunci, status pilar.
@@ -102,4 +103,4 @@ Kunci lain:
 6. ID dan `at` tetap; isi `updated` = sekarang (ISO +07:00); cover `tanggal` = hari ini. index.json: perbarui `ringkas` dan `updated`, pindahkan ke paling atas. Pesan kirim: "Riset XXXX: update HH.MM WIB".
 
 ## 7. Penutup
-Satu baris: kode, jumlah sumber, skor red flag (lama → baru), status 🟢/🟡/🔴, jumlah kata lama → baru, berhasil dipasang atau tidak.
+Satu baris: kode, jumlah sumber, skor red flag (lama → baru), status 🟢/🟡/🔴, jumlah kata lama → baru, berhasil dipasang atau tidak, bangunan 3D dibuat atau tidak.

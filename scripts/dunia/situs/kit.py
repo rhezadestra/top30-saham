@@ -3,7 +3,7 @@ import numpy as np,json,zlib,base64,subprocess,os,cv2,math,sys
 from math import sin,cos,pi,radians
 BTN,ASP,DIN,ATP,CAT,KRT,GAL,KCA,BBR,TNH,LAT,BTU,KRK,GTG,PLS,KNT,RMP,PV,KYU,HZD,GRT,LVR,PNL,GLS,AIR=range(25)
 TL={BTN:2.,ASP:3.,DIN:.62,ATP:.80,CAT:1.6,KRT:1.3,GAL:1.2,KCA:1.3,BBR:1.6,TNH:4.,LAT:4.,BTU:3.,KRK:2.,GTG:.55,PLS:2.,KNT:.9,RMP:2.5,PV:1.,KYU:1.,HZD:.8,GRT:.5,LVR:.8,PNL:1.6,GLS:1.3,AIR:4.}
-ROOT='/home/claude/top30-saham/data/dunia/';HERE='/home/claude/dunia/kerja/situs/'
+ROOT=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','data','dunia'))+'/';HERE='/home/claude/dunia/kerja/situs/'
 hexa=lambda h:np.array([(h>>16&255)/255,(h>>8&255)/255,(h&255)/255])
 lin=lambda c:np.where(c<.04045,c/12.92,((c+.055)/1.055)**2.4)
 class Mesh:
