@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T15:15:01+07:00",
+ "updated": "2026-12-26T15:21:01+07:00",
  "window": {
-  "start": "2026-12-25T15:15:01+07:00",
-  "end": "2026-12-26T15:15:01+07:00",
+  "start": "2026-12-25T15:21:01+07:00",
+  "end": "2026-12-26T15:21:01+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 61
+   "items": 20,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,82 +57,86 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 30
+   "items": 27
   },
   "Investor.id": {
    "via": "google",
-   "items": 34
+   "items": 35
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 53
+   "items": 54
   },
   "Mikirduit": {
    "via": "rss",
    "items": 0
   }
  },
- "prevAt": "2026-12-26T14:17:20+07:00",
+ "prevAt": "2026-12-26T15:21:01+07:00",
  "prevRanks": {
-  "0683b45ce768": 1,
+  "c33d51a9becd": 1,
   "64b25ac053bf": 2,
-  "3ba9ee329acf": 3,
-  "d9f526314136": 4,
-  "5ed1fb647e6e": 5,
-  "01b44d847810": 6,
-  "ec36f6a6c2b9": 7,
-  "a217e109b308": 8,
-  "5624d9690b8c": 9,
-  "d41083d67d08": 10,
-  "e37b0ae337a3": 11,
-  "30d25820efa3": 12,
-  "e44a8cbf717e": 13,
-  "1c8827f8c325": 14,
-  "b505e81e1fb2": 15,
-  "ab547c084940": 16,
-  "771125d0dc9a": 17,
-  "a69aa9e1ea49": 18,
-  "85d8d6ada722": 19,
-  "91d2611d50b5": 20,
-  "4036ecf799a9": 21,
-  "60b00daf346a": 22,
-  "6d5da5bcae62": 23,
-  "b36c840c0c41": 24,
-  "e1e40f47f477": 25,
-  "4dca5346dbdb": 26,
-  "f447fa5b10f4": 27,
-  "448cd296940a": 28,
-  "45e1065b08d5": 29,
-  "dc3db9e90e3c": 30,
-  "96a6e5c9a302": 31,
-  "ebddee62f8ba": 32,
-  "dcac139b4b24": 33,
-  "0935cff97056": 34,
-  "8e8c4d382ab8": 35,
-  "cb428c987c6e": 36,
-  "b71f58aa2f8b": 37,
-  "a3a33ab064e5": 38,
-  "941b97b838bb": 39,
-  "9b5688c3b055": 40,
-  "c33d51a9becd": 41,
-  "6b9542c6949c": 42,
-  "6d7aac2ab7db": 43,
-  "1de9c0cab97c": 44,
-  "6bfc24e49e37": 45,
-  "a92dbe967d2d": 46,
-  "a0d9b54d597a": 47,
-  "aae83a8ec4f3": 48,
-  "6ffbe1f39b81": 49,
-  "664feebb5e25": 50,
-  "eb5332a4511f": 51,
-  "62c6ebcd3b22": 52,
-  "992fe50ad2d4": 53,
-  "c9d9f9dba971": 54,
-  "76ac0d7ad537": 55,
-  "5144dfdb1fef": 56,
-  "682b62f57c49": 57,
-  "aa450108fdfa": 58,
-  "2cf962ea498d": 59
+  "c9d9f9dba971": 3,
+  "3ba9ee329acf": 4,
+  "d9f526314136": 5,
+  "5ed1fb647e6e": 6,
+  "57325cabf38f": 7,
+  "01b44d847810": 8,
+  "ec36f6a6c2b9": 9,
+  "a217e109b308": 10,
+  "5624d9690b8c": 11,
+  "d41083d67d08": 12,
+  "e37b0ae337a3": 13,
+  "f5c834de40eb": 14,
+  "af892505407f": 15,
+  "30d25820efa3": 16,
+  "e44a8cbf717e": 17,
+  "1c8827f8c325": 18,
+  "b505e81e1fb2": 19,
+  "ab547c084940": 20,
+  "771125d0dc9a": 21,
+  "a69aa9e1ea49": 22,
+  "85d8d6ada722": 23,
+  "cca67514ad4e": 24,
+  "91d2611d50b5": 25,
+  "4036ecf799a9": 26,
+  "60b00daf346a": 27,
+  "6d5da5bcae62": 28,
+  "b36c840c0c41": 29,
+  "7e58278719c7": 30,
+  "e1e40f47f477": 31,
+  "4dca5346dbdb": 32,
+  "f447fa5b10f4": 33,
+  "448cd296940a": 34,
+  "45e1065b08d5": 35,
+  "dc3db9e90e3c": 36,
+  "96a6e5c9a302": 37,
+  "ebddee62f8ba": 38,
+  "dcac139b4b24": 39,
+  "0935cff97056": 40,
+  "8e8c4d382ab8": 41,
+  "cb428c987c6e": 42,
+  "1f10767f9a16": 43,
+  "0d4763e6c57d": 44,
+  "941b97b838bb": 45,
+  "9b5688c3b055": 46,
+  "6b9542c6949c": 47,
+  "6d7aac2ab7db": 48,
+  "1de9c0cab97c": 49,
+  "6bfc24e49e37": 50,
+  "a92dbe967d2d": 51,
+  "a0d9b54d597a": 52,
+  "aae83a8ec4f3": 53,
+  "6ffbe1f39b81": 54,
+  "664feebb5e25": 55,
+  "eb5332a4511f": 56,
+  "62c6ebcd3b22": 57,
+  "992fe50ad2d4": 58,
+  "76ac0d7ad537": 59,
+  "5144dfdb1fef": 60,
+  "682b62f57c49": 61,
+  "aa450108fdfa": 62,
+  "2cf962ea498d": 63
  },
  "topics": [
   {
@@ -1251,22 +1259,6 @@
      "time": "2026-12-25T15:33:22+07:00",
      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VS01URldPN3RVMWN1M2x4dTNNZUxMVUZuMGk2SzdzeW1DQVhKRHFyaFlCWDdfVVozX2Z0Z1AxdWJyWDdMekk4bUxMWTU0c0ZUREVLX2luOXdQNVk0b3BLQw?oc=5",
      "title": "Kaleidoskop 2026: Rapor Perdana Danantara dan Perombakan Besar Bisnis BUMN"
-    }
-   ]
-  },
-  {
-   "id": "2cf962ea498d",
-   "title": "Biaya Ekspor NADI Jadi Sorotan, Industri Tambang Khawatir Daya Saing Tergerus",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-25T15:18:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVDVLWWRZdUlLcTFGc3hNS2oxM2V2cXFlMGVuMm1RQjRWQWxvd0VhT2Q1dW85clZwTWplRW1VMWFpeVdYUHJvcFFLSFlCcmxWN0tTSlJEQ1lhdnd3UDQtdUwxdWFuclpRNGVJdHBFdlo5eFVmeWNwaFRkMlk0TEtmZkpBTlQ1M2RUYmwzZEtUX01abGplNF9TQ0ZSVmpLN1lJTnhXLXRpWXN3Qnh5MlpuZHZIVTRQd2Vwck5tbVZiampLd2RtMTAw?oc=5",
-     "title": "Biaya Ekspor NADI Jadi Sorotan, Industri Tambang Khawatir Daya Saing Tergerus"
     }
    ]
   }
