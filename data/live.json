@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T10:01:45+07:00",
+ "updated": "2026-12-26T10:04:45+07:00",
  "window": {
-  "start": "2026-12-25T10:01:45+07:00",
-  "end": "2026-12-26T10:01:45+07:00",
+  "start": "2026-12-25T10:04:45+07:00",
+  "end": "2026-12-26T10:04:45+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,10 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 50,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 55
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -56,14 +53,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 15,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 30
   },
   "Investor.id": {
    "via": "google",
-   "items": 34
+   "items": 32
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -74,69 +68,67 @@
    "items": 0
   }
  },
- "prevAt": "2026-12-26T09:04:03+07:00",
+ "prevAt": "2026-12-26T10:04:45+07:00",
  "prevRanks": {
   "0c28bc0610cf": 1,
   "0683b45ce768": 2,
   "d9f526314136": 3,
-  "3e6cdc3aeacd": 4,
-  "01b44d847810": 5,
-  "d41083d67d08": 6,
-  "e37b0ae337a3": 7,
-  "df6de6e9d3d2": 8,
-  "b505e81e1fb2": 9,
-  "ab547c084940": 10,
-  "771125d0dc9a": 11,
-  "a69aa9e1ea49": 12,
-  "85d8d6ada722": 13,
-  "147457b4a228": 14,
-  "2a98fe564bc8": 15,
-  "4d4711fdf194": 16,
-  "b36c840c0c41": 17,
-  "141d10fc6ef9": 18,
-  "9fd1d1bcc79c": 19,
-  "448cd296940a": 20,
-  "dc3db9e90e3c": 21,
-  "96a6e5c9a302": 22,
-  "ebddee62f8ba": 23,
-  "dcac139b4b24": 24,
-  "5ed1fb647e6e": 25,
-  "0935cff97056": 26,
-  "8e8c4d382ab8": 27,
-  "cb428c987c6e": 28,
-  "b71f58aa2f8b": 29,
-  "a3a33ab064e5": 30,
-  "768c27a2e8cc": 31,
-  "dbbaf0f91be0": 32,
-  "d464546dfec2": 33,
-  "ebd31fdec788": 34,
-  "5624d9690b8c": 35,
-  "a217e109b308": 36,
-  "aae83a8ec4f3": 37,
-  "6ffbe1f39b81": 38,
-  "664feebb5e25": 39,
-  "eb5332a4511f": 40,
-  "64b25ac053bf": 41,
-  "62c6ebcd3b22": 42,
-  "992fe50ad2d4": 43,
-  "c9d9f9dba971": 44,
-  "76ac0d7ad537": 45,
-  "5144dfdb1fef": 46,
-  "682b62f57c49": 47,
-  "aa450108fdfa": 48,
-  "2cf962ea498d": 49,
-  "055887e94823": 50,
-  "32912129a941": 51,
-  "64519570fde0": 52,
-  "bf83054fd277": 53,
-  "bca2dae2bc1c": 54,
-  "bf329dbf6a53": 55,
-  "29ca12f81023": 56,
-  "1e2d4ec3c1dc": 57,
-  "f5424a2a46fc": 58,
-  "be61da4ca5c5": 59,
-  "27b145322107": 60,
-  "bcfa921480ce": 61
+  "5ed1fb647e6e": 4,
+  "3e6cdc3aeacd": 5,
+  "01b44d847810": 6,
+  "d41083d67d08": 7,
+  "e37b0ae337a3": 8,
+  "df6de6e9d3d2": 9,
+  "e44a8cbf717e": 10,
+  "1c8827f8c325": 11,
+  "b505e81e1fb2": 12,
+  "ab547c084940": 13,
+  "771125d0dc9a": 14,
+  "a69aa9e1ea49": 15,
+  "85d8d6ada722": 16,
+  "147457b4a228": 17,
+  "2a98fe564bc8": 18,
+  "4d4711fdf194": 19,
+  "b36c840c0c41": 20,
+  "141d10fc6ef9": 21,
+  "f447fa5b10f4": 22,
+  "448cd296940a": 23,
+  "dc3db9e90e3c": 24,
+  "96a6e5c9a302": 25,
+  "ebddee62f8ba": 26,
+  "dcac139b4b24": 27,
+  "0935cff97056": 28,
+  "8e8c4d382ab8": 29,
+  "cb428c987c6e": 30,
+  "b71f58aa2f8b": 31,
+  "a3a33ab064e5": 32,
+  "768c27a2e8cc": 33,
+  "dbbaf0f91be0": 34,
+  "6bfc24e49e37": 35,
+  "a92dbe967d2d": 36,
+  "5624d9690b8c": 37,
+  "a217e109b308": 38,
+  "aae83a8ec4f3": 39,
+  "6ffbe1f39b81": 40,
+  "664feebb5e25": 41,
+  "eb5332a4511f": 42,
+  "64b25ac053bf": 43,
+  "62c6ebcd3b22": 44,
+  "992fe50ad2d4": 45,
+  "c9d9f9dba971": 46,
+  "76ac0d7ad537": 47,
+  "5144dfdb1fef": 48,
+  "682b62f57c49": 49,
+  "aa450108fdfa": 50,
+  "2cf962ea498d": 51,
+  "055887e94823": 52,
+  "32912129a941": 53,
+  "64519570fde0": 54,
+  "bf83054fd277": 55,
+  "bca2dae2bc1c": 56,
+  "bf329dbf6a53": 57,
+  "29ca12f81023": 58,
+  "1e2d4ec3c1dc": 59
  },
  "topics": [
   {
@@ -1196,22 +1188,6 @@
      "time": "2026-12-25T10:22:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZkdoa1ZYelpMZUlYZW1CVWg2ZzJrMFN5MnZWTGJCdWhtQlVubW9ndzIzZmlWWEdxbmVKUGtzOFFSSThvZkNvMW9kSlYzTV8xVlBlTHp0ZEpqUURXTWhuVUhJWEhwQ0FManNWRjZpVFBScFlXb0xjcEtxR24xcHhaZnAtUTF1XzlhenlCcDBTcVVIYzYxbGdJT2I1WTJwR0lHYzFiWmREeVl2d0REaHRaTdIBqgFBVV95cUxNWGRkZ2FScnBNNk10UnhjYlJORnlQYjlvSHg1NVIxX3VVSGpEUHZIeVprQi1VbDFWWUN1VnpfdDBrZks1aWxHeUIxVHFhaXUwSG5KWUZIZUNISDY5TjJkTWRUdDk0R2ZtU2hPa3pHQjFONkVOT2kzQ196MFBTX2xCeWhtRnYwdnJMVFF4Vm1rOXJUclNNcGpyeWRlVTBEU2JybFBOYjU5MXppdw?oc=5",
      "title": "Sejumlah Bank Pangkas Limit Transaksi Selama Nataru Demi Jaga Keamanan Siber"
-    }
-   ]
-  },
-  {
-   "id": "1e2d4ec3c1dc",
-   "title": "Menebak Arah BI Rate 2027 Usai Naik 150 Bps Tahun Ini",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kebijakan moneter Bank Indonesia (BI) boleh dibilang bias ketat pada 2026.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-25T10:02:01+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131632/menebak-arah-bi-rate-2027-usai-naik-150-bps-tahun-ini",
-     "title": "Menebak Arah BI Rate 2027 Usai Naik 150 Bps Tahun Ini"
     }
    ]
   }
