@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-26T12:03:10+07:00",
+ "updated": "2026-12-26T12:06:53+07:00",
  "window": {
-  "start": "2026-12-25T12:03:10+07:00",
-  "end": "2026-12-26T12:03:10+07:00",
+  "start": "2026-12-25T12:06:53+07:00",
+  "end": "2026-12-26T12:06:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 63
+   "items": 63,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 31
+   "items": 32
   },
   "Investor.id": {
    "via": "google",
@@ -68,20 +71,20 @@
    "items": 0
   }
  },
- "prevAt": "2026-12-26T11:05:26+07:00",
+ "prevAt": "2026-12-26T12:06:53+07:00",
  "prevRanks": {
   "0c28bc0610cf": 1,
   "0683b45ce768": 2,
-  "d9f526314136": 3,
-  "5ed1fb647e6e": 4,
-  "3e6cdc3aeacd": 5,
+  "64b25ac053bf": 3,
+  "d9f526314136": 4,
+  "5ed1fb647e6e": 5,
   "01b44d847810": 6,
   "ec36f6a6c2b9": 7,
   "a217e109b308": 8,
   "5624d9690b8c": 9,
   "d41083d67d08": 10,
   "e37b0ae337a3": 11,
-  "df6de6e9d3d2": 12,
+  "30d25820efa3": 12,
   "e44a8cbf717e": 13,
   "1c8827f8c325": 14,
   "b505e81e1fb2": 15,
@@ -90,12 +93,12 @@
   "a69aa9e1ea49": 18,
   "85d8d6ada722": 19,
   "147457b4a228": 20,
-  "2a98fe564bc8": 21,
-  "6d5da5bcae62": 22,
-  "b36c840c0c41": 23,
-  "4dca5346dbdb": 24,
-  "f447fa5b10f4": 25,
-  "448cd296940a": 26,
+  "6d5da5bcae62": 21,
+  "b36c840c0c41": 22,
+  "4dca5346dbdb": 23,
+  "f447fa5b10f4": 24,
+  "448cd296940a": 25,
+  "45e1065b08d5": 26,
   "dc3db9e90e3c": 27,
   "96a6e5c9a302": 28,
   "ebddee62f8ba": 29,
@@ -107,29 +110,30 @@
   "a3a33ab064e5": 35,
   "768c27a2e8cc": 36,
   "dbbaf0f91be0": 37,
-  "6d7aac2ab7db": 38,
-  "6bfc24e49e37": 39,
-  "a92dbe967d2d": 40,
-  "a0d9b54d597a": 41,
-  "aae83a8ec4f3": 42,
-  "6ffbe1f39b81": 43,
-  "664feebb5e25": 44,
-  "eb5332a4511f": 45,
-  "64b25ac053bf": 46,
-  "62c6ebcd3b22": 47,
-  "992fe50ad2d4": 48,
-  "c9d9f9dba971": 49,
-  "76ac0d7ad537": 50,
-  "5144dfdb1fef": 51,
-  "682b62f57c49": 52,
-  "aa450108fdfa": 53,
-  "2cf962ea498d": 54,
-  "055887e94823": 55,
-  "32912129a941": 56,
-  "64519570fde0": 57,
-  "bf83054fd277": 58,
-  "bca2dae2bc1c": 59,
-  "bf329dbf6a53": 60
+  "c33d51a9becd": 38,
+  "6b9542c6949c": 39,
+  "6d7aac2ab7db": 40,
+  "1de9c0cab97c": 41,
+  "6bfc24e49e37": 42,
+  "a92dbe967d2d": 43,
+  "a0d9b54d597a": 44,
+  "aae83a8ec4f3": 45,
+  "6ffbe1f39b81": 46,
+  "664feebb5e25": 47,
+  "eb5332a4511f": 48,
+  "62c6ebcd3b22": 49,
+  "992fe50ad2d4": 50,
+  "c9d9f9dba971": 51,
+  "76ac0d7ad537": 52,
+  "5144dfdb1fef": 53,
+  "682b62f57c49": 54,
+  "aa450108fdfa": 55,
+  "2cf962ea498d": 56,
+  "055887e94823": 57,
+  "32912129a941": 58,
+  "64519570fde0": 59,
+  "bf83054fd277": 60,
+  "bca2dae2bc1c": 61
  },
  "topics": [
   {
@@ -225,6 +229,30 @@
      "time": "2026-12-26T11:13:00+07:00",
      "url": "https://www.idxchannel.com/market-news/penjualan-mobil-astra-belum-sekencang-pasar-bagaimana-prospek-asii-pada-2027",
      "title": "Penjualan Mobil Astra Belum Sekencang Pasar, Bagaimana Prospek ASII pada 2027?"
+    }
+   ]
+  },
+  {
+   "id": "32912129a941",
+   "title": "ADHI Dapat Jaminan Rp 1 Triliun dari Danantara, Bidik Proyek Baru",
+   "category": "Makro",
+   "tickers": [
+    "ADHI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-25T13:36:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORjhaR0lVRGRoaDgzVWplWlZFajRtdVg3YVB1TWtrelFuY0cyZmh5dV9Nb2JmUmtReTRBVkx6MF9qVVlyaEdzb29ud0xBZl9vbjVva1lsTk0yLTQza2xsMmRHbzF0dnZ5ZXlOS2IxV0JYekJjUDViUGJSMFVsM21pWGczN3ZTR3ROdGk1cFJnUVg1cEFHalcyNWpoZFNHVFE?oc=5",
+     "title": "ADHI Dapat Jaminan Rp 1 Triliun dari Danantara, Bidik Proyek Baru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-26T11:56:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUUYzemJCZ0lWUDNlOFRhYnBQNm14eGZLRExmcFdVczRUT0o2Yk8wXzBNQmtKQktVNzhZV3pRRy1lQXE2aUlkLVlYUndWci1HeUZoQjVxMWdQTDYtbkxMWndxRXp1S1hqWFJnNUN2R2J1a2pCVGg3Q29LVHBmSndhRUdGMDhlYVZmUGt3RUVNbzNVU2xVcUh0QnpYemRRREozdEpiUnk5Z3F6NVB0N0ZzUGx3VWZQS0JibFHSAbIBQVVfeXFMTjhqZG1lUU5KZ1B6Y0VxUE5qejdjakVRQmFTVExDbzV6Y0l6LUVTZ09iY3lJcEdoemk1TW92ek5PWkoxb1FkaHUtdjJ4U2FoLTNSa0pDclA4TGhhWTRreDJzQWdFR1RYM0s5dVc5SHpsSHlJUzE4T3hOWlMtV0J3SU13aHFjeFIyc2g5dFdMWkJ0WHJfanhpaWRqeEdmVGdwSWFfUzhvMzc1UVhMcW5YendRZw?oc=5",
+     "title": "Adhi Karya (ADHI) Dapat Dukungan Penjaminan Bank Garansi Rp 1 Triliun dari Danantara"
     }
    ]
   },
@@ -1185,24 +1213,6 @@
      "time": "2026-12-25T13:58:15+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPU3JDWmlXUDc3MWlpSmdLeFFVUG50bVlzaFFCeG9mSUpPVlA0UlZOLU9KTWRsRW56QU5pRnNTXy1CRUZ1STlqS0c2OTRHZmwxLUNqSEUyZUp6NnB6cHB2VHEwYzQ5TW9Td2RFb3V1ZjEwcW80SFppTWxFS1VXXzRVX1VZWUtzTnJtaFgzdkJfdjA3T3hEZ2NCdmhXSmhQNnd1RTd6WTFpRHbSAaABQVVfeXFMT0VENFg0WlVuTFNkS09DU0kwNXdzZlg0RE9Bb3l0THNTVzFsNWdEbmtFSUhKNHV0TDdORUdYWTljM2s1OGhCWnA0SWZLVkIzVUozN1M1M3VyNFpNcG5ONklheWhsdDh4TXZoSVJCY3BsTTU3d1VVbEU3TzU5T3UxOFUxaVhRZFpmTGNNdXRPaWMwZEc1MktWc2tMeExhYUptVg?oc=5",
      "title": "Saham Semikonduktor Tekan Nikkei, Advantest hingga SoftBank Berguguran"
-    }
-   ]
-  },
-  {
-   "id": "32912129a941",
-   "title": "ADHI Dapat Jaminan Rp 1 Triliun dari Danantara, Bidik Proyek Baru",
-   "category": "Makro",
-   "tickers": [
-    "ADHI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-25T13:36:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORjhaR0lVRGRoaDgzVWplWlZFajRtdVg3YVB1TWtrelFuY0cyZmh5dV9Nb2JmUmtReTRBVkx6MF9qVVlyaEdzb29ud0xBZl9vbjVva1lsTk0yLTQza2xsMmRHbzF0dnZ5ZXlOS2IxV0JYekJjUDViUGJSMFVsM21pWGczN3ZTR3ROdGk1cFJnUVg1cEFHalcyNWpoZFNHVFE?oc=5",
-     "title": "ADHI Dapat Jaminan Rp 1 Triliun dari Danantara, Bidik Proyek Baru"
     }
    ]
   },
