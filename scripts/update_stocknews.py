@@ -5,7 +5,7 @@ Sumber: Google News RSS per emiten (bergiliran) dan data/articles.json. Judul di
 dan nama panggilan (data/alias_emiten.json). Nama terpanjang menang, jadi "Bumi Resources Minerals" tidak masuk ke BUMI.
 Berita yang sama dari beberapa media digabung menjadi satu peristiwa.
 
-Format: {updated, since, media:[[nama, domain]], news:[[menit epoch, media, judul, url]], ev:{KODE:[[label, [indeks news]]]}, cek:{KODE: menit epoch}}
+Format: {updated, since, media:[[nama, domain]], news:[[menit epoch, media, judul, url, menit ditemukan]], ev:{KODE:[[label, [indeks news]]]}, cek:{KODE: menit epoch}}
 label: K kinerja, A aksi korporasi, R regulasi, N analis, G gerak saham, U umum. url berawalan "G:" = https://news.google.com/rss/articles/<sisanya>.
 """
 import json
@@ -26,7 +26,7 @@ OUT = D("stocknews.json")
 HARI = 30
 MAKS_EV = 40                                   # peristiwa per emiten
 BATCH = int(os.environ.get("SN_BATCH", "300")) # emiten yang ditanya per putaran
-JEDA = float(os.environ.get("SN_JEDA", "1.2"))
+JEDA = float(os.environ.get("SN_JEDA", "1.7"))
 G = "https://news.google.com/rss/articles/"
 
 # Media yang diterima (domain utama -> nama tampil).
@@ -139,6 +139,7 @@ def rapi_judul(t, dom=None):
     t = re.sub(r"\s+", " ", t).strip()
     if dom:                                       # judul Google News: "... - Nama Media"
         t = re.sub(r"\s+[-–|]\s+[^-–|]{2,45}$", "", t)
+    t = re.sub(r"\s+[-–|]\s+(?:market|finansial|ekonomi|bisnis indonesia\b.*|bisnis\.?|news|saham)\s*$", "", t, flags=re.I)
     n = re.escape(MEDIA.get(dom, "~"))
     t = re.sub(r"\s+[-–|]\s+(?:" + n + r"|[\w.]+\.(?:com|co\.id|id|co))\s*$", "", t, flags=re.I)
     return re.sub(r"\s*[-–|]\s*(halaman|page)\s*\d+(\s*[-–|].*)?$|\s*[-–|]\s*(halaman )?all$", "", t, flags=re.I).strip()
@@ -148,11 +149,13 @@ kunci = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 
 
 def label(judul):
-    t = " | ".join(judul)
-    for l, rx in LABEL:
-        if rx.search(judul[0]):
-            return l
-    return next((l for l, rx in LABEL if rx.search(t)), "U")
+    """Label terbanyak di antara judul satu peristiwa; bila seri, aksi korporasi dan kinerja didahulukan."""
+    n = defaultdict(int)
+    for t in judul:
+        n[next((l for l, rx in LABEL if rx.search(t)), "U")] += 1
+    if len(n) > 1:
+        n.pop("U", None)
+    return min(n, key=lambda l: (-n[l], "AKRNGU".index(l)))
 
 
 KATA_BIASA = set("""perkuat fokus target targetkan bisnis strategi strategis pasar investor harga prospek tahun depan akhir kuartal semester
@@ -185,7 +188,7 @@ def gabung(arts, k, P, sebar):
                     continue
                 s = jaccard(a["tok"], b["tok"])
                 sama = len(a["tok"] & b["tok"])
-                if (s >= 0.34 and sama >= 2) or (a["ek"] & b["ek"] and sama >= 2 and s >= 0.18 and a["t"] - b["t"] <= 48 * 60):
+                if (s >= 0.34 and sama >= 2) or (a["ek"] & b["ek"] and sama >= 2 and s >= 0.22 and a["t"] - b["t"] <= 48 * 60):
                     s += 0.01
                 elif not (a["tok"] & b["tok"] & khas):
                     continue
@@ -204,7 +207,7 @@ def main():
     cek = {k: v for k, v in lama.get("cek", {}).items() if k in P.kode}
     S = {}                                        # (domain, kunci judul) -> artikel
 
-    def tambah(t, dom, judul, url):
+    def tambah(t, dom, judul, url, f):
         judul = rapi_judul(judul)
         if t < batas or t > kini + 10 or not dom or len(judul) < 15 or BUANG.search(judul):
             return 0
@@ -214,21 +217,21 @@ def main():
         i = (dom, kunci(judul))
         x = S.get(i)
         if x is None:
-            S[i] = {"t": t, "dom": dom, "judul": judul, "url": url, "tk": tk}
+            S[i] = {"t": t, "dom": dom, "judul": judul, "url": url, "tk": tk, "f": f}
             return 1
         if x["url"].startswith("G:") and not url.startswith("G:"):
             x["url"] = url                        # tautan langsung lebih baik daripada lewat Google News
-        x["t"] = min(x["t"], t)
+        x["t"], x["f"] = min(x["t"], t), min(x["f"], f)
         return 0
 
     pendek = lambda u: "G:" + u[len(G):].split("?")[0] if u.startswith(G) else u
     med = lama.get("media", [])
-    for t, m, judul, url in lama.get("news", []):
-        tambah(t, med[m][1], judul, url)
+    for n in lama.get("news", []):
+        tambah(n[0], med[n[1]][1], n[2], n[3], n[4] if len(n) > 4 else n[0])
     awal = len(S)
     for a in load(D("articles.json"), {"articles": []})["articles"]:
         d = NAMA_MEDIA.get(a["media"])
-        tambah(menit(datetime.fromisoformat(a["time"])), d, rapi_judul(a["title"], None), pendek(a["url"]))
+        tambah(menit(datetime.fromisoformat(a["time"])), d, rapi_judul(a["title"], None), pendek(a["url"]), kini)
 
     ramai = defaultdict(int)
     for x in S.values():
@@ -241,10 +244,11 @@ def main():
     gagal = ok = baru = 0
     for k in perlu:
         try:
+            pertama = k not in cek                # tarikan mundur 30 hari tidak dianggap "baru"
             for x in parse_feed(fetch(P.kueri(k, "30d" if k not in cek else "4d"))):
                 d = domain(x["source_url"])
                 if d and x["title"] and x["time"]:
-                    baru += tambah(menit(x["time"]), d, rapi_judul(x["title"], d), pendek(x["link"]))
+                    baru += tambah(menit(x["time"]), d, rapi_judul(x["title"], d), pendek(x["link"]), menit(x["time"]) if pertama else kini)
             cek[k] = kini
             ok += 1
             gagal = 0
@@ -280,7 +284,7 @@ def main():
                         mi[a["dom"]] = len(media)
                         media.append([MEDIA[a["dom"]], a["dom"]])
                     idx[i] = len(news)
-                    news.append([a["t"], mi[a["dom"]], a["judul"], a["url"]])
+                    news.append([a["t"], mi[a["dom"]], a["judul"], a["url"], a["f"]])
                 no.append(idx[i])
             baris.append([label([a["judul"] for a in g]), no])
         ev[k] = baris
