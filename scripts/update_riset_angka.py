@@ -3,6 +3,7 @@
 
 data/riset_angka.json  semua emiten BEI: valuasi hari yang sama, rasio, riwayat tahunan dan kuartalan (TradingView).
 data/riset_harga.json  penutupan mingguan 5 tahun semua emiten BEI, IHSG, dan komoditas acuan (Yahoo Finance). Mingguan (--harga).
+data/harga_mingguan.json  ringkasannya (70 pekan) untuk halaman Ownership.
 Baca lewat: python3 scripts/riset_angka.py KODE [PESAING ...]
 """
 import json
@@ -108,6 +109,27 @@ def harga(kode):
     with open(D("riset_harga.json"), "w", encoding="utf-8") as f:
         f.write('{"updated":"%s","source":"Yahoo Finance (penutupan mingguan)","items":{\n' % datetime.now(WIB).isoformat(timespec="seconds"))
         f.write(",\n".join(json.dumps(k, ensure_ascii=False) + ":" + json.dumps(v, separators=(",", ":")) for k, v in sorted(out.items())) + "\n}}\n")
+    mingguan()
+
+
+def mingguan(n=70):
+    """data/harga_mingguan.json: ringkasan riset_harga.json (n pekan terakhir) untuk halaman Ownership. t = Senin awal pekan, nilai = penutupan pekan itu."""
+    d = json.load(open(D("riset_harga.json"), encoding="utf-8"))
+    tgl = lambda s: datetime.strptime(s, "%y%m%d")
+    items, semua = {}, set()
+    for k, (t, c) in d["items"].items():
+        if not re.fullmatch(r"[A-Z]{4}", k) or k == "IHSG":
+            continue
+        m = {}
+        for a, b in zip(t, c):
+            x = tgl(a)
+            m[(x - timedelta(days=x.weekday())).strftime("%Y-%m-%d")] = round(b) if b >= 1000 else b
+        items[k] = m
+        semua |= set(m)
+    T = sorted(semua)[-n:]
+    with open(D("harga_mingguan.json"), "w", encoding="utf-8") as f:
+        f.write('{"updated":"%s","source":"Yahoo Finance (penutupan mingguan)","t":%s,"items":{\n' % (d["updated"], json.dumps(T, separators=(",", ":"))))
+        f.write(",\n".join(json.dumps(k) + ":" + json.dumps([m.get(x) for x in T], separators=(",", ":")) for k, m in sorted(items.items())) + "\n}}\n")
 
 
 if __name__ == "__main__":
