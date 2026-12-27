@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T05:36:32+07:00",
+ "updated": "2026-12-28T05:45:32+07:00",
  "window": {
-  "start": "2026-12-27T05:36:32+07:00",
-  "end": "2026-12-28T05:36:32+07:00",
+  "start": "2026-12-27T05:45:32+07:00",
+  "end": "2026-12-28T05:45:32+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,27 +41,34 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 106
+   "items": 107
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 14
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 13,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 34
+   "items": 35
   },
   "Investor.id": {
    "via": "google",
-   "items": 41
+   "items": 20,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 33
+   "items": 34
   },
   "Mikirduit": {
    "via": "rss",
@@ -1072,6 +1079,22 @@
      "time": "2026-12-27T06:01:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEWF9qNEJvM2QxUl8xR1cxMXppTEtFa01NSzRTMGQ4T2psUUtMbkQ4cVFXWWgydEw1VVdha2p4QTlCbTRoazBMYjlhRWN1d0Njb0VBM1E5NHJRZlhDVXh6SmhqNmtUZFEtRXpwSW13M29DaVEtSjJ1anBmSjA?oc=5",
      "title": "Gelombang Dana Triliunan di Saham ADRO"
+    }
+   ]
+  },
+  {
+   "id": "e9ba5bf04059",
+   "title": "Bank Domestik Jadi Andalan Pendanaan Multifinance, Tembus Rp251 Triliun",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-28T05:37:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVHpTSThWTk1HS3N6ek9wSGh3TDhzV0x4Q0FGalAtd3RxbGtjbW15SzlKekRWSmZmb3duVDFwQUZzMHVMSE1fY0JqemplOGlCMGdJXzVOSW9TdmxRM0l6LVh0WHQtejB0ajlBcWhaNVZqb2FGSkJZeW94OUFyRFlxNUpYcUN0NGdZVXVqZUQwWWpoUFZzOHpqd3dpVkpGWFBzSC1rb2hsczJGVTB3VGFTeGk2dXZRM0VmTVNqUi0xV0FKUQ?oc=5",
+     "title": "Bank Domestik Jadi Andalan Pendanaan Multifinance, Tembus Rp251 Triliun"
     }
    ]
   },
