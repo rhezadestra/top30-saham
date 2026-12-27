@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-27T07:31:47+07:00",
+ "updated": "2026-12-27T07:40:47+07:00",
  "window": {
-  "start": "2026-12-26T07:31:47+07:00",
-  "end": "2026-12-27T07:31:47+07:00",
+  "start": "2026-12-26T07:40:47+07:00",
+  "end": "2026-12-27T07:40:47+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,22 +41,25 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 29,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 36
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 13
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 14,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 26
+   "items": 20,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -293,6 +296,30 @@
      "time": "2026-12-26T13:47:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQWE1rU1FtN29fbHI5MGZnbFk1WnJSWS03SHFxVXRUZ0RvLXB6bjA3VFJvM0J6QUdjSUZjYl90S1d3NFppWWlRWEdmeVBYSDd2NVhjWnkyWTlxVTdWN0dKRkFfakwtaWxrWkJzdDlSLTZNWk1iS1pKbkp4b1I1VTk3eTVTUERyQ1ZPZDcyTm0ySXUtaEZMQnZnQzB2dEJHUGdSZFpPaFNqQ0tQNThMdWlKMl9hYVBSLWMtVkswbDFXam5KNDAwcUI1V3hKd18?oc=5",
      "title": "Intip Kinerja Keuanggan Nasional Re Saat OJK Sanksi Batasi Kegiatan Usaha (PKU)"
+    }
+   ]
+  },
+  {
+   "id": "5e38ca31a14f",
+   "title": "WIKA Jual Seluruh Saham Bandara Hang Nadim Batam Rp119 Miliar",
+   "category": "Kinerja",
+   "tickers": [
+    "WIKA"
+   ],
+   "summary": "PT Wijaya Karya (Persero) Tbk (WIKA) akan melakukan divestasi sahamnya di PT Bandara Internasional Batam (BIB) senilai Rp119 miliar. (Foto: Dok. BIB)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-27T07:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/wika-jual-seluruh-saham-bandara-hang-nadim-batam-rp119-miliar",
+     "title": "WIKA Jual Seluruh Saham Bandara Hang Nadim Batam Rp119 Miliar"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-27T07:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbTAwbl8wMXRlUjkyREVQdWw3c0EyeUxaT2hxc0pJVWlXTEFFQXNYdWdtRm5MNV8tOVNtNl9vY29GUndwa1RVd3FiZHZWZ2Z5dkU4aUphN0w0S055YzdEOUl0TEd2WmZmeElMR0h2RDRBR3FTSWlFRDdsZ3c2OTNpWHdpbDB1TnlsTHJHazFFcm9rcWl6WWozSi1nQWdlVi1ZQmc?oc=5",
+     "title": "WIKA Jual Seluruh Saham Bandara Hang Nadim Batam Rp119 Miliar"
     }
    ]
   },
@@ -745,24 +772,6 @@
      "time": "2026-12-26T09:58:05+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUUFTd0NhaXVOUEMzSzVoZ2pmUnFxMXd5VzdubDlxNGpkS0dGa0ZJNXBnYWgwT1Q2UzRSd0ZXWnFzY3BqMENOYnAyYmMydEw3emhGaFQzVkJwRjluSi1xa29vRXdfMk5sVkFTeDZpZDhMOGhzTzNWWXZETERLalVnVXNqc0lrZmdDd0lkWnVwblZUVDQ4NFd6U0FTVHNjdUlBOGZoLXJqblVyX1gya1BWM1Bn0gGqAUFVX3lxTE91V0JKcGEzNVFSLVE0djBvX2JIMTNqc0pyOGRGYk5QUTVLVUpKaERPcWZTZWJ1cS1VaC15TVB4SGtpTEVQd2xJaURkdDBkYlNOelNacEgzZC03UXNrWlpSdzROZjVVa0NUMlBoQ3pzTGF2YV9RNlp2MnYtUXE0UTRKdHczS2FBTUNYV3lSSkRHODBHM3hNS0hzWXBpRnpFeVRwbHJvLW5qc3dR?oc=5",
      "title": "AUM ETF Emas BEI Tumbuh, Likuiditas dan Edukasi Investor Masih Jadi Tantangan"
-    }
-   ]
-  },
-  {
-   "id": "5e38ca31a14f",
-   "title": "WIKA Jual Seluruh Saham Bandara Hang Nadim Batam Rp119 Miliar",
-   "category": "Kinerja",
-   "tickers": [
-    "WIKA"
-   ],
-   "summary": "PT Wijaya Karya (Persero) Tbk (WIKA) akan melakukan divestasi sahamnya di PT Bandara Internasional Batam (BIB) senilai Rp119 miliar. (Foto: Dok. BIB)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-27T07:00:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/wika-jual-seluruh-saham-bandara-hang-nadim-batam-rp119-miliar",
-     "title": "WIKA Jual Seluruh Saham Bandara Hang Nadim Batam Rp119 Miliar"
     }
    ]
   },
