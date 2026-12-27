@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-27T09:57:58+07:00",
+ "updated": "2026-12-27T10:00:58+07:00",
  "window": {
-  "start": "2026-12-26T09:57:58+07:00",
-  "end": "2026-12-27T09:57:58+07:00",
+  "start": "2026-12-26T10:00:58+07:00",
+  "end": "2026-12-27T10:00:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 36
+   "items": 25,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 28
+   "items": 20,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -838,22 +844,6 @@
      "time": "2026-12-26T12:13:26+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZUNUdjEtczlycWFOZU9zSTYwUjdMcXl3eHJ6XzBBQlZsUmN3V21EenBKWl96bHdJTk5MMm5XVGZEdno1NVVNTnI0aXVNTWpZOHExQ3YtUjdEam56azhkdzQwVFZfQ1ZfOVpLSWZZdzB2Z09DS0xQRHRYYUVEYWdoQzRoMjFDSldjVDNUTTVDYUNVTFVVSUprWWxqUFA2cWw5c0xaUVNaMTExT08yNDJWNUpnU3ZNTkdqQS00WWJlYVE?oc=5",
      "title": "OJK Batasi Kegiatan Usaha Nasional Re Imbas Solvabilitas dan Ekuitas"
-    }
-   ]
-  },
-  {
-   "id": "6d5da5bcae62",
-   "title": "AUM ETF Emas BEI Tumbuh, Likuiditas dan Edukasi Investor Masih Jadi Tantangan",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-26T09:58:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUUFTd0NhaXVOUEMzSzVoZ2pmUnFxMXd5VzdubDlxNGpkS0dGa0ZJNXBnYWgwT1Q2UzRSd0ZXWnFzY3BqMENOYnAyYmMydEw3emhGaFQzVkJwRjluSi1xa29vRXdfMk5sVkFTeDZpZDhMOGhzTzNWWXZETERLalVnVXNqc0lrZmdDd0lkWnVwblZUVDQ4NFd6U0FTVHNjdUlBOGZoLXJqblVyX1gya1BWM1Bn0gGqAUFVX3lxTE91V0JKcGEzNVFSLVE0djBvX2JIMTNqc0pyOGRGYk5QUTVLVUpKaERPcWZTZWJ1cS1VaC15TVB4SGtpTEVQd2xJaURkdDBkYlNOelNacEgzZC03UXNrWlpSdzROZjVVa0NUMlBoQ3pzTGF2YV9RNlp2MnYtUXE0UTRKdHczS2FBTUNYV3lSSkRHODBHM3hNS0hzWXBpRnpFeVRwbHJvLW5qc3dR?oc=5",
-     "title": "AUM ETF Emas BEI Tumbuh, Likuiditas dan Edukasi Investor Masih Jadi Tantangan"
     }
    ]
   },
