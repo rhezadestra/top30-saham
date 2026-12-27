@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-27T10:21:58+07:00",
+ "updated": "2026-12-27T10:30:59+07:00",
  "window": {
-  "start": "2026-12-26T10:21:58+07:00",
-  "end": "2026-12-27T10:21:58+07:00",
+  "start": "2026-12-26T10:30:59+07:00",
+  "end": "2026-12-27T10:30:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 38
+   "items": 36
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,11 +57,14 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 73
+   "items": 22,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 31
+   "items": 32
   },
   "Mikirduit": {
    "via": "rss",
@@ -486,6 +489,22 @@
      "time": "2026-12-26T11:56:49+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUUYzemJCZ0lWUDNlOFRhYnBQNm14eGZLRExmcFdVczRUT0o2Yk8wXzBNQmtKQktVNzhZV3pRRy1lQXE2aUlkLVlYUndWci1HeUZoQjVxMWdQTDYtbkxMWndxRXp1S1hqWFJnNUN2R2J1a2pCVGg3Q29LVHBmSndhRUdGMDhlYVZmUGt3RUVNbzNVU2xVcUh0QnpYemRRREozdEpiUnk5Z3F6NVB0N0ZzUGx3VWZQS0JibFE?oc=5",
      "title": "Adhi Karya (ADHI) Dapat Dukungan Penjaminan Bank Garansi Rp 1 Triliun dari Danantara"
+    }
+   ]
+  },
+  {
+   "id": "3dc209febaa8",
+   "title": "Pos Indonesia Mundurkan Pembayaran Cicilan Sukuk",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Penyesuaian ini disetujui pemegang sukuk Pos Indonesia dalam Rapat Umum Pemegang Sukuk Ijarah (RUPSI) pada 7 Desember 2026.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-27T10:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131688/pos-indonesia-mundurkan-pembayaran-cicilan-sukuk",
+     "title": "Pos Indonesia Mundurkan Pembayaran Cicilan Sukuk"
     }
    ]
   },
