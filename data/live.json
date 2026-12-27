@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-27T16:33:31+07:00",
+ "updated": "2026-12-27T16:39:31+07:00",
  "window": {
-  "start": "2026-12-26T16:33:31+07:00",
-  "end": "2026-12-27T16:33:31+07:00",
+  "start": "2026-12-26T16:39:31+07:00",
+  "end": "2026-12-27T16:39:31+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,19 +41,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 76
+   "items": 77
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 21
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 15,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 36
+   "items": 35
   },
   "Investor.id": {
    "via": "google",
@@ -68,65 +71,65 @@
    "items": 0
   }
  },
- "prevAt": "2026-12-27T15:38:45+07:00",
+ "prevAt": "2026-12-27T16:39:31+07:00",
  "prevRanks": {
-  "11f61d159213": 1,
-  "5a904be4bb92": 2,
-  "5e38ca31a14f": 3,
-  "ae771b2a1229": 4,
-  "7acbdf87d9c9": 5,
-  "a3d2626ccd2f": 6,
-  "95f21723b301": 7,
-  "21262ad10d7f": 8,
-  "78d34487cf69": 9,
-  "423b6ff9c72c": 10,
-  "51545bea8c48": 11,
-  "3dc209febaa8": 12,
-  "b6ca2d2e2f7e": 13,
-  "fc33f2547e67": 14,
-  "b36d63a1edc2": 15,
-  "a26919573bb2": 16,
-  "6b176a184647": 17,
-  "ee533bf91c09": 18,
-  "7ace67e826ad": 19,
-  "47ba8cf26936": 20,
-  "9590003b258d": 21,
-  "118d55351b79": 22,
-  "6d4876d34031": 23,
-  "5a2272a6638b": 24,
-  "89396dce7c8f": 25,
-  "1785911611e6": 26,
-  "24b7aa33b18b": 27,
-  "e1f89b53ba48": 28,
-  "33c210b37966": 29,
-  "172f3b83f90f": 30,
-  "5070e8ae3688": 31,
-  "547c6512c5d7": 32,
-  "852d9f4b66a7": 33,
-  "d55e0be6cfa9": 34,
-  "0eca35afb499": 35,
-  "4d5188e6be81": 36,
-  "c317dcd512ab": 37,
-  "c3ac4a792434": 38,
-  "c783955e9021": 39,
-  "60cab5c511a6": 40,
-  "a217ee52a9cb": 41,
-  "fcb78b6f873e": 42,
-  "8d6a8a834560": 43,
-  "b6c2874166a0": 44,
-  "b8cb73c5574f": 45,
-  "f9ea241f6fcb": 46,
-  "f12a4de7c2b2": 47,
-  "132dce4cec09": 48,
-  "b397622703d7": 49,
-  "7ba5eba73fba": 50,
-  "5977b1707655": 51,
-  "49493bc10c4c": 52,
-  "1c34f6035b91": 53,
-  "340fff739b7d": 54,
-  "fb52e48bff39": 55,
-  "1ed954f37cea": 56,
-  "627f4f097546": 57,
+  "51545bea8c48": 1,
+  "11f61d159213": 2,
+  "5a904be4bb92": 3,
+  "5e38ca31a14f": 4,
+  "ae771b2a1229": 5,
+  "7acbdf87d9c9": 6,
+  "a3d2626ccd2f": 7,
+  "b225c18519a6": 8,
+  "95f21723b301": 9,
+  "21262ad10d7f": 10,
+  "78d34487cf69": 11,
+  "423b6ff9c72c": 12,
+  "3dc209febaa8": 13,
+  "b6ca2d2e2f7e": 14,
+  "fc33f2547e67": 15,
+  "b36d63a1edc2": 16,
+  "a26919573bb2": 17,
+  "6b176a184647": 18,
+  "ee533bf91c09": 19,
+  "7ace67e826ad": 20,
+  "47ba8cf26936": 21,
+  "9590003b258d": 22,
+  "118d55351b79": 23,
+  "6d4876d34031": 24,
+  "5a2272a6638b": 25,
+  "89396dce7c8f": 26,
+  "1785911611e6": 27,
+  "24b7aa33b18b": 28,
+  "e1f89b53ba48": 29,
+  "33c210b37966": 30,
+  "547c6512c5d7": 31,
+  "852d9f4b66a7": 32,
+  "d55e0be6cfa9": 33,
+  "0eca35afb499": 34,
+  "4d5188e6be81": 35,
+  "c317dcd512ab": 36,
+  "c3ac4a792434": 37,
+  "c783955e9021": 38,
+  "60cab5c511a6": 39,
+  "a217ee52a9cb": 40,
+  "fcb78b6f873e": 41,
+  "8d6a8a834560": 42,
+  "b6c2874166a0": 43,
+  "b8cb73c5574f": 44,
+  "f9ea241f6fcb": 45,
+  "f12a4de7c2b2": 46,
+  "132dce4cec09": 47,
+  "b397622703d7": 48,
+  "7ba5eba73fba": 49,
+  "5977b1707655": 50,
+  "49493bc10c4c": 51,
+  "1c34f6035b91": 52,
+  "340fff739b7d": 53,
+  "e9eaedf00bee": 54,
+  "b2b6b32d1e0a": 55,
+  "d41bcd658a81": 56,
+  "9634338d529f": 57,
   "7c348bad49cf": 58,
   "4528dc8a9bd1": 59,
   "9251081c5806": 60,
@@ -155,8 +158,7 @@
   "17a7552083a4": 83,
   "5ca42a248412": 84,
   "92ac41e17e1b": 85,
-  "3c2d80957b5e": 86,
-  "43d8f9799b29": 87
+  "3c2d80957b5e": 86
  },
  "topics": [
   {
@@ -1254,6 +1256,22 @@
      "time": "2026-12-27T15:01:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQM01aQzFTdy0zZmpDZEVEcjVxWDdsZmdNbVIxOUttV1cySUVJY19fMjBLaThaTzFOSHhYX3B4QURwM3VLNkdzZ0lKemMtTkpmRmozN3lUbWhBOXJpZTVPZVRyU3B1YmZqUVdiUXhDN2JLemxrYkdXMXB6SnZPYjI5bWctWDd5TGkw?oc=5",
      "title": "Aliran Dana Jumbo Terendus di 5 Saham Komoditas"
+    }
+   ]
+  },
+  {
+   "id": "09d0631c35c3",
+   "title": "Pemerintah Bebaskan Pungutan Ekspor Sawit ke Uni Eropa Mulai 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-27T14:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPS1lrd3JlTFpNWTdZbzlLZURPQ1Q5bGluZG5UZkMxZ3lEUzQ1YmM0dHVkcHotaFZkVGFZNHFFQV9JVDJiRHdOSkpwdmd1RUNzSVo4QUlyaTQwMzI3X242cnNyc2d1WlZ2XzdBQVVYOFZNRVNfbG1CNER1UEtPZmc2c2R0NmR5aVZ4bzFsUG0yajQ5OGtKWVZQRE1tNjA0STRoVDFaZtIBqgFBVV95cUxPa2ZrYjVHWmpvcmJKNjZoM0VFbTRfMmhfb0hRc2pfYThCMHN5b0k4RkZQa2ZsMFg5bFVZSHhfcFZwV1AwTnJWQ2dtTWhCSXlxNnlINjFPcFplMVQtSjdnMmtuREwtaWllVjNLLUItc3VuTDMxODc1aVR6OHlrdHVhczZEUEQ5WDFWUkxZdVgtSUQ1clR0bFZIb0QtWHpCcFFCVVZiOC1rUjdFdw?oc=5",
+     "title": "Pemerintah Bebaskan Pungutan Ekspor Sawit ke Uni Eropa Mulai 2027"
     }
    ]
   },
