@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-27T14:27:57+07:00",
+ "updated": "2026-12-27T14:30:57+07:00",
  "window": {
-  "start": "2026-12-26T14:27:57+07:00",
-  "end": "2026-12-27T14:27:57+07:00",
+  "start": "2026-12-26T14:30:57+07:00",
+  "end": "2026-12-27T14:30:57+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 64
+   "items": 65
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,11 +57,14 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 68
+   "items": 67,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 35
+   "items": 36
   },
   "Mikirduit": {
    "via": "rss",
@@ -1561,22 +1564,6 @@
      "time": "2026-12-26T16:00:23+07:00",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWlVJY0prVVhnNEpibU1mcDhvWFc4cDhpLVhQNzYyVEtSeUhBdHBwTlFKMGRuOXcwMjNSY3dsMVAzUjQwV3dFMTlyV3RYc0NxY0tHSzE1aG96bXRsdEJBTTVnOUk5NUZFM1ZOOGxsOHl4dmtDUnR1UW5IMjNTTWthT2RYNXJSckx0NER2UlpR?oc=5",
      "title": "AS-China Berdamai soal Tarif, Bertikai soal AI"
-    }
-   ]
-  },
-  {
-   "id": "1f10767f9a16",
-   "title": "2 Bank di RI Resmi Tutup Jelang Akhir Tahun, Ini Namanya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "2 Bank resmi ditutup menjelang akhir tahun, ini namanya",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-26T14:30:02+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261226114840-17-797299/2-bank-di-ri-resmi-tutup-jelang-akhir-tahun-ini-namanya",
-     "title": "2 Bank di RI Resmi Tutup Jelang Akhir Tahun, Ini Namanya"
     }
    ]
   }
