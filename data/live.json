@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-27T06:58:05+07:00",
+ "updated": "2026-12-27T07:01:05+07:00",
  "window": {
-  "start": "2026-12-26T06:58:05+07:00",
-  "end": "2026-12-27T06:58:05+07:00",
+  "start": "2026-12-26T07:01:05+07:00",
+  "end": "2026-12-27T07:01:05+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 37
+   "items": 36
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +53,22 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 27
+   "items": 17,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 77
+   "items": 23,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 28
+   "items": 27
   },
   "Mikirduit": {
    "via": "rss",
@@ -550,38 +557,6 @@
      "time": "2026-12-26T09:00:31+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261225225331-17-797261/bursa-saham-ri-sepi-ipo-cuma-9-emiten-melantai-sepanjang-2026",
      "title": "Bursa Saham RI Sepi IPO, Cuma 9 Emiten Melantai Sepanjang 2026"
-    }
-   ]
-  },
-  {
-   "id": "b505e81e1fb2",
-   "title": "Obligasi Korporasi di 2027 Masih Akan Tertekan",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-26T07:00:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbTJXV09UdEFpNXIxbGJYVWx3a1FyZjlNN1o2bDZfdnNuTVkyVlVJT0U1VUd4Z2RaUVlWMnZWNlg0dFpESVRMLTZyRTVRc3BCUVJZUER0VzZfTldHUENBblliS2FSRElSMklma3FMWlpCa1NJS3VFRFZfdFp2M1FjRXFjUmZ6aHM?oc=5",
-     "title": "Obligasi Korporasi di 2027 Masih Akan Tertekan"
-    }
-   ]
-  },
-  {
-   "id": "ab547c084940",
-   "title": "Soal Merger BUMN",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-26T07:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5KRUc0M0MtbEVnZ0RjeHNpVFIyejNnOU01Rm1QbGRVMGgybFRsbHluT19ncGF6V2JjXzRiNjRIckZwOTJkMjdCcWthRXlPQmJ0NHA1TUlmeXZYVTJRRnI4amNn?oc=5",
-     "title": "Soal Merger BUMN"
     }
    ]
   },
