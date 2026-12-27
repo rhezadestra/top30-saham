@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T02:52:22+07:00",
+ "updated": "2026-12-28T03:01:22+07:00",
  "window": {
-  "start": "2026-12-27T02:52:22+07:00",
-  "end": "2026-12-28T02:52:22+07:00",
+  "start": "2026-12-27T03:01:22+07:00",
+  "end": "2026-12-28T03:01:22+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 92
+   "items": 69,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 37
+   "items": 36
   },
   "Investor.id": {
    "via": "google",
-   "items": 49
+   "items": 31,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1478,22 +1484,6 @@
      "time": "2026-12-27T04:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZm1McnBXcE1WN2J6cVdJV2pnallSaTFjQlRlaVhOUXcxUWtrVUxLN0NOMl9KSU9vR3AxWEt0d20tU0Y2cV9jM21wZl83RHhyczFQNi1fek1FUll1aU1oTHhzNDV4MVVyNUVMNUlrSGVNRGpfbTZrSGhpWTZMRXZwSGxBYWk4d2dGeVNqal84OUNlUW5zaDUyVy1EaGxfRlNCYzB5YmFqWWtDWXozay1ubW5raXhsUGJiNm8tdWlIYzJLVEJGWDFwNnU0amswZw?oc=5",
      "title": "Kaleidoskop 2026: Bisnis Broker Saham Maybank Unggul Modal, Stockbit Jawara Transaksi"
-    }
-   ]
-  },
-  {
-   "id": "e880036e0106",
-   "title": "Emiten Sawit Bersiap Dampak Pungutan Ekspor Satu Pintu Mulai Januari 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-27T03:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQR2N3aU1ETEdQMDJmRFR6RXR5NUI1V2p6bHExT0dKZXB2TkN4V3Y0TmdDeGFjQ0F0Q25vamMyaTdKT01leGxGUmtudjNGdHAyVUwxeklLcmYwQ3pEY2NuWU5lNUxvc19TM0oxcW8wdEx5RVEtVnU3TUY4UnpqcmpHQW9JVXYyVXNnU1E4RFNqRHZEYkE1NHo2Yk9fUlIxS0JMbXMtay1mVWN3Ukxkek4zaEVCWDBtcG1qVy05U2ZyTTVQbjg?oc=5",
-     "title": "Emiten Sawit Bersiap Dampak Pungutan Ekspor Satu Pintu Mulai Januari 2027"
     }
    ]
   }
