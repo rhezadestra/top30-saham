@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-27T20:20:03+07:00",
+ "updated": "2026-12-27T20:26:03+07:00",
  "window": {
-  "start": "2026-12-26T20:20:03+07:00",
-  "end": "2026-12-27T20:20:03+07:00",
+  "start": "2026-12-26T20:26:03+07:00",
+  "end": "2026-12-27T20:26:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 89
+   "items": 41,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +57,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 39
+   "items": 40
   },
   "Investor.id": {
    "via": "google",
@@ -154,6 +158,30 @@
   "0d6d460e0b49": 82
  },
  "topics": [
+  {
+   "id": "a26919573bb2",
+   "title": "United Tractors (UNTR) Mengucurkan Pinjaman US$ 25 Juta ke Cucu Usaha",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "UNTR"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-27T08:42:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOaXpXb1dwS0ZUZnRaYndocWdHY3c4b2JWODVpSjkwOGxWXzRZNlJrR1RQNTlaRUJkaHY5ZzM3cUZKYkFweXVLOXQ4ZmtxQzczNE9nMGdHazZZR1BYSDhEM3VoN0dSNDRiSUZkSEJPRGEyNzBwMnRLN1VVS3BuZW1NN3Z6cTNQOUJMU3pQNVlpcVlqMXdRUWljaWMyeldGWXV3VGc?oc=5",
+     "title": "United Tractors (UNTR) Mengucurkan Pinjaman US$ 25 Juta ke Cucu Usaha"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-27T20:22:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMXh2SzVRNkNkS1ExOGEwYnQ3czc0RGp2ajFqcG83bXJ0emlYQjJab0o3Sjg4YkZTelQ0OTBNemR4UGF5X1dDVzZiSFM4Tmk5YTE1MnYzbmd3TzdoelVaOVNkM0ItdzRIeEdYZEFaNC1IT0lfTy1QUy00eTA4NjFOS3Q5eFpYc3hJLXhvUmRUNUpSUEdHMnpSTXlsUFV1U00tRkJDX3BISUV4UVhpY3BaVDBBNk9xX1FIS3dpMEtOcw?oc=5",
+     "title": "Penjualan Alat Berat United Tractors (UNTR) Terkoreksi per November 2026"
+    }
+   ]
+  },
   {
    "id": "11f61d159213",
    "title": "Reasuransi Marein (MREI) Spin-Off Unit Syariah, Izin Usaha dari OJK Resmi Terbit",
@@ -507,24 +535,6 @@
      "time": "2026-12-27T09:00:12+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYmdMdklaYlluUVB2WFRiQ1J4b0dnRmRON3RYenVVTGFwc0VSMlFLVW1Qa0ZFREo4UUplVnh2M0U1aWlfYmVJckxFTVNidVFsOXc3cFpXSVNYejVCTVgwOF80c190ZE5BNHZ5Q1NKN2tnY2U3Z05jaEZ5WFpUM2U3RGxqVmhBWjRXZ25GbkV3YVd5eTJYdXVleldxb3VDdDE0SkVkeUhoZ1FhcWdXUDlUTzJ3?oc=5",
      "title": "Pasar Obligasi 2027: Bersabar di Semester I, Berburu Capital Gain di Semester II"
-    }
-   ]
-  },
-  {
-   "id": "a26919573bb2",
-   "title": "United Tractors (UNTR) Mengucurkan Pinjaman US$ 25 Juta ke Cucu Usaha",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "UNTR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-27T08:42:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOaXpXb1dwS0ZUZnRaYndocWdHY3c4b2JWODVpSjkwOGxWXzRZNlJrR1RQNTlaRUJkaHY5ZzM3cUZKYkFweXVLOXQ4ZmtxQzczNE9nMGdHazZZR1BYSDhEM3VoN0dSNDRiSUZkSEJPRGEyNzBwMnRLN1VVS3BuZW1NN3Z6cTNQOUJMU3pQNVlpcVlqMXdRUWljaWMyeldGWXV3VGc?oc=5",
-     "title": "United Tractors (UNTR) Mengucurkan Pinjaman US$ 25 Juta ke Cucu Usaha"
     }
    ]
   },
