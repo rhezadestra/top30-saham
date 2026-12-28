@@ -2,7 +2,9 @@
 """Seri harian untuk Indonesia Macro Fear & Greed: data/fng/harian.json (dijalankan GitHub Actions, tanpa token).
 
 Isi: {"updated", "s": {kunci: {"n", "src", "url", "p": [[tanggal, nilai], ...]}}}
-  kurs   USD/IDR            Yahoo Finance IDR=X
+  kurs   JISDOR             bi.go.id/id/statistik/indikator (hanya nilai terakhir; riwayat dari data/fng/riwayat.json)
+         Yahoo IDR=X tidak dipakai: banyak titik salah pada Nov-Des 2026
+  kripto Crypto Fear & Greed api.alternative.me (konteks saja)
   ust    US Treasury 10Y    Yahoo Finance ^TNX
   dxy    indeks dolar       Yahoo Finance DX-Y.NYB
   vix    VIX                Yahoo Finance ^VIX
@@ -20,6 +22,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -30,7 +33,6 @@ WIB = timezone(timedelta(hours=7))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 BATAS = 1300  # titik per seri (sekitar 5 tahun)
 YAHOO = {
-    "kurs": ("IDR=X", "USD/IDR", 0, (8000, 40000)),
     "ust": ("%5ETNX", "US Treasury 10Y", 3, (0.2, 20)),
     "dxy": ("DX-Y.NYB", "DXY", 2, (60, 180)),
     "vix": ("%5EVIX", "VIX", 2, (5, 150)),
@@ -123,6 +125,9 @@ def bi():
     m = re.search(r"SRBI \(Setelmen Neto Nonresiden ?\) ?([-−–]?) ?Rp ?([\d.,]+) triliun \(periode [^)]*?[-–] ?(\d{1,2}) (\w+) (\d{4}) ?\)", t)
     if m and m[4].lower() in BULAN:
         out["ytd"] = [f"{m[5]}-{BULAN[m[4].lower()]:02d}-{int(m[3]):02d}", n((m[1] and "-") + m[2])]
+    m = re.search(r"JISDOR ?Rp ?([\d.]+)(?:,\d+)? (\d{1,2}) (\w+) (\d{4})", t)
+    if m and m[3].lower()[:3] in BLN and 8000 < n(m[1]) < 40000:
+        out["kurs"] = [f"{m[4]}-{BLN[m[3].lower()[:3]]:02d}-{int(m[2]):02d}", round(n(m[1]))]
     if "ytd" not in out:
         raise RuntimeError("angka SRBI tidak ditemukan: " + t[t.find("SRBI") - 60:t.find("SRBI") + 200])
     return out
@@ -135,10 +140,10 @@ BLN.update({"mei": 5, "agu": 8, "ags": 8, "agt": 8, "okt": 10, "nop": 11, "des":
 
 
 def baca_sbn(b):
-    """{tanggal: kepemilikan nonresiden (Rp triliun)} dari satu PDF DJPPR. Tiap kolom diperiksa jumlahnya."""
+    """{tanggal: (nonresiden, bank)} dalam Rp triliun dari satu PDF DJPPR. Tiap kolom diperiksa jumlahnya."""
     from pypdf import PdfReader
     kolom, tgl = [], []
-    ang = r"\(?-?[\d.]*\d,\d\d\)?|-(?= )"
+    ang = r"\(?-?[\d.]*\d,\d\d\)?|-(?=\s{2,})"
     n = lambda x: 0.0 if x == "-" else (-1 if "(" in x else 1) * float(x.strip("()").replace(".", "").replace(",", "."))  # noqa: E731
     for h in PdfReader(io.BytesIO(b)).pages:
         t = h.extract_text()
@@ -149,7 +154,7 @@ def baca_sbn(b):
                     tgl.append(x)
         rows = []
         for ln in t.split("\n"):
-            v = [n(x) for x in re.findall(ang, ln + " ")]
+            v = [n(x) for x in re.findall(ang, ln + "  ")]
             if len(v) >= 3 and len(v) % 3 == 0:
                 rows.append(v[2::3])
         if len(rows) < 15:
@@ -159,10 +164,15 @@ def baca_sbn(b):
             k = [r[c] for r in rows]
             if abs(k[7] - (k[8] + k[9] + k[10] + k[12] + k[13])) > 0.1 or abs(k[14] - (k[0] + k[3] + k[7])) > 0.1:
                 raise RuntimeError(f"jumlah kolom tidak cocok: {k}")
-            kolom.append(k[10])
+            kolom.append((k[10], k[0]))
     if not kolom or len(kolom) != len(tgl):
         raise RuntimeError(f"{len(kolom)} kolom, {len(tgl)} tanggal {tgl[:3]}..{tgl[-2:]}")
     return dict(zip(sorted(tgl), kolom))
+
+
+def kripto():
+    j = json.loads(get("https://api.alternative.me/fng/?limit=30"))
+    return {datetime.fromtimestamp(int(x["timestamp"]), timezone.utc).strftime("%Y-%m-%d"): int(x["value"]) for x in j["data"]}
 
 
 def sbn_asing(punya):
@@ -173,7 +183,11 @@ def sbn_asing(punya):
         raise RuntimeError("daftar berkas DJPPR kosong")
     out, salah = {}, []
     banyak = 2 if len(punya) > 60 else 30
+    mulai = time.time()
     for d, u in F[:banyak]:
+        if time.time() - mulai > 420:
+            salah.append("berhenti: waktu habis")
+            break
         try:
             out.update(baca_sbn(get(u, t=90)))
         except Exception as e:  # noqa: BLE001
@@ -207,7 +221,13 @@ def main():
         isi(k, nama, "Yahoo Finance", "https://finance.yahoo.com/quote/" + sym + "/", lambda s=sym, d=dec, l=lim: yahoo(s, d, l), True)
     isi("hy", "US high yield OAS", "ICE BofA lewat FRED", "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", lambda: fred("BAMLH0A0HYM2"), True)
     isi("sbn10", "SBN 10Y", "TradingView (TVC:ID10Y)", "https://www.tradingview.com/symbols/TVC-ID10Y/", lambda: tradingview("TVC:ID10Y"), False)
-    isi("sbn", "Kepemilikan nonresiden di SBN rupiah (Rp T)", "DJPPR Kementerian Keuangan", DJPPR, lambda: sbn_asing((S.get("sbn") or {}).get("p", [])), False)
+    try:
+        q = sbn_asing((S.get("sbn") or {}).get("p", []))
+        isi("sbn", "Kepemilikan nonresiden di SBN rupiah (Rp T)", "DJPPR Kementerian Keuangan", DJPPR, lambda: {d: v[0] for d, v in q.items()}, False)
+        isi("bank", "Kepemilikan bank di SBN rupiah (Rp T)", "DJPPR Kementerian Keuangan", DJPPR, lambda: {d: v[1] for d, v in q.items()}, False)
+    except Exception as e:  # noqa: BLE001
+        gagal["sbn"] = str(e)[:300]
+    isi("kripto", "Crypto Fear & Greed", "alternative.me", "https://alternative.me/crypto/fear-and-greed-index/", kripto, False)
     try:
         b = bi()
         p = {d: v for d, v in (S.get("srbi") or {}).get("p", [])}
@@ -215,6 +235,12 @@ def main():
         N = {x[0]: x[1] for x in (S.get("srbi") or {}).get("neto", [])}
         if "neto" in b:
             N[b["neto"][0]] = b["neto"][1]
+        if "kurs" in b:
+            q = {d: v for d, v in (S.get("kurs") or {}).get("p", [])} if "JISDOR" in (S.get("kurs") or {}).get("src", "") else {}
+            q[b["kurs"][0]] = b["kurs"][1]
+            S["kurs"] = {"n": "USD/IDR", "src": "Bank Indonesia (JISDOR)", "url": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx", "p": [[d, q[d]] for d in sorted(q)][-BATAS:]}
+        else:
+            gagal["kurs"] = "JISDOR tidak ditemukan di halaman Indikator"
         S["srbi"] = {"n": "SRBI nonresiden, setelmen neto sejak awal tahun (Rp T)", "src": "Bank Indonesia", "url": BI,
                      "p": [[d, p[d]] for d in sorted(p)][-300:], "neto": [[a, c] for a, c in N.items()][-60:]}
     except Exception as e:  # noqa: BLE001
