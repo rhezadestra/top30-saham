@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T21:44:47+07:00",
+ "updated": "2026-12-28T21:50:47+07:00",
  "window": {
-  "start": "2026-12-27T21:44:47+07:00",
-  "end": "2026-12-28T21:44:47+07:00",
+  "start": "2026-12-27T21:50:47+07:00",
+  "end": "2026-12-28T21:50:47+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 186
+   "items": 184
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 92
+   "items": 76,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -61,7 +64,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 93
+   "items": 92
   },
   "Mikirduit": {
    "via": "rss",
@@ -3353,22 +3356,6 @@
      "time": "2026-12-28T05:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131708/kalender-ekonomi-pasar-tunggu-sinyal-the-fed-jelang-akhir-tahun",
      "title": "Kalender Ekonomi: Pasar Tunggu Sinyal The Fed Jelang Akhir Tahun"
-    }
-   ]
-  },
-  {
-   "id": "8d8a837b85f1",
-   "title": "Dana Jumbo Jadi Andalan Bank, Persaingan Berebut Nasabah Kian Ketat",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-27T21:48:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbm9Fei0tdG1TaFA5NEVnQlU1YUxzckltTXJMdnlVbzlpaU5ZWXh4eDFQNElPSzBISTZmZFRCRUZGWE5mY0JHWk1ZcTJQN3VTcXViY0hIQTdGRDZCZXhjbXNta1V0X2hLZVc4b0NKX001cllSamNQWi1hdWYzMXBwVUc3RUlBQldPdGdQNGk2WXEza1prRXNkS3VJanNoOWYwNDlF0gGcAUFVX3lxTE9XNjJFZEdLT1ZkNXJtLTd2V2J6bURIdGxpVG4tUzhnVGY1dHVzaldhUHdhTF9vQWRxSmFqNTJXaFVzQ2ZLVFh6M3diSEtUOGdtUFRfTGhxNVRYamxNMUgtQmhBa2tEWGNXRWN6VlBRY1VGSWNsanB1MG53OEJ1b0UxaDg4UmZNSGZZSmV6ZFhOcVJsUzRQQUMtQzJNMw?oc=5",
-     "title": "Dana Jumbo Jadi Andalan Bank, Persaingan Berebut Nasabah Kian Ketat"
     }
    ]
   }
