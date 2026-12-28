@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T16:28:14+07:00",
+ "updated": "2026-12-28T16:31:15+07:00",
  "window": {
-  "start": "2026-12-27T16:28:14+07:00",
-  "end": "2026-12-28T16:28:14+07:00",
+  "start": "2026-12-27T16:31:15+07:00",
+  "end": "2026-12-28T16:31:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 154
+   "items": 126,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +56,22 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 77
+   "items": 38,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 154
+   "items": 61,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 77
+   "items": 78
   },
   "Mikirduit": {
    "via": "rss",
@@ -814,28 +824,6 @@
      "time": "2026-12-27T20:36:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQazdjbmFvakZINGpabWJUYTBwUWZVb09jazdIY2MtRkczWDhPVDVfY2Z0MjZnX3AyRTcxZm1GME40STZnMTVjUjk1MU9rNzM4elpsUmRFVl9rcV9mSGFzbDVyaHJqMlZRa3psUG5hdGtmSlpPeVd5Q0xsRnRLMUdqeC1uMDI4c3NldmJKNnlORnlNWnlLZURpc2E3VmdNTU5kQjV5TVdhMG1LaXZRLWNCODdkTHdGRVRFWVZIVDEyTzYtUFNWeEYzZG5oONIB0AFBVV95cUxQYXBUZGNKLXpVeDZLSW5tYVZORUg1dmJacExMWXNwQWVVOEt0bm1ZWEFNQ1RIRzJqQ09fdzFsUUh2SVhscUo0TVg1bkF4OTV0dWVHNi13VURhTTZseWdGN2xBQWV5aHBrLS1LNVF4cGZ5MmwweTBZT3BST2JIeVlzZWdGQlE0N0lnajNHVVk3eE1fR3o4Y2g4djBZWXF1cTR3M1BBUHBiRzM4dXJhMjhFNzA1MHlFQUZoUWhOWWJETnZvaDBscW5UeUttcnl1MElx?oc=5",
      "title": "Jasa Marga Tebar Diskon Tarif Tol 30 Persen, Berlaku Besok di Tujuh Ruas Trans Jawa dan Bandung"
-    }
-   ]
-  },
-  {
-   "id": "75f05920b071",
-   "title": "Jakarta Terapkan Tarif Integrasi Transportasi Per 2 Januari 2026",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Provinsi DKI Jakarta akan mulai memberlakukan tarif integrasi antarmoda transportasi pada 2 Januari 2027. Skema ini memungkinkan penumpang menggunaka",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-27T16:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131694/jakarta-terapkan-tarif-integrasi-transportasi-per-2-januari-2026",
-     "title": "Jakarta Terapkan Tarif Integrasi Transportasi Per 2 Januari 2026"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-27T16:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131694/jakarta-terapkan-tarif-integrasi-transportasi-per-2-januari-2027",
-     "title": "Jakarta Terapkan Tarif Integrasi Transportasi Per 2 Januari 2027"
     }
    ]
   },
@@ -2708,22 +2696,6 @@
      "time": "2026-12-27T17:56:42+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWG9pTWdoN3pfUllMMno5Nl9odl9YZzdrVE50Z0JpOU5Nd1hsQmY2elEtb1NxQVFWeXU4X1o1dzJyVDhHQWJldDk0ZGJxeG5fWlBWMi10QnlJT1ZSbE1uUFFRRHI5MnZjXzVQM3ZoZmY5VkV3blFXUUZHNGVORzBHUUJDWG1FeWVDV2RHdktKY1Eyak8zQ1BhUk5BT2lpdzRTRTV6cHVRYUtRN2s?oc=5",
      "title": "Tarif Integrasi DKI Maksimal Rp 10.000, Beban Kelas Menengah Lebih Ringan"
-    }
-   ]
-  },
-  {
-   "id": "e9eaedf00bee",
-   "title": "Bank Siaga Penuh Hadapi Ancaman Baru, ATM dan M-Banking Bisa Disetop",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Kemajuan teknologi AI menimbulkan kekhawatiran baru bagi keamanan sistem keuangan global.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-27T16:30:11+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261227134310-17-797492/bank-siaga-penuh-hadapi-ancaman-baru-atm-dan-m-banking-bisa-disetop",
-     "title": "Bank Siaga Penuh Hadapi Ancaman Baru, ATM dan M-Banking Bisa Disetop"
     }
    ]
   }
