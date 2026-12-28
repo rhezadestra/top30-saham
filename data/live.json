@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T13:13:09+07:00",
+ "updated": "2026-12-28T13:16:09+07:00",
  "window": {
-  "start": "2026-12-27T13:13:09+07:00",
-  "end": "2026-12-28T13:13:09+07:00",
+  "start": "2026-12-27T13:16:09+07:00",
+  "end": "2026-12-28T13:16:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 140
+   "items": 142
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +57,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 134
+   "items": 82,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -310,6 +314,28 @@
      "time": "2026-12-28T07:20:43+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261227232243-17-797552/bisnis-dibatasi-ojk-ada-apa-dengan-pt-reasuransi-nasional-indonesia",
      "title": "Bisnis Dibatasi OJK, Ada Apa dengan PT Reasuransi Nasional Indonesia?"
+    }
+   ]
+  },
+  {
+   "id": "23b776b78294",
+   "title": "Trump Tolak Teken UU Pembatasan Ekspor Cip AI ke Cina",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-28T08:33:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbXVaOXdJNUlCVko5X2xuTUVQaXI1VGNJRV9ydDNCemQ2b2hhbDZMNmIweVYwYUN1T1Q2cGcza3ZoTzFIWThVQ3I0RGVTTHZRY21pNUFBRGRWYll4S0oyT0NHYjB5TTVzb2ZRalVoWmt5WXdEVl9Nem12ZDVWcUtMeEVHb25QTV9mdTZXblhyamdfZzJyNnJSaUwwVkUtbG0yTjM3TEw3SVhUQQ?oc=5",
+     "title": "Trump Tolak Teken UU Pembatasan Ekspor Cip AI ke Cina"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-28T13:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYkFpX1FJa1V2SmFQYzgwa3FpZ3BGSEUtd2V4am5SbG5yeHBybU4xZEF6RzNENUwyMXBjaTFwWjJXbzJQMzhySWZYV2pkZU5MZG1lSWtONTJsZUNoMDluajg4SUI3NXNIVVhrSTJBNmFhUHJBOTBXYU4tLWE1cWJvT0dKdDg3TVRvU1lGbkIxVGxHQQ?oc=5",
+     "title": "Trump Tolak Teken RUU Pembatasan Ekspor Chip AS"
     }
    ]
   },
@@ -1913,22 +1939,6 @@
      "time": "2026-12-28T08:36:51+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261228080430-17-797577/usai-natal-cari-cuan-lagi-simak-5-pilihan-saham-hari-ini",
      "title": "Usai Natal Cari Cuan Lagi, Simak 5 Pilihan Saham Hari Ini"
-    }
-   ]
-  },
-  {
-   "id": "23b776b78294",
-   "title": "Trump Tolak Teken UU Pembatasan Ekspor Cip AI ke Cina",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-28T08:33:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbXVaOXdJNUlCVko5X2xuTUVQaXI1VGNJRV9ydDNCemQ2b2hhbDZMNmIweVYwYUN1T1Q2cGcza3ZoTzFIWThVQ3I0RGVTTHZRY21pNUFBRGRWYll4S0oyT0NHYjB5TTVzb2ZRalVoWmt5WXdEVl9Nem12ZDVWcUtMeEVHb25QTV9mdTZXblhyamdfZzJyNnJSaUwwVkUtbG0yTjM3TEw3SVhUQQ?oc=5",
-     "title": "Trump Tolak Teken UU Pembatasan Ekspor Cip AI ke Cina"
     }
    ]
   },
