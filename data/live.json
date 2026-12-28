@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T17:35:09+07:00",
+ "updated": "2026-12-28T17:44:09+07:00",
  "window": {
-  "start": "2026-12-27T17:35:09+07:00",
-  "end": "2026-12-28T17:35:09+07:00",
+  "start": "2026-12-27T17:44:09+07:00",
+  "end": "2026-12-28T17:44:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 154
+   "items": 156
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +53,19 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
+   "items": 88
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 3,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 83
+   "items": 84
   },
   "Mikirduit": {
    "via": "rss",
@@ -288,6 +292,34 @@
    ]
   },
   {
+   "id": "8f41a54cce86",
+   "title": "OJK Beri Izin Usaha 2 Reasuransi Syariah jelang Tutup Tahun",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK memberikan izin usaha reasuransi syariah kepada PT Reasuransi Nusantara Makmur Syariah dan PT Marein Reasuransi Syariah.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-28T16:49:57+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261228164815-17-797839/ojk-beri-izin-usaha-2-reasuransi-syariah-jelang-tutup-tahun",
+     "title": "OJK Beri Izin Usaha 2 Reasuransi Syariah jelang Tutup Tahun"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T17:09:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON19YSjFYa3QtUEFrWExjd3R0TllmMjdvQUJFT09seWVIdDBibkFYZHJUM0lBOVNYeHB3RDdPYTJhaTZ2RVRmUHlxb3dJdTVsWF8yaHh2U2VVamJFSmhxREd1SnNmbFc4bXRkN0dUMUhIVnFmMGR1NjJtRmQ3VWpLTS1UN0JGNGdvbWI2UUlXOF9EU2RmcDRMX21mVU1zMnVTRmIxYldxMFlFUdIBowFBVV95cUxNdDZfN0lGWE8tV1dleVZ1ZURlRnhTdTJwNVBYVDY3Z1l3S2dzUFVSQVVGSmR5WUp3XzBjcVc4V0pnYjJNeWl5QmlwRUtlS0FqQkxVVzBCUTJHUU1WUklWS252UGJ3Q2RHVU42SnFkb3BrZ3p3NE5UQlIzR1JrV3hfbWNsdU5uMlZkQmhGOXhvZFZ1NDE2clBjY3J4b2pvcU13QjA4?oc=5",
+     "title": "OJK Beri Izin Usaha Reasuransi Syariah kepada Marein Reasuransi Syariah"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T17:36:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNb01fbkF6WEhydFZrckJNNGh1VXhrWXY5MGdxZDBWeWJTQlIxMHhrY040Y3FpMl8xLVZYS3NQTWdnTHA4WVJIRUZRS3JiQmRaX0wzNjJEdmNOOEJrSk13OFJjNlNyaWdnWWZnSFRpckNsRnhPZjhkd3h4SklLTFVFOUEtR0NzSGFmSEs4aWN4bzhuVDZJQjZFd0tIWDJmWHliOE9oNnR4U1XSAaIBQVVfeXFMT0R4SjJYUUdidlk1SThkSjJSdm4welNZUW9wSTBYZ1FZRWNVY2E0QVdyd0R3TnkzZE9LZmRpXzdFb3RhMnB0VXEyWkNsdWVlSDhud1ZLLUpaYTRRZEVMTkdOSXNZTzBzc1Z0dXhxUm9jX2VJYXRPUzlhcHJmc0d1cDZnYzc0U0pTa3o2bjdMa3FVRi0yVk9EUi1ZVGxhWFNCeFFB?oc=5",
+     "title": "OJK Beri Izin Usaha Asuransi Umum Syariah kepada Asuransi Central Asia"
+    }
+   ]
+  },
+  {
    "id": "67408322ba60",
    "title": "Keramika Indonesia (KIAS) Siapkan Tiga Opsi Untuk Memenuhi Ketentuan Free Float",
    "category": "Aksi korporasi",
@@ -332,28 +364,6 @@
      "time": "2026-12-28T11:53:47+07:00",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcVpCYVowbHQ4RnRZRG9DTkxrbk1DeTJ4SVZfaUpFa2NzRVQyejdWM3c3andCNnBFVDdLcjJWMTNpOXhmNURFdDRjMllJNW9oVkJ6RHhWWkpXc3k5djU3MW1tdFcxLXotRnpPS08xdktiSXhEdHJxVjlLQzBxMU9IYmlTSGpybjVSTnJoZ0RYNVNNOE9wVEFj?oc=5",
      "title": "United Tractors (UNTR) Beri Fasilitas Pinjaman ke Cucu Usaha"
-    }
-   ]
-  },
-  {
-   "id": "8f41a54cce86",
-   "title": "OJK Beri Izin Usaha 2 Reasuransi Syariah jelang Tutup Tahun",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK memberikan izin usaha reasuransi syariah kepada PT Reasuransi Nusantara Makmur Syariah dan PT Marein Reasuransi Syariah.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T16:49:57+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228164815-17-797839/ojk-beri-izin-usaha-2-reasuransi-syariah-jelang-tutup-tahun",
-     "title": "OJK Beri Izin Usaha 2 Reasuransi Syariah jelang Tutup Tahun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T17:09:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON19YSjFYa3QtUEFrWExjd3R0TllmMjdvQUJFT09seWVIdDBibkFYZHJUM0lBOVNYeHB3RDdPYTJhaTZ2RVRmUHlxb3dJdTVsWF8yaHh2U2VVamJFSmhxREd1SnNmbFc4bXRkN0dUMUhIVnFmMGR1NjJtRmQ3VWpLTS1UN0JGNGdvbWI2UUlXOF9EU2RmcDRMX21mVU1zMnVTRmIxYldxMFlFUdIBowFBVV95cUxNdDZfN0lGWE8tV1dleVZ1ZURlRnhTdTJwNVBYVDY3Z1l3S2dzUFVSQVVGSmR5WUp3XzBjcVc4V0pnYjJNeWl5QmlwRUtlS0FqQkxVVzBCUTJHUU1WUklWS252UGJ3Q2RHVU42SnFkb3BrZ3p3NE5UQlIzR1JrV3hfbWNsdU5uMlZkQmhGOXhvZFZ1NDE2clBjY3J4b2pvcU13QjA4?oc=5",
-     "title": "OJK Beri Izin Usaha Reasuransi Syariah kepada Marein Reasuransi Syariah"
     }
    ]
   },
@@ -1430,6 +1440,27 @@
      "time": "2026-12-28T05:22:31+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdWxjdVFTMXhXUGxDbkVJenhHQ1BCMUpWMlB5aHVXSXlMOXhYQjZJbU5RSTBhR3ZpQnVscnoySDhzWFd5NHJWWE1GYzR5VFlqcDdZazdaTHZBY1FoM1VYM1lydUR6UVc5Y3JtM28zb2dnU0kzaHdfUmZ5bjhVdzE5ZEx1dlpERnd0MlFIREJ2NHFhaXRSem9mSVZrRlFTakV3ODhpSjdwc9IBnwFBVV95cUxOM2F6MTRoeG84UWdRQ2ROS18zb3FLZUc5c0lwNVNZYW9UeHlUNjNza0psYXdYU0drVHlpVjd5SzJ4dGpaa2QwNGp2RUlvOHM0RFNFSi1vQy1jX2JQbFlYMmkxVngwVzF2WXJJSVlETkRaRS04Ul9CRElBWlNwT19RTW5kTjJwMmtmQUUxSVdQSko3c3FLakR1d0pJLVpwVlk?oc=5",
      "title": "Saham HSC Susut Kapitalisasi 0,88% pada 23 Desember, Saham BREN Menekan"
+    }
+   ]
+  },
+  {
+   "id": "2de8a017fc89",
+   "title": "Saham Big Banks Sideways Jelang Akhir 2026, Simak Prospek BBCA, BBNI, BBRI & BMRI",
+   "category": "Kinerja",
+   "tickers": [
+    "BBCA",
+    "BBNI",
+    "BBRI",
+    "BMRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T17:36:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcXVvdnZEVkRmVm9ZYnY5dEJSWG42QlMxRmtfdnVVRWpHRU00RnVKRU5qdUkyUUJweWN5eDJzWTI4M251QU80aFEyRGNsdmo4MklpYTRZOEU1dFl6cEVHUDM2UFE2WGtNZ1pPWGhXUXpQZzRBVHBCWHNVNWhxZXRhcXRwSG1jOHB5aGJwNzNwODRDS3RaSklVWG1iNVZNa3o1VVFGUTVScEdLRTljckdWcNIBqgFBVV95cUxQYlFmc1ctTFZ5VjhzRDlkNExTNkxiZk8yUGVhSjlFQmJsb3lfR1JHQkY4ajhhLUNHemJWaTlreXRFUkdWTHJBWl9PTmhadnE3dzVQeUR3MW1Tb3pienFUblNqYzhtbGhWRHd3WTBQdjFtZ1FVRmlCUjU0dGRCMXduSHdCeWFNRkU2LTh2cE1iN1k4aG1JZlZzQUtlN25uNUxDbWEwZ1hoa1BSZw?oc=5",
+     "title": "Saham Big Banks Sideways Jelang Akhir 2026, Simak Prospek BBCA, BBNI, BBRI & BMRI"
     }
    ]
   },
