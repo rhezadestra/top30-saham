@@ -176,6 +176,24 @@ def ytd_beda(s, t, geser, minimal):
     return d0, d1, v1 - v0
 
 
+def arah(s, d1, ytd=False):
+    """Arah terbaru: (tanggal awal, perubahan) sejak titik yang paling dekat dengan dua pekan sebelumnya (8 sampai 25 hari)."""
+    d0, v0 = s.dekat(d1, 14, 8)
+    if not d0 or (hari(d1) - hari(d0)).days > 25:
+        return None
+    if ytd:
+        return d0, ytd_beda(s, d1, 14, 8)[2]
+    return d0, s.akhir(d1)[1] - v0
+
+
+def arus(k, x, a, info):
+    """Skor arus: setengah dari total sebulan, setengah dari arah dua pekan terakhir (dijadikan laju 30 hari)."""
+    if not a:
+        return skala(k, x), info
+    laju = a[1] / (hari(info["d"]) - hari(a[0])).days * 30
+    return (skala(k, x) + skala(k, laju)) / 2, {**info, "b": a[1], "bd": a[0]}
+
+
 def nilai(X, t):
     """Semua indikator pada tanggal t: {kunci: (skor, info)}."""
     o = {}
@@ -196,11 +214,11 @@ def nilai(X, t):
     if d1 and (hari(t) - hari(d1)).days <= 35:
         d0, v0 = X.sbn.dekat(d1, 30, 21)
         if d0:
-            o["sbn"] = (skala("sbn", v1 - v0), {"d": d1, "d0": d0, "x": v1 - v0, "pos": v1})
+            o["sbn"] = arus("sbn", v1 - v0, arah(X.sbn, d1), {"d": d1, "d0": d0, "x": v1 - v0, "pos": v1})
     for k, s in (("srbi", X.srbi), ("saham", X.saham)):
         q = ytd_beda(s, t, 30, 14)
         if q and (hari(t) - hari(q[1])).days <= 35:
-            o[k] = (skala(k, q[2]), {"d": q[1], "d0": q[0], "x": q[2], "ytd": s.akhir(t)[1]})
+            o[k] = arus(k, q[2], arah(s, q[1], True), {"d": q[1], "d0": q[0], "x": q[2], "ytd": s.akhir(t)[1]})
     q = [x for x in X.iif if x[2] <= t]
     if q:
         q = max(q, key=lambda x: x[0])
@@ -283,6 +301,13 @@ def posisi(L, en=False):
     return f"higher than {p}% of the past three years" if en else f"lebih tinggi dari {p}% waktu dalam 3 tahun terakhir"
 
 
+def baru(I, en=False):
+    """Arah terbaru: perubahan sejak titik sebelumnya."""
+    if I.get("b") is None:
+        return ""
+    return f"Since {tg(I['bd'], True, False)}: {rp(I['b'], True)}." if en else f"Sejak {tg(I['bd'], th=False)}: {rp(I['b'])}."
+
+
 def tulis(k, sk, I, X):
     """(nama, nilai, bacaan, aturan) dalam dua bahasa + sumber."""
     H = X.H
@@ -291,6 +316,8 @@ def tulis(k, sk, I, X):
     r_en = "Half from its position against the past three years, half from its {} change. Higher and rising means more fear."
     s_id = "Skala tetap: {}. Di antaranya garis lurus."
     s_en = "Fixed scale: {}. Straight lines in between."
+    a_id = "Setengah dari total sebulan, setengah dari arah dua pekan terakhir (dijadikan laju sebulan). Skala: {}."
+    a_en = "Half from the one-month total, half from the last two weeks (as a monthly pace). Scale: {}."
     pt = lambda q, sat, en: ", ".join(f"{'−' if a < 0 else '+' if a > 0 else ''}{abs(a)}{sat} → {b}" for a, b in SK[q][1:-1])  # noqa: E731
     if k in ("ust", "dxy", "vix", "hy"):
         nm = {"ust": ("Yield US Treasury 10 tahun", "US Treasury 10-year yield"), "dxy": ("Indeks dolar (DXY)", "US dollar index (DXY)"),
@@ -312,13 +339,9 @@ def tulis(k, sk, I, X):
                 (r_id.format("1 bulan" if k == "vix" else "3 bulan"), r_en.format("1-month" if k == "vix" else "3-month")), *src(k))
     if k == "iif":
         m = X.M["iif"]
-        a, b = ("keluar", "out") if I["x"] < 0 else ("masuk", "in")
-        beruntun = 0
-        for x in sorted((x for x in X.iif if x[2] <= I["d"]), reverse=True):
-            if (x[1] < 0) != (I["x"] < 0):
-                break
-            beruntun += 1
-        ek = (f" {beruntun} bulan berturut-turut dana {a}.", f" {beruntun} straight months of money moving {b}.") if beruntun > 1 else ("", "")
+        lalu = sorted(x for x in X.iif if x[0] < I["bln"] and x[2] <= I["d"])[-1:]
+        f = lambda v, e: f"{'−' if v < 0 else '+'}US${abs(v):.1f} bn" if e else f"{'−' if v < 0 else '+'}US${n_id(abs(v), 1)} miliar"  # noqa: E731
+        ek = (f" Bulan sebelumnya {f(lalu[0][1], 0)}.", f" The month before: {f(lalu[0][1], 1)}.") if lalu else ("", "")
         return (("Arus dana ke negara berkembang", "Flows to emerging markets"),
                 (f"{'−' if I['x'] < 0 else '+'}US${n_id(abs(I['x']), 1)} miliar ({bl(I['bln'])})", f"{'−' if I['x'] < 0 else '+'}US${abs(I['x']):.1f} bn ({bl(I['bln'], True)})"),
                 (f"Dana asing di saham dan obligasi seluruh negara berkembang.{ek[0]}", f"Foreign money in stocks and bonds across emerging markets.{ek[1]}"),
@@ -326,22 +349,22 @@ def tulis(k, sk, I, X):
     if k == "sbn":
         return (("Asing di SBN, ±1 bulan", "Foreign holdings of government bonds, ~1 month"),
                 (f"{rp(I['x'])} ({tg(I['d0'], th=False)}–{tg(I['d'])})", f"{rp(I['x'], True)} ({tg(I['d0'], True, False)}–{tg(I['d'], True)})"),
-                (f"Kepemilikan asing kini Rp{n_id(I['pos'])} T.", f"Foreign holdings now stand at Rp{I['pos']:,.2f} T."),
-                (s_id.format(pt("sbn", " T", 0)), s_en.format(pt("sbn", " T", 1))), *src("sbn"))
+                (f"Kepemilikan asing kini Rp{n_id(I['pos'])} T. {baru(I)}", f"Foreign holdings now stand at Rp{I['pos']:,.2f} T. {baru(I, True)}"),
+                (a_id.format(pt("sbn", " T", 0)), a_en.format(pt("sbn", " T", 1))), *src("sbn"))
     if k == "srbi":
         N = (H.get("srbi") or {}).get("neto") or []
         ek = (f" Pekan terakhir ({N[-1][0]}): {rp(N[-1][1])}.", f" Latest week: {rp(N[-1][1], True)}.") if N else ("", "")
         return (("Asing di SRBI, ±1 bulan", "Foreign money in SRBI, ~1 month"),
                 (f"{rp(I['x'])} ({tg(I['d0'], th=False)}–{tg(I['d'])})", f"{rp(I['x'], True)} ({tg(I['d0'], True, False)}–{tg(I['d'], True)})"),
-                (f"Sejak awal tahun {rp(I['ytd'])}.{ek[0]} SRBI adalah surat berharga rupiah Bank Indonesia.", f"{rp(I['ytd'], True)} year to date.{ek[1]} SRBI are rupiah securities issued by Bank Indonesia."),
-                (s_id.format(pt("srbi", " T", 0)), s_en.format(pt("srbi", " T", 1))), *(src("srbi") if "srbi" in H else (X.M["srbi"]["src"], X.M["srbi"]["url"])))
+                (f"Sejak awal tahun {rp(I['ytd'])}. {baru(I)}{ek[0]} SRBI adalah surat berharga rupiah Bank Indonesia.", f"{rp(I['ytd'], True)} year to date. {baru(I, True)}{ek[1]} SRBI are rupiah securities issued by Bank Indonesia."),
+                (a_id.format(pt("srbi", " T", 0)), a_en.format(pt("srbi", " T", 1))), *(src("srbi") if "srbi" in H else (X.M["srbi"]["src"], X.M["srbi"]["url"])))
     if k == "saham":
         m = X.M["saham"]
         u = next((x[2] for x in m["p"] if x[0] == I["d"] and len(x) > 2), m["url"])
         return (("Net foreign saham, ±1 bulan", "Net foreign stock flows, ~1 month"),
                 (f"{rp(I['x'])} ({tg(I['d0'], th=False)}–{tg(I['d'])})", f"{rp(I['x'], True)} ({tg(I['d0'], True, False)}–{tg(I['d'], True)})"),
-                (f"Sejak awal tahun {rp(I['ytd'])} di seluruh pasar BEI.", f"{rp(I['ytd'], True)} year to date across the IDX."),
-                (s_id.format(pt("saham", " T", 0)), s_en.format(pt("saham", " T", 1))), m["src"], u)
+                (f"Sejak awal tahun {rp(I['ytd'])} di seluruh pasar BEI. {baru(I)}", f"{rp(I['ytd'], True)} year to date across the IDX. {baru(I, True)}"),
+                (a_id.format(pt("saham", " T", 0)), a_en.format(pt("saham", " T", 1))), m["src"], u)
     if k in ("cds", "spread"):
         nm = {"cds": ("CDS Indonesia 5 tahun", "Indonesia 5-year CDS"), "spread": ("Selisih yield SBN dan US Treasury", "Yield gap over US Treasuries")}[k]
         b = I["x"] - I["x0"]
@@ -480,6 +503,13 @@ def insight(o, g, X, s0):
         if u != t and G[u] > 50:
             x += f" Penahan terkuat: {f(u, 0)}."
             y += f" The strongest support: {f(u, 1)}."
+        if w == "arus":
+            q = [k for k in q if o[k][1].get("b") is not None]
+            bln, br = sum(o[k][1]["x"] for k in q), sum(o[k][1]["b"] for k in q)
+            if q and bln * br < 0 and abs(br) >= 1:
+                N = {"sbn": ("SBN", "bonds"), "srbi": ("SRBI", "SRBI"), "saham": ("saham", "stocks")}
+                x += f" Dua pekan terakhir berbalik {'keluar' if br < 0 else 'masuk'}: " + ", ".join(f"{N[k][0]} {rp(o[k][1]['b'])} sejak {tg(o[k][1]['bd'], th=False)}" for k in q) + "."
+                y += f" The last two weeks have turned {'outward' if br < 0 else 'inward'}: " + ", ".join(f"{N[k][1]} {rp(o[k][1]['b'], True)} since {tg(o[k][1]['bd'], True, False)}" for k in q) + "."
         a.append(x)
         b.append(y)
     return a, b
@@ -555,6 +585,11 @@ def main():
         a, b, c = komposit(q)
         if a is not None and b >= 65 and len(c) == 3:
             H.append({"d": d, "s": round(a, 2), "g": c, "w": b, "i": {x: round(q[x][0]) for x in q}})
+    for x, y in zip(H, H[1:]):
+        p, q = nilai(X, x["d"]), nilai(X, y["d"])
+        sama = [i for i in BOBOT if i in p and i in q]
+        W = sum(BOBOT[i] for i in sama)
+        y["dl"] = round(sum(BOBOT[i] * (q[i][0] - p[i][0]) for i in sama) / W, 2)
     lama = muat("fng.json") or {}
     # titik harian skor resmi (disimpan sejak metode ini dipakai)
     hr = {x[0]: x[1] for x in (lama.get("harian") or [])} if lama.get("v") == 2 else {}
@@ -603,6 +638,7 @@ def main():
            "composite": {"score": round(s), "score_raw": round(s, 2), "zone": zone(s), "bobot": w}, "weights": {a: b / 100 for a, _, _, b in GRUP}, "groups": groups,
            "ubah": {"7": beda(7), "30": beda(30)}, "asal": asal(o, g), "insight": ia, "insight_en": ib, "history": H, "harian": sorted([a, b] for a, b in hr.items())[-400:],
            "riwayat": R, "peristiwa": peristiwa(X), "sesudah": sesudah, "riil": riil(X), "konteks": konteks(X), "agenda": agenda(X, t), "spark": spark,
+           "arus": {k: round(o[k][1]["x"], 2) for k in ("sbn", "srbi", "saham") if k in o}, "arus_baru": {k: [round(o[k][1]["b"], 2), o[k][1]["bd"]] for k in ("sbn", "srbi", "saham") if k in o and o[k][1].get("b") is not None}, "metode_lama": {"d": "2026-12-28", "s": 33},
            "disclaimer": "Bukan rekomendasi investasi."}
     if "--uji" in sys.argv:
         print(json.dumps({a: b for a, b in out.items() if a not in ("groups", "riwayat", "spark", "konteks", "riil")}, ensure_ascii=False, indent=1)[:6000])
