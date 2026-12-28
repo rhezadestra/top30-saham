@@ -9989,7 +9989,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
   // Dokumen IDX per emiten: keterbukaan informasi 12 bulan, laporan keuangan, laporan tahunan, public expose (data/dokumen/KODE.json, hanya judul + tautan resmi).
   // Tombol Perbarui memicu tugas di komputer pengguna (Chrome → IDX) untuk satu kode, lalu menunggu berkas berpenanda t0 yang sama atau status gagalnya.
   const DOK = (() => {
-    const KEY = "destranomic.gwDok", TRIG = "trig_01RibZUP95CeMAVDqJhgVLxu", EST = 4 * 60 * 1000, L = (a, b) => moT(a, b);
+    const KEY = "destranomic.gwDok", TRIG = "trig_017Qy925YqhiZEBQCbBumDLw", EST = 4 * 60 * 1000, L = (a, b) => moT(a, b);
     const EREP = GW_PBASE, PRT = "https://www.idx.co.id/Portals/0/StaticData/";
     const KAT = { lapkeu: ["Kinerja & laporan", "Results & reports"], dividen: ["Dividen", "Dividends"], aksi: ["Aksi korporasi", "Corporate actions"], transaksi: ["Transaksi & kontrak", "Deals & contracts"], utang: ["Utang & obligasi", "Debt & bonds"], milik: ["Kepemilikan", "Ownership"], rups: ["RUPS", "Shareholder meetings"], bursa: ["Penjelasan ke bursa", "Replies to IDX"], urus: ["Pengurus", "Board & management"], tahunan: ["Laporan tahunan", "Annual report"], pubex: ["Public expose", "Public expose"], lain: ["Lain-lain", "Other"] };
     const PER = { tw1: ["Kuartal I", "Q1"], tw2: ["Tengah tahun", "Half year"], tw3: ["Kuartal III", "Q3"], audit: ["Tahunan", "Full year"] }, N = 8;
@@ -10078,7 +10078,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
       const b = { t: Date.now(), k }; S.busy = b; paint();
       try { await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: TRIG, text: "DOKUMEN " + k + " #" + b.t }, { cache: false }); }
       catch (e) { S.busy = null; paint(); return gwNote({ approval_required: L("Izinkan kartu ini memakai Claude Code Remote.", "Allow this card to use Claude Code Remote."), not_in_manifest: L("Akses Claude Code Remote mati untuk kartu ini. Nyalakan di menu Permissions kartu.", "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu."), server_not_connected: L("Claude Code Remote belum tersambung. Tambahkan di Settings → Connectors.", "Claude Code Remote is not connected to your account. Add it in Settings → Connectors."), needs_reauth: L("Sambungkan ulang Claude Code Remote di Settings → Connectors.", "Reconnect Claude Code Remote in Settings → Connectors.") }[e && e.code] || L("Permintaan tidak terkirim. Coba lagi sebentar.", "The update was not sent. Try again shortly."), true); }
-      tulis(b); gwNote(L("Mengambil dokumen " + k + " dari IDX. Biasanya beberapa menit; Chrome di komputer harus terbuka.", "Fetching " + k + " documents from IDX. Usually a few minutes; Chrome must be open on your computer.")); tunggu(b);
+      tulis(b); gwNote(L("Permintaan dokumen " + k + " dikirim ke obrolan Claude. Biasanya beberapa menit; Chrome di komputer harus terbuka.", "Request for " + k + " documents sent to your Claude chat. Usually a few minutes; Chrome must be open on your computer.")); tunggu(b);
     }
     function tengah(c) { const w = document.querySelector("#gw-dok " + c), b = w && w.querySelector('[aria-pressed="true"]'); if (b) w.scrollLeft += b.getBoundingClientRect().left - w.getBoundingClientRect().left - (w.clientWidth - b.offsetWidth) / 2; }
     function click(e) {
