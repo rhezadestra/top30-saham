@@ -141,6 +141,19 @@ def bulanan(t, c, akhir):
     return [bulat(x) for x in h]
 
 
+def modal(v):
+    """Modal pemilik entitas induk dari laporan terakhir (rupiah), atau None. Angka langsung dulu, lalu utang ÷ rasio utang (hasilnya sama persis dengan laporan).
+    PBV hanya cadangan untuk emiten tanpa utang: harga dan jumlah saham di baliknya bisa berbeda hari. Jangan memakai market_cap_basic, harganya tertinggal sehari."""
+    for c in ("common_equity_total_fq", "shrhldrs_equity_fq"):
+        if v.get(c):
+            return v[c]
+    if (v.get("debt_to_equity_fq") or 0) > 0 and v.get("total_debt_fq"):
+        return v["total_debt_fq"] / v["debt_to_equity_fq"]
+    if v.get("price_book_fq") and v.get("close") and v.get("total_shares_outstanding_current"):
+        return v["close"] * v["total_shares_outstanding_current"] / v["price_book_fq"]
+    return v["total_equity_fq"] if (v.get("total_equity_fq") or 0) < 0 else None
+
+
 def main():
     A, H = muat("riset_angka.json"), muat("riset_harga.json")
     I = A["items"]
@@ -181,8 +194,9 @@ def main():
             continue
         if v.get("total_shares_outstanding_current"):
             o["s"] = bulat(round(v["total_shares_outstanding_current"] / 1e6, 1))
-        if v.get("price_book_fq") and v.get("market_cap_basic"):
-            o["k"] = round(sig(v["market_cap_basic"] / v["price_book_fq"] / 1e6))
+        k_ = modal(v)
+        if k_:
+            o["k"] = round(sig(k_ / 1e6))
         if v.get("cash_n_short_term_invest_fq") is not None:
             o["m"] = round(v["cash_n_short_term_invest_fq"] / 1e6)
         for a, c in (("roe", "return_on_equity_fq"), ("de", "debt_to_equity_fq")):
