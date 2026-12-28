@@ -4,7 +4,6 @@ tulis data/live.json untuk aplikasi. Hanya pustaka standar Python.
 
 Dijalankan GitHub Actions kira-kira tiap 10 menit. Jendela bergulir 24 jam, tanpa edisi final.
 """
-import hashlib
 import html
 import json
 import os
@@ -62,9 +61,7 @@ MEDIA = [
      "google": [gnews("site:mikirduit.com")]},
 ]
 
-CATS = ["Aksi korporasi", "Regulasi", "Kinerja", "Makro"]
-
-# Berita pergerakan harga dan yang dibuang sesuai keputusan: selalu dibuang.
+# Laporan pergerakan harga harian: dibuang, KECUALI peristiwa besar (rekor rupiah, IHSG anjlok, aturan baru) yang diloloskan berita_inti.besar().
 HARD_EXCLUDE = re.compile(r"""
   \bihsg\b | indeks\ harga\ saham\ gabungan | \blq45\b.*\b(menguat|melemah)\b |
   \b(dibuka|ditutup)\ (menguat|melemah|naik|turun|hijau|merah|stagnan) | \bsesi\ (i|ii|1|2)\b |
@@ -88,33 +85,12 @@ RELEVANT = re.compile(r"saham|emiten|\btbk\b|bursa|\bbei\b|\bojk\b|\bipo\b|divid
                       r"inflasi|tarif|danantara|msci|ekspor|neraca|apbn|\bpdb\b|kuartal|produksi|tender offer|\brups|delisting|"
                       r"suspensi|free float|private placement|stock split|bumn|\bbank\b|batu bara|nikel|cpo|migas|\([A-Z]{4}\)", re.I)
 
-CAT_RULES = [
-    ("Aksi korporasi", re.compile(r"dividen|rights?\s*issue|hmetd|pmhmetd|buyback|\bipo\b|penawaran umum|akuisisi|caplok|merger|"
-                                  r"divestasi|\brupslb?\b|stock split|tender offer|private placement|obligasi|sukuk|\bmtn\b|"
-                                  r"pinjaman|sindikasi|ekspansi|pabrik|kontrak|direksi|komisaris|\bdirut\b|pengendali|"
-                                  r"anak usaha|spin.?off|pencatatan|listing", re.I)),
-    ("Regulasi", re.compile(r"\bojk\b|\bbei\b|bursa efek|suspensi|suspend|\buma\b|delisting|aturan|regulasi|sanksi|free float|"
-                            r"\bhsc\b|msci|pengawasan|\bpojk\b|papan pemantauan|full call auction|denda|manipulasi|"
-                            r"kebijakan|undang|\bkppu\b|izin", re.I)),
-    ("Kinerja", re.compile(r"laba|rugi|pendapatan|penjualan|kinerja|kuartal|semester|produksi|target|proyeksi|margin|ebitda|"
-                           r"volume|kapasitas|okupansi|kredit|pembiayaan|aset", re.I)),
-    ("Makro", re.compile(r"the fed|\bfed\b|suku bunga|bi rate|inflasi|\bpdb\b|ekonomi|tarif|neraca|apbn|pajak|cukai|ekspor|"
-                         r"impor|harga minyak|global|china|amerika|perang dagang|danantara|\bina\b|bumn|pemerintah", re.I)),
-]
-
 EVENT_KEYS = [
     ("dividen", r"dividen"), ("rights", r"rights?\s*issue|hmetd"), ("buyback", r"buyback"), ("ipo", r"\bipo\b|penawaran umum perdana"),
     ("akuisisi", r"akuisisi|caplok|merger|divestasi|tender offer"), ("rups", r"\brups"), ("kinerja", r"laba|rugi|pendapatan|penjualan|kinerja"),
     ("produksi", r"produksi|volume"), ("direksi", r"direksi|komisaris|\bdirut\b"), ("obligasi", r"obligasi|sukuk|\bmtn\b"),
     ("sanksi", r"sanksi|denda|manipulasi"), ("suspensi", r"suspensi|suspend|\buma\b|delisting"), ("placement", r"private placement"),
 ]
-
-TICKER_STOP = {
-    "IHSG", "BUMN", "BUMD", "MSCI", "KSEI", "BPJS", "PLTU", "PLTS", "PLTA", "PLTP", "APBN", "APBD", "OPEC", "ESDM", "KPPU",
-    "BPKP", "LPEI", "BRIN", "UMKM", "RUPS", "TKDN", "FOMC", "NYSE", "PSAK", "SPBU", "IDXC", "CNBC", "ASEAN", "OECD", "BRICS",
-    "BPOM", "KPK", "PDB", "HMETD", "ODOL", "COVID", "NATO", "EBITDA", "WTI", "LNG", "JISDOR", "LPS", "IKN", "DPR", "MPR",
-    "SAAT", "AKAN", "BARU", "LAGI", "JUGA", "BISA", "PADA", "YANG", "INI", "ITU", "USD", "IDR", "TBK", "CEO", "CFO", "GDP",
-}
 
 STOPWORDS = set("""yang dan di ke dari untuk pada dengan ini itu dalam akan jadi atau juga karena oleh sebagai bisa lebih
 masih telah sudah hingga sampai capai tahun hari bulan pekan per rp us juta miliar triliun persen saham emiten tbk pt
@@ -255,130 +231,12 @@ def collect(m, now):
     return arts, status
 
 
-def keep_article(a):
-    t = a["title"]
-    if HARD_EXCLUDE.search(t):
-        return False
-    if SOFT_PRICE.search(t) and not CORP.search(t):
-        return False
-    # Relevan jika ada kata kunci pasar modal, atau menyebut kode saham yang dikenal (pernah muncul dalam kurung).
-    # RSS Bloomberg Technoz memuat semua rubrik, jadi hanya judulnya yang dinilai.
-    text = t if a.get("media") == "Bloomberg Technoz" else t + " " + a.get("desc", "")
-    return bool(RELEVANT.search(text)) or any(w in KNOWN_TICKERS for w in re.findall(r"\b[A-Z]{4}\b", t))
-
-
-# Kode saham besar yang sering ditulis tanpa kurung. Kode lain dikenali setelah pernah muncul dalam kurung, mis. "Bumi Resources (BUMI)".
-COMMON_TICKERS = set("""AADI ADRO AMMN AMRT ANTM ASII BBCA BBNI BBRI BBTN BMRI BRIS BREN BRPT BUMI BYAN CPIN CUAN DSSA EXCL GOTO ICBP
-INCO INDF INKP INTP ISAT ITMG JPFA JSMR KLBF MAPI MDKA MEDC PGAS PGEO PTBA SMGR TLKM TOWR UNTR UNVR TPIA PANI DEWA RAJA""".split())
-KNOWN_TICKERS = set(COMMON_TICKERS)
-
-
-def tickers_of(title):
-    found = re.findall(r"\(([A-Z]{4})\)", title)
-    letters = [c for c in title if c.isalpha()]
-    mostly_caps = letters and sum(c.isupper() for c in letters) / len(letters) > 0.6
-    if not mostly_caps:
-        found += [w for w in re.findall(r"\b[A-Z]{4}\b", title) if w in KNOWN_TICKERS and w not in TICKER_STOP]
-        # Kata pertama berhuruf kapital empat huruf hampir selalu kode saham ("BWPT Tawarkan Obligasi").
-        m0 = re.match(r"([A-Z]{4})\b", title)
-        if m0 and m0.group(1) not in TICKER_STOP:
-            found.insert(0, m0.group(1))
-    out = []
-    for t in found:
-        if t not in out and t not in TICKER_STOP:
-            out.append(t)
-    return out
-
-
-def tokens(title):
-    words = re.findall(r"[a-z0-9]+", title.lower())
-    return {w for w in words if len(w) > 2 and w not in STOPWORDS and not w.isdigit()}
-
-
 def event_keys(title):
     return {k for k, rx in EVENT_KEYS if re.search(rx, title, re.I)}
 
 
-def category_of(text, has_ticker):
-    rules = CAT_RULES if has_ticker else [r for r in CAT_RULES if r[0] != "Kinerja"] + [r for r in CAT_RULES if r[0] == "Kinerja"]
-    for name, rx in rules:
-        if rx.search(text):
-            return name
-    return "Kinerja" if has_ticker else "Makro"
-
-
 def jaccard(a, b):
     return len(a & b) / len(a | b) if a and b else 0.0
-
-
-def same_event(a, b):
-    ta, tb = set(a["tickers"]), set(b["tickers"])
-    sim = jaccard(a["tok"], b["tok"])
-    if ta and tb:
-        if not (ta & tb):
-            return False
-        ea, eb = a["ev"], b["ev"]
-        if ea and eb:
-            return bool(ea & eb)
-        return sim >= 0.2
-    shared = len(a["tok"] & b["tok"])
-    # Jenis aksi sama (mis. delisting, dividen) dan beberapa kata kunci sama: kemungkinan besar peristiwa yang sama.
-    if a["ev"] & b["ev"] and shared >= 3 and sim >= 0.2:
-        return True
-    if ta or tb:
-        return sim >= 0.45
-    return sim >= 0.4 and shared >= 3
-
-
-def cluster(arts):
-    arts = sorted(arts, key=lambda a: a["time"])
-    groups = []
-    for a in arts:
-        a["tickers"] = tickers_of(a["title"])
-        a["tok"] = tokens(a["title"])
-        a["ev"] = event_keys(a["title"])
-        best = None
-        for g in groups:
-            if any(same_event(a, b) for b in g):
-                best = g
-                break
-        if best is None:
-            groups.append([a])
-        else:
-            best.append(a)
-    topics = []
-    for g in groups:
-        first = g[0]
-        tick = []
-        for a in g:
-            for t in a["tickers"]:
-                if t not in tick:
-                    tick.append(t)
-        desc_src = next((a for a in g if a["desc"]), None)
-        text = " ".join(a["title"] for a in g)
-        topics.append({
-            "id": hashlib.sha1(first["url"].encode()).hexdigest()[:12],
-            "title": first["title"],
-            "category": category_of(text, bool(tick)),
-            "tickers": tick[:6],
-            "summary": desc_src["desc"] if desc_src else "",
-            "summaryFrom": desc_src["media"] if desc_src else None,
-            "sources": [{"media": a["media"], "time": a["time"], "url": a["url"], "title": a["title"]} for a in g],
-        })
-    return topics
-
-
-def rank(topics, start, end):
-    order = {c: i for i, c in enumerate(CATS)}
-    rows = []
-    for t in topics:
-        src = [s for s in t["sources"] if start <= datetime.fromisoformat(s["time"]) <= end]
-        if not src:
-            continue
-        rows.append((len({s["media"] for s in src}), len(src), order.get(t["category"], 9), max(s["time"] for s in src), t["id"]))
-    # Jumlah media, jumlah artikel, kategori, lalu jam terbaru dulu.
-    rows.sort(key=lambda r: (-r[0], -r[1], r[2], -datetime.fromisoformat(r[3]).timestamp()))
-    return {r[4]: i + 1 for i, r in enumerate(rows[:MAX_TOPICS])}
 
 
 def load(path, default):
@@ -390,6 +248,7 @@ def load(path, default):
 
 
 def main():
+    import berita_inti as B  # di sini agar update_stocknews (yang mengimpor berkas ini) tidak melingkar
     now = datetime.now(WIB).replace(microsecond=0)
     start, end = now - timedelta(hours=WINDOW_H), now
 
@@ -410,15 +269,17 @@ def main():
     cutoff = now - timedelta(hours=KEEP_H)
     articles = sorted((a for a in store.values() if datetime.fromisoformat(a["time"]) >= cutoff), key=lambda a: a["time"])
     for a in articles:
-        KNOWN_TICKERS.update(re.findall(r"\(([A-Z]{4})\)", a["title"]))
-    for a in articles:
-        if a["media"] in ("Bisnis", "Kontan", "Investor.id", "IDX Channel", "CNBC Indonesia", "Bloomberg Technoz", "Mikirduit"):
-            a["title"] = MEDIA_SUFFIX.sub("", a["title"]).strip()
-    kept = [a for a in articles if keep_article(a) and datetime.fromisoformat(a["time"]) >= start]
-    topics = cluster([dict(a) for a in kept])
-    ranks = rank(topics, start, end)
-    topics = [t for t in topics if t["id"] in ranks]
-    topics.sort(key=lambda t: ranks[t["id"]])
+        a["title"] = MEDIA_SUFFIX.sub("", a["title"]).strip()
+    B.kenali(articles)
+    kept = [dict(a) for a in articles if datetime.fromisoformat(a["time"]) >= start and B.layak(a, HARD_EXCLUDE, SOFT_PRICE, CORP, RELEVANT)]
+    mcap = {k: v.get("mcap") or 0 for k, v in B.load("mcap.json", {}).get("items", {}).items()}
+    topics = [B.nilai_topik(B.topik(g), mcap) for g in B.gabung(kept, event_keys)]
+    terakhir = lambda t: max(s["time"] for s in t["sources"])
+    topics.sort(key=terakhir, reverse=True)
+    topics.sort(key=lambda t: -t["w"])
+    topics = topics[:MAX_TOPICS]
+    # Agenda dari judul berita (36 jam terakhir) dan ringkasan AI (30 hari terakhir); hanya tanggal yang tertulis.
+    agenda = B.agenda(topics, B.load("ringkasan.json", {}).get("items", {}), now, B.pencocok().kode | B.KENAL)
 
     old = load(LIVE, {})
     prev_ranks, prev_at = old.get("prevRanks", {}), old.get("prevAt")
@@ -438,10 +299,11 @@ def main():
         "prevAt": prev_at,
         "prevRanks": prev_ranks,
         "topics": topics,
+        "agenda": agenda,
     }
 
     # Lewati tulis jika isi topik sama dan file belum lama diperbarui (hemat build GitHub Pages).
-    same = json.dumps(old.get("topics"), sort_keys=True) == json.dumps(topics, sort_keys=True)
+    same = json.dumps([old.get("topics"), old.get("agenda")], sort_keys=True) == json.dumps([topics, agenda], sort_keys=True)
     fresh = old.get("updated") and now - datetime.fromisoformat(old["updated"]) < timedelta(minutes=REFRESH_MIN)
     if same and fresh:
         log("tidak ada perubahan; lewati")

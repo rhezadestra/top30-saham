@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Pilih topik yang perlu Ringkasan AI, sesuai yang tampil di aplikasi.
+"""Pilih topik yang perlu Ringkasan AI: yang paling berdampak lebih dulu, sama dengan urutan di halaman News.
 
-Kandidat = 30 topik terpopuler + 30 topik terbaru dalam rentang (bawaan 12 jam),
-yang belum punya ringkasan di data/ringkasan.json dan bukan topik kembar (kunci merge).
-Urutan keluaran: artikel terbaru dulu. Keluaran: JSON array ke stdout.
+Urutan = bobot dampak (kunci "w" di live.json) ditambah kesegaran. Topik yang sudah punya ringkasan LENGKAP (dengan "kenapa") dilewati;
+topik lama yang ringkasannya belum memuat "kenapa" hanya ikut bila masuk 12 teratas. Keluaran: JSON array ke stdout.
 
-Pakai: python3 scripts/pick_for_summary.py [--hours 12] [--limit 15]
+Pakai: python3 scripts/pick_for_summary.py [--hours 24] [--limit 8]
 """
 import argparse
 import json
@@ -13,7 +12,6 @@ import os
 from datetime import datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATS = {"Aksi korporasi": 0, "Regulasi": 1, "Kinerja": 2, "Makro": 3}
 
 
 def load(name, default):
@@ -26,47 +24,39 @@ def load(name, default):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--hours", type=float, default=12)
-    ap.add_argument("--limit", type=int, default=15)
-    args = ap.parse_args()
-
+    ap.add_argument("--hours", type=float, default=24)
+    ap.add_argument("--limit", type=int, default=8)
+    a = ap.parse_args()
     live = load("live.json", {"topics": []})
     ai = load("ringkasan.json", {"items": {}, "merge": {}})
     items, merge = ai.get("items", {}), ai.get("merge", {})
-    covered_urls = {u for it in items.values() for u in it.get("urls", [])}
-
-    start = datetime.fromisoformat(live["updated"]) - timedelta(hours=args.hours)
+    by_url = {u: i for i, it in items.items() for u in it.get("urls", [])}
+    now = datetime.fromisoformat(live["updated"])
     rows = []
     for t in live.get("topics", []):
-        if t["id"] in merge:
+        last = max(datetime.fromisoformat(s["time"]) for s in t["sources"])
+        if t["id"] in merge or last < now - timedelta(hours=a.hours):
             continue
-        src = [s for s in t["sources"] if datetime.fromisoformat(s["time"]) >= start]
-        if not src:
+        segar = max(0.0, 1 - (now - last).total_seconds() / 3600 / 12)
+        rows.append((t.get("w", 0) + segar, last, t))
+    rows.sort(key=lambda r: (-r[0], -r[1].timestamp()))
+    out = []
+    for i, (_, last, t) in enumerate(rows):
+        it = items.get(t["id"]) or next((items[by_url[s["url"]]] for s in t["sources"] if s["url"] in by_url), None)
+        if it and (it.get("kenapa") or i >= 12):
             continue
-        latest = max(datetime.fromisoformat(s["time"]) for s in src)
-        first = min(datetime.fromisoformat(s["time"]) for s in t["sources"])
-        rows.append((t, len({s["media"] for s in src}), len(src), latest, first))
-
-    popular = sorted(rows, key=lambda r: (-r[1], -r[2], CATS.get(r[0]["category"], 9), -r[3].timestamp()))[:30]
-    newest = sorted(rows, key=lambda r: -r[4].timestamp())[:30]
-    seen, picked = set(), []
-    for r in sorted(popular + newest, key=lambda r: -r[3].timestamp()):
-        t = r[0]
-        if t["id"] in seen:
-            continue
-        seen.add(t["id"])
-        if t["id"] in items or any(s["url"] in covered_urls for s in t["sources"]):
-            continue
-        picked.append({
-            "id": t["id"],
-            "title": t["title"],
-            "tickers": t.get("tickers", []),
-            "latest": r[3].isoformat(),
-            "sources": [{"media": s["media"], "title": s.get("title", ""), "url": s["url"], "time": s["time"]} for s in t["sources"]],
-        })
-        if len(picked) >= args.limit:
+        # Paling banyak lima sumber, satu per media lebih dulu, supaya hemat dibaca.
+        s, seen = [], set()
+        for x in sorted(t["sources"], key=lambda x: x["time"], reverse=True):
+            if x["media"] not in seen:
+                seen.add(x["media"])
+                s.append(x)
+        s += [x for x in t["sources"] if x not in s]
+        out.append({"id": t["id"], "title": t["title"], "tickers": t.get("tickers", []), "kategori": t["category"], "latest": last.isoformat(),
+                    "sources": [{"media": x["media"], "title": x.get("title", ""), "url": x["url"], "time": x["time"]} for x in s[:5]]})
+        if len(out) >= a.limit:
             break
-    print(json.dumps(picked, ensure_ascii=False, indent=1))
+    print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
