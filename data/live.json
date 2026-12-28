@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T08:17:53+07:00",
+ "updated": "2026-12-28T08:20:53+07:00",
  "window": {
-  "start": "2026-12-27T08:17:53+07:00",
-  "end": "2026-12-28T08:17:53+07:00",
+  "start": "2026-12-27T08:20:53+07:00",
+  "end": "2026-12-28T08:20:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 125
+   "items": 107,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 40
+   "items": 42
   },
   "Investor.id": {
    "via": "google",
@@ -319,30 +322,6 @@
      "time": "2026-12-27T13:11:59+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaE1Yd3IyYnNWZDlPcDNJcnJMWHI5OW1wM0t6aTNidldja201RnNUa1k5MUNUMHpJYUxRZHd5amJ4TUlSZFpGTV9ILU1pMlhIMk9ZWDNEQzN0dWJGUjhlSUZqdF9xbkM4N21saF93SzNxdmFHUHFJSUNOSU1mTnJSX1ZlTmFhbXRUU1ZDRExWYjdLbnFwdGE2VGFDSzNucnowTDhpMDJyYTVYMFpsM1N4Y9IBqAFBVV95cUxPTmNOdklpdE1fOE9RbEtXbERmNlpMdHBySlNSSnpOWklxYlJiNnRnSmU4SjliVUNGTmpXYTlMUm5SaXlUQkxPUGxTdUE5aUotaEZKbTh5bjh4Z2NmLWplOUdRZjlKNDVLQzhRUWQwQmN4cldIdGlIcGRZN000UkJFeXhCbHVCblVIdTZKXzlMTHliXzc5ZnFwc1NIUDUyNXJSbkgwQmpuLU4?oc=5",
      "title": "Laba Triputra Agro Naik 31,1%, Analis Rekomendasikan Buy dengan Target Rp 2.050"
-    }
-   ]
-  },
-  {
-   "id": "78d34487cf69",
-   "title": "TEBE Bidik Pendapatan Rp1,3 Triliun pada 2027, Siapkan Capex Rp200 Miliar",
-   "category": "Kinerja",
-   "tickers": [
-    "TEBE"
-   ],
-   "summary": "PT Dana Brata Luhur Tbk (TEBE) menargetkan pendapatan Rp1,3 triliun pada 2027 dengan laba Rp183,3 miliar. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-27T08:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/tebe-bidik-pendapatan-rp13-triliun-pada-2027-siapkan-capex-rp200-miliar",
-     "title": "TEBE Bidik Pendapatan Rp1,3 Triliun pada 2027, Siapkan Capex Rp200 Miliar"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-27T08:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcVVDdUhMUEhpRXFCWk1RVkUzZGlyMkxlYUxkcU9uWlVkZ2ttS3pWQ0syOWt0NHNVRUFpVUczRnM3d3YwTUZ5WnRCWlJSSHU4RzEwLXJ5STBfN1g4NGg0ckM2RXFvajR0Z1ppVDFiR3BRd0Z1XzBnTnRjTXZ5N0hrZExMNXZFUXVrVGJNU2lXRkVRWWhZTDNhWVkwMGlGZVBfOWNadVQ5cTdRM3JVa21R0gG0AUFVX3lxTFBWM3pJWlllcnlzVkNlMHJEa1pnd0xTYmNVQzZMR3ROZ1Y5Nml5TE5pRmRocTltbWFuRDI4cDFDRFUxbWF0Q0gtQVB0NU8wSmwzTEJ1VTFwc3BrUk1tTmc3NDhyWDRmX1FGc3FsOV9ZcTJ5UlpfZkRoNWFRX3hsNlU5UGRIZXRJbWZfQmF2RWRnZmV5ZGFtNU12M0V4WUprTVVDYVkxeGwtaWxTLWJYU0l2NEJXTw?oc=5",
-     "title": "TEBE Bidik Pendapatan Rp1,3 Triliun pada 2027, Siapkan Capex Rp200 Miliar"
     }
    ]
   },
@@ -1171,6 +1150,22 @@
      "time": "2026-12-28T08:15:58+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261228071145-17-797563/bni-bri-dan-bsi-kembali-buka-normal-pada-28-31-desember-2026",
      "title": "BNI, BRI, dan BSI Kembali Buka Normal pada 28-31 Desember 2026"
+    }
+   ]
+  },
+  {
+   "id": "1e244aa60ab2",
+   "title": "Penerapan Biaya Ekspor NADI, Harga Sawit Bisa Tertekan Rp18 per Kilogram",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-28T08:15:58+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNTk1VS19ZOHlKUElTWDNXNUxSMW9OUkV0cU5RaHNNeDF6YzZwdk1fU1U2Nldsem5fQ1g4WGdTZjZER2gzdFFseDJfejB5VU1yeWc2d2NQSGVWSHpZX0xYUklVcG5JNE5pYzJZLVVDX3F0S0t2MUMtWXJma3BReUNEN0JJaXBzSkVZc3puOHAyY2Zib1YzZ1ZhN1VMd1ZjMmc1N1NEcWZ5Z2RSOGNKa2R0ZElYaFNadlRJVUNiSFgxZm0?oc=5",
+     "title": "Penerapan Biaya Ekspor NADI, Harga Sawit Bisa Tertekan Rp18 per Kilogram"
     }
    ]
   },
