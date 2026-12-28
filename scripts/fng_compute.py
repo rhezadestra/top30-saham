@@ -99,6 +99,15 @@ class Seri:
         return best[:2] if best and abs(best[2] - a) <= geser else (None, None)
 
 
+def pasar(X, t):
+    """Deret pendek untuk strip pasar di Beranda: JISDOR dan yield SBN 10 tahun, plus puncak JISDOR sebelum titik terakhir."""
+    k, y = X.s["kurs"], X.sbn10
+    i, j = k.sampai(t), y.sampai(t)
+    m = max(range(i - 1), key=lambda q: k.v[q])
+    return {"kurs": {"p": [[a, round(b)] for a, b in zip(k.d[max(0, i - 24):i], k.v[max(0, i - 24):i])], "mx": [k.d[m], round(k.v[m])], "awal": k.d[0]},
+            "sbn10": {"p": [[a, b] for a, b in zip(y.d[max(0, j - 8):j], y.v[max(0, j - 8):j])]}}
+
+
 def pekanan(p):
     """Satu titik (terakhir) per pekan."""
     out = {}
@@ -638,7 +647,7 @@ def main():
            "composite": {"score": round(s), "score_raw": round(s, 2), "zone": zone(s), "bobot": w}, "weights": {a: b / 100 for a, _, _, b in GRUP}, "groups": groups,
            "ubah": {"7": beda(7), "30": beda(30)}, "asal": asal(o, g), "insight": ia, "insight_en": ib, "history": H, "harian": sorted([a, b] for a, b in hr.items())[-400:],
            "riwayat": R, "peristiwa": peristiwa(X), "sesudah": sesudah, "riil": riil(X), "konteks": konteks(X), "agenda": agenda(X, t), "spark": spark,
-           "arus": {k: round(o[k][1]["x"], 2) for k in ("sbn", "srbi", "saham") if k in o}, "arus_baru": {k: [round(o[k][1]["b"], 2), o[k][1]["bd"]] for k in ("sbn", "srbi", "saham") if k in o and o[k][1].get("b") is not None}, "metode_lama": {"d": "2026-12-28", "s": 33},
+           "arus": {k: round(o[k][1]["x"], 2) for k in ("sbn", "srbi", "saham") if k in o}, "arus_baru": {k: [round(o[k][1]["b"], 2), o[k][1]["bd"]] for k in ("sbn", "srbi", "saham") if k in o and o[k][1].get("b") is not None}, "metode_lama": {"d": "2026-12-28", "s": 33}, "pasar": pasar(X, t),
            "disclaimer": "Bukan rekomendasi investasi."}
     if "--uji" in sys.argv:
         print(json.dumps({a: b for a, b in out.items() if a not in ("groups", "riwayat", "spark", "konteks", "riil")}, ensure_ascii=False, indent=1)[:6000])
