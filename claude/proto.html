@@ -2438,6 +2438,23 @@ h1 .kw, #ed-date .kw { background: var(--g-grad-soft); -webkit-background-clip: 
 .lang-menu button.on { background: var(--g-grad); color: var(--surface); }
 .lang-menu button.on i { color: var(--surface); border-color: transparent; }
 @media (max-width: 480px) { .lang-btn { padding: 0 9px; height: 40px; } .bar-right { gap: 6px; } }
+/* HP: bilah atas dirapatkan supaya nama DESTRANOMIC terbaca utuh */
+@media (max-width: 480px) {
+  .bar .gutter { gap: 6px; padding-inline: 12px; }
+  .bar .nav-toggle, .bar .theme-btn { width: 36px; height: 36px; }
+  .bar .brand { gap: 6px; }
+  .bar .brand img, .bar .brand svg { width: 24px; height: 24px; }
+  .bar .brand b { font-size: 14px; letter-spacing: .02em; }
+  .bar .bar-right { gap: 4px; }
+  .bar .lang-btn { height: 36px; padding: 0 7px; gap: 4px; }
+  .bar .live-pill { font-size: 10px; letter-spacing: .5px; padding: 4px 7px; gap: 4px; }
+}
+@media (max-width: 399px) { .bar .live-pill { font-size: 0; padding: 6px; gap: 0; } }
+@media (max-width: 419px) { .bar .live-pill.stale { font-size: 0; padding: 6px; gap: 0; } }
+@media (max-width: 339px) { .bar .brand img, .bar .brand svg { display: none; } .bar .lang-btn { font-size: 0; gap: 0; } .bar .brand b { font-size: 12.5px; letter-spacing: 0; } }
+html[data-view="hp"] .bar .gutter { gap: 6px; }
+html[data-view="hp"] .bar .bar-right { gap: 4px; }
+html[data-view="hp"] .bar .live-pill { font-size: 0; padding: 6px; gap: 0; }
 
 /* =====================================================================
    MARKET OFFICE (beranda). Tahap 1: layout dan denah statis.
