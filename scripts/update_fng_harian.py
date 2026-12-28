@@ -7,14 +7,17 @@ Isi: {"updated", "s": {kunci: {"n", "src", "url", "p": [[tanggal, nilai], ...]}}
   dxy    indeks dolar       Yahoo Finance DX-Y.NYB
   vix    VIX                Yahoo Finance ^VIX
   hy     spread obligasi berisiko AS (OAS, %)   FRED BAMLH0A0HYM2
+  srbi   setelmen neto nonresiden di SRBI sejak awal tahun + transaksi neto pekan terakhir   bi.go.id/id/statistik/indikator
   sbn10  yield SBN 10 tahun TradingView TVC:ID10Y (hanya nilai terakhir; riwayat dari data/fng/riwayat.json)
 Seri yang gagal diambil dibiarkan seperti semula. Tidak ada angka tebakan. Hanya pustaka standar.
 Pakai: python3 scripts/update_fng_harian.py
 """
 import csv
+import html
 import io
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -99,6 +102,30 @@ def tradingview(sym):
     return {d.strftime("%Y-%m-%d"): round(float(c), 3)}
 
 
+BI = "https://www.bi.go.id/id/statistik/indikator/default.aspx"
+BULAN = {b: i + 1 for i, b in enumerate("januari februari maret april mei juni juli agustus september oktober november desember".split())}
+
+
+def bi():
+    """SRBI nonresiden dan cadangan devisa dari halaman Indikator Bank Indonesia."""
+    h = get(BI, headers={"Accept": "text/html", "Accept-Language": "id"}, t=40).decode("utf-8", "replace")
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"[\u200b-\u200d\ufeff\u00a0]", " ", html.unescape(t))
+    t = re.sub(r"\s+", " ", t)
+    n = lambda x: float(x.replace("−", "-").replace("–", "-").replace(".", "").replace(",", "."))  # noqa: E731
+    out = {}
+    m = re.search(r"SRBI \(Transaksi Neto Nonresiden ?\) ?([-−–]?) ?Rp ?([\d.,]+) triliun \(periode ([^)]+)\)", t)
+    if m:
+        out["neto"] = [m[3].strip(), n((m[1] and "-") + m[2])]
+    m = re.search(r"SRBI \(Setelmen Neto Nonresiden ?\) ?([-−–]?) ?Rp ?([\d.,]+) triliun \(periode [^)]*?[-–] ?(\d{1,2}) (\w+) (\d{4}) ?\)", t)
+    if m and m[4].lower() in BULAN:
+        out["ytd"] = [f"{m[5]}-{BULAN[m[4].lower()]:02d}-{int(m[3]):02d}", n((m[1] and "-") + m[2])]
+    if "ytd" not in out:
+        raise RuntimeError("angka SRBI tidak ditemukan: " + t[t.find("SRBI") - 60:t.find("SRBI") + 200])
+    return out
+
+
 def main():
     try:
         lama = json.load(open(OUT, encoding="utf-8"))
@@ -120,11 +147,22 @@ def main():
         isi(k, nama, "Yahoo Finance", "https://finance.yahoo.com/quote/" + sym + "/", lambda s=sym, d=dec, l=lim: yahoo(s, d, l), True)
     isi("hy", "US high yield OAS", "ICE BofA lewat FRED", "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", lambda: fred("BAMLH0A0HYM2"), True)
     isi("sbn10", "SBN 10Y", "TradingView (TVC:ID10Y)", "https://www.tradingview.com/symbols/TVC-ID10Y/", lambda: tradingview("TVC:ID10Y"), False)
+    try:
+        b = bi()
+        p = {d: v for d, v in (S.get("srbi") or {}).get("p", [])}
+        p[b["ytd"][0]] = b["ytd"][1]
+        N = {x[0]: x[1] for x in (S.get("srbi") or {}).get("neto", [])}
+        if "neto" in b:
+            N[b["neto"][0]] = b["neto"][1]
+        S["srbi"] = {"n": "SRBI nonresiden, setelmen neto sejak awal tahun (Rp T)", "src": "Bank Indonesia", "url": BI,
+                     "p": [[d, p[d]] for d in sorted(p)][-300:], "neto": [[a, c] for a, c in N.items()][-60:]}
+    except Exception as e:  # noqa: BLE001
+        gagal["srbi"] = str(e)[:300]
     for k, v in S.items():
         print(k, len(v["p"]), v["p"][0], v["p"][-1])
     if gagal:
         print("GAGAL:", gagal)
-    if len(gagal) >= 6:
+    if len(gagal) >= 7:
         sys.exit("semua gagal, berkas tidak ditulis")
     if S == lama.get("s"):
         print("tidak ada perubahan")
