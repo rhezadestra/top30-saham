@@ -5,6 +5,7 @@ async function (codes) {
   const pad = (n) => String(n).padStart(2, "0"), d = new Date(Date.now() + 7 * 3600e3), Y = d.getUTCFullYear(), md = pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), want = new Set(codes), one = codes.length === 1, lines = [], seen = new Set();
   const S = "¦", P = "/Portals/0/StaticData/", API = "https://www.idx.co.id/primary/ListedCompany/", B = "/ANNOUNCEMENTSTOCK/From_EREP/", clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const enc = (u) => { let v = String(u); try { v = decodeURI(v); } catch (e) {} return encodeURI(v).replace(/#/g, "%23").replace(/\?/g, "%3F"); };
   async function get(u) {
     for (let t = 0; t < 7; t++) {
       const r = await fetch(API + u);
@@ -22,7 +23,7 @@ async function (codes) {
         for (const x of j.Replies || []) {
           const q = x.pengumuman; if (clean(q.Kode_Emiten) !== k || seen.has(q.Id2)) continue; seen.add(q.Id2);
           const at = (x.attachments || []).filter((a) => /\.pdf$/i.test(a.FullSavePath || "") && a.FullSavePath.includes(B)), lamp = (a) => /_lamp\d+\.pdf$/i.test(a.OriginalFilename || "");
-          const p = (a) => encodeURI(decodeURI(a.FullSavePath.split(B)[1]));
+          const p = (a) => enc(a.FullSavePath.split(B)[1]);
           const lm = at.filter(lamp).sort((a, b) => a.OriginalFilename.localeCompare(b.OriginalFilename, undefined, { numeric: true }));
           lines.push(["A", k, String(q.TglPengumuman).slice(0, 10), clean(q.JudulPengumuman).replace(/¦/g, "-"), at.filter((a) => !lamp(a)).map(p).join(" "), lm.map(p).join(" ")].join(S));
         }
@@ -37,8 +38,8 @@ async function (codes) {
       for (const x of j.Results || []) {
         const k = clean(x.KodeEmiten); if (!want.has(k)) continue;
         const fs = (x.Attachments || []).filter((a) => /\.(pdf|xlsx)$/i.test(a.File_Name || "") && String(a.File_Path || "").startsWith(P));
-        const rel = (a) => encodeURI(a.File_Path.slice(P.length)), dir = ((fs.map(rel).find((u) => u.startsWith("ListedCompanies/")) || "").match(/^.*\//) || [""])[0];
-        const ent = fs.map((a) => { const u = rel(a), n = u.slice(dir.length); return (dir && u.startsWith(dir) && !n.includes("/") ? n : "@" + u + "|" + encodeURI(a.File_Name)) + "|" + (a.File_Size || 0); });
+        const rel = (a) => enc(a.File_Path.slice(P.length)), dir = ((fs.map(rel).find((u) => u.startsWith("ListedCompanies/")) || "").match(/^.*\//) || [""])[0];
+        const ent = fs.map((a) => { const u = rel(a), n = u.slice(dir.length); return (dir && u.startsWith(dir) && !n.includes("/") ? n : "@" + u + "|" + enc(a.File_Name)) + "|" + (a.File_Size || 0); });
         if (ent.length) lines.push([ty === "rdf" ? "F" : "R", k, y, p, String(x.File_Modified || fs[0].File_Modified || "").slice(0, 10), dir || "-", ent.join(" ")].join(S));
       }
     }
