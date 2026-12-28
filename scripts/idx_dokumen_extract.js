@@ -37,7 +37,9 @@ async function (codes) {
       const j = await get("GetFinancialReport?indexFrom=1&pageSize=" + (one ? 20 : 1500) + "&year=" + y + "&reportType=" + ty + "&EmitenType=s&periode=" + p + "&kodeEmiten=" + (one ? codes[0] : "") + "&SortColumn=KodeEmiten&SortOrder=asc");
       for (const x of j.Results || []) {
         const k = clean(x.KodeEmiten); if (!want.has(k)) continue;
-        const fs = (x.Attachments || []).filter((a) => /\.(pdf|xlsx)$/i.test(a.File_Name || "") && String(a.File_Path || "").startsWith(P));
+        const fs = (x.Attachments || []).filter((a) => /\.(pdf|xlsx)$/i.test(a.File_Name || "") && String(a.File_Path || "").startsWith(P) && !(ty === "rdf" && /^(AnnualReport|ESG)\d/i.test(a.File_Name)));
+        // IDX tidak memberi ukuran berkas laporan tahunan; tanyakan langsung (HEAD) supaya laporan bisa dibedakan dari surat pengantarnya.
+        if (ty === "rda") for (const a of fs) if (!a.File_Size) { try { const h = await fetch("/Portals/0/StaticData/" + enc(a.File_Path.slice(P.length)), { method: "HEAD" }); if (h.ok) a.File_Size = Number(h.headers.get("content-length")) || 0; } catch (e) {} await sleep(250); }
         const rel = (a) => enc(a.File_Path.slice(P.length)), dir = ((fs.map(rel).find((u) => u.startsWith("ListedCompanies/")) || "").match(/^.*\//) || [""])[0];
         const ent = fs.map((a) => { const u = rel(a), n = u.slice(dir.length); return (dir && u.startsWith(dir) && !n.includes("/") ? n : "@" + u + "|" + enc(a.File_Name)) + "|" + (a.File_Size || 0); });
         if (ent.length) lines.push([ty === "rdf" ? "F" : "R", k, y, p, String(x.File_Modified || fs[0].File_Modified || "").slice(0, 10), dir || "-", ent.join(" ")].join(S));
@@ -45,8 +47,9 @@ async function (codes) {
     }
   } catch (e) { return "ERROR " + e.message; }
   const out = ["HDR", lines.length, codes.join(" "), Y + "-" + md.slice(0, 2) + "-" + md.slice(2)].join(S) + "\n" + lines.join("\n") + "\nEND";
-  // Diganjal supaya hasil get_page_text disimpan ke berkas (tidak disalin tangan); per halaman maks 45.000 karakter: window.__hal(n).
+  // Diganjal (baris-baris #) supaya hasil get_page_text melewati batas 50.000 karakter dan disimpan ke berkas, bukan dicetak ke percakapan.
+  // Per halaman 45.000 karakter; di atas sekitar 64.000 karakter hasilnya terpotong. Panggil get_page_text sendirian dengan max_chars 100000.
   window.__out = out;
-  window.__hal = (n) => { const t = out.slice(n * 45000, (n + 1) * 45000), e = document.createElement("pre"); e.textContent = "<<<" + t + ">>>\n" + "#".repeat(Math.max(0, 47000 - t.length)); document.body.innerHTML = ""; document.body.appendChild(e); return "halaman " + (n + 1) + " dari " + Math.ceil(out.length / 45000); };
+  window.__hal = (n) => { const t = out.slice(n * 45000, (n + 1) * 45000), e = document.createElement("pre"); e.textContent = "<<<" + t + ">>>\n" + ("#".repeat(99) + "\n").repeat(Math.ceil((75000 - t.length) / 100)); document.body.innerHTML = ""; document.body.appendChild(e); return "halaman " + (n + 1) + " dari " + Math.ceil(out.length / 45000); };
   return out;
 }

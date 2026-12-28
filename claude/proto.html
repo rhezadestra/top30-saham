@@ -1809,6 +1809,46 @@ a.gp-btn { text-decoration: none; }
 .gw-pres-f { margin: 10px 0 0; font-size: 12.5px; color: var(--gp-t2, inherit); }
 .gw-pres-f a { color: var(--gp-blue); }
 .gw-pres .upd-prog { margin: 0 0 10px; }
+/* Dokumen IDX */
+.dk-t, .dk-f { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 12px; }
+.dk-t::-webkit-scrollbar, .dk-f::-webkit-scrollbar { display: none; }
+.dk-t { border-bottom: 1px solid var(--gp-ln); gap: 4px; }
+.dk-t button, .dk-f button { flex: none; font: inherit; cursor: pointer; background: none; border: 0; color: var(--gp-t2); white-space: nowrap; }
+.dk-t button { padding: 10px 12px; font-size: 13.5px; font-weight: 600; border-bottom: 2px solid transparent; }
+.dk-t button[aria-pressed="true"] { color: var(--gp-t1); border-bottom-color: var(--gp-blue); }
+.dk-f button { padding: 6px 11px; font-size: 12.5px; border: 1px solid var(--gp-ln); border-radius: 999px; }
+.dk-f button[aria-pressed="true"] { color: var(--gp-t1); border-color: var(--gp-blue); background: var(--gp-in); }
+.dk-t span, .dk-f span { font-weight: 500; font-size: 12px; color: var(--gp-t3); font-variant-numeric: tabular-nums; }
+.dk-t button:focus-visible, .dk-f button:focus-visible, #gw-dok a:focus-visible, #gw-dok summary:focus-visible { outline: 2px solid var(--gp-blue); outline-offset: -2px; }
+.dk-l { list-style: none; margin: 0; padding: 0; }
+.dk-l li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--gp-ln); }
+.dk-l time { font-size: 12.5px; color: var(--gp-t2); padding-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dk-l li > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 12px; align-items: baseline; }
+.dk-k { font-style: normal; font-size: 12px; font-weight: 600; color: var(--gp-t2); }
+.dk-k.aksi, .dk-k.dividen, .dk-k.lapkeu { color: var(--gp-mint); }
+.dk-k.transaksi, .dk-k.milik { color: var(--gp-blue); }
+.dk-j { color: var(--gp-t1); text-decoration: none; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.dk-j:hover { color: var(--gp-blue); }
+.dk-x { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 12.5px; }
+.dk-l .dk-x { grid-column: 2; }
+.dk-x a { color: var(--gp-blue); text-decoration: none; overflow-wrap: anywhere; }
+.dk-x a:hover { text-decoration: underline; }
+.dk-x small { color: var(--gp-t3); font-size: 11.5px; } .dk-x em { font-style: normal; color: var(--gp-t3); }
+.dk-x.v { flex-direction: column; padding: 6px 0 2px; }
+.dk-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; align-items: start; }
+.dk-g h4 { grid-column: 1 / -1; margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--gp-t2); }
+.dk-c { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--gp-ln); border-radius: 12px; background: var(--gp-in); min-width: 0; }
+.dk-u { display: grid; gap: 2px; color: var(--gp-t1); text-decoration: none; min-width: 0; }
+.dk-u b { font-size: 14px; } .dk-u:hover b { color: var(--gp-blue); }
+.dk-u span { font-size: 12.5px; color: var(--gp-t2); overflow-wrap: anywhere; }
+.dk-c summary { cursor: pointer; font-size: 12.5px; color: var(--gp-t2); }
+.dk-m { margin-top: 12px; } .dk-c .dk-n { margin: 0; } .dk-n { margin: 10px 0 0; font-size: 12.5px; color: var(--gp-t3); }
+@media (max-width: 720px) {
+  .dk-t button { min-height: 44px; } .dk-f button { min-height: 36px; }
+  .dk-l li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .dk-l li > div { grid-template-columns: minmax(0, 1fr); } .dk-l .dk-x { grid-column: 1; }
+  .dk-x a, .dk-c summary { padding: 5px 0; }
+}
+html[data-view="hp"] .dk-l li, html[data-view="hp"] .dk-l li > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } html[data-view="hp"] .dk-l .dk-x { grid-column: 1; }
 .gw-gen { animation: gw-pulse 1.2s ease-in-out infinite; } @keyframes gw-pulse { 50% { opacity: .45; } }
 .gw-aib { position: relative; margin: 12px 0 0; text-align: center; font-size: 11.5px; color: #a3afc2; }
 .gp-btn.pri2 { background: var(--gp-chip); color: var(--gp-ink); border: 0; }
@@ -9944,72 +9984,112 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     t.textContent = pct + "% · " + (el >= GW_EST ? "taking longer than usual" : "est. " + Math.max(1, Math.round((GW_EST - el) / 60000)) + " min left");
   }
   function gwProgSync() { gwProgTick(); if ($("gw-prog-i") && !gwProgT) gwProgT = setInterval(gwProgTick, 1000); }
-  // Tombol "Update data" di Presentations: memicu tugas di komputer pengguna (Chrome → IDX), lalu menunggu data/presentasi.json berpenanda t0 yang sama.
-  const GW_PKEY = "destranomic.gwPres", GW_PTRIG = "trig_01RibZUP95CeMAVDqJhgVLxu", GW_PEST = 6 * 60 * 1000; let gwPBusy = false, gwPProgT = null;
-  const gwPRead = () => { try { return Number(localStorage.getItem(GW_PKEY)) || 0; } catch (e) { return 0; } };
-  const gwPWrite = (v) => { try { v ? localStorage.setItem(GW_PKEY, String(v)) : localStorage.removeItem(GW_PKEY); } catch (e) {} };
-  function gwPProgTick() {
-    const i = $("gw-pprog-i"), t = $("gw-pprog-t");
-    if (!gwPBusy || !i) { clearInterval(gwPProgT); gwPProgT = null; return; }
-    const el = Date.now() - (gwPRead() || Date.now()), pct = Math.max(2, Math.min(95, Math.round(el / GW_PEST * 100)));
-    i.style.width = pct + "%"; i.parentNode.setAttribute("aria-valuenow", String(pct));
-    t.textContent = pct + "% · " + (el >= GW_PEST ? "taking longer than usual" : "est. " + Math.max(1, Math.round((GW_PEST - el) / 60000)) + " min left");
-  }
-  function gwPProgSync() { gwPProgTick(); if ($("gw-pprog-i") && !gwPProgT) gwPProgT = setInterval(gwPProgTick, 1000); }
-  async function gwPPoll(t0) {
-    for (let n = 0; n < 45; n++) {
-      await new Promise((r) => setTimeout(r, n ? 20000 : 15000));
-      if (gwPRead() !== t0) return;
-      try { const d = await getJSON("data/presentasi.json"); if (d && Number(d.t0) === t0) { gwPData = d; gwPBusy = false; gwPWrite(0); gwRender(); return gwNote("Presentation links updated from IDX."); } } catch (e) {}
-    }
-    gwPBusy = false; gwPWrite(0); gwRender();
-    gwNote("The presentation update is taking longer than usual. Make sure Chrome is open on your computer, then press Update data again.", true);
-  }
-  async function gwPUpd() {
-    if (!mcpApi) return gwNote("Update works only in the Claude card with Claude Code Remote connected.", true);
-    const t0 = Date.now(); gwPBusy = true; gwMsg(""); gwRender();
-    try { await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: GW_PTRIG, text: "PRESENTASI #" + t0 }, { cache: false }); }
-    catch (err) {
-      gwPBusy = false; gwRender();
-      return gwNote({ approval_required: "Allow this card to use Claude Code Remote to check IDX.", not_in_manifest: "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu.", server_not_connected: "Claude Code Remote is not connected to your account. Add it in Settings → Connectors.", needs_reauth: "Reconnect Claude Code Remote in Settings → Connectors." }[err && err.code] || "The update was not sent. Try again shortly.", true);
-    }
-    gwPWrite(t0); gwNote("Checking IDX for new public expose filings. Usually a few minutes; Chrome must be open on your computer.");
-    gwPPoll(t0);
-  }
-  // Menu Presentations: tautan langsung ke materi public expose / presentasi 12 bulan terakhir dari pengumuman resmi IDX (data/presentasi.json).
   const GW_PBASE = "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/";
-  let gwPData = null, gwPWeb = {}, gwPState = "idle";
-  function gwPLoad() { if (gwPState !== "idle") return; gwPState = "loading"; Promise.all([getJSON("data/presentasi.json"), getJSON("data/web.json").catch(() => null)]).then(([d, w]) => { gwPData = d; gwPWeb = (w && w.items) || {}; gwPState = "ready"; gwRender(); }).catch(() => { gwPState = "fail"; gwRender(); }); }
-  function gwPres() {
-    const tk = gw.sel ? gwGet(gw.sel) : null;
-    const pb = '<button type="button" class="gp-btn sm pri2" data-gw-act="pupd"' + (gwPBusy ? " disabled" : "") + ">" + (gwPBusy ? "Checking…" : "Update data") + "</button>";
-    const head = '<section class="gp-card gw-pres" aria-label="Presentations"><div class="gw-pres-h"><h3 class="gp-ct">Presentations</h3>';
-    if (!tk) return head + '</div><p class="gp-mut">Select a ticker to see links to its presentation materials from the last 12 months (IDX announcements).</p></section>';
-    gwPLoad();
-    const prof = '<a href="https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/' + esc(tk) + '" target="_blank" rel="noopener noreferrer">Company profile on IDX ↗</a>';
-    if (gwPState === "loading" || gwPState === "idle") return head + '<span class="gw-pres-tk">' + esc(tk) + '</span></div><p class="gp-mut">Loading…</p></section>';
-    if (gwPState === "fail" || !gwPData) return head + '<span class="gw-pres-tk">' + esc(tk) + '</span></div><p class="gp-mut">Presentation links are not available right now.</p></section>';
-    const okP = (u) => typeof u === "string" && /^\d{6}\/[\w\-.]+\.pdf$/i.test(u);
-    const mat = ((gwPData.items || {})[tk] || []).filter((r) => r && Array.isArray(r[2]) && r[2].some(okP)).map((r) => ({ d: r[0], t: r[1], main: r[2].filter(okP), x: (r[3] || []).filter(okP), rep: false }));
-    const rep = ((gwPData.laporan || {})[tk] || []).filter((r) => r && Array.isArray(r[2]) && r[2].some(okP)).map((r) => ({ d: r[0], t: String(r[1]).slice(1), main: r[2].filter(okP), x: (r[3] || []).filter(okP), rep: true }));
-    const rows = mat.concat(rep).sort((a, b) => String(b.d).localeCompare(String(a.d)));
-    const lbl = (r) => (r.rep ? "Public expose results report · " : "Public expose materials · ") + (String(r.t).charAt(0) === "I" ? "Incidental" : "Annual") + (String(r.t).charAt(1) === "1" ? " (revised)" : "");
-    const lnk = (u, txt) => '<a href="' + esc(GW_PBASE + u) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + " ↗</a>";
-    const body = rows.length
-      ? '<ul class="gw-pres-l">' + rows.map((r) => {
-          const extra = r.main.slice(1).map((u, i) => lnk(u, "Part " + (i + 2))).concat(r.x.map((u, i) => lnk(u, r.rep ? "Attachment " + (i + 1) : "Cover letter")));
-          return '<li><a href="' + esc(GW_PBASE + r.main[0]) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(lbl(r)) + ' ↗</b><span>' + esc(fmtDateId(r.d) + " · IDX · PDF") + "</span></a>" + (extra.length ? '<div class="gw-pres-x">' + extra.join("") + "</div>" : "") + "</li>";
-        }).join("") + "</ul>"
-      : '<p class="gp-mut">' + esc(tk) + " filed no public expose materials or reports on IDX in the last 12 months.</p>";
-    const hp = gwPWeb[tk];
-    const site = hp && /^[a-z0-9.\-]+(\/[\w\-./]*)?$/i.test(hp)
-      ? '<a class="gw-pres-w" href="' + esc("https://" + hp) + '" target="_blank" rel="noopener noreferrer"><b>Official website · Investor Relations ↗</b><span>' + esc(hp.split("/")[0]) + " · open the site, then the Investor Relations section</span></a>"
-      : "";
-    const upd = gwPData.updated ? "Updated " + esc(fmtDateId(gwPData.updated)) + " · " : "";
-    const prog = gwPBusy ? '<div class="upd-prog" id="gw-pprog"><div class="upd-prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Update progress"><i id="gw-pprog-i"></i></div><span class="upd-prog-t mono" id="gw-pprog-t"></span></div>' : "";
-    if (!gwPBusy && gwPRead() && Date.now() - gwPRead() < GW_PEST * 3) { gwPBusy = true; gwPPoll(gwPRead()); }
-    return head + '<span class="gw-pres-tk">' + esc(tk) + "</span>" + pb + "</div>" + prog + site + body + '<p class="gw-pres-f">' + upd + "Source: IDX announcements (Materi dan Laporan Hasil Public Expose) · " + prof + "</p></section>";
-  }
+  // DOK-START
+  // Dokumen IDX per emiten: keterbukaan informasi 12 bulan, laporan keuangan, laporan tahunan, public expose (data/dokumen/KODE.json, hanya judul + tautan resmi).
+  // Tombol Perbarui memicu tugas di komputer pengguna (Chrome → IDX) untuk satu kode, lalu menunggu berkas berpenanda t0 yang sama atau status gagalnya.
+  const DOK = (() => {
+    const KEY = "destranomic.gwDok", TRIG = "trig_01RibZUP95CeMAVDqJhgVLxu", EST = 4 * 60 * 1000, L = (a, b) => moT(a, b);
+    const EREP = GW_PBASE, PRT = "https://www.idx.co.id/Portals/0/StaticData/";
+    const KAT = { lapkeu: ["Kinerja & laporan", "Results & reports"], dividen: ["Dividen", "Dividends"], aksi: ["Aksi korporasi", "Corporate actions"], transaksi: ["Transaksi & kontrak", "Deals & contracts"], utang: ["Utang & obligasi", "Debt & bonds"], milik: ["Kepemilikan", "Ownership"], rups: ["RUPS", "Shareholder meetings"], bursa: ["Penjelasan ke bursa", "Replies to IDX"], urus: ["Pengurus", "Board & management"], tahunan: ["Laporan tahunan", "Annual report"], pubex: ["Public expose", "Public expose"], lain: ["Lain-lain", "Other"] };
+    const PER = { tw1: ["Kuartal I", "Q1"], tw2: ["Tengah tahun", "Half year"], tw3: ["Kuartal III", "Q3"], audit: ["Tahunan", "Full year"] }, N = 8;
+    const S = { D: new Map(), web: null, tab: "pen", kat: "", n: N, k: "", busy: null, tick: null };
+    const baca = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+    const tulis = (v) => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} };
+    const mb = (b) => (!b ? "" : b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB"), nm = (f) => { try { return decodeURIComponent(f[0]); } catch (e) { return f[0]; } };
+    const a = (u, t, c) => '<a' + (c ? ' class="' + c + '"' : "") + ' href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>";
+    async function muat(k, ulang) {
+      if (S.D.has(k) && !ulang) return; if (!ulang) S.D.set(k, "wait");
+      if (!S.web) S.web = getJSON("data/web.json").then((w) => (w && w.items) || {}).catch(() => ({}));
+      const [d, w] = await Promise.all([getJSON("data/dokumen/" + k + ".json").catch(() => null), S.web]); S.w = w; S.D.set(k, d && Array.isArray(d.info) ? d : null); paint();
+    }
+    // ---------- isi tab ----------
+    const judul = (t) => (t === t.toUpperCase() && t.length > 12 ? t.charAt(0) + t.slice(1).toLowerCase() : t);
+    function baris(r) {
+      const [tgl, j, kt, , u, x] = r, all = u.concat(x); if (!all.length) return "";
+      return "<li><time>" + esc(fmtDateId(tgl)) + '</time><div><i class="dk-k ' + kt + '">' + L(...(KAT[kt] || KAT.lain)) + "</i>" + a(EREP + all[0], esc(judul(j)) + " ↗", "dk-j") + (all.length > 1 ? '<span class="dk-x">' + all.slice(1, 9).map((p, i) => a(EREP + p, L("Lampiran ", "Attachment ") + (i + 1))).join("") + (all.length > 9 ? "<em>+" + (all.length - 9) + "</em>" : "") + "</span>" : "") + "</div></li>";
+    }
+    function daftar(R, kosong) {
+      if (!R.length) return '<p class="gp-mut">' + kosong + "</p>";
+      return '<ul class="dk-l">' + R.slice(0, S.n).map(baris).join("") + "</ul>" + (R.length > S.n ? '<button type="button" class="gp-btn sm dk-m" data-dk-more>' + L("Tampilkan lagi (", "Show more (") + (R.length - S.n) + ")</button>" : "");
+    }
+    const uf = (g, f) => PRT + (f[2] || g[3] + f[0]), pdf = (f) => /\.pdf(%|$)/i.test(f[0] + "%") && /\.pdf$/i.test(f[0]);
+    // Berkas utama laporan keuangan = PDF terbesar yang bukan ringkasan XBRL, surat, checklist, dan sejenisnya; versi audit/terbit ulang didahulukan. Laporan tahunan: berkas terbesar (berkas tanpa -att di IDX hanya surat pengantar). Nama berkas asli selalu ditampilkan.
+    const BUANG = /surat|pernyataan|statement%20rec|director|penjelasan|pengantar|penyampaian|letter|che?c?k?l(i|s)|cek(%20)?list|ceklist|bapp?epam|anal[iy]tical|(^|%20|_|-)rasio|presentation|news%20release|kenaikan|perubahan|changes|dir(%20|-)?cfa/i;
+    function pilah(g, thn) {
+      const ada = new Set(), F = g[4].filter((f) => { const x = f[0] + "|" + f[1]; return ada.has(x) || (!thn && f[2] && /^(AnnualReport|ESG)\d/i.test(f[0])) ? false : ada.add(x); });
+      if (thn) { const M = F.filter(pdf).sort((p, q) => q[1] - p[1] || /^ESG/i.test(p[0]) - /^ESG/i.test(q[0]))[0] || F[0]; return { M, rest: F.filter((f) => f !== M).sort((p, q) => q[1] - p[1]) }; }
+      const xb = F.find((f) => pdf(f) && /^FinancialStatement-/i.test(f[0])), xl = F.find((f) => /^FinancialStatement-.*\.xlsx$/i.test(f[0])), rest = F.filter((f) => f !== xb && f !== xl);
+      const C = rest.filter((f) => pdf(f) && !BUANG.test(f[0])).sort((p, q) => q[1] - p[1]), M = C.find((f) => /(^|[^n])audited|reissu|koreksi/i.test(f[0]) && f[1] > C[0][1] * 0.3) || C[0] || null; return { M, xb, xl, rest: rest.filter((f) => f !== M) };
+    }
+    const namaT = (f) => (!/-att\d/i.test(f[0]) && f[1] < 2e5 ? L("Surat pengantar", "Cover letter") : /-att(\d+)\.pdf$/i.test(f[0]) ? L("Lampiran ", "Attachment ") + f[0].match(/-att(\d+)\.pdf$/i)[1] : esc(nm(f)));
+    function laporan(G, thn) {
+      if (!G.length) return '<p class="gp-mut">' + L("IDX belum memuat dokumen ini untuk ", "IDX has no such document for ") + esc(S.k) + ".</p>"; let y = "";
+      return '<div class="dk-g">' + G.map((g) => {
+        const { M, xb, xl, rest } = pilah(g, thn), h = y === g[0] ? "" : "<h4>" + (thn ? L("Tahun buku ", "Fiscal year ") : "") + g[0] + "</h4>"; y = g[0];
+        const nama = thn ? L("Laporan Tahunan ", "Annual Report ") + g[0] : L("Laporan Keuangan ", "Financial Report ") + L(...PER[g[1]]) + " " + g[0], u = M || xb || rest[0] || xl;
+        const li = (f, t) => a(uf(g, f), t + (f[1] ? " <small>" + mb(f[1]) + "</small>" : ""));
+        const bsr = thn ? rest.filter((f) => pdf(f) && f[1] > 1e6) : [], kcl = rest.filter((f) => f !== u && !bsr.includes(f)); // laporan tahunan sering dipecah: semua PDF besar tampil, sisanya (surat, bukti) dilipat
+        return h + '<article class="dk-c">' + a(uf(g, u), "<b>" + nama + " ↗</b><span>" + esc([g[2] && fmtDateId(g[2]), nm(u), mb(u[1])].filter(Boolean).join(" · ")) + "</span>", "dk-u") + (thn && g[2] && g[2] <= g[0] + "-12-31" ? '<p class="dk-n">' + L("IDX mencatatnya sebagai tahun buku " + g[0] + ", tetapi diunggah sebelum tahun itu berakhir. Cek tahun di dalam dokumennya.", "IDX lists this as fiscal year " + g[0] + ", but it was uploaded before that year ended. Check the year inside the document.") + "</p>" : "") +
+          (xb && xb !== u || xl && xl !== u ? '<p class="dk-x">' + (xb && xb !== u ? li(xb, L("Ringkasan format IDX (PDF)", "IDX-format summary (PDF)")) : "") + (xl && xl !== u ? li(xl, "Excel") : "") + "</p>" : "") +
+          (bsr.length ? '<p class="dk-x">' + bsr.map((f) => li(f, namaT(f))).join("") + '</p><p class="dk-n">' + L("Dikirim dalam beberapa berkas, bisa termasuk laporan keberlanjutan. IDX tidak menandai isinya.", "Filed as several files, which may include the sustainability report. IDX does not label their contents.") + "</p>" : "") +
+          (kcl.length ? "<details><summary>" + L("Berkas lain (", "Other files (") + kcl.length + ')</summary><p class="dk-x v">' + kcl.map((f) => li(f, thn ? namaT(f) : esc(nm(f)))).join("") + "</p></details>" : "") + "</article>";
+      }).join("") + "</div>";
+    }
+    function isi(d) {
+      const T = { pen: d.info.filter((r) => r[3]), pub: d.info.filter((r) => r[2] === "pubex") }, tb = [["pen", L("Penting", "Key"), T.pen.length], ["keu", L("Laporan Keuangan", "Financial Reports"), d.keu.length], ["thn", L("Laporan Tahunan", "Annual Reports"), d.thn.length], ["pub", "Public Expose", T.pub.length], ["all", L("Keterbukaan", "All Disclosures"), d.info.length]];
+      let h = '<div class="dk-t" role="group" aria-label="' + L("Jenis dokumen", "Document type") + '">' + tb.map(([v, t, n]) => '<button type="button" data-dk="' + v + '" aria-pressed="' + (S.tab === v) + '">' + t + " <span>" + n + "</span></button>").join("") + "</div>";
+      if (S.tab === "keu") return h + laporan(d.keu); if (S.tab === "thn") return h + laporan(d.thn, true);
+      if (S.tab === "pub") return h + daftar(T.pub, L("Tidak ada dokumen public expose dalam 12 bulan terakhir.", "No public expose documents in the last 12 months."));
+      const src = S.tab === "pen" ? T.pen : d.info, ks = Object.keys(KAT).map((k) => [k, src.filter((r) => r[2] === k).length]).filter((e) => e[1]); if (S.kat && !ks.some((e) => e[0] === S.kat)) S.kat = "";
+      h += '<div class="dk-f" role="group" aria-label="' + L("Saring kelompok", "Filter by group") + '"><button type="button" data-dkk="" aria-pressed="' + !S.kat + '">' + L("Semua", "All") + "</button>" + ks.map(([k, n]) => '<button type="button" data-dkk="' + k + '" aria-pressed="' + (S.kat === k) + '">' + L(...KAT[k]) + " <span>" + n + "</span></button>").join("") + "</div>";
+      return h + daftar(src.filter((r) => !S.kat || r[2] === S.kat), L("Tidak ada pengumuman dalam 12 bulan terakhir.", "No announcements in the last 12 months.")) + (S.tab === "pen" ? '<p class="dk-n">' + L("Surat rutin (laporan bulanan, bukti iklan, undangan RUPS) ada di tab Keterbukaan.", "Routine filings (monthly reports, ad proofs, meeting notices) are under All Disclosures.") + "</p>" : "");
+    }
+    function html(k) {
+      const top = '<section class="gp-card gw-pres" id="gw-dok" data-no-i18n aria-label="' + L("Dokumen IDX", "IDX documents") + '"><div class="gw-pres-h"><h3 class="gp-ct">' + L("Dokumen IDX", "IDX Documents") + "</h3>";
+      if (!k) return top + '</div><p class="gp-mut">' + L("Pilih satu saham untuk melihat laporan keuangan, laporan tahunan, dan keterbukaan informasinya.", "Select a ticker to see its financial reports, annual reports, and disclosures.") + "</p></section>";
+      if (S.k !== k) { S.k = k; S.kat = ""; S.n = N; } muat(k); lanjut();
+      const d = S.D.get(k), B = S.busy, me = B && B.k === k, hp = (S.w || {})[k];
+      const btn = '<button type="button" class="gp-btn sm pri2" data-gw-act="pupd"' + (B ? " disabled" : "") + ">" + (me ? L("Mengambil…", "Fetching…") : B ? L("Mengambil ", "Fetching ") + esc(B.k) + "…" : d && d !== "wait" ? L("Perbarui data", "Update data") : L("Ambil dokumen", "Fetch documents")) + "</button>";
+      const prog = B ? '<div class="upd-prog"><div class="upd-prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="' + L("Kemajuan pengambilan data", "Fetch progress") + '"><i id="dk-pi"></i></div><span class="upd-prog-t mono" id="dk-pt"></span></div>' : "";
+      const site = hp && /^[a-z0-9.\-]+(\/[\w\-./]*)?$/i.test(hp) ? a("https://" + hp, "<b>" + L("Situs resmi · Hubungan Investor", "Official website · Investor Relations") + " ↗</b><span>" + esc(hp.split("/")[0]) + "</span>", "gw-pres-w") : "";
+      const prof = a("https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/" + k, L("Profil perusahaan di IDX", "Company profile on IDX") + " ↗");
+      const body = d === "wait" || d === undefined ? '<p class="gp-mut">' + L("Memuat…", "Loading…") + "</p>" : d ? isi(d) : '<p class="gp-mut">' + L("Dokumen " + esc(k) + " belum pernah diambil. Tekan Ambil dokumen; Chrome di komputer harus terbuka.", "Documents for " + esc(k) + " have not been fetched yet. Press Fetch documents; Chrome must be open on your computer.") + "</p>";
+      setTimeout(jalan, 0);
+      return top + '<span class="gw-pres-tk">' + esc(k) + "</span>" + btn + "</div>" + prog + site + body + '<p class="gw-pres-f">' + (d && d.updated ? L("Diperbarui ", "Updated ") + esc(fmtDateId(d.updated)) + " · " : "") + L("Sumber: IDX. Keterbukaan 12 bulan, laporan sampai 3 tahun ke belakang. ", "Source: IDX. Disclosures for 12 months, reports up to 3 years back. ") + prof + "</p></section>";
+    }
+    function paint() { const s = $("gw-dok"), k = gw.sel ? gwGet(gw.sel) : null; if (!s) return; const f = document.activeElement, q = s.contains(f) && ["dk", "dkk"].map((n) => (f.dataset[n] != null ? "[data-" + n + '="' + f.dataset[n] + '"]' : "")).join(""), sl = s.querySelector(".dk-t"), sf = s.querySelector(".dk-f"), xs = [sl && sl.scrollLeft, sf && sf.scrollLeft]; s.outerHTML = html(k); const n = $("gw-dok"); [".dk-t", ".dk-f"].forEach((c, i) => { const e = n.querySelector(c); if (e && xs[i]) e.scrollLeft = xs[i]; }); if (q) { const e = n.querySelector(q); if (e) e.focus({ preventScroll: true }); } }
+    // ---------- pembaruan ----------
+    function maju() { const i = $("dk-pi"), t = $("dk-pt"); if (!S.busy || !i) { clearInterval(S.tick); S.tick = null; return; } const el = Date.now() - S.busy.t, p = Math.max(2, Math.min(95, Math.round((el / EST) * 100))); i.style.width = p + "%"; i.parentNode.setAttribute("aria-valuenow", p); t.textContent = p + "% · " + (el >= EST ? L("lebih lama dari biasanya", "taking longer than usual") : L("± " + Math.max(1, Math.round((EST - el) / 60000)) + " menit lagi", "about " + Math.max(1, Math.round((EST - el) / 60000)) + " min left")); }
+    function jalan() { maju(); if ($("dk-pi") && !S.tick) S.tick = setInterval(maju, 1000); }
+    function lanjut() { if (S.busy) return; const b = baca(); if (!b) return; if (Date.now() - b.t < EST * 4) { S.busy = b; tunggu(b); } else tulis(null); }
+    function selesai(m, err) { S.busy = null; tulis(null); paint(); gwNote(m, err); }
+    async function tunggu(b) {
+      while (S.busy === b && Date.now() - b.t < EST * 4) {
+        await new Promise((r) => setTimeout(r, 15000)); if (S.busy !== b) return;
+        const [d, s] = await Promise.all([getJSON("data/dokumen/" + b.k + ".json").catch(() => null), getJSON("data/dokumen/status.json").catch(() => null)]);
+        if (d && Number(d.t0) === b.t) { S.D.set(b.k, d); return selesai(L("Dokumen " + b.k + " sudah diperbarui dari IDX.", b.k + " documents updated from IDX.")); }
+        if (s && Number(s.t0) === b.t && s.pesan) return selesai(L(String(s.pesan), String(s.pesan_en || s.pesan)), true);
+      }
+      if (S.busy === b) selesai(L("Pengambilan dokumen belum selesai. Pastikan Chrome terbuka di komputer, lalu coba lagi.", "The fetch has not finished. Make sure Chrome is open on your computer, then try again."), true);
+    }
+    async function ambil(k) {
+      if (S.busy || !k) return; if (!mcpApi) return gwNote(L("Tombol ini hanya jalan di kartu Claude dengan Claude Code Remote tersambung.", "Update works only in the Claude card with Claude Code Remote connected."), true);
+      const b = { t: Date.now(), k }; S.busy = b; paint();
+      try { await mcpApi.callTool(CC_SERVER, "fire_trigger", { trigger_id: TRIG, text: "DOKUMEN " + k + " #" + b.t }, { cache: false }); }
+      catch (e) { S.busy = null; paint(); return gwNote({ approval_required: L("Izinkan kartu ini memakai Claude Code Remote.", "Allow this card to use Claude Code Remote."), not_in_manifest: L("Akses Claude Code Remote mati untuk kartu ini. Nyalakan di menu Permissions kartu.", "Claude Code Remote access is off for this card. Turn it on in the card's Permissions menu."), server_not_connected: L("Claude Code Remote belum tersambung. Tambahkan di Settings → Connectors.", "Claude Code Remote is not connected to your account. Add it in Settings → Connectors."), needs_reauth: L("Sambungkan ulang Claude Code Remote di Settings → Connectors.", "Reconnect Claude Code Remote in Settings → Connectors.") }[e && e.code] || L("Permintaan tidak terkirim. Coba lagi sebentar.", "The update was not sent. Try again shortly."), true); }
+      tulis(b); gwNote(L("Mengambil dokumen " + k + " dari IDX. Biasanya beberapa menit; Chrome di komputer harus terbuka.", "Fetching " + k + " documents from IDX. Usually a few minutes; Chrome must be open on your computer.")); tunggu(b);
+    }
+    function tengah(c) { const w = document.querySelector("#gw-dok " + c), b = w && w.querySelector('[aria-pressed="true"]'); if (b) w.scrollLeft += b.getBoundingClientRect().left - w.getBoundingClientRect().left - (w.clientWidth - b.offsetWidth) / 2; }
+    function click(e) {
+      const t = e.target.closest("[data-dk]"); if (t) { S.tab = t.dataset.dk; S.kat = ""; S.n = N; paint(); tengah(".dk-t"); return true; }
+      const k = e.target.closest("[data-dkk]"); if (k) { S.kat = k.dataset.dkk; S.n = N; paint(); tengah(".dk-f"); return true; }
+      if (e.target.closest("[data-dk-more]")) { S.n += 20; paint(); return true; } return false;
+    }
+    return { html, click, ambil };
+  })();
+  // DOK-END
+  const gwPres = () => DOK.html(gw.sel ? gwGet(gw.sel) : null);
   function gwBench() {
     const chips = gw.bench.map((tk, i) => { const q = gwQuote(tk), id = "B" + i; return '<span class="gw-bw"><button type="button" class="gw-bc' + (gw.sel === id ? " sel" : "") + '" data-gw="' + id + '"><b>' + esc(tk) + "</b><span>" + (q && q.pct != null ? (q.pct > 0 ? "+" : q.pct < 0 ? "−" : "") + gwN(Math.abs(q.pct), 2) + "%" : q ? "close" : "–") + '</span></button><button type="button" class="gw-x" data-gw-del="' + i + '" aria-label="Remove ' + esc(tk) + ' from bench">×</button></span>'; }).join("");
     return '<div class="gp-bench"><p class="gp-lab">Bench <span>' + gw.bench.length + '</span></p><div class="gw-bl">' + (chips || '<p class="gp-mut">No one on the bench. Extra tickers land here when all slots are full.</p>') + "</div></div>";
@@ -10190,7 +10270,7 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     if (!gw.intro && gw.st === "ready") { gw.intro = true; const gb = $("gw-body"); gb.classList.add("gw-intro"); setTimeout(() => gb.classList.remove("gw-intro"), 1800); }
     const nq = gwAll().filter((t) => gwQuote(t)).length;
     $("gw-foot").textContent = total ? moT("Watchlist hanya tersimpan di browser ini. Harga: " + nq + " dari " + total + " saham punya data di aplikasi (Yahoo Finance tertunda ±10 menit, atau penutupan terakhir dari data kapitalisasi pasar TradingView). Bukan rekomendasi beli atau jual.", "Your watchlist, saved in this browser only. Prices: " + nq + " of " + total + " tickers have data in the app (live Yahoo Finance, delayed ±10 min, or last close from the TradingView market cap file). Not a buy or sell recommendation.") : "Nothing is saved until you add a ticker. Your watchlist stays in this browser only.";
-    gwProgSync(); gwPProgSync();
+    gwProgSync();
     if ($("gw-pop-tk")) $("gw-pop-tk").focus({ preventScroll: true });
     requestAnimationFrame(() => { const pz = document.querySelector("#gw-body .gp-pz"); if (pz && pz.scrollWidth > pz.clientWidth) pz.scrollLeft = (pz.scrollWidth - pz.clientWidth) / 2; });
   }
@@ -10204,12 +10284,13 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     $("gw-clear").addEventListener("click", () => { if (!gw.clrAsk) { gw.clrAsk = true; gwRender(); return; } gw.clrAsk = false; gw.slots = {}; gw.bench = []; gw.sel = null; gwSave(); gwMsg(moT("Formasi dikosongkan.", "Line-up cleared.")); gwRender(); });
     const root = $("gp-root");
     root.addEventListener("click", (e) => {
+      if (DOK.click(e)) return;
       const fm = e.target.closest("[data-gvf]"); if (fm) { gwSetForm(fm.dataset.gvf); const b = document.querySelector('[data-gvf="' + gw.form + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       const a = e.target.closest("[data-gw-act]"); if (a && gw.sel) { const tk = gwGet(gw.sel), ac = a.dataset.gwAct;
         if (ac === "edit" && tk) { gw.editBiz = tk; gwRender(); const f = $("gw-b-what"); if (f) f.focus({ preventScroll: true }); return; }
         if (ac === "ai" && tk) { if (gw.aiBusy) return; gwGen(tk); return; }
         if (ac === "rep" && tk) { gw.repl = gw.adding = gw.sel; gwRender(); const g = $("gv-bx"); if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: "center" }); return; }
-        if (ac === "pupd") { if (!gwPBusy) gwPUpd(); return; }
+        if (ac === "pupd") { DOK.ambil(tk); return; }
         if (ac === "upd" && tk) { if (gw.aiBusy || gw.updBusy) return; gwUpd(tk); return; }
         if (ac === "cancelbiz") { gw.editBiz = null; gwRender(); return; }
         if (ac === "resetbiz" && tk) { delete gw.biz[tk]; try { localStorage.setItem(GW_BKEY, JSON.stringify(gw.biz)); } catch (er) {} gwMsg("Description reset."); gwRender(); return; } if (a.dataset.gwAct === "remove") { gwPut(gw.sel, null); gw.sel = null; gwMsg((tk || "") + moT(" dikeluarkan.", " removed.")); } else if (tk) { gwPut(gw.sel, null); gw.bench.push(tk); gw.sel = "B" + (gw.bench.length - 1); } gwSave(); gwRender(); return; }

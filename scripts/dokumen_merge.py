@@ -14,7 +14,7 @@ ATURAN = [
     ("dividen", r"dividen"),
     ("lapkeu", r"laporan keuangan|realisasi proyeksi keuangan|(hasil|capaian|pencapaian|penyampaian|pertahankan).*(kinerja|produksi)|^hasil (kinerja|[1-4]q)|^kinerja (fy|operasional)|pendapatan usaha|laba (bersih|ptba)|pra-?penjualan|marketing sales|pertumbuhan ebitda|^capaian "),
     ("tahunan", r"laporan (tahunan|keberlanjutan)"),
-    ("transaksi", r"transaksi ?(-|–)? ?(transaksi )?(afiliasi|material)|transaksi perubahan kegiatan"),
+    ("transaksi", r"transaksi ?(-|–)? ?(transaksi )?(afiliasi|material)|(perubahan|penambahan) kegiatan usaha|pern?yertaan modal"),
     ("utang", r"\brupo\b|\brupsu\b|pemegang (obligasi|sukuk)|obligasi|sukuk|pemeringkatan|pelunasan efek|efek bersifat utang|fasilitas (kredit|pinjaman|pembiayaan)|perjanjian (kredit|fasilitas)|jaminan perusahaan|corporate guarantee|pembayaran utang|pinjaman"),
     ("aksi", r"buy ?back|pembelian kembali|hmetd|hak memesan|stock split|saham tambahan|(penambahan|pengurangan|peningkatan) modal|prospektus|penawaran umum|aksi korporasi|penggunaan dana|dematerialisasi|penggabungan usaha|saham hasil pembelian"),
     ("rups", r"\brups(t|lb|t & rupslb)?\b|rapat umum"),
@@ -33,7 +33,7 @@ def kelompok(j):
     s = re.sub(r"\((koreksi|publish)\)", "", j.lower()); s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"^(keterbukaan )?informasi atau fakta material lainnya ?-? ?", "", s) or s
     k = next((k for k, p in ATURAN if p.search(s)), "lain")
-    return k, 0 if RUTIN.search(s) or (k == "lain" and LAIN_RUTIN.search(s)) else 1
+    return k, 0 if RUTIN.search(s) or (k in ("lain", "transaksi") and LAIN_RUTIN.search(s)) else 1
 
 
 def baca(f):
