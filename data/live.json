@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T17:50:09+07:00",
+ "updated": "2026-12-28T17:56:49+07:00",
  "window": {
-  "start": "2026-12-27T17:50:09+07:00",
-  "end": "2026-12-28T17:50:09+07:00",
+  "start": "2026-12-27T17:56:49+07:00",
+  "end": "2026-12-28T17:56:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 164
+   "items": 166
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
+   "items": 72,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -3080,22 +3083,6 @@
      "time": "2026-12-27T18:20:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261227154600-17-797500/3-member-bts-ini-masuk-daftar-orang-terkaya-korea",
      "title": "3 Member BTS Ini Masuk Daftar Orang Terkaya Korea"
-    }
-   ]
-  },
-  {
-   "id": "4806d7937dac",
-   "title": "Tarif Integrasi DKI Maksimal Rp 10.000, Beban Kelas Menengah Lebih Ringan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-27T17:56:42+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWG9pTWdoN3pfUllMMno5Nl9odl9YZzdrVE50Z0JpOU5Nd1hsQmY2elEtb1NxQVFWeXU4X1o1dzJyVDhHQWJldDk0ZGJxeG5fWlBWMi10QnlJT1ZSbE1uUFFRRHI5MnZjXzVQM3ZoZmY5VkV3blFXUUZHNGVORzBHUUJDWG1FeWVDV2RHdktKY1Eyak8zQ1BhUk5BT2lpdzRTRTV6cHVRYUtRN2s?oc=5",
-     "title": "Tarif Integrasi DKI Maksimal Rp 10.000, Beban Kelas Menengah Lebih Ringan"
     }
    ]
   }
