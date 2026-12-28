@@ -12445,7 +12445,31 @@ const GW_NOTE = {"BBCA": {"c": "bank", "r": ["Ekonomi melemah bisa membuat lebih
     // Migrasi satu kali: laporan yang dulu tersimpan di folder bawaan dipertahankan sebagai folder biasa.
     const old = JSON.parse(localStorage.getItem(LY_KEY) || "{}") || {}, nm = { slow: "Slow Growers", stalwart: "Stalwarts", fast: "Fast Growers", cyclical: "Cyclicals", turnaround: "Turnarounds", asset: "Asset Plays" };
     Object.keys(old).forEach((r) => { const c = old[r]; if (!nm[c]) return; if (!FD.f.some((x) => x.id === "m-" + c)) FD.f.push({ id: "m-" + c, n: nm[c] }); LY[r] = "m-" + c; }); } } catch (e) { FD = { f: [] }; LY = {}; }
-  const lySave = () => { try { localStorage.setItem(FD_KEY, JSON.stringify({ f: FD.f, m: LY })); } catch (e) {} };
+  // Folder disamakan antar perangkat lewat db artifact (sync/folders). Isi pertama hanya boleh dari PC, jadi susunan PC jadi acuan.
+  // Di perangkat: at = waktu ubah terakhir, d = belum terkirim, s = sudah pernah sama dengan db (baru boleh menimpa).
+  const FDS = (() => {
+    let doc = null, ada = null, antre = Promise.resolve();
+    const lokal = () => { try { return JSON.parse(localStorage.getItem(FD_KEY) || "null") || {}; } catch (e) { return {}; } };
+    const simpan = (at, d, s) => { try { localStorage.setItem(FD_KEY, JSON.stringify({ f: FD.f, m: LY, at, d, s })); } catch (e) {} };
+    const pc = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
+    function kirim() {
+      if (!doc || ada === null || (!ada && !(pc() && FD.f.length))) return;
+      antre = antre.then(async () => { const at = lokal().at || Date.now(); await doc.set({ f: FD.f.map((x) => ({ id: x.id, n: x.n })), m: { ...LY }, at }); ada = true; const l = lokal(); if (!l.at || l.at === at) simpan(at, 0, 1); }).catch((e) => console.warn("Sinkron folder", e));
+    }
+    function pakai(r) {
+      if (!lokal().s && FD.f.length) try { localStorage.setItem(FD_KEY + ".bak", JSON.stringify({ f: FD.f, m: LY })); } catch (e) {}
+      FD.f = r.f.filter((x) => x && /^[\w-]+$/.test(x.id) && x.n).map((x) => ({ id: x.id, n: String(x.n).slice(0, FD_LEN) })); LY = { ...r.m }; lyOpen = null; simpan(r.at, 0, 1); renderHistory();
+    }
+    function terima(snap) {
+      if (snap.metadata && (snap.metadata.fromCache || snap.metadata.hasPendingWrites)) return;
+      if (!snap.exists) { ada = false; kirim(); return; }
+      const r = snap.data(), l = lokal(); if (!r || !Array.isArray(r.f)) return; ada = true;
+      if (l.s && l.d && l.at > r.at) kirim(); else if (!l.s || l.at !== r.at) pakai(r);
+    }
+    if (window.claude && typeof window.claude.use === "function") window.claude.use("db").then((db) => { if (!db) return; doc = db.doc("sync/folders"); doc.onSnapshot(terima, (e) => console.warn("Sinkron folder", e)); }).catch(() => {});
+    return { ubah() { simpan(Date.now(), 1, lokal().s); kirim(); } };
+  })();
+  const lySave = () => FDS.ubah();
   const lyName = (id) => (FD.f.find((c) => c.id === id) || {}).n || "";
   const fdCount = (id) => Object.values(LY).filter((v) => v === id).length;
   let lyOpen = null, fdAdding = false, fdRen = false, fdDel = false;
