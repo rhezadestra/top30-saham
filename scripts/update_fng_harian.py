@@ -63,7 +63,16 @@ def yahoo(sym, dec, lim):
 
 def fred(seri):
     out = {}
-    for row in csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={seri}", t=60).decode())):
+    teks = None
+    for ua in ("destranomic-bot/1.0 (+https://github.com/rhezadestra/top30-saham)", "python-urllib/3"):
+        try:
+            teks = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={seri}", headers={"User-Agent": ua, "Accept": "text/csv"}, t=40).decode()
+            break
+        except Exception as e:  # noqa: BLE001
+            salah = f"{type(e).__name__}: {e}"
+    if teks is None:
+        raise RuntimeError(salah)
+    for row in csv.reader(io.StringIO(teks)):
         try:
             datetime.strptime(row[0], "%Y-%m-%d")
             out[row[0]] = float(row[1])
