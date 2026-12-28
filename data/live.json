@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T20:44:01+07:00",
+ "updated": "2026-12-28T20:56:02+07:00",
  "window": {
-  "start": "2026-12-27T20:44:01+07:00",
-  "end": "2026-12-28T20:44:01+07:00",
+  "start": "2026-12-27T20:56:02+07:00",
+  "end": "2026-12-28T20:56:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 185
+   "items": 128,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 90
+   "items": 89
   },
   "Investor.id": {
    "via": "google",
@@ -61,7 +64,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 93
+   "items": 94
   },
   "Mikirduit": {
    "via": "rss",
@@ -294,6 +297,12 @@
      "time": "2026-12-28T19:04:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT0JRSF91T0dRYW1Xck03Wkd6NVR4Zi1rdkxZaEgzX2VXVlVzZXI0TUltS2k2MEtLd3NUNEZ5RzFBUlB4N2tTYnhoNDFnelBhLXVBdF9kby1iTlhRZFRWMEEwbm41ZWRmM2FnRFdkZ3huTXZIX2dGellUdGc4bkVYV2Z1Wlh2UU5WR2VGTkQzTW42RHM5TnRyQk9JUlktZk55T1ZzWGNKR0xjdG9oMXB4ZjJSSkzSAawBQVVfeXFMUE0tOHA1WDU0RGxmRVRYcjlqbEdiYVoza1NNNFVXUk9EVXhpTVlmc2JOdXJtQ2pHcUJmVDZ6cFZ2YUxacGpCb2xNSzFnZFVzUTFpR3NmR2EtV2VuM0M5SmhwVHhlSjY2VG16NlNmTUkwdFJNVE81R3VaanJLX3RwT0N0ekliMl9RU21IZFlfdzNiX0RCOTAweDE2Ukdyckx3UzBpWmpjMjJTSDUwTA?oc=5",
      "title": "Bank Mandiri (BMRI) Naikkan Dividen Interim 95%, Kinerja dan Kualitas Aset Terjaga"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T20:48:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSzRDeFpoaDlPZmtNMDl1dUdKNmgxNjhJdElMNURsU3RBa21DUDY2b1V5alVUb0tfOFNsQ3k4RWV1cV9uUnJoYzhFZTZIWUlZS0Z4bjBnUVRlSW45S3czMTYwb1p0dFR0dUFIekNhOVhvV0hGVzh2Y0R4S0x2Q3Iwd0E4YVEtdjgzM3o2NEZ4N1RMSGZ1bGNwNHlmOVpaRnBpLWJJ0gGcAUFVX3lxTFBKdnRpbkxsOEpiV3N4ZU5UMXUyaUx5S2FVa3p1cGhxMFh4N0o5Yjl6aWFERk92SGNkZ3BuSlIzM3JjbVp1R0RsMmx3MEQwVVo5NnUzVGhhUk5uRktsTkJhMS0zb3U5RGMtRUNwU2FXeThLcng4MVpoSEdZbnd0WkFybHc3b1RlNW5FZ21EdkttMVVodWhTakttSHJ1aw?oc=5",
+     "title": "Dividen BMRI Rp18,20 Triliun, Kredit Tumbuh 15,3% hingga November 2026"
     }
    ]
   },
@@ -1693,6 +1702,22 @@
      "time": "2026-12-28T15:01:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPd3hjMnU1Tkd3YWVrcmNST0dJWUFyZWx5V3IzYmpIWTNFTFpxVmdkcHZEODVMNDdUT2Z5ZmE1MmtwWUpFMUhqdzNQakI4WGpPRVlvUi1kbW8yMV9BQmY4by1DeER1TlRsci14RkFxWEpEVmptRGNzYmxSVFRtZFhUTGhWQW1iVHpmRnhiRw?oc=5",
      "title": "Masuk Pusaran Dana Triliunan, Emiten Ungkap Kinerja"
+    }
+   ]
+  },
+  {
+   "id": "7768e6b4dd2a",
+   "title": "Agrinas Palma Catat Laba Rp 2,63 Triliun",
+   "category": "Kinerja",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-28T14:50:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPY1hFMTE1Z19yQjJKQVRwNEZXMm9oNXdkZE9qendGQXBJY1FYcWVkcWMtSkt5eEpNS1FrcWhIXzBvNzRrLWU1R2JmQ2RfT01oaHR6RjF5TTFUZ2tJdEhDRU0wWUpEYm83SDdacGhRektENF9EaUZFbkw0QWpOeWFjWQ?oc=5",
+     "title": "Agrinas Palma Catat Laba Rp 2,63 Triliun"
     }
    ]
   },
