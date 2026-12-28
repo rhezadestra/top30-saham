@@ -2,7 +2,7 @@
 """Penutupan harian IHSG (^JKSE) dan USD/IDR (IDR=X) dari Yahoo Finance untuk dasbor Orbit Pasar.
 
 Hasil: data/sosmed/pasar.json = [{date, ihsg, ihsg_chg_pct, usdidr}] untuk 10 hari bursa terakhir yang sudah
-selesai (hari ini tidak dipakai karena belum tentu penutupan). Angka kosong ditulis null, tidak diisi tebakan.
+selesai (IHSG hari ini baru dipakai setelah pukul 16.20 WIB, kurs hari ini tidak dipakai). Angka kosong ditulis null, tidak diisi tebakan.
 Bila Yahoo gagal, berkas lama dibiarkan dan skrip keluar dengan kode 1. Hanya pustaka standar.
 
 Pakai: python3 scripts/update_sosmed_pasar.py [--days 10] [--dry]
@@ -38,8 +38,8 @@ def fetch(symbol):
     raise RuntimeError(f"{symbol}: {last}")
 
 
-def closes(res, today):
-    """{tanggal WIB: penutupan}, tanpa hari ini dan tanpa nilai kosong."""
+def closes(res, batas):
+    """{tanggal WIB: penutupan} sebelum tanggal batas, tanpa nilai kosong."""
     ts = res.get("timestamp") or []
     cl = ((res.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
     out = {}
@@ -47,7 +47,7 @@ def closes(res, today):
         if c is None:
             continue
         d = datetime.fromtimestamp(t, WIB).strftime("%Y-%m-%d")
-        if d < today:
+        if d < batas:
             out[d] = float(c)
     return out
 
@@ -71,9 +71,11 @@ def main():
     ap.add_argument("--days", type=int, default=10)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
-    today = datetime.now(WIB).strftime("%Y-%m-%d")
+    now = datetime.now(WIB)
+    today = now.strftime("%Y-%m-%d")
+    tutup = now.hour * 60 + now.minute >= 16 * 60 + 20  # bursa sudah tutup: IHSG hari ini ikut
     try:
-        ihsg = closes(fetch("%5EJKSE"), today)
+        ihsg = closes(fetch("%5EJKSE"), (now + timedelta(days=1)).strftime("%Y-%m-%d") if tutup else today)
         fx = closes(fetch("IDR%3DX"), today)
     except Exception as e:  # noqa: BLE001
         print("GAGAL:", e, file=sys.stderr)

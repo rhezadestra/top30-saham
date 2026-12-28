@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "30 22 * * *"   # 05.30 WIB tiap hari, sebelum tugas cuitan jam 06.00 WIB
+    - cron: "35 9 * * 1-5"    # 16.35 WIB hari bursa, sesudah penutupan
   push:
     branches: [main]
     paths:
@@ -19,8 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/update_sosmed_pasar.py
+      - run: python3 scripts/update_harga_harian.py   # harga 7 hari per saham di Social Media; dilewati bila sudah terbaru
+        continue-on-error: true
       - run: |
           git config user.name "top30-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sosmed/pasar.json data/sosmed/meta.json
+          git add data/sosmed/pasar.json data/sosmed/meta.json data/harga_harian.json
           git diff --cached --quiet || { git commit -q -m "Orbit Pasar: data pasar harian"; for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done; }
