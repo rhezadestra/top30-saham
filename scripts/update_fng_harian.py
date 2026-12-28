@@ -8,8 +8,9 @@ Isi: {"updated", "s": {kunci: {"n", "src", "url", "p": [[tanggal, nilai], ...]}}
   vix    VIX                Yahoo Finance ^VIX
   hy     spread obligasi berisiko AS (OAS, %)   FRED BAMLH0A0HYM2
   srbi   setelmen neto nonresiden di SRBI sejak awal tahun + transaksi neto pekan terakhir   bi.go.id/id/statistik/indikator
+  sbn    kepemilikan nonresiden di SBN rupiah (Rp triliun, harian)   PDF DJPPR Kemenkeu, jumlah tiap kolom diperiksa
   sbn10  yield SBN 10 tahun TradingView TVC:ID10Y (hanya nilai terakhir; riwayat dari data/fng/riwayat.json)
-Seri yang gagal diambil dibiarkan seperti semula. Tidak ada angka tebakan. Hanya pustaka standar.
+Seri yang gagal diambil dibiarkan seperti semula. Tidak ada angka tebakan. Pustaka standar + pypdf (hanya untuk PDF DJPPR).
 Pakai: python3 scripts/update_fng_harian.py
 """
 import csv
@@ -126,6 +127,62 @@ def bi():
     return out
 
 
+DJPPR = "https://djppr.kemenkeu.go.id/kepemilikansbndomestikyangdapatdiperdagangkan"
+DJ_API = "https://api-djppr.kemenkeu.go.id/web/api/v1/page?url=kepemilikansbndomestikyangdapatdiperdagangkan"
+BLN = {b: i + 1 for i, b in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+BLN.update({"mei": 5, "agu": 8, "ags": 8, "agt": 8, "okt": 10, "nop": 11, "des": 12, "peb": 2})
+
+
+def baca_sbn(b):
+    """{tanggal: kepemilikan nonresiden (Rp triliun)} dari satu PDF DJPPR. Tiap kolom diperiksa jumlahnya."""
+    from pypdf import PdfReader
+    kolom, tgl = [], []
+    ang = r"\(?-?[\d.]*\d,\d\d\)?|-(?= )"
+    n = lambda x: 0.0 if x == "-" else (-1 if "(" in x else 1) * float(x.strip("()").replace(".", "").replace(",", "."))  # noqa: E731
+    for h in PdfReader(io.BytesIO(b)).pages:
+        t = h.extract_text()
+        for d, m, y in re.findall(r"\b(\d{1,2})-([A-Za-z]{3})-(\d{2})\b", t):
+            if m.lower() in BLN:
+                x = f"20{y}-{BLN[m.lower()]:02d}-{int(d):02d}"
+                if x not in tgl:
+                    tgl.append(x)
+        rows = []
+        for ln in t.split("\n"):
+            v = [n(x) for x in re.findall(ang, ln + " ")]
+            if len(v) >= 3 and len(v) % 3 == 0:
+                rows.append(v[2::3])
+        if len(rows) < 15:
+            continue
+        rows = rows[:15]
+        for c in range(len(rows[0])):
+            k = [r[c] for r in rows]
+            if abs(k[7] - (k[8] + k[9] + k[10] + k[12] + k[13])) > 0.1 or abs(k[14] - (k[0] + k[3] + k[7])) > 0.1:
+                raise RuntimeError(f"jumlah kolom tidak cocok: {k}")
+            kolom.append(k[10])
+    if not kolom or len(kolom) != len(tgl):
+        raise RuntimeError(f"{len(kolom)} kolom, {len(tgl)} tanggal {tgl[:3]}..{tgl[-2:]}")
+    return dict(zip(sorted(tgl), kolom))
+
+
+def sbn_asing(punya):
+    c = json.loads(get(DJ_API, t=60))["Data"]["PageContentLive"]
+    F = [(m[1], m[2]) for m in re.finditer(r'"@deskripsi":"([^"]*)","@link":"([^"]+)"', c.replace('\\"', '"'))]
+    F = [(d, u) for d, u in F if re.search(r"(?i)harian", d) and "/media/" in u]
+    if not F:
+        raise RuntimeError("daftar berkas DJPPR kosong")
+    out, salah = {}, []
+    banyak = 2 if len(punya) > 60 else 30
+    for d, u in F[:banyak]:
+        try:
+            out.update(baca_sbn(get(u, t=90)))
+        except Exception as e:  # noqa: BLE001
+            salah.append(f"{d}: {type(e).__name__} {str(e)[:140]}")
+    print("DJPPR", len(F), "berkas,", len(out), "hari", salah)
+    if not out:
+        raise RuntimeError("; ".join(salah)[:280])
+    return out
+
+
 def main():
     try:
         lama = json.load(open(OUT, encoding="utf-8"))
@@ -147,6 +204,7 @@ def main():
         isi(k, nama, "Yahoo Finance", "https://finance.yahoo.com/quote/" + sym + "/", lambda s=sym, d=dec, l=lim: yahoo(s, d, l), True)
     isi("hy", "US high yield OAS", "ICE BofA lewat FRED", "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", lambda: fred("BAMLH0A0HYM2"), True)
     isi("sbn10", "SBN 10Y", "TradingView (TVC:ID10Y)", "https://www.tradingview.com/symbols/TVC-ID10Y/", lambda: tradingview("TVC:ID10Y"), False)
+    isi("sbn", "Kepemilikan nonresiden di SBN rupiah (Rp T)", "DJPPR Kementerian Keuangan", DJPPR, lambda: sbn_asing((S.get("sbn") or {}).get("p", [])), False)
     try:
         b = bi()
         p = {d: v for d, v in (S.get("srbi") or {}).get("p", [])}
@@ -162,7 +220,7 @@ def main():
         print(k, len(v["p"]), v["p"][0], v["p"][-1])
     if gagal:
         print("GAGAL:", gagal)
-    if len(gagal) >= 7:
+    if len(gagal) >= 8:
         sys.exit("semua gagal, berkas tidak ditulis")
     if S == lama.get("s"):
         print("tidak ada perubahan")

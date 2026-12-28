@@ -8,7 +8,6 @@ on:
     branches: [main]
     paths:
       - "scripts/update_fng_harian.py"
-      - "scripts/fng_uji.py"
       - "scripts/fng_compute.py"
       - ".github/workflows/fng.yml"
 permissions:
@@ -21,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip -q install pypdf && python3 scripts/fng_uji.py
+      - run: pip -q install pypdf==5.1.0
         continue-on-error: true
       - run: python3 scripts/update_fng_harian.py
       - run: |
