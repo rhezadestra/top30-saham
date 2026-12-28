@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-28T18:17:49+07:00",
+ "updated": "2026-12-28T18:20:49+07:00",
  "window": {
-  "start": "2026-12-27T18:17:49+07:00",
-  "end": "2026-12-28T18:17:49+07:00",
+  "start": "2026-12-27T18:20:49+07:00",
+  "end": "2026-12-28T18:20:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 171
+   "items": 172
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 91
+   "items": 92
   },
   "Investor.id": {
    "via": "google",
-   "items": 162
+   "items": 63,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -235,34 +238,6 @@
  },
  "topics": [
   {
-   "id": "0590a19a839c",
-   "title": "Antrean IPO BEI Kini Tinggal 5 Perusahaan",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Bursa Efek Indonesia (BEI) merilis ada lima calon perusahaan tercatat (emiten) yang sudah masuk ke dalam pipeline mereka untuk melantai di bursa.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-28T09:42:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQblFITmpNU2ZYLTg5bF85ZldGdmMtaGF5a2w5anhzZ1JDc21fS1VFZElxMXMtcWFidXpUU29YSm90akhZOHdZay1IMVNac3JEc2ZDZUZzbG91TFZfUTRiZTlreDlFWlZfUkVxOEk4RHhsR1BOLW1STDAtSmNpU0RYUA?oc=5",
-     "title": "Antrean IPO BEI Kini Tinggal 5 Perusahaan"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T10:10:25+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228091008-17-797605/5-calon-emiten-siap-ipo-di-bei-ada-2-perusahaan-besar",
-     "title": "5 Calon Emiten Siap IPO di BEI, Ada 2 Perusahaan Besar"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-28T15:18:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTzlsOTVnQ3BIOWM3MGRkZHpuZXVpN2lIT1U3dUEwT0xXMnN5VGluQmZHZE5Hb0pQYzVtSDVJWENMUlV3d1NETFZwbE44dlZSTHlDUTNjd3luTEJnVjF2Wl82S2tUc0J3dXlLOEUtd1M5V3F0YTNTdnBZVDBSWUhFR05ELVQzZkFjTGMxWE5oSnRtcmdxRGVMSGdIWVFzZGJuaGRxSEVfUEhaaEk?oc=5",
-     "title": "Jelang Tutup Tahun 2026, Ada 5 Perusahaan Antre IPO di BEI"
-    }
-   ]
-  },
-  {
    "id": "2d724b01d845",
    "title": "Berburu Dividen BBRI dan BMRI sebelum Tutup Tahun",
    "category": "Aksi korporasi",
@@ -296,6 +271,40 @@
      "time": "2026-12-28T16:27:48+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUlR5ZDdWYXlQZGJIcjhSd3Nad19RUUV0Vk1HNk1kejRlM2FaNnpweVg1VjNzOFl4OWQtX3M5VnM4M3RzcTcxR2NDYUhxbnVvMzh2aldXcWZaTHF0c00xVGNUWWhuM0lZa1hGSmZ2VlZOV2NVd1ZFdHFtZUYxQm93SlVNZTdDUjlTNThTalB1WmRIRGs2NW8xRmRWb1luNEhNZ0hwNnVaMW0wZThGNmZNaVBpNDZFdzBQUUdF?oc=5",
      "title": "Dividen Interim BMRI Rp18,2 Triliun Jadi Magnet Investor, Layak Koleksi?"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T18:01:55+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcE9PNjZZeGhjWUxEeFFGeEZSUE9RR1FabjJSMXVQUXM4bWQyRWlFWHBjSEN0ODZxcnc1VGc3LXlpQmJudXQ4QTBOTkNEQW9yZlV2cWplNHg4Z0g3RWhzbzVDYmxGMVlmajdaUG5KQXg1UjdZYW9aclNmcjhhN1NScjRqVVMtbENBMTZrUjRacTVTV0FyTzZ3OHZkQ25YUnpTNlQ4TDBJOXVhMWZJTzVhdlFtTVU?oc=5",
+     "title": "BBRI & BMRI Bagikan Dividen Interim Total Rp 33,1 Triliun, Cum Date 30 Desember 2026"
+    }
+   ]
+  },
+  {
+   "id": "0590a19a839c",
+   "title": "Antrean IPO BEI Kini Tinggal 5 Perusahaan",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Bursa Efek Indonesia (BEI) merilis ada lima calon perusahaan tercatat (emiten) yang sudah masuk ke dalam pipeline mereka untuk melantai di bursa.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-28T09:42:38+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQblFITmpNU2ZYLTg5bF85ZldGdmMtaGF5a2w5anhzZ1JDc21fS1VFZElxMXMtcWFidXpUU29YSm90akhZOHdZay1IMVNac3JEc2ZDZUZzbG91TFZfUTRiZTlreDlFWlZfUkVxOEk4RHhsR1BOLW1STDAtSmNpU0RYUA?oc=5",
+     "title": "Antrean IPO BEI Kini Tinggal 5 Perusahaan"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-28T10:10:25+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261228091008-17-797605/5-calon-emiten-siap-ipo-di-bei-ada-2-perusahaan-besar",
+     "title": "5 Calon Emiten Siap IPO di BEI, Ada 2 Perusahaan Besar"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-28T15:18:57+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTzlsOTVnQ3BIOWM3MGRkZHpuZXVpN2lIT1U3dUEwT0xXMnN5VGluQmZHZE5Hb0pQYzVtSDVJWENMUlV3d1NETFZwbE44dlZSTHlDUTNjd3luTEJnVjF2Wl82S2tUc0J3dXlLOEUtd1M5V3F0YTNTdnBZVDBSWUhFR05ELVQzZkFjTGMxWE5oSnRtcmdxRGVMSGdIWVFzZGJuaGRxSEVfUEhaaEk?oc=5",
+     "title": "Jelang Tutup Tahun 2026, Ada 5 Perusahaan Antre IPO di BEI"
     }
    ]
   },
@@ -3108,22 +3117,6 @@
      "time": "2026-12-27T20:39:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5SSk42eGpKYW1jWFE5X3VLX21SaTZuRGZWOFY5S0tyRFpHTnZWd1V4R21XWEd2V0tYUVctY3VTZ0VaS2JheEEzdjYzanQ1UF9iWkJ6WklFX2ZxZWEyUVhYeHJNVEFrMDYzV3k4M0ZYS3p3RHdLYmFWaTJKU3BiQQ?oc=5",
      "title": "Ancang-ancang Cuan Maksimal dari 6 Saham"
-    }
-   ]
-  },
-  {
-   "id": "d066562665b4",
-   "title": "3 Member BTS Ini Masuk Daftar Orang Terkaya Korea",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Tiga member BTS, V, Jimin, dan Jungkook, masuk daftar 100 pemegang saham terkaya di Korea Selatan di bawah 30 tahun dengan total saham 21,4 miliar won.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-27T18:20:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261227154600-17-797500/3-member-bts-ini-masuk-daftar-orang-terkaya-korea",
-     "title": "3 Member BTS Ini Masuk Daftar Orang Terkaya Korea"
     }
    ]
   }
