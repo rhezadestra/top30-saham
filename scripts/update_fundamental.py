@@ -141,6 +141,17 @@ def bulanan(t, c, akhir):
     return [bulat(x) for x in h]
 
 
+def saham(v):
+    """Jumlah saham sekarang. TradingView sesekali keliru (SMMA 142 juta, seharusnya 6.368 juta), jadi diuji dengan nilai pasarnya sendiri.
+    Bila jauh berbeda (>1,4 kali, di atas gerak harga sehari) dan jumlah saham di laporan lebih cocok, dipakai jumlah saham di laporan."""
+    s, c, mc, e, b = (v.get(x) for x in ("total_shares_outstanding_current", "close", "market_cap_basic", "shrhldrs_equity_fq", "book_value_per_share_fq"))
+    q = e / b if e and b else None
+    if s and q and c and mc:
+        d = lambda n: abs(math.log(mc / (c * n)))
+        return q if d(s) > math.log(1.4) and d(q) < d(s) else s
+    return s or q
+
+
 def modal(v):
     """Modal pemilik entitas induk dari laporan terakhir (rupiah), atau None. Angka langsung dulu, lalu utang ÷ rasio utang (hasilnya sama persis dengan laporan).
     PBV hanya cadangan untuk emiten tanpa utang: harga dan jumlah saham di baliknya bisa berbeda hari. Jangan memakai market_cap_basic, harganya tertinggal sehari."""
@@ -149,8 +160,8 @@ def modal(v):
             return v[c]
     if (v.get("debt_to_equity_fq") or 0) > 0 and v.get("total_debt_fq"):
         return v["total_debt_fq"] / v["debt_to_equity_fq"]
-    if v.get("price_book_fq") and v.get("close") and v.get("total_shares_outstanding_current"):
-        return v["close"] * v["total_shares_outstanding_current"] / v["price_book_fq"]
+    if v.get("price_book_fq") and v.get("close") and saham(v):
+        return v["close"] * saham(v) / v["price_book_fq"]
     return v["total_equity_fq"] if (v.get("total_equity_fq") or 0) < 0 else None
 
 
@@ -192,8 +203,9 @@ def main():
                 o.update(q=q, Q=S)
         if not o:
             continue
-        if v.get("total_shares_outstanding_current"):
-            o["s"] = bulat(round(v["total_shares_outstanding_current"] / 1e6, 1))
+        s_ = saham(v)
+        if s_:
+            o["s"] = bulat(round(s_ / 1e6, 1))
         k_ = modal(v)
         if k_:
             o["k"] = round(sig(k_ / 1e6))
