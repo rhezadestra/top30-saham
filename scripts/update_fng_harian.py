@@ -103,6 +103,7 @@ def tradingview(sym):
     return {d.strftime("%Y-%m-%d"): round(float(c), 3)}
 
 
+CATATAN = []
 BI = "https://www.bi.go.id/id/statistik/indikator/default.aspx"
 BULAN = {b: i + 1 for i, b in enumerate("januari februari maret april mei juni juli agustus september oktober november desember".split())}
 
@@ -178,6 +179,8 @@ def sbn_asing(punya):
         except Exception as e:  # noqa: BLE001
             salah.append(f"{d}: {type(e).__name__} {str(e)[:140]}")
     print("DJPPR", len(F), "berkas,", len(out), "hari", salah)
+    global CATATAN
+    CATATAN = salah[:6]
     if not out:
         raise RuntimeError("; ".join(salah)[:280])
     return out
@@ -222,11 +225,11 @@ def main():
         print("GAGAL:", gagal)
     if len(gagal) >= 8:
         sys.exit("semua gagal, berkas tidak ditulis")
-    if S == lama.get("s"):
+    if S == lama.get("s") and gagal == (lama.get("gagal") or {}):
         print("tidak ada perubahan")
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"updated": datetime.now(WIB).isoformat(timespec="seconds"), "gagal": gagal, "s": S}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"updated": datetime.now(WIB).isoformat(timespec="seconds"), "gagal": gagal, "catatan": CATATAN, "s": S}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
