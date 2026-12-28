@@ -1,6 +1,6 @@
 # Tugas: update cuitan Social Media Analytics
 
-Dikerjakan di obrolan Claude yang punya akses Chrome pengguna. Dipicu tombol **Update** di Psychology › Social Media, atau jadwal pagi (pesan memuat `JADWAL PAGI`). Kerjakan tanpa bertanya, hemat token, jawaban akhir 1-2 baris bahasa Indonesia. Bila pesan memuat kata `UJI`: jangan jalankan apa pun, jawab satu baris bahwa jadwal tersambung.
+Dikerjakan di obrolan Claude yang punya akses Chrome pengguna. Dipicu tombol **Update** di Psychology › Social Media, atau jadwal pagi (pesan memuat `JADWAL PAGI`). Jadwal pagi dipasang dari obrolan itu sendiri dengan `send_later` dan memasang ulang untuk besok sebagai langkah pertama, karena tugas terjadwal di sesi terpisah tidak bisa memakai Chrome dan pesannya tidak sampai ke obrolan ini (diuji 28 Des 2026). Kerjakan tanpa bertanya, hemat token, jawaban akhir 1-2 baris bahasa Indonesia. Bila pesan memuat kata `UJI`: jangan jalankan apa pun, jawab satu baris bahwa jadwal tersambung.
 
 ## Aturan
 - Hanya data yang benar-benar terbaca di X. Dilarang mengarang cuitan, angka, tanggal, atau tautan. Tanpa rekomendasi beli/jual.
