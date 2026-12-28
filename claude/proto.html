@@ -6289,8 +6289,8 @@ main#view-psych.op-on { background: radial-gradient(46% 720px at 50% 420px, rgba
       '<button class="ow-link" type="button" data-ow-go="i" data-id="' + esc(p.nama) + '">' + esc(p.nama) + "</button>" + (p.pengendali ? '<span class="ow-ctl">Pengendali</span>' : p.afiliasi ? '<span class="ow-tag">Afiliasi</span>' : "") + (p.baru ? '<span class="ow-new">Baru</span>' : "") + (p.jenis === "titip" ? '<span class="ow-tag" data-no-i18n title="' + moT("Broker, bank kustodian, atau wali amanat; pemilik sebenarnya tidak tercatat", "Broker, custodian or trustee; the real owner is not disclosed") + '">' + moT("Titipan", "Nominee") + "</span>" : "") +
       "<small>" + owLoc(p) + (p.lama ? '<span data-no-i18n> · ' + moT("dulu tercatat ", "previously listed as ") + esc(p.lama) + "</span>" : "") + "</small></span></span></td>" +
       '<td data-l="Tipe">' + owBadge(p.tipe) + "</td>" +
-      '<td class="num" data-l="Lembar">' + owShort(p.lembar) + "<small>" + (p.delta_lembar ? (p.delta_lembar > 0 ? "▲ +" : "▼ −") + owShort(Math.abs(p.delta_lembar)) : "tetap") + "</small></td>" +
-      '<td class="wide" data-l="% Kepemilikan">' + owPc(p.persen, p.delta_persen) + "</td></tr>").join("");
+      '<td class="num" data-l="Lembar">' + owShort(p.lembar) + "<small>" + (p.delta_lembar ? (p.delta_lembar > 0 ? "▲ +" : "▼ −") + owShort(Math.abs(p.delta_lembar)) : p.baru ? "baru" : "tetap") + "</small></td>" +
+      '<td class="wide" data-l="% Kepemilikan">' + owPc(p.persen, p.baru ? null : p.delta_persen) + "</td></tr>").join("");
     const ffD = e.m.ff - e.m.ffPrev;
     const note = ow.th ? '<p class="ow-thn">Menampilkan ' + owN(shown.length) + " dari " + owN(e.pemegang.length) + " pemegang ≥1% (filter " + (ow.th === "ge" ? "≥5%" : "&lt;5%") + ")</p>" : "";
     const pub = ow.th === "ge" ? "" : '<tr class="pub"><td class="wide" data-l="Pemegang saham"><span class="ow-holder"><span class="ow-av pub" aria-hidden="true">PB</span><span><b>Publik / free float</b><small>Pemegang &lt;1%</small></span></span></td><td data-l="Tipe"><span class="ow-badge">Publik</span></td>' +
