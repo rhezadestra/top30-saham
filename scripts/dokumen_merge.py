@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ubah hasil scripts/idx_dokumen_extract.js menjadi data/dokumen/KODE.json (satu berkas per emiten).
-Pakai: python3 scripts/dokumen_merge.py --in /tmp/dokumen.txt [--t0 <ms>]    |  --ulang (kelompokkan ulang berkas yang ada)
-Masukan boleh memuat teks lain sebelum HDR / sesudah END. Pengelompokan hanya memakai judul pengumuman; yang tidak jelas masuk "lain"."""
+Pakai: python3 scripts/dokumen_merge.py --in <berkas halaman 1> [<halaman 2> ...] [--t0 <ms>]    |  --ulang (kelompokkan ulang berkas yang ada)
+Pengelompokan hanya memakai judul pengumuman; yang tidak jelas masuk "lain"."""
 import argparse, datetime as dt, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,24 +36,33 @@ def kelompok(j):
     return k, 0 if RUTIN.search(s) or (k == "lain" and LAIN_RUTIN.search(s)) else 1
 
 
+def baca(f):
+    """Satu halaman hasil: teks di antara <<< dan >>>; berkas boleh JSON keluaran tool atau teks biasa."""
+    t = open(f, encoding="utf-8").read()
+    if t.lstrip().startswith("["): t = "\n".join(x.get("text", "") for x in json.loads(t))
+    m = re.search(r"<<<(.*?)>>>", t, re.S)
+    if not m: sys.exit("GAGAL: penanda halaman hilang di " + f)
+    return m[1]
+
+
 def tulis(kode, d):
     os.makedirs(OUT, exist_ok=True)
     json.dump(d, open(os.path.join(OUT, kode + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--in", dest="src"); ap.add_argument("--t0", type=int, default=0); ap.add_argument("--ulang", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--in", dest="src", nargs="+"); ap.add_argument("--t0", type=int, default=0); ap.add_argument("--ulang", action="store_true"); a = ap.parse_args()
     if a.ulang:
         for f in sorted(glob.glob(OUT + "/*.json")):
             d = json.load(open(f, encoding="utf-8"))
             for r in d["info"]: r[2], r[3] = kelompok(r[1])
             tulis(d["kode"], d)
         return print("OK dikelompokkan ulang")
-    t = open(a.src, encoding="utf-8").read(); m = re.search(r"HDR\t(\d+)\t([A-Z0-9 ]+)\t(\d{4}-\d\d-\d\d)\n(.*?)\nEND", t, re.S)
+    t = "".join(baca(f) for f in a.src); m = re.search(r"^HDR¦(\d+)¦([A-Z0-9 ]+)¦(\d{4}-\d\d-\d\d)\n(.*?)\nEND", t, re.S)
     if not m: sys.exit("GAGAL: masukan tidak lengkap (HDR/END hilang)")
-    L = [x.split("\t") for x in m[4].split("\n") if x[:2] in ("A\t", "F\t", "R\t")]
+    L = [x.split("¦") for x in m[4].split("\n") if x[:2] in ("A¦", "F¦", "R¦")]
     if len(L) != int(m[1]): sys.exit("GAGAL: jumlah baris %d != HDR %s" % (len(L), m[1]))
-    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))); okA = re.compile(r"^\d{6}/[^\s\"<>]+\.pdf$", re.I); okF = re.compile(r"^\d\d_[^\s\"<>]+\.(pdf|xlsx)$", re.I)
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))); okA = re.compile(r"^\d{6}/[^\s\"<>]+\.pdf$", re.I); okF = re.compile(r"^(ListedCompanies|NewsAndAnnouncement)/[^\s\"<>]+\.(pdf|xlsx)$", re.I)
     for kode in m[2].split():
         if not re.fullmatch(r"[A-Z0-9]{4}", kode): sys.exit("GAGAL: kode " + kode)
         info, lap = [], {"F": {}, "R": {}}
@@ -64,11 +73,12 @@ def main():
                 if not all(okA.match(p) for p in u + x): sys.exit("GAGAL: tautan pengumuman tidak sah " + kode)
                 k, p = kelompok(r[3]); info.append([r[2], r[3], k, p, u, x])
             else:
-                f = [x.rsplit(":", 1) for x in r[6].split()]
-                if not all(okF.match(r[5] + n) for n, _ in f): sys.exit("GAGAL: tautan laporan tidak sah " + kode)
-                k = (int(r[2]), r[3])
-                if k in lap[r[0]]: continue
-                lap[r[0]][k] = {"d": r[4], "dir": r[5], "f": [[n, int(z)] for n, z in f]}
+                f = []
+                for e in r[6].split():
+                    c = e.split("|"); u = c[0][1:] if e[0] == "@" else r[5] + c[0]
+                    if not okF.match(u): sys.exit("GAGAL: tautan laporan tidak sah " + kode)
+                    f.append([c[1], int(c[2]), u] if e[0] == "@" else [c[0], int(c[1])])
+                g = lap[r[0]].setdefault((int(r[2]), r[3]), {"d": r[4], "dir": r[5], "f": []}); g["f"] += [x if g["dir"] == r[5] or len(x) == 3 else [x[0], x[1], r[5] + x[0]] for x in f]; g["d"] = max(g["d"], r[4])
         if not info and not lap["F"]: sys.exit("GAGAL: tidak ada data untuk " + kode)
         info.sort(key=lambda r: r[0], reverse=True); URUT = {"audit": 4, "tw3": 3, "tw2": 2, "tw1": 1}
         rapi = lambda g: [[y, p, v["d"], v["dir"], v["f"]] for (y, p), v in sorted(g.items(), key=lambda e: (e[0][0], URUT[e[0][1]]), reverse=True)]

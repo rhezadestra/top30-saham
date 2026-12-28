@@ -1,10 +1,10 @@
 // Dijalankan di tab idx.co.id (Claude in Chrome). Mengambil semua keterbukaan informasi 12 bulan, laporan keuangan, dan laporan tahunan
-// untuk satu atau beberapa kode, lalu mencetak baris ringkas (dipisah tab) untuk scripts/dokumen_merge.py. Hanya judul, tanggal, dan tautan.
+// untuk satu atau beberapa kode, lalu mencetak baris ringkas (dipisah ¦) untuk scripts/dokumen_merge.py. Hanya judul, tanggal, dan tautan.
 // Pakai: const run = (0, eval)('(' + code + ')'); const out = await run(['AKRA']);
 async function (codes) {
   const pad = (n) => String(n).padStart(2, "0"), d = new Date(Date.now() + 7 * 3600e3), Y = d.getUTCFullYear(), md = pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), want = new Set(codes), one = codes.length === 1, lines = [], seen = new Set();
-  const P = "/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/", API = "https://www.idx.co.id/primary/ListedCompany/", B = "/ANNOUNCEMENTSTOCK/From_EREP/", clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const S = "¦", P = "/Portals/0/StaticData/", API = "https://www.idx.co.id/primary/ListedCompany/", B = "/ANNOUNCEMENTSTOCK/From_EREP/", clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
   async function get(u) {
     for (let t = 0; t < 7; t++) {
       const r = await fetch(API + u);
@@ -24,7 +24,7 @@ async function (codes) {
           const at = (x.attachments || []).filter((a) => /\.pdf$/i.test(a.FullSavePath || "") && a.FullSavePath.includes(B)), lamp = (a) => /_lamp\d+\.pdf$/i.test(a.OriginalFilename || "");
           const p = (a) => encodeURI(decodeURI(a.FullSavePath.split(B)[1]));
           const lm = at.filter(lamp).sort((a, b) => a.OriginalFilename.localeCompare(b.OriginalFilename, undefined, { numeric: true }));
-          lines.push(["A", k, String(q.TglPengumuman).slice(0, 10), clean(q.JudulPengumuman), at.filter((a) => !lamp(a)).map(p).join(" "), lm.map(p).join(" ")].join("\t"));
+          lines.push(["A", k, String(q.TglPengumuman).slice(0, 10), clean(q.JudulPengumuman).replace(/¦/g, "-"), at.filter((a) => !lamp(a)).map(p).join(" "), lm.map(p).join(" ")].join(S));
         }
         if (!(j.Replies || []).length) break;
       }
@@ -36,14 +36,16 @@ async function (codes) {
       const j = await get("GetFinancialReport?indexFrom=1&pageSize=" + (one ? 20 : 1500) + "&year=" + y + "&reportType=" + ty + "&EmitenType=s&periode=" + p + "&kodeEmiten=" + (one ? codes[0] : "") + "&SortColumn=KodeEmiten&SortOrder=asc");
       for (const x of j.Results || []) {
         const k = clean(x.KodeEmiten); if (!want.has(k)) continue;
-        const g = {};
-        for (const a of x.Attachments || []) {
-          if (!/\.(pdf|xlsx)$/i.test(a.File_Name || "") || !String(a.File_Path || "").startsWith(P)) continue;
-          const u = encodeURI(a.File_Path.slice(P.length)), i = u.lastIndexOf("/") + 1; (g[u.slice(0, i)] = g[u.slice(0, i)] || []).push(u.slice(i) + ":" + (a.File_Size || 0));
-        }
-        for (const dir in g) lines.push([ty === "rdf" ? "F" : "R", k, y, p, String(x.File_Modified || (x.Attachments[0] || {}).File_Modified || "").slice(0, 10), dir, g[dir].join(" ")].join("\t"));
+        const fs = (x.Attachments || []).filter((a) => /\.(pdf|xlsx)$/i.test(a.File_Name || "") && String(a.File_Path || "").startsWith(P));
+        const rel = (a) => encodeURI(a.File_Path.slice(P.length)), dir = ((fs.map(rel).find((u) => u.startsWith("ListedCompanies/")) || "").match(/^.*\//) || [""])[0];
+        const ent = fs.map((a) => { const u = rel(a), n = u.slice(dir.length); return (dir && u.startsWith(dir) && !n.includes("/") ? n : "@" + u + "|" + encodeURI(a.File_Name)) + "|" + (a.File_Size || 0); });
+        if (ent.length) lines.push([ty === "rdf" ? "F" : "R", k, y, p, String(x.File_Modified || fs[0].File_Modified || "").slice(0, 10), dir || "-", ent.join(" ")].join(S));
       }
     }
   } catch (e) { return "ERROR " + e.message; }
-  return ["HDR", lines.length, codes.join(" "), Y + "-" + md.slice(0, 2) + "-" + md.slice(2)].join("\t") + "\n" + lines.join("\n") + "\nEND";
+  const out = ["HDR", lines.length, codes.join(" "), Y + "-" + md.slice(0, 2) + "-" + md.slice(2)].join(S) + "\n" + lines.join("\n") + "\nEND";
+  // Diganjal supaya hasil get_page_text disimpan ke berkas (tidak disalin tangan); per halaman maks 45.000 karakter: window.__hal(n).
+  window.__out = out;
+  window.__hal = (n) => { const t = out.slice(n * 45000, (n + 1) * 45000), e = document.createElement("pre"); e.textContent = "<<<" + t + ">>>\n" + "#".repeat(Math.max(0, 47000 - t.length)); document.body.innerHTML = ""; document.body.appendChild(e); return "halaman " + (n + 1) + " dari " + Math.ceil(out.length / 45000); };
+  return out;
 }
