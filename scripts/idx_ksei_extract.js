@@ -62,8 +62,9 @@ async (OPS) => {
     const tx = JSON.stringify({ v: 1, S, K, F: out }), gz = new Uint8Array(await new Response(new Blob([tx]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
     let b = ""; for (let i = 0; i < gz.length; i += 32766) b += btoa(String.fromCharCode(...gz.subarray(i, i + 32766)));
     const N = Math.ceil(b.length / 45000);
-    // Diganjal baris # supaya hasil get_page_text melewati batas 50.000 karakter dan tersimpan ke berkas, bukan tercetak ke percakapan.
-    window.__hal = (n) => { const t = b.slice(n * 45000, (n + 1) * 45000), e = document.createElement("pre"); e.textContent = "<<<" + (n + 1) + "/" + N + ":" + t + ">>>\n" + ("#".repeat(99) + "\n").repeat(Math.ceil((75000 - t.length) / 100)); document.body.innerHTML = ""; document.body.appendChild(e); return "halaman " + (n + 1) + " dari " + N; };
+    // Halaman diawali baris # (pratinjau hasil jadi hemat) dan ditutup isi halaman pertama sebagai ganjalan, supaya panjangnya selalu
+    // di atas 50.000 karakter dan hasil get_page_text tersimpan ke berkas, bukan tercetak ke percakapan. ksei_merge.py hanya membaca <<<n/N:…>>>.
+    window.__hal = (n) => { const t = b.slice(n * 45000, (n + 1) * 45000), e = document.createElement("pre"); e.textContent = ("#".repeat(99) + "\n").repeat(24) + "<<<" + (n + 1) + "/" + N + ":" + t + ">>>\n" + (b.slice(0, 45000) + "~").repeat(Math.ceil(9000 / Math.min(45000, b.length)) + 1).slice(0, 60000 - t.length); document.body.innerHTML = ""; document.body.appendChild(e); return "halaman " + (n + 1) + " dari " + N; };
     return "OK " + N + " halaman · " + F.map((x) => x.per + " " + x.a + "% " + x.L.length).join(" · ");
   } catch (e) { return "ERROR " + e.message; }
 }
