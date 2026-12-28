@@ -4,7 +4,7 @@
 async function (codes) {
   const pad = (n) => String(n).padStart(2, "0"), d = new Date(Date.now() + 7 * 3600e3), Y = d.getUTCFullYear(), md = pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), want = new Set(codes), one = codes.length === 1, lines = [], seen = new Set();
-  const API = "https://www.idx.co.id/primary/ListedCompany/", B = "/ANNOUNCEMENTSTOCK/From_EREP/", clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const P = "/Portals/0/StaticData/ListedCompanies/Corporate_Actions/New_Info_JSX/Jenis_Informasi/", API = "https://www.idx.co.id/primary/ListedCompany/", B = "/ANNOUNCEMENTSTOCK/From_EREP/", clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
   async function get(u) {
     for (let t = 0; t < 7; t++) {
       const r = await fetch(API + u);
@@ -36,10 +36,12 @@ async function (codes) {
       const j = await get("GetFinancialReport?indexFrom=1&pageSize=" + (one ? 20 : 1500) + "&year=" + y + "&reportType=" + ty + "&EmitenType=s&periode=" + p + "&kodeEmiten=" + (one ? codes[0] : "") + "&SortColumn=KodeEmiten&SortOrder=asc");
       for (const x of j.Results || []) {
         const k = clean(x.KodeEmiten); if (!want.has(k)) continue;
+        const g = {};
         for (const a of x.Attachments || []) {
-          if (!/\.(pdf|xlsx)$/i.test(a.File_Name || "") || !/^\/Portals\//.test(a.File_Path || "")) continue;
-          lines.push([ty === "rdf" ? "F" : "R", k, y, p, String(a.File_Modified || x.File_Modified || "").slice(0, 10), a.File_Size || 0, encodeURI(a.File_Path)].join("\t"));
+          if (!/\.(pdf|xlsx)$/i.test(a.File_Name || "") || !String(a.File_Path || "").startsWith(P)) continue;
+          const u = encodeURI(a.File_Path.slice(P.length)), i = u.lastIndexOf("/") + 1; (g[u.slice(0, i)] = g[u.slice(0, i)] || []).push(u.slice(i) + ":" + (a.File_Size || 0));
         }
+        for (const dir in g) lines.push([ty === "rdf" ? "F" : "R", k, y, p, String(x.File_Modified || (x.Attachments[0] || {}).File_Modified || "").slice(0, 10), dir, g[dir].join(" ")].join("\t"));
       }
     }
   } catch (e) { return "ERROR " + e.message; }

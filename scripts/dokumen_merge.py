@@ -53,7 +53,7 @@ def main():
     if not m: sys.exit("GAGAL: masukan tidak lengkap (HDR/END hilang)")
     L = [x.split("\t") for x in m[4].split("\n") if x[:2] in ("A\t", "F\t", "R\t")]
     if len(L) != int(m[1]): sys.exit("GAGAL: jumlah baris %d != HDR %s" % (len(L), m[1]))
-    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))); okA = re.compile(r"^\d{6}/[^\s\"<>]+\.pdf$", re.I); okF = re.compile(r"^/Portals/0/StaticData/[^\s\"<>]+\.(pdf|xlsx)$", re.I)
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))); okA = re.compile(r"^\d{6}/[^\s\"<>]+\.pdf$", re.I); okF = re.compile(r"^\d\d_[^\s\"<>]+\.(pdf|xlsx)$", re.I)
     for kode in m[2].split():
         if not re.fullmatch(r"[A-Z0-9]{4}", kode): sys.exit("GAGAL: kode " + kode)
         info, lap = [], {"F": {}, "R": {}}
@@ -64,9 +64,11 @@ def main():
                 if not all(okA.match(p) for p in u + x): sys.exit("GAGAL: tautan pengumuman tidak sah " + kode)
                 k, p = kelompok(r[3]); info.append([r[2], r[3], k, p, u, x])
             else:
-                if not okF.match(r[6]): sys.exit("GAGAL: tautan laporan tidak sah " + kode)
-                g = lap[r[0]].setdefault((int(r[2]), r[3]), {"d": r[4], "dir": r[6].rsplit("/", 1)[0] + "/", "f": []})
-                b, n = r[6].rsplit("/", 1); g["f"].append([n if b + "/" == g["dir"] else r[6], int(r[5])]); g["d"] = max(g["d"], r[4])
+                f = [x.rsplit(":", 1) for x in r[6].split()]
+                if not all(okF.match(r[5] + n) for n, _ in f): sys.exit("GAGAL: tautan laporan tidak sah " + kode)
+                k = (int(r[2]), r[3])
+                if k in lap[r[0]]: continue
+                lap[r[0]][k] = {"d": r[4], "dir": r[5], "f": [[n, int(z)] for n, z in f]}
         if not info and not lap["F"]: sys.exit("GAGAL: tidak ada data untuk " + kode)
         info.sort(key=lambda r: r[0], reverse=True); URUT = {"audit": 4, "tw3": 3, "tw2": 2, "tw1": 1}
         rapi = lambda g: [[y, p, v["d"], v["dir"], v["f"]] for (y, p), v in sorted(g.items(), key=lambda e: (e[0][0], URUT[e[0][1]]), reverse=True)]
