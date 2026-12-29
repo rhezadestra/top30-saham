@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T14:11:59+07:00",
+ "updated": "2026-12-29T14:14:59+07:00",
  "window": {
-  "start": "2026-12-28T14:11:59+07:00",
-  "end": "2026-12-29T14:11:59+07:00",
+  "start": "2026-12-28T14:14:59+07:00",
+  "end": "2026-12-29T14:14:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 201
+   "items": 203
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 107
+   "items": 50,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 167
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3744,6 +3747,24 @@
    "why": [
     "u:besar"
    ]
+  },
+  {
+   "id": "db5e1db0850d",
+   "title": "Bank UMKM Jatim Perketat Penyaluran Kredit untuk Jaga Kualitas Aset pada 2027",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T14:06:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMzlPaDFYblFja01XNXlsRWJ2c2tLTzF3V1VmOElfX0N0Xzl5bWF2VkdKQ3ZMcmtRQnpVSzdMN3BPMzFna1FaV0RPcUZ6UVlkSzlMQmw2ajljeXQyTS1GSk82UFlWRDBTLUw1MDF0bExITk5PVXBIRm5hYlhId1FOeVNXellHOHprQ241RHVUU0s5MmJTU0Y1YmtXdmVSN0s5ajBMT2VTZG5sUTcwNDRmcEVB0gGrAUFVX3lxTE9NUU1FY0tJcy1JYzh4Z2wzNmhjY3lLb2tDWllXVlFncjFBR2duXzF6UHU0bVBLbWxUejE5T0F4bEZsU1NDeG5xLUptTHVfYUtkdkFmUW8yUEtLMHNfOURqZlgyMDktR0szTV9pWTZjMldtYnJxRE1SVmZ6dll1SUk3eGFWbFRBU1F0U0JyWDZWcHY4UjlDR0VXeGxMUVRMdXFSOEUtSkpJNEFYRQ?oc=5",
+     "title": "Bank UMKM Jatim Perketat Penyaluran Kredit untuk Jaga Kualitas Aset pada 2027"
+    }
+   ],
+   "w": 0.0,
+   "why": []
   },
   {
    "id": "f8b7502f3bdd",
