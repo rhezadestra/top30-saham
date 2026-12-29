@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T16:28:29+07:00",
+ "updated": "2026-12-29T16:31:29+07:00",
  "window": {
-  "start": "2026-12-28T16:28:29+07:00",
-  "end": "2026-12-29T16:28:29+07:00",
+  "start": "2026-12-28T16:31:29+07:00",
+  "end": "2026-12-29T16:31:29+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 186
+   "items": 157,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 112
+   "items": 110
   },
   "Investor.id": {
    "via": "google",
-   "items": 173
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1503,32 +1506,6 @@
    "why": [
     "a:berat"
    ]
-  },
-  {
-   "id": "f9fba8388256",
-   "title": "TEBE Targetkan Pendapatan Rp 1,3 Triliun di 2027, Siapkan Capex Rp 200 Miliar",
-   "category": "Kinerja",
-   "tickers": [
-    "TEBE"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T16:28:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUXJIZWstX2Q5MGhudndDa0JFVHo4Z04zZFFtcVpWOWxFWGFrOUlxWVJnc25ISVV4WGdsZ0Q4Sy1ZMjVGTGFwYXU5dk5ZNEM1aGp3cmx1MklaQm4tRzQyVFdONzF6aFdXWVFmLVN2ZFAxRFpSLWpXU1BZOVUwUDlmX2x3dnBGWS1rU1Badk10NC1EUmRUOGc0NHA4bTFpYWFoQU81Y3IyaW1OY0NiWXJNd9IBqAFBVV95cUxPcnRkRDJkU0J4UjM4R01DaHJNWG93VWhoNThjaS1hSXV5RDl5V0ZyN0VNdmpDVV9zMlhuYndWLWt2REdHbzVsejZHZVBZZkpWMGJrN1ZSWkgzMzBwUDV1YTZ2WGZCZzRWZTdiNkpYekVsOGtSTlZxc2ctTF9QaFV6aEtRLVZOcVVQbGowUmFsX2pUc0RzNmVKSUJ2VFJvN3E0R1JoX2ZMbHU?oc=5",
-     "title": "TEBE Targetkan Pendapatan Rp 1,3 Triliun di 2027, Siapkan Capex Rp 200 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T18:28:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPajRFcU5FaVpURENkMnR0eERHVC1OLWJOR01rQUNQU1pXVkZUZlg5Rl9lTEdGV3NHZXpwVUdOa3ZONjRvYUJ2bnhPWDdJenRQUFBZSmJiTTBGazM3UHUyMTg1VnFWaTlUMHBuc0U3dE9HNkpTQWRmVXBDQzZXUkRJdzlRY1BZR0NvMzN2RXczMkNXS2o1WlA1MWZiN2kzRTJ6bzJteUxIOU83aU1Nbkh3a9IBqAFBVV95cUxPVmtxMl8tT3F3R2g1Tl9vLW0xWG5faUotRGxXZm92a0ktR0Y4Qy1IYXdjaFhMaXA5OTNhV0taRWg2bzhXWnhOVWxsRFM1X2p6NVUtMkRsUjFHNmRwNUV1Uy1pSlJUZVJlRDFod1A0WWtoLV9Wb25pdjJ0LVRpTmt2X1JHX01SNURFNlFCVmtfVzZKazZGekRaTW5ObWg0bmdJZ2hLVDA5Y1E?oc=5",
-     "title": "Target Pendapatan Dana Brata Melonjak 169% di 2027, Begini Prospek Saham TEBE"
-    }
-   ],
-   "w": 2.35,
-   "why": []
   },
   {
    "id": "26542f2dbfae",
@@ -3286,6 +3263,26 @@
    "why": []
   },
   {
+   "id": "377b22e2899c",
+   "title": "Target Pendapatan Dana Brata Melonjak 169% di 2027, Begini Prospek Saham TEBE",
+   "category": "Kinerja",
+   "tickers": [
+    "TEBE"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T18:28:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPajRFcU5FaVpURENkMnR0eERHVC1OLWJOR01rQUNQU1pXVkZUZlg5Rl9lTEdGV3NHZXpwVUdOa3ZONjRvYUJ2bnhPWDdJenRQUFBZSmJiTTBGazM3UHUyMTg1VnFWaTlUMHBuc0U3dE9HNkpTQWRmVXBDQzZXUkRJdzlRY1BZR0NvMzN2RXczMkNXS2o1WlA1MWZiN2kzRTJ6bzJteUxIOU83aU1Nbkh3a9IBqAFBVV95cUxPVmtxMl8tT3F3R2g1Tl9vLW0xWG5faUotRGxXZm92a0ktR0Y4Qy1IYXdjaFhMaXA5OTNhV0taRWg2bzhXWnhOVWxsRFM1X2p6NVUtMkRsUjFHNmRwNUV1Uy1pSlJUZVJlRDFod1A0WWtoLV9Wb25pdjJ0LVRpTmt2X1JHX01SNURFNlFCVmtfVzZKazZGekRaTW5ObWg0bmdJZ2hLVDA5Y1E?oc=5",
+     "title": "Target Pendapatan Dana Brata Melonjak 169% di 2027, Begini Prospek Saham TEBE"
+    }
+   ],
+   "w": 0.4,
+   "why": []
+  },
+  {
    "id": "4d688a475531",
    "title": "KRL Berlakukan Tarif Rp1 pada Tahun Baru, Siapkan 28 Perjalanan Tambahan",
    "category": "Makro",
@@ -3336,6 +3333,24 @@
    "why": [
     "m:2"
    ]
+  },
+  {
+   "id": "974dbf551f0b",
+   "title": "Mirae Asset: Stimulus Ekonomi 2027 Bisa Dorong Saham Konsumer hingga Properti",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Mirae Asset: Stimulus Ekonomi 2027 Bisa Dorong Saham Konsumer hingga Properti. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T16:27:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/mirae-asset-stimulus-ekonomi-2027-bisa-dorong-saham-konsumer-hingga-properti",
+     "title": "Mirae Asset: Stimulus Ekonomi 2027 Bisa Dorong Saham Konsumer hingga Properti"
+    }
+   ],
+   "w": 0.3,
+   "why": []
   },
   {
    "id": "6c1d860de0bc",
@@ -4655,24 +4670,6 @@
      "time": "2026-12-28T16:40:01+07:00",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNV0V5NDhfVVZLeVFFNFV3eXVQOGhES19tXzlCa2pkYzF5M3g3YWlwek9aa1RpMjI2enhUX0JVeDY3VG9qZDh5Q2JOajJpcWVvbHo2NTF1cWZNcExVQjBmRkg3b3ZUMDEzQjVzZF9OcWVtenlDZVBtNml4NE4td1d6eEk0dndlZDZ2dTNSV2JYNmdYRFdnQzNudEVoOGxCTnJiYUZKVDl5SUxoaXJYRnU4Y3FpV2VhTjVoZmtTbmtB?oc=5",
      "title": "Transparansi ESG Makin Jadi Sorotan Pasar, GoTo Raih Empat Penghargaan"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "1bcee848eb2e",
-   "title": "Indeks Bisnis-27 Ditutup Loyo, Saham Emiten Komoditas–Energi di Zona Merah",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-28T16:30:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPelBvOFBTZ0w4VjhkSmhJNk4yVGdaeXFGTmhDaWV6M2JlUXRDUmJudVFDNk56b3Btd3N5dXNOMG1hSFRnVzVUM2ZkaFREN1FNT1dKTEtNbzhiYkZlNHlVUGxYSER1YlFYM182c3NkZUp6dXE1M2dLNE9mckZweFdNQ21SbzBWbld6cDJSazNCVDE1ZTJ2NF9fNHZJemIwRnBxRW9HbTgtMFl6X19kQ1dIZ0NOdVN3S2FaUVpuVU1SOUo?oc=5",
-     "title": "Indeks Bisnis-27 Ditutup Loyo, Saham Emiten Komoditas–Energi di Zona Merah"
     }
    ],
    "w": 0.0,
