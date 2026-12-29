@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T18:18:14+07:00",
+ "updated": "2026-12-29T18:21:14+07:00",
  "window": {
-  "start": "2026-12-28T18:18:14+07:00",
-  "end": "2026-12-29T18:18:14+07:00",
+  "start": "2026-12-28T18:21:14+07:00",
+  "end": "2026-12-29T18:21:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 180
+   "items": 158,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 89
+   "items": 88
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 94,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -2933,6 +2939,26 @@
    "why": []
   },
   {
+   "id": "a68809ab8963",
+   "title": "Harga Saham di Bawah Harga Tebus, MESOP SSIA Sepi Peminat",
+   "category": "Kinerja",
+   "tickers": [
+    "SSIA"
+   ],
+   "summary": "Harga Saham di Bawah Harga Tebus, MESOP SSIA Sepi Peminat (Foto: dok Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T18:19:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-saham-di-bawah-harga-tebus-mesop-ssia-sepi-peminat",
+     "title": "Harga Saham di Bawah Harga Tebus, MESOP SSIA Sepi Peminat"
+    }
+   ],
+   "w": 0.6,
+   "why": []
+  },
+  {
    "id": "a310aef0d5d1",
    "title": "Asuransi Bintang (ASBI) Beberkan Enam Langkah Pemulihan Usai Kasus Dugaan Fraud",
    "category": "Kinerja",
@@ -3328,6 +3354,24 @@
    "why": [
     "m:2"
    ]
+  },
+  {
+   "id": "d9c11ff8450b",
+   "title": "Tarif Seleksi Masuk PTN Diatur Ulang, Biaya UTBK Rp200 Ribu",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Pemerintah menetapkan tarif Penerimaan Negara Bukan Pajak (PNBP) untuk layanan Ujian Tulis Berbasis Komputer (UTBK) Seleksi Nasional Berdasarkan Tes (",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-29T18:20:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131879/tarif-seleksi-masuk-ptn-diatur-ulang-biaya-utbk-rp200-ribu",
+     "title": "Tarif Seleksi Masuk PTN Diatur Ulang, Biaya UTBK Rp200 Ribu"
+    }
+   ],
+   "w": 0.3,
+   "why": []
   },
   {
    "id": "9cc0e1a27965",
@@ -4636,42 +4680,6 @@
      "time": "2026-12-28T19:24:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX2tsVk9oTWx3T2hEZWoteHp5RElMc0Y5bFBDNlYxeXlUMnhsd1Uzc1JlZVhJOEpYbzY3d3JVbjRwTFJ1VElZcVRPY2xqcFlOc0xLakx0QU45UE9KQ0VTdGhnM0VnQjhBd3JvbkdXMzVkbUF3NGdyeWY1TzBPTUlEV3hXbV9TRG1nd2pBeExhdnhjaHNyS19hUmpQc0QyWlc0YllSV3dFeXdWbDlaeGFSdXAzLW5HZ3c?oc=5",
      "title": "INALUM Perkuat Kompetensi SDM untuk Dukung Hilirisasi Aluminium"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "b96e2728b354",
-   "title": "Pasar Saham Masih Sepi pada Pekan Terakhir 2026, Ini Penyebabnya",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T19:22:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWhzZHFLbEtzNW5hbjVrSEpFa2FJNnktU3gyN0JPdzNGcTA5OGR2Z084a0dCeHdqTXFwQ19PWnlnRmEyTzRjaVhycFdNdEJKNVNNbkhneS1UaWlkSkViOElHR1VNVUtiZUxfdkhoVVNiblVJbTNYczBYWEdxSTFWNzI1cS03c3d5TGJLX21vVkE3RkdPdEhVM01nZmJfX0o10gGYAUFVX3lxTFBXazdra0pfZDJYb1U2RmllMm5JZzdkeWZ6VnVHZHFjZDZvbTBxUWZwNEFyTmhIX2JLUTJ6UVNDaFJyVzc4VVE0eFA5UU0zaV96R2FuajBjMm5Kc1Z1QlVOS3c3dXdUNll3V3puVmF1MXdPVk1qeVV3ckRoV3VvT1hnMm9yb0FLbU1tVW5mRkxQVlJ5REtqSUtT?oc=5",
-     "title": "Pasar Saham Masih Sepi pada Pekan Terakhir 2026, Ini Penyebabnya"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "d25bc9ec22f9",
-   "title": "Pasar Saham Bergejolak, Transaksi Waran Terstruktur dan Derivatif Makin Diburu",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T18:52:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSFBIazNYTUlOYzN2SURIRUpRY0JkSS1XZlBlSWtkaGlINHdEZ0NkUVhPYVlLSDJnSGV5VkVYd0pIaUZKMThlbVlPdDZ4T1N0LXpYU2RjVFNMeU5VSjZreFBHZjJacmZDZjRtd2x1a1NOV3ZJOVhJSTlEdF9paXhnUDJ0ZVRVaXdxTUtNTnM0anlkbXpUblB2bnVfd1NnUHJQTW1waE0tTHRHTVlWUXNXSGllRdIBqwFBVV95cUxPZ0c5OFNjenJud1lWZTZuTkJLVHZ5dmFOb3pOWk9Sa1UyYmNzUkd0enI4bTYxSEdvWGIxWjFfNXIydFF2c05lbE4zTk5JR3Q0M0N0OFJKcnNiS1dUVkFDNG9FUlZ4QVg2SjZNQ2QtNUZJREFJdVluenNvcmo4V0JJQkk3ci1CUS0zTU42VXRzeVRXN1JoQmJLTlJBXzJma1dXVHozN1RaNGFOSTQ?oc=5",
-     "title": "Pasar Saham Bergejolak, Transaksi Waran Terstruktur dan Derivatif Makin Diburu"
     }
    ],
    "w": 0.0,
