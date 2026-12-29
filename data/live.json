@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T13:08:14+07:00",
+ "updated": "2026-12-29T13:11:14+07:00",
  "window": {
-  "start": "2026-12-28T13:08:14+07:00",
-  "end": "2026-12-29T13:08:14+07:00",
+  "start": "2026-12-28T13:11:14+07:00",
+  "end": "2026-12-29T13:11:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 196
+   "items": 129,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 65
+   "items": 66
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +60,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 169,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -885,6 +891,46 @@
    ]
   },
   {
+   "id": "c8b3c4bdad8a",
+   "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ADHI"
+   ],
+   "summary": "PT Adhi Karya (Persero) Tbk. umumkan susunan dewan komisaris dan direksi baru setelah RUPSLB.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-28T17:47:09+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261228174419-17-797863/adhi-karya-rombak-direksi-dan-komisaris-ini-jajaran-terbarunya",
+     "title": "Adhi Karya Rombak Direksi dan Komisaris, Ini Jajaran Terbarunya"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T08:40:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQTJ0djdEVnZRSWt1QzJOLVVMTGM1NzFZMndLMUlGZXJSUXZITWVPYTZmdTBGSUNXY2dmY0tNVTkwME56bktqNEZaYnpEQ0lfUHFiYzBNS1dFb3ZrMWxtQmZTMXR1ZFdJWnBnRlBCT0dLSDBldEhWblBtTVU5bnl4LWNPdjBWWjU5MUxyLUZITTFyQTZ2Qm9WUlZIWEtiYkVoX1pKdU9yQXJsT2J5ZndrbWFPdGc1X1I0TWdLUWpycjFEWWR6eF80bktXcms?oc=5",
+     "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T12:20:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeG52Y0J2S0JOVVdDQnduY01zSmRUclFiM0RzdDlSSHhaazNDZEhuSW5qalFwNXp4ZUtTRFBtd2E0czhYbld4eDVfVFpuMXhfX1B1eEdYWVpYSjk3WF81Nmh5b2xRSzdSdVQ4VkthbHhXMDluSUJOTXdZN0lkMUdxeHVXSnM2SzZuNkc3WWdBM2dvN0dHbkpz0gGPAUFVX3lxTE9ldlNGWGszb01sVVRDSmpTV04zYVJqZDNGR2kwcS1ocmQySHdTcXhFZnRRcWhNQW9vcGwwRllGTkFqeE9IdWlrMlBFU2NwZEVPdmo2MXNaVjNSeENUQWlQUDFvb0gzSlN1bW5Wc1cxaWtFQlhReTdMSGpZT2dKdWdhSFZISm1rdFhWZ0wxWHVZ?oc=5",
+     "title": "Adhi Karya (ADHI) Rombak Jajaran Pengurus, Simak Rinciannya"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T13:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORUFJQ2pnSnhud3pURl80amJRb1pXemRnSXJsTTJZU0tkcjh6TjA3aUl3UDd0cU5xWjBmeTBKUzJUTnVfeFk3RnB5bmVTZEFOeUFIamhiUjc4YUFwaU5MN1g1d0J0S2JMcmIwWlhSQlVVVXVvUlBIZ2VrY2VfVUhONnVpSTM3VlFNbHY4?oc=5",
+     "title": "Susunan Terbaru Direksi & Komisaris Adhi Karya (ADHI)"
+    }
+   ],
+   "w": 4.5,
+   "why": [
+    "m:4"
+   ]
+  },
+  {
    "id": "002084150dde",
    "title": "Pemerintah Longgarkan Aturan DHE SDA, APBI: Bantu Kelola Arus Kas Perusahaan",
    "category": "Regulasi",
@@ -1057,40 +1103,6 @@
    "why": [
     "b:perang",
     "m:2"
-   ]
-  },
-  {
-   "id": "c8b3c4bdad8a",
-   "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ADHI"
-   ],
-   "summary": "PT Adhi Karya (Persero) Tbk. umumkan susunan dewan komisaris dan direksi baru setelah RUPSLB.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T17:47:09+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228174419-17-797863/adhi-karya-rombak-direksi-dan-komisaris-ini-jajaran-terbarunya",
-     "title": "Adhi Karya Rombak Direksi dan Komisaris, Ini Jajaran Terbarunya"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T08:40:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQTJ0djdEVnZRSWt1QzJOLVVMTGM1NzFZMndLMUlGZXJSUXZITWVPYTZmdTBGSUNXY2dmY0tNVTkwME56bktqNEZaYnpEQ0lfUHFiYzBNS1dFb3ZrMWxtQmZTMXR1ZFdJWnBnRlBCT0dLSDBldEhWblBtTVU5bnl4LWNPdjBWWjU5MUxyLUZITTFyQTZ2Qm9WUlZIWEtiYkVoX1pKdU9yQXJsT2J5ZndrbWFPdGc1X1I0TWdLUWpycjFEWWR6eF80bktXcms?oc=5",
-     "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T12:20:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeG52Y0J2S0JOVVdDQnduY01zSmRUclFiM0RzdDlSSHhaazNDZEhuSW5qalFwNXp4ZUtTRFBtd2E0czhYbld4eDVfVFpuMXhfX1B1eEdYWVpYSjk3WF81Nmh5b2xRSzdSdVQ4VkthbHhXMDluSUJOTXdZN0lkMUdxeHVXSnM2SzZuNkc3WWdBM2dvN0dHbkpz0gGPAUFVX3lxTE9ldlNGWGszb01sVVRDSmpTV04zYVJqZDNGR2kwcS1ocmQySHdTcXhFZnRRcWhNQW9vcGwwRllGTkFqeE9IdWlrMlBFU2NwZEVPdmo2MXNaVjNSeENUQWlQUDFvb0gzSlN1bW5Wc1cxaWtFQlhReTdMSGpZT2dKdWdhSFZISm1rdFhWZ0wxWHVZ?oc=5",
-     "title": "Adhi Karya (ADHI) Rombak Jajaran Pengurus, Simak Rinciannya"
-    }
-   ],
-   "w": 3.51,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -2809,6 +2821,24 @@
     }
    ],
    "w": 1.0,
+   "why": []
+  },
+  {
+   "id": "814316c21f5e",
+   "title": "Kepala Bakom RI Ungkap Alasan MSCI Gak Percaya Pasar Modal RI",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "Kepala Badan Komunikasi (Bakom) RI Syahganda Nainggolan mengungkapkan persoalan kepercayaan terhadap pasar modal Indonesia menjadi salah satu faktor.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-29T10:54:56+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261229095943-17-797981/kepala-bakom-ri-ungkap-alasan-msci-gak-percaya-pasar-modal-ri",
+     "title": "Kepala Bakom RI Ungkap Alasan MSCI Gak Percaya Pasar Modal RI"
+    }
+   ],
+   "w": 0.9,
    "why": []
   },
   {
