@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T11:42:39+07:00",
+ "updated": "2026-12-29T11:45:39+07:00",
  "window": {
-  "start": "2026-12-28T11:42:39+07:00",
-  "end": "2026-12-29T11:42:39+07:00",
+  "start": "2026-12-28T11:45:39+07:00",
+  "end": "2026-12-29T11:45:39+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 192
+   "items": 151,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -2964,6 +2967,26 @@
    "why": []
   },
   {
+   "id": "13d23e907bcd",
+   "title": "Perhimpunan Hotel Dan Restoran Indonesia (PHRI)",
+   "category": "Kinerja",
+   "tickers": [
+    "PHRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T10:14:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRVJwR3VjbXhaaEg4ZWRoYk1QeUFzRDRWa0RCS29nLXBURHZkY0ZxMFZIZzd1RDRfRS1pdkRPeHpLbngxOHZHWVFQWEFYSDg5Q3piTjZrN0diTGdSZk9XeWdVelpRYmVXZnZ4NmJla21hMlhRLVo1WV9TbXVQdy1CekVZQWQ4SFF0c2xxcQ?oc=5",
+     "title": "Perhimpunan Hotel Dan Restoran Indonesia (PHRI)"
+    }
+   ],
+   "w": 0.6,
+   "why": []
+  },
+  {
    "id": "3023fa65f840",
    "title": "Sariguna (CLEO) Tambah Pabrik dan Produk Baru, Bidik Pertumbuhan Kinerja 2027",
    "category": "Kinerja",
@@ -4572,24 +4595,6 @@
      "time": "2026-12-28T11:49:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUlZ2S0ppcEdqLWtSR2x2clNrRDlyVU50dW5XNkhscktGaGRoQlQ4OUtZYUlGUUw2WXFUVFJyXy16Z3hST1BlOXMtdHdpTHg1WTQ3Q3YxVXAycWVrcS1Wb1RDek9zVDBiNUtnV19LeVRrdTBERzg0alpMZGhlQ195SHdUTFNyV2w3aUlj?oc=5",
      "title": "Menanti Tuah Santa Claus Rally di Bursa Indonesia"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "a86d9ee12772",
-   "title": "Daftar 10 Saham Paling Gencar Diobral Investor Asing 2026",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Investor asing masih mencatat jual bersih (net sell) sepanjang tahun 2026, dengan nilai mencapai Rp133,3 triliun. Ini saham yang diobral asing.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-28T11:45:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131733/daftar-10-saham-paling-gencar-diobral-investor-asing-2026",
-     "title": "Daftar 10 Saham Paling Gencar Diobral Investor Asing 2026"
     }
    ],
    "w": 0.0,
