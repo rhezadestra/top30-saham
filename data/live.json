@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T13:35:14+07:00",
+ "updated": "2026-12-29T13:38:14+07:00",
  "window": {
-  "start": "2026-12-28T13:35:14+07:00",
-  "end": "2026-12-29T13:35:14+07:00",
+  "start": "2026-12-28T13:38:14+07:00",
+  "end": "2026-12-29T13:38:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 196
+   "items": 129,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -576,6 +579,12 @@
      "time": "2026-12-29T11:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131823/presiden-kuba-bantah-ada-dialog-ingatkan-as-soal-risiko-perang",
      "title": "Presiden Kuba Bantah Ada Dialog, Ingatkan AS Soal Risiko Perang"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T13:33:00+07:00",
+     "url": "https://www.idxchannel.com/news/dampak-ekonomi-konflik-as-kuba-lebih-kecil-dari-perang-iran",
+     "title": "Dampak Ekonomi Konflik AS-Kuba Lebih Kecil dari Perang Iran"
     }
    ],
    "w": 6.8,
