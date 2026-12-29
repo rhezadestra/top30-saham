@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T06:18:23+07:00",
+ "updated": "2026-12-30T06:21:23+07:00",
  "window": {
-  "start": "2026-12-29T06:18:23+07:00",
-  "end": "2026-12-30T06:18:23+07:00",
+  "start": "2026-12-29T06:21:23+07:00",
+  "end": "2026-12-30T06:21:23+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 165
+   "items": 144,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 98
+   "items": 99
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 170
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1215,6 +1218,28 @@
    "w": 3.25,
    "why": [
     "m:2",
+    "u:besar"
+   ]
+  },
+  {
+   "id": "ecd6534ff8df",
+   "title": "Jangan Lupa! Dividen Jumbo Bank BRI (BBRI) Rp21 Triliun Cum Date Hari Ini",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "BBRI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T06:11:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQWVRYV1A1UEpUSElPcHRfQ3RaTHZ0azRsc2dqcXVwNkNfN0dHUTFORklFWG01UElxcHZlNTZpVzZZbVhRa1ZsQkd1eENMNnduaF9JX1FiMG0zY0t5SmIybWtsOEtwMTZoNUF4d3ZQYlpYWDhXMWMwa1BLZXlLRHN0UGZFY2RlQmMwemplQXdMRmZ3RF9YQkJ3Rm1ZQVNVNG1ISHgwS1R6UTZKV1dwTktWNm1GMEQ3V0xNcVA2dE80eUJkdw?oc=5",
+     "title": "Jangan Lupa! Dividen Jumbo Bank BRI (BBRI) Rp21 Triliun Cum Date Hari Ini"
+    }
+   ],
+   "w": 3.0,
+   "why": [
     "u:besar"
    ]
   },
@@ -2574,24 +2599,6 @@
    "why": []
   },
   {
-   "id": "6f4f48c6e1ce",
-   "title": "OJK Cabut Izin 2 Bank di Akhir Tahun, Begini Nasib Simpanan Nasabah",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK mencabut izin usaha dua BPR, Bara Ujungberung dan Wira Ardana Sejahtera, akibat kondisi keuangan buruk.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-29T06:20:10+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228225510-17-797904/ojk-cabut-izin-2-bank-di-akhir-tahun-begini-nasib-simpanan-nasabah",
-     "title": "OJK Cabut Izin 2 Bank di Akhir Tahun, Begini Nasib Simpanan Nasabah"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
    "id": "219111cbeb1b",
    "title": "ASPI Pacu Industri Spa, Andalkan Wellness Tourism",
    "category": "Kinerja",
@@ -2733,6 +2740,30 @@
      "time": "2026-12-30T05:30:39+07:00",
      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBycTV2Vlp3bXA0NUJJMXdzZmlaRW1BN05MUWM4M0NBbm9BaG5lMTlfbTJOcUlBblpqWkNSMmQzdWRjTjNDNGpfUTBlRkJxeUtNdG42VFZfVVhPdmY0TlZYMzRtRjRLNURtZTZfZUU3ZVZtWmc?oc=5",
      "title": "Fraud Internal Bank Masih Marak"
+    }
+   ],
+   "w": 0.75,
+   "why": []
+  },
+  {
+   "id": "60784d5cec51",
+   "title": "2 Bank Tutup di Akhir Tahun, LPS Siapkan Dana Klaim Nasabah Rp17,96 M",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "LPS mulai bayar klaim penjaminan simpanan untuk nasabah dua BPR yang izinnya dicabut.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-29T16:00:08+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261229134225-17-798102/nasabah-teriak-tak-bisa-tarik-dana-di-bank-ri",
+     "title": "Nasabah 'Teriak' Tak Bisa Tarik Dana di Bank RI"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-29T18:15:33+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261229164033-17-798171/2-bank-tutup-di-akhir-tahun-lps-siapkan-dana-klaim-nasabah-rp1796-m",
+     "title": "2 Bank Tutup di Akhir Tahun, LPS Siapkan Dana Klaim Nasabah Rp17,96 M"
     }
    ],
    "w": 0.75,
@@ -3187,6 +3218,24 @@
    ]
   },
   {
+   "id": "63d5787f53ea",
+   "title": "Harga CPO Naik Tiga Hari Beruntun, Ekspor Jadi Katalis",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T06:17:23+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWXZnaFh1Y1RnQzdVOXBNVEwzZVRYNUlWT2RUZUEyZy1KMHdwbWpUUnZmYUY5bU9DNHNtVS00NXBYbHNDdzIzMThGVUdKbmg3RjVDUm1qdW5HUXNKRjF5bHNtMnBEQnZXOW9zUWRSd3ppOTVfWjBLaG5uTlpKWC1OS1NiOFJUR3ZaMVFsOHhwc2E?oc=5",
+     "title": "Harga CPO Naik Tiga Hari Beruntun, Ekspor Jadi Katalis"
+    }
+   ],
+   "w": 0.3,
+   "why": []
+  },
+  {
    "id": "90dbbefe3603",
    "title": "Aspermigas Sebut Sumur Minyak Rakyat Berisiko Ganggu Investasi Migas",
    "category": "Makro",
@@ -3235,24 +3284,6 @@
      "time": "2026-12-29T18:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131879/tarif-seleksi-masuk-ptn-diatur-ulang-biaya-utbk-rp200-ribu",
      "title": "Tarif Seleksi Masuk PTN Diatur Ulang, Biaya UTBK Rp200 Ribu"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "9cc0e1a27965",
-   "title": "2 Bank Tutup di Akhir Tahun, LPS Siapkan Dana Klaim Nasabah Rp17,96 M",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "LPS mulai bayar klaim penjaminan simpanan untuk nasabah dua BPR yang izinnya dicabut.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-29T18:15:33+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261229164033-17-798171/2-bank-tutup-di-akhir-tahun-lps-siapkan-dana-klaim-nasabah-rp1796-m",
-     "title": "2 Bank Tutup di Akhir Tahun, LPS Siapkan Dana Klaim Nasabah Rp17,96 M"
     }
    ],
    "w": 0.3,
@@ -3729,6 +3760,24 @@
    "why": []
   },
   {
+   "id": "6d55879b171b",
+   "title": "Liburan Akhir Tahun, Penjualan Tiket Kereta Api Nataru Dekati 3,9 Juta",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "KAI mencatat penjualan tiket kereta api untuk periode Angkutan Natal 2026 dan Tahun Baru 2027 (Nataru) mencapai 3.896.665 tiket. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T06:18:00+07:00",
+     "url": "https://www.idxchannel.com/economics/liburan-akhir-tahun-penjualan-tiket-kereta-api-nataru-dekati-39-juta",
+     "title": "Liburan Akhir Tahun, Penjualan Tiket Kereta Api Nataru Dekati 3,9 Juta"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
    "id": "34221fcf09d2",
    "title": "S&P 500 Sinyalkan ‘Death Cross’ di Tengah Aksi Jual Saham AI",
    "category": "Industri",
@@ -3947,24 +3996,6 @@
      "time": "2026-12-29T16:06:36+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261229160143-17-798156/bank-bank-ketar-ketir-di-akhir-tahun-ceo-ceo-bakal-lakukan-ini",
      "title": "Bank-Bank Ketar-Ketir di Akhir Tahun, CEO-CEO Bakal Lakukan Ini"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "60784d5cec51",
-   "title": "Nasabah 'Teriak' Tak Bisa Tarik Dana di Bank RI",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Di media sosial belakangan ini diramaikan oleh keluhan nasabah terkendala dalam bertransaksi di bank.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-29T16:00:08+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261229134225-17-798102/nasabah-teriak-tak-bisa-tarik-dana-di-bank-ri",
-     "title": "Nasabah 'Teriak' Tak Bisa Tarik Dana di Bank RI"
     }
    ],
    "w": 0.0,
