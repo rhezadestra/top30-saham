@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T12:43:29+07:00",
+ "updated": "2026-12-29T12:46:29+07:00",
  "window": {
-  "start": "2026-12-28T12:43:29+07:00",
-  "end": "2026-12-29T12:43:29+07:00",
+  "start": "2026-12-28T12:46:29+07:00",
+  "end": "2026-12-29T12:46:29+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,18 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 197
+   "items": 131,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 64
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 43,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
@@ -60,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3749,6 +3749,24 @@
    "why": [
     "u:besar"
    ]
+  },
+  {
+   "id": "e1507b0acf1a",
+   "title": "SHS Bidik Investor UEA untuk Kembangkan Industri Perbenihan Nasional",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "SHS menjajaki peluang investasi dengan pelaku usaha dan calon investor asal UEA untuk mengembangkan industri perbenihan nasional. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T12:40:00+07:00",
+     "url": "https://www.idxchannel.com/economics/shs-bidik-investor-uea-untuk-kembangkan-industri-perbenihan-nasional",
+     "title": "SHS Bidik Investor UEA untuk Kembangkan Industri Perbenihan Nasional"
+    }
+   ],
+   "w": 0.0,
+   "why": []
   },
   {
    "id": "6cba85a38213",
