@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T12:40:29+07:00",
+ "updated": "2026-12-29T12:43:29+07:00",
  "window": {
-  "start": "2026-12-28T12:40:29+07:00",
-  "end": "2026-12-29T12:40:29+07:00",
+  "start": "2026-12-28T12:43:29+07:00",
+  "end": "2026-12-29T12:43:29+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 198
+   "items": 197
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 64
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 43,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,10 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 169,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 169
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -266,53 +266,6 @@
  },
  "topics": [
   {
-   "id": "28fb95a29702",
-   "title": "Aturan Baru Tambang Mengintai, Saham BYAN hingga PTBA Disorot",
-   "category": "Regulasi",
-   "tickers": [
-    "BYAN",
-    "PTBA",
-    "AADI",
-    "ITMG",
-    "NCKL",
-    "ANTM"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T09:04:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQN2JKU0F5bGhGOWpJbGoxM1h6aENzZmJ6TThVZllqZGx4RWZlZW5sdnJOS2VoMVFCWVN3ZWJLUmQ1Y3dMTHlTei1tXzkzU2R0MUl2Ym5CTE9BUlpYa2JqZnFmVFhaZE41NVYzbHhhWUdHcTNKVXNldUg5dXBYbW5sN0tTZWxORHB3Y3NiWkpQYlVpaEdWbm1fenlHVkxUdzlybzBMWmE1VTFpRlVyQ0t0cWMxN0ktNlU?oc=5",
-     "title": "BYAN, AADI, PTBA, ITMG Bisa Terdampak Aturan Tambahan Setoran Tambang"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T09:07:37+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPam9iaVdCVkVzYnZ5amJYQTc0eGZsQm5PX1pTelp2cXdzS3lEZ3VKWHZOMC02dlpkVmtINXpRZVRETWJfbTdpNk9mNWl5dVd5MG9CMW5qcHBEblc4WXhKMlpkbWZaUUUzWHNlekFvWUZIR2E1dnYtYkNVazMyU0RkRXQtcUpCblRjR01KVHVobVFoZWRnSThzaGwxMmdMcHYya29BUmZNRkRIbkRvUXZjMUFsUnl2UVN1?oc=5",
-     "title": "Risiko Aturan Baru Setoran Tambang Tekan Laba NCKL, ANTM, hingga BYAN"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T11:11:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcGg0QmU4LUxKRk5lMm1fcXRXUEdOMkN4anRTOTBMWXA0Qk9rUW5MejlXTGdtcTFhZWdGZEhqTUljdFNBTEZFdkNYWWpYcHk3dGdHWTJQdVRyeUpiUjdPS0dpaEpsNWVIa0w0LUJ0OE53Si1GeHdwRXNsd1JweXBzRWNrWmExd1FMWGdKQm9RODh4Q0JUQUtKeThsM0o4ZFhSTTdYWXB0dTdOSl9PYV9GM1NIT0VxX3dH?oc=5",
-     "title": "Saham Batu Bara AADI BYAN Cs Rontok Tertekan Aturan Baru PMK 95/2026"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-29T12:05:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdGNMLUduYml6Zm5keC16WXlRWDRvTjFjcE0yak4yTktvamhhZDZhZHV5Q1hjcng5MndKWXZuT0xFeUJxeUpLdWFITldYZXZOaUd0NnM2NGs3TkhTczFZSWktSjZjY1BFX1JBMFRuMUNOVklrUnp3Q3hjUmVpeXVoWDFmNUNuN1lKQXl2TnlVdUhZMTJpTDZGMGpB?oc=5",
-     "title": "Aturan Baru Tambang Mengintai, Saham BYAN hingga PTBA Disorot"
-    }
-   ],
-   "w": 8.6,
-   "why": [
-    "b:kebijakan",
-    "m:2",
-    "u:besar"
-   ]
-  },
-  {
    "id": "3d7f8477a6f5",
    "title": "​Menkeu Terbitkan Aturan PNBP Tambahan Perusahaan Tambang, Ini Skema Tarif 60%",
    "category": "Regulasi",
@@ -454,6 +407,52 @@
    "why": [
     "b:rupiah",
     "m:2"
+   ]
+  },
+  {
+   "id": "28fb95a29702",
+   "title": "Saham Batu Bara AADI BYAN Cs Rontok Tertekan Aturan Baru PMK 95/2026",
+   "category": "Regulasi",
+   "tickers": [
+    "BYAN",
+    "AADI",
+    "PTBA",
+    "ITMG",
+    "NCKL",
+    "ANTM"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T09:04:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQN2JKU0F5bGhGOWpJbGoxM1h6aENzZmJ6TThVZllqZGx4RWZlZW5sdnJOS2VoMVFCWVN3ZWJLUmQ1Y3dMTHlTei1tXzkzU2R0MUl2Ym5CTE9BUlpYa2JqZnFmVFhaZE41NVYzbHhhWUdHcTNKVXNldUg5dXBYbW5sN0tTZWxORHB3Y3NiWkpQYlVpaEdWbm1fenlHVkxUdzlybzBMWmE1VTFpRlVyQ0t0cWMxN0ktNlU?oc=5",
+     "title": "BYAN, AADI, PTBA, ITMG Bisa Terdampak Aturan Tambahan Setoran Tambang"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T09:07:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPam9iaVdCVkVzYnZ5amJYQTc0eGZsQm5PX1pTelp2cXdzS3lEZ3VKWHZOMC02dlpkVmtINXpRZVRETWJfbTdpNk9mNWl5dVd5MG9CMW5qcHBEblc4WXhKMlpkbWZaUUUzWHNlekFvWUZIR2E1dnYtYkNVazMyU0RkRXQtcUpCblRjR01KVHVobVFoZWRnSThzaGwxMmdMcHYya29BUmZNRkRIbkRvUXZjMUFsUnl2UVN1?oc=5",
+     "title": "Risiko Aturan Baru Setoran Tambang Tekan Laba NCKL, ANTM, hingga BYAN"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T11:11:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcGg0QmU4LUxKRk5lMm1fcXRXUEdOMkN4anRTOTBMWXA0Qk9rUW5MejlXTGdtcTFhZWdGZEhqTUljdFNBTEZFdkNYWWpYcHk3dGdHWTJQdVRyeUpiUjdPS0dpaEpsNWVIa0w0LUJ0OE53Si1GeHdwRXNsd1JweXBzRWNrWmExd1FMWGdKQm9RODh4Q0JUQUtKeThsM0o4ZFhSTTdYWXB0dTdOSl9PYV9GM1NIT0VxX3dH?oc=5",
+     "title": "Saham Batu Bara AADI BYAN Cs Rontok Tertekan Aturan Baru PMK 95/2026"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T11:11:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdFdnZ0t6ZUo5Ry1oTmdYV3FSYkRmYVkzM2tHQ1R0a1NxTFBXdTNKMkxqbkh1aFZ2WTlwaklKMk5ZblpLOUhRcnBMNnhZSUhOajJNZ19iVDI2ckRPX21MWTQyNXNVb0RHdkFmcFVHRUFNRjNqRmQzaVhEZTZjZ2hvdkFlaUlkZXRkWGJvZmI1MGVTcXpSSEZIeXRWeXNFU1NySWROM3daellTeTR4ZnRwR0w4dnU5VW5rNnFxM3RLM0o?oc=5",
+     "title": "Saham Batu Bara AADI BYAN Cs Rontok Setelah Keluar Aturan Baru PMK 95/2026"
+    }
+   ],
+   "w": 7.5,
+   "why": [
+    "b:kebijakan",
+    "u:besar"
    ]
   },
   {
@@ -666,6 +665,39 @@
    "why": [
     "m:3",
     "a:berat"
+   ]
+  },
+  {
+   "id": "fb00698bfe4d",
+   "title": "Aturan Baru Tambang Mengintai, Saham BYAN hingga PTBA Disorot",
+   "category": "Regulasi",
+   "tickers": [
+    "PTBA",
+    "BYAN",
+    "ANTM",
+    "TINS",
+    "INCO"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-28T14:06:35+07:00",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBxMXlDUURtMlVYYXVjNXZYZUR6US1ZUDdGaU5maDdZdEI0V1Uyb0h6RE5GaW5CNVY0dTRjVnNrMW1qcWxMbkJKY0hTT3dXcFJ5b0k0dldjX3lPeHBITmV1X0NJSEYxMXRKamVFcnhn?oc=5",
+     "title": "ANTM, TINS, PTBA, INCO Disorot"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T12:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdGNMLUduYml6Zm5keC16WXlRWDRvTjFjcE0yak4yTktvamhhZDZhZHV5Q1hjcng5MndKWXZuT0xFeUJxeUpLdWFITldYZXZOaUd0NnM2NGs3TkhTczFZSWktSjZjY1BFX1JBMFRuMUNOVklrUnp3Q3hjUmVpeXVoWDFmNUNuN1lKQXl2TnlVdUhZMTJpTDZGMGpB?oc=5",
+     "title": "Aturan Baru Tambang Mengintai, Saham BYAN hingga PTBA Disorot"
+    }
+   ],
+   "w": 6.15,
+   "why": [
+    "b:kebijakan",
+    "u:besar"
    ]
   },
   {
@@ -2663,29 +2695,6 @@
      "time": "2026-12-28T14:17:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTlc0aVZQVlUza1ZNOFhDc1F6bTgzUWxBemJKRlpLTWhfRll2VlVFdmEwYnhJelZQOU5vWVU3MV9aZGRoSWlSekNyYU1LUG5HTlhHVkVjRGR6cmZlVGZUZXI2M29PRmhMWW5OdDU1SmxiQTA3RF9ocmp1cVVGSU1nR0h4Y3BTMjkyOGtZb3l6d01VOUg2dFB1a3pqd2NUMjZ0N212TTVUTVdoSWxILXVJ0gGoAUFVX3lxTE9NX1l2UFJPYVQwZ0tYdTVPTFF6bVREeU4zMVRiY2dYOGU0YVIxckZLQjV6cTFDOWEtR0ZpaEhWdGtJM2dqRlRhYkRsTVNXTFBNWDlOTFpSRDlTb2haNVdrcWl1X1FkMmxJYnBqWlB1eE5yU0E1SENfNGlwMXlqSGE5aUJLSHFVNG9Malo3clUxdHhDT0QyRElOaFp3Zy1oUFk4T1BrOXVuMA?oc=5",
      "title": "OJK Memperketat Pengawasan Market Conduct , BWS Perkuat Perlindungan Konsumen"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "fb00698bfe4d",
-   "title": "ANTM, TINS, PTBA, INCO Disorot",
-   "category": "Kinerja",
-   "tickers": [
-    "ANTM",
-    "TINS",
-    "PTBA",
-    "INCO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-28T14:06:35+07:00",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBxMXlDUURtMlVYYXVjNXZYZUR6US1ZUDdGaU5maDdZdEI0V1Uyb0h6RE5GaW5CNVY0dTRjVnNrMW1qcWxMbkJKY0hTT3dXcFJ5b0k0dldjX3lPeHBITmV1X0NJSEYxMXRKamVFcnhn?oc=5",
-     "title": "ANTM, TINS, PTBA, INCO Disorot"
     }
    ],
    "w": 1.1,
