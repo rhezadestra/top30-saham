@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T19:15:59+07:00",
+ "updated": "2026-12-29T19:24:58+07:00",
  "window": {
-  "start": "2026-12-28T19:15:59+07:00",
-  "end": "2026-12-29T19:15:59+07:00",
+  "start": "2026-12-28T19:24:58+07:00",
+  "end": "2026-12-29T19:24:58+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,14 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 120,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 171
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 89
+   "items": 88
   },
   "IDX Channel": {
    "via": "rss",
@@ -56,7 +53,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 93,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -844,6 +844,46 @@
    ]
   },
   {
+   "id": "205e4f3e489d",
+   "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "ADHI"
+   ],
+   "summary": "Jaga Akuntabilitas, Begini Upaya Adhi Karya (ADHI) Perkuat Transparansi. (Foto Istimewa)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T08:40:26+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQTJ0djdEVnZRSWt1QzJOLVVMTGM1NzFZMndLMUlGZXJSUXZITWVPYTZmdTBGSUNXY2dmY0tNVTkwME56bktqNEZaYnpEQ0lfUHFiYzBNS1dFb3ZrMWxtQmZTMXR1ZFdJWnBnRlBCT0dLSDBldEhWblBtTVU5bnl4LWNPdjBWWjU5MUxyLUZITTFyQTZ2Qm9WUlZIWEtiYkVoX1pKdU9yQXJsT2J5ZndrbWFPdGc1X1I0TWdLUWpycjFEWWR6eF80bktXcms?oc=5",
+     "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T12:20:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeG52Y0J2S0JOVVdDQnduY01zSmRUclFiM0RzdDlSSHhaazNDZEhuSW5qalFwNXp4ZUtTRFBtd2E0czhYbld4eDVfVFpuMXhfX1B1eEdYWVpYSjk3WF81Nmh5b2xRSzdSdVQ4VkthbHhXMDluSUJOTXdZN0lkMUdxeHVXSnM2SzZuNkc3WWdBM2dvN0dHbkpz0gGPAUFVX3lxTE9ldlNGWGszb01sVVRDSmpTV04zYVJqZDNGR2kwcS1ocmQySHdTcXhFZnRRcWhNQW9vcGwwRllGTkFqeE9IdWlrMlBFU2NwZEVPdmo2MXNaVjNSeENUQWlQUDFvb0gzSlN1bW5Wc1cxaWtFQlhReTdMSGpZT2dKdWdhSFZISm1rdFhWZ0wxWHVZ?oc=5",
+     "title": "Adhi Karya (ADHI) Rombak Jajaran Pengurus, Simak Rinciannya"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T13:05:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORUFJQ2pnSnhud3pURl80amJRb1pXemRnSXJsTTJZU0tkcjh6TjA3aUl3UDd0cU5xWjBmeTBKUzJUTnVfeFk3RnB5bmVTZEFOeUFIamhiUjc4YUFwaU5MN1g1d0J0S2JMcmIwWlhSQlVVVXVvUlBIZ2VrY2VfVUhONnVpSTM3VlFNbHY4?oc=5",
+     "title": "Susunan Terbaru Direksi & Komisaris Adhi Karya (ADHI)"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T19:19:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/jaga-akuntabilitas-begini-upaya-adhi-karya-adhi-perkuat-transparansi",
+     "title": "Jaga Akuntabilitas, Begini Upaya Adhi Karya (ADHI) Perkuat Transparansi"
+    }
+   ],
+   "w": 4.5,
+   "why": [
+    "m:4"
+   ]
+  },
+  {
    "id": "26ff541d519f",
    "title": "Victoria Care Indonesia (VICI) Menjajaki Akuisisi Merek Baru",
    "category": "Aksi korporasi",
@@ -1093,40 +1133,6 @@
    "why": [
     "b:perang",
     "m:2"
-   ]
-  },
-  {
-   "id": "205e4f3e489d",
-   "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "ADHI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T08:40:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQTJ0djdEVnZRSWt1QzJOLVVMTGM1NzFZMndLMUlGZXJSUXZITWVPYTZmdTBGSUNXY2dmY0tNVTkwME56bktqNEZaYnpEQ0lfUHFiYzBNS1dFb3ZrMWxtQmZTMXR1ZFdJWnBnRlBCT0dLSDBldEhWblBtTVU5bnl4LWNPdjBWWjU5MUxyLUZITTFyQTZ2Qm9WUlZIWEtiYkVoX1pKdU9yQXJsT2J5ZndrbWFPdGc1X1I0TWdLUWpycjFEWWR6eF80bktXcms?oc=5",
-     "title": "Adhi Karya (ADHI) Rombak Pengurus Akhir Tahun, Ini Susunan Komisaris Direksi Terbaru"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T12:20:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeG52Y0J2S0JOVVdDQnduY01zSmRUclFiM0RzdDlSSHhaazNDZEhuSW5qalFwNXp4ZUtTRFBtd2E0czhYbld4eDVfVFpuMXhfX1B1eEdYWVpYSjk3WF81Nmh5b2xRSzdSdVQ4VkthbHhXMDluSUJOTXdZN0lkMUdxeHVXSnM2SzZuNkc3WWdBM2dvN0dHbkpz0gGPAUFVX3lxTE9ldlNGWGszb01sVVRDSmpTV04zYVJqZDNGR2kwcS1ocmQySHdTcXhFZnRRcWhNQW9vcGwwRllGTkFqeE9IdWlrMlBFU2NwZEVPdmo2MXNaVjNSeENUQWlQUDFvb0gzSlN1bW5Wc1cxaWtFQlhReTdMSGpZT2dKdWdhSFZISm1rdFhWZ0wxWHVZ?oc=5",
-     "title": "Adhi Karya (ADHI) Rombak Jajaran Pengurus, Simak Rinciannya"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-29T13:05:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORUFJQ2pnSnhud3pURl80amJRb1pXemRnSXJsTTJZU0tkcjh6TjA3aUl3UDd0cU5xWjBmeTBKUzJUTnVfeFk3RnB5bmVTZEFOeUFIamhiUjc4YUFwaU5MN1g1d0J0S2JMcmIwWlhSQlVVVXVvUlBIZ2VrY2VfVUhONnVpSTM3VlFNbHY4?oc=5",
-     "title": "Susunan Terbaru Direksi & Komisaris Adhi Karya (ADHI)"
-    }
-   ],
-   "w": 3.51,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -1915,28 +1921,6 @@
      "time": "2026-12-29T06:00:25+07:00",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRzJXS2FxdFQ3eTY2cTlDYjRNZmxMQmN5V0d2YXNSNWxfUEc4UEp2SmNISVdWVmNZSEI4TWRvVzNCTldYRk55NTcyQjF6SE15ZHl0ZEotMXpOMFhfVlM3LURFMEFDTUNxUEUteEJabXRCamZETjhQSVBKTnBJdm9yZTBJeEN1a1dwUHV3eGwyU01yQ3llRHk4a3ItWVNDY3o5X2NIRE5R0gGfAUFVX3lxTFBibFRZQmVPYXpKQ19JWE0zMWhMc2xvbjNVZW5Qc1hYZzJ6X29jRkpkbl9aX3JmdG5POVJEeVd2VzV0Nm1lN2RfWDFxWGNBUjdwa3pqQXkzRXhEcVE5ZzJNQW9TeDIyTzFsSTdWeEY4R2hMTnkyYkxZNnNfMnZUS2xRMlhRc1BnaUNBanNnS0I2YWlJdlNIRE1aRU9KMmpVaw?oc=5",
      "title": "BNI Alihkan Piutang Anak Usaha Dafam Property (DFAM) ke Pemegang Saham"
-    }
-   ],
-   "w": 1.7,
-   "why": [
-    "u:besar"
-   ]
-  },
-  {
-   "id": "b00cfa7fd1da",
-   "title": "Infovesta Nilai Fundamental Bank Mandiri Tetap Kuat",
-   "category": "Kinerja",
-   "tickers": [
-    "BMRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-28T19:23:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPV1ZSSk5ieXFvc3ZEQTNicW9YREFZVTAybExDai1OckdnZVpBQ3hGZmVjcEtqNXdPM1ZCQkpfcGtFZjZ4eS1rUmpsMzlydm5qX1R0b2JFY1JGUWlnMzBYN2pRVDZPOGlLLWRyM05FalhIcmN5NW9NTEJ1M2t3aE04U2JmTDZFcVNHcEtZSjRR?oc=5",
-     "title": "Infovesta Nilai Fundamental Bank Mandiri Tetap Kuat"
     }
    ],
    "w": 1.7,
@@ -4617,42 +4601,6 @@
      "time": "2026-12-28T19:50:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYU5SdkxneHZ1a09vUC1QUjlKUDdtZGVST2h2Snd2LURsc1dGdF9hd05SZWhBckg1X09sQ19UZ1FwT2xUUVlFNkl4bmtHY1Joc2RObXZjYi1FQXNTck1HclJKV0N1aW1TTHlaaFgycUtrQURLYUNUY1NJSU9HU2ZZa0FXcHhhWGJzazdEd3Y4T1JnU3pINVNtOWdieFBQdThhd2c?oc=5",
      "title": "Memasuki Tahun 2027, Simak Sejumlah Katalis Positif Bagi Saham TRIS"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "fe91b148ff02",
-   "title": "INALUM Perkuat Kompetensi SDM untuk Dukung Hilirisasi Aluminium",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-28T19:24:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX2tsVk9oTWx3T2hEZWoteHp5RElMc0Y5bFBDNlYxeXlUMnhsd1Uzc1JlZVhJOEpYbzY3d3JVbjRwTFJ1VElZcVRPY2xqcFlOc0xLakx0QU45UE9KQ0VTdGhnM0VnQjhBd3JvbkdXMzVkbUF3NGdyeWY1TzBPTUlEV3hXbV9TRG1nd2pBeExhdnhjaHNyS19hUmpQc0QyWlc0YllSV3dFeXdWbDlaeGFSdXAzLW5HZ3c?oc=5",
-     "title": "INALUM Perkuat Kompetensi SDM untuk Dukung Hilirisasi Aluminium"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "b96e2728b354",
-   "title": "Pasar Saham Masih Sepi pada Pekan Terakhir 2026, Ini Penyebabnya",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T19:22:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWhzZHFLbEtzNW5hbjVrSEpFa2FJNnktU3gyN0JPdzNGcTA5OGR2Z084a0dCeHdqTXFwQ19PWnlnRmEyTzRjaVhycFdNdEJKNVNNbkhneS1UaWlkSkViOElHR1VNVUtiZUxfdkhoVVNiblVJbTNYczBYWEdxSTFWNzI1cS03c3d5TGJLX21vVkE3RkdPdEhVM01nZmJfX0o10gGYAUFVX3lxTFBXazdra0pfZDJYb1U2RmllMm5JZzdkeWZ6VnVHZHFjZDZvbTBxUWZwNEFyTmhIX2JLUTJ6UVNDaFJyVzc4VVE0eFA5UU0zaV96R2FuajBjMm5Kc1Z1QlVOS3c3dXdUNll3V3puVmF1MXdPVk1qeVV3ckRoV3VvT1hnMm9yb0FLbU1tVW5mRkxQVlJ5REtqSUtT?oc=5",
-     "title": "Pasar Saham Masih Sepi pada Pekan Terakhir 2026, Ini Penyebabnya"
     }
    ],
    "w": 0.0,
