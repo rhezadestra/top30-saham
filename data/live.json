@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T05:02:39+07:00",
+ "updated": "2026-12-30T05:05:38+07:00",
  "window": {
-  "start": "2026-12-29T05:02:39+07:00",
-  "end": "2026-12-30T05:02:39+07:00",
+  "start": "2026-12-29T05:05:38+07:00",
+  "end": "2026-12-30T05:05:38+07:00",
   "hours": 24
  },
  "target": 30,
@@ -48,16 +48,22 @@
    "items": 55
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 51,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 103
+   "items": 89,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 160
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1243,34 +1249,6 @@
    ]
   },
   {
-   "id": "c5bfccd5df32",
-   "title": "Indika Energy (INDY) Perpanjang Pinjaman ke Anak Usaha US$ 300 Juta hingga 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "INDY"
-   ],
-   "summary": "INDY Pecah Pinjaman USD300 Juta ke Anak Usaha, Jatuh Tempo 2027 (Foto: dok INDY)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-29T05:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/indy-pecah-pinjaman-usd300-juta-ke-anak-usaha-jatuh-tempo-2027",
-     "title": "INDY Pecah Pinjaman USD300 Juta ke Anak Usaha, Jatuh Tempo 2027"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T06:33:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcnR6djI2SXBlbkt3Q1ZXWkJNMkdfVkRfQTdzenBGQ25WeEFNYVhhckF3aFVRWmVTc2h3eTJzT3ZwVG95SmQxZlR6S0w4cDVLa0w4Y2ozMHZZakhXY1NfZDcwZmFibkZuczRyaFZMZXoyTGZ6RUlYVTN6ZURrX0pzOHFOTjY2dWs4XzZXXzR1YXpyTVl2Q3dsTHJQX2VRbU1OYy1DNDRHckRHWG5kdDBqS0pn0gGqAUFVX3lxTE1hVEFuOXo5ZlpnNjVwQWc3WU03LWNUakYwTUVETTRWT0NhTDhpLUxQNWhEOW91NTY5Y1JiOWQwQ0tNMDBWQzBxcTJ4UmZfY1Q3cWRwRS1IdnllVVM4WXpRZDdqa25Qc1VNREhhWUF5blpyWXZFaEVUVjdXcDJLYVpaSHBQeGE2YXF0Z2NLVEVndjlUWGxqTkMwb2dPZm96YUl2ZkE5S0hRdUVB?oc=5",
-     "title": "Indika Energy (INDY) Perpanjang Pinjaman ke Anak Usaha US$ 300 Juta hingga 2027"
-    }
-   ],
-   "w": 3.05,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "c34a752cb15c",
    "title": "XXI (CNMA) Upayakan Free Float 12,5%, Rights Issue Jadi Opsi",
    "category": "Regulasi",
@@ -1994,6 +1972,26 @@
      "time": "2026-12-29T11:05:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZnV2OWRXTHBhYkJDdlpiTnJFMmExd3dmYjRaYV9IZzdVLXVTSU51eDNFakFKd1VMeGVmYy0ya1ctcE5YZzN5dWZva3o2NnhCa3FxOTZFTTJTYXBHOGh0c1g3NnJFVEZ0Vi1LMlRqT0pNMjVUVm9lZnNfOWluTWRCTGVnSlpnQTN5ZFhraU8xQ0RadTQtTDJzQmk5U1ZTajlUTlp2LUU4WkNpdw?oc=5",
      "title": "CLEO Optimistis Penjualan Tumbuh Lebih Tinggi pada 2027, Ini Pendorongnya"
+    }
+   ],
+   "w": 1.5,
+   "why": []
+  },
+  {
+   "id": "f926132f828e",
+   "title": "Indika Energy (INDY) Perpanjang Pinjaman ke Anak Usaha US$ 300 Juta hingga 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "INDY"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T06:33:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcnR6djI2SXBlbkt3Q1ZXWkJNMkdfVkRfQTdzenBGQ25WeEFNYVhhckF3aFVRWmVTc2h3eTJzT3ZwVG95SmQxZlR6S0w4cDVLa0w4Y2ozMHZZakhXY1NfZDcwZmFibkZuczRyaFZMZXoyTGZ6RUlYVTN6ZURrX0pzOHFOTjY2dWs4XzZXXzR1YXpyTVl2Q3dsTHJQX2VRbU1OYy1DNDRHckRHWG5kdDBqS0pn0gGqAUFVX3lxTE1hVEFuOXo5ZlpnNjVwQWc3WU03LWNUakYwTUVETTRWT0NhTDhpLUxQNWhEOW91NTY5Y1JiOWQwQ0tNMDBWQzBxcTJ4UmZfY1Q3cWRwRS1IdnllVVM4WXpRZDdqa25Qc1VNREhhWUF5blpyWXZFaEVUVjdXcDJLYVpaSHBQeGE2YXF0Z2NLVEVndjlUWGxqTkMwb2dPZm96YUl2ZkE5S0hRdUVB?oc=5",
+     "title": "Indika Energy (INDY) Perpanjang Pinjaman ke Anak Usaha US$ 300 Juta hingga 2027"
     }
    ],
    "w": 1.5,
