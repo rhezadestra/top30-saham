@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T19:12:58+07:00",
+ "updated": "2026-12-29T19:15:59+07:00",
  "window": {
-  "start": "2026-12-28T19:12:58+07:00",
-  "end": "2026-12-29T19:12:58+07:00",
+  "start": "2026-12-28T19:15:59+07:00",
+  "end": "2026-12-29T19:15:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 174
+   "items": 120,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 178
+   "items": 179
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -380,19 +383,13 @@
    ]
   },
   {
-   "id": "08ba73f0873e",
+   "id": "2742f32a0c48",
    "title": "​Menkeu Terbitkan Aturan PNBP Tambahan Perusahaan Tambang, Ini Skema Tarif 60%",
    "category": "Regulasi",
    "tickers": [],
-   "summary": "Menkeu Tetapkan Formula Tambahan PNBP Tambang Minimal 60 Persen (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
+   "summary": "Suahasil Atur Tambahan PNBP Tambang, Setoran Minimal 60%",
+   "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-28T19:14:00+07:00",
-     "url": "https://www.idxchannel.com/economics/menkeu-tetapkan-formula-tambahan-pnbp-tambang-minimal-60-persen",
-     "title": "Menkeu Tetapkan Formula Tambahan PNBP Tambang Minimal 60 Persen"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-28T21:02:17+07:00",
@@ -460,7 +457,7 @@
      "title": "Aturan PNBP Tambahan Perusahaan Tambang, Ini Emiten yang Bakal Terdampak"
     }
    ],
-   "w": 7.2,
+   "w": 7.16,
    "why": [
     "m:4"
    ]
@@ -902,38 +899,6 @@
    "why": [
     "m:2",
     "u:besar"
-   ]
-  },
-  {
-   "id": "3b40913d6777",
-   "title": "OJK Cabut Izin Usaha China Life Insurance Indonesia",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK mencabut izin usaha PT China Life Insurance Indonesia setelah penyelesaian kewajiban.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T19:15:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQzZHeDNhcFhLX0FtZ3ZRa2xndlBJS2x0VXdSaFZ4NHVCNUFiTHpDWXRKbWZsYll4QXlVcnZ4ZTdfdG5Ua0dJaEQ2U3M1QlhqdjVXcEhyRjNuVnFBcnFlM2JCSVVYWXVDTlFDbUFUa01vRUUxVmp0NU01SFRnMWh6Zi1tbVl3NG91WkFUcnZ0WdIBiAFBVV95cUxNVEtWdHhtcUlEcUQzZ0d6MlVXN0pUSlRUaU5hU0NwT3ZnOWtkbzR2ZkhhLUktSDFiT3N4X3J5SVVDNXIyYWREQkRzNFJ1MkxuRVBlejl2cm1iZi1DUEVTbXBnS3pfMXFRMWZtMW5WQ29paFRLZk9OVjZRRnpVdWRNWjFXaTUtOEpr?oc=5",
-     "title": "OJK Cabut Izin Usaha China Life Insurance Indonesia"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T07:02:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb3o3QWt5TFRlRGdaWmRFb2VKdExZaDJ3bENBaURsSzBRWnNGUkpaMUpVWHpmZFJ5N2dXNEdRdVR1aFAtZGIxOE1TbTBSekRDZnJhaFlqU2FwRmlqdXIzbTFqLTV2Tkcwd0M1eDlVODZIdUplbjhsZXBobVdpNlNEdjZsVkQzLXlVNnYtdFlzeTZVeTZkZ2N6ZWdnTThPX0dXV2w1RmdxV0hnZw?oc=5",
-     "title": "OJK Cabut Izin Usaha China Life Insurance Indonesia"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-29T16:55:26+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261229151526-17-798139/ojk-cabut-izin-china-life-insurance-ini-alasannya",
-     "title": "OJK Cabut Izin China Life Insurance, Ini Alasannya"
-    }
-   ],
-   "w": 4.01,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -1449,6 +1414,32 @@
    "w": 2.91,
    "why": [
     "m:3"
+   ]
+  },
+  {
+   "id": "817d37489ca6",
+   "title": "OJK Cabut Izin Usaha China Life Insurance Indonesia",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK mencabut izin usaha PT China Life Insurance Indonesia setelah penyelesaian kewajiban.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T07:02:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb3o3QWt5TFRlRGdaWmRFb2VKdExZaDJ3bENBaURsSzBRWnNGUkpaMUpVWHpmZFJ5N2dXNEdRdVR1aFAtZGIxOE1TbTBSekRDZnJhaFlqU2FwRmlqdXIzbTFqLTV2Tkcwd0M1eDlVODZIdUplbjhsZXBobVdpNlNEdjZsVkQzLXlVNnYtdFlzeTZVeTZkZ2N6ZWdnTThPX0dXV2w1RmdxV0hnZw?oc=5",
+     "title": "OJK Cabut Izin Usaha China Life Insurance Indonesia"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-29T16:55:26+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261229151526-17-798139/ojk-cabut-izin-china-life-insurance-ini-alasannya",
+     "title": "OJK Cabut Izin China Life Insurance, Ini Alasannya"
+    }
+   ],
+   "w": 2.65,
+   "why": [
+    "m:2"
    ]
   },
   {
@@ -2010,26 +2001,6 @@
      "time": "2026-12-29T11:05:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZnV2OWRXTHBhYkJDdlpiTnJFMmExd3dmYjRaYV9IZzdVLXVTSU51eDNFakFKd1VMeGVmYy0ya1ctcE5YZzN5dWZva3o2NnhCa3FxOTZFTTJTYXBHOGh0c1g3NnJFVEZ0Vi1LMlRqT0pNMjVUVm9lZnNfOWluTWRCTGVnSlpnQTN5ZFhraU8xQ0RadTQtTDJzQmk5U1ZTajlUTlp2LUU4WkNpdw?oc=5",
      "title": "CLEO Optimistis Penjualan Tumbuh Lebih Tinggi pada 2027, Ini Pendorongnya"
-    }
-   ],
-   "w": 1.5,
-   "why": []
-  },
-  {
-   "id": "8d1af8578488",
-   "title": "Upaya Pemenuhan Free Float KIAS Terkendala Kasus BLBI",
-   "category": "Regulasi",
-   "tickers": [
-    "KIAS"
-   ],
-   "summary": "PT Keramika Indonesia Asosiasi Tbk (KIAS) tengah menyiapkan sejumlah opsi untuk memulihkan suspensi perdagangan saham.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-28T19:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131781/upaya-pemenuhan-free-float-kias-terkendala-kasus-blbi",
-     "title": "Upaya Pemenuhan Free Float KIAS Terkendala Kasus BLBI"
     }
    ],
    "w": 1.5,
@@ -4664,6 +4635,24 @@
      "time": "2026-12-28T19:24:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX2tsVk9oTWx3T2hEZWoteHp5RElMc0Y5bFBDNlYxeXlUMnhsd1Uzc1JlZVhJOEpYbzY3d3JVbjRwTFJ1VElZcVRPY2xqcFlOc0xLakx0QU45UE9KQ0VTdGhnM0VnQjhBd3JvbkdXMzVkbUF3NGdyeWY1TzBPTUlEV3hXbV9TRG1nd2pBeExhdnhjaHNyS19hUmpQc0QyWlc0YllSV3dFeXdWbDlaeGFSdXAzLW5HZ3c?oc=5",
      "title": "INALUM Perkuat Kompetensi SDM untuk Dukung Hilirisasi Aluminium"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "b96e2728b354",
+   "title": "Pasar Saham Masih Sepi pada Pekan Terakhir 2026, Ini Penyebabnya",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T19:22:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWhzZHFLbEtzNW5hbjVrSEpFa2FJNnktU3gyN0JPdzNGcTA5OGR2Z084a0dCeHdqTXFwQ19PWnlnRmEyTzRjaVhycFdNdEJKNVNNbkhneS1UaWlkSkViOElHR1VNVUtiZUxfdkhoVVNiblVJbTNYczBYWEdxSTFWNzI1cS03c3d5TGJLX21vVkE3RkdPdEhVM01nZmJfX0o10gGYAUFVX3lxTFBXazdra0pfZDJYb1U2RmllMm5JZzdkeWZ6VnVHZHFjZDZvbTBxUWZwNEFyTmhIX2JLUTJ6UVNDaFJyVzc4VVE0eFA5UU0zaV96R2FuajBjMm5Kc1Z1QlVOS3c3dXdUNll3V3puVmF1MXdPVk1qeVV3ckRoV3VvT1hnMm9yb0FLbU1tVW5mRkxQVlJ5REtqSUtT?oc=5",
+     "title": "Pasar Saham Masih Sepi pada Pekan Terakhir 2026, Ini Penyebabnya"
     }
    ],
    "w": 0.0,
