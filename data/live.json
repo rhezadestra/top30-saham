@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T13:29:15+07:00",
+ "updated": "2026-12-29T13:32:14+07:00",
  "window": {
-  "start": "2026-12-28T13:29:15+07:00",
-  "end": "2026-12-29T13:29:15+07:00",
+  "start": "2026-12-28T13:32:14+07:00",
+  "end": "2026-12-29T13:32:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 196
+   "items": 129,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 110
+   "items": 108
   },
   "Investor.id": {
    "via": "google",
@@ -1567,34 +1570,6 @@
    ],
    "w": 2.35,
    "why": []
-  },
-  {
-   "id": "ec263e25f312",
-   "title": "Layanan Maybank Indonesia Dipastikan Tak Terdampak Serangan Siber di Singapura",
-   "category": "Kinerja",
-   "tickers": [
-    "BNII"
-   ],
-   "summary": "Layanan Maybank Indonesia Dipastikan Tak Terdampak Serangan Siber di Singapura. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-28T13:30:00+07:00",
-     "url": "https://www.idxchannel.com/banking/layanan-maybank-indonesia-dipastikan-tak-terdampak-serangan-siber-di-singapura",
-     "title": "Layanan Maybank Indonesia Dipastikan Tak Terdampak Serangan Siber di Singapura"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T13:55:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228132816-17-797734/ada-serangan-siber-di-singapura-begini-strategi-maybank-indonesia",
-     "title": "Ada Serangan Siber di Singapura, Begini Strategi Maybank Indonesia"
-    }
-   ],
-   "w": 2.15,
-   "why": [
-    "m:2"
-   ]
   },
   {
    "id": "26542f2dbfae",
@@ -4612,6 +4587,26 @@
      "time": "2026-12-28T14:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131739/indef-tekanan-ekonomi-tecermin-dari-ritel-kredit-umkm-lesu",
      "title": "INDEF: Tekanan Ekonomi Tecermin dari Ritel & Kredit UMKM Lesu"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "5c758e088b02",
+   "title": "Ada Serangan Siber di Singapura, Begini Strategi Maybank Indonesia",
+   "category": "Kinerja",
+   "tickers": [
+    "BNII"
+   ],
+   "summary": "Bank Maybank Indonesia memastikan layanan perbankan digital tetap aman pasca serangan siber di Maybank Singapura.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-28T13:55:00+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261228132816-17-797734/ada-serangan-siber-di-singapura-begini-strategi-maybank-indonesia",
+     "title": "Ada Serangan Siber di Singapura, Begini Strategi Maybank Indonesia"
     }
    ],
    "w": 0.0,
