@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T14:48:00+07:00",
+ "updated": "2026-12-29T14:51:00+07:00",
  "window": {
-  "start": "2026-12-28T14:48:00+07:00",
-  "end": "2026-12-29T14:48:00+07:00",
+  "start": "2026-12-28T14:51:00+07:00",
+  "end": "2026-12-29T14:51:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 201
+   "items": 200
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 109
+   "items": 69,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 172
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1552,28 +1555,6 @@
    ]
   },
   {
-   "id": "06189c02a90f",
-   "title": "CASS Tingkatkan Modal Anak Usaha, Sebagian dengan Konversi Utang",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "CASS"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-28T14:50:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUGk5bWR1TF9xSzA2bDVJaE5XekVHZHpJQWhZM2ltYVJtTHE1SDFyZUJQeWJUZmRvMGNHc2hsUHNMZUhqUm1pN0Mxa3g5UkEtR3g5SzExWkw0MlhaQmU2ZmpXdm1ja0FSc1pWVnJmU1NsLVpLSmhwXzdqX1ZxZjIzS2h0ZmJWSWNBU0F6Qi1sbXRxRGh0ZjRDNDhCSEY?oc=5",
-     "title": "CASS Tingkatkan Modal Anak Usaha, Sebagian dengan Konversi Utang"
-    }
-   ],
-   "w": 2.6,
-   "why": [
-    "a:berat"
-   ]
-  },
-  {
    "id": "f9fba8388256",
    "title": "TEBE Targetkan Pendapatan Rp 1,3 Triliun di 2027, Siapkan Capex Rp 200 Miliar",
    "category": "Kinerja",
@@ -1904,32 +1885,6 @@
    ],
    "w": 1.8,
    "why": []
-  },
-  {
-   "id": "7768e6b4dd2a",
-   "title": "Lahan Sawit Ilegal Kembali ke Negara, Agrinas Palma Mencetak Laba Rp 2,63 Triliun",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-28T14:50:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPY1hFMTE1Z19yQjJKQVRwNEZXMm9oNXdkZE9qendGQXBJY1FYcWVkcWMtSkt5eEpNS1FrcWhIXzBvNzRrLWU1R2JmQ2RfT01oaHR6RjF5TTFUZ2tJdEhDRU0wWUpEYm83SDdacGhRektENF9EaUZFbkw0QWpOeWFjWQ?oc=5",
-     "title": "Agrinas Palma Catat Laba Rp 2,63 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T21:48:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWndObzByOXd0NVhhb3ZlZ3lDN1QzejNTN0NkSHJhM19aVmZ3TkxFZmlqRTBCbVp3Q2ZlTnNiS1A3NzJpaUZUbi16c1h5QXhnMFVSMHpVaFVWemRCdlpXbXZTc3BHR25TaTdxalBQam4tTWxYNWQzaC1iOVdiVnJ3YThKVzlEUnkzdFJBZW5JTEVCQkFhV01IUDJYVkFTc0RsNFRYRlpncnBKRHM4NXBYTkdrTlXSAa4BQVVfeXFMUFZ5RG1xaXNDUnhIQ2toaHlRXzk0Nm56M0JGWHRRb0pfV3RPeEtrQjd2anV2dFp6U1pvZ1k3ZEhuZ0pHMllpZ1RFaGZYZGZTLVN5M25PRzJ0UzJQZDJOc1NDNmM0X2p4QzVTNU5XYndiczZfNTVnM1pHR1djMVhDbmVVU2ZCMHh2bW4xa0JVaU1JNVZaeDBDVVFsX1hzRGNmWUU2eFAta2poZmhTS1pR?oc=5",
-     "title": "Lahan Sawit Ilegal Kembali ke Negara, Agrinas Palma Mencetak Laba Rp 2,63 Triliun"
-    }
-   ],
-   "w": 1.75,
-   "why": [
-    "m:2"
-   ]
   },
   {
    "id": "e0e14d54038b",
@@ -3203,26 +3158,6 @@
    "why": []
   },
   {
-   "id": "27410b2ea745",
-   "title": "Prime Agri Resources (SGRO) dan Anak Usaha Saling Setor Modal, Ini Rinciannya",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SGRO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T14:50:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTGdsckIwcWxjSlVOQTFOdjR2b3dWS3V6c1F6VjFxZmdIOHQyeGFWN1hhNTZ5UXI3aEE4Q09yOWFTS2JFT1hzaFNBMkQ0c2g1SkRMQ2pJeTUtWjFLWm9TeHVqQ2dyM1YtUDdlaFpSajNoZVBESXBveC1tZlEwRDllbXl3UzdhdGQtNTJIM3FPYndZZEw4NXUwZnhoYVdTeHpwd011UXdLQ2NqbWE0Ungw0gGnAUFVX3lxTFBPYW5leURUNlZHQzlxT2hMM3prakJxUXdVVTFSZ3VwZHR1d2txTWJ6WjBuVmFsNGpUcTJrVTN6U1NSeTMxRFFFZnZISmQxeTB0bkFDZFRROTkzQVJrakx2WVgtSkRTUGdwOUxIdWpkdWduY25tb19HV29QUzhPbWdyT2pyeTdGRUJLUFpKS2dXVDhRMllrUERvSXh1azBYRjhDZlk4dUk0?oc=5",
-     "title": "Prime Agri Resources (SGRO) dan Anak Usaha Saling Setor Modal, Ini Rinciannya"
-    }
-   ],
-   "w": 0.6,
-   "why": []
-  },
-  {
    "id": "5774b91d9a88",
    "title": "Menhub Akan Koordinasi dengan Danantara soal Integrasi LRT Jakarta dengan Whoosh",
    "category": "Makro",
@@ -3731,6 +3666,24 @@
    "why": []
   },
   {
+   "id": "398020a208d4",
+   "title": "Lahan Sawit Ilegal Kembali ke Negara, Agrinas Palma Mencetak Laba Rp 2,63 Triliun",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-28T21:48:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWndObzByOXd0NVhhb3ZlZ3lDN1QzejNTN0NkSHJhM19aVmZ3TkxFZmlqRTBCbVp3Q2ZlTnNiS1A3NzJpaUZUbi16c1h5QXhnMFVSMHpVaFVWemRCdlpXbXZTc3BHR25TaTdxalBQam4tTWxYNWQzaC1iOVdiVnJ3YThKVzlEUnkzdFJBZW5JTEVCQkFhV01IUDJYVkFTc0RsNFRYRlpncnBKRHM4NXBYTkdrTlXSAa4BQVVfeXFMUFZ5RG1xaXNDUnhIQ2toaHlRXzk0Nm56M0JGWHRRb0pfV3RPeEtrQjd2anV2dFp6U1pvZ1k3ZEhuZ0pHMllpZ1RFaGZYZGZTLVN5M25PRzJ0UzJQZDJOc1NDNmM0X2p4QzVTNU5XYndiczZfNTVnM1pHR1djMVhDbmVVU2ZCMHh2bW4xa0JVaU1JNVZaeDBDVVFsX1hzRGNmWUU2eFAta2poZmhTS1pR?oc=5",
+     "title": "Lahan Sawit Ilegal Kembali ke Negara, Agrinas Palma Mencetak Laba Rp 2,63 Triliun"
+    }
+   ],
+   "w": 0.2,
+   "why": []
+  },
+  {
    "id": "ab5d2378a0d1",
    "title": "BNI Perkuat Layanan Wealth Management, Siapkan Fasilitas Eksklusif saat Nataru",
    "category": "Kinerja",
@@ -3776,6 +3729,24 @@
    "why": [
     "u:besar"
    ]
+  },
+  {
+   "id": "c8cdbf02beb1",
+   "title": "Saham Pendulang Cuan di Pengujung 2026",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T14:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBSX3NLQVRRQUhBVGZscmRIZmdSMkVRSmttLXZCaUtmWV9McXdRdTVQalU4SUxoUDM2TmVHYjF2MVZsMjBEeHhlOEswY3RXN09ZaHF2MEI1ckdpM2xhLV9wTXVGTkQxbGptV2h6eUd2VmthVy1XbDlBNTlQTms?oc=5",
+     "title": "Saham Pendulang Cuan di Pengujung 2026"
+    }
+   ],
+   "w": 0.0,
+   "why": []
   },
   {
    "id": "91f6280324f3",
