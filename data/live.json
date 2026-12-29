@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T10:02:01+07:00",
+ "updated": "2026-12-29T10:05:02+07:00",
  "window": {
-  "start": "2026-12-28T10:02:01+07:00",
-  "end": "2026-12-29T10:02:01+07:00",
+  "start": "2026-12-28T10:05:02+07:00",
+  "end": "2026-12-29T10:05:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 197
+   "items": 128,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 113
+   "items": 114
   },
   "Investor.id": {
    "via": "google",
@@ -313,9 +316,15 @@
      "time": "2026-12-29T09:25:50+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131812/suahasil-atur-tambahan-pnbp-tambang-setoran-minimal-60",
      "title": "Suahasil Atur Tambahan PNBP Tambang, Setoran Minimal 60%"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T10:02:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/pemerintah-patok-formula-60-persen-pnbp-tambang-saham-batu-bara-dan-logam-berguguran",
+     "title": "Pemerintah Patok Formula 60 Persen PNBP Tambang, Saham Batu Bara dan Logam Berguguran"
     }
    ],
-   "w": 8.35,
+   "w": 8.43,
    "why": [
     "b:kebijakan",
     "m:4"
@@ -3719,6 +3728,26 @@
     }
    ],
    "w": 0.2,
+   "why": []
+  },
+  {
+   "id": "e3a5bd101cd6",
+   "title": "Tanrise (RISE) Genjot Kinerja 2027 Lewat Tiga Proyek Strategis",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "RISE"
+   ],
+   "summary": "PT Jaya Sukses Makmur Sentosa Tbk (RISE) mempercepat pengembangan tiga proyek strategis di Bandung, Palembang, dan Sidoarjo. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T10:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/tanrise-rise-genjot-kinerja-2027-lewat-tiga-proyek-strategis",
+     "title": "Tanrise (RISE) Genjot Kinerja 2027 Lewat Tiga Proyek Strategis"
+    }
+   ],
+   "w": 0.0,
    "why": []
   },
   {
