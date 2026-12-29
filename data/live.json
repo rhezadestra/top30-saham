@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T20:07:47+07:00",
+ "updated": "2026-12-29T20:10:48+07:00",
  "window": {
-  "start": "2026-12-28T20:07:47+07:00",
-  "end": "2026-12-29T20:07:47+07:00",
+  "start": "2026-12-28T20:10:48+07:00",
+  "end": "2026-12-29T20:10:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 171
+   "items": 174
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 87
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 50,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,10 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 177,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 178
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -628,6 +628,47 @@
    ]
   },
   {
+   "id": "9117c7d31fe4",
+   "title": "MEJA Rights Issue Rp1,34 Triliun, Akuisisi Tambang Batu Bara TCP",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MEJA"
+   ],
+   "summary": "MEJA Rights Issue Rp1,34 Triliun, Bidik Akuisisi 45 Persen Saham Tambang Batu Bara. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T06:08:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVGlLbjk2T2ZTSURUSWtscEN4ckFoUk5FekMxRl8zQVhQMlJRemstRk1lR290MEZDUGU3U1pWWXdlQzUzai1HVFVzeXNGT2swY1pFZWFxMklnSUNvSVRSVjlZcVFRRWQzN0E0dzcwVE5xSWEzMERMVEhEb0FSNlgzdFU5dHpSMTl1TzNPMjFUZmJ1Y0d5VF9SRVpzUEtHMzd6R0wwSkQ4SnRuRlNZRTR3aXZvYjQ?oc=5",
+     "title": "MEJA Rights Issue Rp1,34 Triliun, Akuisisi Tambang Batu Bara TCP"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T14:32:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/meja-rights-issue-rp134-triliun-bidik-akuisisi-45-persen-saham-tambang-batu-bara",
+     "title": "MEJA Rights Issue Rp1,34 Triliun, Bidik Akuisisi 45 Persen Saham Tambang Batu Bara"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T14:55:29+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVFZLZTR4SVZTOERFOTZ0LWZyc01fZDFFRmV5bkNIcXVXbnptWVF4d2h1YTBOaG95ZTdPQlhCc0otM1FaNjJNUzVPWm96blNwZzNKenhEM3pBbnlUczI1X0NzR1B5LXBFQ2x2WTZ4bklOQ3BwUjhYSzV2eEx2UFVLYjM1R0JGTGtId2dFbVcyMHVzOXI1bF8tZlU5d0xWcVFUaTczTVM5bFdEb1l1RDJQaHFlMzE0R3lI0gGwAUFVX3lxTE1GSEVwV3hYUjZvX2tTTDF5YldvcXRBcVlnUzg3TmVlb1ZRdThaTXJ6a0ExWnk5aEk1WDFsclhVc1hDMlhDRlQ4akx2UEdfWGFxRmdGWHVkcWpsZ3FzT2NUZ1RKOFlEWWZRVklESWE5UlpYS0RzbVE0aW15eGRyY05XVWIyb2ZoS25BXzdfamJfTVN1cXNZRW5YZTJlSVBaTWxKQlVNYU5NR1hZTi10blJv?oc=5",
+     "title": "Harta Djaya (MEJA) Akan Rights Issue Rp 1,34 Triliun, Gelar RUPSLB Awal Februari 2027"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T19:50:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPXy12OXoteThfaTR6OG1yVWxmZGZsNDhqUEZobjkzQXdMdXJoVFB3NzdBZ3JCV1hzQTI3S3lIcnpiSHJWS1pqME5nQzZ6NndHbjBxOExENTlYcWNnbTlQX1ZlM2xKNFFUU0xyNzR0Z19zWG9pZUxES011MUxOZmN4VzlReVlZekdmNlJJN1BVS3ZKb09la2dqdHhwUWxRQnk5WHRiUm93TGZBRl81R3fSAaYBQVVfeXFMUFZTYlNXZzZjQnp4UmMwQ3Njd2s5M2plblZ5dlExNGpUX3VaUXUtQmNwR0RQbXFtNllwQldIaDFJQUhNZ25TbXlKZTZpQ0VRX1lnTHZJUEw1YlJWUlVMLXlhZV92SDNGbjl5RU9vMWFhVGlOTEUyUElQeHEtZ1VRWlpOTjRZUWJFR3pncmpPcGZobkZhOGNZdEVsQ0E5TE9vSWdqNm01Zw?oc=5",
+     "title": "MEJA Rights Issue Rp 1,34 Triliun untuk Akuisisi TCP, Simak Sejumlah Risiko"
+    }
+   ],
+   "w": 6.1,
+   "why": [
+    "m:3",
+    "a:berat"
+   ]
+  },
+  {
    "id": "9c5ef3266061",
    "title": "Dividen Interim BMRI Rp18,20 Triliun, Kredit Tumbuh 15,3% hingga November 2026",
    "category": "Aksi korporasi",
@@ -667,41 +708,6 @@
    "why": [
     "m:3",
     "u:besar"
-   ]
-  },
-  {
-   "id": "9117c7d31fe4",
-   "title": "MEJA Rights Issue Rp1,34 Triliun, Bidik Akuisisi 45 Persen Saham Tambang Batu Bara",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MEJA"
-   ],
-   "summary": "MEJA Rights Issue Rp1,34 Triliun, Bidik Akuisisi 45 Persen Saham Tambang Batu Bara. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T06:08:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVGlLbjk2T2ZTSURUSWtscEN4ckFoUk5FekMxRl8zQVhQMlJRemstRk1lR290MEZDUGU3U1pWWXdlQzUzai1HVFVzeXNGT2swY1pFZWFxMklnSUNvSVRSVjlZcVFRRWQzN0E0dzcwVE5xSWEzMERMVEhEb0FSNlgzdFU5dHpSMTl1TzNPMjFUZmJ1Y0d5VF9SRVpzUEtHMzd6R0wwSkQ4SnRuRlNZRTR3aXZvYjQ?oc=5",
-     "title": "MEJA Rights Issue Rp1,34 Triliun, Akuisisi Tambang Batu Bara TCP"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-29T14:32:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/meja-rights-issue-rp134-triliun-bidik-akuisisi-45-persen-saham-tambang-batu-bara",
-     "title": "MEJA Rights Issue Rp1,34 Triliun, Bidik Akuisisi 45 Persen Saham Tambang Batu Bara"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T14:55:29+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVFZLZTR4SVZTOERFOTZ0LWZyc01fZDFFRmV5bkNIcXVXbnptWVF4d2h1YTBOaG95ZTdPQlhCc0otM1FaNjJNUzVPWm96blNwZzNKenhEM3pBbnlUczI1X0NzR1B5LXBFQ2x2WTZ4bklOQ3BwUjhYSzV2eEx2UFVLYjM1R0JGTGtId2dFbVcyMHVzOXI1bF8tZlU5d0xWcVFUaTczTVM5bFdEb1l1RDJQaHFlMzE0R3lI0gGwAUFVX3lxTE1GSEVwV3hYUjZvX2tTTDF5YldvcXRBcVlnUzg3TmVlb1ZRdThaTXJ6a0ExWnk5aEk1WDFsclhVc1hDMlhDRlQ4akx2UEdfWGFxRmdGWHVkcWpsZ3FzT2NUZ1RKOFlEWWZRVklESWE5UlpYS0RzbVE0aW15eGRyY05XVWIyb2ZoS25BXzdfamJfTVN1cXNZRW5YZTJlSVBaTWxKQlVNYU5NR1hZTi10blJv?oc=5",
-     "title": "Harta Djaya (MEJA) Akan Rights Issue Rp 1,34 Triliun, Gelar RUPSLB Awal Februari 2027"
-    }
-   ],
-   "w": 5.91,
-   "why": [
-    "m:3",
-    "a:berat"
    ]
   },
   {
@@ -1171,34 +1177,6 @@
      "time": "2026-12-29T17:11:53+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQXpQcTl4RXJkZ3BVckxoZWJvV1MxTTZ4SWdrSHlXM0dzNDNnSUNHa0NkV19mdWpFdW41LTBPRmV5MmRSckczcVVXcTIxdHJNY1RhRjZYdkFUQzBuRTkzcEJhMVZQcnB0UlhCa0V0R0tnTmRyRUk5dzVBOUNfWENMNHRpZDlCOGgzMEdKcEpaa3VPVXF6Mks3ZTV5RC02WmJyVmZnT0RmZGR0NjFEYW8yd3lNRdIBqwFBVV95cUxQcWhLeU52eWtlWHc4b3UxQTJCZEk5R1J5RWtXQldUSW1tQWV3Y3VfU0MwVWIyV2xQT1NJRnhfYnpHdnd1MVFQVWpMMGtTRVFUdUdad096Y0lXcG5LdVRkS2FacTVoekVnYnZubVdTU1FOMkdOanJTUWd4NHdBOWxBa1Q0akhJVlpHTG5PX1ZhRkJrb0g2LTdKN1N1aWVoejliNTRkdmliZE5SV1E?oc=5",
      "title": "Humpuss Maritim (HUMI) Tambah Kapal Tanker, Bidik Pendapatan US$ 174 Juta di 2027"
-    }
-   ],
-   "w": 3.45,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
-   "id": "f478acdd08c2",
-   "title": "SMSM Kantongi Dividen Akhir Tahun Rp14,16 Miliar dari Bradke Synergies",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "SMSM"
-   ],
-   "summary": "SMSM Kantongi Dividen Akhir Tahun Rp14,16 Miliar dari Bradke Synergies (Foto: dok Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-28T20:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5Jd185enJNZVVNQ2Jacld0dmpQaEhMaUlpVF9wV3VrXzdHb3FlVGpvZ3I2Z0FTVXlyUnBFLWlsMUdZSlNmcmlMTWp4MFV5NDRjNXNhOW1qd1I4UEZoVm9hRWNDVlZSZThxc25aVzA2cjFLQWcyQnluOQ?oc=5",
-     "title": "SMSM Terima Dividen dari Anak Usaha"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-29T04:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/smsm-kantongi-dividen-akhir-tahun-rp1416-miliar-dari-bradke-synergies",
-     "title": "SMSM Kantongi Dividen Akhir Tahun Rp14,16 Miliar dari Bradke Synergies"
     }
    ],
    "w": 3.45,
@@ -1700,6 +1678,26 @@
      "time": "2026-12-29T06:38:06+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNN0dHM2JjSV96QXpJd0lXMXEwVU1RUHZxekFvVEhYdktlREg3UXdyR00yQTRjZmNocHJjVEFwZm9LVFpKMXZEdzNhRUxCS1FaZGNRWmJIQXdENEpVRENIbFV1RFQtTFM1TmcyN0lMYlVqVGE1U1lZR3FRZS1NdkFrSV9tWUE5azJPZGVXYVVjWk5mOVd6RFJUUGpKRk1QdDdhRDliV0tUNHR5N0lm0gGkAUFVX3lxTE9HeTFjYlh4ZXd6LU5kcmtsWTExZlhRSGp4ZE1IeWkzSk5STW9OeTlsR1kyQ1RVUm5ZNUVWdlE2RXNfc1Mta0dGcnNSa08wdWxRQXljREdwbzljQ1NEVU1Xb3R3N1Vva3d5eVo0QS1fdnlpakRpTktGUnY2TDloUlRoSFI2ek5PTl9HMUNYcm9QQ0MtZlFacFZ1ZFZJZGhfRlQtQlZQ?oc=5",
      "title": "TBS Energi (TOBA) Konversi Pinjaman Rp 97 Miliar Jadi Saham Anak Usaha EKB"
+    }
+   ],
+   "w": 1.9,
+   "why": []
+  },
+  {
+   "id": "8ae64bfe24d6",
+   "title": "SMSM Kantongi Dividen Akhir Tahun Rp14,16 Miliar dari Bradke Synergies",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "SMSM"
+   ],
+   "summary": "SMSM Kantongi Dividen Akhir Tahun Rp14,16 Miliar dari Bradke Synergies (Foto: dok Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T04:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/smsm-kantongi-dividen-akhir-tahun-rp1416-miliar-dari-bradke-synergies",
+     "title": "SMSM Kantongi Dividen Akhir Tahun Rp14,16 Miliar dari Bradke Synergies"
     }
    ],
    "w": 1.9,
@@ -2586,6 +2584,32 @@
    "why": []
   },
   {
+   "id": "219111cbeb1b",
+   "title": "ASPI Pacu Industri Spa, Andalkan Wellness Tourism",
+   "category": "Kinerja",
+   "tickers": [
+    "ASPI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T16:06:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNWxqNVNDRXlmV1hrNUlqOXBQQlRISFJvbGd4Rk9ac1A5aWdsQmRhNjRybVhBeWtCQzgwSHZFLXBmc01sb3lTRmpzM09mTks0Y1ZKWi01Y2g3UjJJRlpOang4TDdUM0hyTDhUT1RxVzA2OTlJTGVtZlpSZDBpVlMwdExhNEpTNmpuN3VQVg?oc=5",
+     "title": "ASPI Pacu Industri Spa, Andalkan Wellness Tourism"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T16:06:07+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWXVhWV9pU0lNMDBOS2RYQ0hKM2p2SnhyZGRCc1pkU2VZLXFTOGV4cWp1RDVmTWwtRlpHZWJKeldMZVBlZGFVX1RwWDdUMEMyNzB4d2pFeEpqaGE3M3o2ak9Ua0NKVVg3NjNDaGkzeDNycXNyWGt3RkhXZGdiT1lHVl9mUmljdVhQWFZBa3hhRQ?oc=5",
+     "title": "ASPI Pacu Industri Spa, Andalkan Wellness Tourism - Halaman 2"
+    }
+   ],
+   "w": 1.05,
+   "why": []
+  },
+  {
    "id": "b02a252ba13d",
    "title": "CIMB Niaga Syariah dan Konsorsium Kucurkan Pembiayaan Rp 4,2 Triliun untuk PLN Batam",
    "category": "Kinerja",
@@ -2967,26 +2991,6 @@
      "time": "2026-12-29T16:08:00+07:00",
      "url": "https://www.idxchannel.com/market-news/berstatus-dormant-fpni-resmi-tutup-lotte-chemical-titan-international",
      "title": "Berstatus Dormant, FPNI Resmi Tutup Lotte Chemical Titan International"
-    }
-   ],
-   "w": 0.6,
-   "why": []
-  },
-  {
-   "id": "219111cbeb1b",
-   "title": "ASPI Pacu Industri Spa, Andalkan Wellness Tourism",
-   "category": "Kinerja",
-   "tickers": [
-    "ASPI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-29T16:06:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNWxqNVNDRXlmV1hrNUlqOXBQQlRISFJvbGd4Rk9ac1A5aWdsQmRhNjRybVhBeWtCQzgwSHZFLXBmc01sb3lTRmpzM09mTks0Y1ZKWi01Y2g3UjJJRlpOang4TDdUM0hyTDhUT1RxVzA2OTlJTGVtZlpSZDBpVlMwdExhNEpTNmpuN3VQVg?oc=5",
-     "title": "ASPI Pacu Industri Spa, Andalkan Wellness Tourism"
     }
    ],
    "w": 0.6,
