@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T15:58:29+07:00",
+ "updated": "2026-12-29T16:01:29+07:00",
  "window": {
-  "start": "2026-12-28T15:58:29+07:00",
-  "end": "2026-12-29T15:58:29+07:00",
+  "start": "2026-12-28T16:01:29+07:00",
+  "end": "2026-12-29T16:01:29+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 187
+   "items": 86,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +61,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 171
+   "items": 172
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -355,6 +359,12 @@
      "title": "Rupiah: Rekor Terlemah di Spot, Tembus Rp18.500/US$ di NDF"
     },
     {
+     "media": "Investor.id",
+     "time": "2026-12-29T13:56:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQalBJZWJzTmxWbHRFcGpIdUFHWFB4aFhJb0ZxMHhsRjRzc25Ma3BES2FzV3k4UDE5eWdfVm1qVURxMkNKTHNLMFhqQXZ3QlpONW9hcU5ZS3BUaWFzLTczR1RHWE05NGhYYWYzbFF4bHh3WHhPY25EZVdEb1I0REw1NTVBREJ4YVROLXd4cHhLZ0tWUGJNcm1ldVZiVQ?oc=5",
+     "title": "Rupiah Terlemah ke-3 di Asia Sepanjang 2026, Ini Daftarnya!"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-29T15:15:30+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZnd2emJ1dVhlVzRidVUtTlA2RmtoaUdOYkpUVFpUdkliWF8xN0JjMEh5X0xUeDN2YjN3d2tvd0ZOYVJCUTVseU93ZER6OFNyeU51WlJrSmQwM09pVDJFMGJ6UDNLMkVsQkRCbGprNXExdHlQTTZLMTFHQWNzX1R5aTFONHJKNllxSTRpaWZMTkFQVkxTc1VSYS0xbktYZXV3S1RsZFRCSk1venVsd1HSAaYBQVVfeXFMUEtwUkRKZ0hjaHZibVMxYkdnLTdMUllHYXZCS2RSOTZsNWFxUVBiOWRqcTlpd1hva0lVRDAtSmJoTUZvbmlCR0NPODV5MWw3WEE4N19nbU52WDNQeGlldzdickp6UThIb0lub3JUM1ZPYWNUeXZhcDlTYl9BX3RoWjd4UXhZODNCNncwVWlIUk9HQVpURHU2OTZWRk5vNl9UUXEyMHMtUQ?oc=5",
@@ -373,10 +383,10 @@
      "title": "Mata Uang Asia Perkasa, Rupiah Malah Terlemah Sepanjang Sejarah"
     }
    ],
-   "w": 7.45,
+   "w": 8.63,
    "why": [
     "b:rupiah",
-    "m:2"
+    "m:3"
    ]
   },
   {
@@ -4635,44 +4645,6 @@
      "time": "2026-12-28T16:03:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMjFUeEJwTmMyaEdSZ2RFMnJwdDRLalAtQkY2MnAweWdTTldaSDhwOVdrdHRxQjhSaDlkQVpPdUFYSGVBSG9vbkUyRTlwSENwZkFmTmZQVGluSk83TjBpZEpHallFTmJhRVE4d2Q1Y2xrQWdsUDYzQ09jUnN4U1BjUVFOaUlwQVkyZ0RtMXF2ZWRQSTBTeDF6Rk05a2thVWVsT1Q4WUU1RQ?oc=5",
      "title": "Sah! Tarif LRT Jakarta Kelapa Gading-Manggarai Rp5.000"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "cd8654a017ab",
-   "title": "Sejumlah BUMN Digabung Sepanjang 2026, Ini Daftarnya",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Tahun 2026, pemerintah di bawah Prabowo melakukan restrukturisasi BUMN, menargetkan pengurangan entitas menjadi kurang dari 200 bumn",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T16:00:27+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261227212318-17-797538/sejumlah-bumn-digabung-sepanjang-2026-ini-daftarnya",
-     "title": "Sejumlah BUMN Digabung Sepanjang 2026, Ini Daftarnya"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "c33c8f3d1e4a",
-   "title": "Kinerja Alfamart (AMRT) Terdorong Sentimen Nataru , Cek Prospek untuk Jangka Panjang",
-   "category": "Kinerja",
-   "tickers": [
-    "AMRT"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T16:00:11+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNERXSm1ZckdtZTN2WGJuN0hfV01PNGVYN2FpdlRSM2dzVDdsS0Q4aHFVbkYxeWN6TU1iQ2dKal9Wb3p1M00tR0RQRGdsZ1EyRlVKZW9EQ25KeWV6UENGZTA5N1VEbzI4LWZaWTRyR2ZDRnVWNjEzUVBVLXZJV0pERFduWUV6aVhURFIzOU5KaHM3RWxBdUFtbGgwQzJobXhXRW92NlZwWXBrT3I1UGlRbWJ2dGtuSm_SAa8BQVVfeXFMT192blZEZkpkQ2F2dGkyYlgyM3BBUUVLazdmcWhiU0RBVXNPcncxcFFPVl85aHNIU3NtM3dheW9RcmFzZ2ZMaHdHd2haMzBNbVdDVFlVeUNXMFNOYnk1VnJld3ljbUxMQmY1R21pM1VwVFZSYXdJai1WS0oxdE1OdkxyaGY0RGlrWHM2c0ZYY2x6Y2I3aWlVVkJhMGpYdXRFN2tEZ0pGOU04S2J1WUZvQQ?oc=5",
-     "title": "Kinerja Alfamart (AMRT) Terdorong Sentimen Nataru , Cek Prospek untuk Jangka Panjang"
     }
    ],
    "w": 0.0,
