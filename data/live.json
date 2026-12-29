@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T23:48:48+07:00",
+ "updated": "2026-12-30T00:01:33+07:00",
  "window": {
-  "start": "2026-12-28T23:48:48+07:00",
-  "end": "2026-12-29T23:48:48+07:00",
+  "start": "2026-12-29T00:01:33+07:00",
+  "end": "2026-12-30T00:01:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 177
+   "items": 118,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 77
+   "items": 75
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 176
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -4605,24 +4608,6 @@
   }
  ],
  "agenda": [
-  {
-   "d": "2026-12-29",
-   "j": "ipo",
-   "k": "VINS",
-   "p": "Jadwal mundur: distribusi saham menjadi 28 Desember dan pencatatan di BEI 29 Desember 2026.",
-   "id": "9e4c049c67b7",
-   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaHpNWWZuV0tITmpoSEE0em9rUGpSN29OYkZLdjFwVjhqRjFwRG1ZY00xZFpwWmMzR1JiS21fWWpqV2hkYUdUaUlockEwLU5qUGZnamRDU2RGOTR3SUhVMGktcFEySGZVM1VaWDh1c1BVMkgwOUxfaW1xWG1MRkppS3VXVzUxX2VDSVRIM3ROV0djd3lsZ2hlTjFMQWtIRU83TEFDVWxfd2xmQnJkOGo5ctIBqgFBVV95cUxOUE1Xc2JuQTlTcEY2S2Y1YUpCQ1lZT1RwVWxVODlRRUZ1SU5zVlhVbzN3RXZGNzVnUUpYcllNaVh5a0NoQUJRVzJiYi11NzFZM2NZUXFuUGpXSlBKeHlxWkxnYzhEWlVXYTJhVmtnaE4yblpNek5CWDJadERna3h5dFpZTjM2Xzk3TDh5X3JRZzNEV1dGTkFHTXlhV0R5X240TXNqR3RMdklzdw?oc=5",
-   "n": "Victoria Insurance (VINS) Ubah Skema Private Placement, Harga Pelaksanaan Turun"
-  },
-  {
-   "d": "2026-12-29",
-   "j": "split",
-   "k": "PKPK",
-   "id": "1f3295ffdd0e",
-   "u": "https://www.idxchannel.com/market-news/paragon-karya-pkpk-stock-split-110-harga-baru-berlaku-hari-ini",
-   "n": "Perdagangan dengan nominal saham baru Rp20 dimulai",
-   "ai": 1
-  },
   {
    "d": "2026-12-30",
    "j": "cum",
