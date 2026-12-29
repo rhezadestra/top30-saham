@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T10:47:51+07:00",
+ "updated": "2026-12-29T10:53:51+07:00",
  "window": {
-  "start": "2026-12-28T10:47:51+07:00",
-  "end": "2026-12-29T10:47:51+07:00",
+  "start": "2026-12-28T10:53:51+07:00",
+  "end": "2026-12-29T10:53:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 182
+   "items": 150,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,7 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 112
+   "items": 113
   },
   "Investor.id": {
    "via": "google",
@@ -1242,32 +1245,6 @@
    ]
   },
   {
-   "id": "b1b7fe93eab3",
-   "title": "Trump Sebut Musuh Paling Berbahaya AS, Bukan China-Rusia Tapi The Fed",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Presiden Trump menyebut Federal Reserve sebagai \"musuh paling berbahaya\" bagi AS, mendesak penurunan suku bunga untuk mendukung ekonomi yang tertekan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-28T10:53:00+07:00",
-     "url": "https://www.idxchannel.com/news/trump-sebut-the-fed-musuh-terbesar-as-lebih-bahaya-dari-china-dan-rusia",
-     "title": "Trump Sebut The Fed Musuh Terbesar AS, Lebih Bahaya dari China dan Rusia"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T19:40:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228162209-17-797814/trump-sebut-musuh-paling-berbahaya-as-bukan-china-rusia-tapi-the-fed",
-     "title": "Trump Sebut Musuh Paling Berbahaya AS, Bukan China-Rusia Tapi The Fed"
-    }
-   ],
-   "w": 2.95,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "8f41a54cce86",
    "title": "OJK Beri Izin Usaha 2 Reasuransi Syariah jelang Tutup Tahun",
    "category": "Regulasi",
@@ -1304,9 +1281,15 @@
      "time": "2026-12-29T08:40:06+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTkl0QUpWV1E2RExZVkdzTUZEWlBDSUVMcXh2eDNNQzZQcEtaRDFwYkUwS1c2cGtoX0F5NVlqUkxBOHdLeXBsOXJTMnl3TXdOOEYzZlFwWEg3OGJ1OFMxcW9oVG10NEN6c2R3ckxQcXdYQWREbjNUNlFqSWI0ajR5Z2dybWF1elRiLUdWemNCVThTcExsWXRoRVdRNzlCRmY3Z3IyYnNFemFLMFo1aUp0QUswR1JpZmI0aGh5al9SOGt2dEFq?oc=5",
      "title": "OJK Terbitkan Izin Dua Perusahaan Reasuransi Syariah Jelang Tutup Tahun"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T10:49:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMUtZXzJjN3FDdWxWamRRaDlWN08yY2x2djJHTzRqTmVrNDVJYjYtY3NVdWhkTW1nZEZ3Y1o2UUdWZW84eWJYWVpTVXR2ajdJNnpRUnp3RDQxakdZUXNIQTRjZ0c4dW01SEtyalV3TkNWYm0weXpmejB5VF9JaDVVTDZqQWRjNXZscFBId3VqeFVIblJZSUtEdU43SGtuek1SbVNDNzBuRFJQRnR5REE?oc=5",
+     "title": "OJK Terbitkan Izin Usaha Asuransi Central Asia Syariah"
     }
    ],
-   "w": 2.84,
+   "w": 2.96,
    "why": [
     "m:3"
    ]
@@ -2163,6 +2146,24 @@
      "time": "2026-12-28T19:47:38+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUHE0bWtIc2VyZFBPdDg2V3BSMlFveVh1ZjRqNWpoYW9aaVZLRGo0ejkxNjlxTmZxODhtcnJ1R1l2eUhEZG0wb2lvLUVKLWNXVVdQVTBia0QtOHNvWTk0M183bXV0akFXU3h1TG1ZQ0stVjNXdF9TN2N6dkZNMTFEWVpZaEpQeGtoQnpSckl0NEtmYmVZaUtncTRSeDhDNGJoRGNFR1NNN21TWi1xLXQ00gGoAUFVX3lxTE0wZ0VJdS1uZ0o2b3hfTmhmeFdOaG90ZlhJeVZFYkJUd3JKRjRoUGxNSmhKNUJYX29SemZ2aEwzX0xQT2NZOVNwSlVPRFJfT0xuZFhtOVE1WFRKZS04MTBIb0JUY3gyVGxwN1EydlZmTG80Wjk4SlFJWnRWNXZRRi1VNE5MbHpLNG9ucEVzVlpwZFlXQUNoYjlSTnMwV3V0UVhQZmRGZE0teA?oc=5",
      "title": "Kerentanan Cadangan Devisa RI Meningkat, Rasio Kecukupan Impor Terus Menurun"
+    }
+   ],
+   "w": 1.4,
+   "why": []
+  },
+  {
+   "id": "09dbde3a951b",
+   "title": "Trump Sebut Musuh Paling Berbahaya AS, Bukan China-Rusia Tapi The Fed",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Presiden Trump menyebut Federal Reserve sebagai \"musuh paling berbahaya\" bagi AS, mendesak penurunan suku bunga untuk mendukung ekonomi yang tertekan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-28T19:40:00+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261228162209-17-797814/trump-sebut-musuh-paling-berbahaya-as-bukan-china-rusia-tapi-the-fed",
+     "title": "Trump Sebut Musuh Paling Berbahaya AS, Bukan China-Rusia Tapi The Fed"
     }
    ],
    "w": 1.4,
