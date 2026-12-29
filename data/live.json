@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T15:33:44+07:00",
+ "updated": "2026-12-29T15:36:44+07:00",
  "window": {
-  "start": "2026-12-28T15:33:44+07:00",
-  "end": "2026-12-29T15:33:44+07:00",
+  "start": "2026-12-28T15:36:44+07:00",
+  "end": "2026-12-29T15:36:44+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,19 +41,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 198
+   "items": 197
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 74
+   "items": 75
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 47,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 108
+   "items": 110
   },
   "Investor.id": {
    "via": "google",
@@ -2240,6 +2243,32 @@
    ]
   },
   {
+   "id": "72216721062c",
+   "title": "OJK Perluas Pilihan Produk Investasi di Bank, Saham dan Komoditas Masuk",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK terbitkan aturan baru untuk perbankan, memperluas penawaran produk investasi terstruktur. Ini mendukung inovasi dan pelindungan konsumen di pasar keuangan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-29T13:40:34+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261229132642-17-798098/aturan-baru-ojk-bank-bisa-jual-produk-terstruktur-saham-komoditas",
+     "title": "Aturan Baru OJK, Bank Bisa Jual Produk Terstruktur Saham-Komoditas"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T15:25:39+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ2FzWFk2eEZNdlRJNUFSNjdNdGVjUmo0Sk9mdnpmVUozcWpyeEl1cHp5MTlfZEhudTlzS193dE9tUnFfTml3MGJuVVVIZ2VWTElDQ29YRVZqQzVHNldONGZDd2ZZaUYxbnVyR0o0TkxBamZCbmhWSzlVZ3lHUnRBOVAwQ2lCdDRhb3ZVOHlZcjFRNTRtbEFPTVhCRm5vTmF4TEpsSEJ6d3dmZWg1bjZ2cVItZUlwOTRJRmwxZHNOTVBIdw?oc=5",
+     "title": "OJK Perluas Pilihan Produk Investasi di Bank, Saham dan Komoditas Masuk"
+    }
+   ],
+   "w": 1.15,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
    "id": "64fef5c54189",
    "title": "Beli Rumah Bisa KPR Cicilan 40 Tahun, Bos BTN: Ini Diminati Gen-Z",
    "category": "Kinerja",
@@ -2293,24 +2322,6 @@
      "time": "2026-12-29T14:10:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131850/ojk-beber-langkah-perkuat-pertahanan-siber-industri-keuangan",
      "title": "OJK Beber Langkah Perkuat Pertahanan Siber Industri Keuangan"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "72216721062c",
-   "title": "Aturan Baru OJK, Bank Bisa Jual Produk Terstruktur Saham-Komoditas",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK terbitkan aturan baru untuk perbankan, memperluas penawaran produk investasi terstruktur. Ini mendukung inovasi dan pelindungan konsumen di pasar keuangan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-29T13:40:34+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261229132642-17-798098/aturan-baru-ojk-bank-bisa-jual-produk-terstruktur-saham-komoditas",
-     "title": "Aturan Baru OJK, Bank Bisa Jual Produk Terstruktur Saham-Komoditas"
     }
    ],
    "w": 1.1,
@@ -3742,6 +3753,26 @@
    "why": []
   },
   {
+   "id": "2024855b45e4",
+   "title": "Update Toba Pulp Lestari (INRU) dan Sulitnya Akses Pubex",
+   "category": "Kinerja",
+   "tickers": [
+    "INRU"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T15:32:12+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTVUtQjY1NEdHREV5NWZ0UHhybWZ1ZzVjSjRHNUhwZDRiRmNHaGQ5Wm1nMHphbkpuN0w4VTRyODltVC1ieUg5N2c0eUthcUN5UDBHcUh6bnFSSTBIRkV3NHl1UWVES2w0LVhFbGYzS1RseDBsYzcyc2FJaDRYbjk0TlNnWGZvODB5dlp4bjFMNExhc0czWFBJZjhnS2N3S1M3aW82MjZMdnpDZw?oc=5",
+     "title": "Update Toba Pulp Lestari (INRU) dan Sulitnya Akses Pubex"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
    "id": "c8cdbf02beb1",
    "title": "Saham Pendulang Cuan di Pengujung 2026",
    "category": "Industri",
@@ -4586,42 +4617,6 @@
      "time": "2026-12-28T15:37:09+07:00",
      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE85WjR5ZVdVQnZ1elduWGdIQ2UteUpmaE5zbWNKM0FFamQzaTdDX1Rkdy0wLXpXelBXRXJwM05JU19NOUpHdzdsV1lUUnExRDFwNDRYZDRfVFpVNXNzYk13WHhpVVptdHZo?oc=5",
      "title": "Tokenisasi Real World Asset (RWA), Pintu Baru Pasar Modal"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "02b93c4caf7b",
-   "title": "Bank Batasi Transaksi di Libur Nataru 2026, Transfer Maksimal Segini",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Perbankan menyesuaikan batas transaksi selama libur Natal 2026 dan Tahun Baru 2027 untuk mencegah risiko. OJK dan BI mengimbau peningkatan keamanan siber.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T15:35:33+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228142933-17-797746/bank-batasi-transaksi-di-libur-nataru-2026-transfer-maksimal-segini",
-     "title": "Bank Batasi Transaksi di Libur Nataru 2026, Transfer Maksimal Segini"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "cb53fe4aaa75",
-   "title": "Tax Ratio Indonesia Merosot dalam 14 Tahun Terakhir, AMRO Ungkap Penyebabnya",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T15:34:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa1RjZ1lmdTNOLUJHMnJrS18xbVBRSVlmcU1janY3cWJuMkFxa1dmb21FMDZOeVBKUDZaSlRXVEY3cmhQTUt3SXZuWUdzenY4MWlxRWVaVkhDUUZLcWRQOTJxTWt0eGktOGF0bEk3NEh6eUw4QnNDa2xXWTlCMmVISC1pdEg1NFpHMXpBRG52X05VY3ZMTlQ0aVlpZHVLcUxZRkxaZHVzZkpxVDRQTzA40gGoAUFVX3lxTE1JQVhySUEteGFOQmdTQWJNSzlDOU5lTE1aWE9NQWIySUo2TGFLQVBfTVJXMDBfRHJrQW1Id1Jib04xVUJlWG80NkY1VUZuaFFqUjBZSUVJc0tTaEZOQmJxRTdVTWhLR1FJMFAteXdwbDVfWFkyeWpJcG9pQzdKVDRpU19VdmNKbzUtN0JLaXBUaG9WTkpkT3AyRzg2T1dHVXpiR2tpSkQxVA?oc=5",
-     "title": "Tax Ratio Indonesia Merosot dalam 14 Tahun Terakhir, AMRO Ungkap Penyebabnya"
     }
    ],
    "w": 0.0,
