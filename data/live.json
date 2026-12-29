@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T10:08:01+07:00",
+ "updated": "2026-12-29T10:11:02+07:00",
  "window": {
-  "start": "2026-12-28T10:08:01+07:00",
-  "end": "2026-12-29T10:08:01+07:00",
+  "start": "2026-12-28T10:11:02+07:00",
+  "end": "2026-12-29T10:11:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 197
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,11 +61,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 169
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 98
+   "items": 99
   },
   "Mikirduit": {
    "via": "rss",
@@ -1237,44 +1241,6 @@
    ]
   },
   {
-   "id": "a0491b55d15b",
-   "title": "Jelang Tutup Tahun 2026, Ada 5 Perusahaan Antre IPO di BEI",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Bursa Efek Indonesia (BEI) merilis ada lima calon perusahaan tercatat (emiten) yang sudah masuk ke dalam pipeline mereka untuk melantai di bursa.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T10:10:25+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228091008-17-797605/5-calon-emiten-siap-ipo-di-bei-ada-2-perusahaan-besar",
-     "title": "5 Calon Emiten Siap IPO di BEI, Ada 2 Perusahaan Besar"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-28T15:18:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTzlsOTVnQ3BIOWM3MGRkZHpuZXVpN2lIT1U3dUEwT0xXMnN5VGluQmZHZE5Hb0pQYzVtSDVJWENMUlV3d1NETFZwbE44dlZSTHlDUTNjd3luTEJnVjF2Wl82S2tUc0J3dXlLOEUtd1M5V3F0YTNTdnBZVDBSWUhFR05ELVQzZkFjTGMxWE5oSnRtcmdxRGVMSGdIWVFzZGJuaGRxSEVfUEhaaEk?oc=5",
-     "title": "Jelang Tutup Tahun 2026, Ada 5 Perusahaan Antre IPO di BEI"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T06:48:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbU5NUzM4aTlwRUFlNzNGXzlzdGNkQV92Q2Q1d201ZXRQWmFVXzQ3b1ZjcUhMTmNjMWVDaTdOdUFjNWwtMHQzeXhiaGRjZjlQTk9JSlhnWmR6X2VLZ19WdDJxUm5LakR3bkRhQmNfcGJENFM2RmdKWF9iR0dtSmRlbWxDbzdvTEFKMWh5VHRqVE5DbE83Rm05M2NuQ2wxRnZMekRlVXdMMmjSAaABQVVfeXFMTVBzSXk2YzFSamxjanE0cXdWZlBzblpYZF9wSllINjRoc2JsMjJfRDBhaURMejU2T25qQjVQcUZFbTlDMkR6MDU3d0ZtS0dKcjNUV19GN2dGVjhsWUlfU2RMSEF0UF9FTjFvNXVXeTNaUDB3NDdUOXB3OTVYZmcySXV3X1dDNThFZzYtS2s1VUc1WlNGSkVMOFhodkNNUU5ndA?oc=5",
-     "title": "​5 Perusahaan Antre IPO Saham di BEI Jelang 2027, Ini Bocoran Resmi BEI!"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T08:03:04+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNa1hKSTgwY1JLNE1JZHo3ekJDZlU4RW5YcWZtcTlnTVdaMGl2NFV1Z2UwNG4zZzhxLUdIbVN1RWFtYnBlSkVjVjJtcTYxNVgxV2NmVHBNRGVCNmZteGkzLUtzRURVaUN6NnBoUWVLTG4zVVoteHBqY1I4N2Z0dWZiZXFFbXNsUQ?oc=5",
-     "title": "Lima Perusahaan Masuk Daftar Antre IPO di BEI"
-    }
-   ],
-   "w": 2.7,
-   "why": [
-    "m:3"
-   ]
-  },
-  {
    "id": "dddec3bcef06",
    "title": "Daya Beli Menjadi Tantangan AMRT di Tahun Depan",
    "category": "Kinerja",
@@ -1326,6 +1292,28 @@
    "w": 2.65,
    "why": [
     "m:2"
+   ]
+  },
+  {
+   "id": "26ff541d519f",
+   "title": "Victoria Care (VICI) Jajaki Akuisisi Secret Garden",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "VICI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T10:03:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPNk1sOWxHZTdCWEUwYjU0ZjZRN1AtRnhyM2pYZmk0MExhUzlrSldZNUlZLW5YVEllXzNtZmMweWlQc0h3bzJHMFotYWsyaUxwdk9yRk1DaHQ0c1JnYjZEeHJEMFFkc0ZGN1c5VnZnOXRQeGUwbHA2WnlPOW1jSWc5VERjSUdmS2FhRlE?oc=5",
+     "title": "Victoria Care (VICI) Jajaki Akuisisi Secret Garden"
+    }
+   ],
+   "w": 2.6,
+   "why": [
+    "a:berat"
    ]
   },
   {
@@ -2116,6 +2104,38 @@
     }
    ],
    "w": 1.45,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
+   "id": "0ca969f21b5e",
+   "title": "Jelang Tutup Tahun 2026, Ada 5 Perusahaan Antre IPO di BEI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-28T15:18:57+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTzlsOTVnQ3BIOWM3MGRkZHpuZXVpN2lIT1U3dUEwT0xXMnN5VGluQmZHZE5Hb0pQYzVtSDVJWENMUlV3d1NETFZwbE44dlZSTHlDUTNjd3luTEJnVjF2Wl82S2tUc0J3dXlLOEUtd1M5V3F0YTNTdnBZVDBSWUhFR05ELVQzZkFjTGMxWE5oSnRtcmdxRGVMSGdIWVFzZGJuaGRxSEVfUEhaaEk?oc=5",
+     "title": "Jelang Tutup Tahun 2026, Ada 5 Perusahaan Antre IPO di BEI"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T06:48:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbU5NUzM4aTlwRUFlNzNGXzlzdGNkQV92Q2Q1d201ZXRQWmFVXzQ3b1ZjcUhMTmNjMWVDaTdOdUFjNWwtMHQzeXhiaGRjZjlQTk9JSlhnWmR6X2VLZ19WdDJxUm5LakR3bkRhQmNfcGJENFM2RmdKWF9iR0dtSmRlbWxDbzdvTEFKMWh5VHRqVE5DbE83Rm05M2NuQ2wxRnZMekRlVXdMMmjSAaABQVVfeXFMTVBzSXk2YzFSamxjanE0cXdWZlBzblpYZF9wSllINjRoc2JsMjJfRDBhaURMejU2T25qQjVQcUZFbTlDMkR6MDU3d0ZtS0dKcjNUV19GN2dGVjhsWUlfU2RMSEF0UF9FTjFvNXVXeTNaUDB3NDdUOXB3OTVYZmcySXV3X1dDNThFZzYtS2s1VUc1WlNGSkVMOFhodkNNUU5ndA?oc=5",
+     "title": "​5 Perusahaan Antre IPO Saham di BEI Jelang 2027, Ini Bocoran Resmi BEI!"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T08:03:04+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNa1hKSTgwY1JLNE1JZHo3ekJDZlU4RW5YcWZtcTlnTVdaMGl2NFV1Z2UwNG4zZzhxLUdIbVN1RWFtYnBlSkVjVjJtcTYxNVgxV2NmVHBNRGVCNmZteGkzLUtzRURVaUN6NnBoUWVLTG4zVVoteHBqY1I4N2Z0dWZiZXFFbXNsUQ?oc=5",
+     "title": "Lima Perusahaan Masuk Daftar Antre IPO di BEI"
+    }
+   ],
+   "w": 1.41,
    "why": [
     "m:2"
    ]
@@ -4578,26 +4598,6 @@
      "time": "2026-12-28T11:33:58+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131734/jelang-tahun-baru-pasar-obligasi-kurang-seru",
      "title": "Jelang Tahun Baru, Pasar Obligasi Kurang Seru"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "f7d8f5aaaba7",
-   "title": "Sambil Berwisata, Cek Komoditas Pangan Murah Food Station di Pantai Ancol",
-   "category": "Kinerja",
-   "tickers": [
-    "PJAA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-28T10:08:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOLWVVQ1YxYlRLU1BXYnVSUWtEY2xjcUhRRTd3RzVLeFVQNW0ybnRpSDUzbjBCbVpRTWFQMFpfOFVIUHBLcG8yQ2F3ZUdCV0ZOWVhvdWZNdFlZUXNtRkcyR0hqVklqWm5rZlBacWtSMWt2NjFRaWJEN3U1M1Awai16LUZmRVVyV055cHZ4andiTGdEVTB5a3Mybzhnc1pYU01DUWYzaUVpMmRXbDZM?oc=5",
-     "title": "Sambil Berwisata, Cek Komoditas Pangan Murah Food Station di Pantai Ancol"
     }
    ],
    "w": 0.0,
