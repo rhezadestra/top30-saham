@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T11:02:50+07:00",
+ "updated": "2026-12-29T11:05:50+07:00",
  "window": {
-  "start": "2026-12-28T11:02:50+07:00",
-  "end": "2026-12-29T11:02:50+07:00",
+  "start": "2026-12-28T11:05:50+07:00",
+  "end": "2026-12-29T11:05:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 184
+   "items": 186
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 113
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 168
+   "items": 166,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2624,42 +2631,6 @@
    "why": []
   },
   {
-   "id": "2b7d44248f08",
-   "title": "BEI Selidiki Transaksi Saham 4 Emiten di 2026, Begini Hasilnya",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Bursa Efek Indonesia memeriksa transaksi empat emiten pada 2026, menemukan indikasi pelanggaran dan mengenakan sanksi total Rp1,22 miliar kepada sekuritas.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-28T11:05:06+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261228095604-17-797624/bei-selidiki-transaksi-saham-4-emiten-di-2026-begini-hasilnya",
-     "title": "BEI Selidiki Transaksi Saham 4 Emiten di 2026, Begini Hasilnya"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "78cbf9d03aa6",
-   "title": "OJK Restui Spin Off Unit Usaha Syariah Asuransi Jiwa Generali",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-28T11:04:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMlpfNHZIVno5aUF0alZpdi1CLTlRcDJONTVPSUhOckZXNHBXWmowR1ZDZEpPbHhPaF85RjZaWTcxa1hTOWhhdWc3QUgyMEJyTFAyVGRVaFplUjdzdGlfdzlPZmUxUWZ6U0hBVnhmRHRkVUs1dDBEUDNsZl9pYzhITldHR0JkeUtiWDdFekhyNGY5emtjOUJtSTFrRmnSAZYBQVVfeXFMUElZVXk1ODFybTY1Ym5WVmF6RlRfQ1haT3V4VlA0bEJ0RldDOUsteGFXMDduQkM0Wk1zV1B2OFhfZG1tV0dtOHJBakhwcWRpVDF2VEhlaGE2QkJmSDVHajJySUxtMnhLaWFXRmNIQk8zTkQxbE5jeElHMG5hWWcycHhMMXZWZlFzTm9LeElSZFlmclJTN2dR?oc=5",
-     "title": "OJK Restui Spin Off Unit Usaha Syariah Asuransi Jiwa Generali"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
    "id": "0fb0ae2b0002",
    "title": "QNB Indonesia Minta Pemegang Saham Warkat Konversi ke Scripless, Ini Batas Waktunya",
    "category": "Kinerja",
@@ -2914,38 +2885,6 @@
    ],
    "w": 0.7,
    "why": []
-  },
-  {
-   "id": "a10d2e85544f",
-   "title": "KRL Berlakukan Tarif Rp1 pada Tahun Baru, Siapkan 28 Perjalanan Tambahan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "KRL Berlakukan Tarif Rp1 pada Tahun Baru, Siapkan 28 Perjalanan Tambahan. Foto: iNews Media Group.",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-28T11:05:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMk55Q2pzUUVLRjV1SzB0XzMzeVdjalVTbXJQeGJRT3Bvdm5wZDZCTzEwRHJFc1pRZ3R6M1hqTHR6UjJYZlFvN3JILXpoeTJYNXliYmZBNVBuQkVOQnMweGtWbGg4bFItaTVLZVdoYl9ydGEwazlwUk9oTVplMEdDc1g2M1JRZEJIVUhCZXVaVEZkemlEV0lJYWNRTjNwdWFsdTBiM0xGdW1RN1pBdW42REh6T3lmN1dvcnhydGNaejRVZi13OWc?oc=5",
-     "title": "KAI Berlakukan Tarif KRL Jabodetabek & LRT Jabodebek Rp1 saat Tahun Baru 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-28T17:17:00+07:00",
-     "url": "https://www.idxchannel.com/economics/rayakan-tahun-baru-lrt-jabodebek-hadirkan-tarif-spesial-rp1",
-     "title": "Rayakan Tahun Baru, LRT Jabodebek Hadirkan Tarif Spesial Rp1"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-28T20:06:00+07:00",
-     "url": "https://www.idxchannel.com/news/krl-berlakukan-tarif-rp1-pada-tahun-baru-siapkan-28-perjalanan-tambahan",
-     "title": "KRL Berlakukan Tarif Rp1 pada Tahun Baru, Siapkan 28 Perjalanan Tambahan"
-    }
-   ],
-   "w": 0.61,
-   "why": [
-    "m:2"
-   ]
   },
   {
    "id": "3023fa65f840",
@@ -3938,6 +3877,24 @@
    "why": []
   },
   {
+   "id": "4d688a475531",
+   "title": "KRL Berlakukan Tarif Rp1 pada Tahun Baru, Siapkan 28 Perjalanan Tambahan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "KRL Berlakukan Tarif Rp1 pada Tahun Baru, Siapkan 28 Perjalanan Tambahan. Foto: iNews Media Group.",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-28T20:06:00+07:00",
+     "url": "https://www.idxchannel.com/news/krl-berlakukan-tarif-rp1-pada-tahun-baru-siapkan-28-perjalanan-tambahan",
+     "title": "KRL Berlakukan Tarif Rp1 pada Tahun Baru, Siapkan 28 Perjalanan Tambahan"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
    "id": "07474332abfd",
    "title": "Kaleidoskop 2026: Saat Inflasi Paksa The Fed Kerek Suku Bunga",
    "category": "Global",
@@ -4044,6 +4001,24 @@
      "time": "2026-12-28T18:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131778/indef-soroti-kredit-macet-pinjol-kian-mengintai-pembiayaan-ri",
      "title": "INDEF Soroti Kredit Macet Pinjol Kian Mengintai Pembiayaan RI"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "5054f808edc3",
+   "title": "Rayakan Tahun Baru, LRT Jabodebek Hadirkan Tarif Spesial Rp1",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Rayakan Tahun Baru, LRT Jabodebek Hadirkan Tarif Spesial Rp1 (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-28T17:17:00+07:00",
+     "url": "https://www.idxchannel.com/economics/rayakan-tahun-baru-lrt-jabodebek-hadirkan-tarif-spesial-rp1",
+     "title": "Rayakan Tahun Baru, LRT Jabodebek Hadirkan Tarif Spesial Rp1"
     }
    ],
    "w": 0.0,
