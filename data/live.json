@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-29T22:00:34+07:00",
+ "updated": "2026-12-29T22:09:02+07:00",
  "window": {
-  "start": "2026-12-28T22:00:34+07:00",
-  "end": "2026-12-29T22:00:34+07:00",
+  "start": "2026-12-28T22:09:02+07:00",
+  "end": "2026-12-29T22:09:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -40,40 +40,27 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 174
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 80
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 49,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 111
   },
   "Investor.id": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 176
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -458,9 +445,15 @@
      "time": "2026-12-29T18:45:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQejV0eTN1azBRUVV5emxqajV3QjQ2Z1R0Uy1PVTBOR1RpOURBUTUwcUZ4V25KcUJxRjJWNkM1Q2hVUGRaOWlsX3kzU0V4b25GdkFGOTNCZnJjd0o0ZUFwMjkxMjdQVl9ja1Jmc0JwdVZKOWZ4X0xhTlZwVlpvd0lpV2hRTHRkM3NfSTlmWlVaaFdjSENHNWpYSlpIVF9QT3N4cDl4c0F0YVdnaUHSAaMBQVVfeXFMTmk2aDZhVEFOMlo0N1pfbGFyc1pUOUhleF94QWswb3ZhRV9Pd2ZLZzZmODFtMnFlZXJkQ1haNGxYbUJJNG10WTJpN0VnZGx1M3hST0hJaTZsMm82eEppZU90c3ZTM3J0d0t2Yjd2cW5jMlJ0Z0NkZ0NJTDlDdTl0Y2kzVms3QTRfTlJJa3ZKQTBEbE1iQ2EtcU15b192TEJ3RU1Cdw?oc=5",
      "title": "Aturan PNBP Tambahan Perusahaan Tambang, Ini Emiten yang Bakal Terdampak"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T21:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSWh5LUFmeXhNRjRqa3hoOWlTR093aWJYVGpVaFlEOE9rbUUzb3ROUEZvOGtVeHNNMHBSQXM1WGZtd2lLNDh5bnNDVEpTYVAzZnVRLUNndWJEcm9BblFVWXdMTTZLQnNBcG1Od2h2SjU2RWpUYjYyTm1aMmVYcWNyU25Wb3UyR3EyNEhaeGR6ejRTbHQzRU5NUGt2OWFKcG5WbjhOS21Wc1QtT3c1b25TSFp2MFduYkUzTy1jbG5kdFlZQQ?oc=5",
+     "title": "Aturan Top Up PNBP Tambang, Asosiasi Was-Was Arus Kas Perusahaan Tertekan"
     }
    ],
-   "w": 7.09,
+   "w": 7.16,
    "why": [
     "m:4"
    ]
@@ -876,6 +869,45 @@
    ]
   },
   {
+   "id": "f888baae74ca",
+   "title": "Kaleidoskop 2026: Perang Iran Kerek Harga BBM, Subsidi Membengkak, Inflasi Melonjak",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Kilang minyak di Asia berupaya mendapat perlindungan lebih baik dalam perjanjian pasokan jangka panjang dengan produsen asal Timur Tengah untuk 2027.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T08:30:32+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZWROb0RQRWl6VDhsbWhralR2VGJlb09RNGFNTWlFU1RvOGhvUEtvX1lUZzFqZEtXVE1MbEpvM0JZNV9CX2paTXlXRDd4WldURDBTUHdjTmNfUk1JMHFCSllPeG5xNzdrY1pXTHR4ZDJWTTIzSHpRYzUyWjJFLXQ1eUtGOXhtaVNWcGUyYnh6SnZWM01CWFBvWTc4b1dDbXJMMTFTaFM0TG9sc01vMnZNLVQ2cjA?oc=5",
+     "title": "Kaleidoskop 2026: Perang Iran Kerek Harga BBM, Subsidi Membengkak, Inflasi Melonjak"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T10:14:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2X1NsZVYwS01HSWRLbTZBTkhaWWF6eGtrOVh5RGsteVFMNHF6TE9tYjRNbTczOUQyUDFGanlrOG5QZDdKRk1QX2luVHphSkZoX1FUM2dVS3FDVEJhY21HWW0ya1M0Uy1HNXc?oc=5",
+     "title": "Lonjakan Harga Energi Bisa Kerek Inflasi"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-29T11:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131822/perang-iran-guncang-minyak-nego-kontrak-2027-kilang-asia-alot",
+     "title": "Perang Iran Guncang Minyak, Nego Kontrak 2027 Kilang Asia Alot"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T21:24:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRzQwU1dzQUZERXk4djB0ZG9sUHBtREdnZjJDcFBmb0hacEEyTWtGUUY3Nm5lZ2lkZGsxMzZaMTlmbF9HWk9DWTZydXBSVkMtWjh4LW02NnZwaS1MdzZmLXFjQTRHRGZOWlJFOVRMNUl0eVZhUDlhQXZxUGJiS2pDNDVCc3JDTXFHajhwVGU0ak9NWHBRY2V1S01KRFJEdWd5QTM00gGcAUFVX3lxTE9YNXd1TmJ2SWc1dWEwSExWM1p6SGRjM3FsVmVkSjJIVXBibDlJd0JKRWFXNm1CLWdWMHlaenNuVzJRa0d4dU1QTTRWcDRSc1pMeng1VTRBUmZoTDc2NmdrdmlFZ1Q4QnFPMWwtY2daTGN1eGNyYzR3VDZjcWZjbnFUWW1QM1h1Y1lHVjlCWFdrd3dKYVVhWmxoa0lFNw?oc=5",
+     "title": "Bareskrim Tetapkan 10 Tersangka Penyalahgunaan BBM Subsidi di Bali"
+    }
+   ],
+   "w": 4.2,
+   "why": [
+    "b:perang",
+    "m:2"
+   ]
+  },
+  {
    "id": "26ff541d519f",
    "title": "Victoria Care Indonesia (VICI) Menjajaki Akuisisi Merek Baru",
    "category": "Aksi korporasi",
@@ -931,39 +963,6 @@
    "why": [
     "m:2",
     "u:besar"
-   ]
-  },
-  {
-   "id": "f888baae74ca",
-   "title": "Kaleidoskop 2026: Perang Iran Kerek Harga BBM, Subsidi Membengkak, Inflasi Melonjak",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Kilang minyak di Asia berupaya mendapat perlindungan lebih baik dalam perjanjian pasokan jangka panjang dengan produsen asal Timur Tengah untuk 2027.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T08:30:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZWROb0RQRWl6VDhsbWhralR2VGJlb09RNGFNTWlFU1RvOGhvUEtvX1lUZzFqZEtXVE1MbEpvM0JZNV9CX2paTXlXRDd4WldURDBTUHdjTmNfUk1JMHFCSllPeG5xNzdrY1pXTHR4ZDJWTTIzSHpRYzUyWjJFLXQ1eUtGOXhtaVNWcGUyYnh6SnZWM01CWFBvWTc4b1dDbXJMMTFTaFM0TG9sc01vMnZNLVQ2cjA?oc=5",
-     "title": "Kaleidoskop 2026: Perang Iran Kerek Harga BBM, Subsidi Membengkak, Inflasi Melonjak"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T10:14:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2X1NsZVYwS01HSWRLbTZBTkhaWWF6eGtrOVh5RGsteVFMNHF6TE9tYjRNbTczOUQyUDFGanlrOG5QZDdKRk1QX2luVHphSkZoX1FUM2dVS3FDVEJhY21HWW0ya1M0Uy1HNXc?oc=5",
-     "title": "Lonjakan Harga Energi Bisa Kerek Inflasi"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-29T11:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131822/perang-iran-guncang-minyak-nego-kontrak-2027-kilang-asia-alot",
-     "title": "Perang Iran Guncang Minyak, Nego Kontrak 2027 Kilang Asia Alot"
-    }
-   ],
-   "w": 4.01,
-   "why": [
-    "b:perang",
-    "m:2"
    ]
   },
   {
