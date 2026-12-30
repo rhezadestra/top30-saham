@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T19:39:03+07:00",
+ "updated": "2026-12-30T19:42:02+07:00",
  "window": {
-  "start": "2026-12-29T19:39:03+07:00",
-  "end": "2026-12-30T19:39:03+07:00",
+  "start": "2026-12-29T19:42:02+07:00",
+  "end": "2026-12-30T19:42:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 182
+   "items": 146,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,14 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 53,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 98
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 167
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -446,9 +446,15 @@
      "time": "2026-12-30T18:10:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTkhQbzJYbndqTGFRSjBsYXZYNXo4b1piaFlPWGJRWWhlMndOaG9JaERxM3BwX2d4RDRMNHBuOVNWNGdqZ3RQaE43OUYtWE9iZEp5TG9oTFlYZDY3S1d1Nm1mbUpSWlBDNEMzeFhqb01RUFpjTUd5NlJ5R0h2ZGdfVHBTUWR0TTRRQlhseUVfalRGYk9RVWtqQUEwNi11R2FPUzFtYUp4NXk?oc=5",
      "title": "Prajogo Pangestu Akuisisi Saham Thai Oil di TPIA Senilai Rp 16,6 Triliun"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T19:32:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUlNoV3MzVlhiYmwwMkFiNnQ3cUFFWHQ0SHo1czEwRGlUcHdubTg4MHVxR2VTWDBwT00tQ09mN05GVHdUcGVna1ByRkhKOF96Tk5JclhZYmZwc1pHSXREX0h2RFJtUjVzdHdudjBobEZXZlZVRkNXQnkyc3NNNEFrdjIxTGVxVkdKV0FWbnlxTmZzeF9iWkxDdXhlMVJsVnlQcEJ3blRNdEtDMDkyYWJJOVFqVkxIYXot0gGwAUFVX3lxTFBiR1h2Q2xWQjhpanhpRUFjVmhJRGRIdjI4NUdSa0lla1hOaUVxNXBOaUlYVkkzeWFjcEt0YjJ5RU1wUXlpc1FYRE8zNlhLVUJybkgtcVNiZ0RudVpWc1B0U3ZPRjRGek9laFJUYlhsSm93R0s1bVpuOFNXVjNqdkcxQTBRWUp4ekVzclRpTTdhemFPSGQ3bERPRmpGbjhUelVNcjA5SmVHQzI5SFItcmx6?oc=5",
+     "title": "Bermodal Kredit Bangkok Bank, Kepemilikan Prajogo Pangestu di Saham TPIA Jadi 20,03%"
     }
    ],
-   "w": 8.14,
+   "w": 8.26,
    "why": [
     "m:4",
     "a:berat",
