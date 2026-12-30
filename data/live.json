@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T17:28:33+07:00",
+ "updated": "2026-12-30T17:31:33+07:00",
  "window": {
-  "start": "2026-12-29T17:28:33+07:00",
-  "end": "2026-12-30T17:28:33+07:00",
+  "start": "2026-12-29T17:31:33+07:00",
+  "end": "2026-12-30T17:31:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 170
+   "items": 106,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 163
+   "items": 66,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -952,6 +958,35 @@
    ]
   },
   {
+   "id": "c08bcc095370",
+   "title": "Saham Grup Prajogo Pangestu Menggeliat, TPIA Pimpin Reli Melonjak 11,52%",
+   "category": "Kinerja",
+   "tickers": [
+    "TPIA"
+   ],
+   "summary": "Pengusaha Prajogo Pangestu menyelesaikan pembelian 12,97 miliar saham TPIA senilai US$900 juta atau setara Rp16,6 triliun.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T17:27:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdHVXdEE3NHdUd1c3ekw4YVF5OWFDbWppT2RzOERxQ2pNYmJRYXRPc2NXNGljUzVTajRtM3hEelAyMkVMSTFqbDNZRmNMc1ZleDEtWFpUNnp4ZWlub0hkenlTUDVtdThEV3NtSXF0WXhYUG94UjNfN2pBNjJUY2pQenpBRjNfbWNHWUlfdzRDQTU4QjNYblh0dDB5ZUktcERlQTVUejl0Rk9WUWN1dk9HS1JxV1pTcElPUU9j?oc=5",
+     "title": "Saham Grup Prajogo Pangestu Menggeliat, TPIA Pimpin Reli Melonjak 11,52%"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T17:28:15+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230172406-17-798527/prajogo-pangestu-resmi-beli-saham-tpia-senilai-rp166-triliun",
+     "title": "Prajogo Pangestu Resmi Beli Saham TPIA Senilai Rp16,6 Triliun"
+    }
+   ],
+   "w": 3.65,
+   "why": [
+    "m:2",
+    "u:besar"
+   ]
+  },
+  {
    "id": "43e56802c1a7",
    "title": "Ada Transaksi Jumbo Saham Chandra Asri (TPIA) di Pasar Nego Rp16,63 Triliun",
    "category": "Kinerja",
@@ -1043,46 +1078,6 @@
    ]
   },
   {
-   "id": "4b4f680941cf",
-   "title": "Hartadinata (HRTA) Kantongi Izin Nasional untuk Bisnis Gadai, GADAIKU Siap Ekspansi",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "HRTA"
-   ],
-   "summary": "PT Hartadinata Abadi Tbk (HRTA) siap memperluas bisnis pergadaian secara nasional setelah mengantongi persetujuan OJK. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T17:30:01+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPM0pxSE1IMXZWYnF2YWRQUVh6bjJhY285RERNT24tRTJJU0p6blM3bGdyQnJ4MDJfMVotRjJ0QUhSdU1VY3hpWmdzeXJIa1lrWkZURFY4Yk4tNUwtWWgyVGN5OUlyYm5WZjZ3UXhveVVic0hqbDJhMVA5X2pROWNiQVJYU2hGRFJUYkhFQWhuM3RJN2t2NFA2QktXcjNjM0RXX25JQkRmMzlmYkRnUUdUS1lUZkZWQdIBrwFBVV95cUxNWkFWQXhhU3FHdDVBNnl6MHJVNTJFeWN1Y0FiMnNuQzlreG9PcE9BeHVudUV2WnRrbjkxNmhjNnZZa0tXQVB2UVVmQm9TY3FEVkxic1QtdEhObTBsdkVCdkl5THNhd2FkazdjSV9nb0xLTHFTMHBYUDRyQWdtUndCdWl2UkVydmdMdEs2c1NWX3gzVnliLWI3N0l6Z2tVUGpQM2VJWXpBUWNXZ1JLZnJN?oc=5",
-     "title": "Hartadinata (HRTA) Kantongi Izin Nasional untuk Bisnis Gadai, GADAIKU Siap Ekspansi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T07:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/hartadinata-hrta-kantongi-izin-gadai-nasional-siap-ekspansi-ke-seluruh-indonesia",
-     "title": "Hartadinata (HRTA) Kantongi Izin Gadai Nasional, Siap Ekspansi ke Seluruh Indonesia"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T08:08:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOT3pCOUJrUHRjX21JVTJSVHc3M3Z5cnh4UTZ5cDlvaW1zZWRBN1puUzFvSzE2N0M3NEN4QWNsX0Z2c3NrbTgwYTdlVjdpaGFPNHo2Y2owQklLeXM4OEhpOThiVVEwV1Y4bGw4aV9wTzdFRXVzUGRVQmRBcFRqczlrR01mNlZKa2NGWXc?oc=5",
-     "title": "Kantongi Izin OJK, HRTA Ekspansi Bisnis Pegadaian"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T13:00:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2EzZjJYZlhDRDRXLUJfWVoydjN5YUI5dWFlWXdRRXdFSlFmODlmMTI1WWVfTU5tUUdjeWc1YW1xOXlSUnVFRkhMRXRYQm9FcjAzSFhieFpVS2VkSUFlWlRRcURhcE50VnFjRWxUYlNfM2xyVE92MkstQVdCd2QyVHlIUVdORU9WU1cySi1JY0lvYS1TNlgzR25uWDRreEVDb0laMHhDWFFSUQ?oc=5",
-     "title": "GADAIKU Kantongi Izin Nasional, HRTA Percepat Ekspansi Gadai Emas di 2027"
-    }
-   ],
-   "w": 3.5,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "aea2332e2d2b",
    "title": "Ekspansi ke Industri Batubara, MEJA Siap Gelar Rights Issue",
    "category": "Aksi korporasi",
@@ -1134,6 +1129,40 @@
     }
    ],
    "w": 3.45,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
+   "id": "e79141bd1e69",
+   "title": "Hartadinata (HRTA) Kantongi Izin Gadai Nasional, Siap Ekspansi ke Seluruh Indonesia",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "HRTA"
+   ],
+   "summary": "PT Hartadinata Abadi Tbk (HRTA) siap memperluas bisnis pergadaian secara nasional setelah mengantongi persetujuan OJK. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T07:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/hartadinata-hrta-kantongi-izin-gadai-nasional-siap-ekspansi-ke-seluruh-indonesia",
+     "title": "Hartadinata (HRTA) Kantongi Izin Gadai Nasional, Siap Ekspansi ke Seluruh Indonesia"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T08:08:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOT3pCOUJrUHRjX21JVTJSVHc3M3Z5cnh4UTZ5cDlvaW1zZWRBN1puUzFvSzE2N0M3NEN4QWNsX0Z2c3NrbTgwYTdlVjdpaGFPNHo2Y2owQklLeXM4OEhpOThiVVEwV1Y4bGw4aV9wTzdFRXVzUGRVQmRBcFRqczlrR01mNlZKa2NGWXc?oc=5",
+     "title": "Kantongi Izin OJK, HRTA Ekspansi Bisnis Pegadaian"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T13:00:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2EzZjJYZlhDRDRXLUJfWVoydjN5YUI5dWFlWXdRRXdFSlFmODlmMTI1WWVfTU5tUUdjeWc1YW1xOXlSUnVFRkhMRXRYQm9FcjAzSFhieFpVS2VkSUFlWlRRcURhcE50VnFjRWxUYlNfM2xyVE92MkstQVdCd2QyVHlIUVdORU9WU1cySi1JY0lvYS1TNlgzR25uWDRreEVDb0laMHhDWFFSUQ?oc=5",
+     "title": "GADAIKU Kantongi Izin Nasional, HRTA Percepat Ekspansi Gadai Emas di 2027"
+    }
+   ],
+   "w": 3.31,
    "why": [
     "m:2"
    ]
@@ -1346,34 +1375,6 @@
    ]
   },
   {
-   "id": "a34361f9ce15",
-   "title": "COIN Batal Akuisisi Saham Perusahaan Data Center",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "COIN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T17:30:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMDZhc3hJTlNuMnJ2QVNfZENkZGF5cjdNZ1RNa1RES3dtMURENVNDZ1J1Z2s5blVOakFidGNja1U4azlkUzBJMUVSOElydWNGbXZONjBBMTYwVGtneVplNzdVZ3JmSzdueHdKcFRibkx3VTJOalVvcXh6SDdxNlNkNE9xMExNdUdFc19XMVN4VzRpNTdRZDZ5Z3ozNzQtLU5XbkZVeUZsVEM4N0JsUmJEV0FId2hSUnBTZlJn0gGzAUFVX3lxTE5YdllSdGUxdnI3LUJjX1hpUnhvNFFySEVmTnhkU2Znb2UzSVoyZnJGQk5JNlBDNmppZmlEUlpETEpsUkY1YXN0RlUzWWJxX0VDMlJVYmZVT1gzWEh6cFZHUVlJTUdtemRTNFhlWkJjck9oUEZvazBtamx1RXRXQjJsUTZteFMzb21maGw0SE0tS2JySjN4QkJFdEJkVmhMdFl6X1Z4eEVYSm90X0Q1NjdJVE5R?oc=5",
-     "title": "Indokripto Koin Semesta (COIN) Batalkan Rencana Akuisisi Saham Perusahaan Data Center"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T07:18:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcmFMSDZQa1JRdUhVYWljNlNWTS00TlNWd3RPM2FrS0hXUTZQVHc2aWJHWmpXdzZvYlFrbkphdmpvQ0w5aFN3WjNnSWlWUzdLa01nQmNkOHVuRUUzYWwzYzBETjBLbEsyLXZMYUFtWlU5OFE5MGhSRXg5MWwtSWRnVnA2aFVWZmh0M3c?oc=5",
-     "title": "COIN Batal Akuisisi Saham Perusahaan Data Center"
-    }
-   ],
-   "w": 3.05,
-   "why": [
-    "a:berat"
-   ]
-  },
-  {
    "id": "436a19d3e6cf",
    "title": "Private Placement Tuntas, Jaya Trishindo (HELI) Resmi Akusisi 60% Saham PEAR",
    "category": "Aksi korporasi",
@@ -1568,6 +1569,28 @@
      "time": "2026-12-30T10:04:00+07:00",
      "url": "https://www.idxchannel.com/market-news/bei-suspensi-saham-nato-dan-dpns-ini-penyebabnya",
      "title": "BEI Suspensi Saham NATO dan DPNS, Ini Penyebabnya"
+    }
+   ],
+   "w": 2.6,
+   "why": [
+    "a:berat"
+   ]
+  },
+  {
+   "id": "17d80186aed0",
+   "title": "COIN Batal Akuisisi Saham Perusahaan Data Center",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "COIN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T07:18:33+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcmFMSDZQa1JRdUhVYWljNlNWTS00TlNWd3RPM2FrS0hXUTZQVHc2aWJHWmpXdzZvYlFrbkphdmpvQ0w5aFN3WjNnSWlWUzdLa01nQmNkOHVuRUUzYWwzYzBETjBLbEsyLXZMYUFtWlU5OFE5MGhSRXg5MWwtSWRnVnA2aFVWZmh0M3c?oc=5",
+     "title": "COIN Batal Akuisisi Saham Perusahaan Data Center"
     }
    ],
    "w": 2.6,
@@ -4645,24 +4668,6 @@
      "time": "2026-12-29T22:45:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMWhaMzhSY3ZPOEI2U2dHX2dGMmR1b19RbEIwQm9scU1Ndmgyb2prQzV4c1F6QjMyRk0wNHNnQk9vVy1xOERUOVJzbUhaZlQ1N1piRjVJV1Z5M3JTc3h5NklFTmxaeXRTaUprTjFzd1c1OHAxLTRVMGFFZmpxaEMwSXdnUFVRak5PZ2YyZDM5Z1YyZ1JzcnF5VGFFNzJMRS1EWXFnZtIBngFBVV95cUxNRUhLQWFFXy1Fczduak9xWXdyNm5wN1lyT0JpSE55cm9TOVVMN29hUGV6M2pGZ29FWkZMRkZDSllMMGhGSXRkekY5VHpOMHM4b01tdElhQXFBaFFHRHgzUzdOemxWc2NLblYtWTVQZDB3QWg2cWMzbUo3UC1GeTNwNUYxa2R2Q2w3eUpJb3V3and5eU1sVDJNNFZnSUcwdw?oc=5",
      "title": "Perluasan Produk Terstruktur Buka Peluang Pendapatan Baru bagi Bank"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "c12a408ce866",
-   "title": "BP Tapera Evaluasi Bank Penyalur KPR FLPP Imbas Realisasi Rendah di 2026",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T20:53:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQWU9WWVRjZmxOYWdvaklWclJIWWpDWjRoVE9WVDUxS3pXa05zRnBQSUJQRmNLdV9pV0czZmdES2k1YnFvaG5Zb1F5dTUzLU5tdXVnSnNDUUFQYk5wQkZCemk4YkhTU2lmaXpfRF9pQWV6TDNjLUplYVVWR2xMODBQbHVUWmJUTVJIWWgwUm5ZQlZjdzdNLUdjamYxVjIxUEtfRmJDUVhLMjJmbWptcXBFRDFoNmI2NWM1S0F3VHA2em5EQQ?oc=5",
-     "title": "BP Tapera Evaluasi Bank Penyalur KPR FLPP Imbas Realisasi Rendah di 2026"
     }
    ],
    "w": 0.0,
