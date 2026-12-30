@@ -113,8 +113,9 @@ def harga(kode):
     mingguan()
 
 
-def mingguan(n=70):
-    """data/harga_mingguan.json: ringkasan riset_harga.json (n pekan terakhir) untuk halaman Ownership. t = Senin awal pekan, nilai = penutupan pekan itu."""
+def mingguan(n=105):
+    """data/harga_mingguan.json: ringkasan riset_harga.json (n pekan terakhir) untuk halaman Ownership. t = Senin awal pekan, nilai = penutupan pekan itu.
+    ihsg = IHSG pada pekan yang sama (grafik 2 tahun di panel saham)."""
     d = json.load(open(D("riset_harga.json"), encoding="utf-8"))
     tgl = lambda s: datetime.strptime(s, "%y%m%d")
     items, semua = {}, set()
@@ -128,8 +129,10 @@ def mingguan(n=70):
         items[k] = m
         semua |= set(m)
     T = sorted(semua)[-n:]
+    t, c = d["items"].get("IHSG") or ([], [])
+    ih = {(tgl(a) - timedelta(days=tgl(a).weekday())).strftime("%Y-%m-%d"): round(b, 1) for a, b in zip(t, c)}
     with open(D("harga_mingguan.json"), "w", encoding="utf-8") as f:
-        f.write('{"updated":"%s","source":"Yahoo Finance (penutupan mingguan)","t":%s,"items":{\n' % (d["updated"], json.dumps(T, separators=(",", ":"))))
+        f.write('{"updated":"%s","source":"Yahoo Finance (penutupan mingguan)","t":%s,"ihsg":%s,"items":{\n' % (d["updated"], json.dumps(T, separators=(",", ":")), json.dumps([ih.get(x) for x in T], separators=(",", ":"))))
         f.write(",\n".join(json.dumps(k) + ":" + json.dumps([m.get(x) for x in T], separators=(",", ":")) for k, m in sorted(items.items())) + "\n}}\n")
 
 
