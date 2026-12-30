@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T17:12:48+07:00",
+ "updated": "2026-12-30T17:15:48+07:00",
  "window": {
-  "start": "2026-12-29T17:12:48+07:00",
-  "end": "2026-12-30T17:12:48+07:00",
+  "start": "2026-12-29T17:15:48+07:00",
+  "end": "2026-12-30T17:15:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -53,12 +53,16 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 105
+   "items": 56,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 67,
+   "items": 64,
    "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
   },
@@ -557,6 +561,46 @@
    ]
   },
   {
+   "id": "2a12efca0f83",
+   "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T",
+   "category": "Kinerja",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Bareskrim Polri ungkap manipulasi saham DSSA. Kasus ini melibatkan 11 perusahaan di British Virgin Island dengan keuntungan Rp10,6 triliun.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:40:17+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-island-rp106-t",
+     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T16:42:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaXZZMkVUTEFfNGRpR1RFVlBWdWdMb2ZoRDhid1FsMXdLVXRiSTMtcy1SWmpzNDNzbVZjbVlfMUxtWW1kQzgzQXNEWi1NRF9zYlBYX2l6XzJUMjVSMTY4OFN6YVVhSjU4OUt0bnoySnFnVFNhemRuRkJMcmZuX3QzZjVVSVBXdzZoQzB1cU9mX19RUTRTM25PU0I2SkliTzRBaFRVQk1KMDc5RlRpVERJ?oc=5",
+     "title": "11 Perusahaan di British Virgin Islands Cuan Rp 10,6 T dari Goreng Saham DSSA"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T16:47:00+07:00",
+     "url": "https://www.idxchannel.com/news/kasus-manipulasi-saham-dssa-11-perusahaan-di-british-virgin-island-raup-untung-rp106-triliun",
+     "title": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T17:15:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132000/rp10-t-hasil-manipulasi-saham-lari-ke-british-virgin-island",
+     "title": "Rp10 T Hasil Manipulasi Saham Lari ke British Virgin Island"
+    }
+   ],
+   "w": 5.4,
+   "why": [
+    "m:4"
+   ]
+  },
+  {
    "id": "6116a9d95d19",
    "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T",
    "category": "Regulasi",
@@ -701,40 +745,6 @@
     }
    ],
    "w": 4.46,
-   "why": [
-    "m:3"
-   ]
-  },
-  {
-   "id": "2a12efca0f83",
-   "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T",
-   "category": "Kinerja",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Bareskrim Polri ungkap manipulasi saham DSSA. Kasus ini melibatkan 11 perusahaan di British Virgin Island dengan keuntungan Rp10,6 triliun.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:40:17+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-island-rp106-t",
-     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T16:42:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaXZZMkVUTEFfNGRpR1RFVlBWdWdMb2ZoRDhid1FsMXdLVXRiSTMtcy1SWmpzNDNzbVZjbVlfMUxtWW1kQzgzQXNEWi1NRF9zYlBYX2l6XzJUMjVSMTY4OFN6YVVhSjU4OUt0bnoySnFnVFNhemRuRkJMcmZuX3QzZjVVSVBXdzZoQzB1cU9mX19RUTRTM25PU0I2SkliTzRBaFRVQk1KMDc5RlRpVERJ?oc=5",
-     "title": "11 Perusahaan di British Virgin Islands Cuan Rp 10,6 T dari Goreng Saham DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T16:47:00+07:00",
-     "url": "https://www.idxchannel.com/news/kasus-manipulasi-saham-dssa-11-perusahaan-di-british-virgin-island-raup-untung-rp106-triliun",
-     "title": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun"
-    }
-   ],
-   "w": 4.41,
    "why": [
     "m:3"
    ]
