@@ -2,7 +2,7 @@
 
 Metode ini menggantikan "IDX Fear & Greed" (11 indikator) sejak 28 Des 2026, atas keputusan pengguna: indeks dilihat dari kacamata **makro**, karena arus dana asing global dan Indonesia saling terikat. Edisi lama tersimpan di `data/fng/lama.json`.
 
-Bobot global/dana asing/Indonesia diubah dari 35/30/35 menjadi 30/40/30 pada 30 Des 2026 atas keputusan pengguna (skor saat itu 35 menjadi 40).
+Bobot global/dana asing/Indonesia diubah dari 35/30/35 menjadi 30/40/30 pada 30 Des 2026 atas keputusan pengguna (skor saat itu 35 menjadi 40). Hari yang sama diubah lagi menjadi 40/20/40 (skor 40 menjadi 35).
 
 Skor 0–100: 0–19 Ketakutan Ekstrem, 20–39 Takut, 40–59 Netral, 60–79 Serakah, 80–100 Serakah Ekstrem.
 
@@ -14,19 +14,19 @@ Skor 0–100: 0–19 Ketakutan Ekstrem, 20–39 Takut, 40–59 Netral, 60–79 S
 ## Rantai tiga tahap dan bobot
 | Tahap | Kunci | Indikator | Bobot | Sumber | Pengisi |
 |---|---|---|---|---|---|
-| Global 30% | ust | Yield US Treasury 10 tahun | 7 | Yahoo ^TNX | robot |
-| | dxy | Indeks dolar | 8 | Yahoo DX-Y.NYB | robot |
-| | vix | VIX | 6 | Yahoo ^VIX | robot |
-| | hy | Spread obligasi berisiko AS | 4 | FRED BAMLH0A0HYM2 | robot |
-| | iif | Arus dana ke negara berkembang | 5 | IIF Capital Flows Tracker (bulanan) | Claude |
-| Dana asing 40% | sbn | Kepemilikan asing di SBN, perubahan ±1 bulan | 16 | PDF harian DJPPR | robot |
-| | srbi | SRBI nonresiden, perubahan ±1 bulan | 10 | bi.go.id Indikator | robot |
-| | saham | Net asing saham, ±1 bulan | 14 | siaran pers mingguan BEI | Claude |
-| Indonesia 30% | cds | CDS 5 tahun | 8 | Investing.com, riset sekuritas | Claude |
-| | spread | Yield SBN 10 tahun dikurangi US Treasury 10 tahun | 6 | TradingView TVC:ID10Y | robot |
-| | rupiah | Rupiah | 8 | JISDOR Bank Indonesia | robot |
-| | volrp | Gejolak rupiah 20 hari | 4 | dihitung dari JISDOR | robot |
-| | cadev | Cadangan devisa, perubahan 3 bulan | 4 | data/macro_live.json | tugas makro |
+| Global 40% | ust | Yield US Treasury 10 tahun | 9 | Yahoo ^TNX | robot |
+| | dxy | Indeks dolar | 11 | Yahoo DX-Y.NYB | robot |
+| | vix | VIX | 8 | Yahoo ^VIX | robot |
+| | hy | Spread obligasi berisiko AS | 5 | FRED BAMLH0A0HYM2 | robot |
+| | iif | Arus dana ke negara berkembang | 7 | IIF Capital Flows Tracker (bulanan) | Claude |
+| Dana asing 20% | sbn | Kepemilikan asing di SBN, perubahan ±1 bulan | 8 | PDF harian DJPPR | robot |
+| | srbi | SRBI nonresiden, perubahan ±1 bulan | 5 | bi.go.id Indikator | robot |
+| | saham | Net asing saham, ±1 bulan | 7 | siaran pers mingguan BEI | Claude |
+| Indonesia 40% | cds | CDS 5 tahun | 11 | Investing.com, riset sekuritas | Claude |
+| | spread | Yield SBN 10 tahun dikurangi US Treasury 10 tahun | 8 | TradingView TVC:ID10Y | robot |
+| | rupiah | Rupiah | 11 | JISDOR Bank Indonesia | robot |
+| | volrp | Gejolak rupiah 20 hari | 5 | dihitung dari JISDOR | robot |
+| | cadev | Cadangan devisa, perubahan 3 bulan | 5 | data/macro_live.json | tugas makro |
 
 Yield SBN tidak dihitung sendiri karena sama dengan US Treasury ditambah spread; menghitungnya lagi membuat bobotnya dobel.
 Tampil di "Konteks" tetapi tidak dihitung: The Fed, Brent, batu bara, CPO, nikel, emas, PMI China, kripto, BI-Rate, yield SBN, nilai transaksi IHSG, porsi domestik, bank di SBN, obligasi korporasi.
@@ -39,7 +39,7 @@ Tampil di "Konteks" tetapi tidak dihitung: The Fed, Brent, batu bara, CPO, nikel
 - `arus_r` di hasil = angka untuk tombol 1 bulan / YTD / 1 tahun.
 - SRBI hanya memakai angka Bank Indonesia (setelmen neto sejak awal tahun). Angka Kementerian Keuangan memakai cara catat yang berbeda; jangan dicampur.
 - Skor dihitung sebagai fungsi tanggal dan hanya memakai data yang sudah terbit pada tanggal itu.
-- Garis riwayat panjang memakai 7 indikator pasar (47% bobot) supaya susunannya sama sepanjang waktu.
+- Garis riwayat panjang memakai 7 indikator pasar (63% bobot) supaya susunannya sama sepanjang waktu.
 
 ## Berkas
 - `data/fng/harian.json`: milik robot (`.github/workflows/fng.yml`, 17.10 dan 05.40 WIB). Jangan diubah tangan.

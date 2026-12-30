@@ -28,7 +28,7 @@ D = os.path.join(ROOT, "data")
 OUT = os.path.join(D, "fng.json")
 WIB = timezone(timedelta(hours=7))
 ZONES = [(0, 19, "Ketakutan Ekstrem"), (20, 39, "Takut"), (40, 59, "Netral"), (60, 79, "Serakah"), (80, 100, "Serakah Ekstrem")]
-GRUP = [("global", "Global", "Global", 30), ("arus", "Dana asing", "Foreign money", 40), ("indonesia", "Indonesia", "Indonesia", 30)]
+GRUP = [("global", "Global", "Global", 40), ("arus", "Dana asing", "Foreign money", 20), ("indonesia", "Indonesia", "Indonesia", 40)]
 
 # Titik patokan (nilai, skor). Di antaranya garis lurus; di luar ujung memakai skor ujung.
 SK = {
@@ -39,7 +39,7 @@ SK = {
     "cadev": [(-6, 8), (-3, 28), (-1, 43), (0, 50), (1, 57), (3, 72), (6, 92)],
 }
 KALI = 5  # skala total setahun = skala sebulan x 5 (arus tidak selalu searah, jadi lebih kecil dari 12 kali)
-BOBOT_LAMA = {"d": "2026-12-30", "s": 35, "b": "35/30/35", "n": "30/40/30"}  # skor terakhir sebelum bobot diubah
+BOBOT_LAMA = {"d": "2026-12-30", "s": 40, "b": "30/40/30", "n": "40/20/40"}  # skor terakhir sebelum bobot diubah
 
 
 def muat(p, kosong=None):
@@ -275,7 +275,7 @@ def nilai(X, t):
     return {k: v for k, v in o.items() if v}
 
 
-BOBOT = {"ust": 7, "dxy": 8, "vix": 6, "hy": 4, "iif": 5, "sbn": 16, "srbi": 10, "saham": 14, "cds": 8, "spread": 6, "rupiah": 8, "volrp": 4, "cadev": 4}
+BOBOT = {"ust": 9, "dxy": 11, "vix": 8, "hy": 5, "iif": 7, "sbn": 8, "srbi": 5, "saham": 7, "cds": 11, "spread": 8, "rupiah": 11, "volrp": 5, "cadev": 5}
 DI = {"ust": "global", "dxy": "global", "vix": "global", "hy": "global", "iif": "global", "sbn": "arus", "srbi": "arus", "saham": "arus",
       "cds": "indonesia", "spread": "indonesia", "rupiah": "indonesia", "volrp": "indonesia", "cadev": "indonesia"}
 PASAR = ["ust", "dxy", "vix", "cds", "spread", "rupiah", "volrp"]  # punya riwayat panjang: dipakai garis riwayat
