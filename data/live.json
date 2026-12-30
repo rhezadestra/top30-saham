@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T11:43:56+07:00",
+ "updated": "2026-12-30T11:49:56+07:00",
  "window": {
-  "start": "2026-12-29T11:43:56+07:00",
-  "end": "2026-12-30T11:43:56+07:00",
+  "start": "2026-12-29T11:49:56+07:00",
+  "end": "2026-12-30T11:49:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,15 +41,18 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 153
+   "items": 154
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 67
+   "items": 68
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 55,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 158
+   "items": 162
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -269,19 +272,13 @@
  },
  "topics": [
   {
-   "id": "e9205d3f8281",
+   "id": "661b5625afdf",
    "title": "Rupiah Spot Turun 0,04% ke Rp 18.464 per Dolar AS Selasa (29/12),Catat Rekor Terlemah",
    "category": "Makro",
    "tickers": [],
-   "summary": "Nilai tukar rupiah terhadap dolar Amerika Serikat (AS) masih melemah",
+   "summary": "Nilai tukar rupiah terhadap dolar Amerika Serikat (AS) ditutup melemah di perdagangan pasar spot hari ini.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-29T11:48:24+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131824/rupiah-rekor-terlemah-di-spot-tembus-rp18-500-us-di-ndf",
-     "title": "Rupiah: Rekor Terlemah di Spot, Tembus Rp18.500/US$ di NDF"
-    },
     {
      "media": "Investor.id",
      "time": "2026-12-29T13:56:40+07:00",
@@ -331,7 +328,7 @@
      "title": "Rupiah Masih Kurang Gairah, Kembali Terlemah Sepanjang Sejarah"
     }
    ],
-   "w": 9.43,
+   "w": 9.35,
    "why": [
     "b:rupiah",
     "m:4"
@@ -404,11 +401,16 @@
      "time": "2026-12-30T11:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131949/biaya-tambang-tembus-60-gegara-b50-pnbp-tambahan-dinilai-berat",
      "title": "Biaya Tambang Tembus 60% Gegara B50, PNBP Tambahan Dinilai Berat"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T11:04:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE94Nk5PdWZnZ25XUkI0WVprWXB2aFhUZFlVeFl3T0lIZWhyTGNNUU1pdDBFTjN2Nkp1TXNteE00dVFDY2JnUVpUcHA5UE01TjZBLUljT3NwOEtUVEVwazN3?oc=5",
+     "title": "Sektor Tambang Kena PNBP Tambahan"
     }
    ],
-   "w": 8.49,
+   "w": 7.16,
    "why": [
-    "b:kebijakan",
     "m:4"
    ]
   },
@@ -2148,6 +2150,24 @@
     }
    ],
    "w": 1.31,
+   "why": []
+  },
+  {
+   "id": "82c87e05c175",
+   "title": "BEI Siapkan Reformasi Besar Pasar Modal RI di 2027",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T11:48:23+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUTBrcEtzQXN1XzRGTEJqSGZsZDd2ZnluYjU2SmZCWjgzR01IeTVaQjk1V2xfZzEwUW5uNXVkYVpnaDUtczRfdXhHNEpaWWVscmlVa1ljQ3BtTXdocVhsSWtkMjBoQ2hTeVFwbDhLN0hVSnQ5OExFN1RjQTJrdnIwUW9GNTQ0b1dTSnIyZA?oc=5",
+     "title": "BEI Siapkan Reformasi Besar Pasar Modal RI di 2027"
+    }
+   ],
+   "w": 1.1,
    "why": []
   },
   {
