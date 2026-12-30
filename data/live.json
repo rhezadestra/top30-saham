@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T14:28:32+07:00",
+ "updated": "2026-12-30T14:31:31+07:00",
  "window": {
-  "start": "2026-12-29T14:28:32+07:00",
-  "end": "2026-12-30T14:28:32+07:00",
+  "start": "2026-12-29T14:31:31+07:00",
+  "end": "2026-12-30T14:31:31+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 164
+   "items": 64,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +57,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 105
+   "items": 63,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1577,6 +1584,30 @@
    "why": []
   },
   {
+   "id": "ffe07af8184a",
+   "title": "Bareskrim Tetapkan 10 Tersangka Penyalahgunaan BBM Subsidi di Bali",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T20:47:51+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbVoyNXRqeTlxYjVDQ2k2dld1cTVYajJYZTlTMmdld1dLSjNZQUxqUlctWXA5dTVxbG9zSTdqX1ZCVFpiVHRuOFF0QVEwMmJJLXFOSXlQRnJ5cnd3ZmFRcVVST2ZydXlGcmxxZk1EM1VvM2lBMExmZW9SdGg1ZG9OV1pObjNIajhYalRVWEt0VHVYVDVMbk5sc3hfNDdhYXItYVBGR1FQdmRubWgyTVplR29OeXRPcngxRkHSAbMBQVVfeXFMT05heUpnbmhFVXBuTHN5cWhKbDEyY1dEQ2hsZUhiaXpFVk1WS0Y5MnB0RGdMWVRiX2hsNWJJNVdDWXhWbGtpRGJQU1AtZGV0VEVQalBvLTgzaC1iUHY2UFdaT09QZ3JIY0hyNmhad21YTEVQTVg0RFJ1UmZXMUlGWFo4WjhIcm9vbEgyTE5rN1pmczhMb2pQWktqQi0xNjJoMkFtc0xGVE1vVjFLMXMtZExqU0k?oc=5",
+     "title": "Bareskrim Catat 774 Laporan Penyalahgunaan BBM dan LPG, Kerugian Negara Rp 18 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T21:24:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRzQwU1dzQUZERXk4djB0ZG9sUHBtREdnZjJDcFBmb0hacEEyTWtGUUY3Nm5lZ2lkZGsxMzZaMTlmbF9HWk9DWTZydXBSVkMtWjh4LW02NnZwaS1MdzZmLXFjQTRHRGZOWlJFOVRMNUl0eVZhUDlhQXZxUGJiS2pDNDVCc3JDTXFHajhwVGU0ak9NWHBRY2V1S01KRFJEdWd5QTM00gGcAUFVX3lxTE9YNXd1TmJ2SWc1dWEwSExWM1p6SGRjM3FsVmVkSjJIVXBibDlJd0JKRWFXNm1CLWdWMHlaenNuVzJRa0d4dU1QTTRWcDRSc1pMeng1VTRBUmZoTDc2NmdrdmlFZ1Q4QnFPMWwtY2daTGN1eGNyYzR3VDZjcWZjbnFUWW1QM1h1Y1lHVjlCWFdrd3dKYVVhWmxoa0lFNw?oc=5",
+     "title": "Bareskrim Tetapkan 10 Tersangka Penyalahgunaan BBM Subsidi di Bali"
+    }
+   ],
+   "w": 2.25,
+   "why": []
+  },
+  {
    "id": "1841abf8ad10",
    "title": "Pemerintah Ketok PPh Final 0% untuk Restrukturisasi BUMN",
    "category": "Makro",
@@ -1848,24 +1879,6 @@
    "why": [
     "m:2"
    ]
-  },
-  {
-   "id": "ffe07af8184a",
-   "title": "Bareskrim Catat 774 Laporan Penyalahgunaan BBM dan LPG, Kerugian Negara Rp 18 Miliar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T20:47:51+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbVoyNXRqeTlxYjVDQ2k2dld1cTVYajJYZTlTMmdld1dLSjNZQUxqUlctWXA5dTVxbG9zSTdqX1ZCVFpiVHRuOFF0QVEwMmJJLXFOSXlQRnJ5cnd3ZmFRcVVST2ZydXlGcmxxZk1EM1VvM2lBMExmZW9SdGg1ZG9OV1pObjNIajhYalRVWEt0VHVYVDVMbk5sc3hfNDdhYXItYVBGR1FQdmRubWgyTVplR29OeXRPcngxRkHSAbMBQVVfeXFMT05heUpnbmhFVXBuTHN5cWhKbDEyY1dEQ2hsZUhiaXpFVk1WS0Y5MnB0RGdMWVRiX2hsNWJJNVdDWXhWbGtpRGJQU1AtZGV0VEVQalBvLTgzaC1iUHY2UFdaT09QZ3JIY0hyNmhad21YTEVQTVg0RFJ1UmZXMUlGWFo4WjhIcm9vbEgyTE5rN1pmczhMb2pQWktqQi0xNjJoMkFtc0xGVE1vVjFLMXMtZExqU0k?oc=5",
-     "title": "Bareskrim Catat 774 Laporan Penyalahgunaan BBM dan LPG, Kerugian Negara Rp 18 Miliar"
-    }
-   ],
-   "w": 1.8,
-   "why": []
   },
   {
    "id": "0fc30d146390",
@@ -2213,24 +2226,6 @@
    "why": []
   },
   {
-   "id": "16ec1b59b8e8",
-   "title": "Bareskrim Tetapkan 10 Tersangka Penyalahgunaan BBM Subsidi di Bali",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T21:24:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRzQwU1dzQUZERXk4djB0ZG9sUHBtREdnZjJDcFBmb0hacEEyTWtGUUY3Nm5lZ2lkZGsxMzZaMTlmbF9HWk9DWTZydXBSVkMtWjh4LW02NnZwaS1MdzZmLXFjQTRHRGZOWlJFOVRMNUl0eVZhUDlhQXZxUGJiS2pDNDVCc3JDTXFHajhwVGU0ak9NWHBRY2V1S01KRFJEdWd5QTM00gGcAUFVX3lxTE9YNXd1TmJ2SWc1dWEwSExWM1p6SGRjM3FsVmVkSjJIVXBibDlJd0JKRWFXNm1CLWdWMHlaenNuVzJRa0d4dU1QTTRWcDRSc1pMeng1VTRBUmZoTDc2NmdrdmlFZ1Q4QnFPMWwtY2daTGN1eGNyYzR3VDZjcWZjbnFUWW1QM1h1Y1lHVjlCWFdrd3dKYVVhWmxoa0lFNw?oc=5",
-     "title": "Bareskrim Tetapkan 10 Tersangka Penyalahgunaan BBM Subsidi di Bali"
-    }
-   ],
-   "w": 1.4,
-   "why": []
-  },
-  {
    "id": "f0c2334a3e5c",
    "title": "Kerek Nilai Ekuitas, Pramuka-PMI Kini Wajib Setor Lapkeu ke Pemerintah",
    "category": "Regulasi",
@@ -2243,24 +2238,6 @@
      "time": "2026-12-29T15:20:00+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261229132420-17-798093/kerek-nilai-ekuitas-pramuka-pmi-kini-wajib-setor-lapkeu-ke-pemerintah",
      "title": "Kerek Nilai Ekuitas, Pramuka-PMI Kini Wajib Setor Lapkeu ke Pemerintah"
-    }
-   ],
-   "w": 1.4,
-   "why": []
-  },
-  {
-   "id": "273216a2dd04",
-   "title": "Sengkarut RKAB 2026, Blackout hingga Riuh Antrean Beli BBM",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Sektor energi nasional sepanjang 2026 dihadapkan dengan berbagai dinamika dari sisi hulu hingga hilir secara domestik maupun global.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-29T14:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131853/sengkarut-rkab-2026-blackout-hingga-riuh-antrean-beli-bbm",
-     "title": "Sengkarut RKAB 2026, Blackout hingga Riuh Antrean Beli BBM"
     }
    ],
    "w": 1.4,
@@ -2708,26 +2685,6 @@
      "time": "2026-12-29T15:02:00+07:00",
      "url": "https://www.idxchannel.com/market-news/masuk-ke-bisnis-data-anak-usaha-mcol-dirikan-joint-venture-dengan-modal-rp1275-miliar",
      "title": "Masuk ke Bisnis Data, Anak Usaha MCOL Dirikan Joint Venture dengan Modal Rp127,5 Miliar"
-    }
-   ],
-   "w": 1.0,
-   "why": []
-  },
-  {
-   "id": "4ab2c19535a7",
-   "title": "WIKA Jual Saham Bandara Batam ke Angkasa Pura & Incheon Rp119,08 Miliar",
-   "category": "Kinerja",
-   "tickers": [
-    "WIKA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T14:29:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMmFrVGJ5TVRXTFoxS2F4OGJrQkVVd0Zpd2JPSzdVLXlac01uZ2pMQk1zdlJkVUpPN2pXU0lBeGtjdTF6N2x3TFRENEJxazVHdnhMSFl6YXVlSW9nblM2TlJxOHlLQ29aRXB1QU9kUTUyNnRMelJnOW14dTAyYzNlMGhOVDFfeGZaZExucXA4cTJLZkRkTlhsRHcycTZUTUxzekRzdzhHc2ZJQzVlamtRRWlmOFJuLUQzV2RoOA?oc=5",
-     "title": "WIKA Jual Saham Bandara Batam ke Angkasa Pura & Incheon Rp119,08 Miliar"
     }
    ],
    "w": 1.0,
@@ -4643,6 +4600,24 @@
      "time": "2026-12-29T15:11:58+07:00",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdHp6TDBHaDViX0U5cExKOGE1Q1g5YmoxTWtQNHV0ZlN4Vnh6Ulo1SUNsZVg4QzlrTFFTemNRQnZEWVFYajR6QXBySEpBNXdWOWt4VmR6bVpQZGViNm0tX0c2N0xJLWF3TVBzejh1Mk9talVvU255aTU1QmVDSlNxTmRtTnVWMGZGejd5aS1yWmRONDQtZjdGbUU2VXVjTEdPVXczMUFmcUMydk1ZcHZmcXJFWkNUcXNMdldETnFOTkJHdw?oc=5",
      "title": "Tarif Rp1 KRL dan LRT Jabodebek Berlaku Khusus 31 Desember dan 1 Januari"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "c8cdbf02beb1",
+   "title": "Saham Pendulang Cuan di Pengujung 2026",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-29T14:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBSX3NLQVRRQUhBVGZscmRIZmdSMkVRSmttLXZCaUtmWV9McXdRdTVQalU4SUxoUDM2TmVHYjF2MVZsMjBEeHhlOEswY3RXN09ZaHF2MEI1ckdpM2xhLV9wTXVGTkQxbGptV2h6eUd2VmthVy1XbDlBNTlQTms?oc=5",
+     "title": "Saham Pendulang Cuan di Pengujung 2026"
     }
    ],
    "w": 0.0,
