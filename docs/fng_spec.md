@@ -2,6 +2,8 @@
 
 Metode ini menggantikan "IDX Fear & Greed" (11 indikator) sejak 28 Des 2026, atas keputusan pengguna: indeks dilihat dari kacamata **makro**, karena arus dana asing global dan Indonesia saling terikat. Edisi lama tersimpan di `data/fng/lama.json`.
 
+Bobot global/dana asing/Indonesia diubah dari 35/30/35 menjadi 30/40/30 pada 30 Des 2026 atas keputusan pengguna (skor saat itu 35 menjadi 40).
+
 Skor 0–100: 0–19 Ketakutan Ekstrem, 20–39 Takut, 40–59 Netral, 60–79 Serakah, 80–100 Serakah Ekstrem.
 
 ## Aturan data (wajib)
@@ -12,16 +14,16 @@ Skor 0–100: 0–19 Ketakutan Ekstrem, 20–39 Takut, 40–59 Netral, 60–79 S
 ## Rantai tiga tahap dan bobot
 | Tahap | Kunci | Indikator | Bobot | Sumber | Pengisi |
 |---|---|---|---|---|---|
-| Global 35% | ust | Yield US Treasury 10 tahun | 8 | Yahoo ^TNX | robot |
-| | dxy | Indeks dolar | 9 | Yahoo DX-Y.NYB | robot |
-| | vix | VIX | 7 | Yahoo ^VIX | robot |
-| | hy | Spread obligasi berisiko AS | 5 | FRED BAMLH0A0HYM2 | robot |
-| | iif | Arus dana ke negara berkembang | 6 | IIF Capital Flows Tracker (bulanan) | Claude |
-| Dana asing 30% | sbn | Kepemilikan asing di SBN, perubahan ±1 bulan | 10 | PDF harian DJPPR | robot |
+| Global 30% | ust | Yield US Treasury 10 tahun | 7 | Yahoo ^TNX | robot |
+| | dxy | Indeks dolar | 8 | Yahoo DX-Y.NYB | robot |
+| | vix | VIX | 6 | Yahoo ^VIX | robot |
+| | hy | Spread obligasi berisiko AS | 4 | FRED BAMLH0A0HYM2 | robot |
+| | iif | Arus dana ke negara berkembang | 5 | IIF Capital Flows Tracker (bulanan) | Claude |
+| Dana asing 40% | sbn | Kepemilikan asing di SBN, perubahan ±1 bulan | 16 | PDF harian DJPPR | robot |
 | | srbi | SRBI nonresiden, perubahan ±1 bulan | 10 | bi.go.id Indikator | robot |
-| | saham | Net asing saham, ±1 bulan | 10 | siaran pers mingguan BEI | Claude |
-| Indonesia 35% | cds | CDS 5 tahun | 11 | Investing.com, riset sekuritas | Claude |
-| | spread | Yield SBN 10 tahun dikurangi US Treasury 10 tahun | 8 | TradingView TVC:ID10Y | robot |
+| | saham | Net asing saham, ±1 bulan | 14 | siaran pers mingguan BEI | Claude |
+| Indonesia 30% | cds | CDS 5 tahun | 8 | Investing.com, riset sekuritas | Claude |
+| | spread | Yield SBN 10 tahun dikurangi US Treasury 10 tahun | 6 | TradingView TVC:ID10Y | robot |
 | | rupiah | Rupiah | 8 | JISDOR Bank Indonesia | robot |
 | | volrp | Gejolak rupiah 20 hari | 4 | dihitung dari JISDOR | robot |
 | | cadev | Cadangan devisa, perubahan 3 bulan | 4 | data/macro_live.json | tugas makro |
@@ -32,10 +34,12 @@ Tampil di "Konteks" tetapi tidak dihitung: The Fed, Brent, batu bara, CPO, nikel
 ## Cara menghitung (`scripts/fng_compute.py`)
 - **Cara riwayat** (ust, dxy, vix, hy, cds, spread, rupiah): setengah dari posisi terhadap 3 tahun terakhir, setengah dari arah perubahan 3 bulan (VIX 1 bulan). Rupiah memakai jarak ke rata-rata 200 hari. Tinggi dan naik berarti takut. `volrp` hanya memakai posisi.
 - **Cara skala** (iif, cadev): garis lurus antar titik patokan di `SK`, nol = 50.
-- **Arus asing** (sbn, srbi, saham): setengah dari total sebulan, setengah dari arah dua pekan terakhir yang dijadikan laju sebulan, keduanya memakai skala `SK`. Tujuannya supaya balik arah cepat terlihat.
+- **Arus asing** (sbn, srbi, saham): 50% total sebulan, 25% arah dua pekan terakhir yang dijadikan laju sebulan, 25% total setahun. Sebulan dan dua pekan memakai skala `SK`; setahun memakai skala yang sama dikali 5. Bagian yang datanya belum ada keluar dan bobotnya dibagi. Dua pekan supaya balik arah cepat terlihat, setahun supaya satu bulan ramai tidak menutupi arah besarnya.
+- Total setahun = selisih angka kumulatif yang disambung antartahun. Karena itu **titik penutupan tahun wajib ada**: isi angka terakhir Desember (saham: hari bursa terakhir; SRBI: 31 Des) sebelum menambah titik tahun baru. Titik 2025–2026 sudah diisi 30 Des 2026; jangan dihapus karena dipakai menghitung total setahun sepanjang 2027.
+- `arus_r` di hasil = angka untuk tombol 1 bulan / YTD / 1 tahun.
 - SRBI hanya memakai angka Bank Indonesia (setelmen neto sejak awal tahun). Angka Kementerian Keuangan memakai cara catat yang berbeda; jangan dicampur.
 - Skor dihitung sebagai fungsi tanggal dan hanya memakai data yang sudah terbit pada tanggal itu.
-- Garis riwayat panjang memakai 7 indikator pasar (55% bobot) supaya susunannya sama sepanjang waktu.
+- Garis riwayat panjang memakai 7 indikator pasar (47% bobot) supaya susunannya sama sepanjang waktu.
 
 ## Berkas
 - `data/fng/harian.json`: milik robot (`.github/workflows/fng.yml`, 17.10 dan 05.40 WIB). Jangan diubah tangan.

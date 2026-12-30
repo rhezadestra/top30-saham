@@ -12,9 +12,15 @@ Di clone `/home/claude/top30-saham` (clone repo rhezadestra/top30-saham bila tid
 
 `status.json` = `{"t":"<ISO +07:00>","state":"mulai"|"gagal","pesan":"<Indonesia>","pesan_en":"<Inggris>"}`.
 
+## Coba ulang (hanya untuk jadwal pagi)
+Bila jadwal pagi gagal karena Chrome tidak tersambung, pasang satu `send_later` ke obrolan ini untuk percobaan berikutnya hari itu: pukul 10.00, lalu 13.00, lalu 17.00 WIB. Nama "Cuitan X coba ulang (Destranomic)", initiation human_schedule. Isi: `JADWAL PAGI ULANG <n>/3: ikuti docs/sosmed_tugas.md bagian "Coba ulang".` Aturannya:
+- Saat pesan itu datang, JANGAN memasang jadwal besok (sudah dipasang jadwal pagi). Bila `cuitan_updated` di `data/sosmed/meta.json` sudah bertanggal hari ini, berhenti tanpa melakukan apa pun.
+- Bila Chrome tersambung, kerjakan Langkah seperti biasa. Bila belum, pasang percobaan berikutnya. Sesudah percobaan ke-3 berhenti; tunggu jadwal besok.
+- Status `gagal` cukup dipasang sekali, saat kegagalan pertama hari itu.
+
 ## Langkah
 1. `git pull`. T = hari ini (WIB). SEJAK = yang lebih awal antara kemarin dan tanggal `cuitan_updated` di `data/sosmed/meta.json`, paling lama T-6.
-2. Chrome: tab baru, buka `https://x.com/search?q=IHSG&src=typed_query&f=top`. Bila Chrome tidak tersambung atau X minta login: status `gagal` beserta sebabnya, PASANG status.json, berhenti. Bila terbuka: status `mulai`, PASANG status.json.
+2. Chrome: tab baru, buka `https://x.com/search?q=IHSG&src=typed_query&f=top`. Bila Chrome tidak tersambung atau X minta login: status `gagal` beserta sebabnya, PASANG status.json, lalu bila pemicunya jadwal pagi ikuti "Coba ulang" di bawah, dan berhenti. Bila terbuka: status `mulai`, PASANG status.json.
 3. Tempel isi persis `scripts/x_extract.js` (javascript_tool), lalu `window.__mulai("<SEJAK>", "<T+1>")`. Jangan navigate lagi. Pencarian berjalan di latar sekitar 4-5 menit (cek tiap ±60 detik); sambil menunggu baca `data/sosmed/cerita.json` (id dan judul cerita yang sudah ada). Cek dengan `window.__cek()`.
 4. Baca semua halaman `window.__hal(0..n-1)` lewat browser_batch (maksimal 12 per batch). Bila teks penting terpotong: `window.__baca([id, ...])` maksimal 2 id per panggilan.
 5. Nilai. Buang promosi, sinyal berbayar, bot, giveaway, parodi, lelucon mata uang, politik tanpa kaitan pasar, dan tuduhan terhadap orang pribadi. Per tema ambil yang interaksinya tertinggi (maksimal 8 per tema, emiten 12). Cuitan kecil tetap berharga bila menyebut kode saham.

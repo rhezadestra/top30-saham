@@ -9,6 +9,9 @@ on:
     paths:
       - "scripts/update_riset_angka.py"
       - "scripts/update_fundamental.py"
+      - "scripts/update_shen.py"
+      - "scripts/pantau_tesis.py"
+      - "data/riset/pantau_ai.json"
       - ".github/workflows/riset_angka.yml"
 permissions:
   contents: write
@@ -23,8 +26,12 @@ jobs:
       - run: python3 scripts/update_riset_angka.py
       - run: python3 scripts/update_fundamental.py   # ringkasan untuk Research > Fundamental, dari data di atas
         continue-on-error: true
+      - run: python3 scripts/update_shen.py          # Cek cepat dan ambang per sektor (Fundamental > Shenanigans)
+        continue-on-error: true
+      - run: python3 scripts/pantau_tesis.py         # hasil agenda riset (Research > Pantauan tesis)
+        continue-on-error: true
       - run: |
           git config user.name "top30-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/riset_angka.json data/riset_harga.json data/harga_mingguan.json data/fundamental/angka.json
+          git add data/riset_angka.json data/riset_harga.json data/harga_mingguan.json data/fundamental/angka.json data/fundamental/shen.json data/riset/pantau.json
           git diff --cached --quiet || { git commit -q -m "Angka untuk riset"; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 5; done; }

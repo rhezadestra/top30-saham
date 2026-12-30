@@ -28,7 +28,7 @@ D = os.path.join(ROOT, "data")
 OUT = os.path.join(D, "fng.json")
 WIB = timezone(timedelta(hours=7))
 ZONES = [(0, 19, "Ketakutan Ekstrem"), (20, 39, "Takut"), (40, 59, "Netral"), (60, 79, "Serakah"), (80, 100, "Serakah Ekstrem")]
-GRUP = [("global", "Global", "Global", 35), ("arus", "Dana asing", "Foreign money", 30), ("indonesia", "Indonesia", "Indonesia", 35)]
+GRUP = [("global", "Global", "Global", 30), ("arus", "Dana asing", "Foreign money", 40), ("indonesia", "Indonesia", "Indonesia", 30)]
 
 # Titik patokan (nilai, skor). Di antaranya garis lurus; di luar ujung memakai skor ujung.
 SK = {
@@ -38,6 +38,8 @@ SK = {
     "saham": [(-30, 4), (-15, 18), (-5, 37), (0, 50), (5, 63), (15, 82), (30, 95)],
     "cadev": [(-6, 8), (-3, 28), (-1, 43), (0, 50), (1, 57), (3, 72), (6, 92)],
 }
+KALI = 5  # skala total setahun = skala sebulan x 5 (arus tidak selalu searah, jadi lebih kecil dari 12 kali)
+BOBOT_LAMA = {"d": "2026-12-30", "s": 35, "b": "35/30/35", "n": "30/40/30"}  # skor terakhir sebelum bobot diubah
 
 
 def muat(p, kosong=None):
@@ -195,12 +197,35 @@ def arah(s, d1, ytd=False):
     return d0, s.akhir(d1)[1] - v0
 
 
-def arus(k, x, a, info):
-    """Skor arus: setengah dari total sebulan, setengah dari arah dua pekan terakhir (dijadikan laju 30 hari)."""
-    if not a:
-        return skala(k, x), info
-    laju = a[1] / (hari(info["d"]) - hari(a[0])).days * 30
-    return (skala(k, x) + skala(k, laju)) / 2, {**info, "b": a[1], "bd": a[0]}
+def rantai(s):
+    """Angka kumulatif sejak awal tahun disambung antartahun, jadi selisih dua titik mana pun = arus di antaranya."""
+    tutup, dasar, o = {}, 0.0, []
+    for d, v in zip(s.d, s.v):
+        tutup[d[:4]] = v
+    for d, v in zip(s.d, s.v):
+        o.append((d, v + sum(x for y, x in tutup.items() if y < d[:4])))
+    return Seri(o)
+
+
+def setahun(c, d1):
+    """Arus kira-kira setahun: dari titik yang paling dekat dengan 365 hari sebelum d1 (selisih paling jauh 21 hari)."""
+    a = hari(d1) - timedelta(days=365)
+    q = [(abs((hari(d) - a).days), d, v) for d, v in zip(c.d, c.v)]
+    q = min(q) if q else None
+    return (q[1], c.akhir(d1)[1] - q[2]) if q and q[0] <= 21 else None
+
+
+def arus(k, x, a, y, info):
+    """Skor arus: 50% total sebulan, 25% arah dua pekan terakhir (dijadikan laju 30 hari), 25% total setahun.
+    Bagian yang datanya belum ada keluar dan bobotnya dibagi ke bagian lain."""
+    q = [(50, skala(k, x))]
+    if a:
+        q.append((25, skala(k, a[1] / (hari(info["d"]) - hari(a[0])).days * 30)))
+        info = {**info, "b": a[1], "bd": a[0]}
+    if y:
+        q.append((25, skala(k, y[1] / KALI)))
+        info = {**info, "y": y[1], "yd": y[0]}
+    return sum(w * v for w, v in q) / sum(w for w, _ in q), info
 
 
 def nilai(X, t):
@@ -223,11 +248,11 @@ def nilai(X, t):
     if d1 and (hari(t) - hari(d1)).days <= 35:
         d0, v0 = X.sbn.dekat(d1, 30, 21)
         if d0:
-            o["sbn"] = arus("sbn", v1 - v0, arah(X.sbn, d1), {"d": d1, "d0": d0, "x": v1 - v0, "pos": v1})
+            o["sbn"] = arus("sbn", v1 - v0, arah(X.sbn, d1), setahun(X.sbn, d1), {"d": d1, "d0": d0, "x": v1 - v0, "pos": v1})
     for k, s in (("srbi", X.srbi), ("saham", X.saham)):
         q = ytd_beda(s, t, 30, 14)
         if q and (hari(t) - hari(q[1])).days <= 35:
-            o[k] = arus(k, q[2], arah(s, q[1], True), {"d": q[1], "d0": q[0], "x": q[2], "ytd": s.akhir(t)[1]})
+            o[k] = arus(k, q[2], arah(s, q[1], True), setahun(rantai(s), q[1]), {"d": q[1], "d0": q[0], "x": q[2], "ytd": s.akhir(t)[1]})
     q = [x for x in X.iif if x[2] <= t]
     if q:
         q = max(q, key=lambda x: x[0])
@@ -250,7 +275,7 @@ def nilai(X, t):
     return {k: v for k, v in o.items() if v}
 
 
-BOBOT = {"ust": 8, "dxy": 9, "vix": 7, "hy": 5, "iif": 6, "sbn": 10, "srbi": 10, "saham": 10, "cds": 11, "spread": 8, "rupiah": 8, "volrp": 4, "cadev": 4}
+BOBOT = {"ust": 7, "dxy": 8, "vix": 6, "hy": 4, "iif": 5, "sbn": 16, "srbi": 10, "saham": 14, "cds": 8, "spread": 6, "rupiah": 8, "volrp": 4, "cadev": 4}
 DI = {"ust": "global", "dxy": "global", "vix": "global", "hy": "global", "iif": "global", "sbn": "arus", "srbi": "arus", "saham": "arus",
       "cds": "indonesia", "spread": "indonesia", "rupiah": "indonesia", "volrp": "indonesia", "cadev": "indonesia"}
 PASAR = ["ust", "dxy", "vix", "cds", "spread", "rupiah", "volrp"]  # punya riwayat panjang: dipakai garis riwayat
@@ -311,10 +336,13 @@ def posisi(L, en=False):
 
 
 def baru(I, en=False):
-    """Arah terbaru: perubahan sejak titik sebelumnya."""
-    if I.get("b") is None:
-        return ""
-    return f"Since {tg(I['bd'], True, False)}: {rp(I['b'], True)}." if en else f"Sejak {tg(I['bd'], th=False)}: {rp(I['b'])}."
+    """Arah terbaru sejak titik sebelumnya, lalu total setahun."""
+    o = []
+    if I.get("b") is not None:
+        o.append(f"Since {tg(I['bd'], True, False)}: {rp(I['b'], True)}." if en else f"Sejak {tg(I['bd'], th=False)}: {rp(I['b'])}.")
+    if I.get("y") is not None:
+        o.append(f"Over the past year: {rp(I['y'], True)}." if en else f"Setahun terakhir: {rp(I['y'])}.")
+    return " ".join(o)
 
 
 def tulis(k, sk, I, X):
@@ -325,8 +353,8 @@ def tulis(k, sk, I, X):
     r_en = "Half from its position against the past three years, half from its {} change. Higher and rising means more fear."
     s_id = "Skala tetap: {}. Di antaranya garis lurus."
     s_en = "Fixed scale: {}. Straight lines in between."
-    a_id = "Setengah dari total sebulan, setengah dari arah dua pekan terakhir (dijadikan laju sebulan). Skala: {}."
-    a_en = "Half from the one-month total, half from the last two weeks (as a monthly pace). Scale: {}."
+    a_id = "50% dari total sebulan, 25% dari arah dua pekan terakhir (dijadikan laju sebulan), 25% dari total setahun. Skala sebulan: {}. Skala setahun lima kali lebih lebar."
+    a_en = "50% from the one-month total, 25% from the last two weeks (as a monthly pace), 25% from the one-year total. Monthly scale: {}. The yearly scale is five times wider."
     pt = lambda q, sat, en: ", ".join(f"{'−' if a < 0 else '+' if a > 0 else ''}{abs(a)}{sat} → {b}" for a, b in SK[q][1:-1])  # noqa: E731
     if k in ("ust", "dxy", "vix", "hy"):
         nm = {"ust": ("Yield US Treasury 10 tahun", "US Treasury 10-year yield"), "dxy": ("Indeks dolar (DXY)", "US dollar index (DXY)"),
@@ -543,6 +571,25 @@ def asal(o, g):
     return {"p": p, "id": t[0], "en": t[1], "ket": t[2], "kete": t[3]}
 
 
+def rentang(o, X):
+    """Arus asing tiga rentang untuk halaman: {rentang: {jalur: [Rp T, tanggal awal, tanggal akhir]}}."""
+    R = {"1b": {}, "ytd": {}, "1t": {}}
+    for k in ("sbn", "srbi", "saham"):
+        if k not in o:
+            continue
+        I = o[k][1]
+        R["1b"][k] = [round(I["x"], 2), I["d0"], I["d"]]
+        if k == "sbn":
+            z = [(d, v) for d, v in zip(X.sbn.d, X.sbn.v) if d[:4] < I["d"][:4]]
+            if z and int(z[-1][0][:4]) == int(I["d"][:4]) - 1:
+                R["ytd"][k] = [round(I["pos"] - z[-1][1], 2), z[-1][0], I["d"]]
+        else:
+            R["ytd"][k] = [round(I["ytd"], 2), I["d"][:4] + "-01-01", I["d"]]
+        if I.get("y") is not None:
+            R["1t"][k] = [round(I["y"], 2), I["yd"], I["d"]]
+    return R
+
+
 def main():
     X = Data()
     k = X.s["kurs"]
@@ -602,6 +649,8 @@ def main():
     lama = muat("fng.json") or {}
     # titik harian skor resmi (disimpan sejak metode ini dipakai)
     hr = {x[0]: x[1] for x in (lama.get("harian") or [])} if lama.get("v") == 2 else {}
+    if lama.get("weights") != {a: b / 100 for a, _, _, b in GRUP}:  # bobot berubah: titik lama dihitung ulang supaya sebanding
+        hr = {d: round(komposit(nilai(X, d))[0], 2) for d in hr}
     hr[t] = round(s, 2)
 
     # garis riwayat panjang: 7 indikator pasar yang datanya lengkap sejak 2021
@@ -647,7 +696,7 @@ def main():
            "composite": {"score": round(s), "score_raw": round(s, 2), "zone": zone(s), "bobot": w}, "weights": {a: b / 100 for a, _, _, b in GRUP}, "groups": groups,
            "ubah": {"7": beda(7), "30": beda(30)}, "asal": asal(o, g), "insight": ia, "insight_en": ib, "history": H, "harian": sorted([a, b] for a, b in hr.items())[-400:],
            "riwayat": R, "peristiwa": peristiwa(X), "sesudah": sesudah, "riil": riil(X), "konteks": konteks(X), "agenda": agenda(X, t), "spark": spark,
-           "arus": {k: round(o[k][1]["x"], 2) for k in ("sbn", "srbi", "saham") if k in o}, "arus_baru": {k: [round(o[k][1]["b"], 2), o[k][1]["bd"]] for k in ("sbn", "srbi", "saham") if k in o and o[k][1].get("b") is not None}, "metode_lama": {"d": "2026-12-28", "s": 33}, "pasar": pasar(X, t),
+           "arus": {k: round(o[k][1]["x"], 2) for k in ("sbn", "srbi", "saham") if k in o}, "arus_r": rentang(o, X), "arus_baru": {k: [round(o[k][1]["b"], 2), o[k][1]["bd"]] for k in ("sbn", "srbi", "saham") if k in o and o[k][1].get("b") is not None}, "metode_lama": BOBOT_LAMA, "bobot_pasar": sum(BOBOT[i] for i in PASAR), "pasar": pasar(X, t),
            "disclaimer": "Bukan rekomendasi investasi."}
     if "--uji" in sys.argv:
         print(json.dumps({a: b for a, b in out.items() if a not in ("groups", "riwayat", "spark", "konteks", "riil")}, ensure_ascii=False, indent=1)[:6000])
