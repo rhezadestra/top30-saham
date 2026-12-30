@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T07:13:08+07:00",
+ "updated": "2026-12-30T07:16:08+07:00",
  "window": {
-  "start": "2026-12-29T07:13:08+07:00",
-  "end": "2026-12-30T07:13:08+07:00",
+  "start": "2026-12-29T07:16:08+07:00",
+  "end": "2026-12-30T07:16:08+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 160
+   "items": 161
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 100
+   "items": 101
   },
   "Investor.id": {
    "via": "google",
-   "items": 164
+   "items": 75,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2197,6 +2200,24 @@
    "why": []
   },
   {
+   "id": "809439313b6f",
+   "title": "Emiten CPO Bersiap Hadapi Aturan DSI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T07:10:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5DNVJMYmp1YmN0eE9OTnlhUU0wbEN1blhCLVJNVWJQRTk2ZURjdElweTFGYTh6SkYwUG9ncFphSlhiSmtVZW4xaGI5TWFIbTBOQ0ZzMGp6Q2dFTEgxeGFyQnpUbmF5ejNyRUhVZG9Jb1R3b3g5cEJESDN3?oc=5",
+     "title": "Emiten CPO Bersiap Hadapi Aturan DSI"
+    }
+   ],
+   "w": 1.1,
+   "why": []
+  },
+  {
    "id": "ee4972abfa99",
    "title": "Beras Premium 5 Kg Langka di Alfamart–Indomaret Cs, Ini Biang Keroknya",
    "category": "Kinerja",
@@ -3540,24 +3561,6 @@
      "time": "2026-12-29T07:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOYTBmUFBRZVZkZ2ozT0Nibkg2NlJDbVJESnJvckZZaVE0Y2dPWENzaVF0ZXZoMkFER2hPLU14RXg0M0dTeFFhU0FRV2ZYT2FhWWY5Nl9FOFkzaWh0Q3l4ajZvODJJa3ZRTHgyTGNTeWFwSU5mQjNucFhLX1FfX24xVTc2Q3RIQnBZeWxJVGJ2bzBERTIxS1hSWXg2SzFiU3hlZHlGeUQtRlhUV2hjR2VYLUxHME5XNVB6c2tFY1pvN0tLcnVV?oc=5",
      "title": "Peta Baru Industri Asuransi, Merger dan Spin-off Warnai Konsolidasi 2026"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "91e8655cb97f",
-   "title": "Trump Biarkan Aturan Pembatasan Cip AI China Berlaku",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Trump mengatakan akan membiarkan aturan baru yang membatasi akses China terhadap cip kecerdasan buatan (AI) berlaku sebagai undang-undang.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-29T07:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131798/trump-biarkan-aturan-pembatasan-cip-ai-china-berlaku",
-     "title": "Trump Biarkan Aturan Pembatasan Cip AI China Berlaku"
     }
    ],
    "w": 0.3,
