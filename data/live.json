@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T10:13:12+07:00",
+ "updated": "2026-12-30T10:16:12+07:00",
  "window": {
-  "start": "2026-12-29T10:13:12+07:00",
-  "end": "2026-12-30T10:13:12+07:00",
+  "start": "2026-12-29T10:16:12+07:00",
+  "end": "2026-12-30T10:16:12+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 166
+   "items": 129,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 101
+   "items": 102
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 168
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -479,47 +482,6 @@
    ]
   },
   {
-   "id": "aead66bd658f",
-   "title": "Perkuat Bisnis pada 2027, Victoria Care (VICI) Jajaki Akuisisi Secret Garden",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "VICI"
-   ],
-   "summary": "PT Victoria Care Indonesia Tbk (VICI) menjajaki peluang akuisisi merek Secret Garden sebagai bagian dari strategi pertumbuhan anorganik pada 2027. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T10:14:34+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZYVpSSVBCbHJFMWNveWk3OHJZaHlRSGRiRmh2ODFJb2VfSFNUdVpjZzlRRHlhZ3Q4eC1oRFkzODVvdUxKOTh6VlE0NThOWDlLYzhiRlNMZnUybk1NRWc?oc=5",
-     "title": "Victoria Care Indonesia (VICI) Menjajaki Akuisisi Merek Baru"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T06:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-bisnis-pada-2027-victoria-care-vici-jajaki-akuisisi-secret-graden",
-     "title": "Perkuat Bisnis pada 2027, Victoria Care (VICI) Jajaki Akuisisi Secret Graden"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T06:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-bisnis-pada-2027-victoria-care-vici-jajaki-akuisisi-secret-garden",
-     "title": "Perkuat Bisnis pada 2027, Victoria Care (VICI) Jajaki Akuisisi Secret Garden"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T09:35:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOeEtMSWNWcG9jaUc3cEEwSXVhREctRi1EYTc1a1h0b2xJTFBtSzJxTU1uUXZuZEN2UjJJX29UcnFfMll1eVQwd3ZyZkVlVHZTMTVsb2tpOEpEcGpUWnNSUTVMdUhTMnhtOER5aVI1MUtoeUhTTzI3Zml3alRhRmpvN1JrYTAzamxhcC1yQUVxMXo3cjM2d29WUXhDSGgwZ1otc2NqVFZDUzBqWnh6ZkE?oc=5",
-     "title": "Victoria Care (VICI) Bidik Akuisisi Secret Garden pada 2027"
-    }
-   ],
-   "w": 5.7,
-   "why": [
-    "m:3",
-    "a:berat"
-   ]
-  },
-  {
    "id": "34098576392a",
    "title": "Perhitungan Tambahan PNBP Perusahaan Tambang yang Belum Capai 60%",
    "category": "Makro",
@@ -749,6 +711,41 @@
     }
    ],
    "w": 4.55,
+   "why": [
+    "m:2",
+    "a:berat"
+   ]
+  },
+  {
+   "id": "f867a3367222",
+   "title": "Perkuat Bisnis pada 2027, Victoria Care (VICI) Jajaki Akuisisi Secret Garden",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "VICI"
+   ],
+   "summary": "PT Victoria Care Indonesia Tbk (VICI) menjajaki peluang akuisisi merek Secret Garden sebagai bagian dari strategi pertumbuhan anorganik pada 2027. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T06:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perkuat-bisnis-pada-2027-victoria-care-vici-jajaki-akuisisi-secret-graden",
+     "title": "Perkuat Bisnis pada 2027, Victoria Care (VICI) Jajaki Akuisisi Secret Graden"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T06:30:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perkuat-bisnis-pada-2027-victoria-care-vici-jajaki-akuisisi-secret-garden",
+     "title": "Perkuat Bisnis pada 2027, Victoria Care (VICI) Jajaki Akuisisi Secret Garden"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T09:35:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOeEtMSWNWcG9jaUc3cEEwSXVhREctRi1EYTc1a1h0b2xJTFBtSzJxTU1uUXZuZEN2UjJJX29UcnFfMll1eVQwd3ZyZkVlVHZTMTVsb2tpOEpEcGpUWnNSUTVMdUhTMnhtOER5aVI1MUtoeUhTTzI3Zml3alRhRmpvN1JrYTAzamxhcC1yQUVxMXo3cjM2d29WUXhDSGgwZ1otc2NqVFZDUzBqWnh6ZkE?oc=5",
+     "title": "Victoria Care (VICI) Bidik Akuisisi Secret Garden pada 2027"
+    }
+   ],
+   "w": 4.41,
    "why": [
     "m:2",
     "a:berat"
@@ -2119,24 +2116,6 @@
    "why": []
   },
   {
-   "id": "27668a660ee7",
-   "title": "Lonjakan Harga Energi Bisa Kerek Inflasi",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T10:14:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2X1NsZVYwS01HSWRLbTZBTkhaWWF6eGtrOVh5RGsteVFMNHF6TE9tYjRNbTczOUQyUDFGanlrOG5QZDdKRk1QX2luVHphSkZoX1FUM2dVS3FDVEJhY21HWW0ya1M0Uy1HNXc?oc=5",
-     "title": "Lonjakan Harga Energi Bisa Kerek Inflasi"
-    }
-   ],
-   "w": 1.4,
-   "why": []
-  },
-  {
    "id": "08cad22feda2",
    "title": "Raup Cuan di Hari Terakhir Perdagangan 2026 Lewat 3 Saham",
    "category": "Industri",
@@ -2473,24 +2452,6 @@
      "time": "2026-12-29T10:49:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMUtZXzJjN3FDdWxWamRRaDlWN08yY2x2djJHTzRqTmVrNDVJYjYtY3NVdWhkTW1nZEZ3Y1o2UUdWZW84eWJYWVpTVXR2ajdJNnpRUnp3RDQxakdZUXNIQTRjZ0c4dW01SEtyalV3TkNWYm0weXpmejB5VF9JaDVVTDZqQWRjNXZscFBId3VqeFVIblJZSUtEdU43SGtuek1SbVNDNzBuRFJQRnR5REE?oc=5",
      "title": "OJK Terbitkan Izin Usaha Asuransi Central Asia Syariah"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "9393bc173873",
-   "title": "OJK pembiayaan kendaraan listrik",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T10:14:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE00eXo5c01FbGR0T0NDZVlqN2RtTjdYWXRmaFNRWm9HN2xDQVNsSGFHOFhZLUU3di1uOXlSTkl3aFp4R3FGV3ZHLUViYlNER0VBSG10U2JSRU5tLTc2UlZsdDlrVHZ0TzdQZVhUQjRHZTRWOHZMZ1FWcw?oc=5",
-     "title": "OJK pembiayaan kendaraan listrik"
     }
    ],
    "w": 1.1,
@@ -2983,26 +2944,6 @@
      "time": "2026-12-29T11:30:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UZGlRd20wdVlkNzlwMFYzV09fS0VzUnFZV0tZNHZmYkg4ZmNjRXFMNEJuUFJuVF8wbkN5RFJMQUhGcEVaZWh4eGNYYy1uWkZSSEgyNWVZUVRRSFNWckxCR2xWcVIzS0hQbnc3X2lPMDBQZy00WkE?oc=5",
      "title": "Cinema XXI (CNMA) Mengerem Ekspansi"
-    }
-   ],
-   "w": 0.6,
-   "why": []
-  },
-  {
-   "id": "13d23e907bcd",
-   "title": "Perhimpunan Hotel Dan Restoran Indonesia (PHRI)",
-   "category": "Kinerja",
-   "tickers": [
-    "PHRI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T10:14:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRVJwR3VjbXhaaEg4ZWRoYk1QeUFzRDRWa0RCS29nLXBURHZkY0ZxMFZIZzd1RDRfRS1pdkRPeHpLbngxOHZHWVFQWEFYSDg5Q3piTjZrN0diTGdSZk9XeWdVelpRYmVXZnZ4NmJla21hMlhRLVo1WV9TbXVQdy1CekVZQWQ4SFF0c2xxcQ?oc=5",
-     "title": "Perhimpunan Hotel Dan Restoran Indonesia (PHRI)"
     }
    ],
    "w": 0.6,
@@ -3550,6 +3491,24 @@
     }
    ],
    "w": 0.2,
+   "why": []
+  },
+  {
+   "id": "f24df42dd152",
+   "title": "Saham-Saham Ngebut, 2 Emiten Tommy Soeharto Ikut Tancap Gas",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T10:11:27+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQS0l4aldDSVFGamo4N1RwZl9pbUNMTHNmeFlyLTJINGotcWg2U1VaaV9MM3hvbXpjYlNUektqSks4X0RmQTN1MHFaLWdwQVlrNllvdjd4NW5PY1pRYWlfMlVWdTNYTWRILXdRdnZhRkFuYnp4c21tVDVUaVp1d0tpWDB0emhCOEo3MkVlQS10a3F4ZFNCVmc?oc=5",
+     "title": "Saham-Saham Ngebut, 2 Emiten Tommy Soeharto Ikut Tancap Gas"
+    }
+   ],
+   "w": 0.0,
    "why": []
   },
   {
