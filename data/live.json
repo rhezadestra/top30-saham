@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T19:48:02+07:00",
+ "updated": "2026-12-30T19:51:02+07:00",
  "window": {
-  "start": "2026-12-29T19:48:02+07:00",
-  "end": "2026-12-30T19:48:02+07:00",
+  "start": "2026-12-29T19:51:02+07:00",
+  "end": "2026-12-30T19:51:02+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 185
+   "items": 79,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +61,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 102,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1177,34 +1184,6 @@
    ]
   },
   {
-   "id": "aea2332e2d2b",
-   "title": "Ekspansi ke Industri Batubara, MEJA Siap Gelar Rights Issue",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "MEJA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T19:50:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPXy12OXoteThfaTR6OG1yVWxmZGZsNDhqUEZobjkzQXdMdXJoVFB3NzdBZ3JCV1hzQTI3S3lIcnpiSHJWS1pqME5nQzZ6NndHbjBxOExENTlYcWNnbTlQX1ZlM2xKNFFUU0xyNzR0Z19zWG9pZUxES011MUxOZmN4VzlReVlZekdmNlJJN1BVS3ZKb09la2dqdHhwUWxRQnk5WHRiUm93TGZBRl81R3fSAaYBQVVfeXFMUFZTYlNXZzZjQnp4UmMwQ3Njd2s5M2plblZ5dlExNGpUX3VaUXUtQmNwR0RQbXFtNllwQldIaDFJQUhNZ25TbXlKZTZpQ0VRX1lnTHZJUEw1YlJWUlVMLXlhZV92SDNGbjl5RU9vMWFhVGlOTEUyUElQeHEtZ1VRWlpOTjRZUWJFR3pncmpPcGZobkZhOGNZdEVsQ0E5TE9vSWdqNm01Zw?oc=5",
-     "title": "MEJA Rights Issue Rp 1,34 Triliun untuk Akuisisi TCP, Simak Sejumlah Risiko"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T07:16:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOVHRwdVVPNjNONXhRSktZUFlORkI2aXVKR3QtRnRaRERrTmZxWUNJM2EwSHZtQ3JUdW9xcS1CUEM4RVIwVW9adWlJZ3IwVDdSWXJZSktoYUM4bkR6MmNTZGNNSFZ2SjdOdTZRNTRQRVZaX01fczAzTm0wcC13N1FkNTBtOWUxc1c3eVlSTEhmV0dCcExjWjZ3?oc=5",
-     "title": "Ekspansi ke Industri Batubara, MEJA Siap Gelar Rights Issue"
-    }
-   ],
-   "w": 3.45,
-   "why": [
-    "a:berat"
-   ]
-  },
-  {
    "id": "e79141bd1e69",
    "title": "Hartadinata (HRTA) Kantongi Izin Gadai Nasional, Siap Ekspansi ke Seluruh Indonesia",
    "category": "Aksi korporasi",
@@ -1734,6 +1713,28 @@
      "time": "2026-12-30T07:18:33+07:00",
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcmFMSDZQa1JRdUhVYWljNlNWTS00TlNWd3RPM2FrS0hXUTZQVHc2aWJHWmpXdzZvYlFrbkphdmpvQ0w5aFN3WjNnSWlWUzdLa01nQmNkOHVuRUUzYWwzYzBETjBLbEsyLXZMYUFtWlU5OFE5MGhSRXg5MWwtSWRnVnA2aFVWZmh0M3c?oc=5",
      "title": "COIN Batal Akuisisi Saham Perusahaan Data Center"
+    }
+   ],
+   "w": 2.6,
+   "why": [
+    "a:berat"
+   ]
+  },
+  {
+   "id": "922ff715a533",
+   "title": "Ekspansi ke Industri Batubara, MEJA Siap Gelar Rights Issue",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MEJA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T07:16:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOVHRwdVVPNjNONXhRSktZUFlORkI2aXVKR3QtRnRaRERrTmZxWUNJM2EwSHZtQ3JUdW9xcS1CUEM4RVIwVW9adWlJZ3IwVDdSWXJZSktoYUM4bkR6MmNTZGNNSFZ2SjdOdTZRNTRQRVZaX01fczAzTm0wcC13N1FkNTBtOWUxc1c3eVlSTEhmV0dCcExjWjZ3?oc=5",
+     "title": "Ekspansi ke Industri Batubara, MEJA Siap Gelar Rights Issue"
     }
    ],
    "w": 2.6,
@@ -3051,6 +3052,26 @@
     }
    ],
    "w": 1.1,
+   "why": []
+  },
+  {
+   "id": "ec4296b02e82",
+   "title": "Dana Kompensasi Rp1,46 Miliar untuk 2.879 Investor PANR Segera Cair",
+   "category": "Kinerja",
+   "tickers": [
+    "PANR"
+   ],
+   "summary": "Dana Kompensasi Rp1,46 Miliar untuk 2.879 Investor PANR Segera Cair (Foto: dok PANR)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T19:47:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/dana-kompensasi-rp146-miliar-untuk-2879-investor-panr-segera-cair",
+     "title": "Dana Kompensasi Rp1,46 Miliar untuk 2.879 Investor PANR Segera Cair"
+    }
+   ],
+   "w": 1.0,
    "why": []
   },
   {
@@ -4743,24 +4764,6 @@
      "time": "2026-12-30T07:20:27+07:00",
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1kcHlMcDkyaGdLVHJoU2JPZXRzQTVkMEtlYVlVM0U2N0c1aFRmU01TNXZETmxGVTNLS1RDTmVlMUlzSkU3ajkxc3hqVVY0eGRkRGxmNHdDMGtTTnZtaXhtUzB5NGhkaV9pMDRJQW02cHNCME1C?oc=5",
      "title": "Emiten Prajogo Garap Proyek Baru"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "256ff299375a",
-   "title": "Daftar Saham Tercuan 2026, Ada yang Naik Ribuan Persen",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Menutup \\ 2026, IHSG jatuh mencapai 40%. Namun sejumlah saham justru berhasil melesat.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T07:03:39+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131903/daftar-saham-tercuan-2026-ada-yang-naik-ribuan-persen",
-     "title": "Daftar Saham Tercuan 2026, Ada yang Naik Ribuan Persen"
     }
    ],
    "w": 0.0,
