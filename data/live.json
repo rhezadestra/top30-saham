@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T06:58:08+07:00",
+ "updated": "2026-12-30T07:01:09+07:00",
  "window": {
-  "start": "2026-12-29T06:58:08+07:00",
-  "end": "2026-12-30T06:58:08+07:00",
+  "start": "2026-12-29T07:01:09+07:00",
+  "end": "2026-12-30T07:01:09+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 158
+   "items": 21,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +58,19 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 102
+   "items": 40,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 2,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1462,6 +1475,28 @@
    "w": 2.65,
    "why": [
     "m:2"
+   ]
+  },
+  {
+   "id": "b71413caadbc",
+   "title": "Inocycle (INOV) Kantongi Restu Pemegang Saham untuk Divestasi Urecel Indonesia",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "INOV"
+   ],
+   "summary": "PT Inocycle Technology Group Tbk (INOV) mengantongi persetujuan pemegang saham untuk menjual 45,8 persen kepemilikan saham di PT Urecel Indonesia. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T07:00:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/inocycle-inov-kantongi-restu-pemegang-saham-untuk-divestasi-urecel-indonesia",
+     "title": "Inocycle (INOV) Kantongi Restu Pemegang Saham untuk Divestasi Urecel Indonesia"
+    }
+   ],
+   "w": 2.6,
+   "why": [
+    "a:berat"
    ]
   },
   {
