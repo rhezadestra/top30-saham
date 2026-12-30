@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T15:47:59+07:00",
+ "updated": "2026-12-30T15:50:59+07:00",
  "window": {
-  "start": "2026-12-29T15:47:59+07:00",
-  "end": "2026-12-30T15:47:59+07:00",
+  "start": "2026-12-29T15:50:59+07:00",
+  "end": "2026-12-30T15:50:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 166
+   "items": 165
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 91
+   "items": 92
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,14 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 86,
+   "items": 41,
    "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
     "google: HTTPError HTTP Error 429: Too Many Requests"
    ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 169
+   "items": 100,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -276,19 +280,13 @@
  },
  "topics": [
   {
-   "id": "c190b8765805",
+   "id": "f8cb32b1d699",
    "title": "Aturan PNBP Tambahan Perusahaan Tambang, Ini Emiten yang Bakal Terdampak",
    "category": "Regulasi",
    "tickers": [],
    "summary": "Perhapi menilai regulasi baru mengenai tambahan Penerimaan Negara Bukan Pajak (PNBP) di sektor pertambangan akan semakin memberatkan industri tambang.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T15:48:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTFR2MFFjNDdmWDM4QVFKV19CT29URm9nMElPTE5wVWpPdnd3d1duOXdsV2VyYVUxazB5VTJHYnhkZUQ3WUNyQUNhNk1MZ3lOYk9pMjlUMXlXMHFPTmtpb2V2ajI0Rm9YOU1iWGNib2xyeV9vZDhfV0hpNmREQlFULTFnS0lHbXZMX1F3OWVJU181ckR0WmVTRjJrakpfNzRBZktqRDJOS1Q1ekl3TUFmV29UMzZ0OHNTU0NyNnZnOHpnaU85?oc=5",
-     "title": "Aturan Top Up PNBP Tambang, Pengusaha Soroti Kriteria hingga Hitungan Biaya"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-29T18:45:20+07:00",
@@ -344,7 +342,7 @@
      "title": "Aturan Baru Berpotensi Menambah PNBP, Laba Emiten Pertambangan Diproyeksi Menurun"
     }
    ],
-   "w": 8.49,
+   "w": 8.43,
    "why": [
     "b:kebijakan",
     "m:4"
@@ -566,33 +564,6 @@
    ]
   },
   {
-   "id": "b250440fd81f",
-   "title": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T15:49:16+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWmdWcXdkSUJVZ3hLMzhrdmpMVm5CZWVqeWJZaEtvaUFDZVg5RHZrbmtBdWRlZDFJbTd1Qk93b2k5VUtONjZVTzVqeTBkaWhmQkRyRE1xNEw4M3dZOThrLTJRY05JM2lBWWRucUNXdG9VLW9GV0RlV1UybWpTQ2ZuV0tKTTkySEpWSXhqTzI3ZDdjem9SZW9NcW9OXzJWZ9IBlwFBVV95cUxOMGl4NUQ0bTJNU21HaWtxa1l0TXdtV1YzQmxBUnVRdUpHOElsSzF5RTlMMUlwYll2OEo1UDNPUTl5N0x5ZjhnMWM5MDl3clJPWlVmTjNTbXhWalZxVGdzcnlLNnlfT1EwTmM2UW42SUVzU1B3LVVCMzV6RWZvdzNmTkJicFRadmJlOUlGd2hZbFpvYVdZc3dZ?oc=5",
-     "title": "Aturan Teknis Terbit, Ini Syarat Danantara dan BUMN Dapat PPh 0%"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T10:20:00+07:00",
-     "url": "https://www.idxchannel.com/economics/suahasil-terbitkan-aturan-pajak-danantara-bumn-hibah-saham-kena-pph-0-persen",
-     "title": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen"
-    }
-   ],
-   "w": 5.55,
-   "why": [
-    "b:kebijakan",
-    "m:2"
-   ]
-  },
-  {
    "id": "4d1c2f4a7f18",
    "title": "HUMI Tambah Kapal Oil & Chemical Tanker, Targetkan 10 Armada Baru Sepanjang 2026",
    "category": "Kinerja",
@@ -622,6 +593,44 @@
     }
    ],
    "w": 4.81,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
+   "id": "6116a9d95d19",
+   "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK mengenakan denda Rp2,63 triliun untuk 32 kasus manipulasi pasar modal. Denda ini melibatkan 1.110 pihak dan keuntungan dikembalikan kepada korban.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T10:56:15+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230105034-17-798350/ojk-bongkar-32-kasus-manipulasi-pasar-denda-tembus-rp263-t",
+     "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T12:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSmhVWE9iR3J4OElNVWdiLUJ3V0VzTktkeEFrU0ExdUU5T25kSC1oQzl5MUlJUXBDWXZSSmVmU2VxQzc1OW5FTUZ0dkh0UDdGbS1fTklXNWp6NHl4U0hLNmN6TDdfNk9lNVVxR1hLNllzU2VTQV9ESF9HVzBBZFRPZHotZzBPQWMtQU5ZWEJqby14X1pwVnVBYVdSYTF1dEZBS3pyN3lZMlBwMFpIU19Vb2E1cGo5QQ?oc=5",
+     "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Modal di 2026, Denda Tembus Rp 2,63 Triliun"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T14:55:17+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230132417-17-798417/ojk-kembalikan-dana-korban-rp271-m-dari-denda-manipulasi-pasar-rp2-t",
+     "title": "OJK Kembalikan Dana Korban Rp27,1 M dari Denda Manipulasi Pasar Rp2 T"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T15:50:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131973/denda-ojk-tembus-rp2-63-t-sepanjang-2026",
+     "title": "Denda OJK Tembus Rp2,63 T Sepanjang 2026"
+    }
+   ],
+   "w": 4.6,
    "why": [
     "m:3"
    ]
@@ -762,6 +771,26 @@
      "time": "2026-12-30T12:34:00+07:00",
      "url": "https://www.idxchannel.com/market-news/dukung-emiten-penuhi-target-free-float-ojk-janjikan-aturan-private-placement-terbit-awal-2027",
      "title": "Dukung Emiten Penuhi Target Free Float, OJK Janjikan Aturan Private Placement Terbit Awal 2027"
+    }
+   ],
+   "w": 4.0,
+   "why": [
+    "b:kebijakan"
+   ]
+  },
+  {
+   "id": "bf7c74a49ac6",
+   "title": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T10:20:00+07:00",
+     "url": "https://www.idxchannel.com/economics/suahasil-terbitkan-aturan-pajak-danantara-bumn-hibah-saham-kena-pph-0-persen",
+     "title": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen"
     }
    ],
    "w": 4.0,
@@ -1099,33 +1128,47 @@
    ]
   },
   {
-   "id": "6116a9d95d19",
-   "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK mengenakan denda Rp2,63 triliun untuk 32 kasus manipulasi pasar modal. Denda ini melibatkan 1.110 pihak dan keuntungan dikembalikan kepada korban.",
+   "id": "072e8b5be0e0",
+   "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM",
+   "category": "Kinerja",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Bareskrim Polri dan OJK menetapkan 18 tersangka dalam kasus insider trading dan penipuan reksa dana. Penegakan hukum ini prioritaskan perlindungan investor.",
    "summaryFrom": "CNBC Indonesia",
    "sources": [
     {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T10:56:15+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230105034-17-798350/ojk-bongkar-32-kasus-manipulasi-pasar-denda-tembus-rp263-t",
-     "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T12:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSmhVWE9iR3J4OElNVWdiLUJ3V0VzTktkeEFrU0ExdUU5T25kSC1oQzl5MUlJUXBDWXZSSmVmU2VxQzc1OW5FTUZ0dkh0UDdGbS1fTklXNWp6NHl4U0hLNmN6TDdfNk9lNVVxR1hLNllzU2VTQV9ESF9HVzBBZFRPZHotZzBPQWMtQU5ZWEJqby14X1pwVnVBYVdSYTF1dEZBS3pyN3lZMlBwMFpIU19Vb2E1cGo5QQ?oc=5",
-     "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Modal di 2026, Denda Tembus Rp 2,63 Triliun"
+     "media": "Bisnis",
+     "time": "2026-12-30T08:11:58+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNFBLQnRIcWxVX0hqSTNES2R6STQ0YkZUUmRJZHBXVzY4a0wyYncwOVZyQ0FweDlhVGhDVmhPaXB1Q0hjQjFxaHJtdUJRTV9yRXJPaWd5ZWNGcF9Md3M2UnplLWluVkNwTkxPQk1xM0VJV0htT2hmU2lXWjRCRVdBRDF0elNPMlJoS0Yxc2lrU3NSNm55clloU05yZlFSTmF1clpIcV9ZUXRjejJqeFlKVm5ZYUNubFFwdURv?oc=5",
+     "title": "Kronologi Kasus Supra Sekuritas, dari Transaksi DSSA hingga Sanksi OJK"
     },
     {
      "media": "CNBC Indonesia",
-     "time": "2026-12-30T14:55:17+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230132417-17-798417/ojk-kembalikan-dana-korban-rp271-m-dari-denda-manipulasi-pasar-rp2-t",
-     "title": "OJK Kembalikan Dana Korban Rp27,1 M dari Denda Manipulasi Pasar Rp2 T"
+     "time": "2026-12-30T14:54:53+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230145352-17-798466/bareskrim-ojk-umumkan-18-tersangka-kasus-dssa-dan-minna-padi-am",
+     "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:04:45+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230144625-17-798465/bareskrim-ojk-ungkap-modus-kejahatan-manipulasi-saham-dssa",
+     "title": "Bareskrim dan OJK Ungkap Modus Kejahatan Manipulasi Saham DSSA"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:16:04+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230151414-17-798484/sakit-jantung-salah-satu-tersangka-kasus-minna-padi-am-tak-ditahan",
+     "title": "Sakit Jantung, Salah Satu Tersangka Kasus Minna Padi AM Tak Ditahan"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:49:38+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230150705-17-798483/direktur-utama-supra-sekuritas-jadi-tersangka-manipulasi-saham-dssa",
+     "title": "Direktur Utama Supra Sekuritas Jadi Tersangka Manipulasi Saham DSSA"
     }
    ],
-   "w": 3.31,
+   "w": 3.24,
    "why": [
     "m:2"
    ]
@@ -1160,46 +1203,6 @@
    "w": 3.21,
    "why": [
     "m:3"
-   ]
-  },
-  {
-   "id": "072e8b5be0e0",
-   "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM",
-   "category": "Kinerja",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Bareskrim Polri dan OJK menetapkan 18 tersangka dalam kasus insider trading dan penipuan reksa dana. Penegakan hukum ini prioritaskan perlindungan investor.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T08:11:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNFBLQnRIcWxVX0hqSTNES2R6STQ0YkZUUmRJZHBXVzY4a0wyYncwOVZyQ0FweDlhVGhDVmhPaXB1Q0hjQjFxaHJtdUJRTV9yRXJPaWd5ZWNGcF9Md3M2UnplLWluVkNwTkxPQk1xM0VJV0htT2hmU2lXWjRCRVdBRDF0elNPMlJoS0Yxc2lrU3NSNm55clloU05yZlFSTmF1clpIcV9ZUXRjejJqeFlKVm5ZYUNubFFwdURv?oc=5",
-     "title": "Kronologi Kasus Supra Sekuritas, dari Transaksi DSSA hingga Sanksi OJK"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T14:54:53+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230145352-17-798466/bareskrim-ojk-umumkan-18-tersangka-kasus-dssa-dan-minna-padi-am",
-     "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:04:45+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230144625-17-798465/bareskrim-ojk-ungkap-modus-kejahatan-manipulasi-saham-dssa",
-     "title": "Bareskrim dan OJK Ungkap Modus Kejahatan Manipulasi Saham DSSA"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:16:04+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230151414-17-798484/sakit-jantung-salah-satu-tersangka-kasus-minna-padi-am-tak-ditahan",
-     "title": "Sakit Jantung, Salah Satu Tersangka Kasus Minna Padi AM Tak Ditahan"
-    }
-   ],
-   "w": 3.1,
-   "why": [
-    "m:2"
    ]
   },
   {
@@ -3546,24 +3549,6 @@
    "why": []
   },
   {
-   "id": "9a6d9cc5492f",
-   "title": "Penurunan Target Cukai Rokok Tidak Membawa Dampak Merata Bagi Emiten",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T15:49:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOODM3TVNfWFYtSG1tY0MyT3Q4eGNZaTJXbTNLZW1LUmVlWDBSVmdVUjcyN2FCUWRuRTJuM3d2SnRYUTdIZU13RGJKNkUxVWNYaTVEUFEyc01ablhmRVA2Z054ckJuN2szWFZLOHdzMXcwTENOR1BUeTQ1WDRiSzRTc2VNNWkybXNSVXBNRDNwUUgzQXBYLV80QWEwaVFPRHEtaU5GeFRDb9IBnwFBVV95cUxQN24xZXVXMlRyS25Xb25zbUlfUXJVTEROSWRMMmFES05wYmQ1T0MwaVZVd291QTBubmZqanFDVk1qNkRlVUdfZW1JOHd4UkgwZmNreGZpUllkbV9McTNsY0ZxdVo5ZjNOWTZYQ1phXzVpRlp1WVBrajNOaUdWT1h6VG10alRtNXR6NzRVbWNhWUJGU2hhUUZWeV9aN3dtOE0?oc=5",
-     "title": "Penurunan Target Cukai Rokok Tidak Membawa Dampak Merata Bagi Emiten"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
    "id": "36bb5df6076a",
    "title": "Investor Melonjak 77% ke 35,9 Juta Meski Pasar Modal RI Bergejolak",
    "category": "Industri",
@@ -4642,6 +4627,24 @@
      "time": "2026-12-29T19:22:38+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd0lVaENaMWthN2xrSUswcWZhTHdDYkZaZndyZFNoWTQ4Qk1fMWNDTnQzX0lLNTVHbEdLYm8tSW9XZjktd0ZHWG1qWFVfUllyQlhKMWxLZHdyQU1XMTl3TkZUQkQ1X21OakhzVTVWVXF0YXlFSEMwTzl4VWhVQ2dMTzNHMDdKN0RTNDRoOGhpSjVtN3RIQUFjVV9rRWpxdzg0WldsZTBIZWtrVWlXV3VORWI0bm1xd9IBrwFBVV95cUxQeUZzRFY2TmFpUnEzb0JzbGRTMkswZHBQbmxhaGczcXUya0hNNjdhTXdyOHo3NHlFeHpYeTVBVGNKaThJTjJRTU9CeU4tS0tlaGk4VHV5cDJqdjFqYVV0SmNlN1VCVUN3ZkJqNFB6Y2h5amF0QU5XQXUycW9veldhX1dHaFd5UnBabVkyRW0wQnJzMEtPelRVVnltcWxta21IVGVrSE55ZTN1YkRLZUlj?oc=5",
      "title": "BTN Batasi Limit Transaksi Selama Libur Nataru 2026, BI-FAST Rp 100 Juta per Hari"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "7ee2867e747d",
+   "title": "Rotasi Saham Diprediksi Terbatas, Ini Sektor yang Berpeluang Bersinar di 2027",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T19:15:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTk5MVVl0U3U2TGRmWDd6YjlyX2p1SUZoS2hfdDJLelVjZjJFLVgyeWlCLW5NRDhHd0VLRVF5TUEwU3JQQWVHTHRJSk44WWpkSjI0WDV5WFBDaTRwVE9BczY4YlR3UlZwbzJjX04wTkpOcFF5NHNnbEZXZDYxb3RIcXBxQWxMMHgwdHB5eEVnaWRfX3ZyX1FIV1psYklQYThwVUV6TU45YktQNTR4S21vZmtR0gGqAUFVX3lxTE5jMHd6TVJCc1dHQ2N2Q3huVTczb1k0LVpyTVVsNm8zbVRqR0tCZnRPX2pHeXJzUEQ2MEhZT1Vrb0JFRzhCSUNKQXhnaWwwQ0JFOUNnY3NET3ZxSDBWX0txTDBHQ2xsVkdGLS1ENmVuYXdFWGRjWkRmbXpCYVZWYnRmQVZ6N1I5LTFWZVR0ODVaSUhBN3JLdUpac19XajZSamZ6dkZSZEozUVVn?oc=5",
+     "title": "Rotasi Saham Diprediksi Terbatas, Ini Sektor yang Berpeluang Bersinar di 2027"
     }
    ],
    "w": 0.0,
