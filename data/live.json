@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T15:08:15+07:00",
+ "updated": "2026-12-30T15:11:14+07:00",
  "window": {
-  "start": "2026-12-29T15:08:15+07:00",
-  "end": "2026-12-30T15:08:15+07:00",
+  "start": "2026-12-29T15:11:14+07:00",
+  "end": "2026-12-30T15:11:14+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 170
+   "items": 131,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 165
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1913,32 +1916,6 @@
    "why": []
   },
   {
-   "id": "81705e81e393",
-   "title": "Pemerintah Atur Pungutan Tambang 60 Persen, Bagaimana Risiko 9 Saham Batu Bara?",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Aturan baru pungutan tambang dalam PMK 95/2026 berpotensi menekan laba saham batu bara. Pemerintah menargetkan penerimaan minimal 60 persen dari total manfaat SDA dengan batas mining cost 50 persen dari pendapatan.",
-   "summaryFrom": "Mikirduit",
-   "sources": [
-    {
-     "media": "Mikirduit",
-     "time": "2026-12-29T15:09:05+07:00",
-     "url": "https://www.mikirduit.com/pemerintah-atur-pungutan-tambang-60-persen-bagaimana-risiko-9-saham-batu-bara/",
-     "title": "Pemerintah Atur Pungutan Tambang 60 Persen, Bagaimana Risiko 9 Saham Batu Bara?"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T06:56:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWkE0RWIzbDF3cEUwYUNYRVdpQmQ2eV82cjJ3YVFiYzlkeVQ2djctT3JzVkdhMGU2X0c0Y1VvQUdvZjNZeGtaMEl6VnQxSWxWUVdiblp4c1JKajNXYWJicERrYU5QUEhWenViN0tRcGhkSUIwRVd5QmxsY3Z3OE0ydFlTLXczejlZckJJbnBiMzNYRXJhTHozZ3hhNUFDQjlzdnphdy1uT295ZFNlR18yLXdhZUw?oc=5",
-     "title": "Pemerintah Bebaskan Pungutan Ekspor ke Eropa, Bagaimana Dampaknya ke Sektor Sawit?"
-    }
-   ],
-   "w": 1.75,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "ba10426655e7",
    "title": "⁠Bank Mandiri Perkuat Kedekatan dengan Nasabah Lewat Apresiasi di Akhir Tahun",
    "category": "Kinerja",
@@ -2393,6 +2370,24 @@
     }
    ],
    "w": 1.31,
+   "why": []
+  },
+  {
+   "id": "a8ab15b110be",
+   "title": "OJK Ingatkan Pemerintah Soal Pemanfaatan Rekening Gratis",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Otoritas Jasa Keuangan (OJK) angkat bicara terkait pembukaan rekening gratis oleh pemerintah.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T15:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131975/ojk-ingatkan-pemerintah-soal-pemanfaatan-rekening-gratis",
+     "title": "OJK Ingatkan Pemerintah Soal Pemanfaatan Rekening Gratis"
+    }
+   ],
+   "w": 1.1,
    "why": []
   },
   {
@@ -3258,26 +3253,6 @@
    "why": []
   },
   {
-   "id": "1bc9162ab54e",
-   "title": "ASBI Optimistis Profitabilitas Dapat Meningkat pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "ASBI"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T15:09:32+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPREVIdTZ3akZQc0JOeUlxUzQ5NzVfcURaU1lCUFVDUC02NmswMUg1ZTRsT28yLUZqM1VIMkY4SE5PUTdtU0tidWFDZjQ5YzBKSVpYZmtaYjRDdE93akVRdUlWZkdkT3VYc1h4S0FrdUVMZHFLUWtPSGVoR1VHZEhqM1M1MU1xamlmbU1iMzVIMDUzMW9heUHSAY8BQVVfeXFMTjJjV3F5d29UelJwTDRncVB4X1FkdlRWRmxGWnU2TXR5Nmk5QjBnSU1udDNPMWJRTVVzdFhMa2NSeTB1WmNQSHZrdzhkakFUc09zekFwNElOV0l2N0FsNDhKeV9CZ0ZmRFAyWDVuTVY2bkQ5cmhJczBQRFJ5SUNYUS01WENHaFo5VmNHOXVic1k?oc=5",
-     "title": "ASBI Optimistis Profitabilitas Dapat Meningkat pada 2027"
-    }
-   ],
-   "w": 0.6,
-   "why": []
-  },
-  {
    "id": "f8abc7018e3e",
    "title": "Tahun Baru Naik KRL Tarif Rp1: Dilarang Bawa Petasan hingga Minimal Saldo Rp5.000",
    "category": "Regulasi",
@@ -3442,6 +3417,24 @@
      "time": "2026-12-30T08:00:00+07:00",
      "url": "https://www.idxchannel.com/economics/indonesia-tetapkan-bea-masuk-tambahan-atas-produk-terpal-impor",
      "title": "Indonesia Tetapkan Bea Masuk Tambahan Atas Produk Terpal Impor"
+    }
+   ],
+   "w": 0.3,
+   "why": []
+  },
+  {
+   "id": "40f38009fdea",
+   "title": "Pemerintah Bebaskan Pungutan Ekspor ke Eropa, Bagaimana Dampaknya ke Sektor Sawit?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T06:56:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWkE0RWIzbDF3cEUwYUNYRVdpQmQ2eV82cjJ3YVFiYzlkeVQ2djctT3JzVkdhMGU2X0c0Y1VvQUdvZjNZeGtaMEl6VnQxSWxWUVdiblp4c1JKajNXYWJicERrYU5QUEhWenViN0tRcGhkSUIwRVd5QmxsY3Z3OE0ydFlTLXczejlZckJJbnBiMzNYRXJhTHozZ3hhNUFDQjlzdnphdy1uT295ZFNlR18yLXdhZUw?oc=5",
+     "title": "Pemerintah Bebaskan Pungutan Ekspor ke Eropa, Bagaimana Dampaknya ke Sektor Sawit?"
     }
    ],
    "w": 0.3,
