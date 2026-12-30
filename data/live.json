@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T23:55:03+07:00",
+ "updated": "2026-12-31T00:01:03+07:00",
  "window": {
-  "start": "2026-12-29T23:55:03+07:00",
-  "end": "2026-12-30T23:55:03+07:00",
+  "start": "2026-12-30T00:01:03+07:00",
+  "end": "2026-12-31T00:01:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 184
+   "items": 149,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 105
+   "items": 44,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -4817,49 +4824,6 @@
   }
  ],
  "agenda": [
-  {
-   "d": "2026-12-30",
-   "j": "cum",
-   "k": "BBRI",
-   "id": "2d724b01d845",
-   "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMjBfQmQ4a2VacVduWjl4NlNSdHpXcnBYSXpCVlJwZUxYaTlYNmhBbktmMEFWZDFjTVpxX1JoZmVrUGlucDJfWlpzQ3pPU1pMODdQY2lxX2FnYjdJSXhNVURvVGVQZ21RMHRKLTJOWS1zUmFxenBxRmlMVjJaam5RWlBmcG96SjVKa3ZF?oc=5",
-   "n": "Cum date dividen interim Rp140 per saham",
-   "ai": 1
-  },
-  {
-   "d": "2026-12-30",
-   "j": "cum",
-   "k": "BMRI",
-   "id": "2d724b01d845",
-   "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMjBfQmQ4a2VacVduWjl4NlNSdHpXcnBYSXpCVlJwZUxYaTlYNmhBbktmMEFWZDFjTVpxX1JoZmVrUGlucDJfWlpzQ3pPU1pMODdQY2lxX2FnYjdJSXhNVURvVGVQZ21RMHRKLTJOWS1zUmFxenBxRmlMVjJaam5RWlBmcG96SjVKa3ZF?oc=5",
-   "n": "Cum date dividen interim Rp129 per saham",
-   "ai": 1
-  },
-  {
-   "d": "2026-12-30",
-   "j": "rights",
-   "k": "GIAA",
-   "id": "9a7219d7c50a",
-   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcFBFSno4VmY1cmsxMmNacVdjVVJFLU5qYW9MQURZQUpLUTZVQk1MTG5tei10cU8yNEltQ1l3a2o2ck5ha0lubHNMSXM0NDYyN04tVlNTQkd5LU9fTmJuYjRRX253Q3lUMUxkLVhMU2c4b0lkUlFWZFJDQXhOR3MxSk54MzZ6NVNjWU5uak9ISGJnZnNVdE4yV0J4Y1RDUmI1ZFZldFc4YTNCcGhreEUxOWJiYkRFaFFfTmdr?oc=5",
-   "n": "Mulai perdagangan dan pelaksanaan HMETD rights issue",
-   "ai": 1
-  },
-  {
-   "d": "2026-12-30",
-   "j": "split",
-   "k": "PKPK",
-   "id": "1f3295ffdd0e",
-   "u": "https://www.idxchannel.com/market-news/paragon-karya-pkpk-stock-split-110-harga-baru-berlaku-hari-ini",
-   "n": "Recording date stock split 1:10",
-   "ai": 1
-  },
-  {
-   "d": "2026-12-30",
-   "j": "makro",
-   "k": "",
-   "n": "FOMC minutes (December meeting)",
-   "m": "Federal Reserve"
-  },
   {
    "d": "2026-12-31",
    "j": "tenggat",
