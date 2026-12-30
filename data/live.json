@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T07:58:55+07:00",
+ "updated": "2026-12-30T08:01:56+07:00",
  "window": {
-  "start": "2026-12-29T07:58:55+07:00",
-  "end": "2026-12-30T07:58:55+07:00",
+  "start": "2026-12-29T08:01:56+07:00",
+  "end": "2026-12-30T08:01:56+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 162
+   "items": 137,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -532,9 +535,15 @@
      "time": "2026-12-30T06:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131911/serang-kuba-as-minim-dukungan-di-sidang-darurat-dk-pbb",
      "title": "Serang Kuba, AS Minim Dukungan di Sidang Darurat DK PBB"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T08:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131907/saham-korporasi-komoditas-terkait-kuba-melonjak-pasca-serangan-as",
+     "title": "Saham Korporasi Komoditas Terkait Kuba Melonjak Pasca-Serangan AS"
     }
    ],
-   "w": 6.76,
+   "w": 6.8,
    "why": [
     "b:perang",
     "m:4"
@@ -3205,6 +3214,24 @@
    ]
   },
   {
+   "id": "c1ecbacf5eb3",
+   "title": "Indonesia Tetapkan Bea Masuk Tambahan Atas Produk Terpal Impor",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Kemenkeu menerbitkan aturan pengenaan bea masuk tindakan pengamanan (BMTP) atas impor produk terpal plastik atau tarpaulin berbahan polietilena. (Foto: Ist)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T08:00:00+07:00",
+     "url": "https://www.idxchannel.com/economics/indonesia-tetapkan-bea-masuk-tambahan-atas-produk-terpal-impor",
+     "title": "Indonesia Tetapkan Bea Masuk Tambahan Atas Produk Terpal Impor"
+    }
+   ],
+   "w": 0.3,
+   "why": []
+  },
+  {
    "id": "e3599c59d4e7",
    "title": "Wapres Amran Gelar Rapat Bareng Bos BUMN, Kebut soal Realisasi Investasi",
    "category": "Makro",
@@ -3487,24 +3514,6 @@
      "time": "2026-12-29T08:28:31+07:00",
      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBhckp4OVdIRFZyekNqQmZzbFdKa1RTOVpaRmdfbjcwVkpvcUpnOEFXWWt0UUJjRFNzcFYwYVBQREZzWVhfWjlFMzFLWXlxTzRFeEIxS3FiYy1kSUl3RTI3S0NNWlpPM2Q2Z3l4TEpsRmY?oc=5",
      "title": "Merger Perusahaan Grup Djarum"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "4685436b53d6",
-   "title": "AS Batasi Cip AI, China Bisa Balas Melalui 3 Hal Ini",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Bagaimana Tiongkok Bisa Membalas AS Terkait Pembatasan Baru pada Cip AI",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-29T08:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131795/as-batasi-cip-ai-china-bisa-balas-melalui-3-hal-ini",
-     "title": "AS Batasi Cip AI, China Bisa Balas Melalui 3 Hal Ini"
     }
    ],
    "w": 0.3,
@@ -4583,24 +4592,6 @@
      "time": "2026-12-29T08:03:04+07:00",
      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNa1hKSTgwY1JLNE1JZHo3ekJDZlU4RW5YcWZtcTlnTVdaMGl2NFV1Z2UwNG4zZzhxLUdIbVN1RWFtYnBlSkVjVjJtcTYxNVgxV2NmVHBNRGVCNmZteGkzLUtzRURVaUN6NnBoUWVLTG4zVVoteHBqY1I4N2Z0dWZiZXFFbXNsUQ?oc=5",
      "title": "Lima Perusahaan Masuk Daftar Antre IPO di BEI"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "5b3c7cf27931",
-   "title": "Jelang Ganti Kalender, Bursa Belum Tokcer",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T07:59:07+07:00",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBybEd6WF9KanZfU0lDUnljaFc4R3RLUldnZ0lNemxHV2YwZnpkVXhubEZBOGlqa2ZHTzk1WllvMkZrQllFZVFIYmRTZVFKTWtEaDhfRXJyYjBWN0NTLUZwTnd3NnNlNXJhZFJ6akxhbVR0X3VpTTNlR3VyZUF0SVE?oc=5",
-     "title": "Jelang Ganti Kalender, Bursa Belum Tokcer"
     }
    ],
    "w": 0.0,
