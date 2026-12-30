@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T13:30:47+07:00",
+ "updated": "2026-12-30T13:33:47+07:00",
  "window": {
-  "start": "2026-12-29T13:30:47+07:00",
-  "end": "2026-12-30T13:30:47+07:00",
+  "start": "2026-12-29T13:33:47+07:00",
+  "end": "2026-12-30T13:33:47+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,19 +41,15 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 166
+   "items": 167
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 77
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 38,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
@@ -61,10 +57,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 101,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 167
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -456,19 +449,13 @@
    ]
   },
   {
-   "id": "ccd80dab5cb0",
+   "id": "ae34c42b0c5b",
    "title": "Serang Kuba, AS Minim Dukungan di Sidang Darurat DK PBB",
    "category": "Global",
    "tickers": [],
    "summary": "AS hanya mendapat sedikit dukungan dari 31 negara yang menyampaikan pandangan dalam rapat darurat DK PBB terkait serangan ke Kuba.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-29T13:33:00+07:00",
-     "url": "https://www.idxchannel.com/news/dampak-ekonomi-konflik-as-kuba-lebih-kecil-dari-perang-iran",
-     "title": "Dampak Ekonomi Konflik AS-Kuba Lebih Kecil dari Perang Iran"
-    },
     {
      "media": "IDX Channel",
      "time": "2026-12-29T17:10:00+07:00",
@@ -518,7 +505,7 @@
      "title": "AS Banjir Kecaman di Dewan Keamanan PBB usai Serang Kuba, Dikritik Sekutu Sendiri"
     }
    ],
-   "w": 5.83,
+   "w": 5.75,
    "why": [
     "b:perang",
     "m:3"
@@ -996,6 +983,56 @@
    ]
   },
   {
+   "id": "72216721062c",
+   "title": "OJK Perluas Pilihan Produk Investasi di Bank, Saham dan Komoditas Masuk",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK terbitkan aturan baru untuk perbankan, memperluas penawaran produk investasi terstruktur. Ini mendukung inovasi dan pelindungan konsumen di pasar keuangan.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-29T13:40:34+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261229132642-17-798098/aturan-baru-ojk-bank-bisa-jual-produk-terstruktur-saham-komoditas",
+     "title": "Aturan Baru OJK, Bank Bisa Jual Produk Terstruktur Saham-Komoditas"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-29T15:25:39+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ2FzWFk2eEZNdlRJNUFSNjdNdGVjUmo0Sk9mdnpmVUozcWpyeEl1cHp5MTlfZEhudTlzS193dE9tUnFfTml3MGJuVVVIZ2VWTElDQ29YRVZqQzVHNldONGZDd2ZZaUYxbnVyR0o0TkxBamZCbmhWSzlVZ3lHUnRBOVAwQ2lCdDRhb3ZVOHlZcjFRNTRtbEFPTVhCRm5vTmF4TEpsSEJ6d3dmZWg1bjZ2cVItZUlwOTRJRmwxZHNOTVBIdw?oc=5",
+     "title": "OJK Perluas Pilihan Produk Investasi di Bank, Saham dan Komoditas Masuk"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T19:17:36+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaHFsYUZTazFvQUJyeElIeE4zNTBQNXBWOE9wVXFFX0ljckIxQVFmSzRwZ1lYNkVOUVAxaWN4c2QxNV9aVHZKemFVaFJIN1B5eXRpblh5MWc5WGh4UTFnZVF3VlpBTWM5VFEydTFPbnZ0S0RuNjJERUxfaFAtdjlZUkh0WTl4dFBIVlJ5dmNwc2RLTDZuM01rcGpueWhQSHNaUmNUc1U2LV92bnpYWHpGekczT3VEbzgz0gGyAUFVX3lxTFAxVzhZc0NJWWEySGV6T2pIbE44cGxBYWFqYXl3QzdYdk1XUmFyMHRhTTRKNXJxVE9uS3JRRkNJQlB6SG9VcktNbkM5X1VzcXBSR09WQ0JPWVBPY0FGci13NVppTllIVU5uYzNLSTltUVNubWdMYXpocEdpVmlvVjB5UjB2VVFJYjZlOXVxRzdmR0dOVno0Rm95bFhtdUhUVE51TnFCMkdHYkRSX0JyRFpwQ0E?oc=5",
+     "title": "OJK Perluas Underlying Structured Product Bank, Kini Bisa Pakai Komoditas dan Saham"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T22:45:20+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMWhaMzhSY3ZPOEI2U2dHX2dGMmR1b19RbEIwQm9scU1Ndmgyb2prQzV4c1F6QjMyRk0wNHNnQk9vVy1xOERUOVJzbUhaZlQ1N1piRjVJV1Z5M3JTc3h5NklFTmxaeXRTaUprTjFzd1c1OHAxLTRVMGFFZmpxaEMwSXdnUFVRak5PZ2YyZDM5Z1YyZ1JzcnF5VGFFNzJMRS1EWXFnZtIBngFBVV95cUxNRUhLQWFFXy1Fczduak9xWXdyNm5wN1lyT0JpSE55cm9TOVVMN29hUGV6M2pGZ29FWkZMRkZDSllMMGhGSXRkekY5VHpOMHM4b01tdElhQXFBaFFHRHgzUzdOemxWc2NLblYtWTVQZDB3QWg2cWMzbUo3UC1GeTNwNUYxa2R2Q2w3eUpJb3V3and5eU1sVDJNNFZnSUcwdw?oc=5",
+     "title": "Perluasan Produk Terstruktur Buka Peluang Pendapatan Baru bagi Bank"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T05:25:48+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbjhXZ0RhN3VmZm1UeW1Lbl9lN1JsWGtzdTExeUM5R2RYdXRCOXc4OGNVaXZ1VjJaNHhyQUtaVWdndW02TDMwSFB1MGJZejJhZlB3ZHBlU19SaVhUdXZLWnhfdlNsTmJLYndkejlHVEhXdVNCVXJWOU9iVjFoRG4yQnY2SWRfQk5kRTZYYXhUR01ZMDZkNkZjUEJaWlJwclJqTE5ORVRleG9kdw?oc=5",
+     "title": "Bank Bisa Jual Produk Investasi Underlying Komoditas"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T12:46:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTXJXRk5EQ2t0dXo4QTNjWHVWa3NSa1pRaGdTRWZMNkNDUk9xc1FTUUVOamVSVjhYcXZzMDZNd1lNbTdWQzhmeC1yb04tQS0xbkdQdm0ta2Y2S2JpRUVYaTlOSnAwa25tMGNjSEpuS3dtWUJadHp3TGt3TXNvZHJ5TWh3?oc=5",
+     "title": "OJK Perluas Produk Investasi di Bank Umum"
+    }
+   ],
+   "w": 3.76,
+   "why": [
+    "m:4"
+   ]
+  },
+  {
    "id": "43e56802c1a7",
    "title": "Ada Transaksi Jumbo Saham Chandra Asri (TPIA) di Pasar Nego Rp16,63 Triliun",
    "category": "Kinerja",
@@ -1022,50 +1059,6 @@
    "why": [
     "m:2",
     "u:besar"
-   ]
-  },
-  {
-   "id": "72216721062c",
-   "title": "OJK Perluas Pilihan Produk Investasi di Bank, Saham dan Komoditas Masuk",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK terbitkan aturan baru untuk perbankan, memperluas penawaran produk investasi terstruktur. Ini mendukung inovasi dan pelindungan konsumen di pasar keuangan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-29T13:40:34+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261229132642-17-798098/aturan-baru-ojk-bank-bisa-jual-produk-terstruktur-saham-komoditas",
-     "title": "Aturan Baru OJK, Bank Bisa Jual Produk Terstruktur Saham-Komoditas"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T15:25:39+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ2FzWFk2eEZNdlRJNUFSNjdNdGVjUmo0Sk9mdnpmVUozcWpyeEl1cHp5MTlfZEhudTlzS193dE9tUnFfTml3MGJuVVVIZ2VWTElDQ29YRVZqQzVHNldONGZDd2ZZaUYxbnVyR0o0TkxBamZCbmhWSzlVZ3lHUnRBOVAwQ2lCdDRhb3ZVOHlZcjFRNTRtbEFPTVhCRm5vTmF4TEpsSEJ6d3dmZWg1bjZ2cVItZUlwOTRJRmwxZHNOTVBIdw?oc=5",
-     "title": "OJK Perluas Pilihan Produk Investasi di Bank, Saham dan Komoditas Masuk"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T22:45:20+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMWhaMzhSY3ZPOEI2U2dHX2dGMmR1b19RbEIwQm9scU1Ndmgyb2prQzV4c1F6QjMyRk0wNHNnQk9vVy1xOERUOVJzbUhaZlQ1N1piRjVJV1Z5M3JTc3h5NklFTmxaeXRTaUprTjFzd1c1OHAxLTRVMGFFZmpxaEMwSXdnUFVRak5PZ2YyZDM5Z1YyZ1JzcnF5VGFFNzJMRS1EWXFnZtIBngFBVV95cUxNRUhLQWFFXy1Fczduak9xWXdyNm5wN1lyT0JpSE55cm9TOVVMN29hUGV6M2pGZ29FWkZMRkZDSllMMGhGSXRkekY5VHpOMHM4b01tdElhQXFBaFFHRHgzUzdOemxWc2NLblYtWTVQZDB3QWg2cWMzbUo3UC1GeTNwNUYxa2R2Q2w3eUpJb3V3and5eU1sVDJNNFZnSUcwdw?oc=5",
-     "title": "Perluasan Produk Terstruktur Buka Peluang Pendapatan Baru bagi Bank"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T05:25:48+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbjhXZ0RhN3VmZm1UeW1Lbl9lN1JsWGtzdTExeUM5R2RYdXRCOXc4OGNVaXZ1VjJaNHhyQUtaVWdndW02TDMwSFB1MGJZejJhZlB3ZHBlU19SaVhUdXZLWnhfdlNsTmJLYndkejlHVEhXdVNCVXJWOU9iVjFoRG4yQnY2SWRfQk5kRTZYYXhUR01ZMDZkNkZjUEJaWlJwclJqTE5ORVRleG9kdw?oc=5",
-     "title": "Bank Bisa Jual Produk Investasi Underlying Komoditas"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T12:46:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTXJXRk5EQ2t0dXo4QTNjWHVWa3NSa1pRaGdTRWZMNkNDUk9xc1FTUUVOamVSVjhYcXZzMDZNd1lNbTdWQzhmeC1yb04tQS0xbkdQdm0ta2Y2S2JpRUVYaTlOSnAwa25tMGNjSEpuS3dtWUJadHp3TGt3TXNvZHJ5TWh3?oc=5",
-     "title": "OJK Perluas Produk Investasi di Bank Umum"
-    }
-   ],
-   "w": 3.64,
-   "why": [
-    "m:4"
    ]
   },
   {
@@ -1393,19 +1386,13 @@
    ]
   },
   {
-   "id": "c29e07631bd4",
+   "id": "98347339229d",
    "title": "OJK Terbitkan Aturan Structured Product, Perluas Underlying ke Komoditas dan Saham",
    "category": "Regulasi",
    "tickers": [],
    "summary": "OJK menerbitkan aturan baru mengenai penyelenggaraan structured product oleh bank umum untuk memperluas pilihan instrumen keuangan. (Foto: Dok. OJK)",
    "summaryFrom": "IDX Channel",
    "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T19:17:36+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaHFsYUZTazFvQUJyeElIeE4zNTBQNXBWOE9wVXFFX0ljckIxQVFmSzRwZ1lYNkVOUVAxaWN4c2QxNV9aVHZKemFVaFJIN1B5eXRpblh5MWc5WGh4UTFnZVF3VlpBTWM5VFEydTFPbnZ0S0RuNjJERUxfaFAtdjlZUkh0WTl4dFBIVlJ5dmNwc2RLTDZuM01rcGpueWhQSHNaUmNUc1U2LV92bnpYWHpGekczT3VEbzgz0gGyAUFVX3lxTFAxVzhZc0NJWWEySGV6T2pIbE44cGxBYWFqYXl3QzdYdk1XUmFyMHRhTTRKNXJxVE9uS3JRRkNJQlB6SG9VcktNbkM5X1VzcXBSR09WQ0JPWVBPY0FGci13NVppTllIVU5uYzNLSTltUVNubWdMYXpocEdpVmlvVjB5UjB2VVFJYjZlOXVxRzdmR0dOVno0Rm95bFhtdUhUVE51TnFCMkdHYkRSX0JyRFpwQ0E?oc=5",
-     "title": "OJK Perluas Underlying Structured Product Bank, Kini Bisa Pakai Komoditas dan Saham"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-29T23:06:08+07:00",
@@ -1419,7 +1406,7 @@
      "title": "OJK Terbitkan Aturan Structured Product, Perluas Underlying ke Komoditas dan Saham"
     }
    ],
-   "w": 2.91,
+   "w": 2.65,
    "why": [
     "m:2"
    ]
@@ -1803,32 +1790,6 @@
      "time": "2026-12-30T08:25:01+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261230072835-17-798258/bursa-asia-kompak-merah-santa-claus-rally-terancam-gagal",
      "title": "Bursa Asia Kompak Merah, Santa Claus Rally Terancam Gagal"
-    }
-   ],
-   "w": 1.85,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
-   "id": "0c23626295c2",
-   "title": "China Pangkas Tarif Impor untuk 936 Barang Mulai 2027",
-   "category": "Global",
-   "tickers": [],
-   "summary": "China Pangkas Tarif Impor untuk 936 Barang Mulai 2027. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T13:31:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONXdGSk9IYkc1Ynl3ZDhVR2gzcFVmWndjMDJMbE5fVWlsQ24yRGZNTnNKN2trY2RNbHVrT0Vfb2NUSDFIQTh2bFpCVlFpb0YzaEY4aFhEeHdRMklCS0xlcFd4U1pjbEJmUU5zbHFYa0JMQ25mM3dMbnd6dWhNeEc5aXFHYWZiYW5XYUlEVGFUSlR6bEw1aEhaaHA4M3lZbFRyQ1RSNg?oc=5",
-     "title": "Cina Pangkas Tarif Impor 936 Komoditas Mulai 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-29T15:18:00+07:00",
-     "url": "https://www.idxchannel.com/economics/china-pangkas-tarif-impor-untuk-936-barang-mulai-2027",
-     "title": "China Pangkas Tarif Impor untuk 936 Barang Mulai 2027"
     }
    ],
    "w": 1.85,
@@ -3463,6 +3424,24 @@
      "time": "2026-12-29T15:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131862/tarif-baru-transjakarta-dkk-mulai-2-januari-ini-perhitungannya",
      "title": "Tarif Baru Transjakarta Dkk Mulai 2 Januari, Ini Perhitungannya"
+    }
+   ],
+   "w": 0.3,
+   "why": []
+  },
+  {
+   "id": "76624e40942d",
+   "title": "China Pangkas Tarif Impor untuk 936 Barang Mulai 2027",
+   "category": "Global",
+   "tickers": [],
+   "summary": "China Pangkas Tarif Impor untuk 936 Barang Mulai 2027. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T15:18:00+07:00",
+     "url": "https://www.idxchannel.com/economics/china-pangkas-tarif-impor-untuk-936-barang-mulai-2027",
+     "title": "China Pangkas Tarif Impor untuk 936 Barang Mulai 2027"
     }
    ],
    "w": 0.3,
