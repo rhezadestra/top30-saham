@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T12:12:05+07:00",
+ "updated": "2026-12-30T12:15:04+07:00",
  "window": {
-  "start": "2026-12-29T12:12:05+07:00",
-  "end": "2026-12-30T12:12:05+07:00",
+  "start": "2026-12-29T12:15:04+07:00",
+  "end": "2026-12-30T12:15:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 155
+   "items": 130,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 161
+   "items": 163
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -420,19 +423,13 @@
    ]
   },
   {
-   "id": "d1ece0da0eb1",
-   "title": "IHSG Ambruk 1,61% ke 5.090 Sesi I, Selasa (29/12), Top Losers LQ45: INDY, AMMN, MDKA",
+   "id": "27ac2ec82b03",
+   "title": "IHSG Anjlok 40% pada 2026, Ini 5 Faktor yang Menekan Pasar Saham",
    "category": "Makro",
    "tickers": [],
    "summary": "",
    "summaryFrom": null,
    "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T12:12:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWC13dkNreHZuelF2M2Z5aWVLX0dhUXBRS3lHcDkweGc4bWtELWZHeldnNkp1cXNIME96ZkVraXk5empja1NaS1pSU2FBX25ZaVdDV2wyR1BVd0dWVlRCS3BTSEF1MVZHTmFYVl9lMVdiQVZDUUR0ZEs1OEo5TDRaYUpBU3R2dUVYajJXVU00UFNyaFBfMW1ZQjJiMmpiQWN4SWVBWVFvRjVaRTl3d3fSAaYBQVVfeXFMTVEybGRDT240RFNFQ1dkTWYzTWpxSmdHVDBRQ29GeTRQN2NPdUpWTHljNUg1MktFV0JudTlzdF91UXl0a3lxcFNadEpsNzRMcHl5aUl6NUhKQWsyYXFvZEVkdkQ1NFRnUXhwa01ZVUZMd2tfWldYSjhRc1ZCTGFCSTJqUEUzU1pJZWZ4NHl3VG1vYzAyNzFjZ1Y5c2xXNUEtcnVUMUd5dw?oc=5",
-     "title": "IHSG Ambruk 1,61% ke 5.090 Sesi I, Selasa (29/12), Top Losers LQ45: INDY, AMMN, MDKA"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-30T06:00:23+07:00",
@@ -446,7 +443,7 @@
      "title": "IHSG Anjlok 40% pada 2026, Ini 5 Faktor yang Menekan Pasar Saham"
     }
    ],
-   "w": 6.81,
+   "w": 6.55,
    "why": [
     "b:bursa",
     "m:2"
@@ -1031,6 +1028,32 @@
    ]
   },
   {
+   "id": "6116a9d95d19",
+   "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Modal di 2026, Denda Tembus Rp 2,63 Triliun",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK mengenakan denda Rp2,63 triliun untuk 32 kasus manipulasi pasar modal. Denda ini melibatkan 1.110 pihak dan keuntungan dikembalikan kepada korban.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T10:56:15+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230105034-17-798350/ojk-bongkar-32-kasus-manipulasi-pasar-denda-tembus-rp263-t",
+     "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T12:10:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSmhVWE9iR3J4OElNVWdiLUJ3V0VzTktkeEFrU0ExdUU5T25kSC1oQzl5MUlJUXBDWXZSSmVmU2VxQzc1OW5FTUZ0dkh0UDdGbS1fTklXNWp6NHl4U0hLNmN6TDdfNk9lNVVxR1hLNllzU2VTQV9ESF9HVzBBZFRPZHotZzBPQWMtQU5ZWEJqby14X1pwVnVBYVdSYTF1dEZBS3pyN3lZMlBwMFpIU19Vb2E1cGo5QQ?oc=5",
+     "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Modal di 2026, Denda Tembus Rp 2,63 Triliun"
+    }
+   ],
+   "w": 3.05,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
    "id": "a34361f9ce15",
    "title": "COIN Batal Akuisisi Saham Perusahaan Data Center",
    "category": "Aksi korporasi",
@@ -1281,32 +1304,6 @@
      "time": "2026-12-29T17:00:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131872/btn-buka-suara-soal-marak-serangan-siber-di-industri-perbankan",
      "title": "BTN Buka Suara Soal Marak Serangan Siber di Industri Perbankan"
-    }
-   ],
-   "w": 2.65,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
-   "id": "e5e171f8638c",
-   "title": "OJK Terbitkan Aturan Tokenisasi Aset untuk Perluas Akses Keuangan Digital",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-29T12:20:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQU1NBTlZFb2RidWVLSEJmWWRQR21LWnJ5blllbVB2emdjb0M3bHdhd2tibEdqd0dnSG5QX1ItbE5nNUlIYXVCOTBnUkFFbmtpcEo3ZGozWEpCNHF5andZVDh2SW5leWVTMU4taTM5T24tREZ4WWV5OHVGNng3dUVUMnlBUVk1aEhYQ2h5NzYwMjd3eGd6M0lDbkVjQ0phVWZmdU1ONnlseUZpQ2M?oc=5",
-     "title": "OJK Terbitkan Aturan Tokenisasi Aset untuk Perluas Akses Keuangan Digital"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T14:17:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWTd4VFN1YU9IanlsZmpuZklfU3VwbTNBZHExNW9PekJ4bkRIVWlSbEtSbzZCVS15M0RSd2YtQlczODQ4dEhUNWlOZlJTcUdnb0VCcXVtM3BzMzZsUXEydDhfNzhIa2xmaUVhR1djZ0c0aDNORjFJYnUwTlJqLTJfTzBHdjJ4RDN6LTFERDFobFBCU0c2bnoydlhreE5IWFRGT29QUVlmajB3d9IBogFBVV95cUxQd1M2VzJTM19yOC1lbDVKLTZDU2lwQm40eWJMVTRuU1VpYTR5T19ickVLbDdDRndxVm5WaE8tMXE5V052TVpRdWs2RTBCNGNVVHpSOU15dWp1cEF0bXcybHcwckExRmZ6cklqXzhZUGY3TW50SElIWnNKMGt5bTRFWUgtSUd6LXEzYS1xWEMxOU02Z3hjU0U3d1RpWnVOQVN0RVE?oc=5",
-     "title": "OJK Perkuat Aturan Tokenisasi Aset, Emas hingga Sukuk Bisa Ditokenisasi"
     }
    ],
    "w": 2.65,
@@ -1844,24 +1841,6 @@
    "why": []
   },
   {
-   "id": "6116a9d95d19",
-   "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK mengenakan denda Rp2,63 triliun untuk 32 kasus manipulasi pasar modal. Denda ini melibatkan 1.110 pihak dan keuntungan dikembalikan kepada korban.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T10:56:15+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230105034-17-798350/ojk-bongkar-32-kasus-manipulasi-pasar-denda-tembus-rp263-t",
-     "title": "OJK Bongkar 32 Kasus Manipulasi Pasar, Denda Tembus Rp2,63 T"
-    }
-   ],
-   "w": 1.5,
-   "why": []
-  },
-  {
    "id": "6542387bced0",
    "title": "Lakukan Spin Off UUS, ASRM Kantongi Izin OJK untuk PT Asuransi Ramayana Syariah",
    "category": "Aksi korporasi",
@@ -2353,6 +2332,24 @@
    "why": []
   },
   {
+   "id": "55e5c81ad9a0",
+   "title": "OJK Perkuat Aturan Tokenisasi Aset, Emas hingga Sukuk Bisa Ditokenisasi",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T14:17:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWTd4VFN1YU9IanlsZmpuZklfU3VwbTNBZHExNW9PekJ4bkRIVWlSbEtSbzZCVS15M0RSd2YtQlczODQ4dEhUNWlOZlJTcUdnb0VCcXVtM3BzMzZsUXEydDhfNzhIa2xmaUVhR1djZ0c0aDNORjFJYnUwTlJqLTJfTzBHdjJ4RDN6LTFERDFobFBCU0c2bnoydlhreE5IWFRGT29QUVlmajB3d9IBogFBVV95cUxQd1M2VzJTM19yOC1lbDVKLTZDU2lwQm40eWJMVTRuU1VpYTR5T19ickVLbDdDRndxVm5WaE8tMXE5V052TVpRdWs2RTBCNGNVVHpSOU15dWp1cEF0bXcybHcwckExRmZ6cklqXzhZUGY3TW50SElIWnNKMGt5bTRFWUgtSUd6LXEzYS1xWEMxOU02Z3hjU0U3d1RpWnVOQVN0RVE?oc=5",
+     "title": "OJK Perkuat Aturan Tokenisasi Aset, Emas hingga Sukuk Bisa Ditokenisasi"
+    }
+   ],
+   "w": 1.1,
+   "why": []
+  },
+  {
    "id": "953ce12634ce",
    "title": "OJK Beber Langkah Perkuat Pertahanan Siber Industri Keuangan",
    "category": "Regulasi",
@@ -2409,21 +2406,18 @@
    "why": []
   },
   {
-   "id": "952d58daf3ce",
-   "title": "BUMI Terimpit, BRMS Masuk Jurang",
-   "category": "Kinerja",
-   "tickers": [
-    "BUMI",
-    "BRMS"
-   ],
+   "id": "e5e171f8638c",
+   "title": "OJK Terbitkan Aturan Tokenisasi Aset untuk Perluas Akses Keuangan Digital",
+   "category": "Regulasi",
+   "tickers": [],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
      "media": "Investor.id",
-     "time": "2026-12-29T12:13:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0yRWFqb0pHSHQwbGtPWlphdjJRX1VHZDVwQ054ald0TlVyenZCa3p5VUE2SVMtZ1NreG1nSVVqN3M4MDJXZ25KRWFtbHZKZkZYU3U3QXNJYVdKeXlMZGdyOXl5V2VPNktMNllGbVJuZ25xX2c?oc=5",
-     "title": "BUMI Terimpit, BRMS Masuk Jurang"
+     "time": "2026-12-29T12:20:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQU1NBTlZFb2RidWVLSEJmWWRQR21LWnJ5blllbVB2emdjb0M3bHdhd2tibEdqd0dnSG5QX1ItbE5nNUlIYXVCOTBnUkFFbmtpcEo3ZGozWEpCNHF5andZVDh2SW5leWVTMU4taTM5T24tREZ4WWV5OHVGNng3dUVUMnlBUVk1aEhYQ2h5NzYwMjd3eGd6M0lDbkVjQ0phVWZmdU1ONnlseUZpQ2M?oc=5",
+     "title": "OJK Terbitkan Aturan Tokenisasi Aset untuk Perluas Akses Keuangan Digital"
     }
    ],
    "w": 1.1,
