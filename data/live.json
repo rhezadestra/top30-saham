@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T16:03:00+07:00",
+ "updated": "2026-12-30T16:05:59+07:00",
  "window": {
-  "start": "2026-12-29T16:03:00+07:00",
-  "end": "2026-12-30T16:03:00+07:00",
+  "start": "2026-12-29T16:05:59+07:00",
+  "end": "2026-12-30T16:05:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 162
+   "items": 167
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 94
+   "items": 95
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,17 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 104
+   "items": 62,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 165
+   "items": 69,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -349,11 +355,11 @@
   },
   {
    "id": "9c760ff1575b",
-   "title": "Rupiah Masih Kurang Gairah, Kembali Terlemah Sepanjang Sejarah",
+   "title": "Rupiah Kembali Cetak Rekor Terlemah di Level Rp 18.489 per Dolar AS pada Rabu (30/12)",
    "category": "Makro",
    "tickers": [],
-   "summary": "Nilai tukar rupiah terhadap dolar Amerika Serikat (AS) dibuka melemah pada perdagangan hari ini.",
-   "summaryFrom": "Bloomberg Technoz",
+   "summary": "Bank Indonesia menaikkan suku bunga acuan untuk stabilisasi nilai tukar rupiah yang melemah.",
+   "summaryFrom": "CNBC Indonesia",
    "sources": [
     {
      "media": "Kontan",
@@ -386,13 +392,19 @@
      "title": "Airlangga Buka Suara Soal Rupiah yang Kembali Anjlok"
     },
     {
+     "media": "Kontan",
+     "time": "2026-12-30T15:43:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORkhTaklHXzRnc3VKR2xQajRoWTZ2Z09SZGFaNGcybVFGT3FLOTRNTFB6dm1oaDVOaGFyTTBvRHN0SGpEdVBqVkFMUTZoVjZ1cGpvMXExRzhqWnNwdHFZQkVMMGhYS0drZm5Vc0NFOTkxbE0tMU12YnloTHJVVjFaM1B5bHlqUWkzVzh5V3NUMXlYSmxheFlvN1BKUUJOclRGSzh6cHFkaVlmLWZpSDJpb0lfS3k5ZDd00gGwAUFVX3lxTE9jX3J6ZVE0MlRxb0MzV1FhOUdGY01fY05JdFBjempmd1ZjX2NOVnpQRUdIeGd4S0ZyRzZrUmNEUlU4S0s5d19SY1ZiRktSWkp0bDRNMTdnQ3JyekkxWmNNYmhob0NrLXdXZlQwWVVXaUgtWXM3V2dJSjBCTURtOGdJWFZjNk9ZX20wdDBQQXM1WnhXVTgwV2RVRl93YzIzZ2d4LWp2Zmp4S0tYSGtDZndk?oc=5",
+     "title": "Rupiah Kembali Cetak Rekor Terlemah di Level Rp 18.489 per Dolar AS pada Rabu (30/12)"
+    },
+    {
      "media": "Bloomberg Technoz",
      "time": "2026-12-30T16:01:10+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131989/rupiah-perbarui-rekor-closing-terlemah-ditutup-rp18-486-us",
      "title": "Rupiah Perbarui Rekor Closing Terlemah, Ditutup Rp18.486/US$"
     }
    ],
-   "w": 8.36,
+   "w": 8.46,
    "why": [
     "b:rupiah",
     "m:3"
@@ -400,7 +412,7 @@
   },
   {
    "id": "27ac2ec82b03",
-   "title": "Reformasi Pasar Modal 86% Rampung, IHSG Masih Ambruk 40% Sepanjang 2026",
+   "title": "IHSG Anjlok 40% dan Dana Asing Keluar Rp 104 Triliun, OJK Ungkap Penyebabnya",
    "category": "Makro",
    "tickers": [],
    "summary": "",
@@ -423,9 +435,15 @@
      "time": "2026-12-30T13:15:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPd294Y3k0NTlHQTloeTRQN3l2QlJfR3RreUZKMmxVdE1aSW41VlRJbGtuNVFLaVVRMWZpLXhtX2xBN1dxMzBvVDAtR2VCeDdSYmJFS2c5Rmw1aXV2MXJqZUlfdUR4T1dyajZwVUVmbGdtZTlSQldCVGNiUnpHMmxWTW9LQk1CeXkwVkg0QXU5TjhkY2RaMm5kaTVhRkh5WWV3UFQtVQ?oc=5",
      "title": "Reformasi Pasar Modal 86% Rampung, IHSG Masih Ambruk 40% Sepanjang 2026"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T15:45:57+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdVNrWHA3d2plUUw5NGtaWFhlaTJmLU5mLVlPVXJrcDYzeFhNaVF0SmlTakU5dWxGQlItYmFwSlVrQkpjUUJZdWdMb1JHWmFIbWg2Wlc3RmRQNWFGVHN1MFNobkctbHNiaVZPeXcxMHlZdjBQN1N0UG9yZ3FtN0pjTGhKNHRPSHhSdFV1Zkd6UEJBMnlfd2pST3kwM2JsZ2pDeDBhWlJKU29oelpCZmZJ0gGnAUFVX3lxTE5KSV9URmFDV2JIOUlreUlQUTVqU1h3M2llUTFaV011M3lfd1NlXy11ajVhbVZsZzRUb1M1MnFFem5oUW1lRk55ZXU1RUx3RzJrNm5oTmx4aS1DRzZJbXhsOF9DUzVhNlBnM3BJc2FhUFpSaklQU2ZGSXMwRUVwOC1kTkJBdlJQcGZFcXowTjEybUQ1UVNING1jU3pVYWRodGd5a2xrZWdz?oc=5",
+     "title": "IHSG Anjlok 40% dan Dana Asing Keluar Rp 104 Triliun, OJK Ungkap Penyebabnya"
     }
    ],
-   "w": 7.91,
+   "w": 8.1,
    "why": [
     "b:bursa",
     "m:3"
