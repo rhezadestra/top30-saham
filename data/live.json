@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T20:24:48+07:00",
+ "updated": "2026-12-30T20:30:48+07:00",
  "window": {
-  "start": "2026-12-29T20:24:48+07:00",
-  "end": "2026-12-30T20:24:48+07:00",
+  "start": "2026-12-29T20:30:48+07:00",
+  "end": "2026-12-30T20:30:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 183
+   "items": 146,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 101
+   "items": 55,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 66,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -581,69 +591,6 @@
    ]
   },
   {
-   "id": "12bdcfefa26e",
-   "title": "Serang Kuba, AS Minim Dukungan di Sidang Darurat DK PBB",
-   "category": "Global",
-   "tickers": [],
-   "summary": "AS hanya mendapat sedikit dukungan dari 31 negara yang menyampaikan pandangan dalam rapat darurat DK PBB terkait serangan ke Kuba.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-29T20:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131901/pm-andy-burnham-sebut-inggris-tak-benarkan-as-serang-kuba",
-     "title": "PM Andy Burnham Sebut Inggris Tak Benarkan AS Serang Kuba"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-29T22:12:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYnF0V0RXU2NXekdyVS1WQmFFdk03Y1NadE1VZlBGNGZHc2J0V1hjZHdzSWozQjZMenV2NkdIN0pvRW1WUEdIdkVqLTF1alFxSUR2TGVnWTNQdlFsa3VNblAwcjJHQmxqQm8zWjNxR3pkeWNfZmQ2MHhIeW9GOXhBdzlZaHJJNzZoRjQ0QnBGdnVGSXNiRkc0alRxY0w5U2lFZTM0eGNfVkRGa1h4RG12dE9wdmdGQkZJdzhB0gHAAUFVX3lxTE9hYXNad0dGaTZobEVCYjVvNDFDQXRmb1kycjg3RTlaUTFGVzd1VGZFS09MU2JmazJDVGJsT285b29HOVZZOGgyR1NZN1dtVHk2Q1Z5eGo1VnIyY2NpY1ViTDk4NzVDODV3ckdGZWF3NEFOR1ZRMzR5TUdrVDl6YVo3MjNwWjg0LVJkQ2FxdlFjbjVlYVdLSjFJOTM2SzZlR1pqQ3BJanlUMnFFQjVjZnZGdGN5YWR1V1Frd19GZmdiTA?oc=5",
-     "title": "Wall Street Dibuka Variatif, Investor Cermati Serangan AS ke Kuba dan Isu Chip AI"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T22:59:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeGlsc1NMMzdrOWNGbUtpUWVxRF93andXNlVhUlMtQUgzUlUwcy1MVHc3TUgyNW1WNVdvYVktejhldWIwU2RSTzFJdnpmaTJlU2ZRRXI1anN4NzNsRFRSdVQwSjJMVVdqOXhRNTAwZ0w2cmUyMFVFSDZGNmdld1dla3NoZldDVk9QS0IyUE02dHB6RS1ON0dhSXNaMWF1bFFnTVVlZnBBTdIBnwFBVV95cUxQeVhnVHp0TzY5Ui03OHQzNFBRcWVFckIxUk52ME0yNUZMWWRoY1pCSmJnLTlqeGhGZTlzdkNPc0k4QTM0LXRDQlJDZzVNNkNyOHE1LWZRc2cwVmg5M2JVWFN1eUJwSi1CNzY4bnRra3ZKcGpTUm91ZU1XNUYyQ2s2WkVCQnpRQ3J4YWVpTnVCOUhWRjRITGpnTzQ4WHl3eTQ?oc=5",
-     "title": "Wall Street Bergerak Loyo, Sentimen AI dan Konflik AS-Kuba Jadi Beban"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T06:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131911/serang-kuba-as-minim-dukungan-di-sidang-darurat-dk-pbb",
-     "title": "Serang Kuba, AS Minim Dukungan di Sidang Darurat DK PBB"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T08:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131907/saham-korporasi-komoditas-terkait-kuba-melonjak-pasca-serangan-as",
-     "title": "Saham Korporasi Komoditas Terkait Kuba Melonjak Pasca-Serangan AS"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T09:15:00+07:00",
-     "url": "https://www.idxchannel.com/news/as-diduga-incar-cadangan-nikel-dan-kobalt-kuba",
-     "title": "AS Diduga Incar Cadangan Nikel dan Kobalt Kuba"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T10:39:00+07:00",
-     "url": "https://www.idxchannel.com/news/as-banjir-kecaman-di-dewan-keamanan-pbb-usai-serang-kuba-dikritik-sekutu-sendiri",
-     "title": "AS Banjir Kecaman di Dewan Keamanan PBB usai Serang Kuba, Dikritik Sekutu Sendiri"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T15:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131971/kecam-as-serang-kuba-kim-jong-un-tetap-akui-dekat-dengan-trump",
-     "title": "Kecam AS Serang Kuba, Kim Jong Un Tetap Akui Dekat dengan Trump"
-    }
-   ],
-   "w": 5.75,
-   "why": [
-    "b:perang",
-    "m:3"
-   ]
-  },
-  {
    "id": "2a12efca0f83",
    "title": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun",
    "category": "Regulasi",
@@ -964,6 +911,57 @@
    "why": [
     "m:2",
     "a:berat"
+   ]
+  },
+  {
+   "id": "5f548680cf25",
+   "title": "Serang Kuba, AS Minim Dukungan di Sidang Darurat DK PBB",
+   "category": "Global",
+   "tickers": [],
+   "summary": "AS hanya mendapat sedikit dukungan dari 31 negara yang menyampaikan pandangan dalam rapat darurat DK PBB terkait serangan ke Kuba.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-29T22:12:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYnF0V0RXU2NXekdyVS1WQmFFdk03Y1NadE1VZlBGNGZHc2J0V1hjZHdzSWozQjZMenV2NkdIN0pvRW1WUEdIdkVqLTF1alFxSUR2TGVnWTNQdlFsa3VNblAwcjJHQmxqQm8zWjNxR3pkeWNfZmQ2MHhIeW9GOXhBdzlZaHJJNzZoRjQ0QnBGdnVGSXNiRkc0alRxY0w5U2lFZTM0eGNfVkRGa1h4RG12dE9wdmdGQkZJdzhB0gHAAUFVX3lxTE9hYXNad0dGaTZobEVCYjVvNDFDQXRmb1kycjg3RTlaUTFGVzd1VGZFS09MU2JmazJDVGJsT285b29HOVZZOGgyR1NZN1dtVHk2Q1Z5eGo1VnIyY2NpY1ViTDk4NzVDODV3ckdGZWF3NEFOR1ZRMzR5TUdrVDl6YVo3MjNwWjg0LVJkQ2FxdlFjbjVlYVdLSjFJOTM2SzZlR1pqQ3BJanlUMnFFQjVjZnZGdGN5YWR1V1Frd19GZmdiTA?oc=5",
+     "title": "Wall Street Dibuka Variatif, Investor Cermati Serangan AS ke Kuba dan Isu Chip AI"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T06:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131911/serang-kuba-as-minim-dukungan-di-sidang-darurat-dk-pbb",
+     "title": "Serang Kuba, AS Minim Dukungan di Sidang Darurat DK PBB"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T08:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131907/saham-korporasi-komoditas-terkait-kuba-melonjak-pasca-serangan-as",
+     "title": "Saham Korporasi Komoditas Terkait Kuba Melonjak Pasca-Serangan AS"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T09:15:00+07:00",
+     "url": "https://www.idxchannel.com/news/as-diduga-incar-cadangan-nikel-dan-kobalt-kuba",
+     "title": "AS Diduga Incar Cadangan Nikel dan Kobalt Kuba"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T10:39:00+07:00",
+     "url": "https://www.idxchannel.com/news/as-banjir-kecaman-di-dewan-keamanan-pbb-usai-serang-kuba-dikritik-sekutu-sendiri",
+     "title": "AS Banjir Kecaman di Dewan Keamanan PBB usai Serang Kuba, Dikritik Sekutu Sendiri"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T15:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131971/kecam-as-serang-kuba-kim-jong-un-tetap-akui-dekat-dengan-trump",
+     "title": "Kecam AS Serang Kuba, Kim Jong Un Tetap Akui Dekat dengan Trump"
+    }
+   ],
+   "w": 4.46,
+   "why": [
+    "b:perang",
+    "m:2"
    ]
   },
   {
@@ -2448,6 +2446,24 @@
      "time": "2026-12-30T02:11:00+07:00",
      "url": "https://www.idxchannel.com/economics/suahasil-atur-tarif-pnbp-volatil-dan-kebutuhan-mendesak-di-lan",
      "title": "Suahasil Atur Tarif PNBP Volatil dan Kebutuhan Mendesak di LAN"
+    }
+   ],
+   "w": 1.4,
+   "why": []
+  },
+  {
+   "id": "0a2fe6c189ff",
+   "title": "Wall Street Bergerak Loyo, Sentimen AI dan Konflik AS-Kuba Jadi Beban",
+   "category": "Global",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-29T22:59:28+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeGlsc1NMMzdrOWNGbUtpUWVxRF93andXNlVhUlMtQUgzUlUwcy1MVHc3TUgyNW1WNVdvYVktejhldWIwU2RSTzFJdnpmaTJlU2ZRRXI1anN4NzNsRFRSdVQwSjJMVVdqOXhRNTAwZ0w2cmUyMFVFSDZGNmdld1dla3NoZldDVk9QS0IyUE02dHB6RS1ON0dhSXNaMWF1bFFnTVVlZnBBTdIBnwFBVV95cUxQeVhnVHp0TzY5Ui03OHQzNFBRcWVFckIxUk52ME0yNUZMWWRoY1pCSmJnLTlqeGhGZTlzdkNPc0k4QTM0LXRDQlJDZzVNNkNyOHE1LWZRc2cwVmg5M2JVWFN1eUJwSi1CNzY4bnRra3ZKcGpTUm91ZU1XNUYyQ2s2WkVCQnpRQ3J4YWVpTnVCOUhWRjRITGpnTzQ4WHl3eTQ?oc=5",
+     "title": "Wall Street Bergerak Loyo, Sentimen AI dan Konflik AS-Kuba Jadi Beban"
     }
    ],
    "w": 1.4,
@@ -4741,24 +4757,6 @@
      "time": "2026-12-30T07:29:49+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU1gwd090alRNMXFqSThCZDdyVzZLUEp1VGtCbnFXdFNFXzhFVDRUMEdCc3lYOUZ0aTJWYTRESkFpZXE5XzNfM1NXZXBGTW9SQW9SQ3FQZ3RBVTRDNjRtbndiWl9aV0xvMVljc0Mwa2ZEaVdVSFV4X2trZEtGd3VMaXVoYW1FTXZTcG9IeTF1M0d5cFZCd0ZsZjJqcExYRDFKZUpj?oc=5",
      "title": "CBDK Suntik Modal Rp490 Miliar ke Tiga Anak Usaha"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "9d2ac22c832a",
-   "title": "DAYA Perkuat Bisnis Watsons, Pacu Penjualan Awal Tahun",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T07:21:18+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMVQxYnR4VTljVkg1RVJYOE0xYXpBYXpNS0ZqRUhNQ1o3Y3JTUVdKUnJMSmpLU01kQ0kxTlJFanY2cWFvc3VyaklKQ0pUejI0WjBtN01XM3FIWi1tTjUyN3R1eEFkRkRsMEh5MXRxU2JsQmF6M01iV0dfRk1VS25NTWU0bDdpcHhNb1cyTXRneHh1VGxSS1RmNDZTTzdMbUNmSklqN3VCRVQ?oc=5",
-     "title": "DAYA Perkuat Bisnis Watsons, Pacu Penjualan Awal Tahun"
     }
    ],
    "w": 0.0,
