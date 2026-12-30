@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T16:30:47+07:00",
+ "updated": "2026-12-30T16:36:48+07:00",
  "window": {
-  "start": "2026-12-29T16:30:47+07:00",
-  "end": "2026-12-30T16:30:47+07:00",
+  "start": "2026-12-29T16:36:48+07:00",
+  "end": "2026-12-30T16:36:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 167
+   "items": 168
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 95
+   "items": 97
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 162
+   "items": 67,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -712,6 +715,58 @@
    ]
   },
   {
+   "id": "072e8b5be0e0",
+   "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM",
+   "category": "Kinerja",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Bareskrim Polri dan OJK menetapkan 18 tersangka dalam kasus insider trading dan penipuan reksa dana. Penegakan hukum ini prioritaskan perlindungan investor.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T08:11:58+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNFBLQnRIcWxVX0hqSTNES2R6STQ0YkZUUmRJZHBXVzY4a0wyYncwOVZyQ0FweDlhVGhDVmhPaXB1Q0hjQjFxaHJtdUJRTV9yRXJPaWd5ZWNGcF9Md3M2UnplLWluVkNwTkxPQk1xM0VJV0htT2hmU2lXWjRCRVdBRDF0elNPMlJoS0Yxc2lrU3NSNm55clloU05yZlFSTmF1clpIcV9ZUXRjejJqeFlKVm5ZYUNubFFwdURv?oc=5",
+     "title": "Kronologi Kasus Supra Sekuritas, dari Transaksi DSSA hingga Sanksi OJK"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T14:54:53+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230145352-17-798466/bareskrim-ojk-umumkan-18-tersangka-kasus-dssa-dan-minna-padi-am",
+     "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:04:45+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230144625-17-798465/bareskrim-ojk-ungkap-modus-kejahatan-manipulasi-saham-dssa",
+     "title": "Bareskrim dan OJK Ungkap Modus Kejahatan Manipulasi Saham DSSA"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:16:04+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230151414-17-798484/sakit-jantung-salah-satu-tersangka-kasus-minna-padi-am-tak-ditahan",
+     "title": "Sakit Jantung, Salah Satu Tersangka Kasus Minna Padi AM Tak Ditahan"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:49:38+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230150705-17-798483/direktur-utama-supra-sekuritas-jadi-tersangka-manipulasi-saham-dssa",
+     "title": "Direktur Utama Supra Sekuritas Jadi Tersangka Manipulasi Saham DSSA"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T16:32:00+07:00",
+     "url": "https://www.idxchannel.com/news/bareskrim-polri-beberkan-modus-goreng-saham-dssa",
+     "title": "Bareskrim Polri Beberkan Modus Goreng Saham DSSA"
+    }
+   ],
+   "w": 4.46,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
    "id": "f867a3367222",
    "title": "Perkuat Bisnis pada 2027, Victoria Care (VICI) Jajaki Akuisisi Secret Garden",
    "category": "Aksi korporasi",
@@ -1102,52 +1157,6 @@
    ]
   },
   {
-   "id": "072e8b5be0e0",
-   "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM",
-   "category": "Kinerja",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Bareskrim Polri dan OJK menetapkan 18 tersangka dalam kasus insider trading dan penipuan reksa dana. Penegakan hukum ini prioritaskan perlindungan investor.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T08:11:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNFBLQnRIcWxVX0hqSTNES2R6STQ0YkZUUmRJZHBXVzY4a0wyYncwOVZyQ0FweDlhVGhDVmhPaXB1Q0hjQjFxaHJtdUJRTV9yRXJPaWd5ZWNGcF9Md3M2UnplLWluVkNwTkxPQk1xM0VJV0htT2hmU2lXWjRCRVdBRDF0elNPMlJoS0Yxc2lrU3NSNm55clloU05yZlFSTmF1clpIcV9ZUXRjejJqeFlKVm5ZYUNubFFwdURv?oc=5",
-     "title": "Kronologi Kasus Supra Sekuritas, dari Transaksi DSSA hingga Sanksi OJK"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T14:54:53+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230145352-17-798466/bareskrim-ojk-umumkan-18-tersangka-kasus-dssa-dan-minna-padi-am",
-     "title": "Bareskrim-OJK Umumkan 18 Tersangka Kasus DSSA dan Minna Padi AM"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:04:45+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230144625-17-798465/bareskrim-ojk-ungkap-modus-kejahatan-manipulasi-saham-dssa",
-     "title": "Bareskrim dan OJK Ungkap Modus Kejahatan Manipulasi Saham DSSA"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:16:04+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230151414-17-798484/sakit-jantung-salah-satu-tersangka-kasus-minna-padi-am-tak-ditahan",
-     "title": "Sakit Jantung, Salah Satu Tersangka Kasus Minna Padi AM Tak Ditahan"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:49:38+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230150705-17-798483/direktur-utama-supra-sekuritas-jadi-tersangka-manipulasi-saham-dssa",
-     "title": "Direktur Utama Supra Sekuritas Jadi Tersangka Manipulasi Saham DSSA"
-    }
-   ],
-   "w": 3.24,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "a98c36cd0366",
    "title": "Harga Minyak Dunia Turun meski Serangan Kapal Tanker di Selat Hormuz Meningkat",
    "category": "Global",
@@ -1413,28 +1422,6 @@
    "w": 3.0,
    "why": [
     "u:besar"
-   ]
-  },
-  {
-   "id": "c34a752cb15c",
-   "title": "XXI (CNMA) Upayakan Free Float 12,5%, Rights Issue Jadi Opsi",
-   "category": "Regulasi",
-   "tickers": [
-    "CNMA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-29T16:34:27+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOY0kxaDlvZWhqV1NTaWQzY3NFZG1hbmFma1dKZFdXVU1TZ09CeVJSa0dXWmZ5dU4tUXA4RTVnVEhjUVNlQnpfOW9ZenZsbW82bXEzUXVKVGF4V3NZQ3NDY0VxOHlUS3k3WTN6NjRpZVdseDFOd05uZkJ3SkVJZFU5bUk3TzJ2aFR6ZlBvTUpINlFIUFNDQnFMMWplaXVjckRIODRKTVE2T2w5RVE?oc=5",
-     "title": "XXI (CNMA) Upayakan Free Float 12,5%, Rights Issue Jadi Opsi"
-    }
-   ],
-   "w": 3.0,
-   "why": [
-    "a:berat"
    ]
   },
   {
@@ -2323,6 +2310,26 @@
    ]
   },
   {
+   "id": "4a8f2c8e4f58",
+   "title": "BTN Bidik Pembiayaan 50.000 Kendaraan pada 2027, Andalkan Bundling dengan KPR",
+   "category": "Kinerja",
+   "tickers": [
+    "BBTN"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T16:28:42+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNlVzcXJJMjEwU0loNXJCMk8xZjd2NXVEd00xSlM1UzFTN0RGOUZ2d3ZUSTlraTJLY0FKRE5rbncwbG1ZV1REdjRucXFVQ0NxdUhDTTF3TUpQdWNNekgzTFg0S0dNWXFINkJQWjNPT0RiRXl0eW9rUGpCLW1iclgzbEJObkpncFJRQXhlcjR3X0xvanAzSDJXYXhlXzc3bHpvSENheWNOcDFyUVQxTUkw0gGoAUFVX3lxTFBBelNkMFpEanVQanNZWnNIRWJQc2dIRkxOMm5tbEZvVUxPNVFSMXAtLWVlbk05V3ZjY1hKdXJVN0J0b2VuS3VIZEtWV2xUVXRzOFZJX2Z3MHBLb21ZOWpFYlhlQ0lVZmJRWWJIU29STTAySm1sRUlFRXN6UnVCMjZmalNiam1VXzJ6NkRlZ3oxZ1I4bzVsZDE1c2ZVOHZ2S3pQSWZHamtyaA?oc=5",
+     "title": "BTN Bidik Pembiayaan 50.000 Kendaraan pada 2027, Andalkan Bundling dengan KPR"
+    }
+   ],
+   "w": 1.1,
+   "why": []
+  },
+  {
    "id": "ed2a7b895071",
    "title": "OJK: Penarikan Dana SAL Perlu Pemberitahuan ke Perbankan",
    "category": "Regulasi",
@@ -3011,6 +3018,26 @@
    ]
   },
   {
+   "id": "e26de6d2f218",
+   "title": "Percepat Ekspansi Armada, MBSS Bangun 92 Tongkang Baru",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "MBSS"
+   ],
+   "summary": "PT Mitrabahtera Segara Sejati (MBSS) membangun 92 unit tongkang baru untuk meningkatkan kapasitas armada dan daya saing di industri maritim Indonesia.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T16:34:35+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230162844-17-798517/percepat-ekspansi-armada-mbss-bangun-92-tongkang-baru",
+     "title": "Percepat Ekspansi Armada, MBSS Bangun 92 Tongkang Baru"
+    }
+   ],
+   "w": 0.6,
+   "why": []
+  },
+  {
    "id": "0b23f443490a",
    "title": "BFI Finance Sebut Bisnis Pembiayaan Kendaraan Masih Berpeluang Tumbuh pada 2027",
    "category": "Kinerja",
@@ -3482,6 +3509,24 @@
     }
    ],
    "w": 0.3,
+   "why": []
+  },
+  {
+   "id": "fb3729d8a7d9",
+   "title": "SK Hynix Kucurkan Dana Rp129 T untuk Alat Pembuatan Chip ASML",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "SK Hynix berencana menggelontorkan dana total sekitar US$7 miliar upaya perluasan produksi.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T16:36:26+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131992/sk-hynix-kucurkan-dana-rp129-t-untuk-alat-pembuatan-chip-asml",
+     "title": "SK Hynix Kucurkan Dana Rp129 T untuk Alat Pembuatan Chip ASML"
+    }
+   ],
+   "w": 0.2,
    "why": []
   },
   {
@@ -4597,44 +4642,6 @@
      "time": "2026-12-29T20:46:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZ0hPS0ZibWd1QzQ4ejVqc3BRcW00LThUcnVvWlR3NW1Pd3FjcFVmRTBwdHR4XzNrb2h6SUZ4T1RRWkRmU1dEUEh2NWJTS1Y2Um94YWlPd2VUeXFwakplQWdTX0tURnhUdmJLbXhzOGRvTGZWbDNKQWRlcFdNdFJPNUJKc2FKNjJYQl9WbjNDQ2t3OV9F?oc=5",
      "title": "Pemulihan Lahan Terdegradasi Mendukung Produksi Pangan"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "262b5a1bfd37",
-   "title": "Kaleidoskop 2026: Kinerja Industri Asuransi Sepanjang 2026 dan Arah Penguatan Perasuransian di 2027",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Kaleidoskop 2026: Kinerja Industri Asuransi Sepanjang 2026 dan Arah Penguatan Perasuransian di 2027 (FOTO:iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-29T20:45:00+07:00",
-     "url": "https://www.idxchannel.com/banking/kaleidoskop-2026-kinerja-industri-asuransi-sepanjang-2026-dan-arah-penguatan-perasuransian-di-2027",
-     "title": "Kaleidoskop 2026: Kinerja Industri Asuransi Sepanjang 2026 dan Arah Penguatan Perasuransian di 2027"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "7bd3d6eba0cc",
-   "title": "BTN Batasi Limit Transaksi Selama Libur Nataru 2026, BI-FAST Rp 100 Juta per Hari",
-   "category": "Kinerja",
-   "tickers": [
-    "BBTN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-29T19:22:38+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd0lVaENaMWthN2xrSUswcWZhTHdDYkZaZndyZFNoWTQ4Qk1fMWNDTnQzX0lLNTVHbEdLYm8tSW9XZjktd0ZHWG1qWFVfUllyQlhKMWxLZHdyQU1XMTl3TkZUQkQ1X21OakhzVTVWVXF0YXlFSEMwTzl4VWhVQ2dMTzNHMDdKN0RTNDRoOGhpSjVtN3RIQUFjVV9rRWpxdzg0WldsZTBIZWtrVWlXV3VORWI0bm1xd9IBrwFBVV95cUxQeUZzRFY2TmFpUnEzb0JzbGRTMkswZHBQbmxhaGczcXUya0hNNjdhTXdyOHo3NHlFeHpYeTVBVGNKaThJTjJRTU9CeU4tS0tlaGk4VHV5cDJqdjFqYVV0SmNlN1VCVUN3ZkJqNFB6Y2h5amF0QU5XQXUycW9veldhX1dHaFd5UnBabVkyRW0wQnJzMEtPelRVVnltcWxta21IVGVrSE55ZTN1YkRLZUlj?oc=5",
-     "title": "BTN Batasi Limit Transaksi Selama Libur Nataru 2026, BI-FAST Rp 100 Juta per Hari"
     }
    ],
    "w": 0.0,
