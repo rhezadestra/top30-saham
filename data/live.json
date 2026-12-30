@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-30T20:03:03+07:00",
+ "updated": "2026-12-30T20:06:49+07:00",
  "window": {
-  "start": "2026-12-29T20:03:03+07:00",
-  "end": "2026-12-30T20:03:03+07:00",
+  "start": "2026-12-29T20:06:49+07:00",
+  "end": "2026-12-30T20:06:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 183
+   "items": 147,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 100
+   "items": 101
   },
   "Investor.id": {
    "via": "google",
-   "items": 167
+   "items": 166
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3036,24 +3039,6 @@
    "why": []
   },
   {
-   "id": "f23a6a1ccc56",
-   "title": "OJK-Polda Sumsel Bongkar Penipuan, Duit Korban Rp500 Juta Selamat",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK dan Polda Sumsel selamatkan Rp500 juta dana korban penipuan transaksi keuangan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-29T20:05:27+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261229195527-17-798234/ojk-polda-sumsel-bongkar-penipuan-duit-korban-rp500-juta-selamat",
-     "title": "OJK-Polda Sumsel Bongkar Penipuan, Duit Korban Rp500 Juta Selamat"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
    "id": "ec4296b02e82",
    "title": "Dana Kompensasi Rp1,46 Miliar untuk 2.879 Investor PANR Segera Cair",
    "category": "Kinerja",
@@ -4048,6 +4033,24 @@
     }
    ],
    "w": 0.05,
+   "why": []
+  },
+  {
+   "id": "43f60022bc1b",
+   "title": "Dana Asing Berpotensi Lanjut Keluar dari Pasar Saham di 2027",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T19:58:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOX1MwQ2d6N0pMbU5YU3kxTkhCenNrREllQi1IM3RZV1VwVkZuRU81c05sTUZRcW1pckU2RGM5blBiNWl0RFk0OWExd3VZeml0ZDhXaFJUdzJvdjJXYzhqR0FRdXVVRVV4djdjZGprWWZGVzRQOGV4M01ZZ0Z5clAta3JZdjN1RDhBWEswTE5oWm84Y2Z5bjVsUFN0bVfSAZQBQVVfeXFMT3JpaGdUNmJGM2ZUdmhlcFVTVzNhVGJsZ0RHLWtPUWY3WkNYeUcxZF9FVkVtLTgyV0VtLWNSWi00ZktRS3dxNmZQbDFlaWVTejlxbW44ZktDMS1HLXE1c1ZYN0xCV1lhT2VEd1BHWGE0NlpockJicXdBcGplSnM5b2tGaVlhaDh3WXFIRDFmZjB1bEpMMA?oc=5",
+     "title": "Dana Asing Berpotensi Lanjut Keluar dari Pasar Saham di 2027"
+    }
+   ],
+   "w": 0.0,
    "why": []
   },
   {
