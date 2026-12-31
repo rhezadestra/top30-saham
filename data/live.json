@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T19:38:00+07:00",
+ "updated": "2026-12-31T19:40:59+07:00",
  "window": {
-  "start": "2026-12-30T19:38:00+07:00",
-  "end": "2026-12-31T19:38:00+07:00",
+  "start": "2026-12-30T19:40:59+07:00",
+  "end": "2026-12-31T19:40:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 128
+   "items": 114,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 91
+   "items": 90
   },
   "Investor.id": {
    "via": "google",
-   "items": 138
+   "items": 137
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1172,6 +1175,46 @@
    ]
   },
   {
+   "id": "a1cdc0fe714d",
+   "title": "32 Ribu Orang Padati Ancol Jelang Pergantian Tahun 2027",
+   "category": "Kinerja",
+   "tickers": [
+    "PJAA"
+   ],
+   "summary": "TNI Polri Kawal Acara Tahun Baru di Ancol, Capai 120 Ribu Orang",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T11:45:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVkxakotZ3RWakI4dUhnZUMwZ0FZZEl3MFJLTVJZbi1XaEY1U094aS1UWHVOYzZMbjRFZ2xseDZ0ZklENkRLNS1tcGJtc2Q3YkIyS192bDRsV0F3TERKWE4wN2dLYVRaZk5EcHlESzdnd2hJTk80VHZrcUJib2lWNWpDck1PMEJWM1V1bDZsYkJDU1NJNTc1VHdoNGgwWDZSUlZrSnVqVUc?oc=5",
+     "title": "Ancol (PJAA) Siapkan 3 Lokasi untuk Puncak Perayaan Malam Tahun Baru 2027"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T14:40:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOGpLVGhadmtndm5mWTNXdHB2Z1k0d3RhaFdXaEZWRFR4Y3J6TDJTMGVwRXF2bEpRWWFKZWIwTDN0bjRvaFI5MjJla3N0eXgtZXJaT0xTeFRiak4wekY3OHowLVVUY2hYLVpCSXZFb0U3QXZtZGxuZmZEVDBOeERwZC13MklPM1hFRHpsb3d1ajdGOTV2QURNNVcyaEI3RjVsZUJnWjhSNG92NUd0ampIM1B3?oc=5",
+     "title": "Ancol (PJAA) Tidak Terapkan Sentral Parkir Saat Malam Pergantian Tahun Baru 2027"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T16:13:47+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWVNFUHltNUdBR082YjZic1h4Q1pYbGREcDdSZVB6LWdINkpEbWtMSWZ3Z2tidDZSM2ZrNndxMm5TR3pIU3VvWXo1Q0thWEFwZ3Zja05aU3g4R1Z4VGt0WXhGYWVzQ2JrNE9RLWY4S3FneVE2SndKX2JmR0lWV0hsX0Y5bjYzMzItWlpfUlNOXzVhUGlvdTVn?oc=5",
+     "title": "32 Ribu Orang Padati Ancol Jelang Pergantian Tahun 2027"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T19:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132101/capai-120-ribu-orang-tni-polri-kawal-acara-tahun-baru-di-ancol",
+     "title": "Capai 120 Ribu Orang, TNI Polri Kawal Acara Tahun Baru di Ancol"
+    }
+   ],
+   "w": 2.6,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
    "id": "a091ebbbe6ff",
    "title": "Kejar Pemulihan Suspensi Saham, PTPP Gelar Ulang RUPO dan RUPSU",
    "category": "Regulasi",
@@ -1939,38 +1982,6 @@
    "why": [
     "m:2"
    ]
-  },
-  {
-   "id": "a1cdc0fe714d",
-   "title": "32 Ribu Orang Padati Ancol Jelang Pergantian Tahun 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "PJAA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T11:45:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVkxakotZ3RWakI4dUhnZUMwZ0FZZEl3MFJLTVJZbi1XaEY1U094aS1UWHVOYzZMbjRFZ2xseDZ0ZklENkRLNS1tcGJtc2Q3YkIyS192bDRsV0F3TERKWE4wN2dLYVRaZk5EcHlESzdnd2hJTk80VHZrcUJib2lWNWpDck1PMEJWM1V1bDZsYkJDU1NJNTc1VHdoNGgwWDZSUlZrSnVqVUc?oc=5",
-     "title": "Ancol (PJAA) Siapkan 3 Lokasi untuk Puncak Perayaan Malam Tahun Baru 2027"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T14:40:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOGpLVGhadmtndm5mWTNXdHB2Z1k0d3RhaFdXaEZWRFR4Y3J6TDJTMGVwRXF2bEpRWWFKZWIwTDN0bjRvaFI5MjJla3N0eXgtZXJaT0xTeFRiak4wekY3OHowLVVUY2hYLVpCSXZFb0U3QXZtZGxuZmZEVDBOeERwZC13MklPM1hFRHpsb3d1ajdGOTV2QURNNVcyaEI3RjVsZUJnWjhSNG92NUd0ampIM1B3?oc=5",
-     "title": "Ancol (PJAA) Tidak Terapkan Sentral Parkir Saat Malam Pergantian Tahun Baru 2027"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T16:13:47+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWVNFUHltNUdBR082YjZic1h4Q1pYbGREcDdSZVB6LWdINkpEbWtMSWZ3Z2tidDZSM2ZrNndxMm5TR3pIU3VvWXo1Q0thWEFwZ3Zja05aU3g4R1Z4VGt0WXhGYWVzQ2JrNE9RLWY4S3FneVE2SndKX2JmR0lWV0hsX0Y5bjYzMzItWlpfUlNOXzVhUGlvdTVn?oc=5",
-     "title": "32 Ribu Orang Padati Ancol Jelang Pergantian Tahun 2027"
-    }
-   ],
-   "w": 1.31,
-   "why": []
   },
   {
    "id": "3672b06629be",
@@ -3169,24 +3180,6 @@
      "time": "2026-12-30T19:44:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNS1BOMzYzZ1dHb0NzZEYzUW53ckktU1pHMlE0VTdFQzB3VlV5d1NuM2VxOE50aVc5V0hQN3NLTzRvVFozcjNhbjBXUnBwNThUT1d4Wk1jRWJsTUtPTXh6NWU0aFpHN0JJeGxPM2Fnb1FoaGdia0VsekxGRWZKdVFzT2VUUVZPV2ZlT0JWWTJwYUpuVGN0dVE1TV9KN24zYkp1?oc=5",
      "title": "Indeks Dolar AS Berpeluang Menguat ke 107,80 pada Kuartal I-2027"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "32db5277b8c9",
-   "title": "Bursa Asia Diprediksi Sideways Perdagangan Terakhir 2026, Ini Sentimen Penggeraknya",
-   "category": "Global",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T19:38:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNT0ktdlZiWWRYcE5LcDdJM2ZaMFJVejBBVnctT05YQnBHMEFrLVppcmhTNGMyN3FRLW15Y01LcHl3N1hBZjlHcWpZcnoweWg2bGlrNzFYeDdsWE5QSEYxMUJnYkUweFNxYVN0dUZOX2NGcHZBTGstUTdlb1N6M1VEUEE5RHB6MmdRTUI4c2JxaXZfOFFsLUJRcEJjaHFXYTF3X1ZaeXNwTVE5TDVTTEJxVk9EYXRpbTdaWmfSAbIBQVVfeXFMUGcxQW9QdEF6aHc4MjRpY21yUVlJRjZSc2JEMkZ4bHV3MDJ2c05Lc2dnbUppb1AyUl9rdlNBemxxM3NYWjc1QnJNZl9teDhzRVBLRjVSSzBzR3BfeDhtV3NqcmpVNnp5cjdnWEVsYzExalNKcE55UjNTQW5vN0lvYzJvZE5aSkpNQkVMcjB0U2pSUkJpbjVMQkxJREJna3RLX2xndFZ5M0x3WW51bEVLay1lUQ?oc=5",
-     "title": "Bursa Asia Diprediksi Sideways Perdagangan Terakhir 2026, Ini Sentimen Penggeraknya"
     }
    ],
    "w": 0.3,
