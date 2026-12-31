@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T18:40:15+07:00",
+ "updated": "2026-12-31T18:46:15+07:00",
  "window": {
-  "start": "2026-12-30T18:40:15+07:00",
-  "end": "2026-12-31T18:40:15+07:00",
+  "start": "2026-12-30T18:46:15+07:00",
+  "end": "2026-12-31T18:46:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 137
+   "items": 91,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
+   "items": 90
   },
   "Investor.id": {
    "via": "google",
-   "items": 142
+   "items": 143
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1240,6 +1243,34 @@
    ]
   },
   {
+   "id": "10ef50d72dab",
+   "title": "WIKA Kantongi Persetujuan Penuh Restrukturisasi Utang Rp10,27 Triliun",
+   "category": "Kinerja",
+   "tickers": [
+    "WIKA"
+   ],
+   "summary": "PT Wijaya Karya (WIKA) berhasil mendapatkan persetujuan restrukturisasi utang senilai Rp10,27 triliun, mendukung penyehatan keuangan dan keberlangsungan usaha.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T13:35:11+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231132958-17-798805/wika-capai-100-persetujuan-restrukturisasi-surat-utang-rp1027-t",
+     "title": "WIKA Capai 100% Persetujuan Restrukturisasi Surat Utang Rp10,27 T"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T18:42:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS2hwbC1Db3plQlpDeUxjR0JIRE92X2RHV0czdEpYY2Y4OWUwMGh2TUtWMVlPUWRrd240VHZlV0ZBdi1IWUFsMTJPaEVULWlPbUZuM2hwaE1tVlBoV3FCZFlnWXM3MDdoaGRyTVktVkluUkZPTzJJMjFHbnd1SnhKTDRUdzNaNE4xQVc4eldTRzR1d1VQMGVOeGxlcERVRWdkQVpZY1BMcUtJY0ZneU9VVW1WYTVmblpQS0Z3bWFB?oc=5",
+     "title": "WIKA Kantongi Persetujuan Penuh Restrukturisasi Utang Rp10,27 Triliun"
+    }
+   ],
+   "w": 2.55,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
    "id": "403460b97b5c",
    "title": "ICBP Tuntaskan Buyback 858.000 Saham, Sahamnya Telah Menguat 4,89% dalam Tiga Bulan",
    "category": "Aksi korporasi",
@@ -1531,32 +1562,6 @@
    "why": []
   },
   {
-   "id": "04ac020f3f88",
-   "title": "Perkuat Kinerja, CDIA Geber Ekspansi ke Berbagai Sektor",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "CDIA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T18:43:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQ2drdlJpUlVkLVhXV2ZqQ2RQcXdoWTRfcjFFb3dDNjRELW1ZUFhMTlQyb01pZjJCck9IVjEyXzNKb3pXMVo2SFo1ODA0bk5BLUxtZExqbXNYMlFBZDBLYm5hUTU5UnQ5b2hQcjI2N0pELXU5ZkJXNktjell0dkt1Q3N4a1d5OTlLMVl5dWhOc01OY3lna1pkTmRKdjc5TXVTaFlWTGlxZ2N5dlNhZmtOMFlVcC16Z9IBrgFBVV95cUxPM3Nvb0JtaUdtcC1pVVlNMU9uRU1RbV9DTkZMOEJiOEZTQlB3Q1dNbC0waGN1M04tTkRjQXlXdm0yTmtiU0JGRzdqdW8weXBCcDZ1SGEwSmpuV1dlREJsTXpVRXo5ZWR3TGhicjNGbkx0dGY2YmlSeGV2ZEFPRVRSaWtqRVBkbk1sdTVKbmFWV3ZSSDJEUEoycFozNmVDLVVISU1FZnhEczliYmxHMFE?oc=5",
-     "title": "CDIA Terus Ekspansi Lintas Sektor, Simak Katalis dan Risiko yang Perlu Dicermati"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T08:03:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNancyV2JVQ05mLVN4eXVwZmRRODZTSG9laWV5ZW81RGhwNERuTDRFdVdfcTd0OHV0am9ib2k2U3pHOGRJVkUxVlRrT3NPY042NDBXM3pheUtBbzBpaVRWX1Z3X0FKZURFdTVWejR2aEowMmhCWlgxbVdCRXZKNjdabVdZT3p0S0lFa3J6anRDRndYZw?oc=5",
-     "title": "Perkuat Kinerja, CDIA Geber Ekspansi ke Berbagai Sektor"
-    }
-   ],
-   "w": 1.55,
-   "why": []
-  },
-  {
    "id": "2a0b13fefc9d",
    "title": "OJK Beber Mekanisme Pengembalian Dana Korban Manipulasi Saham",
    "category": "Regulasi",
@@ -1689,26 +1694,6 @@
      "time": "2026-12-31T05:03:00+07:00",
      "url": "https://www.idxchannel.com/market-news/cbdk-tambah-modal-anak-usaha-industri-pameran-nusantara-rp10395-miliar",
      "title": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar"
-    }
-   ],
-   "w": 1.5,
-   "why": []
-  },
-  {
-   "id": "b2edb54157b1",
-   "title": "BTN Siapkan KPR Subsidi Bunga 6% untuk Kelas Menengah Mulai Januari 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "BBTN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T18:44:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSlZKZjRHalNDeC1KNEtwRGl5eVpKQW9Nc0JVNTh5VjJTaFRfeU5haFVLSDY2Vi1kVDh3dWFTdWN0cjRhZC1mbDVCVEZYRk93YU1vMTc4WW51WjhlS0l4T3FNVkU0QWVKQmRQNFRPeFFNc2RreTBNZ1hYVDl6R2VORGszTlc1Q25oenpRYXBBUmo2c2tMLVUxSkdvcVp3bzVESnBHY00xZGxwUdIBowFBVV95cUxNYThOTk5rMmhzOHBCbmxXNmljNlZGcFFINGFNU2V2NHlING5FbVJZT0pvTHFrOGhyWTNTMmtKSkdmRGloTUhGVjZ0ZXlVTFJKQXY0U0oyckhiQXk1ZUhXdUpPV0lxM0VyeGJYR0JIU09lTnBhX0xsRlNPTFJxT2plY1pSSWhJdXlPOWlPSXdMMVVla3ZIRzhMVWJHdExieGdqYVdZ?oc=5",
-     "title": "BTN Siapkan KPR Subsidi Bunga 6% untuk Kelas Menengah Mulai Januari 2027"
     }
    ],
    "w": 1.5,
@@ -2289,6 +2274,26 @@
    "why": []
   },
   {
+   "id": "2e3d62e3bc5d",
+   "title": "Perkuat Kinerja, CDIA Geber Ekspansi ke Berbagai Sektor",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "CDIA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-31T08:03:40+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNancyV2JVQ05mLVN4eXVwZmRRODZTSG9laWV5ZW81RGhwNERuTDRFdVdfcTd0OHV0am9ib2k2U3pHOGRJVkUxVlRrT3NPY042NDBXM3pheUtBbzBpaVRWX1Z3X0FKZURFdTVWejR2aEowMmhCWlgxbVdCRXZKNjdabVdZT3p0S0lFa3J6anRDRndYZw?oc=5",
+     "title": "Perkuat Kinerja, CDIA Geber Ekspansi ke Berbagai Sektor"
+    }
+   ],
+   "w": 1.1,
+   "why": []
+  },
+  {
    "id": "fac4d9dda4b8",
    "title": "Garuda Indonesia (GIAA) Bakal Tambah 6 Armada Baru, Bidik 139 Pesawat Laik Operasi di 2027",
    "category": "Kinerja",
@@ -2381,26 +2386,6 @@
      "time": "2026-12-31T15:35:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRnVENmk1UHZPWmFlckFGc09Cd3RHU0E5NU9JbXE2V2ZVdk5Ra1JXa3gwblNDOUJxQW1ZdTF6TVg4dlpfM2xxeVMwUUUzaHBlSnJ5M2FBeld0cHktSU5HNGwzSEpfUU5DZGNSUE1RblN6Z2NobnZTX1pGeDgzT2w0SEttS3VRLTZPY1YwN0JONWlpYXZiUWNOSTBnM0xONkRvcVVvSXNOOXFPWjRfSFRJ0gGoAUFVX3lxTE1Ea3pReVRkVjdfMDZoOXpUYUhzYkxIclBvRF9uZWpuenBqcXFMa1dPQ0R6WGRzWkRNZWJGSUVqWUlZQjRWVjdYNFdGaVFtS3NfS25UM2xZS0UwTU1xT0pzYU1JT0NBeVhFajhuaHdhQ1pBejRkSXJUUE44SVFyTmpDTFZDRnZDTzlMX1hHN0xST2dPQmczVV8zNnhOSTBHVUlJRVhyQUpyMA?oc=5",
      "title": "Usai Kasus Dugaan Fraud, Asuransi Bintang (ASBI) Dapat Suntikan Rp 22,67 Miliar"
-    }
-   ],
-   "w": 1.0,
-   "why": []
-  },
-  {
-   "id": "10ef50d72dab",
-   "title": "WIKA Capai 100% Persetujuan Restrukturisasi Surat Utang Rp10,27 T",
-   "category": "Kinerja",
-   "tickers": [
-    "WIKA"
-   ],
-   "summary": "PT Wijaya Karya (WIKA) berhasil mendapatkan persetujuan restrukturisasi utang senilai Rp10,27 triliun, mendukung penyehatan keuangan dan keberlangsungan usaha.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T13:35:11+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231132958-17-798805/wika-capai-100-persetujuan-restrukturisasi-surat-utang-rp1027-t",
-     "title": "WIKA Capai 100% Persetujuan Restrukturisasi Surat Utang Rp10,27 T"
     }
    ],
    "w": 1.0,
@@ -3414,6 +3399,24 @@
     }
    ],
    "w": 0.2,
+   "why": []
+  },
+  {
+   "id": "5118b6defe90",
+   "title": "Zulhas Ambil Alih Pengelolaan Dana Sawit, Semula Dikelola Menkeu",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "Kemenko Pangan Ambil Alih Koordinasi BPDP, Dorong Perluasan Swasembada Pangan",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T18:45:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132095/zulhas-ambil-alih-pengelolaan-dana-sawit-semula-dikelola-menkeu",
+     "title": "Zulhas Ambil Alih Pengelolaan Dana Sawit, Semula Dikelola Menkeu"
+    }
+   ],
+   "w": 0.0,
    "why": []
   },
   {
