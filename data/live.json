@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T15:58:53+07:00",
+ "updated": "2026-12-31T16:01:53+07:00",
  "window": {
-  "start": "2026-12-30T15:58:53+07:00",
-  "end": "2026-12-31T15:58:53+07:00",
+  "start": "2026-12-30T16:01:53+07:00",
+  "end": "2026-12-31T16:01:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 160
+   "items": 125,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 86
+   "items": 64,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -390,19 +396,13 @@
    ]
   },
   {
-   "id": "78f602761358",
-   "title": "Rupiah Perbarui Rekor Closing Terlemah, Ditutup Rp18.486/US$",
+   "id": "075dc3a43fee",
+   "title": "Rupiah Menguat Hari Ini, Tapi Sepanjang 2026 Terlemah di Asia",
    "category": "Makro",
    "tickers": [],
-   "summary": "Nilai tukar rupiah terhadap dolar Amerika Serikat (AS) ditutup melemah pada perdagangan hari ini.",
+   "summary": "Nilai tukar rupiah terhadap dolar Amerika Serikat (AS) menutup perdagangan 2026 di zona hijau.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T16:01:10+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131989/rupiah-perbarui-rekor-closing-terlemah-ditutup-rp18-486-us",
-     "title": "Rupiah Perbarui Rekor Closing Terlemah, Ditutup Rp18.486/US$"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-30T16:46:27+07:00",
@@ -416,7 +416,7 @@
      "title": "Rupiah Menguat Hari Ini, Tapi Sepanjang 2026 Terlemah di Asia"
     }
    ],
-   "w": 6.81,
+   "w": 6.55,
    "why": [
     "b:rupiah",
     "m:2"
@@ -527,6 +527,44 @@
    "w": 5.31,
    "why": [
     "m:3"
+   ]
+  },
+  {
+   "id": "c8543f44d36e",
+   "title": "Pipeline IPO Susut, BEI Kini Catat 4 Perusahaan Antre IPO",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T09:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQlEzTkRVd0N0UC1CNzFZQ0REYzRjRUROZzQ5ZkdzZ0hqa2ltd3dQd1RHdFpnNEV5VkFrTnloaWZKcldvbjNIWThHWmxubWREQmtWS00yZllsZHpUV2g3T2FJZzgweDhtX3JIQk4yYTFVVHdCclFoR1NnNkZoVzV2NVJfLWsxU2EyQWRxOUwwWVlBVVMtaFE?oc=5",
+     "title": "IPO BEI Makin Menipis, Tersisa 4 Perusahaan dalam Pipeline"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T11:43:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3l4b1pncS01YkhVX29FSE1JUk5tQTFNSlNJY21NeXIzMWdBTWNIeUNIVnlNdWVFOFdSUU1Nclp3UEZGb1JNc1BDS3oyUTVuN1dKRVZMLWZHRGppbU55dldxU2tMX0VNd2VLUi1EYjlSQjliZnEwaWlCSC1DYV9weGQ4VGRval84S0d4LW9VQXQxNVpXYUNKbjJrX2pFWmNoN2VUU0ExTkpKRFhs?oc=5",
+     "title": "Pipeline IPO Susut, BEI Kini Catat 4 Perusahaan Antre IPO"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T12:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bei-catat-4-perusahaan-dalam-pipeline-ipo-hingga-akhir-2026",
+     "title": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T13:49:31+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231132731-17-798802/masih-ada-4-calon-emiten-antre-ipo-per-akhir-2026-2-beraset-jumbo",
+     "title": "Masih Ada 4 Calon Emiten Antre IPO per Akhir 2026, 2 Beraset Jumbo"
+    }
+   ],
+   "w": 5.0,
+   "why": [
+    "m:4"
    ]
   },
   {
@@ -650,44 +688,6 @@
    "why": [
     "m:3",
     "u:besar"
-   ]
-  },
-  {
-   "id": "819eb5dfa252",
-   "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Bahlil Lahadalia mengatakan aturan baru mengenai tambahan PNBP sektor pertambangan merupakan instrumen untuk meningkatkan pendapatan negara.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T16:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131987/bahlil-soal-aturan-tambahan-pnbp-tambang-kerek-setoran-negara",
-     "title": "Bahlil Soal Aturan Tambahan PNBP Tambang: Kerek Setoran Negara"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T20:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSmk0bG9WaWhKWkI4OF9RQmtjbXlmbXFIOUZiTk1uRktoZHJqLS1UbXBDcFB6U0taRDd5SFlTQlhpczdzLXgydDQ4WHVZSkdKSElfMmVTTmJmTHVOSGdCOEtKOXdVeENjcHhra2daNTA2b1hjRFJ1eXZoeFQ3NzB1c0FfbU9uc1VxRXRfc19zSmhPUXZsM1paWHlDLU5USnpUTmE5NVlLTHhaUmt4SEMyNnhVZWJURGV6N2xjaE9FX0lBQzZOcDdPdV9xUjY?oc=5",
-     "title": "PNBP Minerba Lampaui Target, Pakar Singgung Perbaikan Tata Kelola Pertambangan Era Menteri Bahlil"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T08:59:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQV96RzBtbWc2ZkROVVo0UTI2ZDhkNktqc3VNdHhfZXNocUNlX1UtNlV0OGlib1VieGstVFM5bmtmTjdkWDFjdmdfdENOWjNuT1lId3B1RUQ4cWJpTXg0MF9FY2VIOW9CbENWRzBwbDZ6NFNGa2lJUS03QVlSY0hTRFJBaWtwWUpLN3VCZzNmbjNrUzRVX1M1U3E4WGtZd1BJdGNSRGRBTGtUajFYNEtNWWxqNzl3WU5JSVoyN2RnVjV5cEpXTERsOW5YRDc?oc=5",
-     "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T14:57:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPLVFTYXAwRHdFNkdJOGduUi04UGl3bEVUaVdCaWp4LUd4eFFKeDN6TXhKVHNXTndWSEJFOEhmcFAyVGhQT2ZBY25jcXo1aU5CcmNKZm9HRWFiZUJUN1ZBX3R2YVdaS1FINlBDTzdKYW1tRVpvY01JV19DOVEzbzh6amEyQmd5S1djeEdFRVlKRWxyYmdYMmhXZHZzOFdVdmlNVW1oenNHN1M1eXlYaC02RmFKM0VFQ0c3ZktMQkRHSGpNbU5NNW5DdlMwd1dobGtfQk1tbw?oc=5",
-     "title": "Menkeu Jadi Pihak Pertama yang Tetapkan Tambang untuk 'Top-up' PNBP, Begini Mekanismenya"
-    }
-   ],
-   "w": 4.6,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -857,38 +857,6 @@
    "why": [
     "b:perang",
     "m:2"
-   ]
-  },
-  {
-   "id": "c8543f44d36e",
-   "title": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T09:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQlEzTkRVd0N0UC1CNzFZQ0REYzRjRUROZzQ5ZkdzZ0hqa2ltd3dQd1RHdFpnNEV5VkFrTnloaWZKcldvbjNIWThHWmxubWREQmtWS00yZllsZHpUV2g3T2FJZzgweDhtX3JIQk4yYTFVVHdCclFoR1NnNkZoVzV2NVJfLWsxU2EyQWRxOUwwWVlBVVMtaFE?oc=5",
-     "title": "IPO BEI Makin Menipis, Tersisa 4 Perusahaan dalam Pipeline"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T11:43:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3l4b1pncS01YkhVX29FSE1JUk5tQTFNSlNJY21NeXIzMWdBTWNIeUNIVnlNdWVFOFdSUU1Nclp3UEZGb1JNc1BDS3oyUTVuN1dKRVZMLWZHRGppbU55dldxU2tMX0VNd2VLUi1EYjlSQjliZnEwaWlCSC1DYV9weGQ4VGRval84S0d4LW9VQXQxNVpXYUNKbjJrX2pFWmNoN2VUU0ExTkpKRFhs?oc=5",
-     "title": "Pipeline IPO Susut, BEI Kini Catat 4 Perusahaan Antre IPO"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T12:45:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-catat-4-perusahaan-dalam-pipeline-ipo-hingga-akhir-2026",
-     "title": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026"
-    }
-   ],
-   "w": 4.01,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -1410,6 +1378,32 @@
    "w": 3.0,
    "why": [
     "u:besar"
+   ]
+  },
+  {
+   "id": "dfa833c7430e",
+   "title": "PNBP Minerba Lampaui Target, Pakar Singgung Perbaikan Tata Kelola Pertambangan Era Menteri Bahlil",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T20:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSmk0bG9WaWhKWkI4OF9RQmtjbXlmbXFIOUZiTk1uRktoZHJqLS1UbXBDcFB6U0taRDd5SFlTQlhpczdzLXgydDQ4WHVZSkdKSElfMmVTTmJmTHVOSGdCOEtKOXdVeENjcHhra2daNTA2b1hjRFJ1eXZoeFQ3NzB1c0FfbU9uc1VxRXRfc19zSmhPUXZsM1paWHlDLU5USnpUTmE5NVlLTHhaUmt4SEMyNnhVZWJURGV6N2xjaE9FX0lBQzZOcDdPdV9xUjY?oc=5",
+     "title": "PNBP Minerba Lampaui Target, Pakar Singgung Perbaikan Tata Kelola Pertambangan Era Menteri Bahlil"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T14:57:05+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPLVFTYXAwRHdFNkdJOGduUi04UGl3bEVUaVdCaWp4LUd4eFFKeDN6TXhKVHNXTndWSEJFOEhmcFAyVGhQT2ZBY25jcXo1aU5CcmNKZm9HRWFiZUJUN1ZBX3R2YVdaS1FINlBDTzdKYW1tRVpvY01JV19DOVEzbzh6amEyQmd5S1djeEdFRVlKRWxyYmdYMmhXZHZzOFdVdmlNVW1oenNHN1M1eXlYaC02RmFKM0VFQ0c3ZktMQkRHSGpNbU5NNW5DdlMwd1dobGtfQk1tbw?oc=5",
+     "title": "Menkeu Jadi Pihak Pertama yang Tetapkan Tambang untuk 'Top-up' PNBP, Begini Mekanismenya"
+    }
+   ],
+   "w": 2.95,
+   "why": [
+    "m:2"
    ]
   },
   {
@@ -1991,6 +1985,24 @@
    "why": []
   },
   {
+   "id": "4065bd9750a8",
+   "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T08:59:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQV96RzBtbWc2ZkROVVo0UTI2ZDhkNktqc3VNdHhfZXNocUNlX1UtNlV0OGlib1VieGstVFM5bmtmTjdkWDFjdmdfdENOWjNuT1lId3B1RUQ4cWJpTXg0MF9FY2VIOW9CbENWRzBwbDZ6NFNGa2lJUS03QVlSY0hTRFJBaWtwWUpLN3VCZzNmbjNrUzRVX1M1U3E4WGtZd1BJdGNSRGRBTGtUajFYNEtNWWxqNzl3WU5JSVoyN2RnVjV5cEpXTERsOW5YRDc?oc=5",
+     "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara"
+    }
+   ],
+   "w": 1.5,
+   "why": []
+  },
+  {
    "id": "25a1aa5e287d",
    "title": "Baramulti (BSSR) Bagikan Dividen Interim Kedua USD60 Juta, Cair Akhir Januari 2027",
    "category": "Aksi korporasi",
@@ -2046,6 +2058,24 @@
     }
    ],
    "w": 1.5,
+   "why": []
+  },
+  {
+   "id": "508cf60fe121",
+   "title": "Efek RKAB, Ekspor Batu Bara 2027 Diproyeksi Susut ke 460 Juta Ton",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Ekspor batu bara Indonesia diperkirakan akan menyusut pada tahun depan.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T16:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132080/efek-rkab-ekspor-batu-bara-2027-diproyeksi-susut-ke-460-juta-ton",
+     "title": "Efek RKAB, Ekspor Batu Bara 2027 Diproyeksi Susut ke 460 Juta Ton"
+    }
+   ],
+   "w": 1.4,
    "why": []
   },
   {
@@ -3113,24 +3143,6 @@
    "why": []
   },
   {
-   "id": "36ede78d5a49",
-   "title": "Masih Ada 4 Calon Emiten Antre IPO per Akhir 2026, 2 Beraset Jumbo",
-   "category": "Aksi korporasi",
-   "tickers": [],
-   "summary": "Bursa Efek Indonesia mencatat 4 perusahaan dalam pipeline IPO hingga 2026, dengan total dana Rp2,57 triliun dari 9 perusahaan yang terdaftar.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T13:49:31+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231132731-17-798802/masih-ada-4-calon-emiten-antre-ipo-per-akhir-2026-2-beraset-jumbo",
-     "title": "Masih Ada 4 Calon Emiten Antre IPO per Akhir 2026, 2 Beraset Jumbo"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
    "id": "4fc2c3b5eb88",
    "title": "BPS Beber Penopang Ekonomi Daerah: Dari Smelter hingga Sawit",
    "category": "Makro",
@@ -3521,24 +3533,6 @@
      "time": "2026-12-30T19:38:10+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNT0ktdlZiWWRYcE5LcDdJM2ZaMFJVejBBVnctT05YQnBHMEFrLVppcmhTNGMyN3FRLW15Y01LcHl3N1hBZjlHcWpZcnoweWg2bGlrNzFYeDdsWE5QSEYxMUJnYkUweFNxYVN0dUZOX2NGcHZBTGstUTdlb1N6M1VEUEE5RHB6MmdRTUI4c2JxaXZfOFFsLUJRcEJjaHFXYTF3X1ZaeXNwTVE5TDVTTEJxVk9EYXRpbTdaWmfSAbIBQVVfeXFMUGcxQW9QdEF6aHc4MjRpY21yUVlJRjZSc2JEMkZ4bHV3MDJ2c05Lc2dnbUppb1AyUl9rdlNBemxxM3NYWjc1QnJNZl9teDhzRVBLRjVSSzBzR3BfeDhtV3NqcmpVNnp5cjdnWEVsYzExalNKcE55UjNTQW5vN0lvYzJvZE5aSkpNQkVMcjB0U2pSUkJpbjVMQkxJREJna3RLX2xndFZ5M0x3WW51bEVLay1lUQ?oc=5",
      "title": "Bursa Asia Diprediksi Sideways Perdagangan Terakhir 2026, Ini Sentimen Penggeraknya"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "6af4c10154f4",
-   "title": "Agenda Penting 2026, Danantara Bongkar Isi Laporan Keuangan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Danantara mengumumkan laporan keuangan perdana 2025 dengan laba bersih Rp259,6 triliun dan total aset Rp11.607 triliun.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T16:00:02+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261229211052-17-798238/agenda-penting-2026-danantara-bongkar-isi-laporan-keuangan",
-     "title": "Agenda Penting 2026, Danantara Bongkar Isi Laporan Keuangan"
     }
    ],
    "w": 0.3,
