@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T10:15:32+07:00",
+ "updated": "2026-12-31T10:21:33+07:00",
  "window": {
-  "start": "2026-12-30T10:15:32+07:00",
-  "end": "2026-12-31T10:15:32+07:00",
+  "start": "2026-12-30T10:21:33+07:00",
+  "end": "2026-12-31T10:21:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 168
+   "items": 33,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +58,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 83
+   "items": 85
   },
   "Investor.id": {
    "via": "google",
-   "items": 173
+   "items": 174
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -991,26 +996,6 @@
      "time": "2026-12-30T10:40:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/131925/aturan-baru-pnbp-menkeu-bisa-atur-tarif-hingga-blokir-layanan",
      "title": "Aturan Baru PNBP: Menkeu Bisa Atur Tarif hingga Blokir Layanan"
-    }
-   ],
-   "w": 4.0,
-   "why": [
-    "b:kebijakan"
-   ]
-  },
-  {
-   "id": "bf7c74a49ac6",
-   "title": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T10:20:00+07:00",
-     "url": "https://www.idxchannel.com/economics/suahasil-terbitkan-aturan-pajak-danantara-bumn-hibah-saham-kena-pph-0-persen",
-     "title": "Suahasil Terbitkan Aturan Pajak Danantara-BUMN, Hibah Saham Kena PPh 0 Persen"
     }
    ],
    "w": 4.0,
@@ -3466,6 +3451,24 @@
    "why": [
     "m:2"
    ]
+  },
+  {
+   "id": "0632845ea7f9",
+   "title": "Rangkap Jabatan Bahlil, Seberapa Efektif Dorong Investasi Hilirisasi?",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T10:16:53+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQXzJYaDJ2ank1cmtvbW5hYTNrM2tiSlZQUDE3bTVnd2xDbzkzQ1kwejFWSnNMT1VLZGlSaDFveWEtNGRnRV9RMGQ5Q0Y0VExTUFV2M1FBWFM4M0V0N1h0V21XZFVETzBJM2tYTTJBSjI3Y1h4NF9CZ0ZwMnlXbTFuQUI3Yk5FVnp2NjR4aFE5OXZaMXlsc2tueGVUd1BLeWRZQm1KWHlPWVhfN2ZCTzB2c3BqQllfcWUtWTJn?oc=5",
+     "title": "Rangkap Jabatan Bahlil, Seberapa Efektif Dorong Investasi Hilirisasi?"
+    }
+   ],
+   "w": 0.3,
+   "why": []
   },
   {
    "id": "f16a54e1bad1",
