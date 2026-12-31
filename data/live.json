@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T23:49:23+07:00",
+ "updated": "2027-01-01T00:01:23+07:00",
  "window": {
-  "start": "2026-12-30T23:49:23+07:00",
-  "end": "2026-12-31T23:49:23+07:00",
+  "start": "2026-12-31T00:01:23+07:00",
+  "end": "2027-01-01T00:01:23+07:00",
   "hours": 24
  },
  "target": 30,
@@ -45,7 +45,7 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 87
+   "items": 86
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 85
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 128
+   "items": 44,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -4097,24 +4104,6 @@
   }
  ],
  "agenda": [
-  {
-   "d": "2026-12-31",
-   "j": "tenggat",
-   "k": "",
-   "id": "8e7273045b6f",
-   "u": "https://www.cnbcindonesia.com/market/20261228143919-17-797764/airlangga-ramal-anggaran-bbm-subsidi-2027-tak-sebesar-tahun-ini",
-   "n": "Janji pemerintah tidak menaikkan harga BBM dan LPG berakhir",
-   "ai": 1
-  },
-  {
-   "d": "2026-12-31",
-   "j": "tenggat",
-   "k": "TUGU",
-   "p": "Pemisahan UUS wajib selesai paling lambat 31 Desember 2026 sesuai POJK 11/2023",
-   "id": "a217ee52a9cb",
-   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcm5XQmEtZW9HV1NsVzRIRGhrU0pnMU1HUjg5Y3N1WXVHclNkd3dKU2RONmdtRWwtVFcwbEJ0N0tyckN4a2ZpSDczd2xvZ3ZjbDJpNWdHVVFNenZCbVpyZGxnRVZwT1NJQVNmQW5kZEVwZ1hQcXItZ3BwVjloVFlnemp3Z1FjU2FJY25nTGs5Y3F3SFFyN1k1SXkzMWxsdS1JSnJWbjZENGPSAaIBQVVfeXFMTzRwWUh0YzYzOU56b1c5R0tHd0ZCd2JVcFdwZXA5VUdVazJTMU1qMFhvdXJTaXhlYVlYR0ZnR0xBQmxJOXBFODFpSUVIVzhFTXZEUldPckFmVnM1MVkwUXRWdlNiU3V0ejFLX3FaZUJnczRwWHRTX1FOLWRXZjJUTjM1NXJnNW43RUMweDN1WWhfeUhkb25QdkIwWXZaek14a2FR?oc=5",
-   "n": "Tugu Insurance (TUGU) Alihkan Bisnis Asuransi Syariah ke Jasindo Syariah"
-  },
   {
    "d": "2027-01-01",
    "j": "aturan",
