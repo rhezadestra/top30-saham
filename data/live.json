@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T11:56:03+07:00",
+ "updated": "2026-12-31T12:02:03+07:00",
  "window": {
-  "start": "2026-12-30T11:56:03+07:00",
-  "end": "2026-12-31T11:56:03+07:00",
+  "start": "2026-12-30T12:02:03+07:00",
+  "end": "2026-12-31T12:02:03+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 152
+   "items": 117,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
+   "items": 90
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 175
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -944,38 +947,6 @@
    ]
   },
   {
-   "id": "31d93bb97c28",
-   "title": "OJK Salurkan Dana Rp1,43 Miliar terkait Keuntungan Tidak Sah",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK memaparkan dana yang masuk ditampung di rekening khusus sebelum disalurkan ke rekening efek investor yang berhak.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T13:39:30+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWnkwSHQxd09XSjhwazlCOHkxVE1mekk4ekYtMTB1b1FIZExjMUk2WHdsYVI5U3RtV3pRdjVJUTZON2xjZ1JzWmtkRXZyd2lScERjWGFseEs1cE0tbkN2MnBpQlVydmRkYi10NWJWdUNiYkFKOUxRajhqemNLX3c3MkFWdi1PMUVaN2NjVF8wV1B0M25OQXJpdE1HUklwaDB1MmVvc0xOMTl0M1lGdmFZTFd4UUYxeVRl?oc=5",
-     "title": "OJK Distribusikan Rp1,43 Miliar Keuntungan Tidak Sah ke 2.382 Nasabah"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T17:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132001/ojk-salurkan-dana-rp1-43-miliar-terkait-keuntungan-tidak-sah",
-     "title": "OJK Salurkan Dana Rp1,43 Miliar terkait Keuntungan Tidak Sah"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T05:33:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-salurkan-dana-rp143-miliar-kepada-ribuan-investor-korban-goreng-saham",
-     "title": "OJK Salurkan Dana Rp1,43 Miliar kepada Ribuan Investor Korban Goreng Saham"
-    }
-   ],
-   "w": 4.41,
-   "why": [
-    "m:3"
-   ]
-  },
-  {
    "id": "d9675e9e19e5",
    "title": "Kecam AS Serang Kuba, Kim Jong Un Tetap Akui Dekat dengan Trump",
    "category": "Global",
@@ -1394,6 +1365,32 @@
      "time": "2026-12-30T18:44:54+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSlZKZjRHalNDeC1KNEtwRGl5eVpKQW9Nc0JVNTh5VjJTaFRfeU5haFVLSDY2Vi1kVDh3dWFTdWN0cjRhZC1mbDVCVEZYRk93YU1vMTc4WW51WjhlS0l4T3FNVkU0QWVKQmRQNFRPeFFNc2RreTBNZ1hYVDl6R2VORGszTlc1Q25oenpRYXBBUmo2c2tMLVUxSkdvcVp3bzVESnBHY00xZGxwUdIBowFBVV95cUxNYThOTk5rMmhzOHBCbmxXNmljNlZGcFFINGFNU2V2NHlING5FbVJZT0pvTHFrOGhyWTNTMmtKSkdmRGloTUhGVjZ0ZXlVTFJKQXY0U0oyckhiQXk1ZUhXdUpPV0lxM0VyeGJYR0JIU09lTnBhX0xsRlNPTFJxT2plY1pSSWhJdXlPOWlPSXdMMVVla3ZIRzhMVWJHdExieGdqYVdZ?oc=5",
      "title": "BTN Siapkan KPR Subsidi Bunga 6% untuk Kelas Menengah Mulai Januari 2027"
+    }
+   ],
+   "w": 3.05,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
+   "id": "31d93bb97c28",
+   "title": "OJK Salurkan Dana Rp1,43 Miliar terkait Keuntungan Tidak Sah",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK memaparkan dana yang masuk ditampung di rekening khusus sebelum disalurkan ke rekening efek investor yang berhak.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T13:39:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWnkwSHQxd09XSjhwazlCOHkxVE1mekk4ekYtMTB1b1FIZExjMUk2WHdsYVI5U3RtV3pRdjVJUTZON2xjZ1JzWmtkRXZyd2lScERjWGFseEs1cE0tbkN2MnBpQlVydmRkYi10NWJWdUNiYkFKOUxRajhqemNLX3c3MkFWdi1PMUVaN2NjVF8wV1B0M25OQXJpdE1HUklwaDB1MmVvc0xOMTl0M1lGdmFZTFd4UUYxeVRl?oc=5",
+     "title": "OJK Distribusikan Rp1,43 Miliar Keuntungan Tidak Sah ke 2.382 Nasabah"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T17:50:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132001/ojk-salurkan-dana-rp1-43-miliar-terkait-keuntungan-tidak-sah",
+     "title": "OJK Salurkan Dana Rp1,43 Miliar terkait Keuntungan Tidak Sah"
     }
    ],
    "w": 3.05,
@@ -2478,6 +2475,24 @@
    "why": []
   },
   {
+   "id": "33261a6a9294",
+   "title": "OJK Salurkan Dana Rp1,43 Miliar kepada Ribuan Investor Korban Goreng Saham",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK Salurkan Dana Rp1,43 Miliar kepada Ribuan Investor Korban Goreng Saham (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T05:33:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-salurkan-dana-rp143-miliar-kepada-ribuan-investor-korban-goreng-saham",
+     "title": "OJK Salurkan Dana Rp1,43 Miliar kepada Ribuan Investor Korban Goreng Saham"
+    }
+   ],
+   "w": 1.5,
+   "why": []
+  },
+  {
    "id": "d8dc0baa606e",
    "title": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar",
    "category": "Aksi korporasi",
@@ -2677,6 +2692,30 @@
     }
    ],
    "w": 1.4,
+   "why": []
+  },
+  {
+   "id": "3f6de38fb97b",
+   "title": "AS Berlakukan Tarif Impor Tembaga Olahan 15% Mulai Januari",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Pemerintahan Trump akan memberlakukan tarif sebesar 15% terhadap impor tembaga olahan mulai 1 Januari.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T11:50:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132055/harga-tembaga-melambung-usai-as-umumkan-tarif-impor-logam-15",
+     "title": "Harga Tembaga Melambung Usai AS Umumkan Tarif Impor Logam 15%"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T12:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132057/as-berlakukan-tarif-impor-tembaga-olahan-15-mulai-januari",
+     "title": "AS Berlakukan Tarif Impor Tembaga Olahan 15% Mulai Januari"
+    }
+   ],
+   "w": 1.15,
    "why": []
   },
   {
@@ -3240,38 +3279,18 @@
    "why": []
   },
   {
-   "id": "0bdb0730ec79",
-   "title": "BUMN Karya PTPP Inbreng Aset Rp 546 Miliar",
-   "category": "Kinerja",
-   "tickers": [
-    "PTPP"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T12:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZDBVdW9FN1dnYnpBQjN3WUM3bGJkcTBxRmRzWkJwaGtoclF1Z0h6cEVmVTFfOWtsazNWUmN6OXp2cUlYZ3JvNmNPZHF4WlFfUm5oXzFoaXlfREdLWHljYzNyYVVUcEV3V19NMWxhbE1EQkg5NVFuRVFQa1lpdkI3ODBR?oc=5",
-     "title": "BUMN Karya PTPP Inbreng Aset Rp 546 Miliar"
-    }
-   ],
-   "w": 1.0,
-   "why": []
-  },
-  {
-   "id": "3f6de38fb97b",
-   "title": "Harga Tembaga Melambung Usai AS Umumkan Tarif Impor Logam 15%",
+   "id": "b702b9ee2903",
+   "title": "AS Kenakan Tarif 15 Persen ke Tembaga Olahan pada 2027, Naik Dua Kali Lipat di 2028",
    "category": "Global",
    "tickers": [],
-   "summary": "Harga tembaga melonjak setelah AS mengumumkan akan memberlakukan tarif sebesar 15% terhadap impor logam olahan tersebut mulai 1 Januari.",
-   "summaryFrom": "Bloomberg Technoz",
+   "summary": "AS Kenakan Tarif 15 Persen ke Tembaga Olahan pada 2027, Naik Dua Kali Lipat di 2028. (Foto: pixabay)",
+   "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T11:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132055/harga-tembaga-melambung-usai-as-umumkan-tarif-impor-logam-15",
-     "title": "Harga Tembaga Melambung Usai AS Umumkan Tarif Impor Logam 15%"
+     "media": "IDX Channel",
+     "time": "2026-12-31T11:58:00+07:00",
+     "url": "https://www.idxchannel.com/economics/as-kenakan-tarif-15-persen-ke-tembaga-olahan-pada-2027-naik-dua-kali-lipat-di-2028",
+     "title": "AS Kenakan Tarif 15 Persen ke Tembaga Olahan pada 2027, Naik Dua Kali Lipat di 2028"
     }
    ],
    "w": 0.7,
@@ -4460,19 +4479,13 @@
    "why": []
   },
   {
-   "id": "204e69cd3dd3",
+   "id": "ea729b4e47f0",
    "title": "Hadapi Lonjakan Penumpang di Malam Tahun Baru, KAI Commuter Tanggung Selisih Tarif KRL Rp1",
    "category": "Makro",
    "tickers": [],
    "summary": "Hadapi Lonjakan Penumpang di Malam Tahun Baru, KAI Commuter Tanggung Selisih Tarif KRL Rp1 (FOTO:iNews Media Group)",
    "summaryFrom": "IDX Channel",
    "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T18:10:00+07:00",
-     "url": "https://www.idxchannel.com/news/kai-commuter-buka-suara-terkait-wacana-tarif-krl-naik-di-2027",
-     "title": "KAI Commuter Buka Suara terkait Wacana Tarif KRL Naik di 2027"
-    },
     {
      "media": "IDX Channel",
      "time": "2026-12-31T01:03:00+07:00",
@@ -4724,36 +4737,18 @@
    "why": []
   },
   {
-   "id": "e13a8617a13c",
-   "title": "Perbaiki Kualitas Aset, Begini Strategi KB Bank",
-   "category": "Industri",
+   "id": "204e69cd3dd3",
+   "title": "KAI Commuter Buka Suara terkait Wacana Tarif KRL Naik di 2027",
+   "category": "Makro",
    "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "summary": "KAI Commuter Buka Suara terkait Wacana Tarif KRL Naik di 2027",
+   "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-30T16:55:02+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdmdGX0hPVDZEYXdfcTZSWWNvbjNjOC03UEp0LWZlQlJ3MFQxQ3VJdF8wUldYc2RPYVJsaGFGZDVoMk5OQ1FQcDZzcDN1SGdfcTlETDN1YmxMNEcxSWN4OTVnSVZxTVlZTkM2X0tjMzF5SDNUVWlMUDkzXzRDYjh2NnBSN1F4VlVk0gGCAUFVX3lxTE1zNjdmdDQ2V0NsczlKUGtYS1Z6R3dQYUF5YUJlYlRzVlNyUVJsZ0t4ZDg5b0x6Q3pJclVlZEU0V0h0X2c1WTdCZlNwZGpvb2twaHI4My1xVmN6UWhmcWQ4dmk5TnpmOXVEY29NeUNmNFhZZm1QaktQa185S2o5Q2N1UHc?oc=5",
-     "title": "Perbaiki Kualitas Aset, Begini Strategi KB Bank"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "99f637afd391",
-   "title": "NPL Perbankan Diprediksi Naik pada 2027, Sejumlah Bank Masih Punya Kredit Macet",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T16:12:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNN2p0bnMzNEpzVXk5b2U0MzBRSEdHS1diVDBiUnFKUVVta21qQXlmZF9jaHI5N2tfYWRBZU56Qk13RDl5eTJTZU1rRnpaRjM5WHV1YWE3MUlVeWV2cHRrcHMwVF9mYWgtUDlTZndlWkNQY0FrXy1JbFU2U21FR2RFVjFEU2pzRFlTeVlFV1haUGI5MFhScFl1ZFdJdlB2cU54VWVhcGpNOEpVd1ZaeGtVbWo3SdIBrAFBVV95cUxQZHlIb3pIUkpwWGZqcEgxSWU3SXZveE9yOGYyU0NGX2FmYXBETUFoUFFTU2xQbmZmOXhfN1lpeGppODRkUjdUV0dYRjZ5blBXd3JuRGVnUkZpZEVmcExUaXpPbS1TYmJsMzFlc1VaTnVMcGx6UkoyQ1l6QVpFU1RKTUxkdmZiUFdlNjlsRkxwVnd4UVV2b3BRb3Mtb09vTmxlaHVURE1jS3NpNEFF?oc=5",
-     "title": "NPL Perbankan Diprediksi Naik pada 2027, Sejumlah Bank Masih Punya Kredit Macet"
+     "media": "IDX Channel",
+     "time": "2026-12-30T18:10:00+07:00",
+     "url": "https://www.idxchannel.com/news/kai-commuter-buka-suara-terkait-wacana-tarif-krl-naik-di-2027",
+     "title": "KAI Commuter Buka Suara terkait Wacana Tarif KRL Naik di 2027"
     }
    ],
    "w": 0.0,
