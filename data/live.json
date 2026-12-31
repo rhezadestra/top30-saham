@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T21:36:45+07:00",
+ "updated": "2026-12-31T21:40:38+07:00",
  "window": {
-  "start": "2026-12-30T21:36:45+07:00",
-  "end": "2026-12-31T21:36:45+07:00",
+  "start": "2026-12-30T21:40:38+07:00",
+  "end": "2026-12-31T21:40:38+07:00",
   "hours": 24
  },
  "target": 30,
@@ -40,8 +40,14 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": "google",
-   "items": 126
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -52,12 +58,22 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 90
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Investor.id": {
-   "via": "google",
-   "items": 138
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -3219,24 +3235,6 @@
      "time": "2026-12-31T04:20:50+07:00",
      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5fXzVJTEhGMXZaRTRDZ1ZKQkRNcDhuWEZ0QUpiMWFIa1ZuTWJEVFd1djkwdmlSMDF4dnBMR0pteU1fRGJoWWdmV0x0NXQ0RlMzdk5xblFVSVhoRXBBR3FZ?oc=5",
      "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "b8e21982791a",
-   "title": "Ikan Molly, Si Mungil yang Tembus Pasar Ekspor Inggris hingga AS",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T21:39:54+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdVhMM2RlNDFpZUFlb1dKTzRRSFRld092cS1jM2dVNlRHOVhwa0hxckxrb09NQ1ZSeHlHcFNqdXNYdXYzOTY1b05TLVFPRGItV1U3NnNqa1I3OUFrakVUOVhnV01DelZZOXpoYnBRQmZ5WDJsd3dSTFAwbXgzV2RsdjZrTW1uMlJQQWx0QXh5bkNmTWNYc01XZzhGTUpLZlVuQkE?oc=5",
-     "title": "Ikan Molly, Si Mungil yang Tembus Pasar Ekspor Inggris hingga AS"
     }
    ],
    "w": 0.3,
