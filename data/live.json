@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T17:58:14+07:00",
+ "updated": "2026-12-31T18:01:15+07:00",
  "window": {
-  "start": "2026-12-30T17:58:14+07:00",
-  "end": "2026-12-31T17:58:14+07:00",
+  "start": "2026-12-30T18:01:15+07:00",
+  "end": "2026-12-31T18:01:15+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 146
+   "items": 114,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 86
+   "items": 28,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 145
+   "items": 144
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -318,8 +324,8 @@
    ]
   },
   {
-   "id": "7320da161596",
-   "title": "Prajogo Pangestu Borong 15% Saham TPIA dari Thai Oil Senilai Rp 16,64 Triliun",
+   "id": "8c2c2fbeff12",
+   "title": "Bermodal Kredit Bangkok Bank, Kepemilikan Prajogo Pangestu di Saham TPIA Jadi 20,03%",
    "category": "Aksi korporasi",
    "tickers": [
     "TPIA"
@@ -327,18 +333,6 @@
    "summary": "",
    "summaryFrom": null,
    "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T18:00:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdFFIeFdRWGUzemdwZGxxVEhtMXJvMUdpdm04b1p3dGJCdHZLN1FtcnBXTzA5dS1WMHpvSGoxLUpwd0c1bWhqMzlYV291Z2tLMEhOZjFoQ1dMRkh2cFFwSHRra3hYM09WcGVFako1X1JOR0JfYUx4Z3VmY1lOT00tWERIR0xnSmREZnlEUGluQU1hRFNiV0RYY3JwQ3VfWF9qYXRSWVpPbndHdGFuSDdkZdIBqAFBVV95cUxOeHZFRThKRmN6VkZQenZEUVRHNDdYQ29ZZU9wOTFHOWl5eDNzZ2g4OGp6enlmemVEZzIyNmR5Vi14WTlyM0ZFaFU1UDNPQWNqVDdEQ0tSdTJFY1R4VU45UVZIN0ExVnl6WUlsdUNvcmVBUHNFQndjY09ubVlTdVZVSXlLVVg5MDV5ZWU0RE9Id0NvSU9FSmFzaDVnelJyR2ZVNHg2VVdyWG8?oc=5",
-     "title": "Prajogo Pangestu Borong 15% Saham TPIA dari Thai Oil Senilai Rp 16,64 Triliun"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T18:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbXUwVmJsb1NoM2hGRE9qb0tQcFJ2Y2xmV2EzajQ4aW9DOS1qWkZwcU5wMWhYRmdhMURLQmJUR2oyY01LUTJYcTY5N2hrNVZXTXMtWDQzemdRVTlCS2h0THFjVU1JRy1oV2pjdkZhRFRCNVdTcFVtVllNOUU3VUQ4R09WVDJCMEpmdVpfd3NoSTFpcTRnbmsxLUJmSWdsWGYzYkJjeTRIMHFfVXo5RzRzZU5yWnoxLVhyajNyelZtTQ?oc=5",
-     "title": "Prajogo Pangestu Perkuat Kendali TPIA, Caplok Saham Thai Oil US$900 juta"
-    },
     {
      "media": "Investor.id",
      "time": "2026-12-30T18:10:00+07:00",
@@ -352,19 +346,19 @@
      "title": "Bermodal Kredit Bangkok Bank, Kepemilikan Prajogo Pangestu di Saham TPIA Jadi 20,03%"
     },
     {
+     "media": "Kontan",
+     "time": "2026-12-30T20:54:08+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNmhGSEpzdjNBSDNjeTF1WVljVnp5Nld2aEtqN2N3a2dqUEhvY0ZkTkFCdDVkamMwOHYtd3I5emRMcGpULWZEUERlYlR6NjhuS0NKb2otQzB4N2c0YTJvRVBxNEtjdVBZZzZ5ZVdSRmw0MFhZUnVVSUc5d2E4MzhxZXBoQUpoOTQ1RzRyVXVWcTNUNXNISWhCTzZib01GeHp0SjNuMk82WURYYTdyWGc4M3VBONIBqwFBVV95cUxOZ1dScWxHbmNhX3NDTm93cnJpdXFEY0lxTDhDWERhSHBzTjhMekJvcU16aW1jVGkzeERQZ1RMSC1HcmtqZW55aHRjTzdqOWtlakx1RWNkVGVMWDhxS0RrVUJJTkxvT2lmbkdhdTJiNGpIUkZNa3dCTXZieE44QmRvRlpWN0VuWnRmYnI5cDVYbkV4VTNRanJTWnBXSVRoQXZEUUNWY0kwYmxnX28?oc=5",
+     "title": "Terungkap! Prajogo Borong 15% Saham TPIA di Harga Rp 1.282 Dibantu BCA Sekuritas"
+    },
+    {
      "media": "Bisnis",
      "time": "2026-12-31T02:44:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPelEyOFNGSkVXdjdBRVlnVVI5RTdzal9KaGw2Z3RGRlVCVzEzRmN2ZVFUcGk5S08ta1ZUSV9yNlBJTU1xazUtbVdvRnFaOFRMc2t6d0RhRE5sYlk3bkVqWTRlMXVnZ19RbHFCV0Z4OHhBZlFGMTBhMVZrcGhzTjd0M0w1Yl9yb1N4anlna2NsNm00Z0FRTEJqWngyT1hZZmZFVTU5TjIxZ0FvQlZEVUM3VzNUYVNscDhlWkFrY0staEFzMmpyQnVuRG1DSQ?oc=5",
      "title": "Optimisme Prajogo Pangestu Selepas Borong Saham Chandra Asri (TPIA) Milik ThaiOil"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T14:27:41+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWTdEY3pQeVBzZDRmV01Wam5hQzBQSXhzUkthMkp3c2xFRzhwNEUwY0xjV25OZ3YzclNpaXVYTDFtY1dUYzZNVjRDQ01sS09ZWldLMDJfR0pUdDlXNmcyNVBab2g3eDlRMVZCNi1xZ0piY3JqTnZZTG9Fa0FUcWFhejVxeURfRnhsakpZd1h5WEdMLXpYdzVVSXFReUMwWGt0d1l1SlZqeEZRb3JGNzhfQkVOMTVaUQ?oc=5",
-     "title": "Aksi Prajogo Pangestu Borong Saham Chandra Asri (TPIA) US$900 Juta"
     }
    ],
-   "w": 7.46,
+   "w": 7.2,
    "why": [
     "m:3",
     "a:berat",
@@ -768,6 +762,35 @@
    ]
   },
   {
+   "id": "e3cb47bbb8cf",
+   "title": "Aksi Prajogo Pangestu Borong Saham Chandra Asri (TPIA) US$900 Juta",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "TPIA"
+   ],
+   "summary": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham (foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T18:05:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perkuat-investasi-di-indonesia-prajogo-pangestu-borong-saham-rp166-triliun-saham",
+     "title": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T14:27:41+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWTdEY3pQeVBzZDRmV01Wam5hQzBQSXhzUkthMkp3c2xFRzhwNEUwY0xjV25OZ3YzclNpaXVYTDFtY1dUYzZNVjRDQ01sS09ZWldLMDJfR0pUdDlXNmcyNVBab2g3eDlRMVZCNi1xZ0piY3JqTnZZTG9Fa0FUcWFhejVxeURfRnhsakpZd1h5WEdMLXpYdzVVSXFReUMwWGt0d1l1SlZqeEZRb3JGNzhfQkVOMTVaUQ?oc=5",
+     "title": "Aksi Prajogo Pangestu Borong Saham Chandra Asri (TPIA) US$900 Juta"
+    }
+   ],
+   "w": 3.65,
+   "why": [
+    "m:2",
+    "u:besar"
+   ]
+  },
+  {
    "id": "735456aa1776",
    "title": "OJK Denda Sinarmas Sekuritas Rp7 M, Bos Ikut Kena Sanksi, Ini Sebabnya",
    "category": "Regulasi",
@@ -858,35 +881,6 @@
      "time": "2026-12-30T21:35:03+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261230213020-17-798587/bmri-makin-dekat-dengan-nasabah-dengan-apresiasi-di-akhir-tahun",
      "title": "BMRI Makin Dekat Dengan Nasabah Dengan Apresiasi di Akhir Tahun"
-    }
-   ],
-   "w": 3.25,
-   "why": [
-    "m:2",
-    "u:besar"
-   ]
-  },
-  {
-   "id": "88a89f24a04d",
-   "title": "Modus APK Lewat WhatsApp, BRI Ingatkan Risiko Pencurian Data",
-   "category": "Kinerja",
-   "tickers": [
-    "BBRI"
-   ],
-   "summary": "BRI mengingatkan masyarakat mewaspadai penipuan berkedok file APK melalui WhatsApp yang berpotensi mencuri data pribadi dan perbankan saat liburan.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T18:00:00+07:00",
-     "url": "https://www.idxchannel.com/banking/nikmati-libur-dengan-tenang-bri-bagikan-tips-hindari-modus-penipuan-berkedok-file-apk",
-     "title": "Nikmati Libur dengan Tenang, BRI Bagikan Tips Hindari Modus Penipuan Berkedok File APK"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T18:18:21+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132005/modus-apk-lewat-whatsapp-bri-ingatkan-risiko-pencurian-data",
-     "title": "Modus APK Lewat WhatsApp, BRI Ingatkan Risiko Pencurian Data"
     }
    ],
    "w": 3.25,
@@ -1550,6 +1544,28 @@
      "time": "2026-12-30T21:48:01+07:00",
      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1JTU9ySG5jMmphVnZPdjZEM0JUUjZLMTk1TU9Id3J1dzQ1S1dkcVEzZ1dyeDE4YTBtUUhHNlVhMExWSFNkMlhTTDNwRmJDTTF1cGs3NVZ4ZHJ6RXFZLUxlTEJMcnhWRWFuYnM5azhQN2NoeU16OFFxVkljZw?oc=5",
      "title": "Gebrakan Akhir 2026 di BBCA, BMRI, BBRI"
+    }
+   ],
+   "w": 1.7,
+   "why": [
+    "u:besar"
+   ]
+  },
+  {
+   "id": "230129f83bdb",
+   "title": "Modus APK Lewat WhatsApp, BRI Ingatkan Risiko Pencurian Data",
+   "category": "Kinerja",
+   "tickers": [
+    "BBRI"
+   ],
+   "summary": "BRI mengingatkan masyarakat mewaspadai penipuan berkedok file APK melalui WhatsApp yang berpotensi mencuri data pribadi dan perbankan saat liburan.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T18:18:21+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132005/modus-apk-lewat-whatsapp-bri-ingatkan-risiko-pencurian-data",
+     "title": "Modus APK Lewat WhatsApp, BRI Ingatkan Risiko Pencurian Data"
     }
    ],
    "w": 1.7,
@@ -2688,24 +2704,6 @@
    "why": []
   },
   {
-   "id": "e3cb47bbb8cf",
-   "title": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham (foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T18:05:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-investasi-di-indonesia-prajogo-pangestu-borong-saham-rp166-triliun-saham",
-     "title": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham"
-    }
-   ],
-   "w": 0.7,
-   "why": []
-  },
-  {
    "id": "5d3e377bd08b",
    "title": "Bank BJB dan TNI AL Lanjutkan Sinergi, Tingkatkan Akses Keuangan Prajurit",
    "category": "Kinerja",
@@ -2804,28 +2802,6 @@
    ],
    "w": 0.6,
    "why": []
-  },
-  {
-   "id": "6acb9e809e0e",
-   "title": "Terungkap! Prajogo Borong 15% Saham TPIA di Harga Rp 1.282 Dibantu BCA Sekuritas",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "TPIA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T20:54:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNmhGSEpzdjNBSDNjeTF1WVljVnp5Nld2aEtqN2N3a2dqUEhvY0ZkTkFCdDVkamMwOHYtd3I5emRMcGpULWZEUERlYlR6NjhuS0NKb2otQzB4N2c0YTJvRVBxNEtjdVBZZzZ5ZVdSRmw0MFhZUnVVSUc5d2E4MzhxZXBoQUpoOTQ1RzRyVXVWcTNUNXNISWhCTzZib01GeHp0SjNuMk82WURYYTdyWGc4M3VBONIBqwFBVV95cUxOZ1dScWxHbmNhX3NDTm93cnJpdXFEY0lxTDhDWERhSHBzTjhMekJvcU16aW1jVGkzeERQZ1RMSC1HcmtqZW55aHRjTzdqOWtlakx1RWNkVGVMWDhxS0RrVUJJTkxvT2lmbkdhdTJiNGpIUkZNa3dCTXZieE44QmRvRlpWN0VuWnRmYnI5cDVYbkV4VTNRanJTWnBXSVRoQXZEUUNWY0kwYmxnX28?oc=5",
-     "title": "Terungkap! Prajogo Borong 15% Saham TPIA di Harga Rp 1.282 Dibantu BCA Sekuritas"
-    }
-   ],
-   "w": 0.6,
-   "why": [
-    "u:besar"
-   ]
   },
   {
    "id": "32afb375683e",
@@ -4437,6 +4413,24 @@
      "time": "2026-12-30T18:53:49+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNenpPLUEycXNWdEM3LVJjcW01Y2xxZXVCYmpyamJzZGhabW15bGd6SXU3NXk3eEtUc2M4aVZWLTd3aUVyOHZOQjVoMU8tdUMzV0Z0YTNaZXpVaTNfTDhpS2dpaFlKaXhlcnBHcUc4S0lhWUNZb2FCbldxT0NNZjBPYVRxWXFFU0daZWpLT24xSjh2SmxocGtJMTJwdDJEb3Z6LUdZdGd5SmJSZE5vdm1kQ2NCa9IBqwFBVV95cUxOamZxTUdWWG9meWs0Vm5fbm5nMGRFb2w1MEI4YVRJOGJNcjBIT0NLQ2NaSzAtRjZxclJnN01mbVpERW9CZ2pZa0JBNll3Nm13cURZMUlVWGM0VWJodkJONGZDLWhSMUZUelNzblhINVJVckNiRVNXZUN0OXJQeHRNMUxrWHFvVG5NYzhmdG81OFJ0VVdOSjRYSnV1X2dYMEtWbU1MYUE3S09ocWM?oc=5",
      "title": "Sambut Perdagangan Perdana 2027, Simak Rekomendasi ADMR, BRPT dan ISAT Senin (4/1)"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "519ae5d77414",
+   "title": "Bank Besar Pastikan Permodalan Kuat untuk Topang Ekspansi pada 2027",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T18:36:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUFJsLU13MXNCRlNlLVhmeFdwbUpraXZTMk5xSUFtc0lZZHRrQmpGVWRPZkhRaTVzV3NFTEFBYmM5TXpqSmRvLTBrY0M2VF96d3g0eFBmd3VGRldlZ01ybmx5MzJlQWNkOW45S3FkcEQyRUZORkdPVlc2cERmbDRVcHBjQXJLczAzN1M1UExJSTZKMzFUajhwdDA2WUFlLUZ6QkpVWNIBngFBVV95cUxQa0tKSHo4SzJRVTFDVlRnWjNvS19rUTRwakhHMFYxYXNMdVpzNEtXRUNSRlpUbUFMZ2Q5Qm5xZl9rUk50OFl2Yk1rNU5USm9tLU5NdmNoY1VZcjYyRVhRcGZmbW5pcTdPS2MxN2VibEN3bUE4cTFZNDlxNVRjekhaZHFPeFRYVHJlWGFUclktdGxuUDhoUC1WM1JSaHdJZw?oc=5",
+     "title": "Bank Besar Pastikan Permodalan Kuat untuk Topang Ekspansi pada 2027"
     }
    ],
    "w": 0.0,
