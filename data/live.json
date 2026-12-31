@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T09:41:52+07:00",
+ "updated": "2026-12-31T09:44:53+07:00",
  "window": {
-  "start": "2026-12-30T09:41:52+07:00",
-  "end": "2026-12-31T09:41:52+07:00",
+  "start": "2026-12-30T09:44:53+07:00",
+  "end": "2026-12-31T09:44:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 169
+   "items": 108,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 173
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -583,6 +586,12 @@
     },
     {
      "media": "CNBC Indonesia",
+     "time": "2026-12-30T14:54:53+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230145352-17-798466/bareskrim-ojk-umumkan-tersangka-kasus-dssa-dan-minna-padi-am",
+     "title": "Bareskrim-OJK Umumkan Tersangka Kasus DSSA dan Minna Padi AM"
+    },
+    {
+     "media": "CNBC Indonesia",
      "time": "2026-12-30T15:04:45+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261230144625-17-798465/bareskrim-ojk-ungkap-modus-kejahatan-manipulasi-saham-dssa",
      "title": "Bareskrim dan OJK Ungkap Modus Kejahatan Manipulasi Saham DSSA"
@@ -592,12 +601,6 @@
      "time": "2026-12-30T15:49:38+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261230150705-17-798483/direktur-utama-supra-sekuritas-jadi-tersangka-manipulasi-saham-dssa",
      "title": "Direktur Utama Supra Sekuritas Jadi Tersangka Manipulasi Saham DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T16:32:00+07:00",
-     "url": "https://www.idxchannel.com/news/bareskrim-polri-beberkan-modus-goreng-saham-dssa",
-     "title": "Bareskrim Polri Beberkan Modus Goreng Saham DSSA"
     },
     {
      "media": "Kontan",
@@ -628,9 +631,15 @@
      "time": "2026-12-30T19:15:08+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261230190328-17-798561/ojk-buka-peluang-telusuri-dana-rp106-t-dari-manipulasi-saham-dssa",
      "title": "OJK Buka Peluang Telusuri Dana Rp10,6 T dari Manipulasi Saham DSSA"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T19:58:57+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxON2laVE9FclplTm1fejI4WUhYaFo2MlZjdWNDRThqeld1cmREQVlfTkJjMnpjaC1rMko2a09sOGNEaE5DTy1pWEptd09YZzEzd1dLblBjZFBVeWdFdmxOQ1JPalJtYUFWcHFWaDJBMFpNakthdVZlVkFaenBYTXVkOWM3bUJsSXItcTVZN3hxaWpZeFZYQ0JtZ18wRGZtOERrT0poRGZZNnRkSDdLbjJueExZeHpkcVV5?oc=5",
+     "title": "Kasus Saham DSSA, Bareskrim Ungkap Hasil Penyidikan dan 18 Tersangka"
     }
    ],
-   "w": 5.93,
+   "w": 5.99,
    "why": [
     "m:4"
    ]
@@ -834,6 +843,46 @@
    ]
   },
   {
+   "id": "7e5d5d7b6dad",
+   "title": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA. (Foto:",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T16:32:00+07:00",
+     "url": "https://www.idxchannel.com/news/bareskrim-polri-beberkan-modus-goreng-saham-dssa",
+     "title": "Bareskrim Polri Beberkan Modus Goreng Saham DSSA"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T17:44:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb21GVEhYazJvNU1SbW9mX0k5eWN2WWNsRmZ2RG9oOW5tN1pjaXpKdkFHSzlkUV9XeUFVb0ZRS0dfbmxqckxZREhFTm4xU1VWeEoyTS16ZVVOU3BCWlR3SlhhTHJ1RVRsT3lHbDVsMW52WWxtU0YyQmM4bFA2N2YtdjJtSFk0TUFjNVE4cGNSOERKZVZ6amNSbGQzQ3NCSHM?oc=5",
+     "title": "Bareskrim Ungkap Modus Grup Kapten Soju Diduga Goreng Saham DSSA"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T18:21:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/grup-kapten-soju-22-rekening-dan-jejak-rp106-triliun-skandal-goreng-saham-dssa",
+     "title": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T18:48:06+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230181637-17-798555/bareskrim-masih-kejar-3-dpo-kasus-goreng-saham-dssa",
+     "title": "Bareskrim Masih Kejar 3 DPO Kasus Goreng Saham DSSA"
+    }
+   ],
+   "w": 4.6,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
    "id": "fd145fb915a8",
    "title": "HELI Akuisisi 60% Saham Putra Elang Angkasaraya",
    "category": "Aksi korporasi",
@@ -860,52 +909,6 @@
    "why": [
     "m:2",
     "a:berat"
-   ]
-  },
-  {
-   "id": "54fd75f07223",
-   "title": "Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T16:45:00+07:00",
-     "url": "https://www.idxchannel.com/news/kasus-gorengan-saham-dssa-bareskrim-amankan-77-barang-bukti",
-     "title": "Kasus Gorengan Saham DSSA, Bareskrim Amankan 77 Barang Bukti"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T18:48:06+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230181637-17-798555/bareskrim-masih-kejar-3-dpo-kasus-goreng-saham-dssa",
-     "title": "Bareskrim Masih Kejar 3 DPO Kasus Goreng Saham DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T19:09:00+07:00",
-     "url": "https://www.idxchannel.com/news/ini-peran-dirut-supra-sekuritas-di-kasus-goreng-saham-dssa",
-     "title": "Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T19:58:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxON2laVE9FclplTm1fejI4WUhYaFo2MlZjdWNDRThqeld1cmREQVlfTkJjMnpjaC1rMko2a09sOGNEaE5DTy1pWEptd09YZzEzd1dLblBjZFBVeWdFdmxOQ1JPalJtYUFWcHFWaDJBMFpNakthdVZlVkFaenBYTXVkOWM3bUJsSXItcTVZN3hxaWpZeFZYQ0JtZ18wRGZtOERrT0poRGZZNnRkSDdLbjJueExZeHpkcVV5?oc=5",
-     "title": "Kasus Saham DSSA, Bareskrim Ungkap Hasil Penyidikan dan 18 Tersangka"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T08:50:18+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231081918-17-798620/terkuak-ini-peran-dirut-supra-sekuritas-di-kasus-goreng-saham-dssa",
-     "title": "Terkuak! Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA"
-    }
-   ],
-   "w": 4.34,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -1365,34 +1368,6 @@
    ]
   },
   {
-   "id": "f5b7e2dbe272",
-   "title": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA. (Foto:",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T17:44:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb21GVEhYazJvNU1SbW9mX0k5eWN2WWNsRmZ2RG9oOW5tN1pjaXpKdkFHSzlkUV9XeUFVb0ZRS0dfbmxqckxZREhFTm4xU1VWeEoyTS16ZVVOU3BCWlR3SlhhTHJ1RVRsT3lHbDVsMW52WWxtU0YyQmM4bFA2N2YtdjJtSFk0TUFjNVE4cGNSOERKZVZ6amNSbGQzQ3NCSHM?oc=5",
-     "title": "Bareskrim Ungkap Modus Grup Kapten Soju Diduga Goreng Saham DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T18:21:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/grup-kapten-soju-22-rekening-dan-jejak-rp106-triliun-skandal-goreng-saham-dssa",
-     "title": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA"
-    }
-   ],
-   "w": 3.05,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "31d93bb97c28",
    "title": "OJK Salurkan Dana Rp1,43 Miliar terkait Keuntungan Tidak Sah",
    "category": "Regulasi",
@@ -1691,6 +1666,34 @@
      "time": "2026-12-31T09:10:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/132037/ojk-beri-izin-usaha-asuransi-jiwa-generali-indonesia-syariah",
      "title": "OJK Beri Izin Usaha Asuransi Jiwa Generali Indonesia Syariah"
+    }
+   ],
+   "w": 2.65,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
+   "id": "85e1c5ebfb74",
+   "title": "Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T19:09:00+07:00",
+     "url": "https://www.idxchannel.com/news/ini-peran-dirut-supra-sekuritas-di-kasus-goreng-saham-dssa",
+     "title": "Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T08:50:18+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231081918-17-798620/terkuak-ini-peran-dirut-supra-sekuritas-di-kasus-goreng-saham-dssa",
+     "title": "Terkuak! Ini Peran Dirut Supra Sekuritas di Kasus Goreng Saham DSSA"
     }
    ],
    "w": 2.65,
@@ -2743,6 +2746,26 @@
      "time": "2026-12-30T17:09:39+07:00",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMURIQWN3RmpEcFEtdWdhYm5uWmJ4V0FSZjFnanlNbTBHZDB0YVhaaFZ6bC0tektLV0FIRlRGeWF4eklCZDIzZWFfSk9OZGtWdDRjNUZzUTNLUmZSSkZqMnk5R3pKVm56MWlaMEtpVVFkMUVsVnZJckZmWGZRZ3BsenpfZkRxZEdmdTgybXpuZFdoMk5xdVFlTnVJem9IZGlBUXZDLWJ5dGx2TnpnMGtWWkl5SjdhZ9IBrwFBVV95cUxOQXk5dU5xV3JXS2V3SGlBN1pmMjdkS291MzRGRWtpdEsxZkdqMkhGamZtMVc5Nmozb0NrTnloYzFoMGk2TzFtaG9iNi1zRlE4WERVVzhyRE1fTnFULXphUmtGcV84QS1MOWxrRWhkSWdpMHpOU1ZVZ2VPQUU2V0VoNTRpaFhWSURfX2FNRzF0SXJSd0JtWC1rb1NNYVVXSHozOTljWGFBZUhXcXFua2c4?oc=5",
      "title": "Jelang Tenggat Spin-Off, OJK Beri Izin ke 8 Entitas Syariah, Persaingan Kian Ketat"
+    }
+   ],
+   "w": 1.1,
+   "why": []
+  },
+  {
+   "id": "54fd75f07223",
+   "title": "Kasus Gorengan Saham DSSA, Bareskrim Amankan 77 Barang Bukti",
+   "category": "Kinerja",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Kasus Gorengan Saham DSSA, Bareskrim Amankan 77 Barang Bukti",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T16:45:00+07:00",
+     "url": "https://www.idxchannel.com/news/kasus-gorengan-saham-dssa-bareskrim-amankan-77-barang-bukti",
+     "title": "Kasus Gorengan Saham DSSA, Bareskrim Amankan 77 Barang Bukti"
     }
    ],
    "w": 1.1,
@@ -4687,24 +4710,6 @@
      "time": "2026-12-30T15:17:37+07:00",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNM3dLM0tLNkZfMWdJeXBxaE5SMVRTWkdvMkE4NlZmTTUtdzl0REU1cTNNaFZ5MkZPT1QzZzBJVDZFRE5IMlBJSmVhWXdZUzhsM3h1SFRPY1hhMFVMakNoc3h4YUtzb1haRzl5QUMycFRycG5lS2pRZDN5LWF6eUFaa0g4Uk5oVXZKMDFJeTUzdk1tR3V4YUo0bTFaRFA0RjNWZ0xWRmZqdjIxakQ4TnBZcjZCdzI5WnBoSTgyZ1FR?oc=5",
      "title": "DPR Minta Bank Himbara Perkuat Keamanan Siber Saat Libur Tahun Baru"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "88d8313e087c",
-   "title": "Sakit Jantung, Salah Satu Tersangka Kasus Minna Padi AM Tak Ditahan",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Bareskrim Polri dan OJK umumkan 3 tersangka kasus insider trading dan penipuan reksa dana MPAM.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:16:04+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230151414-17-798484/sakit-jantung-salah-satu-tersangka-kasus-minna-padi-am-tak-ditahan",
-     "title": "Sakit Jantung, Salah Satu Tersangka Kasus Minna Padi AM Tak Ditahan"
     }
    ],
    "w": 0.0,
