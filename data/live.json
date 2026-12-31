@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T07:28:22+07:00",
+ "updated": "2026-12-31T07:31:21+07:00",
  "window": {
-  "start": "2026-12-30T07:28:22+07:00",
-  "end": "2026-12-31T07:28:22+07:00",
+  "start": "2026-12-30T07:31:21+07:00",
+  "end": "2026-12-31T07:31:21+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,19 +41,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 171
+   "items": 172
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 64
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 56,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 96
+   "items": 94
   },
   "Investor.id": {
    "via": "google",
@@ -1274,40 +1277,6 @@
    ]
   },
   {
-   "id": "e79141bd1e69",
-   "title": "Hartadinata (HRTA) Kantongi Izin Gadai Nasional, Siap Ekspansi ke Seluruh Indonesia",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "HRTA"
-   ],
-   "summary": "PT Hartadinata Abadi Tbk (HRTA) siap memperluas bisnis pergadaian secara nasional setelah mengantongi persetujuan OJK. (Foto: Ist)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T07:30:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/hartadinata-hrta-kantongi-izin-gadai-nasional-siap-ekspansi-ke-seluruh-indonesia",
-     "title": "Hartadinata (HRTA) Kantongi Izin Gadai Nasional, Siap Ekspansi ke Seluruh Indonesia"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T08:08:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOT3pCOUJrUHRjX21JVTJSVHc3M3Z5cnh4UTZ5cDlvaW1zZWRBN1puUzFvSzE2N0M3NEN4QWNsX0Z2c3NrbTgwYTdlVjdpaGFPNHo2Y2owQklLeXM4OEhpOThiVVEwV1Y4bGw4aV9wTzdFRXVzUGRVQmRBcFRqczlrR01mNlZKa2NGWXc?oc=5",
-     "title": "Kantongi Izin OJK, HRTA Ekspansi Bisnis Pegadaian"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T13:00:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2EzZjJYZlhDRDRXLUJfWVoydjN5YUI5dWFlWXdRRXdFSlFmODlmMTI1WWVfTU5tUUdjeWc1YW1xOXlSUnVFRkhMRXRYQm9FcjAzSFhieFpVS2VkSUFlWlRRcURhcE50VnFjRWxUYlNfM2xyVE92MkstQVdCd2QyVHlIUVdORU9WU1cySi1JY0lvYS1TNlgzR25uWDRreEVDb0laMHhDWFFSUQ?oc=5",
-     "title": "GADAIKU Kantongi Izin Nasional, HRTA Percepat Ekspansi Gadai Emas di 2027"
-    }
-   ],
-   "w": 3.31,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "88a89f24a04d",
    "title": "Modus APK Lewat WhatsApp, BRI Ingatkan Risiko Pencurian Data",
    "category": "Kinerja",
@@ -1384,34 +1353,6 @@
      "time": "2026-12-31T05:33:00+07:00",
      "url": "https://www.idxchannel.com/market-news/ojk-salurkan-dana-rp143-miliar-kepada-ribuan-investor-korban-goreng-saham",
      "title": "OJK Salurkan Dana Rp1,43 Miliar kepada Ribuan Investor Korban Goreng Saham"
-    }
-   ],
-   "w": 3.05,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
-   "id": "8d2798a32fb1",
-   "title": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "CBDK"
-   ],
-   "summary": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar (Foto: dok CBDK)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T07:29:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU1gwd090alRNMXFqSThCZDdyVzZLUEp1VGtCbnFXdFNFXzhFVDRUMEdCc3lYOUZ0aTJWYTRESkFpZXE5XzNfM1NXZXBGTW9SQW9SQ3FQZ3RBVTRDNjRtbndiWl9aV0xvMVljc0Mwa2ZEaVdVSFV4X2trZEtGd3VMaXVoYW1FTXZTcG9IeTF1M0d5cFZCd0ZsZjJqcExYRDFKZUpj?oc=5",
-     "title": "CBDK Suntik Modal Rp490 Miliar ke Tiga Anak Usaha"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T05:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/cbdk-tambah-modal-anak-usaha-industri-pameran-nusantara-rp10395-miliar",
-     "title": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar"
     }
    ],
    "w": 3.05,
@@ -2013,6 +1954,32 @@
    ]
   },
   {
+   "id": "9a10ef7e6f93",
+   "title": "GADAIKU Kantongi Izin Nasional, HRTA Percepat Ekspansi Gadai Emas di 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "HRTA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T08:08:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOT3pCOUJrUHRjX21JVTJSVHc3M3Z5cnh4UTZ5cDlvaW1zZWRBN1puUzFvSzE2N0M3NEN4QWNsX0Z2c3NrbTgwYTdlVjdpaGFPNHo2Y2owQklLeXM4OEhpOThiVVEwV1Y4bGw4aV9wTzdFRXVzUGRVQmRBcFRqczlrR01mNlZKa2NGWXc?oc=5",
+     "title": "Kantongi Izin OJK, HRTA Ekspansi Bisnis Pegadaian"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T13:00:06+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2EzZjJYZlhDRDRXLUJfWVoydjN5YUI5dWFlWXdRRXdFSlFmODlmMTI1WWVfTU5tUUdjeWc1YW1xOXlSUnVFRkhMRXRYQm9FcjAzSFhieFpVS2VkSUFlWlRRcURhcE50VnFjRWxUYlNfM2xyVE92MkstQVdCd2QyVHlIUVdORU9WU1cySi1JY0lvYS1TNlgzR25uWDRreEVDb0laMHhDWFFSUQ?oc=5",
+     "title": "GADAIKU Kantongi Izin Nasional, HRTA Percepat Ekspansi Gadai Emas di 2027"
+    }
+   ],
+   "w": 1.95,
+   "why": []
+  },
+  {
    "id": "7f3e98f681e9",
    "title": "Laba Bersih DOOH Melesat 900%, Bisnis Inti Malah Tekor",
    "category": "Kinerja",
@@ -2189,6 +2156,26 @@
      "time": "2026-12-31T06:03:00+07:00",
      "url": "https://www.idxchannel.com/market-news/baramulti-bssr-bagikan-dividen-interim-kedua-usd60-juta-cair-akhir-januari-2027",
      "title": "Baramulti (BSSR) Bagikan Dividen Interim Kedua USD60 Juta, Cair Akhir Januari 2027"
+    }
+   ],
+   "w": 1.5,
+   "why": []
+  },
+  {
+   "id": "d8dc0baa606e",
+   "title": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "CBDK"
+   ],
+   "summary": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar (Foto: dok CBDK)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T05:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/cbdk-tambah-modal-anak-usaha-industri-pameran-nusantara-rp10395-miliar",
+     "title": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar"
     }
    ],
    "w": 1.5,
