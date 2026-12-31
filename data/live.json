@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T05:55:53+07:00",
+ "updated": "2027-01-01T06:01:52+07:00",
  "window": {
-  "start": "2026-12-31T05:55:53+07:00",
-  "end": "2027-01-01T05:55:53+07:00",
+  "start": "2026-12-31T06:01:52+07:00",
+  "end": "2027-01-01T06:01:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 110
+   "items": 96,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 51
+   "items": 50
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 89
+   "items": 74,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 104
+   "items": 105
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -259,8 +265,8 @@
    "title": "IHSG Anjlok 40,78% Sepanjang 2026, OJK Perkuat Reformasi Pasar Modal",
    "category": "Makro",
    "tickers": [],
-   "summary": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
      "media": "Kontan",
@@ -275,12 +281,6 @@
      "title": "IHSG Anjlok 40,78% Sepanjang 2026, OJK Perkuat Reformasi Pasar Modal"
     },
     {
-     "media": "IDX Channel",
-     "time": "2026-12-31T10:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/kaleidoskop-2026-reformasi-pasar-modal-ri-dari-free-float-15-persen-hingga-gejolak-msci",
-     "title": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI"
-    },
-    {
      "media": "Kontan",
      "time": "2026-12-31T11:26:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9vWWFDam9QQWk4WGtqdzRqMm1lQnRjcHpjZjI1bXNocnExVGI2SXNLV0wtZUhxZkZMWlhTeWRtQ2ozQkJnT3JjenBuYWFLOGtQLUtLdWlMdFhOV1NnM091TGpzV3ZTdDFP?oc=5",
@@ -293,36 +293,9 @@
      "title": "Usai IHSG Anjlok 40% di 2026, Investor Disarankan Selektif Akumulasi Saham di 2027"
     }
    ],
-   "w": 8.24,
+   "w": 7.0,
    "why": [
     "b:bursa",
-    "m:3"
-   ]
-  },
-  {
-   "id": "531998b49b0d",
-   "title": "Harga Minyak Jatuh 3 Persen, Persediaan AS Melonjak Tak Terduga",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Harga Minyak Jatuh 3 Persen, Persediaan AS Melonjak Tak Terduga. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVEFfUldvWTVhRUJXbUh6cVdjZmpQRVVyRkF0a1oyRHNCYlZkaGhUYjZ2ZmpPcFluemhYaTJfT1FrdjZfVkJTU2dGdGo3dlNnRlVxVkxkM3Y2ZHVsdHozTjBGRWtIdGtfM05GMkh0UlRMVFY1Q1pTQldScGJab2pncktDOTI?oc=5",
-     "title": "Harga Minyak Anjlok 3%, Persediaan AS Melonjak"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T06:45:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-minyak-jatuh-3-persen-persediaan-as-melonjak-tak-terduga",
-     "title": "Harga Minyak Jatuh 3 Persen, Persediaan AS Melonjak Tak Terduga"
-    }
-   ],
-   "w": 5.55,
-   "why": [
-    "b:minyak",
     "m:2"
    ]
   },
@@ -637,6 +610,26 @@
    "w": 4.0,
    "why": [
     "b:kebijakan"
+   ]
+  },
+  {
+   "id": "6d6c3dfc8f10",
+   "title": "Harga Minyak Jatuh 3 Persen, Persediaan AS Melonjak Tak Terduga",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Harga Minyak Jatuh 3 Persen, Persediaan AS Melonjak Tak Terduga. (Foto: Magnific)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T06:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/harga-minyak-jatuh-3-persen-persediaan-as-melonjak-tak-terduga",
+     "title": "Harga Minyak Jatuh 3 Persen, Persediaan AS Melonjak Tak Terduga"
+    }
+   ],
+   "w": 4.0,
+   "why": [
+    "b:minyak"
    ]
   },
   {
@@ -1712,24 +1705,6 @@
    "why": []
   },
   {
-   "id": "b24d01cf51de",
-   "title": "Risalah The Fed: Kenaikan Suku Bunga Lanjutan Dinilai Masih Perlu",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Seluruh pejabat Federal Reserve (The Fed) mendukung kenaikan suku bunga dalam rapat kebijakan moneter pada Desember. Hampir seluruh pejabat juga sepa",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T06:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132024/risalah-the-fed-kenaikan-suku-bunga-lanjutan-dinilai-masih-perlu",
-     "title": "Risalah The Fed: Kenaikan Suku Bunga Lanjutan Dinilai Masih Perlu"
-    }
-   ],
-   "w": 1.4,
-   "why": []
-  },
-  {
    "id": "fe3ccbea45c4",
    "title": "BPDP Kini di Bawah Kemenko Pangan, Zulhas: Perkuat Perkebunan Sawit Rakyat-Kakao",
    "category": "Industri",
@@ -2036,6 +2011,24 @@
    "why": []
   },
   {
+   "id": "f8326ecfef77",
+   "title": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T10:20:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/kaleidoskop-2026-reformasi-pasar-modal-ri-dari-free-float-15-persen-hingga-gejolak-msci",
+     "title": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI"
+    }
+   ],
+   "w": 1.1,
+   "why": []
+  },
+  {
    "id": "5ad4b9232a45",
    "title": "OJK Restui Pengalihan Portofolio UUS Generali, Pemegang Polis Bisa Ajukan Keberatan",
    "category": "Regulasi",
@@ -2144,26 +2137,6 @@
      "time": "2026-12-31T07:45:00+07:00",
      "url": "https://www.idxchannel.com/market-news/garuda-indonesia-giaa-bakal-tambah-6-armada-baru-bidik-139-pesawat-laik-operasi-di-2027",
      "title": "Garuda Indonesia (GIAA) Bakal Tambah 6 Armada Baru, Bidik 139 Pesawat Laik Operasi di 2027"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "c573edf3aa36",
-   "title": "Utak-Atik Optimalisasi Serat Optik Sarana Menara Nusantara (TOWR)",
-   "category": "Kinerja",
-   "tickers": [
-    "TOWR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T06:00:33+07:00",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcHBHZ1gyZFYyc19GVV9DTmdXc1BmNDg4M0pkOGIyRmhPdmRmSVVWazdVdG5wQWxuOVQyaGVxaGdobFVoSDZBTndJd1FPUGxuWUlHdUp2MmxjWTd2N1ZKSGxNdl92Qlk0ZXNJLU9USHNWWHVhUS16Y18xenZPa2ZhdEo0d0RNdUN5Z0EybDJfU25ERFBIaHF3VmZBdkZpUQ?oc=5",
-     "title": "Utak-Atik Optimalisasi Serat Optik Sarana Menara Nusantara (TOWR)"
     }
    ],
    "w": 1.1,
@@ -2342,6 +2315,27 @@
    "why": [
     "m:2"
    ]
+  },
+  {
+   "id": "72d8a0b617a6",
+   "title": "Garudafood (GOOD) Jual Saham Keju Prochiz (KEJU)",
+   "category": "Kinerja",
+   "tickers": [
+    "GOOD",
+    "KEJU"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2027-01-01T05:57:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTWgzVkZ4cWV2dFNza2MtUnlHRVVxSlZXUkxVMkRXSEZTVXFtNVI0MUpxUjFkdXB0aS1sUmNiNDZUZzk3b1BGSjB5RTkxeExFbk9aUVZQc1p3NWh3bUVneEdWalhqZUJ2R1ZBYUptZlpVaHB1ZE9PNUxsbEo3eFRHTUcyWQ?oc=5",
+     "title": "Garudafood (GOOD) Jual Saham Keju Prochiz (KEJU)"
+    }
+   ],
+   "w": 0.6,
+   "why": []
   },
   {
    "id": "0155cd9b5786",
