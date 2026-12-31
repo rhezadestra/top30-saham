@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T15:49:53+07:00",
+ "updated": "2026-12-31T15:52:53+07:00",
  "window": {
-  "start": "2026-12-30T15:49:53+07:00",
-  "end": "2026-12-31T15:49:53+07:00",
+  "start": "2026-12-30T15:52:53+07:00",
+  "end": "2026-12-31T15:52:53+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 155
+   "items": 153
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 87
+   "items": 88
   },
   "Investor.id": {
    "via": "google",
-   "items": 152
+   "items": 58,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1202,32 +1205,6 @@
    ]
   },
   {
-   "id": "d1352d735502",
-   "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliun",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliu (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T15:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131973/denda-ojk-tembus-rp2-63-t-sepanjang-2026",
-     "title": "Denda OJK Tembus Rp2,63 T Sepanjang 2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T09:37:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-tuntaskan-32-kasus-manipulasi-pasar-sepanjang-2026-denda-tembus-rp263-triliun",
-     "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliun"
-    }
-   ],
-   "w": 3.05,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "a4f614d0e3a3",
    "title": "SMGR Merger Tujuh Anak Perusahaan Senilai Rp 1,61 Triliun, Ini Dampak bagi Perusahaan",
    "category": "Aksi korporasi",
@@ -1813,32 +1790,6 @@
    "why": []
   },
   {
-   "id": "d3d053fc83f4",
-   "title": "Ini 10 Saham Paling Merugi Sepanjang 2026, Ada yang Anjlok 98%",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "IHSG sepanjang 2026 amat lesu.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T15:49:53+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSFE3TkR6al9BLUlqZ0FTRzJQYmZhb0t1MUdETlVTT1FVNXR5WURKdzRVOHlXUDZZcTE5emo4Q3pIeEFVZU53cEFDOURtV2JWTWpzT1lvdnhucmVveWlZWjMzYXFNRUxjcy1pZUdFMGVEVm9kbW9KUFZ3QkxwSnJybDZRSDJITlNmX09DQW1nQW00bE1CNjlXdUJiUFpFODBzblAtM2JPN1d5RWxM?oc=5",
-     "title": "KSEI: Sektor Bank Tebar Dividen Paling Jumbo Sepanjang 2026"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T05:13:24+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132019/ini-10-saham-paling-merugi-sepanjang-2026-ada-yang-anjlok-98",
-     "title": "Ini 10 Saham Paling Merugi Sepanjang 2026, Ada yang Anjlok 98%"
-    }
-   ],
-   "w": 1.75,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
    "id": "1554c2ca31bc",
    "title": "BRI (BBRI) Tegaskan Komitmen Menjaga Keamanan Dana Simpanan dan Perlindungan Nasabah",
    "category": "Kinerja",
@@ -2002,6 +1953,24 @@
     }
    ],
    "w": 1.55,
+   "why": []
+  },
+  {
+   "id": "4cc6bc28011e",
+   "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliun",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliu (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T09:37:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-tuntaskan-32-kasus-manipulasi-pasar-sepanjang-2026-denda-tembus-rp263-triliun",
+     "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliun"
+    }
+   ],
+   "w": 1.5,
    "why": []
   },
   {
@@ -3587,6 +3556,24 @@
      "time": "2026-12-31T06:25:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOTRxZ1drRXZGaHZXSl92ck5vZ0l2bVNoTU1wamZyT1ZvT252UDNvSTVwQjJpQ3RBUThneTVocF9zc1VjT0RZWkYteEtFNTB1UlhnZndULTFMQWJUX1pMT2sxeGFvUUlheG01UW5JV0RWMjVqak5qWkkwdW9zYUE0ZllKUlZwSVFndzdUeFc2Qzh3TmNCRERXNlZUMDBON0lyU1Q2R05MNXJITmtoRVk4MHpTMUk2RDlP0gGwAUFVX3lxTE5mZXptNllibVhULXpEb2o2UDRuVGo2NXNBZWJjeGp4TjFOMUhWVExrdXg2Wm5kRVg2THVlODU2VXdHb0hQZ3N0eW5UUmVsX0VDcVptU0J2b0Z1eUNfeEhDaXNHalYtbVdVNmpPbGhlTEVSUzE5RVpQbkRJQnlGZkp0QS03cTdPZkFEc3EtYTBZMGhBTVNJa1VaZWRieGhjUkl5aFJ6RXBnaXpqOWYzcllj?oc=5",
      "title": "Tutup 2026, Orang Terkaya Indonesia Ini Beli Saham Rp 16,64 T, Harga Saham Loncat 11%"
+    }
+   ],
+   "w": 0.2,
+   "why": []
+  },
+  {
+   "id": "5932beed93d5",
+   "title": "Ini 10 Saham Paling Merugi Sepanjang 2026, Ada yang Anjlok 98%",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "IHSG sepanjang 2026 amat lesu.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T05:13:24+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132019/ini-10-saham-paling-merugi-sepanjang-2026-ada-yang-anjlok-98",
+     "title": "Ini 10 Saham Paling Merugi Sepanjang 2026, Ada yang Anjlok 98%"
     }
    ],
    "w": 0.2,
