@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T15:37:53+07:00",
+ "updated": "2026-12-31T15:40:54+07:00",
  "window": {
-  "start": "2026-12-30T15:37:53+07:00",
-  "end": "2026-12-31T15:37:53+07:00",
+  "start": "2026-12-30T15:40:54+07:00",
+  "end": "2026-12-31T15:40:54+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 156
+   "items": 157
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 90
+   "items": 89
   },
   "Investor.id": {
    "via": "google",
-   "items": 156
+   "items": 59,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -435,7 +438,7 @@
    ]
   },
   {
-   "id": "2a12efca0f83",
+   "id": "f16d2dc1aace",
    "title": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun",
    "category": "Regulasi",
    "tickers": [
@@ -444,18 +447,6 @@
    "summary": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun. (Foto Istimewa)",
    "summaryFrom": "IDX Channel",
    "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:40:17+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-island-rp106-t",
-     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:40:17+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-islands-rp106-t",
-     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Islands Rp10,6 T"
-    },
     {
      "media": "Investor.id",
      "time": "2026-12-30T16:42:17+07:00",
@@ -473,6 +464,18 @@
      "time": "2026-12-30T17:15:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/132000/rp10-t-hasil-manipulasi-saham-lari-ke-british-virgin-island",
      "title": "Rp10 T Hasil Manipulasi Saham Lari ke British Virgin Island"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T19:15:08+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230190328-17-798561/ojk-buka-peluang-telusuri-dana-rp106-t-dari-manipulasi-saham-dssa",
+     "title": "OJK Buka Peluang Telusuri Dana Rp10,6 T dari Manipulasi Saham DSSA"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T21:01:39+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMnduMDVhLTJSQk1mTHZPaXJqN1RKU05WLXloMXlLTjBHTUpzQ2VRVW1zSlJBWllIZ3VfRkMwWEpDMEhsY2NDRWxYU21lb1VZYUxDN1J4UzJ2QU94cHFhSGlRNEpNSjRQT2l6REV4WXFqcGpSUVMtRUtUX3NuRlhFRTlvempXQl9Na1RSMnpaSEpWbVdpZmY4SjA0VHBoUEEwRkY1dnM0OVhwdTBhUFRpZFVn0gGrAUFVX3lxTE1lTndQSy1QRFdpYkhVYzJCd0UzZzdBYjR3dDFUczh2V19RZ21uUG1jVXhScldxeW9EWkROWEZHXzhsb2k3U1Nua3V0RWNRaW4tdTY2LXZhckF0aWtSN3FXOVZBdzZDMGFaNklGVUNsMVdwZzBqMlkyNUFRS01jQkplWG1LNWtMWDNhWDFLdGI3U2FyajkzWXFFMlNfajJoM0pKczZyNkxQRkUtYw?oc=5",
+     "title": "Manipulasi Saham DSSA, 11 Perusahaan BVI Diduga Raup Keuntungan Rp 10,6 Triliun"
     },
     {
      "media": "Kontan",
@@ -739,46 +742,6 @@
      "time": "2026-12-31T13:35:23+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261231121023-17-798759/transaksi-derivatif-bei-melonjak-45-di-2026-ada-3-saham-asing-baru",
      "title": "Transaksi Derivatif BEI Melonjak 45% di 2026, Ada 3 Saham Asing Baru"
-    }
-   ],
-   "w": 4.6,
-   "why": [
-    "m:3"
-   ]
-  },
-  {
-   "id": "7e5d5d7b6dad",
-   "title": "Bareskrim Ungkap Modus Grup Kapten Soju Diduga Goreng Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Bareskrim Polri Beberkan Modus Goreng Saham DSSA",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T16:32:00+07:00",
-     "url": "https://www.idxchannel.com/news/bareskrim-polri-beberkan-modus-goreng-saham-dssa",
-     "title": "Bareskrim Polri Beberkan Modus Goreng Saham DSSA"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T17:44:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb21GVEhYazJvNU1SbW9mX0k5eWN2WWNsRmZ2RG9oOW5tN1pjaXpKdkFHSzlkUV9XeUFVb0ZRS0dfbmxqckxZREhFTm4xU1VWeEoyTS16ZVVOU3BCWlR3SlhhTHJ1RVRsT3lHbDVsMW52WWxtU0YyQmM4bFA2N2YtdjJtSFk0TUFjNVE4cGNSOERKZVZ6amNSbGQzQ3NCSHM?oc=5",
-     "title": "Bareskrim Ungkap Modus Grup Kapten Soju Diduga Goreng Saham DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T18:21:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/grup-kapten-soju-22-rekening-dan-jejak-rp106-triliun-skandal-goreng-saham-dssa",
-     "title": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T21:01:39+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMnduMDVhLTJSQk1mTHZPaXJqN1RKU05WLXloMXlLTjBHTUpzQ2VRVW1zSlJBWllIZ3VfRkMwWEpDMEhsY2NDRWxYU21lb1VZYUxDN1J4UzJ2QU94cHFhSGlRNEpNSjRQT2l6REV4WXFqcGpSUVMtRUtUX3NuRlhFRTlvempXQl9Na1RSMnpaSEpWbVdpZmY4SjA0VHBoUEEwRkY1dnM0OVhwdTBhUFRpZFVn0gGrAUFVX3lxTE1lTndQSy1QRFdpYkhVYzJCd0UzZzdBYjR3dDFUczh2V19RZ21uUG1jVXhScldxeW9EWkROWEZHXzhsb2k3U1Nua3V0RWNRaW4tdTY2LXZhckF0aWtSN3FXOVZBdzZDMGFaNklGVUNsMVdwZzBqMlkyNUFRS01jQkplWG1LNWtMWDNhWDFLdGI3U2FyajkzWXFFMlNfajJoM0pKczZyNkxQRkUtYw?oc=5",
-     "title": "Manipulasi Saham DSSA, 11 Perusahaan BVI Diduga Raup Keuntungan Rp 10,6 Triliun"
     }
    ],
    "w": 4.6,
@@ -1083,6 +1046,40 @@
      "time": "2026-12-31T05:33:00+07:00",
      "url": "https://www.idxchannel.com/market-news/ojk-salurkan-dana-rp143-miliar-kepada-ribuan-investor-korban-goreng-saham",
      "title": "OJK Salurkan Dana Rp1,43 Miliar kepada Ribuan Investor Korban Goreng Saham"
+    }
+   ],
+   "w": 3.31,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
+   "id": "7e5d5d7b6dad",
+   "title": "Bareskrim Ungkap Modus Grup Kapten Soju Diduga Goreng Saham DSSA",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Bareskrim Polri Beberkan Modus Goreng Saham DSSA",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T16:32:00+07:00",
+     "url": "https://www.idxchannel.com/news/bareskrim-polri-beberkan-modus-goreng-saham-dssa",
+     "title": "Bareskrim Polri Beberkan Modus Goreng Saham DSSA"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T17:44:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb21GVEhYazJvNU1SbW9mX0k5eWN2WWNsRmZ2RG9oOW5tN1pjaXpKdkFHSzlkUV9XeUFVb0ZRS0dfbmxqckxZREhFTm4xU1VWeEoyTS16ZVVOU3BCWlR3SlhhTHJ1RVRsT3lHbDVsMW52WWxtU0YyQmM4bFA2N2YtdjJtSFk0TUFjNVE4cGNSOERKZVZ6amNSbGQzQ3NCSHM?oc=5",
+     "title": "Bareskrim Ungkap Modus Grup Kapten Soju Diduga Goreng Saham DSSA"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-30T18:21:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/grup-kapten-soju-22-rekening-dan-jejak-rp106-triliun-skandal-goreng-saham-dssa",
+     "title": "Grup Kapten Soju, 22 Rekening, dan Jejak Rp10,6 Triliun Skandal Goreng Saham DSSA"
     }
    ],
    "w": 3.31,
@@ -2097,26 +2094,6 @@
      "time": "2026-12-31T05:03:00+07:00",
      "url": "https://www.idxchannel.com/market-news/cbdk-tambah-modal-anak-usaha-industri-pameran-nusantara-rp10395-miliar",
      "title": "CBDK Tambah Modal Anak Usaha Industri Pameran Nusantara Rp103,95 Miliar"
-    }
-   ],
-   "w": 1.5,
-   "why": []
-  },
-  {
-   "id": "71f72fb618fe",
-   "title": "OJK Buka Peluang Telusuri Dana Rp10,6 T dari Manipulasi Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "OJK mendukung penelusuran kasus manipulasi saham DSSA senilai Rp10,6 triliun. Bareskrim telah menetapkan 18 tersangka dan mengamankan barang bukti.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T19:15:08+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230190328-17-798561/ojk-buka-peluang-telusuri-dana-rp106-t-dari-manipulasi-saham-dssa",
-     "title": "OJK Buka Peluang Telusuri Dana Rp10,6 T dari Manipulasi Saham DSSA"
     }
    ],
    "w": 1.5,
@@ -3747,6 +3724,24 @@
    "why": []
   },
   {
+   "id": "3a317550e6c8",
+   "title": "Outflow Asing dari Pasar Saham Diprediksi Masih Berlanjut di Semester I 2027",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-31T15:31:22+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWDZSWnY5VFRHOHk4WG1VRndMN0ZiS0FIOEduQkpXNE1EUkthWEVHMjBZc1VOYkhlQnVKRlNLVmdQZVJMWnFGY3VNV3Z6MnlYOE14TGhHUlo0ZTBURnNJN3lIWW5nNFlDeWlRRlpmNU0xcDVJNVhsZlBEQXdiaUpxeGVjdmhPejZoWjFUMGVaOHdSSmVtWGstQU5uVnBLdm9DQWZsUy1jY016N3pCVFJVN1dR0gGqAUFVX3lxTE10aHYydHNZbEE0eFFwMElkbHdMbWJqYUI4Szkya3pKZDZtS2NRekR1SjVYb0Q5WVhCQkpuMXc1NmVzTEhxUHExcXFZVFpWV3B2RzVHeHZoVUtfbWdKM254dDRiTERSMVlhaHNYVmJkVkVSRDhkS0dYU2pYazhpR0Uwa3RUb0Q3WERjVVR6cU9CbW1uQ3laSUI3NmRvdjFxdzZrby16TDQxdW1R?oc=5",
+     "title": "Outflow Asing dari Pasar Saham Diprediksi Masih Berlanjut di Semester I 2027"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
    "id": "c21054e58e8b",
    "title": "Harga Riil Rumah Global Turun 16 Kuartal Beruntun, Rekor Terpanjang",
    "category": "Industri",
@@ -4616,24 +4611,6 @@
      "time": "2026-12-30T15:53:17+07:00",
      "url": "https://www.mikirduit.com/10-kebijakan-yang-bakal-berlaku-mulai-2027-kira-kira-dampak-ke-saham-apa-saja-ya/",
      "title": "10 Kebijakan yang Bakal Berlaku Mulai 2027, Kira-kira Dampak ke Saham Apa Saja Ya?"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "aac6c90f9fb1",
-   "title": "Harga CPO Lanjut Reli Jelang Akhir 2026",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Harga CPO Lanjut Reli Jelang Akhir 2026. (Foto: Magnific)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T15:38:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/harga-cpo-lanjut-reli-jelang-akhir-2026",
-     "title": "Harga CPO Lanjut Reli Jelang Akhir 2026"
     }
    ],
    "w": 0.0,
