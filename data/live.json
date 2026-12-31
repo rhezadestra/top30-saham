@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T17:48:28+07:00",
+ "updated": "2026-12-31T17:51:27+07:00",
  "window": {
-  "start": "2026-12-30T17:48:28+07:00",
-  "end": "2026-12-31T17:48:28+07:00",
+  "start": "2026-12-30T17:51:27+07:00",
+  "end": "2026-12-31T17:51:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 146
+   "items": 53,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +62,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 148
+   "items": 147
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -373,7 +378,7 @@
   },
   {
    "id": "71f72fb618fe",
-   "title": "Manipulasi Saham DSSA, 11 Perusahaan BVI Diduga Raup Keuntungan Rp 10,6 Triliun",
+   "title": "Jejak Manipulasi Saham DSSA, Perusahaan di BVI Meraup Untung Hingga Rp 10,6 Triliun",
    "category": "Regulasi",
    "tickers": [
     "DSSA"
@@ -1860,21 +1865,21 @@
    "why": []
   },
   {
-   "id": "cd7da5414c3f",
-   "title": "OJK Salurkan Dana Rp1,43 Miliar terkait Keuntungan Tidak Sah",
-   "category": "Regulasi",
+   "id": "9ce2947ad6cc",
+   "title": "Teropong APBN 2026: Setoran Pajak Tergerus, Kualitas Belanja Mini",
+   "category": "Makro",
    "tickers": [],
-   "summary": "OJK memaparkan dana yang masuk ditampung di rekening khusus sebelum disalurkan ke rekening efek investor yang berhak.",
+   "summary": "Meneropong APBN 2026: Pendapatan Pajak Tergerus, Kualitas Belanja Dipertanyakan",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
     {
      "media": "Bloomberg Technoz",
-     "time": "2026-12-30T17:50:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132001/ojk-salurkan-dana-rp1-43-miliar-terkait-keuntungan-tidak-sah",
-     "title": "OJK Salurkan Dana Rp1,43 Miliar terkait Keuntungan Tidak Sah"
+     "time": "2026-12-31T17:49:18+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131915/teropong-apbn-2026-setoran-pajak-tergerus-kualitas-belanja-mini",
+     "title": "Teropong APBN 2026: Setoran Pajak Tergerus, Kualitas Belanja Mini"
     }
    ],
-   "w": 1.5,
+   "w": 1.4,
    "why": []
   },
   {
@@ -2512,26 +2517,6 @@
      "time": "2026-12-30T18:35:18+07:00",
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRktUVHl6aDlkaURDR0tnd0R0c05uRWhjLXlFcl8wMFEtNUZxRGRXRlBWZDRNVTQ3Y3NfOHMxQnFsa2JURkVRZTNHTy03ajF3VldndzdISE90S0tMU3NCSkZ0X0dudjBZSnVBa0lTckZLdnlTVGk2NE5abUN5U25iRjlPYm01STNDdENTc3haTFhxTnNmem5USHZNblI2SHJPVDc0?oc=5",
      "title": "OJK: Penindakan Bandar Saham Semestinya Perkuat Kepercayaan Investor"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "bad4dfa4178c",
-   "title": "BTN dan MUF Dorong Penyaluran KKB pada 2027",
-   "category": "Kinerja",
-   "tickers": [
-    "BBTN"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T17:51:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNUzlZcjg3b1NIdmYtdlRGdkRvNTBCSUNjNENiNk81eXRsQS1mRU5MSFA4V2kwVlZBRUpNeFZvX29LN2pwZXQ1RFNDOHBydXpQcUpRMzRVbTRqc0plOFRGY2lUTHNJM0c4M1R1cWhscEs0S04wTWNxTVhXNm1sMW9ISGlyMlI?oc=5",
-     "title": "BTN dan MUF Dorong Penyaluran KKB pada 2027"
     }
    ],
    "w": 1.1,
@@ -4443,6 +4428,28 @@
      "time": "2026-12-30T19:01:49+07:00",
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNTXpIN3ZDa2hmekdXdDA4amtNWkhkYzRILVR4RFc0WjFoLVRMSG9UdHNUQi1OSWtReDVSNEMzeW45NlJ2MWtrSUlLOUFuSnVnYVZnWmFfTFdLMDhnR3NISlF2RkZqUEJMemxGYkh1eVE5bUFwM1F5aGtUNVk3M3ZCVG9kSktyLV8wNTdOVTRpa27SAYgBQVVfeXFMTk51a1hOZTc3Zkh2NTlySmNtbjJZdWwyZUtWSlBneFFkaFNVV09VOVBCaExwclhKbUVHaTAwQVU4bTlKeGtUZWFhdFFGcExCX1dLNVFVamh6bUc0WWc1V0U0NEQwM0ttMFVUU0lWS1N4TjV1anRwUUFmUU9uWXE4cHdTeFZ3cm1ibQ?oc=5",
      "title": "Menilik Prospek Kinerja Emiten BUMN pada Tahun 2027"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "29887e8d90a4",
+   "title": "Sambut Perdagangan Perdana 2027, Simak Rekomendasi ADMR, BRPT dan ISAT Senin (4/1)",
+   "category": "Kinerja",
+   "tickers": [
+    "ADMR",
+    "BRPT",
+    "ISAT"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T18:53:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNenpPLUEycXNWdEM3LVJjcW01Y2xxZXVCYmpyamJzZGhabW15bGd6SXU3NXk3eEtUc2M4aVZWLTd3aUVyOHZOQjVoMU8tdUMzV0Z0YTNaZXpVaTNfTDhpS2dpaFlKaXhlcnBHcUc4S0lhWUNZb2FCbldxT0NNZjBPYVRxWXFFU0daZWpLT24xSjh2SmxocGtJMTJwdDJEb3Z6LUdZdGd5SmJSZE5vdm1kQ2NCa9IBqwFBVV95cUxOamZxTUdWWG9meWs0Vm5fbm5nMGRFb2w1MEI4YVRJOGJNcjBIT0NLQ2NaSzAtRjZxclJnN01mbVpERW9CZ2pZa0JBNll3Nm13cURZMUlVWGM0VWJodkJONGZDLWhSMUZUelNzblhINVJVckNiRVNXZUN0OXJQeHRNMUxrWHFvVG5NYzhmdG81OFJ0VVdOSjRYSnV1X2dYMEtWbU1MYUE3S09ocWM?oc=5",
+     "title": "Sambut Perdagangan Perdana 2027, Simak Rekomendasi ADMR, BRPT dan ISAT Senin (4/1)"
     }
    ],
    "w": 0.0,
