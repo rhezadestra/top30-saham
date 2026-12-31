@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T12:08:03+07:00",
+ "updated": "2026-12-31T12:11:04+07:00",
  "window": {
-  "start": "2026-12-30T12:08:03+07:00",
-  "end": "2026-12-31T12:08:03+07:00",
+  "start": "2026-12-30T12:11:04+07:00",
+  "end": "2026-12-31T12:11:04+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 154
+   "items": 122,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 174
+   "items": 171
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -500,64 +503,6 @@
    ]
   },
   {
-   "id": "2a12efca0f83",
-   "title": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:40:17+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-island-rp106-t",
-     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T15:40:17+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-islands-rp106-t",
-     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Islands Rp10,6 T"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T16:42:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaXZZMkVUTEFfNGRpR1RFVlBWdWdMb2ZoRDhid1FsMXdLVXRiSTMtcy1SWmpzNDNzbVZjbVlfMUxtWW1kQzgzQXNEWi1NRF9zYlBYX2l6XzJUMjVSMTY4OFN6YVVhSjU4OUt0bnoySnFnVFNhemRuRkJMcmZuX3QzZjVVSVBXdzZoQzB1cU9mX19RUTRTM25PU0I2SkliTzRBaFRVQk1KMDc5RlRpVERJ?oc=5",
-     "title": "11 Perusahaan di British Virgin Islands Cuan Rp 10,6 T dari Goreng Saham DSSA"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T16:47:00+07:00",
-     "url": "https://www.idxchannel.com/news/kasus-manipulasi-saham-dssa-11-perusahaan-di-british-virgin-island-raup-untung-rp106-triliun",
-     "title": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T17:15:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132000/rp10-t-hasil-manipulasi-saham-lari-ke-british-virgin-island",
-     "title": "Rp10 T Hasil Manipulasi Saham Lari ke British Virgin Island"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T21:01:39+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMnduMDVhLTJSQk1mTHZPaXJqN1RKU05WLXloMXlLTjBHTUpzQ2VRVW1zSlJBWllIZ3VfRkMwWEpDMEhsY2NDRWxYU21lb1VZYUxDN1J4UzJ2QU94cHFhSGlRNEpNSjRQT2l6REV4WXFqcGpSUVMtRUtUX3NuRlhFRTlvempXQl9Na1RSMnpaSEpWbVdpZmY4SjA0VHBoUEEwRkY1dnM0OVhwdTBhUFRpZFVn0gGrAUFVX3lxTE1lTndQSy1QRFdpYkhVYzJCd0UzZzdBYjR3dDFUczh2V19RZ21uUG1jVXhScldxeW9EWkROWEZHXzhsb2k3U1Nua3V0RWNRaW4tdTY2LXZhckF0aWtSN3FXOVZBdzZDMGFaNklGVUNsMVdwZzBqMlkyNUFRS01jQkplWG1LNWtMWDNhWDFLdGI3U2FyajkzWXFFMlNfajJoM0pKczZyNkxQRkUtYw?oc=5",
-     "title": "Manipulasi Saham DSSA, 11 Perusahaan BVI Diduga Raup Keuntungan Rp 10,6 Triliun"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T21:50:50+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWVdvdENYQkRnd19NakF6MC1nWnYwUW9VWWtUMHVoTWJPRzFDVFU4Y3lOSkFrbm1Id3hjTVVmLVM1eGhKUExHa0pUTTdzTThrVmh3SVZGWTBzTFU5RnFEeUl1ZldKNFdhakNnSlRKcHBpWEN4OWJSMERmSzRJYjVlNm1UclBXMm1kTlQtSkpEZjhrajhfYjl3YnVXWkFzZjVadURfeDBvR29LNnpveWRGaFhCQTBmVWZY0gGwAUFVX3lxTE5ET3lURnRObUtVZ2ZBdmNudU4xN0g2OHVUNW9QZmNCOERheHpXY3ctN1JZSnNtbHVXMHhLNlR0bDNwXzAtbk1jR0lkNU5EWGNqckRNeXFMYlJQbFZwcExzbkkwY3g0QUtnV0NBR1VoMWV2UEVNbHFjdTRQajl5U0ROekdDUGNqNTB4cXB0Ulo0TVREdGZraUI0QXJGSTJlX3ByeTRPemlDbThkM01OZVls?oc=5",
-     "title": "Jejak Manipulasi Saham DSSA, Perusahaan di BVI Meraup Untung Hingga Rp 10,6 Triliun"
-    }
-   ],
-   "w": 5.76,
-   "why": [
-    "m:5"
-   ]
-  },
-  {
    "id": "ba10426655e7",
    "title": "BMRI Makin Dekat Dengan Nasabah Dengan Apresiasi di Akhir Tahun",
    "category": "Kinerja",
@@ -626,39 +571,47 @@
    ]
   },
   {
-   "id": "c35c5434874e",
-   "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Bahlil Lahadalia mengatakan aturan baru mengenai tambahan PNBP sektor pertambangan merupakan instrumen untuk meningkatkan pendapatan negara.",
-   "summaryFrom": "Bloomberg Technoz",
+   "id": "2a12efca0f83",
+   "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T",
+   "category": "Kinerja",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Bareskrim Polri ungkap manipulasi saham DSSA. Kasus ini melibatkan 11 perusahaan di British Virgin Island dengan keuntungan Rp10,6 triliun.",
+   "summaryFrom": "CNBC Indonesia",
    "sources": [
     {
-     "media": "Kontan",
-     "time": "2026-12-30T12:09:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSWhUd3ZrSXhNRGdzWE9LX2ZMWGp0QzhtdWVlUHFwSFlnMFc2dktuejYwNVM3NFdqamtZalpDZ3k4ZmFXQnhHblVXTjdrMWcxdHJCMmN0OXV4QXl2Y2ZPTnExclBCU0ZLNWs5WkljbUQwWjFJU1RGX3o3SEtzYjVQQllZQWpTc2d1cFZMSGk2TU1oNUJWU2tsS3oyZ0dVQVNvOUtFMzIwNmNoWVgzNEVPMDBUQi0?oc=5",
-     "title": "Aturan Baru Berpotensi Menambah PNBP, Laba Emiten Pertambangan Diproyeksi Menurun"
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:40:17+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-island-rp106-t",
+     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Island Rp10,6 T"
     },
     {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T16:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131987/bahlil-soal-aturan-tambahan-pnbp-tambang-kerek-setoran-negara",
-     "title": "Bahlil Soal Aturan Tambahan PNBP Tambang: Kerek Setoran Negara"
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T15:40:17+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230153826-17-798492/kasus-dssa-untungkan-11-perusahaan-british-virgin-islands-rp106-t",
+     "title": "Kasus DSSA Untungkan 11 Perusahaan British Virgin Islands Rp10,6 T"
     },
     {
      "media": "Investor.id",
-     "time": "2026-12-30T20:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSmk0bG9WaWhKWkI4OF9RQmtjbXlmbXFIOUZiTk1uRktoZHJqLS1UbXBDcFB6U0taRDd5SFlTQlhpczdzLXgydDQ4WHVZSkdKSElfMmVTTmJmTHVOSGdCOEtKOXdVeENjcHhra2daNTA2b1hjRFJ1eXZoeFQ3NzB1c0FfbU9uc1VxRXRfc19zSmhPUXZsM1paWHlDLU5USnpUTmE5NVlLTHhaUmt4SEMyNnhVZWJURGV6N2xjaE9FX0lBQzZOcDdPdV9xUjY?oc=5",
-     "title": "PNBP Minerba Lampaui Target, Pakar Singgung Perbaikan Tata Kelola Pertambangan Era Menteri Bahlil"
+     "time": "2026-12-30T16:42:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaXZZMkVUTEFfNGRpR1RFVlBWdWdMb2ZoRDhid1FsMXdLVXRiSTMtcy1SWmpzNDNzbVZjbVlfMUxtWW1kQzgzQXNEWi1NRF9zYlBYX2l6XzJUMjVSMTY4OFN6YVVhSjU4OUt0bnoySnFnVFNhemRuRkJMcmZuX3QzZjVVSVBXdzZoQzB1cU9mX19RUTRTM25PU0I2SkliTzRBaFRVQk1KMDc5RlRpVERJ?oc=5",
+     "title": "11 Perusahaan di British Virgin Islands Cuan Rp 10,6 T dari Goreng Saham DSSA"
     },
     {
-     "media": "Bisnis",
-     "time": "2026-12-31T08:59:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQV96RzBtbWc2ZkROVVo0UTI2ZDhkNktqc3VNdHhfZXNocUNlX1UtNlV0OGlib1VieGstVFM5bmtmTjdkWDFjdmdfdENOWjNuT1lId3B1RUQ4cWJpTXg0MF9FY2VIOW9CbENWRzBwbDZ6NFNGa2lJUS03QVlSY0hTRFJBaWtwWUpLN3VCZzNmbjNrUzRVX1M1U3E4WGtZd1BJdGNSRGRBTGtUajFYNEtNWWxqNzl3WU5JSVoyN2RnVjV5cEpXTERsOW5YRDc?oc=5",
-     "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara"
+     "media": "IDX Channel",
+     "time": "2026-12-30T16:47:00+07:00",
+     "url": "https://www.idxchannel.com/news/kasus-manipulasi-saham-dssa-11-perusahaan-di-british-virgin-island-raup-untung-rp106-triliun",
+     "title": "Kasus Manipulasi Saham DSSA, 11 Perusahaan di British Virgin Island Raup Untung Rp10,6 Triliun"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T17:15:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132000/rp10-t-hasil-manipulasi-saham-lari-ke-british-virgin-island",
+     "title": "Rp10 T Hasil Manipulasi Saham Lari ke British Virgin Island"
     }
    ],
-   "w": 5.4,
+   "w": 5.54,
    "why": [
     "m:4"
    ]
@@ -704,16 +657,10 @@
      "title": "Bareskrim Ungkap Kasus Insider Trading Reksadana MPAM & Manipulasi Saham DSSA"
     },
     {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T16:46:58+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131996/18-tersangka-manipulasi-saham-dssa-terancam-penjara-15-tahun",
-     "title": "18 Tersangka Manipulasi Saham DSSA Terancam Penjara 15 Tahun"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T17:10:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131974/bareskrim-sebut-penindakan-manipulasi-saham-tak-setop-di-dssa",
-     "title": "Bareskrim Sebut Penindakan Manipulasi Saham Tak Setop di DSSA"
+     "media": "IDX Channel",
+     "time": "2026-12-30T16:45:00+07:00",
+     "url": "https://www.idxchannel.com/news/kasus-gorengan-saham-dssa-bareskrim-amankan-77-barang-bukti",
+     "title": "Kasus Gorengan Saham DSSA, Bareskrim Amankan 77 Barang Bukti"
     },
     {
      "media": "CNBC Indonesia",
@@ -722,19 +669,13 @@
      "title": "Potret Tumpukan Uang Kasus Manipulasi Saham DSSA dan Minna Padi AM"
     },
     {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T19:15:08+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230190328-17-798561/ojk-buka-peluang-telusuri-dana-rp106-t-dari-manipulasi-saham-dssa",
-     "title": "OJK Buka Peluang Telusuri Dana Rp10,6 T dari Manipulasi Saham DSSA"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T10:10:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132043/daftar-18-tersangka-kasus-manipulasi-saham-dssa-3-masih-dpo",
-     "title": "Daftar 18 Tersangka Kasus Manipulasi Saham DSSA, 3 Masih DPO"
+     "media": "IDX Channel",
+     "time": "2026-12-31T10:55:00+07:00",
+     "url": "https://www.idxchannel.com/news/bareskrim-amankan-dana-rp846-miliar-dalam-kasus-manipulasi-saham-dssa",
+     "title": "Bareskrim Amankan Dana Rp8,46 Miliar dalam Kasus Manipulasi Saham DSSA"
     }
    ],
-   "w": 5.19,
+   "w": 5.05,
    "why": [
     "m:3"
    ]
@@ -830,6 +771,58 @@
     }
    ],
    "w": 4.91,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
+   "id": "08b50abbd071",
+   "title": "Manipulasi Saham DSSA, 11 Perusahaan BVI Diduga Raup Keuntungan Rp 10,6 Triliun",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Kabar penyelidikan atas kasus manipulasi perdagangan efek saham PT Dian Swastatika Sentosa Tbk (DSSA), dimana ada keuntungan ilegal RP10.6 triliun.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T16:46:58+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131996/18-tersangka-manipulasi-saham-dssa-terancam-penjara-15-tahun",
+     "title": "18 Tersangka Manipulasi Saham DSSA Terancam Penjara 15 Tahun"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T17:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131974/bareskrim-sebut-penindakan-manipulasi-saham-tak-setop-di-dssa",
+     "title": "Bareskrim Sebut Penindakan Manipulasi Saham Tak Setop di DSSA"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T19:15:08+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230190328-17-798561/ojk-buka-peluang-telusuri-dana-rp106-t-dari-manipulasi-saham-dssa",
+     "title": "OJK Buka Peluang Telusuri Dana Rp10,6 T dari Manipulasi Saham DSSA"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T21:01:39+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMnduMDVhLTJSQk1mTHZPaXJqN1RKU05WLXloMXlLTjBHTUpzQ2VRVW1zSlJBWllIZ3VfRkMwWEpDMEhsY2NDRWxYU21lb1VZYUxDN1J4UzJ2QU94cHFhSGlRNEpNSjRQT2l6REV4WXFqcGpSUVMtRUtUX3NuRlhFRTlvempXQl9Na1RSMnpaSEpWbVdpZmY4SjA0VHBoUEEwRkY1dnM0OVhwdTBhUFRpZFVn0gGrAUFVX3lxTE1lTndQSy1QRFdpYkhVYzJCd0UzZzdBYjR3dDFUczh2V19RZ21uUG1jVXhScldxeW9EWkROWEZHXzhsb2k3U1Nua3V0RWNRaW4tdTY2LXZhckF0aWtSN3FXOVZBdzZDMGFaNklGVUNsMVdwZzBqMlkyNUFRS01jQkplWG1LNWtMWDNhWDFLdGI3U2FyajkzWXFFMlNfajJoM0pKczZyNkxQRkUtYw?oc=5",
+     "title": "Manipulasi Saham DSSA, 11 Perusahaan BVI Diduga Raup Keuntungan Rp 10,6 Triliun"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T21:50:50+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWVdvdENYQkRnd19NakF6MC1nWnYwUW9VWWtUMHVoTWJPRzFDVFU4Y3lOSkFrbm1Id3hjTVVmLVM1eGhKUExHa0pUTTdzTThrVmh3SVZGWTBzTFU5RnFEeUl1ZldKNFdhakNnSlRKcHBpWEN4OWJSMERmSzRJYjVlNm1UclBXMm1kTlQtSkpEZjhrajhfYjl3YnVXWkFzZjVadURfeDBvR29LNnpveWRGaFhCQTBmVWZY0gGwAUFVX3lxTE5ET3lURnRObUtVZ2ZBdmNudU4xN0g2OHVUNW9QZmNCOERheHpXY3ctN1JZSnNtbHVXMHhLNlR0bDNwXzAtbk1jR0lkNU5EWGNqckRNeXFMYlJQbFZwcExzbkkwY3g0QUtnV0NBR1VoMWV2UEVNbHFjdTRQajl5U0ROekdDUGNqNTB4cXB0Ulo0TVREdGZraUI0QXJGSTJlX3ByeTRPemlDbThkM01OZVls?oc=5",
+     "title": "Jejak Manipulasi Saham DSSA, Perusahaan di BVI Meraup Untung Hingga Rp 10,6 Triliun"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T10:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132043/daftar-18-tersangka-kasus-manipulasi-saham-dssa-3-masih-dpo",
+     "title": "Daftar 18 Tersangka Kasus Manipulasi Saham DSSA, 3 Masih DPO"
+    }
+   ],
+   "w": 4.86,
    "why": [
     "m:3"
    ]
@@ -939,7 +932,7 @@
    ]
   },
   {
-   "id": "7380e0aed99f",
+   "id": "ecee47596a3f",
    "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliun",
    "category": "Regulasi",
    "tickers": [],
@@ -947,10 +940,10 @@
    "summaryFrom": "IDX Channel",
    "sources": [
     {
-     "media": "Investor.id",
-     "time": "2026-12-30T12:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSmhVWE9iR3J4OElNVWdiLUJ3V0VzTktkeEFrU0ExdUU5T25kSC1oQzl5MUlJUXBDWXZSSmVmU2VxQzc1OW5FTUZ0dkh0UDdGbS1fTklXNWp6NHl4U0hLNmN6TDdfNk9lNVVxR1hLNllzU2VTQV9ESF9HVzBBZFRPZHotZzBPQWMtQU5ZWEJqby14X1pwVnVBYVdSYTF1dEZBS3pyN3lZMlBwMFpIU19Vb2E1cGo5QQ?oc=5",
-     "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Modal di 2026, Denda Tembus Rp 2,63 Triliun"
+     "media": "CNBC Indonesia",
+     "time": "2026-12-30T14:55:17+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261230132417-17-798417/ojk-kembalikan-dana-korban-rp271-m-dari-denda-manipulasi-pasar-rp2-t",
+     "title": "OJK Kembalikan Dana Korban Rp27,1 M dari Denda Manipulasi Pasar Rp2 T"
     },
     {
      "media": "Bloomberg Technoz",
@@ -963,6 +956,38 @@
      "time": "2026-12-31T09:37:00+07:00",
      "url": "https://www.idxchannel.com/market-news/ojk-tuntaskan-32-kasus-manipulasi-pasar-sepanjang-2026-denda-tembus-rp263-triliun",
      "title": "OJK Tuntaskan 32 Kasus Manipulasi Pasar Sepanjang 2026, Denda Tembus Rp2,63 Triliun"
+    }
+   ],
+   "w": 4.41,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
+   "id": "819eb5dfa252",
+   "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Bahlil Lahadalia mengatakan aturan baru mengenai tambahan PNBP sektor pertambangan merupakan instrumen untuk meningkatkan pendapatan negara.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T16:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131987/bahlil-soal-aturan-tambahan-pnbp-tambang-kerek-setoran-negara",
+     "title": "Bahlil Soal Aturan Tambahan PNBP Tambang: Kerek Setoran Negara"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T20:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSmk0bG9WaWhKWkI4OF9RQmtjbXlmbXFIOUZiTk1uRktoZHJqLS1UbXBDcFB6U0taRDd5SFlTQlhpczdzLXgydDQ4WHVZSkdKSElfMmVTTmJmTHVOSGdCOEtKOXdVeENjcHhra2daNTA2b1hjRFJ1eXZoeFQ3NzB1c0FfbU9uc1VxRXRfc19zSmhPUXZsM1paWHlDLU5USnpUTmE5NVlLTHhaUmt4SEMyNnhVZWJURGV6N2xjaE9FX0lBQzZOcDdPdV9xUjY?oc=5",
+     "title": "PNBP Minerba Lampaui Target, Pakar Singgung Perbaikan Tata Kelola Pertambangan Era Menteri Bahlil"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T08:59:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQV96RzBtbWc2ZkROVVo0UTI2ZDhkNktqc3VNdHhfZXNocUNlX1UtNlV0OGlib1VieGstVFM5bmtmTjdkWDFjdmdfdENOWjNuT1lId3B1RUQ4cWJpTXg0MF9FY2VIOW9CbENWRzBwbDZ6NFNGa2lJUS03QVlSY0hTRFJBaWtwWUpLN3VCZzNmbjNrUzRVX1M1U3E4WGtZd1BJdGNSRGRBTGtUajFYNEtNWWxqNzl3WU5JSVoyN2RnVjV5cEpXTERsOW5YRDc?oc=5",
+     "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara"
     }
    ],
    "w": 4.41,
@@ -2047,32 +2072,6 @@
    ]
   },
   {
-   "id": "54fd75f07223",
-   "title": "Bareskrim Amankan Dana Rp8,46 Miliar dalam Kasus Manipulasi Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "Bareskrim Amankan Dana Rp8,46 Miliar dalam Kasus Manipulasi Saham DSSA. (Foto Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T16:45:00+07:00",
-     "url": "https://www.idxchannel.com/news/kasus-gorengan-saham-dssa-bareskrim-amankan-77-barang-bukti",
-     "title": "Kasus Gorengan Saham DSSA, Bareskrim Amankan 77 Barang Bukti"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T10:55:00+07:00",
-     "url": "https://www.idxchannel.com/news/bareskrim-amankan-dana-rp846-miliar-dalam-kasus-manipulasi-saham-dssa",
-     "title": "Bareskrim Amankan Dana Rp8,46 Miliar dalam Kasus Manipulasi Saham DSSA"
-    }
-   ],
-   "w": 1.95,
-   "why": []
-  },
-  {
    "id": "7f3e98f681e9",
    "title": "Laba Bersih DOOH Melesat 900%, Bisnis Inti Malah Tekor",
    "category": "Kinerja",
@@ -2543,24 +2542,6 @@
      "time": "2026-12-30T18:20:24+07:00",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcHctcFF3S3ZlSXdNQ0ttcnJ0RS03V01SRjd5WEEzM3dfU19DTEpiTWM4ZGR3c2lRekpaTVZsWFpYRm54U3FEOXdXcmlYR2tuVElGNjhBTGdUUy1SSm9Md0dhMU1GXzc4LVhVOFMyTks0YmpmQkkyd1NUNmo0WWRHMGRKdVQ0V05WbWpLMDFqXzV3SU1hbERKTnpUYWhkRzlJSVlabmNnX0laUVVz0gGmAUFVX3lxTFBxN1pGYUJnYmhJYW14Z3dEYkZ5Vk02NkxFclBmSTVtcThNWFJVaDl0VWdaeXhaZmVDUzVGYXBXZWhwU2xtZUY4Z2M1WC1wYTJOOTRHb0xuejBybzlxRkxNeDZ2bm01YV83NmRoZTcyS3dFV08xcHhJNDBWM1A0aGx1aUMtTjM2cmxfRHh3Qi1VbllxdU5IQ21sM3p5OXQ5MlNjMlNPbFE?oc=5",
      "title": "Modal Inti Rp 6 Triliun, Bank KBMI 1 Pacu Organik Sambil Tunggu Aturan OJK"
-    }
-   ],
-   "w": 1.5,
-   "why": []
-  },
-  {
-   "id": "ecee47596a3f",
-   "title": "OJK Kembalikan Dana Korban Rp27,1 M dari Denda Manipulasi Pasar Rp2 T",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK mengembalikan Rp27,13 miliar kepada korban manipulasi pasar saham. Total sanksi mencapai Rp2,63 triliun untuk 32 kasus hingga Desember 2026.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-30T14:55:17+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261230132417-17-798417/ojk-kembalikan-dana-korban-rp271-m-dari-denda-manipulasi-pasar-rp2-t",
-     "title": "OJK Kembalikan Dana Korban Rp27,1 M dari Denda Manipulasi Pasar Rp2 T"
     }
    ],
    "w": 1.5,
@@ -4767,6 +4748,24 @@
      "time": "2026-12-30T18:10:00+07:00",
      "url": "https://www.idxchannel.com/news/kai-commuter-buka-suara-terkait-wacana-tarif-krl-naik-di-2027",
      "title": "KAI Commuter Buka Suara terkait Wacana Tarif KRL Naik di 2027"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "e13a8617a13c",
+   "title": "Perbaiki Kualitas Aset, Begini Strategi KB Bank",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T16:55:02+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdmdGX0hPVDZEYXdfcTZSWWNvbjNjOC03UEp0LWZlQlJ3MFQxQ3VJdF8wUldYc2RPYVJsaGFGZDVoMk5OQ1FQcDZzcDN1SGdfcTlETDN1YmxMNEcxSWN4OTVnSVZxTVlZTkM2X0tjMzF5SDNUVWlMUDkzXzRDYjh2NnBSN1F4VlVk0gGCAUFVX3lxTE1zNjdmdDQ2V0NsczlKUGtYS1Z6R3dQYUF5YUJlYlRzVlNyUVJsZ0t4ZDg5b0x6Q3pJclVlZEU0V0h0X2c1WTdCZlNwZGpvb2twaHI4My1xVmN6UWhmcWQ4dmk5TnpmOXVEY29NeUNmNFhZZm1QaktQa185S2o5Q2N1UHc?oc=5",
+     "title": "Perbaiki Kualitas Aset, Begini Strategi KB Bank"
     }
    ],
    "w": 0.0,
