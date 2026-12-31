@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T18:55:59+07:00",
+ "updated": "2026-12-31T19:02:00+07:00",
  "window": {
-  "start": "2026-12-30T18:55:59+07:00",
-  "end": "2026-12-31T18:55:59+07:00",
+  "start": "2026-12-30T19:02:00+07:00",
+  "end": "2026-12-31T19:02:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 132
+   "items": 86,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 100
+   "items": 99
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 136
+   "items": 133
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -276,8 +279,8 @@
    "title": "IHSG Anjlok 40,78% Sepanjang 2026, OJK Perkuat Reformasi Pasar Modal",
    "category": "Makro",
    "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
+   "summary": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
    "sources": [
     {
      "media": "Kontan",
@@ -292,6 +295,12 @@
      "title": "IHSG Anjlok 40,78% Sepanjang 2026, OJK Perkuat Reformasi Pasar Modal"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-31T10:20:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/kaleidoskop-2026-reformasi-pasar-modal-ri-dari-free-float-15-persen-hingga-gejolak-msci",
+     "title": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-31T11:26:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9vWWFDam9QQWk4WGtqdzRqMm1lQnRjcHpjZjI1bXNocnExVGI2SXNLV0wtZUhxZkZMWlhTeWRtQ2ozQkJnT3JjenBuYWFLOGtQLUtLdWlMdFhOV1NnM091TGpzV3ZTdDFP?oc=5",
@@ -304,10 +313,10 @@
      "title": "Usai IHSG Anjlok 40% di 2026, Investor Disarankan Selektif Akumulasi Saham di 2027"
     }
    ],
-   "w": 7.0,
+   "w": 8.24,
    "why": [
     "b:bursa",
-    "m:2"
+    "m:3"
    ]
   },
   {
@@ -753,38 +762,6 @@
     }
    ],
    "w": 3.45,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
-   "id": "0fdb04fd0ce1",
-   "title": "BEI Catat 35,97 Juta Investor di 2026, Penghimpunan Dana Pasar Modal Capai Rp226,5 Triliun",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI Catat 35,97 Juta Investor di 2026, Penghimpunan Dana Pasar Modal Capai Rp226,5 Triliun (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T19:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYzRfQWJpd29ONFZFNHVoVDhNLXZOXzJudEJHdURybmVyQkVETTNwT3BaNlhHVnFzeWtOOTlKal9yR1UtN1VMd1RjTHV2ZzhlMFFTVnVDSkRrdF8zZFg4SXU5azhKODVvRUJuc24tQy1NLUlrZUYxUlkyM25wTEVBZkowM0RnQjNIWnRtd0l0WXVYcE91cl9DUzRBeFZVZU82OTNWN3hLR3hWZ2JicmlMUWY4TW5MTmPSAbwBQVVfeXFMTXB1VHZZUEszTVlpeDZHcGxCLTJwazlTTHpwMThiMmFFLXVBQlJrYkFycGIxN2pLc3RTSzg3c1dUc2pRVlpGMm5iam53dGVQMFFBb2d5ZEY1UnAtOHRBb0E0NzFqZEVOQ25WNGM4T2ZWeGZPZ1pZcGtHNjRRRkowaV9IM1RWTExVN0x5TzZCclRvYU8xaVpWUlhqWnQxSDhpVEJJaDhZTk1fNTNHYmdVcURwQ2NvQ1dfSHF4Vkg?oc=5",
-     "title": "OJK Catat Penghimpunan Dana Pasar Modal Tembus Rp274,76 Triliun Sepanjang 2026"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T08:31:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-catat-3597-juta-investor-di-2026-penghimpunan-dana-pasar-modal-capai-rp2265-triliun",
-     "title": "BEI Catat 35,97 Juta Investor di 2026, Penghimpunan Dana Pasar Modal Capai Rp226,5 Triliun"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T11:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQVdfUTBqT1E2RnFaM2xhWXNiNmR2aWtvd0doQ25ocndCYXRjVGZFWnpQVWVlcTNvWUZjSk83eU5zRUFfdFgyVG1RUVVJdE1XOVI2b3VqdGo3bjRUZ3ZxbDlRMk51Y3JfLW1VbW94ZkdZWmlwNTh0MkljLTlfcWZwNDlYazlmcUhCZkk3OXhIN29SYjlzb1FQWl9aUWhtbEk1ZHc?oc=5",
-     "title": "KSEI Catat Jumlah Investor Pasar Modal RI Tumbuh 77% Jadi 35,97 Juta"
-    }
-   ],
-   "w": 3.31,
    "why": [
     "m:2"
    ]
@@ -1473,6 +1450,32 @@
    ],
    "w": 1.8,
    "why": []
+  },
+  {
+   "id": "19968e412c6d",
+   "title": "KSEI Catat Jumlah Investor Pasar Modal RI Tumbuh 77% Jadi 35,97 Juta",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "BEI Catat 35,97 Juta Investor di 2026, Penghimpunan Dana Pasar Modal Capai Rp226,5 Triliun (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T08:31:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bei-catat-3597-juta-investor-di-2026-penghimpunan-dana-pasar-modal-capai-rp2265-triliun",
+     "title": "BEI Catat 35,97 Juta Investor di 2026, Penghimpunan Dana Pasar Modal Capai Rp226,5 Triliun"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T11:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQVdfUTBqT1E2RnFaM2xhWXNiNmR2aWtvd0doQ25ocndCYXRjVGZFWnpQVWVlcTNvWUZjSk83eU5zRUFfdFgyVG1RUVVJdE1XOVI2b3VqdGo3bjRUZ3ZxbDlRMk51Y3JfLW1VbW94ZkdZWmlwNTh0MkljLTlfcWZwNDlYazlmcUhCZkk3OXhIN29SYjlzb1FQWl9aUWhtbEk1ZHc?oc=5",
+     "title": "KSEI Catat Jumlah Investor Pasar Modal RI Tumbuh 77% Jadi 35,97 Juta"
+    }
+   ],
+   "w": 1.75,
+   "why": [
+    "m:2"
+   ]
   },
   {
    "id": "1554c2ca31bc",
@@ -2165,24 +2168,6 @@
    "why": []
   },
   {
-   "id": "f8326ecfef77",
-   "title": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T10:20:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/kaleidoskop-2026-reformasi-pasar-modal-ri-dari-free-float-15-persen-hingga-gejolak-msci",
-     "title": "Kaleidoskop 2026: Reformasi Pasar Modal RI, dari Free Float 15 Persen hingga Gejolak MSCI"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
    "id": "5ad4b9232a45",
    "title": "OJK Restui Pengalihan Portofolio UUS Generali, Pemegang Polis Bisa Ajukan Keberatan",
    "category": "Regulasi",
@@ -2329,24 +2314,6 @@
      "time": "2026-12-30T19:20:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/132011/ojk-beber-mekanisme-pengembalian-dana-korban-manipulasi-saham",
      "title": "OJK Beber Mekanisme Pengembalian Dana Korban Manipulasi Saham"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "5420dd2be707",
-   "title": "OJK Sebut Presiden Absen di Pembukaan Perdagangan Bursa 2027",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Otoritas Jasa Keuangan (OJK) memastikan Presiden Prabowo Subianto tidak menghadiri seremoni pembukaan perdagangan pasar modal Indonesia 2027.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T19:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132009/ojk-sebut-presiden-absen-di-pembukaan-perdagangan-bursa-2027",
-     "title": "OJK Sebut Presiden Absen di Pembukaan Perdagangan Bursa 2027"
     }
    ],
    "w": 1.1,
@@ -2645,26 +2612,6 @@
      "time": "2026-12-30T19:30:41+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVFM4aWJmNmhvcmRId1dYb0hKQTJRUHFSYXVkWWpRMk5xbjNiT1lhWS1WaGZNRU9oWEE0YnVDQUZGMEFDMUNrUkVQR21PMkxyY3lEbWotamJlWHZiUHRRbks2al80ZUxJdnFDM3E1bGVTWDh3UXpqZjFJWXlEUU5BekNTdExhTEdJbGxSYXphNl8tUm9INHhxMnBsRkNkaS0yRDBTdFJqVl9JaVUxU3ZleV9INFM5Z1JDU2fSAbMBQVVfeXFMTlZNLS15TzNJSWFzRmlZeHJ6WW1TNGQ2djhKZWJYNjdNOHJZYWlnUnRxdXh2QTVKbWdKbkl2NVl0MS1VUEFvbzB3cWxHTmpjT0NsNTRzMkdxWl92UjFORTVGWHFSNVdXd1hzYW1wb3ZFYTBkMVdhaWM0QjNibWl1bnpBdFNiTlRBS19XdG9RS2lEeXJxdUVjXzg5SnNkbFZUVnd3MkJ3Wml5NGNEeTRlZUtBVUE?oc=5",
      "title": "Batas Konversi Saham Warkat 2030, BSWD Ingatkan Risiko Saham Tak Bisa Diperdagangkan"
-    }
-   ],
-   "w": 0.6,
-   "why": []
-  },
-  {
-   "id": "6a021f94c829",
-   "title": "Nobu Bank (NOBU) Bidik Penyaluran 1.000 KPR MBT",
-   "category": "Kinerja",
-   "tickers": [
-    "NOBU"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T19:01:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRVBwbDVmMUpaQXN4dl81emFMWE1LR1V0SzJaYXBXRjBOelFBRGpDSjZuUm0zeG9wTXZiYllpcU9GWWtfa2o3OXYwTWNROUQxUmJvd1VfTFRuTURCSUdXVFpIdkNsYW9mbExXZDdKNFZtMXlIODNOdUM5OERFM3Nkdk9RQkI4dw?oc=5",
-     "title": "Nobu Bank (NOBU) Bidik Penyaluran 1.000 KPR MBT"
     }
    ],
    "w": 0.6,
@@ -4258,24 +4205,6 @@
    ],
    "w": 0.0,
    "why": []
-  },
-  {
-   "id": "d1f0ed188162",
-   "title": "Menilik Prospek Kinerja Emiten BUMN pada Tahun 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T19:01:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNTXpIN3ZDa2hmekdXdDA4amtNWkhkYzRILVR4RFc0WjFoLVRMSG9UdHNUQi1OSWtReDVSNEMzeW45NlJ2MWtrSUlLOUFuSnVnYVZnWmFfTFdLMDhnR3NISlF2RkZqUEJMemxGYkh1eVE5bUFwM1F5aGtUNVk3M3ZCVG9kSktyLV8wNTdOVTRpa27SAYgBQVVfeXFMTk51a1hOZTc3Zkh2NTlySmNtbjJZdWwyZUtWSlBneFFkaFNVV09VOVBCaExwclhKbUVHaTAwQVU4bTlKeGtUZWFhdFFGcExCX1dLNVFVamh6bUc0WWc1V0U0NEQwM0ttMFVUU0lWS1N4TjV1anRwUUFmUU9uWXE4cHdTeFZ3cm1ibQ?oc=5",
-     "title": "Menilik Prospek Kinerja Emiten BUMN pada Tahun 2027"
-    }
-   ],
-   "w": 0.0,
-   "why": []
   }
  ],
  "agenda": [
@@ -4296,13 +4225,6 @@
    "id": "a217ee52a9cb",
    "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcm5XQmEtZW9HV1NsVzRIRGhrU0pnMU1HUjg5Y3N1WXVHclNkd3dKU2RONmdtRWwtVFcwbEJ0N0tyckN4a2ZpSDczd2xvZ3ZjbDJpNWdHVVFNenZCbVpyZGxnRVZwT1NJQVNmQW5kZEVwZ1hQcXItZ3BwVjloVFlnemp3Z1FjU2FJY25nTGs5Y3F3SFFyN1k1SXkzMWxsdS1JSnJWbjZENGPSAaIBQVVfeXFMTzRwWUh0YzYzOU56b1c5R0tHd0ZCd2JVcFdwZXA5VUdVazJTMU1qMFhvdXJTaXhlYVlYR0ZnR0xBQmxJOXBFODFpSUVIVzhFTXZEUldPckFmVnM1MVkwUXRWdlNiU3V0ejFLX3FaZUJnczRwWHRTX1FOLWRXZjJUTjM1NXJnNW43RUMweDN1WWhfeUhkb25QdkIwWXZaek14a2FR?oc=5",
    "n": "Tugu Insurance (TUGU) Alihkan Bisnis Asuransi Syariah ke Jasindo Syariah"
-  },
-  {
-   "d": "2026-12-31",
-   "j": "makro",
-   "k": "",
-   "n": "China PMI, December",
-   "m": "NBS China"
   },
   {
    "d": "2027-01-01",
