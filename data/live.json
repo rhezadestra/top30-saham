@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T12:56:51+07:00",
+ "updated": "2026-12-31T12:59:52+07:00",
  "window": {
-  "start": "2026-12-30T12:56:51+07:00",
-  "end": "2026-12-31T12:56:51+07:00",
+  "start": "2026-12-30T12:59:52+07:00",
+  "end": "2026-12-31T12:59:52+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 159
+   "items": 154
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 80
+   "items": 81
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,7 +57,10 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 166
+   "items": 163,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -273,21 +276,15 @@
  },
  "topics": [
   {
-   "id": "43e56802c1a7",
+   "id": "b091ddfdf457",
    "title": "Ada Transaksi Jumbo Saham Chandra Asri (TPIA) di Pasar Nego Rp16,63 Triliun",
    "category": "Aksi korporasi",
    "tickers": [
     "TPIA"
    ],
-   "summary": "Emiten Grup Barito saham TPIA mencuri perhatian.Ada yang melangsungkan transaksi tutup sendiri atau crossing saham Rp16 triliun lebih.",
-   "summaryFrom": "Bloomberg Technoz",
+   "summary": "Pengusaha Prajogo Pangestu menyelesaikan pembelian 12,97 miliar saham TPIA senilai US$900 juta atau setara Rp16,6 triliun.",
+   "summaryFrom": "CNBC Indonesia",
    "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T12:57:38+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131956/ada-transaksi-saham-tpia-di-pasar-nego-nilainya-rp16-t",
-     "title": "Ada Transaksi Saham TPIA di Pasar Nego, Nilainya Rp16 T"
-    },
     {
      "media": "Bisnis",
      "time": "2026-12-30T13:11:41+07:00",
@@ -307,6 +304,12 @@
      "title": "Terungkap Transaksi Nego Jumbo TPIA, Prajogo Pangestu Gelontorkan USD900 Juta Akuisisi Saham ThaiOil"
     },
     {
+     "media": "IDX Channel",
+     "time": "2026-12-30T18:05:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/perkuat-investasi-di-indonesia-prajogo-pangestu-borong-saham-rp166-triliun-saham",
+     "title": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham"
+    },
+    {
      "media": "Kontan",
      "time": "2026-12-30T20:54:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNmhGSEpzdjNBSDNjeTF1WVljVnp5Nld2aEtqN2N3a2dqUEhvY0ZkTkFCdDVkamMwOHYtd3I5emRMcGpULWZEUERlYlR6NjhuS0NKb2otQzB4N2c0YTJvRVBxNEtjdVBZZzZ5ZVdSRmw0MFhZUnVVSUc5d2E4MzhxZXBoQUpoOTQ1RzRyVXVWcTNUNXNISWhCTzZib01GeHp0SjNuMk82WURYYTdyWGc4M3VBONIBqwFBVV95cUxOZ1dScWxHbmNhX3NDTm93cnJpdXFEY0lxTDhDWERhSHBzTjhMekJvcU16aW1jVGkzeERQZ1RMSC1HcmtqZW55aHRjTzdqOWtlakx1RWNkVGVMWDhxS0RrVUJJTkxvT2lmbkdhdTJiNGpIUkZNa3dCTXZieE44QmRvRlpWN0VuWnRmYnI5cDVYbkV4VTNRanJTWnBXSVRoQXZEUUNWY0kwYmxnX28?oc=5",
@@ -315,7 +318,7 @@
    ],
    "w": 8.14,
    "why": [
-    "m:5",
+    "m:4",
     "a:berat",
     "u:besar"
    ]
@@ -3282,24 +3285,6 @@
    "why": []
   },
   {
-   "id": "e3cb47bbb8cf",
-   "title": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham (foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-30T18:05:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/perkuat-investasi-di-indonesia-prajogo-pangestu-borong-saham-rp166-triliun-saham",
-     "title": "Perkuat Investasi di Indonesia, Prajogo Pangestu Borong Saham Rp16,6 Triliun Saham"
-    }
-   ],
-   "w": 0.7,
-   "why": []
-  },
-  {
    "id": "967187267a71",
    "title": "Ekonom: Target Pertumbuhan Ekonomi 6% pada 2027 Terlalu Agresif",
    "category": "Makro",
@@ -3493,6 +3478,24 @@
     }
    ],
    "w": 0.6,
+   "why": []
+  },
+  {
+   "id": "679c8d938ebc",
+   "title": "Ini 16 Provinsi dengan Pertumbuhan Ekonomi Kumulatif di Atas Nasional pada 2026",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T12:55:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxObF9QV1IzeHg0OUZMaVNzak5xLWgtVHRfLUl0by1HeF9VNlhKYzRCMmxyUWx3MUt1SzQtMjFweUV1SHotWnNFZ3pFMV9xcDh2a2I2ZHVGYUhwU2dNWWJ5a0xEZ3FsRDRYLTlYSnlDYzhicHZ5eWh3YWxqaTZURDZHV2JtTjlkeTNQcXZ3TXdNT21lLWswZEpoMVJ2QXZTNjhGcXpXQ1h3ZlYwR2QwSVdGUGIxVERXUXhGZzVCNUhaUlZuZ0ZGTDdHbEVn?oc=5",
+     "title": "Ini 16 Provinsi dengan Pertumbuhan Ekonomi Kumulatif di Atas Nasional pada 2026"
+    }
+   ],
+   "w": 0.3,
    "why": []
   },
   {
