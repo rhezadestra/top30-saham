@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T11:01:18+07:00",
+ "updated": "2026-12-31T11:04:17+07:00",
  "window": {
-  "start": "2026-12-30T11:01:18+07:00",
-  "end": "2026-12-31T11:01:18+07:00",
+  "start": "2026-12-30T11:04:17+07:00",
+  "end": "2026-12-31T11:04:17+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,30 +41,26 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 166
+   "items": 159
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 72
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 58,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 28,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 88
   },
   "Investor.id": {
    "via": "google",
-   "items": 103,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 173
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -709,19 +705,13 @@
    ]
   },
   {
-   "id": "e5237163d950",
-   "title": "Bahlil Soal Aturan Tambahan PNBP Tambang: Kerek Setoran Negara",
+   "id": "c35c5434874e",
+   "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara",
    "category": "Regulasi",
    "tickers": [],
    "summary": "Bahlil Lahadalia mengatakan aturan baru mengenai tambahan PNBP sektor pertambangan merupakan instrumen untuk meningkatkan pendapatan negara.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T11:04:13+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE94Nk5PdWZnZ25XUkI0WVprWXB2aFhUZFlVeFl3T0lIZWhyTGNNUU1pdDBFTjN2Nkp1TXNteE00dVFDY2JnUVpUcHA5UE01TjZBLUljT3NwOEtUVEVwazN3?oc=5",
-     "title": "Sektor Tambang Kena PNBP Tambahan"
-    },
     {
      "media": "Kontan",
      "time": "2026-12-30T12:09:03+07:00",
@@ -739,11 +729,17 @@
      "time": "2026-12-30T20:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSmk0bG9WaWhKWkI4OF9RQmtjbXlmbXFIOUZiTk1uRktoZHJqLS1UbXBDcFB6U0taRDd5SFlTQlhpczdzLXgydDQ4WHVZSkdKSElfMmVTTmJmTHVOSGdCOEtKOXdVeENjcHhra2daNTA2b1hjRFJ1eXZoeFQ3NzB1c0FfbU9uc1VxRXRfc19zSmhPUXZsM1paWHlDLU5USnpUTmE5NVlLTHhaUmt4SEMyNnhVZWJURGV6N2xjaE9FX0lBQzZOcDdPdV9xUjY?oc=5",
      "title": "PNBP Minerba Lampaui Target, Pakar Singgung Perbaikan Tata Kelola Pertambangan Era Menteri Bahlil"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T08:59:17+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQV96RzBtbWc2ZkROVVo0UTI2ZDhkNktqc3VNdHhfZXNocUNlX1UtNlV0OGlib1VieGstVFM5bmtmTjdkWDFjdmdfdENOWjNuT1lId3B1RUQ4cWJpTXg0MF9FY2VIOW9CbENWRzBwbDZ6NFNGa2lJUS03QVlSY0hTRFJBaWtwWUpLN3VCZzNmbjNrUzRVX1M1U3E4WGtZd1BJdGNSRGRBTGtUajFYNEtNWWxqNzl3WU5JSVoyN2RnVjV5cEpXTERsOW5YRDc?oc=5",
+     "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara"
     }
    ],
-   "w": 5.3,
+   "w": 5.4,
    "why": [
-    "m:3"
+    "m:4"
    ]
   },
   {
@@ -1279,6 +1275,38 @@
    ]
   },
   {
+   "id": "b2c1387c948d",
+   "title": "The Fed Sinyalkan Kenaikan Suku Bunga Lebih Agresif",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Seluruh pejabat Federal Reserve (The Fed) mendukung kenaikan suku bunga dalam rapat kebijakan moneter pada Desember. Hampir seluruh pejabat juga sepa",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T04:30:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPU1NwUER2WkFGczVIMmdTdUVlRDZVV2FVNmF0Ym84dlN2dnU5Wm5NNXdwQnlIbzliSGVza3JLR2FlVmRvVUJ4cWxvZlByZTlWdVhoZzlQclhLTHpXLVVpMXFlV0ZvcmtFWXhMakFpSF8tZVdaYmcxS3F0eG1GeXkzOHhKWWQ0cElWa3IybVBn?oc=5",
+     "title": "The Fed Sinyalkan Kenaikan Suku Bunga Lebih Agresif"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T04:30:19+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMkFyV0RWZDBkeTB0ckxkczlMWWdsd3Nnb09Ocm1Fd19SX2ZGNVJaYk53OGxJT2czaTBUMFZDWkZGekFSdDZxU01yUUpfejVSTDlIdk9xakUxX3FlUFNIN1BQcjZQZll0OWlJaWtJUTF3OUNYaGtaTFRoMFlmOThQNi1jbUlZeV9ITkVyWklldl8?oc=5",
+     "title": "The Fed Sinyalkan Kenaikan Suku Bunga Lebih Agresif - Halaman 2"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T06:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132024/risalah-the-fed-kenaikan-suku-bunga-lanjutan-dinilai-masih-perlu",
+     "title": "Risalah The Fed: Kenaikan Suku Bunga Lanjutan Dinilai Masih Perlu"
+    }
+   ],
+   "w": 3.21,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
    "id": "291bb3e36478",
    "title": "Bareskrim Amankan Dana Rp8,46 Miliar dalam Kasus Manipulasi Saham DSSA",
    "category": "Regulasi",
@@ -1465,6 +1493,26 @@
    ]
   },
   {
+   "id": "2d3672f357af",
+   "title": "Kaleidoskop 2026: Harga Emas Catat Penurunan Tahunan Terburuk Sejak 2013, Jatuh 18 Persen",
+   "category": "Global",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T10:44:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcXdrOVpPaU1vUnZOdnJCVWJvRmNnUHl2N3V4VXlSV2hIUC1lRjNMeXFaQTVaMVlfV1hGWDlQM3hnWEd4T1N1WnN5TzcxMC0yeWhFVlNWUW8yenpOV2owa2pvSmFSallEOG9FeHJHb3AtVXFlSWNkenhqYnZaUTlfT0VYRXRRazI0c0ZoX0NPcjN4ZHg1LXJrNFg5RVZ0cHhNeHpNYi13ekZWU3phX2xpS2ZObkNqNC0wQmJhbkhWdFlWdXJj0gHKAUFVX3lxTE9YT3laMEZBcTZSVmZ5blU5ckt4NTJUa2tIdGpSeldfRk1WMGR1bk9zOUF6VXhvMlQ2TlNpQmdESzF3Wk1tZG9nVHI2TUlRSmloLVROZzBTSTNsb2tXTkF6aW9GVDNyeUNKdFgtSzlwbmpOcHl6WTJ5dHNyeGxzVkVlaUhrbjhLLVVyQThVempDb2hoUXY2QjNFc1cyeWtJaWE1Si00Y2xDS05iYUNTeGhmQ2R6Rjd0Zk1sSXAzTXFySFdIc29EazhYT1E?oc=5",
+     "title": "Kaleidoskop 2026: Harga Emas Catat Penurunan Tahunan Terburuk Sejak 2013, Jatuh 18 Persen"
+    }
+   ],
+   "w": 3.0,
+   "why": [
+    "b:komoditas"
+   ]
+  },
+  {
    "id": "ad9b16897a43",
    "title": "Gempa Bumi M 6,8 Guncang Jatim, Getaran Terasa Hingga Yogyakarta dan NTB",
    "category": "Makro",
@@ -1612,32 +1660,6 @@
    "w": 3.0,
    "why": [
     "a:berat"
-   ]
-  },
-  {
-   "id": "b2c1387c948d",
-   "title": "Risalah The Fed: Kenaikan Suku Bunga Lanjutan Dinilai Masih Perlu",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Seluruh pejabat Federal Reserve (The Fed) mendukung kenaikan suku bunga dalam rapat kebijakan moneter pada Desember. Hampir seluruh pejabat juga sepa",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T04:30:19+07:00",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPU1NwUER2WkFGczVIMmdTdUVlRDZVV2FVNmF0Ym84dlN2dnU5Wm5NNXdwQnlIbzliSGVza3JLR2FlVmRvVUJ4cWxvZlByZTlWdVhoZzlQclhLTHpXLVVpMXFlV0ZvcmtFWXhMakFpSF8tZVdaYmcxS3F0eG1GeXkzOHhKWWQ0cElWa3IybVBn?oc=5",
-     "title": "The Fed Sinyalkan Kenaikan Suku Bunga Lebih Agresif"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T06:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132024/risalah-the-fed-kenaikan-suku-bunga-lanjutan-dinilai-masih-perlu",
-     "title": "Risalah The Fed: Kenaikan Suku Bunga Lanjutan Dinilai Masih Perlu"
-    }
-   ],
-   "w": 2.95,
-   "why": [
-    "m:2"
    ]
   },
   {
@@ -1901,30 +1923,6 @@
    "why": []
   },
   {
-   "id": "e78a477b2c98",
-   "title": "Inflasi Indonesia Akhir 2026 Diramal Capai 3,2%, Harga Pangan Berpotensi Tembus 6%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T16:21:10+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZEpIUlRJQWgyUHp4a1Fud0lzVVpRZGIyVm1sbGlwU2xONDRLUDhtTUpFMmpoRXNWQURFZnlKcFB0Q3hxZjBDVGZqcm5PX3BkYjdSUEVOckl2UEs1SUlTN3ZzWjRDM0dPX1JpMkJjNXhVT2ZYcjltSlN1d19FQWdUR2MxeVlmcGFWU3RnVW9xZTRWMXRhRmFHeGdtSjVJRS1SRUVqLUlGZnVDN1dWa0dmV3I2NNIBrAFBVV95cUxOMGw2Z0ZORlZPR3IwUkNvaFpsODNueUhXYUdzcERFYk9kRFpzdlpQZGhnT2J6bThDdXpYeXVzeWVYbmdRd3g4dDFSN09Oc2RNWUpSZi1nTDFlNWtBN0gyUjBzZjl0VE5uYVo4LVMyOUw4Y0M3b2lKVnBxY2xGRkhKaDBTaG1hbkMxUTZ3RjNtMEtjd3M3aUx4ZUZ0U092aUNuM2N6dXVjemNwa0hu?oc=5",
-     "title": "Inflasi Indonesia Akhir 2026 Diramal Capai 3,2%, Harga Pangan Berpotensi Tembus 6%"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T18:14:21+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNLURfRWZUVlBlajdqalo3OEp2MG80TlZTZW5VN0ZGdTBJYzRGSjlTcm9yUjlfVC1DZUpTLUo2MUE4ckdUNEcxZl9ZOWV5d2Y0UXVIbk1oRWpNS3F2RF9nM0JpT0lsN25jc3NndFJEVjRsM0QxRlFRdmhrY2kxVUxZUGMxbWJrYWFNcnIxdks5S1lNUGlueXFZT19NZGNUWHdiNHozYkV5LW1WTk5SWHJ5d0dvbzdvTWPSAbABQVVfeXFMUFlPdmwxNGpTaFFNb0lSZTVVN2FTUmZlUFc4YmVlTnpvVjh4NUpVbWNKTGthRVpkOXU1WVhaRDVyTU50V1dzbE1XQlNUM0s1THhtaXVZRXFKYkxVSzg5SnNLZFhrYW41ekttUW1vd2hac3VDMnhfTVVxM3R0UnFPQ1VoWVA1cVJHaWZEazBhN01tTm5FdnBHd1V5SWdwVVZYbnQ4bkxxNHVpR0FZVkFQR1c?oc=5",
-     "title": "El Nino Bayangi Inflasi 2027, Harga Pangan Berpotensi Melonjak pada Kuartal I-2027"
-    }
-   ],
-   "w": 2.25,
-   "why": []
-  },
-  {
    "id": "59cf2d80a124",
    "title": "Kejar Deadline MSCI, OJK Siapkan Relaksasi Private Placement",
    "category": "Regulasi",
@@ -2059,6 +2057,30 @@
    "why": []
   },
   {
+   "id": "537c00bbdcba",
+   "title": "El Nino Ancam Produksi Beras 2027, Tekanan Bagi Inflasi Pangan",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T12:25:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORGtpWUFrTDBHWnhVbmNoOXpQLXMwRTZ3WHljUWxvVXdUSmw2RnZXRjN2QklLdllIOENRZDFaLWR0Y0ZGQV9PVjZXaVZvVXZENHdIYzBaWG1FaW5xMHBNclVIZUUycjRCeTV1TjU5V1VkVjJXMndjUHFDRTZkUlBNNy03TVBqeDhsUXFJVEJvdHVDS0V2WExXY2dQUQ?oc=5",
+     "title": "El Nino Ancam Produksi Beras 2027, Tekanan Bagi Inflasi Pangan"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T18:14:21+07:00",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNLURfRWZUVlBlajdqalo3OEp2MG80TlZTZW5VN0ZGdTBJYzRGSjlTcm9yUjlfVC1DZUpTLUo2MUE4ckdUNEcxZl9ZOWV5d2Y0UXVIbk1oRWpNS3F2RF9nM0JpT0lsN25jc3NndFJEVjRsM0QxRlFRdmhrY2kxVUxZUGMxbWJrYWFNcnIxdks5S1lNUGlueXFZT19NZGNUWHdiNHozYkV5LW1WTk5SWHJ5d0dvbzdvTWPSAbABQVVfeXFMUFlPdmwxNGpTaFFNb0lSZTVVN2FTUmZlUFc4YmVlTnpvVjh4NUpVbWNKTGthRVpkOXU1WVhaRDVyTU50V1dzbE1XQlNUM0s1THhtaXVZRXFKYkxVSzg5SnNLZFhrYW41ekttUW1vd2hac3VDMnhfTVVxM3R0UnFPQ1VoWVA1cVJHaWZEazBhN01tTm5FdnBHd1V5SWdwVVZYbnQ4bkxxNHVpR0FZVkFQR1c?oc=5",
+     "title": "El Nino Bayangi Inflasi 2027, Harga Pangan Berpotensi Melonjak pada Kuartal I-2027"
+    }
+   ],
+   "w": 1.85,
+   "why": []
+  },
+  {
    "id": "aedd53097e74",
    "title": "Perkuat Kinerja, CDIA Geber Ekspansi ke Berbagai Sektor",
    "category": "Aksi korporasi",
@@ -2121,6 +2143,24 @@
      "time": "2026-12-31T10:50:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/132047/bbm-subsidi-diusulkan-naik-usai-lebaran-pertalite-40-solar-60",
      "title": "BBM Subsidi Diusulkan Naik Usai Lebaran: Pertalite 40%, Solar 60%"
+    }
+   ],
+   "w": 1.8,
+   "why": []
+  },
+  {
+   "id": "e78a477b2c98",
+   "title": "Inflasi Indonesia Akhir 2026 Diramal Capai 3,2%, Harga Pangan Berpotensi Tembus 6%",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T16:21:10+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZEpIUlRJQWgyUHp4a1Fud0lzVVpRZGIyVm1sbGlwU2xONDRLUDhtTUpFMmpoRXNWQURFZnlKcFB0Q3hxZjBDVGZqcm5PX3BkYjdSUEVOckl2UEs1SUlTN3ZzWjRDM0dPX1JpMkJjNXhVT2ZYcjltSlN1d19FQWdUR2MxeVlmcGFWU3RnVW9xZTRWMXRhRmFHeGdtSjVJRS1SRUVqLUlGZnVDN1dWa0dmV3I2NNIBrAFBVV95cUxOMGw2Z0ZORlZPR3IwUkNvaFpsODNueUhXYUdzcERFYk9kRFpzdlpQZGhnT2J6bThDdXpYeXVzeWVYbmdRd3g4dDFSN09Oc2RNWUpSZi1nTDFlNWtBN0gyUjBzZjl0VE5uYVo4LVMyOUw4Y0M3b2lKVnBxY2xGRkhKaDBTaG1hbkMxUTZ3RjNtMEtjd3M3aUx4ZUZ0U092aUNuM2N6dXVjemNwa0hu?oc=5",
+     "title": "Inflasi Indonesia Akhir 2026 Diramal Capai 3,2%, Harga Pangan Berpotensi Tembus 6%"
     }
    ],
    "w": 1.8,
@@ -2328,24 +2368,6 @@
     }
    ],
    "w": 1.55,
-   "why": []
-  },
-  {
-   "id": "4065bd9750a8",
-   "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T08:59:17+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQV96RzBtbWc2ZkROVVo0UTI2ZDhkNktqc3VNdHhfZXNocUNlX1UtNlV0OGlib1VieGstVFM5bmtmTjdkWDFjdmdfdENOWjNuT1lId3B1RUQ4cWJpTXg0MF9FY2VIOW9CbENWRzBwbDZ6NFNGa2lJUS03QVlSY0hTRFJBaWtwWUpLN3VCZzNmbjNrUzRVX1M1U3E4WGtZd1BJdGNSRGRBTGtUajFYNEtNWWxqNzl3WU5JSVoyN2RnVjV5cEpXTERsOW5YRDc?oc=5",
-     "title": "Bahlil Sebut Aturan Top-Up Tambang Minimal 60% Instrumen Tambah Pendapatan Negara"
-    }
-   ],
-   "w": 1.5,
    "why": []
   },
   {
@@ -2603,24 +2625,6 @@
      "time": "2026-12-30T14:53:03+07:00",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaXpaUXpiem9Tb3VrZ1RiN3lTWjRtbjBicVVhaVptY1Q2NGdld0pXZ2h4ZGRvVFBQQ1FVTWlzX2FldThGcGEwVlM2Zkl0XzN3bFpOWTRWeVdMdnU0QlFLT0c1SjlmalplbVZ5MjFIQUFJMXNzLTJoU1Y3VGdCQlFLaHEyUTdXb0toVDRxdl9yOGI2cmozU2c?oc=5",
      "title": "Data BPS: Beras & Bensin Paling Sering Picu Inflasi 2026!"
-    }
-   ],
-   "w": 1.4,
-   "why": []
-  },
-  {
-   "id": "537c00bbdcba",
-   "title": "El Nino Ancam Produksi Beras 2027, Tekanan Bagi Inflasi Pangan",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T12:25:24+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORGtpWUFrTDBHWnhVbmNoOXpQLXMwRTZ3WHljUWxvVXdUSmw2RnZXRjN2QklLdllIOENRZDFaLWR0Y0ZGQV9PVjZXaVZvVXZENHdIYzBaWG1FaW5xMHBNclVIZUUycjRCeTV1TjU5V1VkVjJXMndjUHFDRTZkUlBNNy03TVBqeDhsUXFJVEJvdHVDS0V2WExXY2dQUQ?oc=5",
-     "title": "El Nino Ancam Produksi Beras 2027, Tekanan Bagi Inflasi Pangan"
     }
    ],
    "w": 1.4,
@@ -3497,26 +3501,6 @@
      "time": "2026-12-30T12:15:06+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQXVtUWlidDVWRHd0YUc0bDRUV01sQ2NneHBGN0dJVE5tZ1pORDFMVXJqZ3VlcmdqR1lVLWJWUjZ0eGlidmxnOHByajAteDZVV1JBX1gwUUF3YTZrWkg3NkFrcTFjR0VNSWllcEZXTFR1aVFtbUlPaEFCU3R4MlFZUGJMb1huSGFrOTQtT1gwaWkxVFZNeEJHNl9QdHVWQVUyeDVBbWM3UXM3a2ctU1FrMA?oc=5",
      "title": "Asuransi Ramayana (ASRM) Resmi Spin Off Unit Usaha Syariah"
-    }
-   ],
-   "w": 0.6,
-   "why": []
-  },
-  {
-   "id": "b4062bbe2ca2",
-   "title": "PT Sariguna Primatirta Tbk CLEO",
-   "category": "Kinerja",
-   "tickers": [
-    "CLEO"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T11:04:14+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wX3BsZlF5d1dIUmhZbzBRSjJQNEdXb0drenhsUXpqaWZKdTdKbjM5LVlfMWotXzJMNGJFck1pb3Aydm9tbVpCdVdQQm13SXV1Q3ktaFR0Si1XazVzd0pVR2poZFZLaWlhd1FvLU5zbVctemlNYTBRNm5R?oc=5",
-     "title": "PT Sariguna Primatirta Tbk CLEO"
     }
    ],
    "w": 0.6,
@@ -4731,6 +4715,24 @@
      "time": "2026-12-30T15:25:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTXZnNnZWdkFWMFhZbEVsQkkxVHlCUEJpY3ZDWTFKLWtSZUVjNVlhQmFGTGxKM3pxWUpGaUtzcEpUSGpCejF2LVlGcHBOSkp2TDltV1h2MFNIRUstaDI0RzhUcVloT1ZnQlZKWllVOWd4OXJNd3VMd1A5bUpla05OaVk4RGxwaHZUSDM5anFEeWl6c0p1d0xvRGw0THFQLWs1enBJWtIBqgFBVV95cUxNVnB0bTEtNGhtTGlTM0dlUEQwbkN1dlJ1UWQ4QU9IU2phMG5xTUtTOU1iT1Z0OFNjS2E2a2dlMmd1STRsNVZTV2FuM0JPTXpHV0NydWZkZmpmekhKRVZDMHJpaVR5SzBKMVVhRUpvX1ZwWjZRUTN5dHczX20xTE5JeUMwMjh4VW9UVUxzTkwwMGxCTjZWSG14THl4THdIMkZoZGM2cG4tWE1EQQ?oc=5",
      "title": "Bareskrim Tetapkan 18 Tersangka Kasus Tindak Pidana Pasar Modal"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "77994d3460b8",
+   "title": "DPR Minta Bank Himbara Perkuat Keamanan Siber Saat Libur Tahun Baru",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T15:17:37+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNM3dLM0tLNkZfMWdJeXBxaE5SMVRTWkdvMkE4NlZmTTUtdzl0REU1cTNNaFZ5MkZPT1QzZzBJVDZFRE5IMlBJSmVhWXdZUzhsM3h1SFRPY1hhMFVMakNoc3h4YUtzb1haRzl5QUMycFRycG5lS2pRZDN5LWF6eUFaa0g4Uk5oVXZKMDFJeTUzdk1tR3V4YUo0bTFaRFA0RjNWZ0xWRmZqdjIxakQ4TnBZcjZCdzI5WnBoSTgyZ1FR?oc=5",
+     "title": "DPR Minta Bank Himbara Perkuat Keamanan Siber Saat Libur Tahun Baru"
     }
    ],
    "w": 0.0,
