@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2026-12-31T12:59:52+07:00",
+ "updated": "2026-12-31T13:02:51+07:00",
  "window": {
-  "start": "2026-12-30T12:59:52+07:00",
-  "end": "2026-12-31T12:59:52+07:00",
+  "start": "2026-12-30T13:02:51+07:00",
+  "end": "2026-12-31T13:02:51+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 154
+   "items": 103,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -57,10 +60,7 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 163,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 165
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -429,47 +429,6 @@
    ]
   },
   {
-   "id": "b2d5943cea43",
-   "title": "Garuda (GIAA) Mulai Rights Issue di Rp 63 per Saham, Ini Dampaknya ke Pemegang Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "GIAA"
-   ],
-   "summary": "PT Garuda Indonesia (Persero) Tbk (GIAA) resmi memulai periode perdagangan dan pelaksanaan hak memesan efek terlebih dahulu (HMETD) III atau rights is",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T13:00:05+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN0pVbmlKTWJqcXpCdGZlai1LMkxudU85dHl6M0VFVExMNDJkdEI2MF94ZHRnRTYtWmVwVjFkNk91RTRBVS1SdzFSZWhWZTRxRndELVFPcFVTT1E0OHNHVDh6dWpqakVyZjBPaHFDYnRCbjUzMUo2ZFRkcWRaMF9FVm9EVVRrc2pKYy1TOVFhZ1dSdXFnblFRcEJrZmlIMC0zVHUwdEJ0RXlRRGMtenJ4dFJfQVJwS0li0gGwAUFVX3lxTE5JcVh3M3RsT0JxSWVDWFU5S2JIYnFwYWpqV2tMWlExOXN2MThOSkVSTzhlbVBJUE1KU1NmczBJckxCNmNndmlLa21lMENSbEhtNHRiRHdxS200TTNubmNFeHJpSG42bXUyYlNVWWdnVFo0OUtleEk1dWc3aWNjQVRDMjJuUXI5YWVScWRvMFEtWmhPdV9rQjJjZkdKWFVweTVtSGFzbkI5QWRMU0dnVHgt?oc=5",
-     "title": "Garuda (GIAA) Mulai Rights Issue di Rp 63 per Saham, Ini Dampaknya ke Pemegang Saham"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T13:51:03+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNM09NbHFwS3JyczNsS1pjZ1B0NTRJcXQ5NHBPT1RHUWwyaThLMF9Edzdtdzhfd0p1R3RaUWhOa011STdPM3RpVFV3LVhxdWhIMGpDTmhmLTRLbHVXd19Ca2E1UE8zSTZ2N2pCOE5ENDlXMEIxRGU5QVBGaEVpNWxRT2M4dlAzZDVWaW1ETGp1cm5hU0cxWlZQRWFGbE5MaFBMY3c?oc=5",
-     "title": "Rights Issue Garuda (GIAA) hingga Pengembalian Kepemilikan Mayoritas"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-30T14:40:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/131977/garuda-indonesia-mulai-rights-issue-bidik-penguatan-bisnis-2027",
-     "title": "Garuda Indonesia Mulai Rights Issue, Bidik Penguatan Bisnis 2027"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T07:45:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/garuda-indonesia-giaa-bakal-tambah-6-armada-baru-bidik-139-pesawat-laik-operasi-di-2027",
-     "title": "Garuda Indonesia (GIAA) Bakal Tambah 6 Armada Baru, Bidik 139 Pesawat Laik Operasi di 2027"
-    }
-   ],
-   "w": 7.0,
-   "why": [
-    "m:4",
-    "a:berat"
-   ]
-  },
-  {
    "id": "c7d2269d11ec",
    "title": "Rupiah Kembali Cetak Rekor Terlemah di Level Rp 18.489 per Dolar AS pada Rabu (30/12)",
    "category": "Makro",
@@ -506,6 +465,41 @@
    "why": [
     "b:rupiah",
     "m:2"
+   ]
+  },
+  {
+   "id": "c9126a1f0b5a",
+   "title": "Garuda Indonesia Mulai Rights Issue, Bidik Penguatan Bisnis 2027",
+   "category": "Aksi korporasi",
+   "tickers": [
+    "GIAA"
+   ],
+   "summary": "PT Garuda Indonesia (Persero) Tbk (GIAA) resmi memulai periode perdagangan dan pelaksanaan hak memesan efek terlebih dahulu (HMETD) III atau rights is",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-30T13:51:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNM09NbHFwS3JyczNsS1pjZ1B0NTRJcXQ5NHBPT1RHUWwyaThLMF9Edzdtdzhfd0p1R3RaUWhOa011STdPM3RpVFV3LVhxdWhIMGpDTmhmLTRLbHVXd19Ca2E1UE8zSTZ2N2pCOE5ENDlXMEIxRGU5QVBGaEVpNWxRT2M4dlAzZDVWaW1ETGp1cm5hU0cxWlZQRWFGbE5MaFBMY3c?oc=5",
+     "title": "Rights Issue Garuda (GIAA) hingga Pengembalian Kepemilikan Mayoritas"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-30T14:40:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/131977/garuda-indonesia-mulai-rights-issue-bidik-penguatan-bisnis-2027",
+     "title": "Garuda Indonesia Mulai Rights Issue, Bidik Penguatan Bisnis 2027"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T07:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/garuda-indonesia-giaa-bakal-tambah-6-armada-baru-bidik-139-pesawat-laik-operasi-di-2027",
+     "title": "Garuda Indonesia (GIAA) Bakal Tambah 6 Armada Baru, Bidik 139 Pesawat Laik Operasi di 2027"
+    }
+   ],
+   "w": 6.01,
+   "why": [
+    "m:3",
+    "a:berat"
    ]
   },
   {
@@ -814,15 +808,9 @@
      "time": "2026-12-30T17:47:59+07:00",
      "url": "https://www.cnbcindonesia.com/market/20261230170401-18-798523/potret-tumpukan-uang-kasus-manipulasi-saham-dssa-minna-padi-am",
      "title": "Potret Tumpukan Uang Kasus Manipulasi Saham DSSA dan Minna Padi AM"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T10:10:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132043/daftar-18-tersangka-kasus-manipulasi-saham-dssa-3-masih-dpo",
-     "title": "Daftar 18 Tersangka Kasus Manipulasi Saham DSSA, 3 Masih DPO"
     }
    ],
-   "w": 4.73,
+   "w": 4.65,
    "why": [
     "m:3"
    ]
@@ -1105,40 +1093,6 @@
    ]
   },
   {
-   "id": "e02d213e3579",
-   "title": "21 Orang Ditetapkan Tersangka Kasus Penipuan Reksa Dana MPAM dan Manipulasi Saham DSSA",
-   "category": "Regulasi",
-   "tickers": [
-    "DSSA"
-   ],
-   "summary": "21 Orang Ditetapkan Tersangka Kasus Penipuan Reksa Dana MPAM dan Manipulasi Saham DSSA. (Foto iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-30T19:58:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxON2laVE9FclplTm1fejI4WUhYaFo2MlZjdWNDRThqeld1cmREQVlfTkJjMnpjaC1rMko2a09sOGNEaE5DTy1pWEptd09YZzEzd1dLblBjZFBVeWdFdmxOQ1JPalJtYUFWcHFWaDJBMFpNakthdVZlVkFaenBYTXVkOWM3bUJsSXItcTVZN3hxaWpZeFZYQ0JtZ18wRGZtOERrT0poRGZZNnRkSDdLbjJueExZeHpkcVV5?oc=5",
-     "title": "Kasus Saham DSSA, Bareskrim Ungkap Hasil Penyidikan dan 18 Tersangka"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T08:25:16+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231075046-17-798606/kronologi-terbongkarnya-kasus-dssa-dan-mpam-hingga-penetapan-tersangka",
-     "title": "Kronologi Terbongkarnya Kasus DSSA dan MPAM hingga Penetapan Tersangka"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T09:52:00+07:00",
-     "url": "https://www.idxchannel.com/news/21-orang-ditetapkan-tersangka-kasus-penipuan-reksa-dana-mpam-dan-manipulasi-saham-dssa",
-     "title": "21 Orang Ditetapkan Tersangka Kasus Penipuan Reksa Dana MPAM dan Manipulasi Saham DSSA"
-    }
-   ],
-   "w": 4.01,
-   "why": [
-    "m:3"
-   ]
-  },
-  {
    "id": "1ebb719f82d6",
    "title": "Pemerintah Resmi Alihkan Pengadilan Pajak ke MA",
    "category": "Regulasi",
@@ -1213,6 +1167,46 @@
    "w": 3.55,
    "why": [
     "m:2"
+   ]
+  },
+  {
+   "id": "e02d213e3579",
+   "title": "Daftar 18 Tersangka Kasus Manipulasi Saham DSSA, 3 Masih DPO",
+   "category": "Regulasi",
+   "tickers": [
+    "DSSA"
+   ],
+   "summary": "Bareskrim Polri menetapkan 18 orang tersangka dalam perkara dugaan manipulasi pasar dan perdagangan efek saham PT Dian Swastatika Sentosa Tbk (DSSA).",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-30T19:58:57+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxON2laVE9FclplTm1fejI4WUhYaFo2MlZjdWNDRThqeld1cmREQVlfTkJjMnpjaC1rMko2a09sOGNEaE5DTy1pWEptd09YZzEzd1dLblBjZFBVeWdFdmxOQ1JPalJtYUFWcHFWaDJBMFpNakthdVZlVkFaenBYTXVkOWM3bUJsSXItcTVZN3hxaWpZeFZYQ0JtZ18wRGZtOERrT0poRGZZNnRkSDdLbjJueExZeHpkcVV5?oc=5",
+     "title": "Kasus Saham DSSA, Bareskrim Ungkap Hasil Penyidikan dan 18 Tersangka"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T08:25:16+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231075046-17-798606/kronologi-terbongkarnya-kasus-dssa-dan-mpam-hingga-penetapan-tersangka",
+     "title": "Kronologi Terbongkarnya Kasus DSSA dan MPAM hingga Penetapan Tersangka"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T09:52:00+07:00",
+     "url": "https://www.idxchannel.com/news/21-orang-ditetapkan-tersangka-kasus-penipuan-reksa-dana-mpam-dan-manipulasi-saham-dssa",
+     "title": "21 Orang Ditetapkan Tersangka Kasus Penipuan Reksa Dana MPAM dan Manipulasi Saham DSSA"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2026-12-31T10:10:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132043/daftar-18-tersangka-kasus-manipulasi-saham-dssa-3-masih-dpo",
+     "title": "Daftar 18 Tersangka Kasus Manipulasi Saham DSSA, 3 Masih DPO"
+    }
+   ],
+   "w": 3.5,
+   "why": [
+    "m:4"
    ]
   },
   {
@@ -2199,28 +2193,6 @@
    ]
   },
   {
-   "id": "d2a47e772c7f",
-   "title": "Genggaman Asing di Saham BBCA Kian Erat",
-   "category": "Kinerja",
-   "tickers": [
-    "BBCA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-30T13:00:18+07:00",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE83NEZ2MXA3ck0tLTlFREE3Q05TNF9zZV9rWUh1TmZUQUZUZkRhVFJncnpXNGtxTzlucUpCeDlmMTlKZ2dwMFlvMzdoakx6VGJoRGstZ3c5bjhOWThkX1AtLUtHSlJ4WUs2eHgwSV9YWTE0NE5HdEQ3X3VPNTNOUQ?oc=5",
-     "title": "Genggaman Asing di Saham BBCA Kian Erat"
-    }
-   ],
-   "w": 1.7,
-   "why": [
-    "u:besar"
-   ]
-  },
-  {
    "id": "03d918d429e6",
    "title": "PGN Jaga Keandalan Pasokan Gas untuk 226.823 Pelanggan Jawa Barat Selama Nataru",
    "category": "Kinerja",
@@ -2477,26 +2449,6 @@
      "time": "2026-12-30T15:02:08+07:00",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPbFNkUzNPdEMxZTZxaU05ZGpiOEM2Mm1mNVl6MjZUWW0xalpVQThjdUtkX0pOYnBpYnotQ1ZCcTNWbHJQZDFlTFlPc2ZSQ3B5WWZMRFJrU2JuWDVRWU1PeU51cjlTVXREc1ZsNUhzOFZpb1lub0szNkdWYkZZTE83bHJyV0ZfbXhnVjkwUkpPYldTZzZ2TkZFdVk1Tm4yOXRi?oc=5",
      "title": "Investor Ritel Domestik Kuasai 50,7% Transaksi Harian BEI pada 2026"
-    }
-   ],
-   "w": 1.5,
-   "why": []
-  },
-  {
-   "id": "81b48f3746a5",
-   "title": "GADAIKU Kantongi Izin Nasional, HRTA Percepat Ekspansi Gadai Emas di 2027",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "HRTA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-30T13:00:06+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2EzZjJYZlhDRDRXLUJfWVoydjN5YUI5dWFlWXdRRXdFSlFmODlmMTI1WWVfTU5tUUdjeWc1YW1xOXlSUnVFRkhMRXRYQm9FcjAzSFhieFpVS2VkSUFlWlRRcURhcE50VnFjRWxUYlNfM2xyVE92MkstQVdCd2QyVHlIUVdORU9WU1cySi1JY0lvYS1TNlgzR25uWDRreEVDb0laMHhDWFFSUQ?oc=5",
-     "title": "GADAIKU Kantongi Izin Nasional, HRTA Percepat Ekspansi Gadai Emas di 2027"
     }
    ],
    "w": 1.5,
@@ -4737,6 +4689,42 @@
      "time": "2026-12-30T18:29:13+07:00",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWFVHTVU3M3RsSDZ3R1dfY3RjZFQ2MlV1N09DdFZ2UXBaVUVBeTd0ZEhHZHQ4NDRzS0ZTTHhzdXk1LWducmZGTGQ3SFhqdEt4b1lpV0Zjc0N0Y3UyRWUyMnpqTWw2ZUxELUt1VlU4WW0xUmdGUWwyRE0tV1MwN09WSTd0Y2JyeE5mdVRaOXg3UFQ5R1duY3V3eXlqb0MxV0dDTjhwY1E5dWJYSmJON3FMSjhR0gGrAUFVX3lxTFAwUXBNTjNpblpnQkx3b2pwN2FMTGJVc19uVVFkb2F0Nmt3bUJWb3JMYWdxVW53T1oyaTkycXRvYWt0LS1NQ2dJalZJWl9nNzRTckdicFpBYjlfUUI0a1N0cmpPSlc4bWtfdVMzQ2VIM1k2VHU2Wm1kQktnaldGNlk5SlZzeVpiTWZGSHMyb3hta1J1RVdmUGdEVU8tamFvZUQzTjRVTFJPTTR6Yw?oc=5",
      "title": "Airlangga Tegaskan Chip Nvidia di Indonesia Bukan untuk Dijual ke Negara Lain"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "e13a8617a13c",
+   "title": "Perbaiki Kualitas Aset, Begini Strategi KB Bank",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T16:55:02+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdmdGX0hPVDZEYXdfcTZSWWNvbjNjOC03UEp0LWZlQlJ3MFQxQ3VJdF8wUldYc2RPYVJsaGFGZDVoMk5OQ1FQcDZzcDN1SGdfcTlETDN1YmxMNEcxSWN4OTVnSVZxTVlZTkM2X0tjMzF5SDNUVWlMUDkzXzRDYjh2NnBSN1F4VlVk0gGCAUFVX3lxTE1zNjdmdDQ2V0NsczlKUGtYS1Z6R3dQYUF5YUJlYlRzVlNyUVJsZ0t4ZDg5b0x6Q3pJclVlZEU0V0h0X2c1WTdCZlNwZGpvb2twaHI4My1xVmN6UWhmcWQ4dmk5TnpmOXVEY29NeUNmNFhZZm1QaktQa185S2o5Q2N1UHc?oc=5",
+     "title": "Perbaiki Kualitas Aset, Begini Strategi KB Bank"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "99f637afd391",
+   "title": "NPL Perbankan Diprediksi Naik pada 2027, Sejumlah Bank Masih Punya Kredit Macet",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-30T16:12:03+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNN2p0bnMzNEpzVXk5b2U0MzBRSEdHS1diVDBiUnFKUVVta21qQXlmZF9jaHI5N2tfYWRBZU56Qk13RDl5eTJTZU1rRnpaRjM5WHV1YWE3MUlVeWV2cHRrcHMwVF9mYWgtUDlTZndlWkNQY0FrXy1JbFU2U21FR2RFVjFEU2pzRFlTeVlFV1haUGI5MFhScFl1ZFdJdlB2cU54VWVhcGpNOEpVd1ZaeGtVbWo3SdIBrAFBVV95cUxQZHlIb3pIUkpwWGZqcEgxSWU3SXZveE9yOGYyU0NGX2FmYXBETUFoUFFTU2xQbmZmOXhfN1lpeGppODRkUjdUV0dYRjZ5blBXd3JuRGVnUkZpZEVmcExUaXpPbS1TYmJsMzFlc1VaTnVMcGx6UkoyQ1l6QVpFU1RKTUxkdmZiUFdlNjlsRkxwVnd4UVV2b3BRb3Mtb09vTmxlaHVURE1jS3NpNEFF?oc=5",
+     "title": "NPL Perbankan Diprediksi Naik pada 2027, Sejumlah Bank Masih Punya Kredit Macet"
     }
    ],
    "w": 0.0,
