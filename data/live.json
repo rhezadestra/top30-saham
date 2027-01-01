@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T12:58:26+07:00",
+ "updated": "2027-01-01T13:01:25+07:00",
  "window": {
-  "start": "2026-12-31T12:58:26+07:00",
-  "end": "2027-01-01T12:58:26+07:00",
+  "start": "2026-12-31T13:01:25+07:00",
+  "end": "2027-01-01T13:01:25+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 72
+   "items": 20,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +58,21 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 77
+   "items": 31,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 118
+   "items": 92,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 96
+   "items": 97
   },
   "Mikirduit": {
    "via": "rss",
@@ -1225,6 +1236,24 @@
    "why": [
     "m:2"
    ]
+  },
+  {
+   "id": "f64a928c4bcc",
+   "title": "Tekanan Likuiditas Jadi Sorotan, OJK Dorong Penguatan Fundamental Bisnis BPR/BPRS di 2027",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Tekanan Likuiditas Jadi Sorotan, OJK Dorong Penguatan Fundamental Bisnis BPR/BPRS di 2027. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2027-01-01T12:59:00+07:00",
+     "url": "https://www.idxchannel.com/banking/tekanan-likuiditas-jadi-sorotan-ojk-dorong-penguatan-fundamental-bisnis-bprbprs-di-2027",
+     "title": "Tekanan Likuiditas Jadi Sorotan, OJK Dorong Penguatan Fundamental Bisnis BPR/BPRS di 2027"
+    }
+   ],
+   "w": 1.1,
+   "why": []
   },
   {
    "id": "55abf47c5d66",
