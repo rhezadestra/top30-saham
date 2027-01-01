@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T08:00:50+07:00",
+ "updated": "2027-01-01T08:03:49+07:00",
  "window": {
-  "start": "2026-12-31T08:00:50+07:00",
-  "end": "2027-01-01T08:00:50+07:00",
+  "start": "2026-12-31T08:03:49+07:00",
+  "end": "2027-01-01T08:03:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,25 +41,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 86,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 96
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 45
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 41,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 86,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 97
   },
   "Investor.id": {
    "via": "google",
@@ -395,6 +392,38 @@
     }
    ],
    "w": 4.86,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
+   "id": "20fa092e9174",
+   "title": "Wall Street Bergejolak Sepanjang 2026, S&P 500 Catatkan Kenaikan 6 Persen",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Saham-saham AS menutup tahun dengan kinerja terburuk pada hari perdagangan terakhir dalam lebih dari satu dekade.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Kontan",
+     "time": "2026-12-31T21:53:23+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObFVwUVFjcnUxLVl5MG5OYmx6VzJEbHhOa3RUektLT210dmlIMHNaLU9WNmU1Ry04Y2V0TTdtU2g4UmR4ZWZRVHBWZGExNFBYMzA2SVFkVlk0UzF2bC1jWEVzMjNoNlg5bTc0RVZqaHo2WnFOMi1PVUl0amE5TEhRcWd4aU1zMlRTR19VNjZzQ01BNURiYk54QzBYN1ZKbEV0Q3VkaXF6VFJ0Zi1yc2h2WUZ30gGqAUFVX3lxTFBjbEI3anJYWUxBUFVtcWJ6STVWUkZ4amlqbFhPdXZ3WlpmRms1dFZzZnZrdTB4RWQtdHAyQ1pkOEQ1STFLX1poTE5ScjdmUGk3RnotOEhZbzNKai15cHU3ZU5uanpad0hvMzF0NGpVUTBScWVpWEs1eVI2TEJqeV9tQWNxMmctVWZPRmZ6dWF2TVhtWGkyMzBNSkhQX0VqcVlBQjE0dUJXUG9R?oc=5",
+     "title": "Indeks Wall Street Melemah di Perdagangan Akhir 2026, Terbebani Masa Depan AI"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-01T07:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132107/wall-street-tutup-tahun-dengan-perdagangan-terburuk-sejak-2015",
+     "title": "Wall Street Tutup Tahun dengan Perdagangan Terburuk Sejak 2015"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2027-01-01T07:37:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUmdmNWwzbGp4QVdVQ3dHeC1fb0hYbHpOcnNsdEJUSE5WRGNJS1FEZTJON2FzWkNmSkRKZ0J3MndVU2dSM3llQ0dBQW05a1NoeHJWUjJQMFE1dWw5b3dwajRTMzhmeWw1QmN3NVpKZHFzNkVvdG9UZVEtakwtdzQtRzZNdGhJZ1NWOUF6WFFfQUpaNEFESjFDWXZ3Q216ZURHRzlTQ0cyWGFlNnVid3dz0gG0AUFVX3lxTE9MNTdIQ01GR3FaRkZ4aU1PRmxMNm40amtWdzgyUmpvLXhUUGFVSHNpM1Jyc083dWxRUFhTOGw1ZklENHdCNFNTWXdDS2ZvTGRkRUJ4NndxVUdWRTluQ2paNld4ektFaFh2OFNyVzBBZ2ZQTkJpU2tUd3R2ZW9WWTdzbWh3T2llOEROa3o3M0RxZmZjd3V6d2F6bFc1bDktV1ZPWjVUZ1pYOHBDRHhsWnFhUGhzMA?oc=5",
+     "title": "Wall Street Bergejolak Sepanjang 2026, S&P 500 Catatkan Kenaikan 6 Persen"
+    }
+   ],
+   "w": 4.71,
    "why": [
     "m:3"
    ]
@@ -881,54 +910,6 @@
    "w": 3.0,
    "why": [
     "a:berat"
-   ]
-  },
-  {
-   "id": "8e68b1df3686",
-   "title": "WIKA Divestasi Bisnis Hotel, Raih Dana Rp1,2 Triliun",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "WIKA"
-   ],
-   "summary": "PT Wijaya Karya (Persero) Tbk (WIKA) melakukan divestasi bisnis perhotelan dalam rangka restrukturisasi sekaligus konsolidasi bisnis. (Foto: IMG)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T08:02:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/wika-divestasi-bisnis-hotel-raih-dana-rp12-triliun",
-     "title": "WIKA Divestasi Bisnis Hotel, Raih Dana Rp1,2 Triliun"
-    }
-   ],
-   "w": 3.0,
-   "why": [
-    "a:berat"
-   ]
-  },
-  {
-   "id": "20fa092e9174",
-   "title": "Wall Street Tutup Tahun dengan Perdagangan Terburuk Sejak 2015",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Saham-saham AS menutup tahun dengan kinerja terburuk pada hari perdagangan terakhir dalam lebih dari satu dekade.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T21:53:23+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObFVwUVFjcnUxLVl5MG5OYmx6VzJEbHhOa3RUektLT210dmlIMHNaLU9WNmU1Ry04Y2V0TTdtU2g4UmR4ZWZRVHBWZGExNFBYMzA2SVFkVlk0UzF2bC1jWEVzMjNoNlg5bTc0RVZqaHo2WnFOMi1PVUl0amE5TEhRcWd4aU1zMlRTR19VNjZzQ01BNURiYk54QzBYN1ZKbEV0Q3VkaXF6VFJ0Zi1yc2h2WUZ30gGqAUFVX3lxTFBjbEI3anJYWUxBUFVtcWJ6STVWUkZ4amlqbFhPdXZ3WlpmRms1dFZzZnZrdTB4RWQtdHAyQ1pkOEQ1STFLX1poTE5ScjdmUGk3RnotOEhZbzNKai15cHU3ZU5uanpad0hvMzF0NGpVUTBScWVpWEs1eVI2TEJqeV9tQWNxMmctVWZPRmZ6dWF2TVhtWGkyMzBNSkhQX0VqcVlBQjE0dUJXUG9R?oc=5",
-     "title": "Indeks Wall Street Melemah di Perdagangan Akhir 2026, Terbebani Masa Depan AI"
-    },
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2027-01-01T07:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132107/wall-street-tutup-tahun-dengan-perdagangan-terburuk-sejak-2015",
-     "title": "Wall Street Tutup Tahun dengan Perdagangan Terburuk Sejak 2015"
-    }
-   ],
-   "w": 2.95,
-   "why": [
-    "m:2"
    ]
   },
   {
@@ -2097,26 +2078,6 @@
    "why": []
   },
   {
-   "id": "2e3d62e3bc5d",
-   "title": "Perkuat Kinerja, CDIA Geber Ekspansi ke Berbagai Sektor",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "CDIA"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T08:03:40+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNancyV2JVQ05mLVN4eXVwZmRRODZTSG9laWV5ZW81RGhwNERuTDRFdVdfcTd0OHV0am9ib2k2U3pHOGRJVkUxVlRrT3NPY042NDBXM3pheUtBbzBpaVRWX1Z3X0FKZURFdTVWejR2aEowMmhCWlgxbVdCRXZKNjdabVdZT3p0S0lFa3J6anRDRndYZw?oc=5",
-     "title": "Perkuat Kinerja, CDIA Geber Ekspansi ke Berbagai Sektor"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
    "id": "fc8c2e8caa67",
    "title": "SMDR Menangkap Peluang Terminal Peti Kemas Raksasa RI",
    "category": "Kinerja",
@@ -2879,24 +2840,6 @@
      "time": "2026-12-31T08:29:11+07:00",
      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBMM3hyVHlBOEpyT0RsRGh3VnV2MzVVZzZFUG4tQVlhYmlYODBvRWJ6c0pzVTVOQ0NGUllYb0hoNjE0QmMtSmFGNFF5NUNmN0t4eF9VRzNuMU00RF9qM0wzc1JrN0lGcE5HX2ZQdmZFS3JsT3M?oc=5",
      "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "dcfe4407cb92",
-   "title": "Saham Danantara Terseret Gejolak Pasar",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T08:01:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbWtkd0M4ODFRel9pbkFUSWJ5Z2VjRTk0SjBrcWRFazBndUtRZnlqYlo0Yi1rVUl2emNsSDloSm9NV2o0MW1jdjZuQWxxQjdKdll2ZzFybktXbk1IZE4yeVI2ODhGUnQzcTRDRm8zdFdkcU9taDNVekdKYXRHX0ZKeW5qTGVBNUtpYjdsaFdQbE56cmhyZTloVQ?oc=5",
-     "title": "Saham Danantara Terseret Gejolak Pasar"
     }
    ],
    "w": 0.3,
