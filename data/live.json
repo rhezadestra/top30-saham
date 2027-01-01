@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T12:28:25+07:00",
+ "updated": "2027-01-01T12:31:25+07:00",
  "window": {
-  "start": "2026-12-31T12:28:25+07:00",
-  "end": "2027-01-01T12:28:25+07:00",
+  "start": "2026-12-31T12:31:25+07:00",
+  "end": "2027-01-01T12:31:25+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 73
+   "items": 72
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 81
+   "items": 70,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 116
+   "items": 112
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 95
+   "items": 96
   },
   "Mikirduit": {
    "via": "rss",
@@ -213,6 +216,44 @@
  },
  "topics": [
   {
+   "id": "e743cdc79d72",
+   "title": "OJK Sanksi 17 Nama dari 5 Sekuritas, Denda Rp20,88 M",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Otoritas Jasa Keuangan (OJK) menjatuhkan sanksi administrasi kepada 17 individu termasuk sejumlah direktur utama dari lima perusahaan sekuritas.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T18:52:50+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231184759-17-798941/ojk-denda-5-sekuritas-rp208-miliar-direksi-sales-ikut-kena-sanksi",
+     "title": "OJK Denda 5 Sekuritas Rp20,8 Miliar, Direksi-Sales Ikut Kena Sanksi"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T21:26:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-denda-lima-sekuritas-rp2088-miliar-17-orang-turut-kena-sanksi",
+     "title": "OJK Denda Lima Sekuritas Rp20,88 Miliar, 17 Orang Turut Kena Sanksi"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T21:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR1J3QXZBTThIeHZvR3RqYWhrWUNHRUU4YXlUZTR0Qml5ZDZVUmRqMl81YmN4ZXdwQ3A3TENHeklaLTNWTkVhSEpwUEM4WVl4UWJTT2hKVVNuMDh6ZENVWmtKVXJxb05XMzNpbm9fQjFfT1JyRFVFelJTVEtuS2d2eTNnWDU5NDFhODNnMmtFNFBjTU5tcE1FUzQ0Z0VHbUx3Tno5YTl2alpoSDFDWXc?oc=5",
+     "title": "OJK Sanksi 5 Perusahaan Sekuritas, Total Denda Rp20,88 Miliar"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-01T12:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132116/ojk-sanksi-17-nama-dari-5-sekuritas-denda-rp20-88-m",
+     "title": "OJK Sanksi 17 Nama dari 5 Sekuritas, Denda Rp20,88 M"
+    }
+   ],
+   "w": 5.4,
+   "why": [
+    "m:4"
+   ]
+  },
+  {
    "id": "42a07e52dc78",
    "title": "Usai IHSG Anjlok 40% di 2026, Investor Disarankan Selektif Akumulasi Saham di 2027",
    "category": "Makro",
@@ -250,38 +291,6 @@
    "w": 5.0,
    "why": [
     "b:rupiah"
-   ]
-  },
-  {
-   "id": "e743cdc79d72",
-   "title": "OJK Denda Lima Sekuritas Rp20,88 Miliar, 17 Orang Turut Kena Sanksi",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK Denda Lima Sekuritas Rp20,88 Miliar, 17 Orang Turut Kena Sanksi (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T18:52:50+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231184759-17-798941/ojk-denda-5-sekuritas-rp208-miliar-direksi-sales-ikut-kena-sanksi",
-     "title": "OJK Denda 5 Sekuritas Rp20,8 Miliar, Direksi-Sales Ikut Kena Sanksi"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T21:26:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-denda-lima-sekuritas-rp2088-miliar-17-orang-turut-kena-sanksi",
-     "title": "OJK Denda Lima Sekuritas Rp20,88 Miliar, 17 Orang Turut Kena Sanksi"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T21:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR1J3QXZBTThIeHZvR3RqYWhrWUNHRUU4YXlUZTR0Qml5ZDZVUmRqMl81YmN4ZXdwQ3A3TENHeklaLTNWTkVhSEpwUEM4WVl4UWJTT2hKVVNuMDh6ZENVWmtKVXJxb05XMzNpbm9fQjFfT1JyRFVFelJTVEtuS2d2eTNnWDU5NDFhODNnMmtFNFBjTU5tcE1FUzQ0Z0VHbUx3Tno5YTl2alpoSDFDWXc?oc=5",
-     "title": "OJK Sanksi 5 Perusahaan Sekuritas, Total Denda Rp20,88 Miliar"
-    }
-   ],
-   "w": 4.41,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -482,19 +491,13 @@
    ]
   },
   {
-   "id": "5e617aae6112",
+   "id": "704d81775684",
    "title": "Trump Sebut Tak Ada Rencana Mendesak untuk Serang Iran",
    "category": "Global",
    "tickers": [],
    "summary": "Trump mengatakan bahwa belum ada rencana serangan baru AS terhadap Iran dalam waktu dekat.",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T12:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132060/trump-disebut-sedang-kaji-serangan-militer-besar-baru-ke-iran",
-     "title": "Trump Disebut Sedang Kaji Serangan Militer Besar Baru ke Iran"
-    },
     {
      "media": "Bloomberg Technoz",
      "time": "2027-01-01T09:00:00+07:00",
@@ -508,7 +511,7 @@
      "title": "Trump Sebut Tak Ada Rencana Mendesak untuk Serang Iran"
     }
    ],
-   "w": 2.91,
+   "w": 2.65,
    "why": [
     "b:perang"
    ]
