@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T04:55:33+07:00",
+ "updated": "2027-01-02T05:01:33+07:00",
  "window": {
-  "start": "2027-01-01T04:55:33+07:00",
-  "end": "2027-01-02T04:55:33+07:00",
+  "start": "2027-01-01T05:01:33+07:00",
+  "end": "2027-01-02T05:01:33+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 46
+   "items": 38,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +56,21 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 51
+   "items": 44,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 67
+   "items": 50,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 44
+   "items": 43
   },
   "Mikirduit": {
    "via": "rss",
@@ -1078,6 +1087,26 @@
     }
    ],
    "w": 0.7,
+   "why": []
+  },
+  {
+   "id": "adaa9cb3747d",
+   "title": "Gebrakan Emiten Hermanto Tanoko (HELI) hingga Grup Djarum Cuan Besar",
+   "category": "Kinerja",
+   "tickers": [
+    "HELI"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2027-01-02T05:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTTZxU2Z1WFJWWVk3cEQ2amIzc1JHOWtrYk5GXzNrdmFCbzJpeHlTRzlfVmpSRlVrcTRXaFZwYkhwM2NIMXZ5ZzFjZHlwWUxWbV83U3BUM0lSR0RSaXlIQmFJeEZLeldsc255TmpicDh3RXVtdGRlRWlDc2pyQ18wZXl0a0dXYzZhN1NCdjNIRFR3OHFtRVRVUVUyNTdQYnpLbEE?oc=5",
+     "title": "Gebrakan Emiten Hermanto Tanoko (HELI) hingga Grup Djarum Cuan Besar"
+    }
+   ],
+   "w": 0.6,
    "why": []
   },
   {
