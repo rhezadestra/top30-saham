@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T15:37:00+07:00",
+ "updated": "2027-01-01T15:39:59+07:00",
  "window": {
-  "start": "2026-12-31T15:37:00+07:00",
-  "end": "2027-01-01T15:37:00+07:00",
+  "start": "2026-12-31T15:39:59+07:00",
+  "end": "2027-01-01T15:39:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -40,10 +40,9 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": null,
-   "items": 0,
+   "via": "google",
+   "items": 10,
    "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
     "google: HTTPError HTTP Error 503: Service Unavailable",
     "google: HTTPError HTTP Error 503: Service Unavailable",
     "google: HTTPError HTTP Error 503: Service Unavailable"
@@ -58,22 +57,12 @@
    "items": 10
   },
   "Bisnis": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 66
   },
   "Investor.id": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 118
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -532,6 +521,34 @@
    ]
   },
   {
+   "id": "bc16521b67e8",
+   "title": "Bukit Asam (PTBA) Ekspor 58.000 Ton Batu Bara ke Bangladesh, Jadi Pelopor Implementasi NADI",
+   "category": "Kinerja",
+   "tickers": [
+    "PTBA"
+   ],
+   "summary": "DSI Perdana Awasi Ekspor Batu Bara: 58 Ribu Metrik Ton Milik PTBA Dikirim ke Bangladesh. (Foto: iNews Media Group)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2027-01-01T13:30:00+07:00",
+     "url": "https://www.idxchannel.com/economics/dsi-perdana-awasi-ekspor-batu-bara-58-ribu-metrik-ton-milik-ptba-dikirim-ke-bangladesh",
+     "title": "DSI Perdana Awasi Ekspor Batu Bara: 58 Ribu Metrik Ton Milik PTBA Dikirim ke Bangladesh"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2027-01-01T14:51:13+07:00",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPd19yR0gtVUpTNW5RR3I1RW5hX1RrTy1uOFhlNkNLYzgtdldLaTJwdkRhRGdEWHo0VWs1SExQaVpUcl9xSm1PNTdPeUFBVGdNTk8tZDd5MkIxX0lNTmN4VlBickZCem4zMmpnWWJoSFkzdkk3cS1zVjczUnZ3Z0t6Qm1hUE51Q0NtSjFrVFZ3S0FCMmVMd2pBOVFXOS1rUEN4RGN0TmJwdG45YXBKWjhxaVBWMThiWGlpNDVfVFU2OFNLTDB6Wm9ET3FNVkxmWXFIVm94bWNR?oc=5",
+     "title": "Bukit Asam (PTBA) Ekspor 58.000 Ton Batu Bara ke Bangladesh, Jadi Pelopor Implementasi NADI"
+    }
+   ],
+   "w": 2.65,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
    "id": "704d81775684",
    "title": "Trump Sebut Tak Ada Rencana Mendesak untuk Serang Iran",
    "category": "Global",
@@ -687,26 +704,6 @@
    "why": [
     "m:2"
    ]
-  },
-  {
-   "id": "4be113671e8b",
-   "title": "Realisasi Buyback Indofood Sukses Makmur (INDF) Sudah Mencapai 2,16 Juta Saham",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "INDF"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T15:39:12+07:00",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUmZmSTNyM1E1M2dBS2F4ZGRyeG1zZEQyLVpNUGY5VDE3Y1VaZXotdFlDUW9XMXE1TnF0RTNGM1VCX2JHeGFELWRYOVVKYTVJUkkzU3Q1OFNzek4zellUUDFCZXA2cFdScHBzN0owSjFudG1tOUVIeUJHRWdpMHI3aXBtWmJBR1pHN2dqV2ZTS1BOdUhaaU5JQy0tempReEZ6STdDb3IzUmJHdlY3aENTUNIBqAFBVV95cUxOc1Ryb0dkaTU1R2JUTUtINUR2Y2poUmpXMm02ejRnbkRvME5xN1UzcVdJR0x1cUEtTDYzblNvZFVRLXdQNGlQVFRHV00xcVR0bzY5U0pMNmRza1BhNGdOOExNak5DdFpfdVpfVGR6dTBtcWFURXBoRXpmbmhZT2YzRkVja0ZWX3dRTmpvalBRUHZXalhoU1ZQSXBMNG1mMU5ZNFBCVkFEamo?oc=5",
-     "title": "Realisasi Buyback Indofood Sukses Makmur (INDF) Sudah Mencapai 2,16 Juta Saham"
-    }
-   ],
-   "w": 2.0,
-   "why": []
   },
   {
    "id": "9a8763f90a00",
@@ -1076,26 +1073,6 @@
     }
    ],
    "w": 1.4,
-   "why": []
-  },
-  {
-   "id": "bc16521b67e8",
-   "title": "DSI Perdana Awasi Ekspor Batu Bara: 58 Ribu Metrik Ton Milik PTBA Dikirim ke Bangladesh",
-   "category": "Kinerja",
-   "tickers": [
-    "PTBA"
-   ],
-   "summary": "DSI Perdana Awasi Ekspor Batu Bara: 58 Ribu Metrik Ton Milik PTBA Dikirim ke Bangladesh. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2027-01-01T13:30:00+07:00",
-     "url": "https://www.idxchannel.com/economics/dsi-perdana-awasi-ekspor-batu-bara-58-ribu-metrik-ton-milik-ptba-dikirim-ke-bangladesh",
-     "title": "DSI Perdana Awasi Ekspor Batu Bara: 58 Ribu Metrik Ton Milik PTBA Dikirim ke Bangladesh"
-    }
-   ],
-   "w": 1.1,
    "why": []
   },
   {
@@ -1839,6 +1816,24 @@
    "why": []
   },
   {
+   "id": "6c5827659137",
+   "title": "Konsumsi Rumah Tangga Tumbuh 5,21% pada Kuartal I–III 2026, Tertinggi dalam 4 Tahun",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2027-01-01T15:16:24+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONFN1bDFTVE0xNEJyLWNwdEhyc1o5RmhMM0ZnYm1JNWJXaFVHUEhMV3Iwb3VvbG9jd3dDbmJnY1NOcS0wWkF4Y3ZLNkdGUzdVU3MySnhLZGhBTmNLa2Y1Uk1FaXF3VlRIWFNYZmdOQXdJQk5NMW1OTzFJdnh3RDB3dHctSWhrZU5kS09NY2thaHVxeFhzQXlnSUVaN0R6cFM3TnBBSHgxaTlKeXVlV1pCZUZvd0VZSndtN2xDT3JGZU1yRS0wSTNqYUJ3cw?oc=5",
+     "title": "Konsumsi Rumah Tangga Tumbuh 5,21% pada Kuartal I–III 2026, Tertinggi dalam 4 Tahun"
+    }
+   ],
+   "w": 0.2,
+   "why": []
+  },
+  {
    "id": "1be726b27e50",
    "title": "Asing Kabur Rp 103,94 Triliun di 2026, Kapan Bursa Indonesia Kembali Menarik?",
    "category": "Industri",
@@ -2235,6 +2230,24 @@
      "time": "2027-01-01T03:00:40+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaWdtaV9JZ0pDbjRTWEs3ZUhDeHVVOERJanZNdDYwWmoyanZSMkxLUUdaQkM4YWY0Z2ZYcnI0d0V5eU5zVnFFbm1YNmlKWVFSSjJEeW1nbmxyRTJyUXRUT2tUWHV4cW1HZm5sQnpXLXhqVzVYX3ZLYUgzUnpQZHhNSTlWRHNvdGo3WHkxVHh2WXBrc0RKUWFyNzBFTGFKb0dsRldzdnplS2w5cy0zRmlzdTU4cmo?oc=5",
      "title": "Asing Rajin Borong Saham Emiten Pertambang Sepanjang 2026, Ini Prospeknya di 2027"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "daed9a47f94a",
+   "title": "Investor Market Today (31 Desember 2026)",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2027-01-01T02:52:30+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTmRoY1VkbVIwbmNUWko4eTNSZzJyNUJqRnEtRmR6NlhRbXZuSUQzc2FlLTFHQkFmNHc4RWtrNGZSMWh4LXhPS2dYRnY4NURaMzk5ZEVmUjBobklidUZjTFhjT3Y0Z2NTRHBYcmFETEt2akp6RXRuZ1kzT2NDUEV2X1lR?oc=5",
+     "title": "Investor Market Today (31 Desember 2026)"
     }
    ],
    "w": 0.0,
