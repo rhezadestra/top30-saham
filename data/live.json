@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T10:28:48+07:00",
+ "updated": "2027-01-01T10:31:48+07:00",
  "window": {
-  "start": "2026-12-31T10:28:48+07:00",
-  "end": "2027-01-01T10:28:48+07:00",
+  "start": "2026-12-31T10:31:48+07:00",
+  "end": "2027-01-01T10:31:48+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 92
+   "items": 72,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 93
+   "items": 71,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -61,7 +67,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 91
+   "items": 92
   },
   "Mikirduit": {
    "via": "rss",
@@ -229,6 +235,50 @@
  },
  "topics": [
   {
+   "id": "23f6e745311d",
+   "title": "BCA Sekuritas Kena Denda Rp2,2 M, Direksi Ikut Disanksi OJK",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK menjatuhkan denda Rp2,2 miliar kepada PT BCA Sekuritas akibat pelanggaran peraturan pasar modal. Beberapa direksi juga dikenakan sanksi administratif.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T11:05:02+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231103702-17-798699/bca-sekuritas-kena-denda-rp22-m-direksi-ikut-disanksi-ojk",
+     "title": "BCA Sekuritas Kena Denda Rp2,2 M, Direksi Ikut Disanksi OJK"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T16:31:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMVR1VTBLdThJR0V1WV90c3pEajlxa241YnBFNVQyQmRDNldvOWtoY3VETXNVTXhKaWhDWm55TVBTUVF4VE1VMF9mV0NPVjQ1WC1MTzdveVp4MTI5Yy0yWTZNUlJ4MlREc2lqc3NQNlJyRTJBdExXRmo4WVB2NHVGYWNSOUlqRnpyWU5uekZXT1NKb1NIX1hEby1XRjYzN0Q5ZzByQjVEVkFWbXZkcV8yTFpSZmR2MVUxTk1N?oc=5",
+     "title": "OJK Denda Sinarmas Sekuritas Rp7 Miliar dan BCA Sekuritas Rp2,2 Miliar"
+    },
+    {
+     "media": "Kontan",
+     "time": "2026-12-31T18:42:56+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWlBlbUhXOUQwUWFDcTZoUE1LOVVCNDlzZ0F0LVgyaDBIcHJGd3BhWWxydlhwQVpKMUhZYXA2UG04Xy1NN0R2d2JEbWNzaUJMVEtSeVpZVlhaR25tbHJqTWpVUkZVZk9Zc2dXS19zLU1sbVY1NlVvZTN3T1RER1l0T3J2S0lkcnpqaHlsellNQnRPdkdHVFJPVG1TMEI4VlBvbzd1SHlEVDjSAaIBQVVfeXFMTmtJNXoyRkR0YjRVWUlLbS1mVldudUR1RHBqR3R6Z0dHbURaZmhNeVlMVUVKem13Qm9Ya1ozM2lPU0JLVFBGcTg0dmpRbmxCd2lkQ1RHVG5reVp4eWVsRnloRy1QYm11U2dEcmt5d2dVQVEyMlpiUGEtZ1hkUVo4QlpfNWFfZG1uZWVkdG1NTV9WMlJGc1lMQlRsa0RzSC1FMENR?oc=5",
+     "title": "OJK Kenakan Denda BCA Sekuritas Rp 2,2 Miliar, Ini Daftar Pelanggarannya"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T18:52:50+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231184759-17-798941/ojk-denda-5-sekuritas-rp208-miliar-direksi-sales-ikut-kena-sanksi",
+     "title": "OJK Denda 5 Sekuritas Rp20,8 Miliar, Direksi-Sales Ikut Kena Sanksi"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T21:26:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ojk-denda-lima-sekuritas-rp2088-miliar-17-orang-turut-kena-sanksi",
+     "title": "OJK Denda Lima Sekuritas Rp20,88 Miliar, 17 Orang Turut Kena Sanksi"
+    }
+   ],
+   "w": 5.54,
+   "why": [
+    "m:4"
+   ]
+  },
+  {
    "id": "2568a2296dfa",
    "title": "Usai IHSG Anjlok 40% di 2026, Investor Disarankan Selektif Akumulasi Saham di 2027",
    "category": "Makro",
@@ -272,56 +322,6 @@
    "w": 5.0,
    "why": [
     "b:rupiah"
-   ]
-  },
-  {
-   "id": "735456aa1776",
-   "title": "BCA Sekuritas Kena Denda Rp2,2 M, Direksi Ikut Disanksi OJK",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK menjatuhkan denda Rp2,2 miliar kepada PT BCA Sekuritas akibat pelanggaran peraturan pasar modal. Beberapa direksi juga dikenakan sanksi administratif.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T10:30:07+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231101607-17-798692/ojk-denda-sinarmas-sekuritas-rp7-m-bos-ikut-kena-sanksi-ini-sebabnya",
-     "title": "OJK Denda Sinarmas Sekuritas Rp7 M, Bos Ikut Kena Sanksi, Ini Sebabnya"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T11:05:02+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231103702-17-798699/bca-sekuritas-kena-denda-rp22-m-direksi-ikut-disanksi-ojk",
-     "title": "BCA Sekuritas Kena Denda Rp2,2 M, Direksi Ikut Disanksi OJK"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T12:25:35+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231112634-17-798734/mnc-sekuritas-kena-sanksi-bei-apa-sebabnya",
-     "title": "MNC Sekuritas Kena Sanksi BEI, Apa Sebabnya?"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T16:31:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMVR1VTBLdThJR0V1WV90c3pEajlxa241YnBFNVQyQmRDNldvOWtoY3VETXNVTXhKaWhDWm55TVBTUVF4VE1VMF9mV0NPVjQ1WC1MTzdveVp4MTI5Yy0yWTZNUlJ4MlREc2lqc3NQNlJyRTJBdExXRmo4WVB2NHVGYWNSOUlqRnpyWU5uekZXT1NKb1NIX1hEby1XRjYzN0Q5ZzByQjVEVkFWbXZkcV8yTFpSZmR2MVUxTk1N?oc=5",
-     "title": "OJK Denda Sinarmas Sekuritas Rp7 Miliar dan BCA Sekuritas Rp2,2 Miliar"
-    },
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T18:42:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWlBlbUhXOUQwUWFDcTZoUE1LOVVCNDlzZ0F0LVgyaDBIcHJGd3BhWWxydlhwQVpKMUhZYXA2UG04Xy1NN0R2d2JEbWNzaUJMVEtSeVpZVlhaR25tbHJqTWpVUkZVZk9Zc2dXS19zLU1sbVY1NlVvZTN3T1RER1l0T3J2S0lkcnpqaHlsellNQnRPdkdHVFJPVG1TMEI4VlBvbzd1SHlEVDjSAaIBQVVfeXFMTmtJNXoyRkR0YjRVWUlLbS1mVldudUR1RHBqR3R6Z0dHbURaZmhNeVlMVUVKem13Qm9Ya1ozM2lPU0JLVFBGcTg0dmpRbmxCd2lkQ1RHVG5reVp4eWVsRnloRy1QYm11U2dEcmt5d2dVQVEyMlpiUGEtZ1hkUVo4QlpfNWFfZG1uZWVkdG1NTV9WMlJGc1lMQlRsa0RzSC1FMENR?oc=5",
-     "title": "OJK Kenakan Denda BCA Sekuritas Rp 2,2 Miliar, Ini Daftar Pelanggarannya"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T18:52:50+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231184759-17-798941/ojk-denda-5-sekuritas-rp208-miliar-direksi-sales-ikut-kena-sanksi",
-     "title": "OJK Denda 5 Sekuritas Rp20,8 Miliar, Direksi-Sales Ikut Kena Sanksi"
-    }
-   ],
-   "w": 4.86,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -496,18 +496,18 @@
    ]
   },
   {
-   "id": "fc6252aba502",
+   "id": "eaf606200aeb",
    "title": "OJK Sanksi 5 Perusahaan Sekuritas, Total Denda Rp20,88 Miliar",
    "category": "Regulasi",
    "tickers": [],
-   "summary": "OJK Denda Lima Sekuritas Rp20,88 Miliar, 17 Orang Turut Kena Sanksi (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
+   "summary": "",
+   "summaryFrom": null,
    "sources": [
     {
-     "media": "IDX Channel",
-     "time": "2026-12-31T21:26:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ojk-denda-lima-sekuritas-rp2088-miliar-17-orang-turut-kena-sanksi",
-     "title": "OJK Denda Lima Sekuritas Rp20,88 Miliar, 17 Orang Turut Kena Sanksi"
+     "media": "Investor.id",
+     "time": "2026-12-31T19:34:43+07:00",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZUhGWUlyY2t1NDdhNDJOS21DcU81U2s5b3VCb2ViN2hVUmJsbWs3X2pjZkpYSHpZUmFhTVpCbWQ3cl9xd0N2MGZILVNiN0RmdlFHZDl6R2JoSXpvb29IUERRbExkdFNEY0FlZ0VuWkV6a2NjR2xtWHkydHdJRWl5Tjlidmc?oc=5",
+     "title": "OJK Umumkan Sanksi 5 Sekuritas, Ini Daftarnya"
     },
     {
      "media": "Bisnis",
@@ -1739,6 +1739,24 @@
    "why": []
   },
   {
+   "id": "6e0cd147dd9a",
+   "title": "MNC Sekuritas Kena Sanksi BEI, Apa Sebabnya?",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "PT Bursa Efek Indonesia memberikan sanksi peringatan tertulis kepada MNC Sekuritas.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T12:25:35+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231112634-17-798734/mnc-sekuritas-kena-sanksi-bei-apa-sebabnya",
+     "title": "MNC Sekuritas Kena Sanksi BEI, Apa Sebabnya?"
+    }
+   ],
+   "w": 1.1,
+   "why": []
+  },
+  {
    "id": "dd7a42bcdf37",
    "title": "OJK Cabut Izin UUS Asuransi Asei, Portofolio Beralih ke Takaful Umum",
    "category": "Regulasi",
@@ -2797,24 +2815,6 @@
      "time": "2026-12-31T20:45:20+07:00",
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTzRZRW1GSllmZ0hwbXhHeDB2d3Y2TWxfMXVZVWppS1dEQnFfanYtMG5maHBzMmxSSkQxc1hGRGx0YjByMUc3T0FsQ2FIVTUtalR4Q00xcXdtcnl5SjFIeW9ncndDallwbG1WVGZlTUFmc3NRdmk2eU10T3RpREgtaU9CbWFuMFNxNC1hY3Q1SU8?oc=5",
      "title": "Strategi Elnusa Petrofin Perkuat Ekonomi Masyarakat"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "eaf606200aeb",
-   "title": "OJK Umumkan Sanksi 5 Sekuritas, Ini Daftarnya",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T19:34:43+07:00",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZUhGWUlyY2t1NDdhNDJOS21DcU81U2s5b3VCb2ViN2hVUmJsbWs3X2pjZkpYSHpZUmFhTVpCbWQ3cl9xd0N2MGZILVNiN0RmdlFHZDl6R2JoSXpvb29IUERRbExkdFNEY0FlZ0VuWkV6a2NjR2xtWHkydHdJRWl5Tjlidmc?oc=5",
-     "title": "OJK Umumkan Sanksi 5 Sekuritas, Ini Daftarnya"
     }
    ],
    "w": 0.0,
