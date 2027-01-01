@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T23:48:53+07:00",
+ "updated": "2027-01-02T00:01:30+07:00",
  "window": {
-  "start": "2026-12-31T23:48:53+07:00",
-  "end": "2027-01-01T23:48:53+07:00",
+  "start": "2027-01-01T00:01:30+07:00",
+  "end": "2027-01-02T00:01:30+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 43
+   "items": 28,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 43
+   "items": 39
   },
   "IDX Channel": {
    "via": "rss",
@@ -57,11 +60,15 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 64
+   "items": 17,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 74
+   "items": 72
   },
   "Mikirduit": {
    "via": "rss",
@@ -1965,60 +1972,6 @@
   }
  ],
  "agenda": [
-  {
-   "d": "2027-01-01",
-   "j": "aturan",
-   "k": "",
-   "p": "Jadwalnya: masa transisi 1 Juni-31 Agustus 2026, eksportir siap mengalihkan penuh 1 September-31 Desember 2026, dan skema satu pintu berlaku penuh 1 Januari 2027.",
-   "id": "1e244aa60ab2",
-   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNTk1VS19ZOHlKUElTWDNXNUxSMW9OUkV0cU5RaHNNeDF6YzZwdk1fU1U2Nldsem5fQ1g4WGdTZjZER2gzdFFseDJfejB5VU1yeWc2d2NQSGVWSHpZX0xYUklVcG5JNE5pYzJZLVVDX3F0S0t2MUMtWXJma3BReUNEN0JJaXBzSkVZc3puOHAyY2Zib1YzZ1ZhN1VMd1ZjMmc1N1NEcWZ5Z2RSOGNKa2R0ZElYaFNadlRJVUNiSFgxZm0?oc=5",
-   "n": "Berlaku 1 Januari 2027, Ini Ketentuan Kebijakan Tata Kelola Ekspor 3 SDA Strategis"
-  },
-  {
-   "d": "2027-01-01",
-   "j": "aturan",
-   "k": "",
-   "p": "IEU-CEPA ditargetkan berlaku 1 Januari 2027, membuat bea masuk tekstil, apparel, dan alas kaki ke Eropa turun dari sekitar 12–17% menjadi 0%.",
-   "id": "26101325fd69",
-   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOWsxN1lqSDQ0dHVkYjdaNlV2bU4zcUZ6YkJEUGpJU1NYZDJZZkFhNmVXZFA0UzVEWTRQYURFUEdFUWZvdllVRlkwQWNSdDMzNXpPSGVHSmo5cEE4M2dJUTg5Y0g5V01obmRINnVqcE5sZm1lQVJPVlgwVkZtdUhKSUdLT19aLWk5WWpCQUU2eHJPRlcyWF9NaVhJUmZ6WE5a?oc=5",
-   "n": "KEK Didorong Jadi Mesin Pendongkrak Ekspor 2027"
-  },
-  {
-   "d": "2027-01-01",
-   "j": "aturan",
-   "k": "",
-   "p": "Aturan berlaku 1 Januari 2027",
-   "id": "0965b84d3965",
-   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOYVFjeXJjNVNERlh2dzlheGVwQjJZRXFjVm5sWkpQUmVvd19WY002SHFuYWJnb0xGdmZzODFTdXJRZ2pCbUx5Ykd5MUM5bkVxcjJfQjB2QU9udDh2RWZJRFJZYTRDY2tacmFhcDRVYmJTWTloNmtZUVlZSUNRSXp4SENqYzZIVVRZaDZ4bWNmN3p0aEpQNWZyU3BjRTRjeENaQk1sc2NqdFk0eW9ZaGF3TzI3OUNMOUUyNktlb3hfNA?oc=5",
-   "n": "OJK Terbitkan 4 Aturan Bursa Mineral, Operasional Dimulai 4 Januari 2027"
-  },
-  {
-   "d": "2027-01-01",
-   "j": "aturan",
-   "k": "",
-   "p": "Target berlaku 1 Januari 2027",
-   "id": "eef48f5eb1cb",
-   "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNLUhfMlN1ZVFuOEppZzdTZUtwMU14dzhYbzJ1akphOXlxRVhoSUhSNThpWDNSNk1CM2Y1N3FyV3A5dEpFckE3OFVmR0hLXzZ0WllOT1RlQW9IVGp3MUtLelROMzVlYXBCazNkTXRxdTE3OG10bEtfRVd0dl9oWDh4S05wZzItUXl1Y2xSUmlpa2ZiUDJtVndTZ0p2WEZiUXgzYXZfd2xrS1ZuWGFsNzlMeDdvMlpiTGhCcVN3a2o0MTlUTUpubVpMRVNNaWhfdw?oc=5",
-   "n": "Komite Pengarah BPDP Setujui Pembebasan Pungutan Ekspor Sawit ke Uni Eropa dan Penguatan ISPO"
-  },
-  {
-   "d": "2027-01-01",
-   "j": "aturan",
-   "k": "",
-   "id": "393304d77e6d",
-   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdTVNeDhwbUt6cWNxS05PYzVsZzdsRVdJLS1vRVVjS25oT2thNkg3QlFWOXpZTjNrNDhiSkcyXzhDMEduTU5FZ2J0ZDl5bUl3NWZNcUFsbGRkN1FGMkFyN1NUTTdINjFDdkR3bUx0Q2ZvRTlPRmk2OFloYWhrcUlIZ09pQWx4YVFtdFJxdUI3T1JrbWZs?oc=5",
-   "n": "Tarif impor tembaga olahan AS 15% mulai berlaku",
-   "ai": 1
-  },
-  {
-   "d": "2027-01-01",
-   "j": "tenggat",
-   "k": "",
-   "id": "5203a9329baf",
-   "u": "https://www.bloombergtechnoz.com/detail-news/131713/trump-isyaratkan-uu-pembatasan-cip-ai-china-segera-berlaku",
-   "n": "Tenggat keputusan Trump atas RUU pembatasan chip AI ke China",
-   "ai": 1
-  },
   {
    "d": "2027-01-04",
    "j": "aturan",
