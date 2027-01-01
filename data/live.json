@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T08:27:49+07:00",
+ "updated": "2027-01-01T08:29:50+07:00",
  "window": {
-  "start": "2026-12-31T08:27:49+07:00",
-  "end": "2027-01-01T08:27:49+07:00",
+  "start": "2026-12-31T08:29:50+07:00",
+  "end": "2027-01-01T08:29:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -40,44 +40,31 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 94
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 45
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 39,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 96
   },
   "Investor.id": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 114
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 93
+   "items": 94
   },
   "Mikirduit": {
    "via": "rss",
@@ -2627,6 +2614,24 @@
    "why": []
   },
   {
+   "id": "c0e325f9f8b1",
+   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T10:51:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE80bkFuUjJUdnlUNE1yR0prQ0RNQUZfdGR5SnZScWgyMXE0aVBVQm5mSW9BVmVIazk5Ujh2Q1RMeFN3Z3J6QVlYa3ZtazdTSHREMFNhZEltd1JtRWdwZnVXSw?oc=5",
+     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    }
+   ],
+   "w": 0.3,
+   "why": []
+  },
+  {
    "id": "0632845ea7f9",
    "title": "Rangkap Jabatan Bahlil, Seberapa Efektif Dorong Investasi Hilirisasi?",
    "category": "Makro",
@@ -2717,24 +2722,6 @@
    "why": []
   },
   {
-   "id": "22967216c9e2",
-   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T08:29:11+07:00",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBMM3hyVHlBOEpyT0RsRGh3VnV2MzVVZzZFUG4tQVlhYmlYODBvRWJ6c0pzVTVOQ0NGUllYb0hoNjE0QmMtSmFGNFF5NUNmN0t4eF9VRzNuMU00RF9qM0wzc1JrN0lGcE5HX2ZQdmZFS3JsT3M?oc=5",
-     "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
    "id": "1be726b27e50",
    "title": "Asing Kabur Rp 103,94 Triliun di 2026, Kapan Bursa Indonesia Kembali Menarik?",
    "category": "Industri",
@@ -2768,6 +2755,32 @@
     }
    ],
    "w": 0.2,
+   "why": []
+  },
+  {
+   "id": "7fb388f52850",
+   "title": "Harga Perak Antam (ANTM) Hari Ini Kokoh, Cek Rincian Terbaru",
+   "category": "Kinerja",
+   "tickers": [
+    "ANTM"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T08:30:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTkw5azdNMENMdEpCR1o3XzZoNzVyY1lHTmdDeU5mdnF4bktZb1ZFVS11TGc2dWV3RVZtY2xqUUwyd1ByazZzOXExRUxZcURMRkJ4NnlLc1ZYZERONEhEYmdMLUg3bVgtWDE4QzIwZXpGcnp4dTg0TWxiWFQtYVBycG1GVGVtc05QRnR4aEwzdzV5UDBocWVnb0RR?oc=5",
+     "title": "Harga Perak Antam (ANTM) Hari Ini Kian Terpuruk, Cek Rinciannya"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2027-01-01T08:15:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVjNVRTNrVEVCS01yU0RRWk1sN1Y3bmMxRVliLWUzeG9PWENFQk9JUDVlcGxsVGRzZXNhdkdnWURNd2ZWSnZ6dUdsTDZnNXVrNGhZNWMwMFRmQWRWOHlSU0YzN0IyV2YxWkFCWG9NU0J4ZW9oc09yNkc2dmpjWldsNGxDU1pXcDNqMlRILXJ0cmM5ZHBLMmc?oc=5",
+     "title": "Harga Perak Antam (ANTM) Hari Ini Kokoh, Cek Rincian Terbaru"
+    }
+   ],
+   "w": 0.05,
    "why": []
   },
   {
@@ -3506,26 +3519,6 @@
      "time": "2026-12-31T09:37:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOeFpCVkx2MGl6TW5ERGU4VTU0ckdVZ3dQU3A1a1hXU1B3REVzcTNjeERvVTB6dzg0M3NZZmJYRFRvZ216S1A0ZXNuM0E2a0FaUkxlcEpYakVNd1Znakk1MUNDcHlBSDVfVkFhT1RBRjdsSk5DSUhuTWRPQlYzcE9pU29kVzYxcmJLZWlMdXkzUVIyQmY0YzdPTUlPZW9vMXNvUWV2eGNFeGPSAa4BQVVfeXFMUEdUTHZFRnFNS3lkaGstLWY2em8wbUMwT3NfWkM2WjFfMVQwV24xeURLUllJWHlMUVRlUWxZY2QxSmhzbWNCTHU1aEVnWXBrQzBmOVI3anJBbHVXTEtyUnBFWVg4cEZmaVM2QzVybnRuRHRNUWdJZTRMeHpxMDJCeGR2ZFM5TVVMX21aUTI1SDF5enFpTlh2a3d0TkpXTUd3Z0hkNTg5Z1ZuT2RVS21B?oc=5",
      "title": "Kaleidoskop 2026: Reli AI Tak Merata, Bursa Asia Punya Nasib Berbeda"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "7fb388f52850",
-   "title": "Harga Perak Antam (ANTM) Hari Ini Kian Terpuruk, Cek Rinciannya",
-   "category": "Kinerja",
-   "tickers": [
-    "ANTM"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T08:30:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTkw5azdNMENMdEpCR1o3XzZoNzVyY1lHTmdDeU5mdnF4bktZb1ZFVS11TGc2dWV3RVZtY2xqUUwyd1ByazZzOXExRUxZcURMRkJ4NnlLc1ZYZERONEhEYmdMLUg3bVgtWDE4QzIwZXpGcnp4dTg0TWxiWFQtYVBycG1GVGVtc05QRnR4aEwzdzV5UDBocWVnb0RR?oc=5",
-     "title": "Harga Perak Antam (ANTM) Hari Ini Kian Terpuruk, Cek Rinciannya"
     }
    ],
    "w": 0.0,
