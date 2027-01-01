@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T15:58:37+07:00",
+ "updated": "2027-01-01T16:01:37+07:00",
  "window": {
-  "start": "2026-12-31T15:58:37+07:00",
-  "end": "2027-01-01T15:58:37+07:00",
+  "start": "2026-12-31T16:01:37+07:00",
+  "end": "2027-01-01T16:01:37+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,12 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 55
+   "items": 23,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,11 +58,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 67
+   "items": 66
   },
   "Investor.id": {
    "via": "google",
-   "items": 122
+   "items": 26,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1057,24 +1065,6 @@
    "why": []
   },
   {
-   "id": "508cf60fe121",
-   "title": "Efek RKAB, Ekspor Batu Bara 2027 Diproyeksi Susut ke 460 Juta Ton",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Ekspor batu bara Indonesia diperkirakan akan menyusut pada tahun depan.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T16:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132080/efek-rkab-ekspor-batu-bara-2027-diproyeksi-susut-ke-460-juta-ton",
-     "title": "Efek RKAB, Ekspor Batu Bara 2027 Diproyeksi Susut ke 460 Juta Ton"
-    }
-   ],
-   "w": 1.4,
-   "why": []
-  },
-  {
    "id": "0f96893058bc",
    "title": "Upaya Grup Salim Jaga Saham Indofood",
    "category": "Kinerja",
@@ -1779,21 +1769,27 @@
    "why": []
   },
   {
-   "id": "a99ab2233a5c",
-   "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini",
-   "category": "Makro",
+   "id": "410a2b7bb088",
+   "title": "Index Informasi Bisnis dan Pasar Modal Terkini Hari Ini",
+   "category": "Industri",
    "tickers": [],
    "summary": "",
    "summaryFrom": null,
    "sources": [
     {
      "media": "Investor.id",
-     "time": "2026-12-31T15:58:39+07:00",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5PZDN0bnZ1LXc5emV6Z0dFVkpwZXJGUjhMZ3RleGc2YjRDMEdURnJqaEJIbUk0Mkw2dGFaSzFKeXZIc2pUald1YXFUSnZRN0lXN3U2TDRwc0s4SlY5d3VHRHJLbks4QjBfeXBUbWthVzJpZTg?oc=5",
+     "time": "2026-12-31T16:20:25+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBEdVdKejd6aks0WjE2MWpERXBhc1V0b0hMSlZSZDBGeS1DLXV1WGVvNUJ3czNkMEl0ckg2Qk9OeUk3d0RDdENBc25rLUwwbnBEYWMwZDV6dkk?oc=5",
      "title": "Berita Ekonomi, Bisnis, dan Pasar Modal Hari Ini"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2027-01-01T13:29:49+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9xMWstRk1VMEtFVnk1enNhbWZfSU5UTUlCTlVNYzZSdzVNRmtnVEhheS1oam9iN09JbjI4Y1p2YThJYjk1LTIxYzRn?oc=5",
+     "title": "Index Informasi Bisnis dan Pasar Modal Terkini Hari Ini"
     }
    ],
-   "w": 0.3,
+   "w": 0.25,
    "why": []
   },
   {
@@ -1836,6 +1832,24 @@
    "why": [
     "u:besar"
    ]
+  },
+  {
+   "id": "6eb1cd4beae4",
+   "title": "Tahun Baru, Suahasil Minta Jajaran Kemenkeu Kawal APBN 2027",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Menteri Keuangan Suahasil Nazara meminta seluruh jajaran Kementerian Keuangan (Kemenkeu) kembali bersiap mengawal pelaksanaan APBN 2027.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-01T16:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132124/tahun-baru-suahasil-minta-jajaran-kemenkeu-kawal-apbn-2027",
+     "title": "Tahun Baru, Suahasil Minta Jajaran Kemenkeu Kawal APBN 2027"
+    }
+   ],
+   "w": 0.0,
+   "why": []
   },
   {
    "id": "f773fa08ef21",
@@ -1904,24 +1918,6 @@
      "time": "2027-01-01T13:45:09+07:00",
      "url": "https://www.cnbcindonesia.com/market/20270101120409-17-799061/kapan-perdagangan-bursa-pertama-di-2027-cek-jadwalnya",
      "title": "Kapan Perdagangan Bursa Pertama di 2027? Cek Jadwalnya"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "3193a8c7656d",
-   "title": "Index Informasi Bisnis dan Pasar Modal Terkini Hari Ini",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2027-01-01T13:29:49+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9xMWstRk1VMEtFVnk1enNhbWZfSU5UTUlCTlVNYzZSdzVNRmtnVEhheS1oam9iN09JbjI4Y1p2YThJYjk1LTIxYzRn?oc=5",
-     "title": "Index Informasi Bisnis dan Pasar Modal Terkini Hari Ini"
     }
    ],
    "w": 0.0,
@@ -2524,42 +2520,6 @@
      "time": "2026-12-31T16:04:52+07:00",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPa1VJWVlhUlpEVW92UXhJbkdkRkNaQ0U4RFJfRTF3RV9vRi04UFhfZm93dnIteElqVW5nRHU2T0FxVnRHcFF2QkVRd20zNGt0M0RRNzBUeXVrOWVGSzBYTTFlb3BYSE5ZUXVpZFpOcTM0V1d6bkg2eUpBdExfcXp5Uy0tTXZKcVI0T2VKblhRTk9lUUw2ZGZvWHJ3bHoxLWJhUUhMTmFHU3dkWG52bnRTanVSTS1kdzZWZHc?oc=5",
      "title": "Tarif KRL Rp1 saat Tahun Baru, KAI Commuter Bidik 2,1 Juta Penumpang"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "38b2a31b191f",
-   "title": "Mengintip Deretan Kasus Pasar Modal yang 'Disikat' Bareskrim di 2026",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Polri dan OJK intensif menindak pelanggaran pasar modal, termasuk kasus insider trading dan manipulasi saham.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T16:00:54+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231151918-17-798855/mengintip-deretan-kasus-pasar-modal-yang-disikat-bareskrim-di-2026",
-     "title": "Mengintip Deretan Kasus Pasar Modal yang 'Disikat' Bareskrim di 2026"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "105f475ee9a0",
-   "title": "Kaleidoskop 2026: Ujian MSCI & Penguatan Fondasi Bursa Efek Indonesia",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T16:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMGVSNElaT2d5eHA2RWVNdC1keVRLRmtFSHhyS0pqRzBGZGRQQjRfb2xhX2hhbVV1WUtTS254cmdaa2ZfTThjUFVOTm9wUlZiZnhMYkZMS0xsYm1GaGFtX3lMb05yQUM5WXUzd2hnN2luTjJpRW00Yi01UzdLZW93RFNJWURsSVVsYWtBZl9YWi1ibWFOLUpRZ3FoNnBnUGZjZGdNT3NPaFFzVzRCVkh4ZXVKVDdpbVE?oc=5",
-     "title": "Kaleidoskop 2026: Ujian MSCI & Penguatan Fondasi Bursa Efek Indonesia"
     }
    ],
    "w": 0.0,
