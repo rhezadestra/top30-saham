@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T09:17:49+07:00",
+ "updated": "2027-01-01T09:20:50+07:00",
  "window": {
-  "start": "2026-12-31T09:17:49+07:00",
-  "end": "2027-01-01T09:17:49+07:00",
+  "start": "2026-12-31T09:20:50+07:00",
+  "end": "2027-01-01T09:20:50+07:00",
   "hours": 24
  },
  "target": 30,
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 96
+   "items": 76,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 120
+   "items": 122
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -2074,6 +2077,26 @@
    "why": [
     "m:2"
    ]
+  },
+  {
+   "id": "ee6678ef5313",
+   "title": "Soal Petinggi Krakatau Steel (KRAS)",
+   "category": "Kinerja",
+   "tickers": [
+    "KRAS"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2027-01-01T09:15:11+07:00",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1XSXd3TGVyOGl6OWJkQTd5WDMtWkxuQ1hPYURwRzNnTGdvamFNaEhXa3VLTlRKUmRyZzVxajU3ZVlqcDlVRE9rWDFQWE9uZTBzRGNyclI1SnNJUlVBSHhZeVdPNU9UYVpkOFdNMHRyeFFZazE3ZXc?oc=5",
+     "title": "Soal Petinggi Krakatau Steel (KRAS)"
+    }
+   ],
+   "w": 0.6,
+   "why": []
   },
   {
    "id": "0155cd9b5786",
