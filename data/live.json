@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T08:09:49+07:00",
+ "updated": "2027-01-01T08:12:49+07:00",
  "window": {
-  "start": "2026-12-31T08:09:49+07:00",
-  "end": "2027-01-01T08:09:49+07:00",
+  "start": "2026-12-31T08:12:49+07:00",
+  "end": "2027-01-01T08:12:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -40,8 +40,14 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": "google",
-   "items": 95
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -52,12 +58,22 @@
    "items": 10
   },
   "Bisnis": {
-   "via": "google",
-   "items": 97
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Investor.id": {
-   "via": "google",
-   "items": 109
+   "via": null,
+   "items": 0,
+   "errors": [
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable",
+    "google: HTTPError HTTP Error 503: Service Unavailable"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -306,44 +322,6 @@
    ]
   },
   {
-   "id": "c8543f44d36e",
-   "title": "Pipeline IPO Susut, BEI Kini Catat 4 Perusahaan Antre IPO",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026. (Foto: Ilustrasi)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T09:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQlEzTkRVd0N0UC1CNzFZQ0REYzRjRUROZzQ5ZkdzZ0hqa2ltd3dQd1RHdFpnNEV5VkFrTnloaWZKcldvbjNIWThHWmxubWREQmtWS00yZllsZHpUV2g3T2FJZzgweDhtX3JIQk4yYTFVVHdCclFoR1NnNkZoVzV2NVJfLWsxU2EyQWRxOUwwWVlBVVMtaFE?oc=5",
-     "title": "IPO BEI Makin Menipis, Tersisa 4 Perusahaan dalam Pipeline"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T11:43:52+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3l4b1pncS01YkhVX29FSE1JUk5tQTFNSlNJY21NeXIzMWdBTWNIeUNIVnlNdWVFOFdSUU1Nclp3UEZGb1JNc1BDS3oyUTVuN1dKRVZMLWZHRGppbU55dldxU2tMX0VNd2VLUi1EYjlSQjliZnEwaWlCSC1DYV9weGQ4VGRval84S0d4LW9VQXQxNVpXYUNKbjJrX2pFWmNoN2VUU0ExTkpKRFhs?oc=5",
-     "title": "Pipeline IPO Susut, BEI Kini Catat 4 Perusahaan Antre IPO"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2026-12-31T12:45:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/bei-catat-4-perusahaan-dalam-pipeline-ipo-hingga-akhir-2026",
-     "title": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T13:49:31+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231132731-17-798802/masih-ada-4-calon-emiten-antre-ipo-per-akhir-2026-2-beraset-jumbo",
-     "title": "Masih Ada 4 Calon Emiten Antre IPO per Akhir 2026, 2 Beraset Jumbo"
-    }
-   ],
-   "w": 5.0,
-   "why": [
-    "m:4"
-   ]
-  },
-  {
    "id": "735456aa1776",
    "title": "BCA Sekuritas Kena Denda Rp2,2 M, Direksi Ikut Disanksi OJK",
    "category": "Regulasi",
@@ -501,6 +479,38 @@
     }
    ],
    "w": 4.1,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
+   "id": "c8543f44d36e",
+   "title": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026. (Foto: Ilustrasi)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2026-12-31T09:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQlEzTkRVd0N0UC1CNzFZQ0REYzRjRUROZzQ5ZkdzZ0hqa2ltd3dQd1RHdFpnNEV5VkFrTnloaWZKcldvbjNIWThHWmxubWREQmtWS00yZllsZHpUV2g3T2FJZzgweDhtX3JIQk4yYTFVVHdCclFoR1NnNkZoVzV2NVJfLWsxU2EyQWRxOUwwWVlBVVMtaFE?oc=5",
+     "title": "IPO BEI Makin Menipis, Tersisa 4 Perusahaan dalam Pipeline"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T11:43:52+07:00",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3l4b1pncS01YkhVX29FSE1JUk5tQTFNSlNJY21NeXIzMWdBTWNIeUNIVnlNdWVFOFdSUU1Nclp3UEZGb1JNc1BDS3oyUTVuN1dKRVZMLWZHRGppbU55dldxU2tMX0VNd2VLUi1EYjlSQjliZnEwaWlCSC1DYV9weGQ4VGRval84S0d4LW9VQXQxNVpXYUNKbjJrX2pFWmNoN2VUU0ExTkpKRFhs?oc=5",
+     "title": "Pipeline IPO Susut, BEI Kini Catat 4 Perusahaan Antre IPO"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2026-12-31T12:45:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/bei-catat-4-perusahaan-dalam-pipeline-ipo-hingga-akhir-2026",
+     "title": "BEI Catat 4 Perusahaan dalam Pipeline IPO hingga Akhir 2026"
+    }
+   ],
+   "w": 4.01,
    "why": [
     "m:3"
    ]
@@ -1365,30 +1375,6 @@
    "why": [
     "u:besar"
    ]
-  },
-  {
-   "id": "bf34897289ca",
-   "title": "BEI Beri Peringatan MNC Sekuritas",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T08:10:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNX1N4ZmpjNkxZa0Q4T2RlVVdlZFMyY0I1NC1kUERTYkpFTmNlR0NFemhLZHZNZ3g0c1RzYjlDLXRNZG1FcEZqQnNhNnVpb05kV3R4OW5Ka1RwUkhFc1g4VFVSRkZMeUNsY1V4QTVWQ21LeUhKeENaTVlXV25oWlkyZFhGOA?oc=5",
-     "title": "BEI Beri Peringatan ke Perusahaan Sekuritas"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T08:10:08+07:00",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4wR2hTR0tNNV9SSlY4OWpINFhuMmlKTFZZVmlYNHd5NnhuLW1TeTE5RzZUWnViTUxCQWNDcE1jRjRlOXVTWENkTXBsb3dGYngtV3YteU9wd2Mwbi1PejJVVUJDOGxJaFdWczVtRzQwSHJYZ1RrOWc?oc=5",
-     "title": "BEI Beri Peringatan MNC Sekuritas"
-    }
-   ],
-   "w": 1.55,
-   "why": []
   },
   {
    "id": "c8787f3b9fe6",
@@ -2577,6 +2563,24 @@
      "time": "2026-12-31T14:49:00+07:00",
      "url": "https://www.idxchannel.com/news/tarif-langganan-transportasi-umum-segera-diumumkan-bisa-di-bawah-rp200000",
      "title": "Tarif Langganan Transportasi Umum Segera Diumumkan, Bisa di Bawah Rp200.000"
+    }
+   ],
+   "w": 0.3,
+   "why": []
+  },
+  {
+   "id": "36ede78d5a49",
+   "title": "Masih Ada 4 Calon Emiten Antre IPO per Akhir 2026, 2 Beraset Jumbo",
+   "category": "Aksi korporasi",
+   "tickers": [],
+   "summary": "Bursa Efek Indonesia mencatat 4 perusahaan dalam pipeline IPO hingga 2026, dengan total dana Rp2,57 triliun dari 9 perusahaan yang terdaftar.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2026-12-31T13:49:31+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20261231132731-17-798802/masih-ada-4-calon-emiten-antre-ipo-per-akhir-2026-2-beraset-jumbo",
+     "title": "Masih Ada 4 Calon Emiten Antre IPO per Akhir 2026, 2 Beraset Jumbo"
     }
    ],
    "w": 0.3,
