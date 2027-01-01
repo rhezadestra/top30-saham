@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T20:52:59+07:00",
+ "updated": "2027-01-01T21:02:00+07:00",
  "window": {
-  "start": "2026-12-31T20:52:59+07:00",
-  "end": "2027-01-01T20:52:59+07:00",
+  "start": "2026-12-31T21:02:00+07:00",
+  "end": "2027-01-01T21:02:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,11 +41,14 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 46
+   "items": 42,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 49
+   "items": 48
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +56,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 55
+   "items": 56
   },
   "Investor.id": {
    "via": "google",
-   "items": 73
+   "items": 66,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -485,32 +491,6 @@
    "w": 2.65,
    "why": [
     "b:perang"
-   ]
-  },
-  {
-   "id": "2d372a03b6bc",
-   "title": "OJK Sanksi 5 Sekuritas, Langgar Aturan Anti-Pencucian Uang",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "OJK Jatuhkan Sanksi ke 5 Sekuritas, Direksi Terseret",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T21:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132100/ojk-sanksi-5-sekuritas-langgar-aturan-anti-pencucian-uang",
-     "title": "OJK Sanksi 5 Sekuritas, Langgar Aturan Anti-Pencucian Uang"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2027-01-01T11:00:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20270101095452-17-799053/langgar-aturan-pasar-modal-ini-daftar-bos-sekuritas-yang-kena-sanksi",
-     "title": "Langgar Aturan Pasar Modal, Ini Daftar Bos Sekuritas yang Kena Sanksi"
-    }
-   ],
-   "w": 2.65,
-   "why": [
-    "m:2"
    ]
   },
   {
@@ -1028,32 +1008,6 @@
     }
    ],
    "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "fc8c2e8caa67",
-   "title": "SMDR Menangkap Peluang Terminal Peti Kemas Raksasa RI",
-   "category": "Kinerja",
-   "tickers": [
-    "SMDR"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T21:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSnRTclBqX0kxTjcxRkhscDhaQlRFZmlNR3pJSUlScDN4VjQzWkNFV015VXJzOEpOOEtkODFQZ0xCd0lYekoySlUxR2FuM04teGNMUl9kUnBGc3Q3SjJtZG1neVZ5Y1BUVGtpSVhkd0xtR0w1YXN4WUV1bDFYTGh4S1JQTjNCYVp1VzFxNlgyU1o?oc=5",
-     "title": "SMDR Menangkap Peluang Terminal Peti Kemas Raksasa RI"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2026-12-31T21:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZUpVeHU0UUF6UTVuTDV0UEtDenpZemxGQ0hSbDdVcF9PdXBLNkxTUzVna191aHUtaDJNMzREWUk2NDV3d1lBYW05WjFPZ0V3T3lYaTBuVldRVW45bG5wcVVjcXh0anVUZV9NcWJEdXBSOGQwandIZnBZVnZjci1weXRmYnhaS3pjdlFFN2lwQ1Y1ZUU?oc=5",
-     "title": "SMDR Menangkap Peluang Terminal Peti Kemas Raksasa RI - Halaman 2"
-    }
-   ],
-   "w": 1.05,
    "why": []
   },
   {
@@ -1826,6 +1780,24 @@
    "why": []
   },
   {
+   "id": "537bb94fcaa4",
+   "title": "Langgar Aturan Pasar Modal, Ini Daftar Bos Sekuritas yang Kena Sanksi",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "OJK menjatuhkan sanksi Rp20,88 miliar kepada lima perusahaan sekuritas dan 17 individu karena pelanggaran ketentuan pasar modal.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2027-01-01T11:00:00+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20270101095452-17-799053/langgar-aturan-pasar-modal-ini-daftar-bos-sekuritas-yang-kena-sanksi",
+     "title": "Langgar Aturan Pasar Modal, Ini Daftar Bos Sekuritas yang Kena Sanksi"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
    "id": "b86d0412b02c",
    "title": "Membedah Prospek Saham Grup TP Rachmat, TAPGdan DSNG Paling Menarik di 2027?",
    "category": "Kinerja",
@@ -2078,6 +2050,26 @@
      "time": "2026-12-31T23:00:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdFZZT3lmem1BSDFSUDZiUGVIdDJ4Tjlra3BFV1ZRXy1NblpsbWNYRy1sWVhDejZuQnExOV9CY1hjS0pycmJpS3czaHRwT3BWNHV1YjNlZURnaDNCckRFNGxMWGh6NlBGTnZQcGhYc0JQUEZ0YWN3SjZHLThRQmZQNEFyWU9KWUR5ZmRpYUV4d3l1TERmUGZnQjcyakNnWERtd2ZucHlFUVZlNjJ3MnRJQlJaZDBXVTlvYUZGZzZDcWJBN0ZYZnNfRGNR?oc=5",
      "title": "Kaleidoskop 2026: Gelombang Merger Asuransi hingga Ujian Sektor Multifinance"
+    }
+   ],
+   "w": 0.0,
+   "why": []
+  },
+  {
+   "id": "2a35937b2bdb",
+   "title": "Laba Bank Bumi Arta Melonjak, Ini Strategi Bisnis Perseroan",
+   "category": "Kinerja",
+   "tickers": [
+    "BNBA"
+   ],
+   "summary": "",
+   "summaryFrom": null,
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2026-12-31T22:57:34+07:00",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTmlGeElfSkh3YlJobGoxNnRYT1dZanFEVWRHOUhXZ2ZsMTlRd3ZXR2FPa2RlWlVmbVhrNm0wTkxRUy16YUk1dl82ek5xQW5IYTZXbk92Y1NHVl9ZaWt5SjRCR0hRbXlMamk3Z3FfVy1VTEFDWHBidWtpN2JjYVFTU29EZXRTeV9tU1JsRzVZc2l2d0x6SnRVVEtnbUR0N3BzM3I3T2dRR2c4SVBGVS1zcU5B?oc=5",
+     "title": "Laba Bank Bumi Arta Melonjak, Ini Strategi Bisnis Perseroan"
     }
    ],
    "w": 0.0,
