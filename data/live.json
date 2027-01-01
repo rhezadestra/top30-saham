@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T19:28:20+07:00",
+ "updated": "2027-01-01T19:31:21+07:00",
  "window": {
-  "start": "2026-12-31T19:28:20+07:00",
-  "end": "2027-01-01T19:28:20+07:00",
+  "start": "2026-12-31T19:31:21+07:00",
+  "end": "2027-01-01T19:31:21+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 51
+   "items": 30,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,7 +56,10 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 58
+   "items": 24,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
@@ -61,7 +67,7 @@
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 97
+   "items": 98
   },
   "Mikirduit": {
    "via": "rss",
@@ -1474,24 +1480,6 @@
    "why": []
   },
   {
-   "id": "9a803232d70a",
-   "title": "Minyak Sawit Tembus MYR 4.800 per Ton, Sentimen Ekspor dan Mandat B50 Jadi Penopang",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2026-12-31T19:28:25+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUk05eDl0OS1yU1c1TWRLdk1TOXJTTkhQalhyeW9uSEY1UWtLdjdXdm9BZ2hid2lua09JaUF1NWFVSVBBUTdFVFRSZjhKV2F3bkhuZzdDNFZINzZfVGxVXzYwOTB3VWJaVFY3YjNVcmpEWElFaEJQSXdRclVDUU1IXzVLRmdSYldVblMtTFVqemxOTm1nWUVORDhlQjB1ZU92RmFLYTdaa3JNZjlRZjI3NmJqMzRxQmtt0gGwAUFVX3lxTE1ndm04T203UjZYYjBLM3QxbE90YURSSlhMay1qelBidW9ya0dmUlR5QlFGRUxjXzFkaG9LYmwwN3hWN2VsdFZseUJRYy11WkFnTGQyMnhrc2hMYkxUSDZDOWR1clo5SVRnMVQ3VHpJUnUtLU5HUV9CcnNsNDZsalh4cFRYTDRBLUNiSHZzbWtLcThrWUR3VWNaSlNwZnRSZC1rLXV3c25hZzMzSXZ4RDA4?oc=5",
-     "title": "Minyak Sawit Tembus MYR 4.800 per Ton, Sentimen Ekspor dan Mandat B50 Jadi Penopang"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
    "id": "6c5827659137",
    "title": "Konsumsi Rumah Tangga Tumbuh 5,21% pada Kuartal I–III 2026, Tertinggi dalam 4 Tahun",
    "category": "Industri",
@@ -1531,6 +1519,24 @@
    "why": [
     "u:besar"
    ]
+  },
+  {
+   "id": "1ed7f286a7ed",
+   "title": "Daftar Setoran Wajib Penambang ke Negara Sebelum Tambahan PNBP",
+   "category": "Regulasi",
+   "tickers": [],
+   "summary": "Pemerintah mewajibkan tambahan Penerimaan Negara Bukan Pajak (PNBP) bagi badan usaha pertambangan di dalam negeri.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-01T19:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132129/daftar-setoran-wajib-penambang-ke-negara-sebelum-tambahan-pnbp",
+     "title": "Daftar Setoran Wajib Penambang ke Negara Sebelum Tambahan PNBP"
+    }
+   ],
+   "w": 0.0,
+   "why": []
   },
   {
    "id": "14ea7a53a385",
@@ -2193,24 +2199,6 @@
      "time": "2026-12-31T19:34:43+07:00",
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZUhGWUlyY2t1NDdhNDJOS21DcU81U2s5b3VCb2ViN2hVUmJsbWs3X2pjZkpYSHpZUmFhTVpCbWQ3cl9xd0N2MGZILVNiN0RmdlFHZDl6R2JoSXpvb29IUERRbExkdFNEY0FlZ0VuWkV6a2NjR2xtWHkydHdJRWl5Tjlidmc?oc=5",
      "title": "OJK Umumkan Sanksi 5 Sekuritas, Ini Daftarnya"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "60857e427766",
-   "title": "13 Kejadian, Bank-Bank Asia Siaga Jelang Tahun Baru",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Gelombang serangan siber melanda sektor keuangan Asia menjelang akhir tahun, mengganggu layanan dan memicu kebocoran data. Bank memperketat pengamanan.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2026-12-31T19:30:00+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20261231150956-17-798851/13-kejadian-bank-bank-asia-siaga-jelang-tahun-baru",
-     "title": "13 Kejadian, Bank-Bank Asia Siaga Jelang Tahun Baru"
     }
    ],
    "w": 0.0,
