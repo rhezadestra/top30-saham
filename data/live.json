@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-01T13:29:07+07:00",
+ "updated": "2027-01-01T13:32:07+07:00",
  "window": {
-  "start": "2026-12-31T13:29:07+07:00",
-  "end": "2027-01-01T13:29:07+07:00",
+  "start": "2026-12-31T13:32:07+07:00",
+  "end": "2027-01-01T13:32:07+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 69
+   "items": 62,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +56,15 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 71
+   "items": 70
   },
   "Investor.id": {
    "via": "google",
-   "items": 115
+   "items": 117
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 97
+   "items": 98
   },
   "Mikirduit": {
    "via": "rss",
@@ -389,6 +392,44 @@
    ]
   },
   {
+   "id": "b9cc7760fa92",
+   "title": "NADI Resmi Beroperasi, Ekspor 58 Ribu Ton Batu Bara ke Bangladesh",
+   "category": "Makro",
+   "tickers": [],
+   "summary": "Layanan ekspor satu pintu PT Danantara Sumberdaya Indonesia (DSI) melalui platform National Data & Intelligence (NADI) resmi mulai beroperasi.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bisnis",
+     "time": "2027-01-01T09:18:15+07:00",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONFZNYnVTWGNTM08xV2dsRzJKeDRmdlN4b1FIbVJhUXJ4dGNaTHk3ajNveXlVSFlDVkhxR2J4UW05dFVVbFp2WExsWXl3QVRWTk82STBoeDdNdXJFeC1VMk14MVY3b2xTOGV4NWc4RDREZkJPRFF0T2l2R3FYX25ZQzJvNUFiNVF6UVIyVksxV1JNSHJWSVFVb3YzSTZRaGM2N3l5V3BGLTEySXBieWZuQzF2OS1NRVVDb1pmcjNGY1lLTjZGa3BROTVLbHltQQ?oc=5",
+     "title": "Resmi Berlaku 1 Januari 2027, Ekspor Batu Bara hingga Sawit Wajib Lewat Satu Pintu"
+    },
+    {
+     "media": "CNBC Indonesia",
+     "time": "2027-01-01T12:45:03+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20270101121203-17-799063/ekspor-satu-pintu-via-nadi-resmi-berlaku-dsi-cek-58000-ton-batu-bara",
+     "title": "Ekspor Satu Pintu via NADI Resmi Berlaku, DSI Cek 58.000 Ton Batu Bara"
+    },
+    {
+     "media": "Bisnis",
+     "time": "2027-01-01T13:09:45+07:00",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZmpnLTBUNmw2YWNQMnpxRE5uWV9BeGJTdktZRGE3dG1OaXFZZE1XNFQ1bkxjZHI4OTBmYXQycmdUUmw4ekNqSHBSQldNYzZaWHQzakFDSnphZDA2TUk3SHJXdE56UWVMOU9rbTRiZHJ5SG9WaWJCR21MX0RNWjR4TW9JNFpya2x4MDg4dEdzbFlVcmJsWnNFTzM1SEVDOWE5bFhZWnVaZzJZLW9VTEJSV2lBSVBPemV1bHNieExB?oc=5",
+     "title": "Portal NADI Mulai Beroperasi, DSI: Hampir 500 Eksportir Sudah Terdaftar"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-01T13:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132119/nadi-resmi-beroperasi-ekspor-58-ribu-ton-batu-bara-ke-bangladesh",
+     "title": "NADI Resmi Beroperasi, Ekspor 58 Ribu Ton Batu Bara ke Bangladesh"
+    }
+   ],
+   "w": 3.4,
+   "why": [
+    "m:3"
+   ]
+  },
+  {
    "id": "1cc59a8e131a",
    "title": "OJK Denda Sinarmas Sekuritas Rp7 Miliar dan BCA Sekuritas Rp2,2 Miliar",
    "category": "Regulasi",
@@ -478,38 +519,6 @@
     }
    ],
    "w": 2.95,
-   "why": [
-    "m:2"
-   ]
-  },
-  {
-   "id": "b9cc7760fa92",
-   "title": "Resmi Berlaku 1 Januari 2027, Ekspor Batu Bara hingga Sawit Wajib Lewat Satu Pintu",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "DSI resmi luncurkan sistem ekspor satu pintu NADI untuk batu bara, sawit, dan ferroalloy, mulai 1 Januari 2027.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2027-01-01T09:18:15+07:00",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONFZNYnVTWGNTM08xV2dsRzJKeDRmdlN4b1FIbVJhUXJ4dGNaTHk3ajNveXlVSFlDVkhxR2J4UW05dFVVbFp2WExsWXl3QVRWTk82STBoeDdNdXJFeC1VMk14MVY3b2xTOGV4NWc4RDREZkJPRFF0T2l2R3FYX25ZQzJvNUFiNVF6UVIyVksxV1JNSHJWSVFVb3YzSTZRaGM2N3l5V3BGLTEySXBieWZuQzF2OS1NRVVDb1pmcjNGY1lLTjZGa3BROTVLbHltQQ?oc=5",
-     "title": "Resmi Berlaku 1 Januari 2027, Ekspor Batu Bara hingga Sawit Wajib Lewat Satu Pintu"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2027-01-01T12:45:03+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20270101121203-17-799063/ekspor-satu-pintu-via-nadi-resmi-berlaku-dsi-cek-58000-ton-batu-bara",
-     "title": "Ekspor Satu Pintu via NADI Resmi Berlaku, DSI Cek 58.000 Ton Batu Bara"
-    },
-    {
-     "media": "Bisnis",
-     "time": "2027-01-01T13:09:45+07:00",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZmpnLTBUNmw2YWNQMnpxRE5uWV9BeGJTdktZRGE3dG1OaXFZZE1XNFQ1bkxjZHI4OTBmYXQycmdUUmw4ekNqSHBSQldNYzZaWHQzakFDSnphZDA2TUk3SHJXdE56UWVMOU9rbTRiZHJ5SG9WaWJCR21MX0RNWjR4TW9JNFpya2x4MDg4dEdzbFlVcmJsWnNFTzM1SEVDOWE5bFhZWnVaZzJZLW9VTEJSV2lBSVBPemV1bHNieExB?oc=5",
-     "title": "Portal NADI Mulai Beroperasi, DSI: Hampir 500 Eksportir Sudah Terdaftar"
-    }
-   ],
-   "w": 2.91,
    "why": [
     "m:2"
    ]
@@ -2068,24 +2077,6 @@
    "why": []
   },
   {
-   "id": "4fc2c3b5eb88",
-   "title": "BPS Beber Penopang Ekonomi Daerah: Dari Smelter hingga Sawit",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Badan Pusat Statistik (BPS) membeberkan sejumlah sektor yang menjadi penopang pertumbuhan ekonomi Indonesia hingga kuartal III-2026.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2026-12-31T13:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132064/bps-beber-penopang-ekonomi-daerah-dari-smelter-hingga-sawit",
-     "title": "BPS Beber Penopang Ekonomi Daerah: Dari Smelter hingga Sawit"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
    "id": "1be726b27e50",
    "title": "Asing Kabur Rp 103,94 Triliun di 2026, Kapan Bursa Indonesia Kembali Menarik?",
    "category": "Industri",
@@ -2847,24 +2838,6 @@
      "time": "2026-12-31T13:38:00+07:00",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSUhCa09WaHJSekIwekRRR3JmU05rbjRsQ1VjdEdaRTNhR0RuTll6NEZPYlo5RHUxeHJrWXpVWlRUVEF6b2prQnJfa3lsNjJpak1NVjhtWS05RDZ2S3Z2YUpKckNWZzJXNjVnZi1fWEx6WHhvLXRITEpFSlFhWXJXOVhQZk1fZ0s0RGZRNEt1VHh3M05HUTA5aUNUY2RNS0ZDbUVQYmZwNHdwazNHdmFPZ0FCTXXSAboBQVVfeXFMUDd3UWwzMXBobkxHYUhsRmlIT0k3QjN2MW5yQjZ0bDU2WkVabGpCMkFqSzdHMjIxOGR6dHB5RE5CMjB5T0d3ZDdjbVBMQWVPUUFBTDdrcWFjNkdmVHU4a1ZEZ3hhTUZxTjRaa191MHgyU1BKSzhMWWx0ejhvTURtb2RWckVDYVhVQVRfSVZPTEZSY0xBaDRabExPekk4WnkyOXFXS2NoZTgzMGwyMmhwNVFOVWtOZkNvLVR3?oc=5",
      "title": "Kaleidoskop BPS 2026: Ekonomi Tumbuh 5,45 Persen, Ekspor Nikel dan Sawit Melesat"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "e3fd458412af",
-   "title": "IEU-CEPA Berlaku Besok 1 Januari 2027, Ini Cara Eksportir RI Nikmati Tarif 0%",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2026-12-31T13:29:58+07:00",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNmw0Mjd6NGZMOUVlRG8ySW1GaFh0N29mT0R2NmV2Qm9BRW9ZZ0xYamJFWXUxdkdjenFfYmdPdzhfd3RwNlRORUhMcHJtMFBpbEIxMFNEdWZCa3piZklNRHZuWEpmUnJBbnRSa0xoZ3RnODFaMnM4WDFNN1V1bFdFNWIyRXV1TnRTeUpJeWJ5YzltY1laQ21hcnBiU3hPcldGR2hTbUJMWUZxX3dBa0ZYYTlpd0QxNkZ1b1lKblMtLVh2VDZSNWc?oc=5",
-     "title": "IEU-CEPA Berlaku Besok 1 Januari 2027, Ini Cara Eksportir RI Nikmati Tarif 0%"
     }
    ],
    "w": 0.0,
