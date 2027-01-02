@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T15:23:57+07:00",
+ "updated": "2027-01-02T15:31:59+07:00",
  "window": {
-  "start": "2027-01-01T15:23:57+07:00",
-  "end": "2027-01-02T15:23:57+07:00",
+  "start": "2027-01-01T15:31:59+07:00",
+  "end": "2027-01-02T15:31:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -40,44 +40,31 @@
  ],
  "feeds": {
   "Kontan": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 42
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 17
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 23,
+   "errors": [
+    "rss: HTTPError HTTP Error 522: <none>"
+   ]
   },
   "Bisnis": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 53
   },
   "Investor.id": {
-   "via": null,
-   "items": 0,
-   "errors": [
-    "google: HTTPError HTTP Error 503: Service Unavailable",
-    "google: HTTPError HTTP Error 429: Too Many Requests",
-    "google: HTTPError HTTP Error 503: Service Unavailable"
-   ]
+   "via": "google",
+   "items": 73
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 48
+   "items": 49
   },
   "Mikirduit": {
    "via": "rss",
@@ -1180,6 +1167,24 @@
     }
    ],
    "w": 0.4,
+   "why": []
+  },
+  {
+   "id": "9b903dcd5f5a",
+   "title": "AS Tangguhkan Pengawalan Tanker yang Lintasi Selat Hormuz",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Militer Amerika Serikat (AS) menangguhkan dukungan keamanan bagi kapal-kapal yang hendak melintasi Selat Hormuz.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-02T15:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132154/as-tangguhkan-pengawalan-tanker-yang-lintasi-selat-hormuz",
+     "title": "AS Tangguhkan Pengawalan Tanker yang Lintasi Selat Hormuz"
+    }
+   ],
+   "w": 0.3,
    "why": []
   },
   {
