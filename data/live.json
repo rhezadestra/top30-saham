@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T12:58:37+07:00",
+ "updated": "2027-01-02T13:01:37+07:00",
  "window": {
-  "start": "2027-01-01T12:58:37+07:00",
-  "end": "2027-01-02T12:58:37+07:00",
+  "start": "2027-01-01T13:01:37+07:00",
+  "end": "2027-01-02T13:01:37+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 48
+   "items": 18,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +57,21 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 59
+   "items": 36,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 73
+   "items": 76,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 40
+   "items": 42
   },
   "Mikirduit": {
    "via": "rss",
@@ -755,6 +765,32 @@
    "why": []
   },
   {
+   "id": "6d51dcf6407f",
+   "title": "KAI: Penjualan Tiket Selama Nataru Tembus 4,21 Juta",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "KAI: Penjualan Tiket Selama Nataru Tembus 4,21 Juta",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "IDX Channel",
+     "time": "2027-01-01T16:22:00+07:00",
+     "url": "https://www.idxchannel.com/news/penjualan-tiket-kereta-api-nataru-20262027-tembus-421-juta-gambiryogyakarta-jadi-primadona",
+     "title": "Penjualan Tiket Kereta Api Nataru 2026/2027 Tembus 4,21 Juta, Gambir–Yogyakarta Jadi Primadona"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-02T13:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132145/kai-penjualan-tiket-selama-nataru-tembus-4-21-juta",
+     "title": "KAI: Penjualan Tiket Selama Nataru Tembus 4,21 Juta"
+    }
+   ],
+   "w": 1.35,
+   "why": [
+    "m:2"
+   ]
+  },
+  {
    "id": "31921c16f5c6",
    "title": "Harga Perak Antam (ANTM) Hari Ini Mentok",
    "category": "Kinerja",
@@ -919,24 +955,6 @@
      "time": "2027-01-01T13:05:59+07:00",
      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5HUHJwSjhTckFILTY1RmQ5NDhpSzJ2azloNVR1LU1Tb3hrMm1NVUhaUXdDUU14VVJQbXQ0Y29CVURrVEU0ZmJuWkI3TF9ZN19tTE5ELWxzRVFQWkhRenFpX0ktcEFrQnlDYTJ5MVBkZURXSUdXZndxNg?oc=5",
      "title": "Upaya Grup Salim Jaga Saham Indofood"
-    }
-   ],
-   "w": 1.1,
-   "why": []
-  },
-  {
-   "id": "f64a928c4bcc",
-   "title": "Tekanan Likuiditas Jadi Sorotan, OJK Dorong Penguatan Fundamental Bisnis BPR/BPRS di 2027",
-   "category": "Regulasi",
-   "tickers": [],
-   "summary": "Tekanan Likuiditas Jadi Sorotan, OJK Dorong Penguatan Fundamental Bisnis BPR/BPRS di 2027. (Foto: iNews Media Group)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2027-01-01T12:59:00+07:00",
-     "url": "https://www.idxchannel.com/banking/tekanan-likuiditas-jadi-sorotan-ojk-dorong-penguatan-fundamental-bisnis-bprbprs-di-2027",
-     "title": "Tekanan Likuiditas Jadi Sorotan, OJK Dorong Penguatan Fundamental Bisnis BPR/BPRS di 2027"
     }
    ],
    "w": 1.1,
@@ -1886,24 +1904,6 @@
    "why": []
   },
   {
-   "id": "6d51dcf6407f",
-   "title": "Penjualan Tiket Kereta Api Nataru 2026/2027 Tembus 4,21 Juta, Gambir–Yogyakarta Jadi Primadona",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "Penjualan Tiket Kereta Api Nataru 2026/2027 Tembus 4,21 Juta, Gambir–Yogyakarta Jadi Primadona. (Foto: Istimewa)",
-   "summaryFrom": "IDX Channel",
-   "sources": [
-    {
-     "media": "IDX Channel",
-     "time": "2027-01-01T16:22:00+07:00",
-     "url": "https://www.idxchannel.com/news/penjualan-tiket-kereta-api-nataru-20262027-tembus-421-juta-gambiryogyakarta-jadi-primadona",
-     "title": "Penjualan Tiket Kereta Api Nataru 2026/2027 Tembus 4,21 Juta, Gambir–Yogyakarta Jadi Primadona"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
    "id": "6eb1cd4beae4",
    "title": "Tahun Baru, Suahasil Minta Jajaran Kemenkeu Kawal APBN 2027",
    "category": "Makro",
@@ -1988,24 +1988,6 @@
      "time": "2027-01-01T13:45:09+07:00",
      "url": "https://www.cnbcindonesia.com/market/20270101120409-17-799061/kapan-perdagangan-bursa-pertama-di-2027-cek-jadwalnya",
      "title": "Kapan Perdagangan Bursa Pertama di 2027? Cek Jadwalnya"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "05135ab1e68a",
-   "title": "Prospek Sektor Perbankan pada 2027 Dibayangi Inflasi Hingga Dinamika Suku Bunga",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Kontan",
-     "time": "2027-01-01T13:00:56+07:00",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQTRtOGNHVWVfdTNYLVpYZmtwa2d2cDRsa2JyRl9EWVMwZ3VfZ05hZ0djWnNFZWgzVFp5NU5SSVQydXM4VTFFSXE3RXRSZGI1RXh1NUJobHV0NklYN0xTTmVEUkEtaWlyQS1vRzNvOWdyeWU2R0RtaU8zQ1N1YmJrai1mRWZFZmNjWjE4RHVQaEFrMklvaUJNQ0xsOC0xdkd2Q2ttMUZ0V1BId1ladV92NkdNdw?oc=5",
-     "title": "Prospek Sektor Perbankan pada 2027 Dibayangi Inflasi Hingga Dinamika Suku Bunga"
     }
    ],
    "w": 0.0,
