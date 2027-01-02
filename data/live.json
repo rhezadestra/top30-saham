@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T18:06:10+07:00",
+ "updated": "2027-01-02T18:12:49+07:00",
  "window": {
-  "start": "2027-01-01T18:06:10+07:00",
-  "end": "2027-01-02T18:06:10+07:00",
+  "start": "2027-01-01T18:12:49+07:00",
+  "end": "2027-01-02T18:12:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -45,7 +45,7 @@
   },
   "CNBC Indonesia": {
    "via": "rss",
-   "items": 21
+   "items": 22
   },
   "IDX Channel": {
    "via": "rss",
@@ -53,11 +53,14 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 50
+   "items": 31,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 62
+   "items": 58
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -1316,6 +1319,24 @@
     }
    ],
    "w": 0.3,
+   "why": []
+  },
+  {
+   "id": "ccf69c2b2d71",
+   "title": "Hacker Makin Ganas, Rp320 Miliar Duit Nasabah Bank Raib",
+   "category": "Industri",
+   "tickers": [],
+   "summary": "Ancaman siber terhadap perbankan meningkat, menyebabkan kerugian hingga US$20 juta. Bank di Asia, mulai perketat keamana.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2027-01-02T18:08:10+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20270102172710-17-799221/hacker-makin-ganas-rp320-miliar-duit-nasabah-bank-raib",
+     "title": "Hacker Makin Ganas, Rp320 Miliar Duit Nasabah Bank Raib"
+    }
+   ],
+   "w": 0.2,
    "why": []
   },
   {
