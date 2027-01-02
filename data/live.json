@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T08:49:27+07:00",
+ "updated": "2027-01-02T09:01:28+07:00",
  "window": {
-  "start": "2027-01-01T08:49:27+07:00",
-  "end": "2027-01-02T08:49:27+07:00",
+  "start": "2027-01-01T09:01:28+07:00",
+  "end": "2027-01-02T09:01:28+07:00",
   "hours": 24
  },
  "target": 30,
@@ -48,16 +48,22 @@
    "items": 15
   },
   "IDX Channel": {
-   "via": "rss",
-   "items": 10
+   "via": "google",
+   "items": 20,
+   "errors": [
+    "rss: TimeoutError The read operation timed out"
+   ]
   },
   "Bisnis": {
    "via": "google",
-   "items": 52
+   "items": 33,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 81
+   "items": 77
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -68,7 +74,7 @@
    "items": 0
   }
  },
- "prevAt": "2027-01-02T08:00:48+07:00",
+ "prevAt": "2027-01-02T09:01:28+07:00",
  "prevRanks": {
   "bc16521b67e8": 1,
   "456a3695f2c3": 2,
@@ -79,11 +85,11 @@
   "d460d9ae6ac3": 7,
   "dd64f8992938": 8,
   "2d2f3e8a4615": 9,
-  "55048f9e7626": 10,
-  "2742375f667c": 11,
-  "ae622b1879a1": 12,
-  "d49ccf2b32c0": 13,
-  "a33bc0b7c4e2": 14,
+  "a33bc0b7c4e2": 10,
+  "55048f9e7626": 11,
+  "2742375f667c": 12,
+  "ae622b1879a1": 13,
+  "d49ccf2b32c0": 14,
   "43f18022951d": 15,
   "101ef84a5574": 16,
   "fa5541fbfdc8": 17,
@@ -107,63 +113,62 @@
   "02601b7fe61a": 35,
   "c11d4fbe1c22": 36,
   "cabe5fdeb43d": 37,
-  "65f08ecc6bf7": 38,
-  "3bcf71c9433d": 39,
-  "a7aaa2858023": 40,
-  "393304d77e6d": 41,
-  "236e0d0414a7": 42,
-  "342832ee476c": 43,
-  "adaa9cb3747d": 44,
-  "241e412d32eb": 45,
-  "f46a2c4ce324": 46,
-  "ee6678ef5313": 47,
-  "35105d588fa0": 48,
-  "93c58effa9e5": 49,
-  "9b4dbc59f2b5": 50,
-  "7185d010fc84": 51,
-  "51a01b783e42": 52,
-  "de839e98abd1": 53,
-  "9ea9137bf436": 54,
-  "4e2b7514c9bf": 55,
-  "49ce84e37f57": 56,
-  "80ed291dba02": 57,
-  "6c5827659137": 58,
-  "c213832c6c35": 59,
-  "43e422afd995": 60,
-  "92d72d7dd655": 61,
-  "3a50849e2bbb": 62,
-  "9e2f7349d0e1": 63,
-  "9e2bd92c37a0": 64,
-  "803fc750a922": 65,
-  "c7dabd12f77f": 66,
-  "950d24d0250c": 67,
-  "1ed7f286a7ed": 68,
-  "14ea7a53a385": 69,
-  "dfb7e7d1f60d": 70,
-  "13e892f13fb4": 71,
-  "db8adc014731": 72,
-  "f8c160872088": 73,
-  "792fe4d2c2bd": 74,
-  "29df5cc73c4b": 75,
-  "c1f7a045dce8": 76,
-  "6d51dcf6407f": 77,
-  "6eb1cd4beae4": 78,
-  "f773fa08ef21": 79,
-  "258d4799a734": 80,
-  "91156b481263": 81,
-  "d56054fe33fe": 82,
-  "3193a8c7656d": 83,
-  "05135ab1e68a": 84,
-  "e9605a1bcfd8": 85,
-  "2647887e0ecb": 86,
-  "537bb94fcaa4": 87,
-  "b86d0412b02c": 88,
-  "33162190dab5": 89,
-  "2dbea6e53d73": 90,
-  "4362c8b0acfa": 91,
-  "0867eeb2e022": 92,
-  "46581291802d": 93,
-  "d662f0c7b89d": 94
+  "987dde0e1bd8": 38,
+  "65f08ecc6bf7": 39,
+  "3bcf71c9433d": 40,
+  "a7aaa2858023": 41,
+  "393304d77e6d": 42,
+  "005c63d09e20": 43,
+  "236e0d0414a7": 44,
+  "342832ee476c": 45,
+  "adaa9cb3747d": 46,
+  "241e412d32eb": 47,
+  "f46a2c4ce324": 48,
+  "ee6678ef5313": 49,
+  "35105d588fa0": 50,
+  "93c58effa9e5": 51,
+  "9b4dbc59f2b5": 52,
+  "7185d010fc84": 53,
+  "51a01b783e42": 54,
+  "de839e98abd1": 55,
+  "9ea9137bf436": 56,
+  "4e2b7514c9bf": 57,
+  "49ce84e37f57": 58,
+  "c4114b5eb1cf": 59,
+  "6c5827659137": 60,
+  "c213832c6c35": 61,
+  "43e422afd995": 62,
+  "92d72d7dd655": 63,
+  "3a50849e2bbb": 64,
+  "9e2f7349d0e1": 65,
+  "9e2bd92c37a0": 66,
+  "803fc750a922": 67,
+  "c7dabd12f77f": 68,
+  "950d24d0250c": 69,
+  "1ed7f286a7ed": 70,
+  "14ea7a53a385": 71,
+  "dfb7e7d1f60d": 72,
+  "13e892f13fb4": 73,
+  "db8adc014731": 74,
+  "f8c160872088": 75,
+  "792fe4d2c2bd": 76,
+  "29df5cc73c4b": 77,
+  "c1f7a045dce8": 78,
+  "6d51dcf6407f": 79,
+  "6eb1cd4beae4": 80,
+  "f773fa08ef21": 81,
+  "258d4799a734": 82,
+  "91156b481263": 83,
+  "d56054fe33fe": 84,
+  "3193a8c7656d": 85,
+  "05135ab1e68a": 86,
+  "e9605a1bcfd8": 87,
+  "2647887e0ecb": 88,
+  "537bb94fcaa4": 89,
+  "b86d0412b02c": 90,
+  "33162190dab5": 91,
+  "2dbea6e53d73": 92,
+  "4362c8b0acfa": 93
  },
  "topics": [
   {
@@ -289,19 +294,13 @@
    ]
   },
   {
-   "id": "704d81775684",
-   "title": "AS Kaji Serang Iran Lagi, Israel Siaga & Teheran Ancam Balasan",
+   "id": "2f85c5639c85",
+   "title": "AS dan Israel Kembali Serang Iran",
    "category": "Global",
    "tickers": [],
-   "summary": "Timur Tengah menghadapi risiko kembali pecahnya perang setelah AS dikabarkan mempertimbangkan serangan baru terhadap Iran.",
+   "summary": "AS dan Israel Kembali Serang Iran",
    "summaryFrom": "Bloomberg Technoz",
    "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2027-01-01T09:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132108/as-kaji-serang-iran-lagi-israel-siaga-teheran-ancam-balasan",
-     "title": "AS Kaji Serang Iran Lagi, Israel Siaga & Teheran Ancam Balasan"
-    },
     {
      "media": "Bloomberg Technoz",
      "time": "2027-01-01T11:30:00+07:00",
@@ -321,7 +320,7 @@
      "title": "AS dan Israel Kembali Serang Iran"
     }
    ],
-   "w": 4.2,
+   "w": 4.01,
    "why": [
     "b:perang",
     "m:2"
@@ -539,12 +538,12 @@
   },
   {
    "id": "d49ccf2b32c0",
-   "title": "Terbaru! Ini Aturan Saldo Minimum Bank Mandiri-BRI-BNI Januari 2027",
+   "title": "Aturan Terkini Saldo Minimal Nasabah Prioritas Bank Mandiri-BRI-BNI",
    "category": "Kinerja",
    "tickers": [
     "BMRI"
    ],
-   "summary": "Ketahui batas minimum saldo mengendap di berbagai bank untuk menjaga rekening aktif dan menutup biaya administrasi. Temukan rinciannya di sini.",
+   "summary": "Tiga bank pelat merah Indonesia, Mandiri, BRI, dan BNI, menawarkan layanan eksklusif bagi nasabah dengan simpanan minimal Rp1 miliar. Temukan fasilitasnya!",
    "summaryFrom": "CNBC Indonesia",
    "sources": [
     {
@@ -552,31 +551,15 @@
      "time": "2027-01-01T15:55:54+07:00",
      "url": "https://www.cnbcindonesia.com/market/20270101143754-17-799087/terbaru-ini-aturan-saldo-minimum-bank-mandiri-bri-bni-januari-2027",
      "title": "Terbaru! Ini Aturan Saldo Minimum Bank Mandiri-BRI-BNI Januari 2027"
-    }
-   ],
-   "w": 1.7,
-   "why": [
-    "u:besar"
-   ]
-  },
-  {
-   "id": "43f18022951d",
-   "title": "Saham Grup Astra Terbelah pada 2026, Ada yang Merosot dan Melesat",
-   "category": "Kinerja",
-   "tickers": [
-    "ASII"
-   ],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
+    },
     {
-     "media": "Kontan",
-     "time": "2027-01-01T09:00:57+07:00",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRUNvQ1NwbjVFNGdKODdkeFJRSGFfWWtJRUNNNTNyM2pYWXFiVFhrXzNRZndTcTJqUjZ1ZDhpT2FWSDMwcV8yZHdfSVZ6RXAyNTdhOTVxRTh2Y1g3OHcxUTYza3NwQTliLWwycmhzejdZcDRWQjhTZ0loX29TUkZqSzNoSmxrdU9MU3VLanVqSDJ5M2U1QjlzamtFdDdXeFE?oc=5",
-     "title": "Saham Grup Astra Terbelah pada 2026, Ada yang Merosot dan Melesat"
+     "media": "CNBC Indonesia",
+     "time": "2027-01-02T09:00:02+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20270102083838-17-799156/aturan-terkini-saldo-minimal-nasabah-prioritas-bank-mandiri-bri-bni",
+     "title": "Aturan Terkini Saldo Minimal Nasabah Prioritas Bank Mandiri-BRI-BNI"
     }
    ],
-   "w": 1.7,
+   "w": 2.15,
    "why": [
     "u:besar"
    ]
@@ -706,24 +689,6 @@
      "time": "2027-01-01T14:14:19+07:00",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaFQ1dkhhdmFLY1FucTVtZU1LZENnNDFDSFBTdS1ZOEk2dHBtaW9GWjIyWjZRdmpwUGwwM1llelRZUFMyMEc1YWVRZFl4X2pXVmtGbmZ5Rkl5ZG1obHRyWVVwZ3l6b2hZOGxHWm5PUzE4M1QwVTZ6NFY4akFLTHlhNHk4NE5SSGxLbHpFMkZlTUhtV0pzQ0tCRVpiM3RmbFQ1eENHRV9rRW5ySkpNSEN5VNIBqAFBVV95cUxPZzNWTkw5YXdGc1J6emJ2cDFwVzVTQzB2a1Z4R3QzN19HT1hHUmtPdmp4WG56SFo5ekJTVHNNMVpRTW15R3FWTGNaUXNQblI5ZzBVb05jeXN0ZkpoM3FnMkhPMlVlOC0yTlRQQ0lkdXhqbjR5Wk5JQ2VVYmNjUWRRMHlicHFLUVh4U0ZpRGdMZ2hjcndoZ0Y2UEZEcVJMTWNpb3hfSkk1S2M?oc=5",
      "title": "Investasi Obligasi 2027: Yield SBN Berpeluang Turun atau Justru Makin Tinggi?"
-    }
-   ],
-   "w": 1.4,
-   "why": []
-  },
-  {
-   "id": "4e303b4facb3",
-   "title": "Beras Jadi Langganan Inflasi pada 2026, Harga Sulit Jinak",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2027-01-01T09:00:26+07:00",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSFVJX01wQnd2dnV4SWZGZEZkb0FJYW5YQkRqcGJreFl0cXExRmh0ejRrejRGZGxvMk1GLVdZcy0zZVNEODJUellkb3FVbHlUcDhwTmo3SkhfbFR4cWU1a1ZtdjZRN3diVUlRMUI5a0ZUSDREYS1xc0JZMXJxcU83dHVpT2s4UXNBRDF0eGJWSWVaREZjdFhfZmtHa2xhTDM5cHZHcXpvUy1wenNz?oc=5",
-     "title": "Beras Jadi Langganan Inflasi pada 2026, Harga Sulit Jinak"
     }
    ],
    "w": 1.4,
