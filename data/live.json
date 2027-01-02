@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T21:00:00+07:00",
+ "updated": "2027-01-02T21:06:00+07:00",
  "window": {
-  "start": "2027-01-01T21:00:00+07:00",
-  "end": "2027-01-02T21:00:00+07:00",
+  "start": "2027-01-01T21:06:00+07:00",
+  "end": "2027-01-02T21:06:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,10 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 38
+   "items": 26,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,14 +56,11 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 42,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 47
   },
   "Investor.id": {
    "via": "google",
-   "items": 52
+   "items": 47
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -483,24 +483,6 @@
     }
    ],
    "w": 1.9,
-   "why": []
-  },
-  {
-   "id": "4c932ce05d19",
-   "title": "Kekayaan Elon Musk Tembus US$953,2 Miliar di Akhir 2026, Lampaui PDB Belgia dan Argentina",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "",
-   "summaryFrom": null,
-   "sources": [
-    {
-     "media": "Bisnis",
-     "time": "2027-01-01T21:03:46+07:00",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOOGxVTTRpYkx5Sm15TE12b2lvR3l3VElUOG9WZkJVOEp5MkM5WXZZeE56YlFYX3Q2OXFMSkxhSUphTVRpQkJSckN4VGRXdFVIZjVySVkxTlFvVGtJTVdFRWw3M28wczFud2FNYXV1cVp6XzMwVnhjYjBTZDc5eVNNX1lOemlYMklIWV8tOV85eXJiS3JHOHFuVEpJUUxFLXFpWWNuby15THNmVTdFNkREVWlETEE1V0tOQ21fOXpJekFWVWYwd1A5M2FLQUtVZlIzQjRaLTFR?oc=5",
-     "title": "Kekayaan Elon Musk Tembus US$953,2 Miliar di Akhir 2026, Lampaui PDB Belgia dan Argentina"
-    }
-   ],
-   "w": 1.8,
    "why": []
   },
   {
