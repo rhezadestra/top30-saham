@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T15:58:59+07:00",
+ "updated": "2027-01-02T16:01:59+07:00",
  "window": {
-  "start": "2027-01-01T15:58:59+07:00",
-  "end": "2027-01-02T15:58:59+07:00",
+  "start": "2027-01-01T16:01:59+07:00",
+  "end": "2027-01-02T16:01:59+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,11 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 41
+   "items": 19,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +57,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 54
+   "items": 48,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 68
+   "items": 71
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 49
+   "items": 50
   },
   "Mikirduit": {
    "via": "rss",
@@ -1870,24 +1877,6 @@
      "time": "2027-01-01T16:35:00+07:00",
      "url": "https://www.idxchannel.com/banking/ojk-sebut-prospek-kredit-perbankan-tetap-tumbuh-positif-di-2027",
      "title": "OJK Sebut Prospek Kredit Perbankan Tetap Tumbuh Positif di 2027"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "6eb1cd4beae4",
-   "title": "Tahun Baru, Suahasil Minta Jajaran Kemenkeu Kawal APBN 2027",
-   "category": "Makro",
-   "tickers": [],
-   "summary": "Menteri Keuangan Suahasil Nazara meminta seluruh jajaran Kementerian Keuangan (Kemenkeu) kembali bersiap mengawal pelaksanaan APBN 2027.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2027-01-01T16:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132124/tahun-baru-suahasil-minta-jajaran-kemenkeu-kawal-apbn-2027",
-     "title": "Tahun Baru, Suahasil Minta Jajaran Kemenkeu Kawal APBN 2027"
     }
    ],
    "w": 0.0,
