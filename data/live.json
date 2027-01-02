@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T19:43:28+07:00",
+ "updated": "2027-01-02T19:46:27+07:00",
  "window": {
-  "start": "2027-01-01T19:43:28+07:00",
-  "end": "2027-01-02T19:43:28+07:00",
+  "start": "2027-01-01T19:46:27+07:00",
+  "end": "2027-01-02T19:46:27+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,25 +41,22 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 38
+   "items": 26,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "CNBC Indonesia": {
    "via": "rss",
    "items": 24
   },
   "IDX Channel": {
-   "via": "google",
-   "items": 29,
-   "errors": [
-    "rss: HTTPError HTTP Error 522: <none>"
-   ]
+   "via": "rss",
+   "items": 10
   },
   "Bisnis": {
    "via": "google",
-   "items": 23,
-   "errors": [
-    "google: HTTPError HTTP Error 429: Too Many Requests"
-   ]
+   "items": 49
   },
   "Investor.id": {
    "via": "google",
@@ -155,41 +152,6 @@
  },
  "topics": [
   {
-   "id": "d12cbf393c49",
-   "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara",
-   "category": "Regulasi",
-   "tickers": [
-    "PTBA"
-   ],
-   "summary": "PT Bukit Asam (Persero) Tbk (PTBA) menjadi peserta pertama implementasi sistem NADI yang diawasi langsung oleh DSI.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "CNBC Indonesia",
-     "time": "2027-01-01T19:45:05+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20270101172439-17-799106/dirut-ptba-blak-blakan-soal-ekspor-batu-bara-perdana-diawasi-dsi",
-     "title": "Dirut PTBA Blak-blakan Soal Ekspor Batu Bara Perdana Diawasi DSI"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2027-01-02T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWlJNdFpVVDk4YTZkb3prTGZQSGVEZm5KblVKRDVoUjE5X200OXZrRWY4X2h0ZHVHemFnamxCR1JxblRqZm1sRUZVYV9RMFBFQnl2SE5DQlp1Zm1rdS10NW8xZjNTVFFnYkJiaDRvRGlfZkJNX2Q3RG9GMkJrMnBwTFdmRFA4QWJDaExjYWN2bnU?oc=5",
-     "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2027-01-02T14:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ptba-awali-2027-dengan-ekspor-perdana-batu-bara-berbasis-nadi",
-     "title": "PTBA Awali 2027 dengan Ekspor Perdana Batu Bara Berbasis NADI"
-    }
-   ],
-   "w": 8.01,
-   "why": [
-    "b:kebijakan",
-    "m:3"
-   ]
-  },
-  {
    "id": "53ce265042d3",
    "title": "Harga Minyak Terancam Tembus USD100 per Barel Usai AS-Israel Serang Iran",
    "category": "Global",
@@ -262,6 +224,35 @@
    "why": [
     "b:perang",
     "m:4"
+   ]
+  },
+  {
+   "id": "3df16b9fa3f5",
+   "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara",
+   "category": "Regulasi",
+   "tickers": [
+    "PTBA"
+   ],
+   "summary": "PTBA Awali 2027 dengan Ekspor Perdana Batu Bara Berbasis NADI (Foto: dok PTBA)",
+   "summaryFrom": "IDX Channel",
+   "sources": [
+    {
+     "media": "Investor.id",
+     "time": "2027-01-02T06:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWlJNdFpVVDk4YTZkb3prTGZQSGVEZm5KblVKRDVoUjE5X200OXZrRWY4X2h0ZHVHemFnamxCR1JxblRqZm1sRUZVYV9RMFBFQnl2SE5DQlp1Zm1rdS10NW8xZjNTVFFnYkJiaDRvRGlfZkJNX2Q3RG9GMkJrMnBwTFdmRFA4QWJDaExjYWN2bnU?oc=5",
+     "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2027-01-02T14:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ptba-awali-2027-dengan-ekspor-perdana-batu-bara-berbasis-nadi",
+     "title": "PTBA Awali 2027 dengan Ekspor Perdana Batu Bara Berbasis NADI"
+    }
+   ],
+   "w": 6.65,
+   "why": [
+    "b:kebijakan",
+    "m:2"
    ]
   },
   {
