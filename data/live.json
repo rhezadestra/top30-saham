@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T18:57:49+07:00",
+ "updated": "2027-01-02T19:00:49+07:00",
  "window": {
-  "start": "2027-01-01T18:57:49+07:00",
-  "end": "2027-01-02T18:57:49+07:00",
+  "start": "2027-01-01T19:00:49+07:00",
+  "end": "2027-01-02T19:00:49+07:00",
   "hours": 24
  },
  "target": 30,
@@ -57,7 +57,11 @@
   },
   "Investor.id": {
    "via": "google",
-   "items": 56
+   "items": 35,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests",
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Bloomberg Technoz": {
    "via": "rss",
@@ -153,6 +157,41 @@
   "13e892f13fb4": 81
  },
  "topics": [
+  {
+   "id": "d12cbf393c49",
+   "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara",
+   "category": "Regulasi",
+   "tickers": [
+    "PTBA"
+   ],
+   "summary": "PT Bukit Asam (Persero) Tbk (PTBA) menjadi peserta pertama implementasi sistem NADI yang diawasi langsung oleh DSI.",
+   "summaryFrom": "CNBC Indonesia",
+   "sources": [
+    {
+     "media": "CNBC Indonesia",
+     "time": "2027-01-01T19:45:05+07:00",
+     "url": "https://www.cnbcindonesia.com/market/20270101172439-17-799106/dirut-ptba-blak-blakan-soal-ekspor-batu-bara-perdana-diawasi-dsi",
+     "title": "Dirut PTBA Blak-blakan Soal Ekspor Batu Bara Perdana Diawasi DSI"
+    },
+    {
+     "media": "Investor.id",
+     "time": "2027-01-02T06:00:00+07:00",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWlJNdFpVVDk4YTZkb3prTGZQSGVEZm5KblVKRDVoUjE5X200OXZrRWY4X2h0ZHVHemFnamxCR1JxblRqZm1sRUZVYV9RMFBFQnl2SE5DQlp1Zm1rdS10NW8xZjNTVFFnYkJiaDRvRGlfZkJNX2Q3RG9GMkJrMnBwTFdmRFA4QWJDaExjYWN2bnU?oc=5",
+     "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara"
+    },
+    {
+     "media": "IDX Channel",
+     "time": "2027-01-02T14:03:00+07:00",
+     "url": "https://www.idxchannel.com/market-news/ptba-awali-2027-dengan-ekspor-perdana-batu-bara-berbasis-nadi",
+     "title": "PTBA Awali 2027 dengan Ekspor Perdana Batu Bara Berbasis NADI"
+    }
+   ],
+   "w": 8.01,
+   "why": [
+    "b:kebijakan",
+    "m:3"
+   ]
+  },
   {
    "id": "53ce265042d3",
    "title": "Harga Minyak Terancam Tembus USD100 per Barel Usai AS-Israel Serang Iran",
@@ -270,46 +309,6 @@
    "w": 5.0,
    "why": [
     "b:bursa"
-   ]
-  },
-  {
-   "id": "6bae6ff2daec",
-   "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara",
-   "category": "Aksi korporasi",
-   "tickers": [
-    "PTBA"
-   ],
-   "summary": "PT Bukit Asam (Persero) Tbk (PTBA) menjadi peserta pertama implementasi sistem NADI yang diawasi langsung oleh DSI.",
-   "summaryFrom": "CNBC Indonesia",
-   "sources": [
-    {
-     "media": "Investor.id",
-     "time": "2027-01-01T18:59:28+07:00",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsamxoZ1htVnlqV0tGamVtTWtmeGJuZWp2ejA5UnZYSUVvc2FjdDhxX3FFSWNOQzJqRUE4MGtROUt5YXRSZ0FpUTRoQnFPcEc5ZVNpLS1CWmVlLUxlUWxSRlpVY3hma2EwbUtkNmUtSk1UMjluc3hncTRQZXJPNUE?oc=5",
-     "title": "Rantai Panjang Batu Bara Bukit Asam (PTBA)"
-    },
-    {
-     "media": "CNBC Indonesia",
-     "time": "2027-01-01T19:45:05+07:00",
-     "url": "https://www.cnbcindonesia.com/market/20270101172439-17-799106/dirut-ptba-blak-blakan-soal-ekspor-batu-bara-perdana-diawasi-dsi",
-     "title": "Dirut PTBA Blak-blakan Soal Ekspor Batu Bara Perdana Diawasi DSI"
-    },
-    {
-     "media": "Investor.id",
-     "time": "2027-01-02T06:00:00+07:00",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWlJNdFpVVDk4YTZkb3prTGZQSGVEZm5KblVKRDVoUjE5X200OXZrRWY4X2h0ZHVHemFnamxCR1JxblRqZm1sRUZVYV9RMFBFQnl2SE5DQlp1Zm1rdS10NW8xZjNTVFFnYkJiaDRvRGlfZkJNX2Q3RG9GMkJrMnBwTFdmRFA4QWJDaExjYWN2bnU?oc=5",
-     "title": "Bos PTBA Buka Suara soal Aturan Baru Ekspor Batu Bara"
-    },
-    {
-     "media": "IDX Channel",
-     "time": "2027-01-02T14:03:00+07:00",
-     "url": "https://www.idxchannel.com/market-news/ptba-awali-2027-dengan-ekspor-perdana-batu-bara-berbasis-nadi",
-     "title": "PTBA Awali 2027 dengan Ekspor Perdana Batu Bara Berbasis NADI"
-    }
-   ],
-   "w": 4.2,
-   "why": [
-    "m:3"
    ]
   },
   {
@@ -1739,24 +1738,6 @@
      "time": "2027-01-01T19:30:00+07:00",
      "url": "https://www.bloombergtechnoz.com/detail-news/132129/daftar-setoran-wajib-penambang-ke-negara-sebelum-tambahan-pnbp",
      "title": "Daftar Setoran Wajib Penambang ke Negara Sebelum Tambahan PNBP"
-    }
-   ],
-   "w": 0.0,
-   "why": []
-  },
-  {
-   "id": "14ea7a53a385",
-   "title": "Penjualan Luar Negeri BYD Kali Pertama Lampaui 1,8 Juta Unit",
-   "category": "Industri",
-   "tickers": [],
-   "summary": "BYD Co menyatakan bahwa pengiriman kendaraan ke luar negeri telah melampaui 1,8 juta unit untuk pertama kalinya.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2027-01-01T19:00:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132130/penjualan-luar-negeri-byd-kali-pertama-lampaui-1-8-juta-unit",
-     "title": "Penjualan Luar Negeri BYD Kali Pertama Lampaui 1,8 Juta Unit"
     }
    ],
    "w": 0.0,
