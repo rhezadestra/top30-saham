@@ -1,10 +1,10 @@
 {
  "live": true,
  "mode": "rolling",
- "updated": "2027-01-02T20:50:22+07:00",
+ "updated": "2027-01-02T21:00:00+07:00",
  "window": {
-  "start": "2027-01-01T20:50:22+07:00",
-  "end": "2027-01-02T20:50:22+07:00",
+  "start": "2027-01-01T21:00:00+07:00",
+  "end": "2027-01-02T21:00:00+07:00",
   "hours": 24
  },
  "target": 30,
@@ -41,7 +41,7 @@
  "feeds": {
   "Kontan": {
    "via": "google",
-   "items": 39
+   "items": 38
   },
   "CNBC Indonesia": {
    "via": "rss",
@@ -53,15 +53,18 @@
   },
   "Bisnis": {
    "via": "google",
-   "items": 48
+   "items": 42,
+   "errors": [
+    "google: HTTPError HTTP Error 429: Too Many Requests"
+   ]
   },
   "Investor.id": {
    "via": "google",
-   "items": 47
+   "items": 52
   },
   "Bloomberg Technoz": {
    "via": "rss",
-   "items": 55
+   "items": 56
   },
   "Mikirduit": {
    "via": "rss",
@@ -864,6 +867,30 @@
    "why": []
   },
   {
+   "id": "9b903dcd5f5a",
+   "title": "Pelayaran Tanker Lewat Selat Hormuz Kembali Terhenti",
+   "category": "Global",
+   "tickers": [],
+   "summary": "Pelayaran melalui Selat Hormuz tampaknya kembali lumpuh, sementara sejumlah pelabuhan utama menghentikan pemuatan minyak dan gas.",
+   "summaryFrom": "Bloomberg Technoz",
+   "sources": [
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-02T15:30:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132154/as-tangguhkan-pengawalan-tanker-yang-lintasi-selat-hormuz",
+     "title": "AS Tangguhkan Pengawalan Tanker yang Lintasi Selat Hormuz"
+    },
+    {
+     "media": "Bloomberg Technoz",
+     "time": "2027-01-02T21:00:00+07:00",
+     "url": "https://www.bloombergtechnoz.com/detail-news/132162/pelayaran-tanker-lewat-selat-hormuz-kembali-terhenti",
+     "title": "Pelayaran Tanker Lewat Selat Hormuz Kembali Terhenti"
+    }
+   ],
+   "w": 0.75,
+   "why": []
+  },
+  {
    "id": "e5b8cb2d1dc8",
    "title": "Perkuat Ekonomi 2027, Pemerintah Siapkan Stimulus Rp31,7 Triliun hingga Integrasi Layanan Ekspor",
    "category": "Makro",
@@ -1182,24 +1209,6 @@
      "time": "2027-01-02T17:00:01+07:00",
      "url": "https://www.cnbcindonesia.com/market/20270102152942-17-799202/pandu-sjahrir-mundur-dari-danantara",
      "title": "Pandu Sjahrir Mundur dari Danantara"
-    }
-   ],
-   "w": 0.3,
-   "why": []
-  },
-  {
-   "id": "9b903dcd5f5a",
-   "title": "AS Tangguhkan Pengawalan Tanker yang Lintasi Selat Hormuz",
-   "category": "Global",
-   "tickers": [],
-   "summary": "Militer Amerika Serikat (AS) menangguhkan dukungan keamanan bagi kapal-kapal yang hendak melintasi Selat Hormuz.",
-   "summaryFrom": "Bloomberg Technoz",
-   "sources": [
-    {
-     "media": "Bloomberg Technoz",
-     "time": "2027-01-02T15:30:00+07:00",
-     "url": "https://www.bloombergtechnoz.com/detail-news/132154/as-tangguhkan-pengawalan-tanker-yang-lintasi-selat-hormuz",
-     "title": "AS Tangguhkan Pengawalan Tanker yang Lintasi Selat Hormuz"
     }
    ],
    "w": 0.3,
